@@ -2,15 +2,8 @@
 
 Change the generated page share_buy_sell_abb_js.html#low so that it shows what the hand made sample share_buy_sell_abb_sample.html#low shows: add what is missing, correct what differs and remove what only the generated page has, unless the sample lacks it by mistake. A number can differ for a good reason, because the sample calculates its numbers with its own script, so check the value or the formula before changing it. Fix a finding in the use case json or in the calculator renderer, never in the sample or in the generated snapshot.
 
-## Missing in the generated page (40)
+## Missing in the generated page (21)
 
-- heading: ... more
-- heading: Arguments for buying (bull case)
-- heading: ... more (2)
-- heading: Arguments for selling (bear case)
-- heading: ... more (3)
-- heading: Your assumptions
-- heading: Formulas and sources
 - verdict: Sell - under your assumptions the share trades 19 % above its target
 - table: Result | target price | weight | vs. price
 - table: Fair P/E | EPS 2027 3.30 USD | EPS 2027 3.75 USD | EPS 2027 4.20 USD
@@ -19,18 +12,6 @@ Change the generated page share_buy_sell_abb_js.html#low so that it shows what t
 - row: Fair P/E / 22 x
 - row: Fair P/E / 25 x
 - row: Fair P/E / 28 x
-- list item: Record order book Q3 orders 12.1 billion USD, up 40 %, book-to-bill 1.24, backlog 32.3 billion USD, up 35 %; data-centre orders grew by a triple-digit percentage. The revenue of 2027 is largely in the books before it is sold. [1]
-- list item: Record profitability Operational EBITA margin 20.8 % in Q3 and 21.4 % over nine months, guidance for 2026 of at least 270 basis points above 2025; return on capital employed 29.9 %, return on equity 33 %. [1][2]
-- list item: Cash machine with an unlevered balance sheet Free cash flow 3.7 billion USD over nine months and about 5 billion USD for the year; net debt only 1.3 billion USD, 0.2 times EBITA; a 2 billion USD buyback runs until January 2027 and the CFO sees 13 to 14 billion USD of debt capacity. [1][2][4]
-- list item: Portfolio shifted to the higher-margin businesses Robotics (12 % margin) sold for 5.375 billion USD with a 2.4 billion USD gain in Q4; Rotork (flow control) bought for 5.5 billion USD; Mitsubishi Electric low-voltage JV at 11 times EBITDA with a 20 % margin target. [1][5][11][13]
-- list item: The price has already corrected 18 % below the 52-week high of 89.14 CHF and more than 10 % down over the past month; a discounted cash flow model on Simply Wall St sees the share 14 % undervalued, Yahoo's one-year target estimate is 83.5 CHF. [6][10]
-- list item: Rising dividend 0.94 CHF for 2025 after 0.90 CHF, raised every year; 1.3 % yield plus the buyback, and the proceeds of Robotics still to be deployed. [4]
-- list item: Priced for perfection Trailing P/E about 32, 23 on the 2027 estimate, EV/EBITA about 19; nine analysts, nine hold ratings, average target 77 CHF only 6 % above the price, Jefferies at 57 CHF. [3][9][10]
-- list item: Earnings miss Adjusted EPS 0.69 USD against 0.79 USD expected, 13 % short; reported EPS 0.65 USD, down 2 %; revenue slightly below consensus; the share lost 5 % on the day. [2]
-- list item: Orders do not fully reach the bottom line Bernstein: revenue and margin "did not quite hold" what the orders promised; gross margin down 0.6 points to 40.6 %, Motion margin down to 19.1 %, Gamesa Electric loss-making. [6][7]
-- list item: Acquisition risk Rotork at a full price with closing only in H1 2027, a deal-contingent hedge already cost 115 million USD in Q3; the Japanese JV adds integration work. [1][2]
-- list item: Cycle and AI dependency Record margins tend to revert; Q4 margin guided to soften; the triple-digit data-centre growth is the first to fall if AI capital spending slows. [1]
-- list item: Currency drag Earnings in USD, share in CHF: the dollar is down to about 0.83 CHF; every cent lost cuts the CHF earnings and dividend capacity. [8]
 - list item: ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)
 - list item: Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027
 - list item: finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026
@@ -100,16 +81,12 @@ Change the generated page share_buy_sell_abb_js.html#low so that it shows what t
 - row: Key figures at the current price / Market capitalisation, cells: the sample shows "93.5 billion CHF |  | " and the generated page "131.8 CHF |  | "
 - row: Key figures at the current price / Net debt per share, cells: the sample shows "-0.44 CHF |  | " and the generated page "-0.4 CHF |  | "
 
-## Only in the generated page (17)
+## Only in the generated page (13)
 
-- lead
-- heading: 
-- heading:  (2)
-- heading: Inputs
-- heading: Details and sources
 - field: ABB EPS 2027 estimate
 - field: ABB guidance free cash flow
 - field: ABB share analyst consensus target price
+- verdict: Sell - under your assumptions the share trades {upside} % above its target
 - table: Result | Target price | Weight | vs. price
 - table: Sensitivity | Fair P/E 16 | Fair P/E 19 | Fair P/E 22 | Fair P/E 25 | Fair P/E 28 | EPS 2027 3.30 USD | EPS 2027 3.75 USD | EPS 2027 4.20 USD
 - button: Save
@@ -120,4 +97,6 @@ Change the generated page share_buy_sell_abb_js.html#low so that it shows what t
 - list item: ABB Q3 2026 press release
 - list item: bank reporting bank leu client xy
 
-## Different order (0)
+## Different order (1)
+
+- heading: the sample shows "heading: ... more", "heading: Arguments for buying (bull case)", "heading: ... more (2)", "heading: Arguments for selling (bear case)", "heading: ... more (3)", "heading: Your assumptions", "heading: Assumptions", "heading: Main results at the price of 28 October 2026", "heading: Sensitivity: weighted target price by fair P/E and earnings 2027", "heading: Formulas and sources", "heading: Sources" and the generated page "heading: ... more", "heading: Arguments for buying (bull case)", "heading: ... more (2)", "heading: Arguments for selling (bear case)", "heading: ... more (3)", "heading: Your assumptions", "heading: Assumptions", "heading: Main results at the price of 28 October 2026", "heading: Formulas and sources", "heading: Sensitivity: weighted target price by fair P/E and earnings 2027", "heading: Sources"

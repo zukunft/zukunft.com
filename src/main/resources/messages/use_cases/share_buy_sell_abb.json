@@ -633,6 +633,9 @@
       "name": "scale"
     },
     {
+      "name": "more"
+    },
+    {
       "name": "assumed"
     },
     {
@@ -1529,6 +1532,12 @@
       "to": "tag"
     },
     {
+      "name": "calculator more",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
       "name": "calculator argument",
       "from": "calculator (system)",
       "verb": "has a",
@@ -1585,10 +1594,10 @@
       "description": "ABB shares (SIX: ABBN): buy, sell or hold at 72.88 CHF?"
     },
     {
-      "name": "ABB share decision hint",
+      "name": "ABB share decision more",
       "from": "ABB share decision",
       "verb": "has a",
-      "to": "calculator hint",
+      "to": "calculator more",
       "description": "ABB Ltd of Zurich sells electrification and automation equipment, reports in US dollars and is quoted in Swiss francs; 1.81 billion shares are outstanding, the market value is about 130 billion CHF [1][9]. The Q3 2026 results of 20 October 2026 brought record orders of 12.1 billion USD and a record operational EBITA margin of 20.8 %, but the adjusted earnings per share missed the consensus by 13 % and the share fell from a 52-week high of 89.14 CHF to 72.88 CHF at the close of 28 October [1][2][9]. Nine analysts rate the share hold with targets from 57 to 88 CHF, on average 77 CHF [3]. Behind the figures lie three portfolio moves: the sale of Robotics to SoftBank for 5.375 billion USD closing in Q4 2026, the 5.5 billion USD offer for the British valve maker Rotork closing in the first half of 2027, and a 51 % stake in Mitsubishi Electric's low-voltage business [1][5][11][13]. Below are the arguments of the bulls and the bears with their numbers, then a calculator: it derives a target price from five valuation methods (earnings multiple, discounted cash flow, enterprise value multiple, dividend discount, analyst consensus), weights them as you say, compares the result with the price - and tells you whether that suggests buying, holding or selling under your assumptions. A model is not investment advice; the assumptions are the decision."
     },
     {
@@ -1603,6 +1612,13 @@
       "from": "ABB share decision",
       "verb": "has a",
       "to": "calculator input"
+    },
+    {
+      "name": "ABB share decision inputs label",
+      "from": "ABB share decision inputs",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "Your assumptions"
     },
     {
       "name": "ABB share decision assumptions",
@@ -2681,6 +2697,55 @@
       "to": "calculator verdict"
     },
     {
+      "name": "ABB share decision verdict result",
+      "from": "ABB share decision verdict",
+      "verb": "with",
+      "to": "upside",
+      "description": "the result the verdict compares with the threshold"
+    },
+    {
+      "name": "ABB share decision verdict threshold",
+      "from": "ABB share decision verdict",
+      "verb": "with",
+      "to": "margin of safety"
+    },
+    {
+      "name": "ABB share decision verdict threshold order",
+      "from": "ABB share decision verdict threshold",
+      "verb": "is follower of",
+      "to": "ABB share decision verdict result"
+    },
+    {
+      "name": "ABB share decision verdict sell",
+      "from": "ABB share decision verdict",
+      "verb": "has a",
+      "to": "sell verdict"
+    },
+    {
+      "name": "ABB share decision verdict buy",
+      "from": "ABB share decision verdict",
+      "verb": "has a",
+      "to": "buy verdict"
+    },
+    {
+      "name": "ABB share decision verdict buy order",
+      "from": "ABB share decision verdict buy",
+      "verb": "is follower of",
+      "to": "ABB share decision verdict sell"
+    },
+    {
+      "name": "ABB share decision verdict hold",
+      "from": "ABB share decision verdict",
+      "verb": "has a",
+      "to": "hold verdict"
+    },
+    {
+      "name": "ABB share decision verdict hold order",
+      "from": "ABB share decision verdict hold",
+      "verb": "is follower of",
+      "to": "ABB share decision verdict buy"
+    },
+    {
       "name": "ABB share decision verdict note",
       "from": "ABB share decision verdict",
       "verb": "has a",
@@ -3135,6 +3200,13 @@
       "to": "calculator detail table"
     },
     {
+      "name": "ABB share decision detail tables label",
+      "from": "ABB share decision detail tables",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "Formulas and sources"
+    },
+    {
       "name": "ABB share decision sensitivity",
       "from": "ABB share decision detail tables",
       "verb": "has a",
@@ -3266,18 +3338,11 @@
       "to": "calculator argument"
     },
     {
-      "name": "bull case label",
-      "from": "bull case",
+      "name": "ABB share decision arguments label",
+      "from": "ABB share decision arguments",
       "verb": "has a",
       "to": "calculator label",
-      "description": "Arguments for buying (bull case)"
-    },
-    {
-      "name": "bear case label",
-      "from": "bear case",
-      "verb": "has a",
-      "to": "calculator label",
-      "description": "Arguments for selling (bear case)"
+      "description": "Arguments for buying (bull case) | Arguments for selling (bear case)"
     },
     {
       "from": "order book argument",
@@ -3287,7 +3352,7 @@
     },
     {
       "name": "order book argument label",
-      "from": "order book argument",
+      "from": "order book argument supports bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Record order book"
@@ -3296,7 +3361,7 @@
       "name": "ABB share decision argument order book argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "order book argument"
+      "to": "order book argument supports bull case"
     },
     {
       "from": "profitability argument",
@@ -3306,7 +3371,7 @@
     },
     {
       "name": "profitability argument label",
-      "from": "profitability argument",
+      "from": "profitability argument supports bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Record profitability"
@@ -3315,13 +3380,13 @@
       "name": "ABB share decision argument profitability argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "profitability argument"
+      "to": "profitability argument supports bull case"
     },
     {
-      "name": "profitability argument supports bull case order",
-      "from": "profitability argument supports bull case",
+      "name": "ABB share decision argument profitability argument order",
+      "from": "ABB share decision argument profitability argument",
       "verb": "is follower of",
-      "to": "order book argument supports bull case"
+      "to": "ABB share decision argument order book argument"
     },
     {
       "from": "cash flow argument",
@@ -3331,7 +3396,7 @@
     },
     {
       "name": "cash flow argument label",
-      "from": "cash flow argument",
+      "from": "cash flow argument supports bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Cash machine with an unlevered balance sheet"
@@ -3340,13 +3405,13 @@
       "name": "ABB share decision argument cash flow argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "cash flow argument"
+      "to": "cash flow argument supports bull case"
     },
     {
-      "name": "cash flow argument supports bull case order",
-      "from": "cash flow argument supports bull case",
+      "name": "ABB share decision argument cash flow argument order",
+      "from": "ABB share decision argument cash flow argument",
       "verb": "is follower of",
-      "to": "profitability argument supports bull case"
+      "to": "ABB share decision argument profitability argument"
     },
     {
       "from": "portfolio argument",
@@ -3356,7 +3421,7 @@
     },
     {
       "name": "portfolio argument label",
-      "from": "portfolio argument",
+      "from": "portfolio argument supports bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Portfolio shifted to the higher-margin businesses"
@@ -3365,13 +3430,13 @@
       "name": "ABB share decision argument portfolio argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "portfolio argument"
+      "to": "portfolio argument supports bull case"
     },
     {
-      "name": "portfolio argument supports bull case order",
-      "from": "portfolio argument supports bull case",
+      "name": "ABB share decision argument portfolio argument order",
+      "from": "ABB share decision argument portfolio argument",
       "verb": "is follower of",
-      "to": "cash flow argument supports bull case"
+      "to": "ABB share decision argument cash flow argument"
     },
     {
       "from": "correction argument",
@@ -3381,7 +3446,7 @@
     },
     {
       "name": "correction argument label",
-      "from": "correction argument",
+      "from": "correction argument supports bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "The price has already corrected"
@@ -3390,13 +3455,13 @@
       "name": "ABB share decision argument correction argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "correction argument"
+      "to": "correction argument supports bull case"
     },
     {
-      "name": "correction argument supports bull case order",
-      "from": "correction argument supports bull case",
+      "name": "ABB share decision argument correction argument order",
+      "from": "ABB share decision argument correction argument",
       "verb": "is follower of",
-      "to": "portfolio argument supports bull case"
+      "to": "ABB share decision argument portfolio argument"
     },
     {
       "from": "dividend argument",
@@ -3406,7 +3471,7 @@
     },
     {
       "name": "dividend argument label",
-      "from": "dividend argument",
+      "from": "dividend argument supports bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Rising dividend"
@@ -3415,23 +3480,23 @@
       "name": "ABB share decision argument dividend argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "dividend argument"
+      "to": "dividend argument supports bull case"
     },
     {
-      "name": "dividend argument supports bull case order",
-      "from": "dividend argument supports bull case",
+      "name": "ABB share decision argument dividend argument order",
+      "from": "ABB share decision argument dividend argument",
       "verb": "is follower of",
-      "to": "correction argument supports bull case"
+      "to": "ABB share decision argument correction argument"
     },
     {
       "from": "valuation argument",
-      "verb": "supports",
-      "to": "bear case",
+      "verb": "limits",
+      "to": "bull case",
       "description": "Trailing P/E about 32, 23 on the 2027 estimate, EV/EBITA about 19; nine analysts, nine hold ratings, average target 77 CHF only 6 % above the price, Jefferies at 57 CHF. [3][9][10]"
     },
     {
       "name": "valuation argument label",
-      "from": "valuation argument",
+      "from": "valuation argument limits bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Priced for perfection"
@@ -3440,17 +3505,17 @@
       "name": "ABB share decision argument valuation argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "valuation argument"
+      "to": "valuation argument limits bull case"
     },
     {
       "from": "earnings miss argument",
-      "verb": "supports",
-      "to": "bear case",
+      "verb": "limits",
+      "to": "bull case",
       "description": "Adjusted EPS 0.69 USD against 0.79 USD expected, 13 % short; reported EPS 0.65 USD, down 2 %; revenue slightly below consensus; the share lost 5 % on the day. [2]"
     },
     {
       "name": "earnings miss argument label",
-      "from": "earnings miss argument",
+      "from": "earnings miss argument limits bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Earnings miss"
@@ -3459,23 +3524,23 @@
       "name": "ABB share decision argument earnings miss argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "earnings miss argument"
+      "to": "earnings miss argument limits bull case"
     },
     {
-      "name": "earnings miss argument supports bear case order",
-      "from": "earnings miss argument supports bear case",
+      "name": "ABB share decision argument earnings miss argument order",
+      "from": "ABB share decision argument earnings miss argument",
       "verb": "is follower of",
-      "to": "valuation argument supports bear case"
+      "to": "ABB share decision argument valuation argument"
     },
     {
       "from": "conversion argument",
-      "verb": "supports",
-      "to": "bear case",
+      "verb": "limits",
+      "to": "bull case",
       "description": "Bernstein: revenue and margin \"did not quite hold\" what the orders promised; gross margin down 0.6 points to 40.6 %, Motion margin down to 19.1 %, Gamesa Electric loss-making. [6][7]"
     },
     {
       "name": "conversion argument label",
-      "from": "conversion argument",
+      "from": "conversion argument limits bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Orders do not fully reach the bottom line"
@@ -3484,23 +3549,23 @@
       "name": "ABB share decision argument conversion argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "conversion argument"
+      "to": "conversion argument limits bull case"
     },
     {
-      "name": "conversion argument supports bear case order",
-      "from": "conversion argument supports bear case",
+      "name": "ABB share decision argument conversion argument order",
+      "from": "ABB share decision argument conversion argument",
       "verb": "is follower of",
-      "to": "earnings miss argument supports bear case"
+      "to": "ABB share decision argument earnings miss argument"
     },
     {
       "from": "acquisition argument",
-      "verb": "supports",
-      "to": "bear case",
+      "verb": "limits",
+      "to": "bull case",
       "description": "Rotork at a full price with closing only in H1 2027, a deal-contingent hedge already cost 115 million USD in Q3; the Japanese JV adds integration work. [1][2]"
     },
     {
       "name": "acquisition argument label",
-      "from": "acquisition argument",
+      "from": "acquisition argument limits bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Acquisition risk"
@@ -3509,23 +3574,23 @@
       "name": "ABB share decision argument acquisition argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "acquisition argument"
+      "to": "acquisition argument limits bull case"
     },
     {
-      "name": "acquisition argument supports bear case order",
-      "from": "acquisition argument supports bear case",
+      "name": "ABB share decision argument acquisition argument order",
+      "from": "ABB share decision argument acquisition argument",
       "verb": "is follower of",
-      "to": "conversion argument supports bear case"
+      "to": "ABB share decision argument conversion argument"
     },
     {
       "from": "cycle argument",
-      "verb": "supports",
-      "to": "bear case",
+      "verb": "limits",
+      "to": "bull case",
       "description": "Record margins tend to revert; Q4 margin guided to soften; the triple-digit data-centre growth is the first to fall if AI capital spending slows. [1]"
     },
     {
       "name": "cycle argument label",
-      "from": "cycle argument",
+      "from": "cycle argument limits bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Cycle and AI dependency"
@@ -3534,23 +3599,23 @@
       "name": "ABB share decision argument cycle argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "cycle argument"
+      "to": "cycle argument limits bull case"
     },
     {
-      "name": "cycle argument supports bear case order",
-      "from": "cycle argument supports bear case",
+      "name": "ABB share decision argument cycle argument order",
+      "from": "ABB share decision argument cycle argument",
       "verb": "is follower of",
-      "to": "acquisition argument supports bear case"
+      "to": "ABB share decision argument acquisition argument"
     },
     {
       "from": "currency argument",
-      "verb": "supports",
-      "to": "bear case",
+      "verb": "limits",
+      "to": "bull case",
       "description": "Earnings in USD, share in CHF: the dollar is down to about 0.83 CHF; every cent lost cuts the CHF earnings and dividend capacity. [8]"
     },
     {
       "name": "currency argument label",
-      "from": "currency argument",
+      "from": "currency argument limits bull case",
       "verb": "has a",
       "to": "calculator label",
       "description": "Currency drag"
@@ -3559,13 +3624,13 @@
       "name": "ABB share decision argument currency argument",
       "from": "ABB share decision arguments",
       "verb": "has a",
-      "to": "currency argument"
+      "to": "currency argument limits bull case"
     },
     {
-      "name": "currency argument supports bear case order",
-      "from": "currency argument supports bear case",
+      "name": "ABB share decision argument currency argument order",
+      "from": "ABB share decision argument currency argument",
       "verb": "is follower of",
-      "to": "cycle argument supports bear case"
+      "to": "ABB share decision argument cycle argument"
     },
     {
       "name": "duration unit",

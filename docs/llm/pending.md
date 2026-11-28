@@ -14,8 +14,8 @@ The review of the uncommitted changes of #247 (no re-pin, no import file changes
    triple test of the export; also compare the triples of the two conversions
 4. `phrase_data::keyword_ids`: the docblock line "@return array the phrase ids of ... and of csv context by their
    code id e.g." is about 128 chars, longer than the other lines of the file
-5. "the description of a pinned view" below: it is planned "before the re-pin run of change 1 of 'range of FX
-   rates'", which has run; move it to the next task with a re-pin
+5. "the description of a pinned view": done together with the re-pin of the ABB share page structure
+   (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md`), waiting for the re-pin run
 
 ## Calculator editor
 
@@ -87,22 +87,9 @@ each with a run before the next:
 
 #### the description of a pinned view
 
-Before the re-pin run of change 1 of "range of FX rates" above, because it needs a re-pin anyway: the key
-`description` of the pinned view "problems" in `src/main/resources/config.yaml` (zukunft.com > system configuration
-> system > view > startup > pinned views), with the text that the developer had added on 2026-11-28 and taken back
-to avoid a re-pin of its own: "this is a priority list of the biggest global issues to solve. You can adjust the
-underlying assumptions if you think, this list is not correct by digging into the calculations and change the
-numbers. At the moment you first need to login so that your assumption can be saved without direct influencing the
-list for other users. if you think, the list is fine, the suggestion is to help solving the issues with the suggested
-solutions."
-- `words::DESCRIPTION` = 'description' in `src/main/php/shared/const/words.php`, because the coding rule test
-  `config_yaml_word_triple_tests` needs a const for every key of `config.yaml`
-- the re-pin: the config import makes the key the word "description" before `csv_keywords.json` declares it, so every
-  later word id moves by one and the config has one text value more (`test/reset_db.php`, `test/test_re_pin.php`, a
-  run with `files::AUTO_UPDATE_TEST_FILES` for the list files and the snapshots with an id)
-- check first that a text value takes a text of about 450 characters (the column of the text values)
-- not yet shown: the start page uses only the url, the view name, the name and the tooltip of a pinned view
-  (`html_base::start_page`); showing the description is a task of its own
+Done on 2026-11-28 with the re-pin of the ABB share page structure: the key `description` of the pinned view
+"problems" in `config.yaml` and `words::DESCRIPTION`. Open, a task of its own: the start page uses only the url, the
+view name, the name and the tooltip of a pinned view (`html_base::start_page`), so the description is not shown yet.
 
 #### step 9: calculate the split again in the browser (18)
 
