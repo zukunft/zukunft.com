@@ -1101,15 +1101,10 @@ HZ-Go-1j-14-0o-,1,,the centre divided by 2.5 for the 80 percent probability rang
 /I2-/Gm-1a+6R+8s+9t+,1,,including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork
 /I3-1a+6R+9u+JW+,1,,about 102 billion JPY in fiscal 2025
 /I4-1e+1t+8s+9t+,1,,the leverage the CFO named at the end of Q3
-/I7-/Ho-1e+4N+aB+,1,,the fair P/E of this row of the grid
-/I8-/Ho-1e+4N+aB+,1,,the fair P/E of this row of the grid
-/I9-/Ho-1e+4N+aB+,1,,the fair P/E of this row of the grid
 ia-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the payment system
 ia-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because the dividend is small next to the concentration"
-/IA-/Ho-1e+4N+aB+,1,,the fair P/E of this row of the grid
 ib-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the agencies and the cases
 ib-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the largest fortunes come from monopoly rents; a model for OECD countries finds that market power raises the wealth of the richest 10 percent and lowers the income of the poorest 20 percent (Ennis et al. 2019)"
-/IB-/Ho-1e+4N+aB+,1,,the fair P/E of this row of the grid
 ic-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the legal work
 ic-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because patents are one rent among several"
 /IC-/Ho-1b+4N+,1,,the weight of the analyst consensus in the weighted target price
@@ -1159,26 +1154,8 @@ ij-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of public
 ij-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because it protects the other measures from being undone; in 1779 US policy issues the economic elites and the business groups had a strong influence on the decisions, the average citizens almost none (Gilens and Page 2014)"
 ik-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of independent agencies and courts in many countries
 ik-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because corruption is one channel of concentration; across countries more corruption goes together with clearly more income inequality, a rise of one standard deviation raises the Gini by about 11 points (Gupta et al. 2002)"
-/Ik-/Ho-4N+6R+aB+,1,,the EPS 2027 of this column of the grid
-/Ik-/I7-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 43.82 CHF times 0.3 plus the other four targets of the page times their weights; upside -18 %
-/Ik-/I8-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 52.04 CHF times 0.3 plus the other four targets of the page times their weights; upside -15 %
-/Ik-/I9-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 60.26 CHF times 0.3 plus the other four targets of the page times their weights; upside -12 %
-/Ik-/IA-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 68.47 CHF times 0.3 plus the other four targets of the page times their weights; upside -8 %
-/Ik-/IB-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 76.69 CHF times 0.3 plus the other four targets of the page times their weights; upside -5 %
 iL-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of valuation and collection
 iL-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a bigger share, because inherited wealth is the most durable form of concentration; the OECD finds that inheritance taxes can be an important tool against wealth inequality, but today 24 OECD countries levy them and raise very little (OECD 2021)"
-/Il-/Ho-4N+6R+aB+,1,,the EPS 2027 of this column of the grid
-/Il-/I7-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 49.80 CHF times 0.3 plus the other four targets of the page times their weights; upside -16 %
-/Il-/I8-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 59.14 CHF times 0.3 plus the other four targets of the page times their weights; upside -12 %
-/Il-/I9-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 68.47 CHF times 0.3 plus the other four targets of the page times their weights; upside -8 %
-/Il-/IA-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 77.81 CHF times 0.3 plus the other four targets of the page times their weights; upside -4 %
-/Il-/IB-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 87.15 CHF times 0.3 plus the other four targets of the page times their weights; upside -1 %
-/Im-/Ho-4N+6R+aB+,1,,the EPS 2027 of this column of the grid
-/Im-/I7-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 55.78 CHF times 0.3 plus the other four targets of the page times their weights; upside -13 %
-/Im-/I8-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 66.23 CHF times 0.3 plus the other four targets of the page times their weights; upside -9 %
-/Im-/I9-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 76.69 CHF times 0.3 plus the other four targets of the page times their weights; upside -5 %
-/Im-/IA-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 87.15 CHF times 0.3 plus the other four targets of the page times their weights; upside -1 %
-/Im-/IB-/Hz-/Ho-4d+6f+aB+,1,,the earnings multiple target of the cell 97.61 CHF times 0.3 plus the other four targets of the page times their weights; upside +4 %
 in-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the negotiations and the joint administration
 in-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the untaxed capital abroad is a main driver of concentration; households hold about 12 trillion USD offshore, about 12 percent of the world GDP, and billionaires pay an effective tax of only 0 to 0.5 percent of their wealth (EU Tax Observatory 2023)"
 IO-14-1e+4N+,1,,"the person years needed to set up a solution per trillion EUR of annual damage, because a bigger problem needs a bigger first step; tuned so that the calculated effort matches the number that the start page has used until now"
@@ -1265,6 +1242,14 @@ iz-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution
 j0-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the collection system
 j0-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because it reduces the return of trading but not the ownership"
 j.-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the rule change and the enforcement
+/J1-/I7-1e+4N+,1,,the fair P/E of this row of the grid
+/J1-/I8-1e+4N+,1,,the fair P/E of this row of the grid
+/J1-/I9-1e+4N+,1,,the fair P/E of this row of the grid
+/J1-/IA-1e+4N+,1,,the fair P/E of this row of the grid
+/J1-/IB-1e+4N+,1,,the fair P/E of this row of the grid
+/J1-/Ik-4N+6R+,1,,the EPS 2027 of this column of the grid
+/J1-/Il-4N+6R+,1,,the EPS 2027 of this column of the grid
+/J1-/Im-4N+6R+,1,,the EPS 2027 of this column of the grid
 J6-F9-0n-1b+3q+,1,,the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service
 j7-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the valuation and collection
 j7-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: the biggest share, because it caps the concentration itself instead of slowing it"

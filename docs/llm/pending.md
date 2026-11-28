@@ -15,7 +15,8 @@ The review of the uncommitted changes of #247 (no re-pin, no import file changes
 4. `phrase_data::keyword_ids`: the docblock line "@return array the phrase ids of ... and of csv context by their
    code id e.g." is about 128 chars, longer than the other lines of the file
 5. "the description of a pinned view": done together with the re-pin of the ABB share page structure
-   (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md`), waiting for the re-pin run
+   (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md`), whose re-pin run has moved the word ids by one
+   (`words::VERBS_ID` 907 to 908)
 
 ## Calculator editor
 

@@ -636,6 +636,9 @@
       "name": "more"
     },
     {
+      "name": "cell"
+    },
+    {
       "name": "assumed"
     },
     {
@@ -1562,6 +1565,18 @@
       "to": "scale"
     },
     {
+      "name": "calculator cell",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "cell"
+    },
+    {
+      "name": "calculator sensitivity",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sensitivity"
+    },
+    {
       "name": "buy verdict",
       "from": "calculator verdict",
       "verb": "can be",
@@ -1598,7 +1613,7 @@
       "from": "ABB share decision",
       "verb": "has a",
       "to": "calculator more",
-      "description": "ABB Ltd of Zurich sells electrification and automation equipment, reports in US dollars and is quoted in Swiss francs; 1.81 billion shares are outstanding, the market value is about 130 billion CHF [1][9]. The Q3 2026 results of 20 October 2026 brought record orders of 12.1 billion USD and a record operational EBITA margin of 20.8 %, but the adjusted earnings per share missed the consensus by 13 % and the share fell from a 52-week high of 89.14 CHF to 72.88 CHF at the close of 28 October [1][2][9]. Nine analysts rate the share hold with targets from 57 to 88 CHF, on average 77 CHF [3]. Behind the figures lie three portfolio moves: the sale of Robotics to SoftBank for 5.375 billion USD closing in Q4 2026, the 5.5 billion USD offer for the British valve maker Rotork closing in the first half of 2027, and a 51 % stake in Mitsubishi Electric's low-voltage business [1][5][11][13]. Below are the arguments of the bulls and the bears with their numbers, then a calculator: it derives a target price from five valuation methods (earnings multiple, discounted cash flow, enterprise value multiple, dividend discount, analyst consensus), weights them as you say, compares the result with the price - and tells you whether that suggests buying, holding or selling under your assumptions. A model is not investment advice; the assumptions are the decision."
+      "description": "ABB Ltd of Zurich sells electrification and automation equipment, reports in US dollars and is quoted in Swiss francs; 1.81 billion shares are outstanding, the market value is about 130 billion CHF {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}. The Q3 2026 results of 20 October 2026 brought record orders of 12.1 billion USD and a record operational EBITA margin of 20.8 %, but the adjusted earnings per share missed the consensus by 13 % and the share fell from a 52-week high of 89.14 CHF to 72.88 CHF at the close of 28 October {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}{source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}. Nine analysts rate the share hold with targets from 57 to 88 CHF, on average 77 CHF {source:finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026}. Behind the figures lie three portfolio moves: the sale of Robotics to SoftBank for 5.375 billion USD closing in Q4 2026, the 5.5 billion USD offer for the British valve maker Rotork closing in the first half of 2027, and a 51 % stake in Mitsubishi Electric's low-voltage business {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD}{source:Börse Express, July 2026: Rotork takeover for 5.5 billion USD, 503 pence per share}{source:ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook}. Below are the arguments of the bulls and the bears with their numbers, then a calculator: it derives a target price from five valuation methods (earnings multiple, discounted cash flow, enterprise value multiple, dividend discount, analyst consensus), weights them as you say, compares the result with the price - and tells you whether that suggests buying, holding or selling under your assumptions. A model is not investment advice; the assumptions are the decision."
     },
     {
       "name": "ABB share decision model limits",
@@ -1644,7 +1659,7 @@
       "from": "ABB share decision input price",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Close on SIX of 28 October 2026; 52-week range 53.78 to 89.14 CHF [9]"
+      "description": "Close on SIX of 28 October 2026; 52-week range 53.78 to 89.14 CHF {source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}"
     },
     {
       "name": "ABB share decision input price tag",
@@ -1671,7 +1686,7 @@
       "from": "ABB share decision input EPS 2027 estimate",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Consensus 3.75 USD for 2027 and 3.35 USD for 2026 [9]; 2025 reported 2.59 USD [4]"
+      "description": "Consensus 3.75 USD for 2027 and 3.35 USD for 2026 {source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}; 2025 reported 2.59 USD {source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "ABB share decision input EPS 2027 estimate tag",
@@ -1704,7 +1719,7 @@
       "from": "ABB share decision input fair P/E",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "What a quality industrial with 10 % earnings growth deserves on next year's earnings; the share trades at 27.6 times 2025 and 23 times 2027 [9]"
+      "description": "What a quality industrial with 10 % earnings growth deserves on next year's earnings; the share trades at 27.6 times 2025 and 23 times 2027 {source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}"
     },
     {
       "name": "ABB share decision input fair P/E tag",
@@ -1737,7 +1752,7 @@
       "from": "ABB share decision input free cash flow",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "3.7 billion USD over nine months, \"near 5 billion\" for the year according to the CFO; 4.6 billion in 2025 [1][2][4]"
+      "description": "3.7 billion USD over nine months, \"near 5 billion\" for the year according to the CFO; 4.6 billion in 2025 {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}{source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "ABB share decision input free cash flow tag",
@@ -1770,7 +1785,7 @@
       "from": "ABB share decision input free cash flow growth",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Revenue guidance 2026 \"low teens\", backlog up 35 %; the EPS consensus implies 12 % from 2026 to 2027 [1][9]"
+      "description": "Revenue guidance 2026 \"low teens\", backlog up 35 %; the EPS consensus implies 12 % from 2026 to 2027 {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}"
     },
     {
       "name": "ABB share decision input free cash flow growth tag",
@@ -1803,7 +1818,7 @@
       "from": "ABB share decision input required return",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Cost of equity of a large Swiss industrial with a beta of about 1: risk-free rate plus 5 to 6 % equity premium [10]"
+      "description": "Cost of equity of a large Swiss industrial with a beta of about 1: risk-free rate plus 5 to 6 % equity premium {source:Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF}"
     },
     {
       "name": "ABB share decision input required return tag",
@@ -1836,7 +1851,7 @@
       "from": "ABB share decision input fair EV/EBITA",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "ABB paid 11 times EBITDA for the Mitsubishi Electric business; the share trades at about 19 times its own 2026 EBITA [13]"
+      "description": "ABB paid 11 times EBITDA for the Mitsubishi Electric business; the share trades at about 19 times its own 2026 EBITA {source:ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook}"
     },
     {
       "name": "ABB share decision input fair EV/EBITA tag",
@@ -1869,7 +1884,7 @@
       "from": "ABB share decision input analyst consensus",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Average of nine targets, median 80: UBS 88, RBC 82, Berenberg, Bernstein, JP Morgan 80, Deutsche Bank, Barclays 76, Goldman 74, Jefferies 57 [3]"
+      "description": "Average of nine targets, median 80: UBS 88, RBC 82, Berenberg, Bernstein, JP Morgan 80, Deutsche Bank, Barclays 76, Goldman 74, Jefferies 57 {source:finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026}"
     },
     {
       "name": "ABB share decision input analyst consensus tag",
@@ -1935,7 +1950,7 @@
       "from": "ABB share decision assumption EPS 2026 estimate",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Consensus [9]; nine months reported 2.06 USD; only used for the earnings growth of the PEG ratio"
+      "description": "Consensus {source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}; nine months reported 2.06 USD; only used for the earnings growth of the PEG ratio"
     },
     {
       "name": "ABB share decision assumption EPS 2026 estimate tag",
@@ -1962,7 +1977,7 @@
       "from": "ABB share decision assumption trailing EPS",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Basic EPS: 2.59 for 2025 minus 1.89 for nine months 2025 plus 2.06 for nine months 2026 [1][4]"
+      "description": "Basic EPS: 2.59 for 2025 minus 1.89 for nine months 2025 plus 2.06 for nine months 2026 {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "ABB share decision assumption trailing EPS tag",
@@ -1995,7 +2010,7 @@
       "from": "ABB share decision assumption dividend",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Paid for 2025, after 0.90 CHF for 2024 [4]"
+      "description": "Paid for 2025, after 0.90 CHF for 2024 {source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "ABB share decision assumption dividend tag",
@@ -2120,7 +2135,7 @@
       "from": "ABB share decision assumption operational EBITA",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025 [1][4]"
+      "description": "6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025 {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "ABB share decision assumption operational EBITA tag",
@@ -2153,7 +2168,7 @@
       "from": "ABB share decision assumption net debt",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "30 September 2026, excluding net pension assets of 0.6 billion; Robotics brings in 5.4 billion in Q4, Rotork takes 5.5 billion out in 2027 [1]"
+      "description": "30 September 2026, excluding net pension assets of 0.6 billion; Robotics brings in 5.4 billion in Q4, Rotork takes 5.5 billion out in 2027 {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}"
     },
     {
       "name": "ABB share decision assumption net debt tag",
@@ -2186,7 +2201,7 @@
       "from": "ABB share decision assumption shares outstanding",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "1'808 million at 30 September 2026 after 5.7 million bought back in Q3 [1]"
+      "description": "1'808 million at 30 September 2026 after 5.7 million bought back in Q3 {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}"
     },
     {
       "name": "ABB share decision assumption shares outstanding tag",
@@ -2219,7 +2234,7 @@
       "from": "ABB share decision assumption exchange rate",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "0.827 on 15 October 2026 [8]; converts the USD earnings, cash flow and EBITA into the CHF of the share"
+      "description": "0.827 on 15 October 2026 {source:Trading Economics: USD/CHF 0.827 on 15 October 2026}; converts the USD earnings, cash flow and EBITA into the CHF of the share"
     },
     {
       "name": "ABB share decision assumption exchange rate tag",
@@ -2821,10 +2836,24 @@
       "to": "target price"
     },
     {
+      "name": "ABB share decision column target price label",
+      "from": "ABB share decision column target price",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "target price"
+    },
+    {
       "name": "ABB share decision column weight",
       "from": "ABB share decision result columns",
       "verb": "has a",
       "to": "weight"
+    },
+    {
+      "name": "ABB share decision column weight label",
+      "from": "ABB share decision column weight",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "weight"
     },
     {
       "name": "ABB share decision column weight order",
@@ -3208,9 +3237,9 @@
     },
     {
       "name": "ABB share decision sensitivity",
-      "from": "ABB share decision detail tables",
+      "from": "ABB share decision",
       "verb": "has a",
-      "to": "sensitivity"
+      "to": "calculator sensitivity"
     },
     {
       "name": "ABB share decision sensitivity label",
@@ -3227,16 +3256,55 @@
       "description": "Each cell: the weighted target price in CHF and, in brackets, the upside against the current price in percent with all other assumptions as set on the left (green: buy, red: sell, grey: hold within the margin of safety); only the earnings multiple and the PEG change along the grid, the other methods stay as set"
     },
     {
-      "name": "ABB share decision sensitivity row 16",
+      "name": "ABB share decision sensitivity rows",
       "from": "ABB share decision sensitivity",
+      "verb": "has a",
+      "to": "fair P/E"
+    },
+    {
+      "name": "ABB share decision sensitivity rows label",
+      "from": "ABB share decision sensitivity rows",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "Fair P/E"
+    },
+    {
+      "name": "ABB share decision sensitivity columns",
+      "from": "ABB share decision sensitivity",
+      "verb": "has a",
+      "to": "EPS 2027 estimate"
+    },
+    {
+      "name": "ABB share decision sensitivity columns order",
+      "from": "ABB share decision sensitivity columns",
+      "verb": "is follower of",
+      "to": "ABB share decision sensitivity rows"
+    },
+    {
+      "name": "ABB share decision sensitivity row 16",
+      "from": "ABB share decision sensitivity rows",
       "verb": "has a",
       "to": "fair P/E 16"
     },
     {
+      "name": "ABB share decision sensitivity row 16 label",
+      "from": "ABB share decision sensitivity row 16",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "16 x"
+    },
+    {
       "name": "ABB share decision sensitivity row 19",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity rows",
       "verb": "has a",
       "to": "fair P/E 19"
+    },
+    {
+      "name": "ABB share decision sensitivity row 19 label",
+      "from": "ABB share decision sensitivity row 19",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "19 x"
     },
     {
       "name": "ABB share decision sensitivity row 19 order",
@@ -3246,9 +3314,16 @@
     },
     {
       "name": "ABB share decision sensitivity row 22",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity rows",
       "verb": "has a",
       "to": "fair P/E 22"
+    },
+    {
+      "name": "ABB share decision sensitivity row 22 label",
+      "from": "ABB share decision sensitivity row 22",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "22 x"
     },
     {
       "name": "ABB share decision sensitivity row 22 order",
@@ -3258,9 +3333,16 @@
     },
     {
       "name": "ABB share decision sensitivity row 25",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity rows",
       "verb": "has a",
       "to": "fair P/E 25"
+    },
+    {
+      "name": "ABB share decision sensitivity row 25 label",
+      "from": "ABB share decision sensitivity row 25",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "25 x"
     },
     {
       "name": "ABB share decision sensitivity row 25 order",
@@ -3270,9 +3352,16 @@
     },
     {
       "name": "ABB share decision sensitivity row 28",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity rows",
       "verb": "has a",
       "to": "fair P/E 28"
+    },
+    {
+      "name": "ABB share decision sensitivity row 28 label",
+      "from": "ABB share decision sensitivity row 28",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "28 x"
     },
     {
       "name": "ABB share decision sensitivity row 28 order",
@@ -3282,7 +3371,7 @@
     },
     {
       "name": "ABB share decision sensitivity column low",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity columns",
       "verb": "has a",
       "to": "EPS 2027 estimate low"
     },
@@ -3295,7 +3384,7 @@
     },
     {
       "name": "ABB share decision sensitivity column mid",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity columns",
       "verb": "has a",
       "to": "EPS 2027 estimate mid"
     },
@@ -3314,7 +3403,7 @@
     },
     {
       "name": "ABB share decision sensitivity column high",
-      "from": "ABB share decision sensitivity",
+      "from": "ABB share decision sensitivity columns",
       "verb": "has a",
       "to": "EPS 2027 estimate high"
     },
@@ -3330,6 +3419,30 @@
       "from": "ABB share decision sensitivity column high",
       "verb": "is follower of",
       "to": "ABB share decision sensitivity column mid"
+    },
+    {
+      "name": "ABB share decision sensitivity cells",
+      "from": "ABB share decision sensitivity",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "ABB share decision sensitivity cell weighted target price",
+      "from": "ABB share decision sensitivity cells",
+      "verb": "has a",
+      "to": "weighted target price"
+    },
+    {
+      "name": "ABB share decision sensitivity cell upside",
+      "from": "ABB share decision sensitivity cells",
+      "verb": "has a",
+      "to": "upside"
+    },
+    {
+      "name": "ABB share decision sensitivity cell upside order",
+      "from": "ABB share decision sensitivity cell upside",
+      "verb": "is follower of",
+      "to": "ABB share decision sensitivity cell weighted target price"
     },
     {
       "name": "ABB share decision arguments",
@@ -3348,7 +3461,7 @@
       "from": "order book argument",
       "verb": "supports",
       "to": "bull case",
-      "description": "Q3 orders 12.1 billion USD, up 40 %, book-to-bill 1.24, backlog 32.3 billion USD, up 35 %; data-centre orders grew by a triple-digit percentage. The revenue of 2027 is largely in the books before it is sold. [1]"
+      "description": "Q3 orders 12.1 billion USD, up 40 %, book-to-bill 1.24, backlog 32.3 billion USD, up 35 %; data-centre orders grew by a triple-digit percentage. The revenue of 2027 is largely in the books before it is sold. {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}"
     },
     {
       "name": "order book argument label",
@@ -3367,7 +3480,7 @@
       "from": "profitability argument",
       "verb": "supports",
       "to": "bull case",
-      "description": "Operational EBITA margin 20.8 % in Q3 and 21.4 % over nine months, guidance for 2026 of at least 270 basis points above 2025; return on capital employed 29.9 %, return on equity 33 %. [1][2]"
+      "description": "Operational EBITA margin 20.8 % in Q3 and 21.4 % over nine months, guidance for 2026 of at least 270 basis points above 2025; return on capital employed 29.9 %, return on equity 33 %. {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}"
     },
     {
       "name": "profitability argument label",
@@ -3392,7 +3505,7 @@
       "from": "cash flow argument",
       "verb": "supports",
       "to": "bull case",
-      "description": "Free cash flow 3.7 billion USD over nine months and about 5 billion USD for the year; net debt only 1.3 billion USD, 0.2 times EBITA; a 2 billion USD buyback runs until January 2027 and the CFO sees 13 to 14 billion USD of debt capacity. [1][2][4]"
+      "description": "Free cash flow 3.7 billion USD over nine months and about 5 billion USD for the year; net debt only 1.3 billion USD, 0.2 times EBITA; a 2 billion USD buyback runs until January 2027 and the CFO sees 13 to 14 billion USD of debt capacity. {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}{source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "cash flow argument label",
@@ -3417,7 +3530,7 @@
       "from": "portfolio argument",
       "verb": "supports",
       "to": "bull case",
-      "description": "Robotics (12 % margin) sold for 5.375 billion USD with a 2.4 billion USD gain in Q4; Rotork (flow control) bought for 5.5 billion USD; Mitsubishi Electric low-voltage JV at 11 times EBITDA with a 20 % margin target. [1][5][11][13]"
+      "description": "Robotics (12 % margin) sold for 5.375 billion USD with a 2.4 billion USD gain in Q4; Rotork (flow control) bought for 5.5 billion USD; Mitsubishi Electric low-voltage JV at 11 times EBITDA with a 20 % margin target. {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD}{source:Börse Express, July 2026: Rotork takeover for 5.5 billion USD, 503 pence per share}{source:ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook}"
     },
     {
       "name": "portfolio argument label",
@@ -3442,7 +3555,7 @@
       "from": "correction argument",
       "verb": "supports",
       "to": "bull case",
-      "description": "18 % below the 52-week high of 89.14 CHF and more than 10 % down over the past month; a discounted cash flow model on Simply Wall St sees the share 14 % undervalued, Yahoo's one-year target estimate is 83.5 CHF. [6][10]"
+      "description": "18 % below the 52-week high of 89.14 CHF and more than 10 % down over the past month; a discounted cash flow model on Simply Wall St sees the share 14 % undervalued, Yahoo's one-year target estimate is 83.5 CHF. {source:Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin}{source:Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF}"
     },
     {
       "name": "correction argument label",
@@ -3467,7 +3580,7 @@
       "from": "dividend argument",
       "verb": "supports",
       "to": "bull case",
-      "description": "0.94 CHF for 2025 after 0.90 CHF, raised every year; 1.3 % yield plus the buyback, and the proceeds of Robotics still to be deployed. [4]"
+      "description": "0.94 CHF for 2025 after 0.90 CHF, raised every year; 1.3 % yield plus the buyback, and the proceeds of Robotics still to be deployed. {source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}"
     },
     {
       "name": "dividend argument label",
@@ -3492,7 +3605,7 @@
       "from": "valuation argument",
       "verb": "limits",
       "to": "bull case",
-      "description": "Trailing P/E about 32, 23 on the 2027 estimate, EV/EBITA about 19; nine analysts, nine hold ratings, average target 77 CHF only 6 % above the price, Jefferies at 57 CHF. [3][9][10]"
+      "description": "Trailing P/E about 32, 23 on the 2027 estimate, EV/EBITA about 19; nine analysts, nine hold ratings, average target 77 CHF only 6 % above the price, Jefferies at 57 CHF. {source:finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026}{source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}{source:Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF}"
     },
     {
       "name": "valuation argument label",
@@ -3511,7 +3624,7 @@
       "from": "earnings miss argument",
       "verb": "limits",
       "to": "bull case",
-      "description": "Adjusted EPS 0.69 USD against 0.79 USD expected, 13 % short; reported EPS 0.65 USD, down 2 %; revenue slightly below consensus; the share lost 5 % on the day. [2]"
+      "description": "Adjusted EPS 0.69 USD against 0.79 USD expected, 13 % short; reported EPS 0.65 USD, down 2 %; revenue slightly below consensus; the share lost 5 % on the day. {source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}"
     },
     {
       "name": "earnings miss argument label",
@@ -3536,7 +3649,7 @@
       "from": "conversion argument",
       "verb": "limits",
       "to": "bull case",
-      "description": "Bernstein: revenue and margin \"did not quite hold\" what the orders promised; gross margin down 0.6 points to 40.6 %, Motion margin down to 19.1 %, Gamesa Electric loss-making. [6][7]"
+      "description": "Bernstein: revenue and margin \"did not quite hold\" what the orders promised; gross margin down 0.6 points to 40.6 %, Motion margin down to 19.1 %, Gamesa Electric loss-making. {source:Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin}{source:dpa-AFX, 21 October 2026: Bernstein Research keeps Market-Perform, target 80 CHF}"
     },
     {
       "name": "conversion argument label",
@@ -3561,7 +3674,7 @@
       "from": "acquisition argument",
       "verb": "limits",
       "to": "bull case",
-      "description": "Rotork at a full price with closing only in H1 2027, a deal-contingent hedge already cost 115 million USD in Q3; the Japanese JV adds integration work. [1][2]"
+      "description": "Rotork at a full price with closing only in H1 2027, a deal-contingent hedge already cost 115 million USD in Q3; the Japanese JV adds integration work. {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}"
     },
     {
       "name": "acquisition argument label",
@@ -3586,7 +3699,7 @@
       "from": "cycle argument",
       "verb": "limits",
       "to": "bull case",
-      "description": "Record margins tend to revert; Q4 margin guided to soften; the triple-digit data-centre growth is the first to fall if AI capital spending slows. [1]"
+      "description": "Record margins tend to revert; Q4 margin guided to soften; the triple-digit data-centre growth is the first to fall if AI capital spending slows. {source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}"
     },
     {
       "name": "cycle argument label",
@@ -3611,7 +3724,7 @@
       "from": "currency argument",
       "verb": "limits",
       "to": "bull case",
-      "description": "Earnings in USD, share in CHF: the dollar is down to about 0.83 CHF; every cent lost cuts the CHF earnings and dividend capacity. [8]"
+      "description": "Earnings in USD, share in CHF: the dollar is down to about 0.83 CHF; every cent lost cuts the CHF earnings and dividend capacity. {source:Trading Economics: USD/CHF 0.827 on 15 October 2026}"
     },
     {
       "name": "currency argument label",
@@ -3863,67 +3976,67 @@
   ],
   "sources": [
     {
-      "name": "ABB Q3 2026 press release",
+      "name": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "ABB Ltd: Q3 2026 results, press release, Zurich, 20 October 2026. Orders 12'055 million USD (+40 %), revenues 9'701 million USD (+14 %), operational EBITA 2'026 million USD, margin 20.8 %, basic EPS 0.65 USD, free cash flow 1'576 million USD; nine months: orders 35'395, revenues 27'910, operational EBITA 6'000 million USD, margin 21.4 %, basic EPS 2.06 USD, free cash flow 3'707 million USD; backlog 32'256 million USD; net debt 1'332 million USD; 1'808 million shares outstanding; net finance expense 127 million USD incl. about 115 million of a deal-contingent FX hedge for Rotork; buyback of 5'726'505 shares for about 565 million USD in Q3; Rotork offer 503 pence per share; Robotics divestment gain of about 2.4 billion USD expected in Q4 2026; outlook 2026: comparable revenue growth in the low teens, operational EBITA margin up at least 270 basis points.",
       "url": "https://library.e.abb.com/public/8954633d5ea54a4fb35da2ddbd1834f7/ABB-Q3-2026-press-release-English.pdf"
     },
     {
-      "name": "Investing.com ABB Q3 2026 earnings call transcript",
+      "name": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "Investing.com: Earnings call transcript: ABB posts record margins in Q3 2026 but misses EPS, October 2026. Adjusted EPS 0.6924 USD against a forecast of 0.792 USD (-12.6 %), revenue 9.7 billion USD about 70 million below the estimate, shares -5.19 % to 70.82 from 74.70 in premarket trading, 52-week range 53.78 to 89.14, return on equity 33 %, ROCE 29.9 %, net debt to EBITA about 0.2, leverage could rise toward 2x freeing 13 to 14 billion USD, free cash flow expected near 5 billion USD for 2026 (4.6 billion in 2025), capex about 1 billion USD a year, Rotork closing expected in the first half of 2027, Robotics divestment to complete by year-end, Q4 real estate gain of about 240 million CHF.",
       "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-abb-posts-record-margins-in-q3-2026-but-misses-eps-93CH-4959247"
     },
     {
-      "name": "finanzen.ch ABB Kursziele",
+      "name": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "finanzen.ch: ABB Kursziele, analyst target prices of May to October 2026: Berenberg Hold 80 CHF (22.10.26), Bernstein Market-Perform 80 CHF (21.10.26), Deutsche Bank Hold 76 CHF (21.10.26), UBS Neutral 88 CHF (13.10.26), RBC Sector Perform 82 CHF (09.10.26), JP Morgan Neutral 80 CHF (09.07.26), Goldman Sachs Neutral 74 CHF (08.07.26), Barclays Equal Weight 76 CHF (29.06.26), Jefferies Hold 57 CHF (07.05.26); average 77, median 80 CHF.",
       "url": "https://www.finanzen.ch/kursziele/abb"
     },
     {
-      "name": "ABB Q4 2025 results",
+      "name": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
       "description": "ABB Ltd: Q4 and full-year 2025 results, 29 January 2026. Full year 2025: orders 36.8 billion USD (+17 %), revenues 33.2 billion USD (+9 %), operational EBITA 6'314 million USD, margin 19.0 %, net income 4'734 million USD, basic EPS 2.59 USD (+21 %), free cash flow 4'566 million USD, return on capital employed 25.3 %, proposed dividend 0.94 CHF per share (2024: 0.90 CHF), new share buyback of up to 2.0 billion USD until 27 January 2027; outlook 2026: comparable revenue growth 6 to 9 %.",
       "url": "https://new.abb.com/news/detail/132985/q4-2025-results"
     },
     {
-      "name": "ABB Robotics sale to SoftBank",
+      "name": "ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD",
       "description": "ABB Ltd: ABB verkauft Robotics-Division an SoftBank Group, press release, Zurich, 8 October 2025. Enterprise value 5.375 billion USD, Robotics revenue 2024 2.3 billion USD (about 7 % of the group), operational EBITA margin 12.1 %, closing expected mid-to-late 2026.",
       "url": "https://new.abb.com/news/de/detail/129685/abb-verkauft-robotics-division-an-softbank-group"
     },
     {
-      "name": "Simply Wall St ABB Q3 2026 article",
+      "name": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
       "description": "Simply Wall St via Yahoo Finance: ABB (SWX:ABBN) Q3 Earnings Showcase Record Margins Despite Stock Slump, October 2026. Share down more than 10 % over the past month and quarter, Electrification margin 25.6 %, Motion margin 19.1 %, Gamesa Electric dilutes Motion by about 40 basis points and is loss-making, a discounted cash flow model sees the share about 14 % undervalued.",
       "url": "https://finance.yahoo.com/markets/stocks/articles/abb-swx-abbn-q3-earnings-042723759.html"
     },
     {
-      "name": "dpa-AFX Bernstein on ABB 21 October 2026",
+      "name": "dpa-AFX, 21 October 2026: Bernstein Research keeps Market-Perform, target 80 CHF",
       "description": "dpa-AFX via wallstreet-online: Bernstein Research stuft ABB Ltd auf 'Neutral', 21 October 2026. Analyst Alasdair Leslie keeps Market-Perform with a target of 80 CHF: solid results, but revenue and operating margin did not quite hold what the order growth had suggested.",
       "url": "https://www.wallstreet-online.de/nachricht/21559505-bernstein-research-stuft-abb-ltd-neutral"
     },
     {
-      "name": "Trading Economics USD/CHF",
+      "name": "Trading Economics: USD/CHF 0.827 on 15 October 2026",
       "description": "Trading Economics: Swiss franc, USD/CHF 0.82711 on 15 October 2026.",
       "url": "https://de.tradingeconomics.com/liechtenstein/currency"
     },
     {
-      "name": "finanzen.ch ABB Aktie",
+      "name": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
       "description": "finanzen.ch: ABB Aktie, quote of 28 October 2026 17:30: 72.88 CHF on SIX (+1.38, +1.93 %), previous close 71.50 CHF, 52-week high 89.14, low 53.78 CHF, market capitalisation 129.44 billion CHF, P/E 27.58 (2025), 25.81 (2026e), 23.01 (2027e), dividend yield 1.59 % (2025), 1.38 % (2026e), 1.49 % (2027e), EPS estimates 3.35 USD (2026e) and 3.75 USD (2027e).",
       "url": "https://www.finanzen.ch/aktien/abb-aktie"
     },
     {
-      "name": "Yahoo Finance ABBN.SW",
+      "name": "Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF",
       "description": "Yahoo Finance: ABB Ltd (ABBN.SW), quote of 19 October 2026: 74.70 CHF, previous close 75.68, 52-week range 53.78 to 89.14, market capitalisation 135.142 billion CHF, trailing P/E 34.27, EPS (TTM) 2.18, forward dividend 0.94 CHF (1.24 %), beta 0.98, one-year target estimate 83.52 CHF.",
       "url": "https://finance.yahoo.com/quote/ABBN.SW/"
     },
     {
-      "name": "Börse Express Rotork takeover",
+      "name": "Börse Express, July 2026: Rotork takeover for 5.5 billion USD, 503 pence per share",
       "description": "Börse Express: ABB Aktie: Rotork-Übernahme für 5,5 Milliarden Dollar, July 2026. ABB offers 503 pence in cash per Rotork share, about 5.5 billion USD in total.",
       "url": "https://www.boerse-express.com/news/articles/abb-aktie-rotork-uebernahme-fuer-55-milliarden-dollar-933939"
     },
     {
-      "name": "dpa-AFX Deutsche Bank on ABB 21 October 2026",
+      "name": "dpa-AFX, 21 October 2026: Deutsche Bank Research keeps Hold, target 76 CHF",
       "description": "dpa-AFX via wallstreet-online: Deutsche Bank Research stuft ABB Ltd auf 'Hold', 21 October 2026. Analyst Gael de-Bray keeps Hold with a 12-month target of 76 CHF: the key figures broadly in line with expectations, strong order intake in electrification.",
       "url": "https://www.wallstreet-online.de/nachricht/21558011-deutsche-bank-research-stuft-abb-ltd-hold"
     },
     {
-      "name": "ABB Q3 2026 results page",
+      "name": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
       "description": "ABB Ltd: Q3 2026 results, abb.com news page, October 2026. Mitsubishi Electric low-voltage joint venture: ABB acquires a 51 % controlling stake with an option for full ownership, contributed revenues about 102 billion JPY (about 640 million USD) in fiscal 2025 with a low double-digit EBITDA margin, consideration about 79 billion JPY (about 495 million USD), combined enterprise value about 890 million USD, EV/Sales about 1.4 and EV/EBITDA about 11.1, target of at least 20 % operational EBITA margin within five years; data-centre orders up by a triple-digit percentage; outlook Q4 2026: comparable revenue growth broadly similar to Q3, margin to soften sequentially, excluding about 240 million CHF from property sales.",
       "url": "https://www.abb.com/global/en/news/139696/q3-2026-results"
     }
@@ -3939,7 +4052,7 @@
         "CHF"
       ],
       "number": "72.88",
-      "source": "finanzen.ch ABB Aktie",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
       "description": "the closing price on SIX of 28 October 2026, the first input of the page"
     },
     {
@@ -3949,7 +4062,7 @@
         "USD"
       ],
       "number": "3.75",
-      "source": "finanzen.ch ABB Aktie",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
       "description": "the analysts' consensus earnings per share for 2027, the second input of the page"
     },
     {
@@ -3983,7 +4096,7 @@
         "USD"
       ],
       "number": "5.0",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript",
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "the free cash flow the CFO expects for 2026, 'near 5 billion', the fourth input of the page"
     },
     {
@@ -4061,7 +4174,7 @@
         "CHF"
       ],
       "number": "77",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "the average of the nine analyst targets, the eighth input of the page; the median is 80 CHF"
     },
     {
@@ -4081,7 +4194,7 @@
         "USD"
       ],
       "number": "3.35",
-      "source": "finanzen.ch ABB Aktie",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
       "description": "the analysts' consensus earnings per share for 2026; only used for the earnings growth of the PEG ratio"
     },
     {
@@ -4093,7 +4206,7 @@
         "USD"
       ],
       "number": "2.59",
-      "source": "ABB Q4 2025 results",
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
       "description": "basic earnings per share of the full year 2025"
     },
     {
@@ -4105,7 +4218,7 @@
         "USD"
       ],
       "number": "1.89",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "basic earnings per share of the first nine months of 2025"
     },
     {
@@ -4117,7 +4230,7 @@
         "USD"
       ],
       "number": "2.06",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "basic earnings per share of the first nine months of 2026"
     },
     {
@@ -4128,7 +4241,7 @@
         "CHF"
       ],
       "number": "0.94",
-      "source": "ABB Q4 2025 results",
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
       "description": "the dividend per share paid for 2025"
     },
     {
@@ -4139,7 +4252,7 @@
         "CHF"
       ],
       "number": "0.9",
-      "source": "ABB Q4 2025 results",
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
       "description": "the dividend per share paid for 2024"
     },
     {
@@ -4236,7 +4349,7 @@
         "USD"
       ],
       "number": "1.33",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "the net debt at 30 September 2026, excluding net pension assets of 619 million USD"
     },
     {
@@ -4248,7 +4361,7 @@
         "billion"
       ],
       "number": "1.808",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "1'808 million shares outstanding at 30 September 2026, 1'823'154'373 issued including treasury shares"
     },
     {
@@ -4261,7 +4374,7 @@
         "CHF per USD"
       ],
       "number": "0.83",
-      "source": "Trading Economics USD/CHF",
+      "source": "Trading Economics: USD/CHF 0.827 on 15 October 2026",
       "description": "0.827 on 15 October 2026, rounded; converts the USD figures of the company into the CHF of the share"
     },
     {
@@ -4424,7 +4537,7 @@
         "USD"
       ],
       "number": "12.055",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "record orders of Q3 2026, up 40 %"
     },
     {
@@ -4437,7 +4550,7 @@
         "USD"
       ],
       "number": "8.606",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4449,7 +4562,7 @@
         "USD"
       ],
       "number": "9.701",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "revenues of Q3 2026, up 14 %"
     },
     {
@@ -4462,7 +4575,7 @@
         "USD"
       ],
       "number": "8.491",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4473,7 +4586,7 @@
         "factor"
       ],
       "number": "1.24",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "orders divided by revenues in Q3 2026"
     },
     {
@@ -4486,7 +4599,7 @@
         "USD"
       ],
       "number": "32.256",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "up 35 %, 37 % comparable"
     },
     {
@@ -4499,7 +4612,7 @@
         "USD"
       ],
       "number": "2.026",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4510,7 +4623,7 @@
         "percent"
       ],
       "number": "0.208",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "a record Q3 margin, up 1.6 points"
     },
     {
@@ -4522,7 +4635,7 @@
         "percent"
       ],
       "number": "0.214",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4534,7 +4647,7 @@
         "USD"
       ],
       "number": "6.0",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4546,7 +4659,7 @@
         "USD"
       ],
       "number": "6.314",
-      "source": "ABB Q4 2025 results"
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)"
     },
     {
       "words": [
@@ -4557,7 +4670,7 @@
         "percent"
       ],
       "number": "0.19",
-      "source": "ABB Q4 2025 results"
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)"
     },
     {
       "words": [
@@ -4568,7 +4681,7 @@
         "percent"
       ],
       "number": "0.406",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "down 0.6 points from 41.2 %"
     },
     {
@@ -4581,7 +4694,7 @@
         "percent"
       ],
       "number": "0.191",
-      "source": "Simply Wall St ABB Q3 2026 article",
+      "source": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
       "description": "the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
     },
     {
@@ -4594,7 +4707,7 @@
         "percent"
       ],
       "number": "0.256",
-      "source": "Simply Wall St ABB Q3 2026 article"
+      "source": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin"
     },
     {
       "words": [
@@ -4605,7 +4718,7 @@
         "percent"
       ],
       "number": "0.299",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4616,7 +4729,7 @@
         "percent"
       ],
       "number": "0.33",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript"
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027"
     },
     {
       "words": [
@@ -4627,7 +4740,7 @@
         "USD"
       ],
       "number": "0.65",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "basic EPS of Q3 2026, down 2 %"
     },
     {
@@ -4639,7 +4752,7 @@
         "USD"
       ],
       "number": "0.66",
-      "source": "ABB Q3 2026 press release"
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)"
     },
     {
       "words": [
@@ -4650,7 +4763,7 @@
         "USD"
       ],
       "number": "0.6924",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript",
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "the adjusted EPS reported against the consensus"
     },
     {
@@ -4663,7 +4776,7 @@
         "USD"
       ],
       "number": "0.792",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript",
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "the consensus the adjusted EPS missed by 12.6 %"
     },
     {
@@ -4676,7 +4789,7 @@
         "USD"
       ],
       "number": "3.707",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "up 22 %"
     },
     {
@@ -4689,7 +4802,7 @@
         "USD"
       ],
       "number": "4.566",
-      "source": "ABB Q4 2025 results"
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)"
     },
     {
       "words": [
@@ -4700,7 +4813,7 @@
         "factor"
       ],
       "number": "0.2",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript",
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "the leverage the CFO named at the end of Q3"
     },
     {
@@ -4713,7 +4826,7 @@
         "USD"
       ],
       "number": "0.127",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork"
     },
     {
@@ -4727,7 +4840,7 @@
         "USD"
       ],
       "number": "0.115",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript",
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "the non-cash unrealised loss of the deal-contingent FX hedge for the Rotork acquisition"
     },
     {
@@ -4739,7 +4852,7 @@
         "USD"
       ],
       "number": "2.0",
-      "source": "ABB Q4 2025 results",
+      "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
       "description": "the programme launched on 9 February 2026 running until 27 January 2027"
     },
     {
@@ -4752,7 +4865,7 @@
         "USD"
       ],
       "number": "0.565",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "5'726'505 shares repurchased in Q3 2026"
     },
     {
@@ -4764,7 +4877,7 @@
         "USD"
       ],
       "number": "13.5",
-      "source": "Investing.com ABB Q3 2026 earnings call transcript",
+      "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
       "description": "the 13 to 14 billion USD of debt the CFO sees if the leverage rises toward 2 times EBITA; the middle of the range"
     },
     {
@@ -4776,7 +4889,7 @@
         "USD"
       ],
       "number": "5.375",
-      "source": "ABB Robotics sale to SoftBank",
+      "source": "ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD",
       "description": "the price of the Robotics division"
     },
     {
@@ -4788,7 +4901,7 @@
         "USD"
       ],
       "number": "2.4",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "expected in Q4 2026, excluded from the guidance"
     },
     {
@@ -4799,7 +4912,7 @@
         "percent"
       ],
       "number": "0.121",
-      "source": "ABB Robotics sale to SoftBank"
+      "source": "ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD"
     },
     {
       "words": [
@@ -4810,7 +4923,7 @@
         "USD"
       ],
       "number": "2.3",
-      "source": "ABB Robotics sale to SoftBank",
+      "source": "ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD",
       "description": "about 7 % of the group revenue"
     },
     {
@@ -4820,7 +4933,7 @@
         "USD"
       ],
       "number": "5.5",
-      "source": "Börse Express Rotork takeover",
+      "source": "Börse Express, July 2026: Rotork takeover for 5.5 billion USD, 503 pence per share",
       "description": "the total consideration of the cash offer of July 2026"
     },
     {
@@ -4829,7 +4942,7 @@
         "pence"
       ],
       "number": "503",
-      "source": "ABB Q3 2026 press release",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "the cash offer per Rotork share, plus an interim dividend of up to 3 pence"
     },
     {
@@ -4839,7 +4952,7 @@
         "percent"
       ],
       "number": "0.51",
-      "source": "ABB Q3 2026 results page",
+      "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
       "description": "the controlling stake ABB acquires in the joint venture"
     },
     {
@@ -4849,7 +4962,7 @@
         "factor"
       ],
       "number": "11.1",
-      "source": "ABB Q3 2026 results page",
+      "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
       "description": "the implied multiple on the reported fiscal 2025 EBITDA"
     },
     {
@@ -4860,7 +4973,7 @@
         "USD"
       ],
       "number": "0.89",
-      "source": "ABB Q3 2026 results page"
+      "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook"
     },
     {
       "words": [
@@ -4871,7 +4984,7 @@
         "USD"
       ],
       "number": "0.64",
-      "source": "ABB Q3 2026 results page",
+      "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
       "description": "about 102 billion JPY in fiscal 2025"
     },
     {
@@ -4881,7 +4994,7 @@
         "CHF"
       ],
       "number": "89.14",
-      "source": "finanzen.ch ABB Aktie"
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -4890,7 +5003,7 @@
         "CHF"
       ],
       "number": "53.78",
-      "source": "finanzen.ch ABB Aktie"
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -4902,7 +5015,7 @@
         "percent"
       ],
       "number": "0.14",
-      "source": "Simply Wall St ABB Q3 2026 article",
+      "source": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
       "description": "the discount of the price to the fair value of the discounted cash flow model of Simply Wall St"
     },
     {
@@ -4914,7 +5027,7 @@
         "CHF"
       ],
       "number": "83.52",
-      "source": "Yahoo Finance ABBN.SW",
+      "source": "Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF",
       "description": "the one-year target estimate shown by Yahoo Finance"
     },
     {
@@ -4923,7 +5036,7 @@
         "beta"
       ],
       "number": "0.98",
-      "source": "Yahoo Finance ABBN.SW",
+      "source": "Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF",
       "description": "five-year monthly beta"
     },
     {
@@ -4936,7 +5049,7 @@
         "CHF"
       ],
       "number": "129.44",
-      "source": "finanzen.ch ABB Aktie",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
       "description": "the market capitalisation shown by finanzen.ch on 28 October 2026; 72.88 CHF times 1.808 billion shares gives 131.8"
     },
     {
@@ -4947,7 +5060,7 @@
         "factor"
       ],
       "number": "27.58",
-      "source": "finanzen.ch ABB Aktie",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
       "description": "the price-earnings ratio on the 2025 earnings as shown by finanzen.ch"
     },
     {
@@ -4958,7 +5071,7 @@
         "factor"
       ],
       "number": "25.81",
-      "source": "finanzen.ch ABB Aktie"
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -4968,7 +5081,7 @@
         "factor"
       ],
       "number": "23.01",
-      "source": "finanzen.ch ABB Aktie"
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -4978,7 +5091,7 @@
         "percent"
       ],
       "number": "0.0159",
-      "source": "finanzen.ch ABB Aktie"
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -4989,7 +5102,7 @@
         "CHF"
       ],
       "number": "80",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Hold, 22 October 2026"
     },
     {
@@ -5001,7 +5114,7 @@
         "CHF"
       ],
       "number": "80",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Market-Perform, 21 October 2026"
     },
     {
@@ -5013,7 +5126,7 @@
         "CHF"
       ],
       "number": "76",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Hold, 21 October 2026"
     },
     {
@@ -5025,7 +5138,7 @@
         "CHF"
       ],
       "number": "88",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Neutral, 13 October 2026"
     },
     {
@@ -5037,7 +5150,7 @@
         "CHF"
       ],
       "number": "82",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Sector Perform, 9 October 2026"
     },
     {
@@ -5049,7 +5162,7 @@
         "CHF"
       ],
       "number": "80",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Neutral, 9 July 2026"
     },
     {
@@ -5061,7 +5174,7 @@
         "CHF"
       ],
       "number": "74",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Neutral, 8 July 2026"
     },
     {
@@ -5073,7 +5186,7 @@
         "CHF"
       ],
       "number": "76",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Equal Weight, 29 June 2026"
     },
     {
@@ -5085,7 +5198,7 @@
         "CHF"
       ],
       "number": "57",
-      "source": "finanzen.ch ABB Kursziele",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "Hold, 7 May 2026"
     },
     {
@@ -5879,8 +5992,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "fair P/E 16",
         "factor",
         "assumed"
@@ -5890,8 +6002,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "fair P/E 19",
         "factor",
         "assumed"
@@ -5901,8 +6012,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "fair P/E 22",
         "factor",
         "assumed"
@@ -5912,8 +6022,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "fair P/E 25",
         "factor",
         "assumed"
@@ -5923,8 +6032,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "fair P/E 28",
         "factor",
         "assumed"
@@ -5934,8 +6042,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "EPS 2027 estimate low",
         "USD",
         "assumed"
@@ -5945,8 +6052,7 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "EPS 2027 estimate mid",
         "USD",
         "assumed"
@@ -5956,209 +6062,13 @@
     },
     {
       "words": [
-        "ABB share decision",
-        "sensitivity",
+        "ABB share decision sensitivity",
         "EPS 2027 estimate high",
         "USD",
         "assumed"
       ],
       "number": "4.2",
       "description": "the EPS 2027 of this column of the grid"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 16",
-        "EPS 2027 estimate low",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "59.47",
-      "description": "the earnings multiple target of the cell 43.82 CHF times 0.3 plus the other four targets of the page times their weights; upside -18 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 16",
-        "EPS 2027 estimate mid",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "61.27",
-      "description": "the earnings multiple target of the cell 49.80 CHF times 0.3 plus the other four targets of the page times their weights; upside -16 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 16",
-        "EPS 2027 estimate high",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "63.06",
-      "description": "the earnings multiple target of the cell 55.78 CHF times 0.3 plus the other four targets of the page times their weights; upside -13 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 19",
-        "EPS 2027 estimate low",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "61.94",
-      "description": "the earnings multiple target of the cell 52.04 CHF times 0.3 plus the other four targets of the page times their weights; upside -15 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 19",
-        "EPS 2027 estimate mid",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "64.07",
-      "description": "the earnings multiple target of the cell 59.14 CHF times 0.3 plus the other four targets of the page times their weights; upside -12 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 19",
-        "EPS 2027 estimate high",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "66.2",
-      "description": "the earnings multiple target of the cell 66.23 CHF times 0.3 plus the other four targets of the page times their weights; upside -9 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 22",
-        "EPS 2027 estimate low",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "64.4",
-      "description": "the earnings multiple target of the cell 60.26 CHF times 0.3 plus the other four targets of the page times their weights; upside -12 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 22",
-        "EPS 2027 estimate mid",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "66.87",
-      "description": "the earnings multiple target of the cell 68.47 CHF times 0.3 plus the other four targets of the page times their weights; upside -8 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 22",
-        "EPS 2027 estimate high",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "69.33",
-      "description": "the earnings multiple target of the cell 76.69 CHF times 0.3 plus the other four targets of the page times their weights; upside -5 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 25",
-        "EPS 2027 estimate low",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "66.87",
-      "description": "the earnings multiple target of the cell 68.47 CHF times 0.3 plus the other four targets of the page times their weights; upside -8 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 25",
-        "EPS 2027 estimate mid",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "69.67",
-      "description": "the earnings multiple target of the cell 77.81 CHF times 0.3 plus the other four targets of the page times their weights; upside -4 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 25",
-        "EPS 2027 estimate high",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "72.47",
-      "description": "the earnings multiple target of the cell 87.15 CHF times 0.3 plus the other four targets of the page times their weights; upside -1 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 28",
-        "EPS 2027 estimate low",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "69.33",
-      "description": "the earnings multiple target of the cell 76.69 CHF times 0.3 plus the other four targets of the page times their weights; upside -5 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 28",
-        "EPS 2027 estimate mid",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "72.47",
-      "description": "the earnings multiple target of the cell 87.15 CHF times 0.3 plus the other four targets of the page times their weights; upside -1 %"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "sensitivity",
-        "fair P/E 28",
-        "EPS 2027 estimate high",
-        "weighted target price",
-        "CHF",
-        "modelled"
-      ],
-      "number": "75.61",
-      "description": "the earnings multiple target of the cell 97.61 CHF times 0.3 plus the other four targets of the page times their weights; upside +4 %"
     }
   ],
   "calc-validation": [
