@@ -54,6 +54,10 @@
     const NOISE_DECIMALS = 8;
     // the style of the sub text of a cell, the same as styles CALC_SUB
     const SUB_STYLE = 'sub';
+    // the style of the sensitivity table and of a cell with a number, the same as styles CALC_SENSITIVITY and
+    // CALC_NUMBER
+    const SENSITIVITY_STYLE = 'sensitivity';
+    const NUMBER_STYLE = 'n';
     const WARNING_DECIMALS = 12;
     // the float noise that a check row ignores, the same as ui_list CALC_CHECK_TOLERANCE
     const CHECK_TOLERANCE = 1e-9;
@@ -518,6 +522,16 @@
     }
 
     /**
+     * empty the cells of the sensitivity table, because the server has calculated them with the stored numbers of
+     * the inputs and this script does not calculate them again (system_page::calculation_result)
+     */
+    function clearSensitivity() {
+        document.querySelectorAll('details.' + SENSITIVITY_STYLE + ' td.' + NUMBER_STYLE).forEach((cell) => {
+            cell.textContent = '';
+        });
+    }
+
+    /**
      * calculate the page again with the numbers of all inputs and show the results
      */
     function update() {
@@ -533,6 +547,7 @@
         showWarnings(calculated);
         showChecks(calculated);
         showDiagrams(calculated);
+        clearSensitivity();
     }
 
     Object.keys(data.inputs).forEach((name) => {

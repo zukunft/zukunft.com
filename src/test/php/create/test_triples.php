@@ -1851,6 +1851,10 @@ class test_triples extends test_objects
         $add('row label', 'Zurich sensitivity row level label', $kw['row level']->phrase(), $has, $lbl, triple_names::CALC_LEVEL_ROW_LABEL);
         $add('col label', 'Zurich sensitivity column level label', $kw['col level']->phrase(), $has, $lbl, triple_names::CALC_LEVEL_COLUMN_LABEL);
         $add('case', triple_names::CALC_CASE_PAGE, $zh, $t_vrb->verb_of(), $be);
+        // the keyword of the source order and its text at the end, so that no id above moves
+        $kw[triples::CALCULATOR_SOURCES] = new triple($this->env->usr1);
+        $kw[triples::CALCULATOR_SOURCES]->set($id--, triples::CALCULATOR_SOURCES);
+        $add('sources', 'Zurich sources', $zh, $has, $kw[triples::CALCULATOR_SOURCES], triple_names::CALC_SOURCES_COM);
         return array_values($kw);
     }
 

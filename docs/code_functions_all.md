@@ -6753,6 +6753,8 @@
     \-- cell_phrase - section for function cell_phrase not yet defined that it should be lists in /component/execute/cal
             culator.php
     \-- is_difference - section for function is_difference is expected to be info in /component/execute/calculator.php
+    \-- source_order - section for function source_order not yet defined that it should be lists in /component/execute/c
+            alculator.php
     \-- text_sources - section for function text_sources not yet defined that it should be lists in /component/execute/c
             alculator.php
     \-- table_columns - section for function table_columns not yet defined that it should be lists in /component/execute
@@ -10246,7 +10248,8 @@
         \-- ui_list - the sensitivity table with its rows and columns; the numbers need a calculation of the page per ce
                 ll,
     \-- calculator_sensitivity_filled
-        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for a pdf, which has no script:
+        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf,
+                 which have no script
     \-- calculator_remove_button
         \-- ui_list - the button to remove an instance of a repeated field at its place,
                  without a function so far (docs/llm/pending.md)
@@ -10590,9 +10593,12 @@
         \-- calculator - @param phrase $row a row of the result table
     \-- is_difference
         \-- calculator - @param phrase|null $col_phr the phrase of a result column
+    \-- source_order
+        \-- calculator - @return string the text that names the sources of the page by {source:name} in the order of the
+                ir numbers
     \-- text_sources
-        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder in the 
-                order of the page
+        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder: first 
+                in the order of
     \-- table_columns
         \-- calculator - @return array the names of the own columns of the table of the page phrase in their order,
                  empty if the table uses the columns of all tables

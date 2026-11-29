@@ -636,6 +636,9 @@
       "name": "more"
     },
     {
+      "name": "sources"
+    },
+    {
       "name": "cell"
     },
     {
@@ -1541,6 +1544,12 @@
       "to": "more"
     },
     {
+      "name": "calculator sources",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
       "name": "calculator argument",
       "from": "calculator (system)",
       "verb": "has a",
@@ -1607,6 +1616,13 @@
       "verb": "has a",
       "to": "calculator label",
       "description": "ABB shares (SIX: ABBN): buy, sell or hold at 72.88 CHF?"
+    },
+    {
+      "name": "ABB share decision sources",
+      "from": "ABB share decision",
+      "verb": "has a",
+      "to": "calculator sources",
+      "description": "{source:ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)}{source:Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027}{source:finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026}{source:ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)}{source:ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD}{source:Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin}{source:dpa-AFX, 21 October 2026: Bernstein Research keeps Market-Perform, target 80 CHF}{source:Trading Economics: USD/CHF 0.827 on 15 October 2026}{source:finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD}{source:Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF}{source:Börse Express, July 2026: Rotork takeover for 5.5 billion USD, 503 pence per share}{source:dpa-AFX, 21 October 2026: Deutsche Bank Research keeps Hold, target 76 CHF}{source:ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook}"
     },
     {
       "name": "ABB share decision more",

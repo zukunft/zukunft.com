@@ -1552,7 +1552,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the names of the sources that the texts of the page name by a placeholder (calculator::text_sources) */
     function textSources() {
-        const texts = [ownText(page.name, KW.more) || ownText(base, KW.more) || ''];
+        // the text of the source order first, which gives the numbers of the sources e.g. of a hand made sample
+        const texts = [ownText(page.name, KW.sources) || ownText(base, KW.sources) || '',
+            ownText(page.name, KW.more) || ownText(base, KW.more) || ''];
         items(KW.argument).forEach(function (item) {
             texts.push((phrases.get(item.to) || {}).description || '');
         });

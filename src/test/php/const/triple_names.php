@@ -378,6 +378,10 @@ class triple_names
     // the keywords and the triples of the test of a page for a decision, which follow the field of the case name
     const int CALC_DECISION_FIRST_ID = 1968;
     const string CALC_MORE_COM = 'Why the city grows';
+    // the sources of the test page in the order of their numbers, which is not the alphabetic order
+    const string CALC_SOURCE_FIRST = 'Zurich statistical office';
+    const string CALC_SOURCE_SECOND = 'Bern census';
+    const string CALC_SOURCES_COM = '{source:' . self::CALC_SOURCE_FIRST . '}{source:' . self::CALC_SOURCE_SECOND . '}';
     const string CALC_ARGUMENTS_LABEL = 'For | Against';
     const string CALC_PRO_FIRST = 'Bern supports Zurich';
     const string CALC_PRO_FIRST_COM = 'More jobs';
@@ -735,9 +739,9 @@ class triple_names
     const int EURO_SIGN_SYMBOL_ID = 482;
     // the percent typed share unit of use_cases/pv_lifetime_balance.json and its symbol "share"
     const string SHARE_RATIO = 'share (ratio)';
-    const int SHARE_RATIO_ID = 3805;
+    const int SHARE_RATIO_ID = 3806;
     const string SHARE_SYMBOL = 'share is symbol for share (ratio)';
-    const int SHARE_SYMBOL_ID = 3857;
+    const int SHARE_SYMBOL_ID = 3858;
     const string EURO_SIGN_ALIAS = "€ is alias of Euro";
     const int EURO_SIGN_ALIAS_ID = 492;
     const string IN_EUR = "in EUR";

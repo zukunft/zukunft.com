@@ -1,7 +1,10 @@
 "use strict";
 
 /* the input cases of the ABB share decision test for use_case_cases.js, typed into the hand made sample
-   share_buy_sell_abb_sample.html and into the generated page share_buy_sell_abb_js.html */
+   share_buy_sell_abb_sample.html and into the generated page share_buy_sell_abb_js.html; the generated page fills the
+   cells of its sensitivity table only while the table is open, so the table is opened on the load before
+   use_case_cases.js types the numbers, like npp_ch_vote_sensitivity_cases.js; the sample has no such table, its script
+   fills the cells itself */
 
 /* per case the number per field label: standard has the numbers of the sample, high and low change every input and
    assumption that both pages show, within the limits of the fields of the sample; the five weights add up to 100 %
@@ -91,3 +94,12 @@ const CASES = {
         "Weight: analyst consensus": "10"
     }
 };
+
+/* the toggle event is sent at once, because the browser sends its own only after the page has been read */
+window.addEventListener("load", function () {
+    const table = document.querySelector("details.sensitivity");
+    if (table !== null) {
+        table.open = true;
+        table.dispatchEvent(new Event("toggle"));
+    }
+});

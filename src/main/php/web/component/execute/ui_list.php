@@ -3269,7 +3269,7 @@ class ui_list extends ui_base
 
     /**
      * the sensitivity table with its rows and columns; the numbers need a calculation of the page per cell,
-     * so the page leaves the cells to its script, which fills them when the user opens the table
+     * so the page leaves the cells to a script, which fills them when the user opens the table
      *
      * @param calculator $calc the calculator reader of the page
      * @return string the html code of the table or an empty string if the page has none
@@ -3280,7 +3280,8 @@ class ui_list extends ui_base
     }
 
     /**
-     * the sensitivity table with the numbers of each cell, e.g. for a pdf, which has no script:
+     * the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf, which have no script
+     * that fills them:
      * per cell the page is calculated again with the number of the row and of the column in place of
      * the numbers of their input fields, like the script of the page does (calculator_json.js sensitivity)
      *
@@ -3508,7 +3509,8 @@ class ui_list extends ui_base
             $hint = $calc->own_hint($grp);
             $body = $this->calculator_table($head, $rows)
                 . ($hint == '' ? '' : $html->p($html->span($html->esc($hint), styles::INPUT_HINT)));
-            $result = $html->details($html->esc($calc->label($grp)), $html->div($body, styles::CALC_MORE));
+            $result = $html->details($html->esc($calc->label($grp)), $html->div($body, styles::CALC_MORE),
+                styles::CALC_SENSITIVITY);
         }
         return $result;
     }

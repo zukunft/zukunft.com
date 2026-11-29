@@ -206,11 +206,23 @@ class calculator
     }
 
     /**
-     * @return array the names of the sources that the texts of the page name by a placeholder in the order of the page
+     * @return string the text that names the sources of the page by {source:name} in the order of their numbers
+     *                e.g. the order of a hand made sample, which is not shown, or an empty string if the page has none
+     */
+    function source_order(): string
+    {
+        return $this->own_text($this->phr, triples::CALCULATOR_SOURCES)
+            ?? $this->own_text($this->base, triples::CALCULATOR_SOURCES)
+            ?? '';
+    }
+
+    /**
+     * @return array the names of the sources that the texts of the page name by a placeholder: first in the order of
+     *               the text of the source order, then in the order of the page
      */
     function text_sources(): array
     {
-        $texts = [$this->more()];
+        $texts = [$this->source_order(), $this->more()];
         foreach ([...$this->arguments(true), ...$this->arguments(false)] as $item) {
             $texts[] = $this->item_phrase($item)?->get_description() ?? '';
         }

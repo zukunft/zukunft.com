@@ -656,6 +656,9 @@ class triples
     const string CALCULATOR_TAG_CODE_ID = 'system_calculator_tag';
     const string CALCULATOR_MORE = 'calculator more';
     const string CALCULATOR_MORE_CODE_ID = 'system_calculator_more';
+    // the text whose source placeholders give the order of the numbers of the sources of a page
+    const string CALCULATOR_SOURCES = 'calculator sources';
+    const string CALCULATOR_SOURCES_CODE_ID = 'system_calculator_sources';
     const string CALCULATOR_ARGUMENT = 'calculator argument';
     const string CALCULATOR_ARGUMENT_CODE_ID = 'system_calculator_argument';
     const string CALCULATOR_VERDICT = 'calculator verdict';
@@ -730,6 +733,8 @@ class triples
         ...triples::CALCULATOR_PROPOSED,
         ...triples::CALCULATOR_BUTTONS,
         self::CALCULATOR_CASE => self::CALCULATOR_CASE_CODE_ID,
+        // not proposed, because the calculator editor cannot change it yet (docs/llm/pending.md)
+        self::CALCULATOR_SOURCES => self::CALCULATOR_SOURCES_CODE_ID,
         self::CALCULATOR_ALTERNATIVE_ORDER => self::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID,
         self::CALCULATOR_DECIMALS => self::CALCULATOR_DECIMALS_CODE_ID,
         self::CALCULATOR_RESULT_WIDTH => self::CALCULATOR_RESULT_WIDTH_CODE_ID,

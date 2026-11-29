@@ -780,6 +780,16 @@ class system_views_read_tests
         // negative: other decimals stay a difference, also of a number input
         $test_name = '... but other decimals are a difference';
         $t->assert_false($test_name, $input_row == $hpd->page_items(sprintf($num_html, "30'000'000")));
+        // the snapshot puts each source number on its own line, which the sample writes without white space
+        $test_name = 'the compare reads the source numbers of a text the same with and without white space';
+        $ref_html = '<main><ul><li>More jobs <span class="ref">[1]</span>%s<span class="ref">[3]</span>%s; more trade'
+            . '</li></ul></main>';
+        $no_space_ref = $hpd->page_items(sprintf($ref_html, '', ''));
+        $t->assert($test_name, $hpd->page_items(sprintf($ref_html, "\n    ", "\n    ")), $no_space_ref);
+        // negative: another source number stays a difference
+        $test_name = '... but another source number is a difference';
+        $other_ref = $hpd->page_items(str_replace('[3]', '[2]', sprintf($ref_html, '', '')));
+        $t->assert_false($test_name, $no_space_ref == $other_ref);
 
         $test_name = 'the sample ' . $sample_file . ' has items to compare';
         $t->assert_true($test_name, count($sample) > 0);
@@ -1454,9 +1464,9 @@ class system_views_read_tests
     }
 
     /**
-     * the pdf of the calculator editor fills the cells of the sensitivity table of the Swiss NPP vote page,
-     * which the page leaves to its script: per cell the page is calculated again with the numbers of the
-     * row and of the column, and afterward each number of the page is set back
+     * the page of the server and the pdf of the calculator editor fill the cells of the sensitivity table of the
+     * Swiss NPP vote page, which the page of the browser leaves to its script: per cell the page is calculated
+     * again with the numbers of the row and of the column, and afterward each number of the page is set back
      *
      * @param test_cleanup $t the test environment with the test users
      * @return void
@@ -1474,12 +1484,12 @@ class system_views_read_tests
         $plain_before = $page->calculation_result($dbo, $msg, $dto);
         $filled = $page->calculation_result($dbo, $msg, $dto, true);
         $plain_after = $page->calculation_result($dbo, $msg, $dto);
-        $test_name = 'the pdf fills the sensitivity cell of the numbers of the inputs like the main results';
+        $test_name = 'the server page and the pdf fill the sensitivity cell of the inputs like the main results';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_INPUT_CELL, $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... and a cell of other numbers by calculating the page again';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_OTHER_CELL);
-        // negative: the page leaves the cells to its script, because each cell calculates the page again
-        $test_name = '... but the page leaves the cells empty';
+        // negative: without the request the cells are left to a script, because each cell calculates the page again
+        $test_name = '... but without the request the cells are empty';
         $t->assert_text_not_contains($test_name, $plain_before, self::NPP_SENSITIVITY_INPUT_CELL);
         $test_name = '... and each number of the page is set back after the cells';
         $t->assert($test_name, $plain_after, $plain_before);

@@ -219,6 +219,9 @@ class styles
     const string CALC_POSITIVE = 'pos';
     const string CALC_NEGATIVE = 'neg';
     const string CALC_MORE = 'more';
+    // the collapsed sensitivity table, the same as STYLE.sensitivity of calculator_json.js and SENSITIVITY_STYLE of
+    // calculator.js, which empties its cells after an input
+    const string CALC_SENSITIVITY = 'sensitivity';
     const string CALC_NOTES = 'notes';
     const string CALC_SOURCES = 'src';
     // the host of the calculator editor, which calculator_editor.css formats

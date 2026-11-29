@@ -204,4 +204,175 @@ Planned (`share_buy_sell_abb.json`):
 
 | file | old | new | reason |
 |---|---|---|---|
+| `share_buy_sell_abb_diff.md`, `_diff_standard.md`, `_diff_high.md`, `_diff_low.md` | 13 list items of the sources missing | 6 still missing: Robotics to SoftBank, Simply Wall St, Bernstein, Börse Express, Deutsche Bank and the Q3 results page; "Orders do not fully reach the bottom line" has no source number, "Portfolio shifted ..." only [1], the hint of the fair EV/EBITA multiple none | the phraseData answer (`phrase_data::phrase_vars`) has only the sources of the values, and `ui_list::calculator_source_ids` and `calculator_json.js textSources` give a `{source:name}` of another source no number; five of the sources are named only by a text, Deutsche Bank by nothing: section 4 |
+| `share_buy_sell_abb_diff_standard.md`, `_diff_high.md`, `_diff_low.md` | — | the cells of the sensitivity empty also with javascript | `calculator_json.js` fills the cells only while the table is open (`sensitivityOpen`), and the case runner reads the page with the table closed; the page without javascript fills them never, because `system_page::calculation_result` fills them only for the pdf: section 4 |
+| the pinned `*_ID` consts | — | no change | the pinned ids are imported before the ABB file, so only `list.csv`, the snapshots and the api fixtures with a later id changed (triple ids +15, because `calculator sensitivity` and `calculator cell` already exist) |
 
+The run after this section: the reports have 20 missing, 68 different and 15 only in the generated page without
+javascript (24 / 58 / 12 before), 16 missing for standard and high and 17 for low (20 / 20 / 21 before); the result
+table, the sensitivity table with its five rows, the labels of the result columns and 7 of the 13 sources are found.
+"different order" is 0.
+
+## 4. the sources named only by a text and the cells of the sensitivity
+
+### Request
+
+"fix the review findings 1 to 3" of the review of section 3: (1) the sources that only a text names are dropped,
+(2) the cells of the sensitivity are empty, (3) the unexpected changes of section 3 are not logged.
+
+Asked for (2): the page of the server always fills the cells and a test script opens the table of the page of the
+browser before the case runner reads it, or only the server page, or the script fills the cells always, or skip;
+answer: the server page fills them and the test opens the table (the page of the browser stays lazy for the user).
+
+Checked before the first edit:
+- the page of the server and the seed of the page of the browser both get their sources from the phraseData answer
+  (`view_exe::add_calculator_data`, `phrase_data_ui::fill`, `calculator_json.js` `seed.sources`), whose sources are
+  `value_list::source_lst`, so a source that no value has is in neither; `ui_list::calculator_source_ids` and
+  `calculator_json.js textSources` already list the sources of the `{source:name}` placeholders first, if the data
+  has them
+- `source::load_by_name` (`sandbox_named`) has its tested sql (`db/ref/source_by_name.sql`), so no new sql statement
+  is needed; a page names few sources only by a text (five on the ABB page)
+- `system_page::calculation_result` is called only by the server page (`component_exe`, `CALCULATION_RESULT`) and by
+  the pdf (`calculator_definition_report`, `$filled = true`); the page of the browser is `system_page::calculator_json`
+  and never calls it; the script of the server page (`calculator.js`) has no sensitivity, so its cells stay empty in
+  every browser
+- `system_views_read_tests::run_npp_sensitivity` compares the filled table with the default of `calculation_result`
+  and checks that each number is set back afterward; with the default kept at false it stays valid
+- `src/test/js/npp_ch_vote_sensitivity_cases.js` opens the table on the load before `use_case_cases.js` reads the
+  page; the load listener of `share_buy_sell_abb_cases.js` is added before the one of `use_case_cases.js`
+  (`headless_browser::page_copy` adds the scripts in this order); the sample has no `details.sensitivity`, its script
+  fills the cells itself
+
+Planned:
+- `phrase_data::phrase_vars`: the sources of the values plus the sources that a description of an exported word or
+  triple names by `{source:name}`, each loaded by its name
+- `phrase_data_read_tests`: the phraseData answer of the ABB share decision has every source that a text names, and
+  (negative) no source that neither a text nor a value names
+- `component_exe`: `calculation_result` with `$filled = true`, so the page of the server fills the cells; the
+  docblocks of `calculation_result` and `ui_list::calculator_sensitivity`, the names of the negative test of
+  `run_npp_sensitivity`
+- `share_buy_sell_abb_cases.js`: opens the sensitivity table on the load like `npp_ch_vote_sensitivity_cases.js`
+- `docs/llm/new_view_sample_pv_balance.md`: the sources of the placeholders in the row "sources"
+- found while editing: `calculator.js` calculates the results of the server page again after an input, but not the
+  cells of the sensitivity, so the filled cells would show the numbers of the stored inputs; the table gets the style
+  `styles::CALC_SENSITIVITY` (`sensitivity`, the same as `STYLE.sensitivity` of `calculator_json.js`) and
+  `calculator.js` empties its cells after an input; a test in `use_case_ui_tests` for the style; the server page and
+  the empty cells after an input in `docs/llm/frontend.md` "Javascript only for the calculator"
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/cfg/export/phrase_data.php` | the sources of the values | plus the sources of the placeholders of the texts | the sources that only a text names |
+| `src/test/php/unit_read/phrase_data_read_tests.php` | — | a subheader for the sources of the texts | the test of the change |
+| `src/main/php/web/component/component_exe.php`, `system_page.php`, `ui_list.php` | the server page leaves the cells empty | the server page fills them | the cells of the sensitivity |
+| `src/test/php/unit_read/system_views_read_tests.php` | "... but the page leaves the cells empty" | the name for the default without filled cells | the test name |
+| `src/test/js/share_buy_sell_abb_cases.js` | — | opens the sensitivity on the load | the cells of the case reports |
+| `docs/llm/new_view_sample_pv_balance.md` | the sources of the values | first the sources of the placeholders | the docs |
+| `src/main/php/web/html/styles.php`, `ui_list::sensitivity_table` | `<details>` | `<details class="sensitivity">` | the style by which `calculator.js` finds the cells |
+| `src/main/resources/script/calculator.js` | — | `clearSensitivity` after an input | no stale numbers of the server in the cells |
+| `src/test/php/unit_ui/use_case_ui_tests.php` | — | the style of the sensitivity block | the test of the style |
+| `docs/llm/frontend.md` | — | the server page fills the cells, `calculator.js` empties them after an input | the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md` | 6 sources missing, the cells empty | 5 sources found (Deutsche Bank stays missing, nothing names it), the cells with numbers e.g. "59 (-0.18)" against "59 (-18 %)" of the sample | the reports of the next run |
+| `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | 7 sources of the page | 12 sources, the cells of the server page filled, the seed with 5 sources more | the pages of the next run |
+| `npp_ch_vote.html`, `npp_ch_vote_diff.md` and the other server pages with a sensitivity | empty cells, `<details>` | filled cells, `<details class="sensitivity">` | the server page fills them |
+| the pdf of the calculator editor of a page with a sensitivity (`calculator_definition_report`) | `<details>` | `<details class="sensitivity">` | the same table |
+| `phrase_data_pv_install.json` (api actual file), `phrase_data_table_editor.json` | — | only if a text of these pages names a source without a value | the phraseData answer |
+| the run time of the server page of a page with a sensitivity | — | one calculation of the page per cell more (15 on the ABB page, as for the pdf) | the filled cells |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 5. the fixed numbering of the sources, the spacing of the source numbers and the presets
+
+### Request
+
+"try to reduce the differences reported in share_buy_sell_abb_diff.md e.g. 'Missing in the generated page (20):
+button: Consensus ... list item: Record profitability ... [1][2] ... list item: ABB Ltd, 8 October 2025: sale of
+Robotics ...'"
+
+The report is still the one of the run before section 4 (23:33, section 4 was edited at 00:50), so the six missing
+sources are left to the fix of section 4.
+
+Asked: the numbers of the sources (an optional fixed order of a page, always the order of the data, or the order of
+the first citation as now); answer: an optional fixed order. Asked: the presets on the page of the server; answer
+first: as forms; asked again after the check below (defer, the server calculates with the numbers of the url, or a
+preset saves its numbers); answer: defer. Asked: the white space between two source numbers and before a punctuation
+mark in the comparison; answer: normalise it on both sides.
+
+Checked before the first edit:
+- the ten arguments differ only by their source numbers: the sample numbers the 13 sources in the order of the
+  file (1 to 13), the page by their first citation in the lead text, the arguments and the hints
+  (`calculator::text_sources`, `calculator_json.js textSources`); the first citations of the sample are in the order
+  1, 2, 4, 5, 11, 13, 6, 10, 3, 9, 7, 8, so no order of the texts gives the numbers of the sample; the NPP page
+  numbers by the first citation too and matches its own sample except one hint
+- the generated html writes `<span class="ref">[1]</span><span class="ref">[3]</span>;` without white space, but
+  `library::format_html` puts each span on its own line, so the comparison of the snapshot reads "[1] [3]" and
+  "[2] ;"; `html_page_diff::text` collapses the white space of every text
+- a source placeholder is resolved only against the sources of the data, which section 4 extends by the sources
+  that a description names; so a text property of the page whose placeholders name the sources in the wanted order
+  numbers them, if it is the first text of `text_sources`, and also adds a source that no other text names
+  (Deutsche Bank); `calculator more` is such a text property (`own_text` of the page or of its base)
+- `calculator_keywords.json` is imported as the last step of the db setup, so a new keyword moves no id of a tested
+  phrase; the word `sources` exists in `editor_views.json`; the ABB file must repeat the word and the keyword triple
+- the calculator editor keeps every triple that it does not manage unchanged (`MANAGED.triples`), so the new
+  property survives an editor save, but it cannot be edited there yet and a renamed source does not change it
+- the presets: the page of the server calculates its results from the stored values only (`ui_list::calculator_numbers`
+  ignores the url), and its only form is the post of the save, so a preset as a get form would change the fields
+  but not the results: deferred to `docs/llm/pending.md`
+- the test fixture `test_triples::calculator_zh_decision` counts its ids down from 1968 to 1916, the next fixture
+  starts at 1900, so two triples at its end move no id
+
+Planned:
+- `triples::CALCULATOR_SOURCES` (`calculator sources`, `system_calculator_sources`) in `CALCULATOR_KEYWORDS` and the
+  keyword triple in `calculator_keywords.json`: text property, the placeholders of its description name the sources
+  of the page in the order of their numbers; found while editing: not in `CALCULATOR_PROPOSED`, because
+  `import_tests` requires every proposed element in the calculator editor sample (a test resource), which the editor
+  cannot edit yet, so its code id is checked with the other keywords outside the proposed ones in `import_tests`
+- `calculator::source_order` and `text_sources` with this text first; `calculator_json.js textSources` the same, the
+  key `sources` in `system_page::CALC_PAGE_KEYWORDS`
+- `share_buy_sell_abb.json`: the word `sources`, the keyword triple and "ABB share decision sources" with the 13
+  sources in the order of the sample
+- `html_page_diff::text`: no white space between a source number and a following source number or punctuation mark
+- the test fixture: the keyword and "Zurich sources" at the end of `calculator_zh_decision`; a test in
+  `use_case_ui_tests` that the order text comes first and (negative) that a page without it names no source by it
+- the docs: `new_view_sample_pv_balance.md` (the keyword and the row sources), `pending.md` (the presets, the
+  editor support of the new property)
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/shared/const/triples.php` | — | `CALCULATOR_SOURCES` | the new keyword |
+| `src/main/resources/messages/calculator_keywords.json` | — | the word `sources` and `calculator sources` | the new keyword |
+| `src/main/php/web/component/execute/calculator.php`, `system_page.php`, `src/main/resources/script/calculator_json.js` | the first citation | the order text first | the fixed numbering |
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` | — | the word, the keyword triple and "ABB share decision sources" | the numbers of the sample |
+| `src/test/php/utils/html_page_diff.php` | "[1] [3]", "[2] ;" | "[1][3]", "[2];" | the spacing of the formatter |
+| `src/test/php/unit_read/system_views_read_tests.php` (`assert_sample_items`) | — | the source numbers read the same with and without white space, (negative) another number differs | the test of the spacing |
+| `src/test/php/unit/import_tests.php` | — | the code id of `calculator sources` | the test of the keyword |
+| `src/test/php/create/test_triples.php`, `src/test/php/const/triple_names.php`, `src/test/php/unit_ui/use_case_ui_tests.php` | — | the fixture and the test of the order | the test of the change |
+| `docs/llm/new_view_sample_pv_balance.md`, `docs/llm/pending.md` | — | the keyword, the presets and the editor | the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md` | the ten arguments and the hints with other numbers, six sources missing (with section 4) | the arguments and the hints found or with the same numbers, the 13 sources found; the presets still missing without javascript | the reports of the next run |
+| every `*_diff*.md` with source numbers e.g. `npp_ch_vote_diff.md` | "[2] [5]" | "[2][5]" | the normalised spacing on both sides |
+| `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | — | the numbers of the sample, the seed with the triple of the order | the pages of the next run |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file | — | moved ids | re-pin: one word, two triples more in the ABB file; `test/reset_db.php`, `test/test_re_pin.php` and a run with `files::AUTO_UPDATE_TEST_FILES` |
+| the snapshots of the calculator editor of the test fixture | — | the triple "Zurich sources" in the data, if a snapshot shows it | the extended fixture |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `src/main/resources/messages/calculator_keywords.json` | the description of `calculator sources` explains its syntax by a literal `{source:name}` | "by source placeholders" without the literal | run: "the phrase data of the ABB share decision contains every source that a text names" expected the 13 sources and "name", because the walk exports the keyword triple with its description; the export itself skips "name" (no source of that name), so only the test saw it; a description of a keyword must not contain a placeholder |

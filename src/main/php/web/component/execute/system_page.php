@@ -286,6 +286,7 @@ class system_page extends component
         'preset' => triples::CALCULATOR_PRESET,
         'tag' => triples::CALCULATOR_TAG,
         'more' => triples::CALCULATOR_MORE,
+        'sources' => triples::CALCULATOR_SOURCES,
         'argument' => triples::CALCULATOR_ARGUMENT,
         'verdict' => triples::CALCULATOR_VERDICT,
         'scale' => triples::CALCULATOR_SCALE,
@@ -2008,7 +2009,8 @@ class system_page extends component
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
      * @param user_message $msg to report a problem of the load or a stored result that differs
      * @param data_object|null $cfg the request cache with the calculator triples, the values and the results of the page
-     * @param bool $filled true to calculate the cells of the sensitivity table e.g. for a pdf, which has no script to fill them
+     * @param bool $filled true to calculate the cells of the sensitivity table e.g. for the server page and a pdf,
+     *                     which have no script to fill them
      * @return string the html code of the results or an empty string if the calculator has no result
      */
     function calculation_result(
@@ -2034,7 +2036,8 @@ class system_page extends component
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_RESULT_COLUMN));
                 $result = ($heading == '' ? '' : $html->block(html_base::H2, $html->esc($heading))) . $table;
             }
-            // the numbers of the sensitivity table only if no script fills them, because each cell calculates the page again
+            // the numbers of the sensitivity table only if no script fills them, because each cell calculates the
+            // page again; calculator_json.js fills them, but the script of the server page (calculator.js) does not
             if ($filled) {
                 $sensitivity = $list->calculator_sensitivity_filled($calc, $dbo, $cfg, $lst, $msg);
             } else {

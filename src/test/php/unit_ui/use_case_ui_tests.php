@@ -2073,6 +2073,14 @@ class use_case_ui_tests
         $dto_no->val_lst = $t_val->value_list_calculator_input_ui();
         $calc_no = new calculator($zh_city->phrase(), $dto_no->phr_lst);
 
+        $t->subheader($ts . 'calculator source order');
+        $test_name = 'the text of the source order gives the numbers of the sources of the page';
+        $t->assert($test_name, $calc->text_sources(),
+            [triple_names::CALC_SOURCE_FIRST, triple_names::CALC_SOURCE_SECOND]);
+        // negative: a page without the text names its sources only by its other texts
+        $test_name = '... but a page without it names no source by it';
+        $t->assert($test_name, $calc_no->text_sources(), []);
+
         $t->subheader($ts . 'calculator arguments');
         $more = $mtr->txt(msg_id::AND_MORE);
         $arg_html = $list->calculator_arguments($calc, $zh_city, $dto, $msg);
@@ -2195,6 +2203,10 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $sens_html, triple_names::CALC_LEVEL_ROW_LABEL);
         $test_name = '... and an empty cell, which only the script of the page fills';
         $t->assert_text_contains($test_name, $sens_html, $html->block(html_base::TD, '', styles::CALC_NUMBER));
+        // the style by which calculator.js finds the cells that the server has filled, to empty them after an input
+        $test_name = '... in a block with the style of the sensitivity table';
+        $t->assert_text_contains($test_name, $sens_html,
+            '<' . html_base::DETAILS . ' ' . html_base::CLASS_HTML . '="' . styles::CALC_SENSITIVITY . '">');
         $test_name = 'a page without the table has none';
         $t->assert($test_name, $list->calculator_sensitivity($calc_no), '');
 
