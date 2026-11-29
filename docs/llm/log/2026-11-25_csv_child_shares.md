@@ -1260,3 +1260,238 @@ Planned before the first edit:
 ### Unexpected changes
 
 ### Lessons learned by llm (2026-11-28)
+
+## 17. the findings of the review of sections 13 and 16
+
+Part of #247 (2026-11-29).
+
+### Request
+
+"fix the findings of the review" of the uncommitted changes of sections 13 and 16:
+1. each of the two save forms reloads the page, so a change of the other form that is not saved is lost
+2. a remove of the added child keeps the split weights of the other children
+3. no test of the form of the assumption fields of the javascript page
+4. the negative test "... but the inputs stay in the form of the inputs" matches any field of the main form
+5. `formOf` in the loop of `removedHint` and the form of the assumptions found twice by `calculator_assumption_save`
+6. the two runs switched on in `a_selected_test.php`, which is a choice of the developer and stays as it is
+
+Planned before the first edit:
+- 1 and 2 are behaviour, which the review asks only to name, so both are open points in `docs/llm/pending.md`
+- 3: the hidden label var of a rate in the form of the assumptions and of the first child in the main form, after
+  "Add child" in the browser (`system_views_read_tests::assert_calculator_save_vars`)
+- 4: the hidden label var of the first child in the main form instead of any `form="calculator"`
+- 5: `formOf` once before the loop; `calculator_assumption_save` takes the form of the assumptions as a parameter
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (`removedHint`) | `formOf(item)` per link | once per item | finding 5 |
+| `src/main/php/web/component/execute/system_page.php` (`calculator_assumption_save`, `calculator_input`, `calculator_page_settings`) | the form of the assumptions found again | passed in | finding 5 |
+| `src/test/php/unit_read/system_views_read_tests.php`, `src/test/php/unit_ui/phrase_data_ui_tests.php` | — | the forms by the hidden label vars | finding 3 and 4 |
+| `docs/llm/pending.md` | — | finding 1 and 2 as open points | finding 1 and 2 |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the snapshots and the case reports | — | unchanged | the html of the pages is the same |
+
+### Unexpected changes
+
+## 18. the description of a pinned view on the start page
+
+Part of #247, the task "the description of a pinned view" of `docs/llm/pending.md` (2026-11-29).
+
+### Request
+
+"start with the next issue in pending.md": the key `description` of the pinned view "problems" is in `config.yaml`,
+but the start page uses only the url, the view name, the name and the tooltip of a pinned view.
+
+Checked before the first edit:
+- `html_base::start_page` writes the links between the `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html`, which
+  `system_views_read_tests::run_pinned_views` compares and with `AUTO_UPDATE_TEST_FILES` writes
+- `test_base::pinned_views` reads the pinned views from `config.yaml`, so a pin has its `description` already
+- only "problems" has a description
+
+Decision of the developer (2026-11-29): below the row of the links, a paragraph per pinned view with a description,
+its name in front, e.g. "Global problems: this is a priority list ..."; a pinned view without a description has none.
+
+Planned before the first edit:
+- `html_base::start_page`: the paragraphs in a div of the new class `pinned-descriptions` behind the links, only if a
+  pinned view has a description; the style in `style_html.css` as wide as the links
+- tests in `base_ui_tests`: the description of the first pinned view, and negative: no description block for a pinned
+  view without one
+- `docs/llm/frontend.md` names the description; `docs/llm/pending.md` the task done, waiting for the run
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/html/html_base.php` (`start_page`, `CLASS_PINNED_DESCRIPTIONS`) | only the links | the links and the descriptions | the decision |
+| `src/main/resources/style/style_html.css` | — | the style of the descriptions | the decision |
+| `src/test/php/unit_ui/base_ui_tests.php` | — | the tests | the tests |
+| `docs/llm/frontend.md`, `docs/llm/pending.md` | — | the description of a pinned view; the task done, waiting for the run | the docs and the task list |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` (written by `system_views_read_tests::run_pinned_views` with `AUTO_UPDATE_TEST_FILES`) | the links | the links and the description of "Global problems" | the start page is a test file of the run |
+| the ids, the other snapshots | — | unchanged | no seed object is added |
+
+### Unexpected changes
+
+## 19. a save that loses the unsaved changes of the other save form
+
+Part of #247, task 1 of "portfolio split page compared with its sample" of `docs/llm/pending.md` (2026-11-29).
+
+### Request
+
+"start with the next issue in pending.md within 'portfolio split page compared with its sample' and remove the task
+already done. Target is to solve all task of 'portfolio split page compared with its sample' next": the done tasks
+are removed from the section, and the open ones are numbered 1 to 5; task 1: each of the two saves ("Save" and
+"Save FX rates") reloads the page, so a change of the other form that is not saved is lost.
+
+Checked before the first edit:
+- `frontend::action_calculator_save` writes a field whose number differs from its shown number (`8n`, as float), a
+  new number (`pl` with a number), an added instance (`pt`) and a removed instance (`t`); each field sends its label
+  as `k` in its form
+- the script has one submit listener on the host, `saveCase`, which sends a new case only for the form of the inputs
+- the browser cases (`use_case_cases.js`) press buttons first, then type the numbers; no case presses a save yet
+- the sample's `removeChild()` keeps the weights of the other children, like the generated page, so the open point
+  "a remove of the added child keeps the split weights" is no difference to the sample and is removed
+
+Decision of the developer (2026-11-29): the javascript page asks before a save whose other form has changes, with
+their labels, e.g. "... Target weight third child"; cancel keeps the page; the page without javascript is unchanged.
+
+Planned before the first edit:
+- `calculator_json.js`: new `unsavedLabels(form)` with the rule of the save, new submit listener `confirmUnsaved`
+  before `saveCase`, which stops the save and the save of a case on cancel; the text `calculator_unsaved_lost` in
+  `msg_id`, `system_page::CALC_PAGE_TEXT_IDS`, `en.yaml` and `de.yaml`
+- tests in the headless browser: `use_case_cases.js` answers a dialog with cancel and keeps a sent save on the page,
+  both in the case result (`dialogs`, `sent`); two new cases of the generated page only, without a case report:
+  `save_fx_after_add` ("Add child", then "Save FX rates": a dialog with the weights of the children, nothing sent)
+  and, negative, `save_fx_unchanged` ("Save FX rates" only: no dialog, the form of the assumptions sent)
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (new `unsavedLabels`, `confirmUnsaved`, `TXT`), `src/main/php/shared/enum/messages.php`, `src/main/php/web/component/execute/system_page.php` (`CALC_PAGE_TEXT_IDS`), `src/main/resources/translations/en.yaml`, `de.yaml` | a save loses the changes of the other form silently | the user confirms the loss or keeps the page | the decision |
+| `src/test/js/use_case_cases.js`, `src/test/js/portfolio_split_calculator_cases.js`, `src/test/php/const/files.php`, `src/test/php/unit_read/system_views_read_tests.php` | — | the dialogs and the sent forms of a case; the two cases and their tests | the tests |
+| `docs/llm/pending.md` | the done tasks and the open ones | the open tasks numbered, task 1 done, waiting for the run | the task list |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the javascript snapshots with the settings of the page e.g. `portfolio_split_calculator_js.html`, `pv_lifetime_balance_js.html`, `npp_ch_vote_js.html`, `calculator_editor.html` | — | the text `calculator_unsaved_lost` in the texts of the settings | the settings embed every text of `CALC_PAGE_TEXT_IDS` |
+| the case reports | — | unchanged | no case of a report presses a save |
+
+### Unexpected changes
+
+## 20. the save excludes the number of the database that a remove has taken from a field
+
+Part of #247, task 2 of "portfolio split page compared with its sample" of `docs/llm/pending.md`, its first point
+(2026-11-29).
+
+### Request
+
+"start with the next issue in pending.md within 'portfolio split page compared with its sample' and remove the task
+already done from pending.md": task 1 (section 19) is done and waits for the run, so it moves to the note of the
+runs; the next issue is the first point of task 2: "a number of the database that a remove has taken from a field
+(`calculator_moved_not_saved`): the save does not exclude the value yet".
+
+Checked before the first edit:
+- `removeInstance` moves the number of each field behind into the field in front (`moveNumber`); without a number
+  behind, the number of the database of the field in front is taken from the page (`removeEntry`), and the field
+  shows the hint `calculator_moved_not_saved`, but the save sends nothing for it, so the database keeps the number
+- the frontend excludes an object through the logged `db_object::del`, which `sandbox_multi::del` reloads by its id
+  and then deletes, or excludes for the user if someone else uses it; the save deletes the `is a` triple of a removed
+  instance the same way (`calculator_removed_links`)
+- a url var is only complete with its `*_HUMAN` twin and the `HUMAN_TO_STD` row (`docs/llm/coding.md`)
+
+Planned before the first edit (no open question: the task names the target, and the exclude is the logged `del()`):
+- the page sends the group id of the taken number as `gx<key>` (new `url_var::GROUP_EXCLUDE`, twin
+  `group_exclude`) with the label of the field; the hint says that the save deletes it
+- if a later remove moves a number into that field again, the field gets the number of the database back with the
+  new number, so the save updates it and neither deletes it nor adds a second value of the same group
+- `frontend::action_calculator_save` excludes these values after the changed numbers by `value_ui::del` with the
+  confirmation `calculator_excluded_saved`; the parser `calculator_excluded_values` reports an empty group id
+- `unsavedLabels` (section 19) counts the var as a change
+- tests: the parser with a positive and a negative test and the confirmation (`use_case_ui_tests`); in the browser
+  (`system_views_read_tests`) the seed without the numbers of the second child and the new case
+  `remove_first_child`, which sends the group id of the first child, and negative, `remove_saved_child` of the full
+  seed, which sends none
+- `docs/json_structure.md` (the repeat row, also its stale "a share at most what the others leave of 100 %" of
+  section 16)
+- not in this change: the other three points of task 2, e.g. the numbers of a removed instance
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (`moveNumber`, `removeInstance`, `numberField`, `addedHint`, `unsavedLabels`, `movedInstances` as `takenEntries`) | the taken number stays in the database without a var | the group id and the label of the taken number in the form; a moved number back into the field updates the number of the database | the task |
+| `src/main/php/shared/url_var.php`, `src/main/php/web/frontend.php` (`action_calculator_save`, new `calculator_excluded_values`, `calculator_excluded_text`), `src/main/php/shared/enum/messages.php`, `src/main/resources/translations/en.yaml`, `de.yaml` | — | the logged exclude of the taken number with its confirmation; the hint text until the save | the task |
+| `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/unit_read/system_views_read_tests.php`, `src/test/js/portfolio_split_calculator_cases.js`, `src/test/php/const/files.php` | — | the tests | the tests |
+| `docs/json_structure.md`, `docs/llm/pending.md` | the number stays until the save can exclude it; task 1 open | the save excludes it; task 1 in the note of the runs, the first point of task 2 done | the docs and the task list |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the javascript snapshots e.g. `portfolio_split_calculator_js.html` | the old text of `calculator_moved_not_saved` | the new text | the settings embed the texts |
+| `docs/code_*` lists of the developer run e.g. of the url vars or of the messages | — | the new url var and the new message | generated by the run |
+| the case reports, the ids | — | unchanged | no case of a report takes a number of the database, no seed object |
+
+### Unexpected changes
+
+## 21. the form id of a calculator save is read as an attribute
+
+Part of #247, the failures of the developer run of `test/test.php` in the dialog test of section 19 (2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '…' and add the findings to docs/llm/log", with the failures of
+`system_views_read_tests::assert_unsaved_confirm`:
+- `a save of the rates after "Add child" asks first`: 0 dialogs instead of 1, so the two label checks fail too
+- `... and sends nothing after the cancel`: the diff `0//-[]//`, so one form is sent, whose id is an empty object
+- `... and sends the form of the rates`: `calculator_assumptions is not Array`, so the id is again an object
+- the `Array to string conversion` warnings come from the diff message of these array compares
+  (`library::array_explain_missing`), not from the page
+- the snapshot diff of `view Calculator` is the new text of `calculator_moved_not_saved` of section 20, which the
+  run with `AUTO_UPDATE_TEST_FILES` takes; no fix
+
+### Findings
+
+- each save form of the calculator has the hidden input `id` (`url_var::ID`, `system_page::calculator_button_save`);
+  a form gives a named control as its property, so `form.id` is that input element, not the id of the form
+- `confirmUnsaved` compares `event.target.id` with the form ids, so it never finds the other form and never asks;
+  the page sends the save, which loses the added child (the failure of the test is a real failure of the page)
+- `saveCase` has the same compare, so a new case name has never been created by the `updatePut` api: the page
+  has sent the normal save of the inputs instead; no test covers the case field of a page with a base phrase
+- `use_case_cases.js` records `event.target.id`, which `JSON.stringify` writes as `{}`, the `[]` of the diff
+- the other `target.id` reads of the scripts are of inputs e.g. `searchBox`, which have no named control
+
+Planned before the first edit (no open question: the cause is clear and the fix is one read per place):
+- read the id by `getAttribute('id')` in `confirmUnsaved`, `saveCase` and the submit recorder of
+  `use_case_cases.js`, each with a comment why
+- no new test: the failing tests of section 19 cover the dialog and the sent form; the case field stays without a
+  browser test, which the report names for the developer
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (`confirmUnsaved`, `saveCase`) | `event.target.id` | `event.target.getAttribute('id')` | the save asks before it loses the changes of the other form; a new case name is created by the api |
+| `src/test/js/use_case_cases.js` | `event.target.id` | `event.target.getAttribute("id")` | the test records the id of the sent form |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the javascript snapshots | — | unchanged | the snapshots have the settings, not the script |
+| the served copy `/var/www/html` | the old `calculator_json.js` | the new one | the page loads the script of the served copy |
+
+### Unexpected changes

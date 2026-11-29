@@ -284,6 +284,12 @@ body {
     margin: 1rem 0;
 }
 
+/* the descriptions of the pinned views below their links */
+.pinned-descriptions {
+    width: 60%; /* As wide as the links above */
+    margin: 0 0 1rem 0;
+}
+
 /* signup and login section */
 .cta-section {
     width: 50%; /* Sets the container for the logo to 60% of the screen width */

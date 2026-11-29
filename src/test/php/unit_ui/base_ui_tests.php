@@ -550,6 +550,15 @@ class base_ui_tests
         // negative: the static page is the same for every user, so a link never names the user
         $test_name = '... and without the user';
         $t->assert_text_not_contains($test_name, $page_one, url_var::USER . url_var::EQ);
+        // the description of a pinned view below the links, e.g. of "Global problems"
+        $test_name = 'a pinned view with a description has a paragraph below the links with its name in front';
+        $pin_text = ($pin_fields[words::NAME] ?? '') . ': ' . ($pin_fields[words::DESCRIPTION] ?? '');
+        $t->assert_text_contains($test_name, $page_one, '<p>' . $html->esc($pin_text) . '</p>');
+        // negative: a pinned view without a description e.g. "PV and climate" adds no empty block of descriptions
+        $test_name = '... but a pinned view without a description has none';
+        $pin_plain = array_slice(array_filter($pin_lst, fn(array $p) => ($p[words::DESCRIPTION] ?? '') == ''), 0, 1, true);
+        $page_plain = $html->start_page($markers, $pin_plain, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_plain, $html::CLASS_PINNED_DESCRIPTIONS);
         // the static start page has no php head, so the test run writes the font of every page into it
         $test_name = 'the start page has the font of every page';
         $t->assert_text_contains($test_name, $page_one, '--font-page: ' . def::FALLBACK_FONT . ';');

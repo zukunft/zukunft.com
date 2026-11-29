@@ -3080,6 +3080,7 @@ class frontend
         $new_values = $this->calculator_new_values($url_array, $msg_ui);
         $changes = $this->calculator_changes($url_array, $msg_ui);
         $removed = $this->calculator_removed_links($url_array, $msg_ui);
+        $excluded = $this->calculator_excluded_values($url_array, $msg_ui);
         $saved = [];
         if ($do_it) {
             // the is a triples first, because they make the phrases of the new values instances of the page, so the
@@ -3116,6 +3117,15 @@ class frontend
                     $msg_ui->merge($result_msg);
                 }
             }
+            // the numbers of the database that a remove has taken from a field, by the logged exclude of the value
+            foreach ($excluded as $field => $val) {
+                $result_msg = $val->del($msg_ui);
+                if ($result_msg->is_ok()) {
+                    $saved[] = $this->calculator_excluded_text($url_array, (string)$field);
+                } else {
+                    $msg_ui->merge($result_msg);
+                }
+            }
             foreach ($removed as $field => $trp) {
                 $result_msg = $trp->del($msg_ui);
                 if ($result_msg->is_ok()) {
@@ -3131,7 +3141,7 @@ class frontend
             }
         }
         $url = [url_var::MASK => $url_array[url_var::MASK], url_var::ID => $url_array[url_var::ID] ?? 0];
-        $has_writes = ($links != [] or $new_values != [] or $changes != [] or $removed != []);
+        $has_writes = ($links != [] or $new_values != [] or $changes != [] or $removed != [] or $excluded != []);
         if (!$msg_ui->is_ok()) {
             $url = array_merge($this->calculator_numbers($url_array), $url);
         } elseif (!$has_writes) {
@@ -3377,6 +3387,45 @@ class frontend
         $html = new html_base();
         $vars = [msg_id::VAR_NAME => $html->esc((string)($url_array[url_var::NAME . $field] ?? ''))];
         return [$html->esc($mtr->txt(msg_id::CALCULATOR_REMOVED_SAVED)), $vars];
+    }
+
+    /**
+     * the numbers of the database that a remove has taken from a field, which the save excludes (see calculator_json.js
+     * moveNumber)
+     *
+     * @param array $url_array the submitted calculator form
+     * @param user_message_ui $msg_ui to report a field that has been sent without a group id
+     * @return value_ui[] per field key the value to exclude with only its group id
+     */
+    function calculator_excluded_values(array $url_array, user_message_ui $msg_ui): array
+    {
+        $result = [];
+        foreach ($this->calculator_field_vars($url_array, url_var::GROUP_EXCLUDE) as $field => $grp_id) {
+            if ((string)$grp_id == '') {
+                log_err_msg_ui('the calculator field ' . $field . ' has been sent without the group id of its excluded number', $msg_ui);
+            } else {
+                $val = new value_ui();
+                $val->set_id(is_numeric($grp_id) ? (int)$grp_id : (string)$grp_id);
+                $result[$field] = $val;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the confirmation of a number of the database that the save has excluded
+     *
+     * @param array $url_array the submitted calculator form with the label of each field
+     * @param string $field the phrase id of the instance of the field
+     * @return array the escaped translated message and its html vars e.g. for "Target weight second child: the number
+     *               is deleted"
+     */
+    function calculator_excluded_text(array $url_array, string $field): array
+    {
+        global $mtr;
+        $html = new html_base();
+        $vars = [msg_id::VAR_NAME => $html->esc((string)($url_array[url_var::NAME . $field] ?? ''))];
+        return [$html->esc($mtr->txt(msg_id::CALCULATOR_EXCLUDED_SAVED)), $vars];
     }
 
     /**

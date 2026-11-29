@@ -120,6 +120,10 @@ class system_views_read_tests
     const string CASE_RESULT_ID = 'caseResult';
     const string CASE_MISSING = 'missing';
     const string CASE_PAGE = 'page';
+    // the texts of the dialogs that a case has answered with cancel and the ids of the forms that it has sent
+    // (use_case_cases.js CASE_DIALOGS and CASE_SENT)
+    const string CASE_DIALOGS = 'dialogs';
+    const string CASE_SENT = 'sent';
     // the case without an input, to read a page as a browser shows it after its script has run
     const string CASE_UNCHANGED = 'unchanged';
     // the field of the case test_files::PV_CASE_MISSING_FIELD that no page has
@@ -140,6 +144,14 @@ class system_views_read_tests
     const string SPLIT_CHILD_WEIGHT = '23';
     const string STORED_CHILD_WEIGHT = '35';
     const string PARENT_WEIGHT = '30';
+    // the hidden label var of the weight of the first child and of a rate, which the script puts in the form of its field
+    const string FIRST_CHILD_NAME_VAR = 'value="Target weight first child" form="';
+    const string RATE_NAME_VAR = 'value="Exchange rate" form="';
+    // the labels of the weights that "Add child" changes, which a save of the rates would lose
+    const string LABEL_FIRST_CHILD = 'Target weight first child';
+    const string LABEL_THIRD_CHILD = 'Target weight third child';
+    // the phrase of the weight of a child in the seed of the portfolio split page
+    const string TARGET_SHARE = 'target share';
 
     /**
      * render every system view with the data read from the database and compare it with the snapshot
@@ -1541,6 +1553,8 @@ class system_views_read_tests
                     test_files::PORTFOLIO_SPLIT_CALCULATOR_JS, test_files::PORTFOLIO_CASE_DIFF_PREFIX, $case, true);
             }
             $this->assert_calculator_save_vars($t, $brw, $page);
+            $this->assert_unsaved_confirm($t, $brw, $page);
+            $this->assert_taken_number($t, $brw, $page_html, $page);
             $this->assert_instance_results($t, $brw, $page_html, $page);
             unlink($sample);
             unlink($page);
@@ -1551,7 +1565,7 @@ class system_views_read_tests
     /**
      * the save vars that the script of the portfolio split page draws as hidden inputs, which no case report shows,
      * because a report compares the texts of the page (frontend::action_calculator_save reads them), and the weights
-     * of the children after "Add child", which the save writes
+     * of the children after "Add child", which the save writes, and the forms of the rates and of the weights
      *
      * @param test_cleanup $t the test environment
      * @param headless_browser $brw the started headless browser
@@ -1586,6 +1600,15 @@ class system_views_read_tests
         // negative: the added child does not take the weight that the parent has
         $test_name = '... but not the weight of the parent';
         $t->assert_not($test_name, $third_weight, self::PARENT_WEIGHT);
+        // the rates join the form of their own save "Save FX rates", so that the save of the inputs does not send them
+        $test_name = 'the script puts the rates in the form of the assumptions';
+        $asm_form = views::CALCULATOR . system_page::CALC_ASSUMPTION_FORM_SUFFIX;
+        $t->assert_text_contains($test_name, $added_html, self::RATE_NAME_VAR . $asm_form . '"');
+        $test_name = '... and the weights of the children in the form of the inputs';
+        $t->assert_text_contains($test_name, $added_html, self::FIRST_CHILD_NAME_VAR . views::CALCULATOR . '"');
+        // negative: the save of the inputs sends no rate
+        $test_name = '... which has no rate';
+        $t->assert_text_not_contains($test_name, $added_html, self::RATE_NAME_VAR . views::CALCULATOR . '"');
         $removed_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
         $removed_trp = $this->hidden_vars($removed_html, url_var::TRIPLE);
         $test_name = 'a removed child of the database sends the id of its is a triple';
@@ -1601,6 +1624,74 @@ class system_views_read_tests
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::TRIPLE), []);
         $test_name = '... and none to add';
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::PHRASE_TO), []);
+    }
+
+    /**
+     * a save of one form reloads the page and so loses the changes of the other form, which the script asks for first
+     * (calculator_json.js confirmUnsaved); the case answers the dialog with cancel and keeps a sent save on the page,
+     * so that no case writes to the database
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_unsaved_confirm(test_cleanup $t, headless_browser $brw, string $page): void
+    {
+        $test_name = 'a save of the rates after "Add child" asks first';
+        $added = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_AFTER_ADD);
+        $dialogs = $added[self::CASE_DIALOGS] ?? [];
+        $t->assert($test_name, count($dialogs), 1);
+        $dialog = (string)($dialogs[0] ?? '');
+        $test_name = '... with the label of the added child';
+        $t->assert_text_contains($test_name, $dialog, self::LABEL_THIRD_CHILD);
+        $test_name = '... and of a child whose weight the add has split';
+        $t->assert_text_contains($test_name, $dialog, self::LABEL_FIRST_CHILD);
+        $test_name = '... and sends nothing after the cancel';
+        $t->assert($test_name, $added[self::CASE_SENT] ?? null, []);
+        // negative: without a change of the inputs the save of the rates loses nothing
+        $test_name = 'a save of the rates without a change of the inputs does not ask';
+        $unchanged = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
+        $t->assert($test_name, $unchanged[self::CASE_DIALOGS] ?? null, []);
+        $test_name = '... and sends the form of the rates';
+        $asm_form = views::CALCULATOR . system_page::CALC_ASSUMPTION_FORM_SUFFIX;
+        $t->assert($test_name, $unchanged[self::CASE_SENT] ?? null, [$asm_form]);
+    }
+
+    /**
+     * a remove moves the number behind into the field in front, so without a number behind the field in front loses its
+     * number of the database, which the save excludes (calculator_json.js moveNumber): the seed without the target share
+     * of the second child and "Remove the first child"
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page_html the generated javascript page
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_taken_number(test_cleanup $t, headless_browser $brw, string $page_html, string $page): void
+    {
+        $seed = $t->page_seed($page_html);
+        $values = $seed[json_fields::VALUES] ?? [];
+        $is_share_of = fn(array $val, string $child) => (in_array($child, $val[json_fields::WORDS] ?? [])
+            and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? []));
+        $part_seed = $seed;
+        $part_seed[json_fields::VALUES] = array_values(array_filter($values,
+            fn(array $val) => !$is_share_of($val, triple_names::PORTFOLIO_SECOND_CHILD)));
+        $first = array_values(array_filter($values, fn(array $val) => $is_share_of($val, triple_names::FIRST_CHILD_PORTFOLIO)));
+        $first_id = (string)($first[0][json_fields::ID] ?? '');
+        $part = $brw->page_copy($t->with_page_seed($page_html, $part_seed),
+            test_files::PORTFOLIO_SPLIT_CALCULATOR_CASES, test_files::USE_CASE_CASES);
+        $taken_html = $this->pv_case($brw, $part, test_files::PORTFOLIO_CASE_REMOVE_FIRST_CHILD)[self::CASE_PAGE];
+        unlink($part);
+        $test_name = 'the seed of the test has no target share of the second child';
+        $t->assert($test_name, count($part_seed[json_fields::VALUES]), count($values) - 1);
+        $test_name = 'a remove that takes the number of the database from the first child sends its group id to exclude';
+        $t->assert($test_name, array_values($this->hidden_vars($taken_html, url_var::GROUP_EXCLUDE)), [$first_id]);
+        // negative: with the number of the second child the first child keeps a number, so nothing is excluded
+        $test_name = '... but not if the field behind has a number';
+        $full_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_FIRST_CHILD)[self::CASE_PAGE];
+        $t->assert($test_name, $this->hidden_vars($full_html, url_var::GROUP_EXCLUDE), []);
     }
 
     /**

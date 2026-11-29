@@ -7547,6 +7547,10 @@
             /frontend.php
     \-- calculator_removed_text - section for function calculator_removed_text not yet defined that it should be execute
              in /frontend.php
+    \-- calculator_excluded_values - section for function calculator_excluded_values not yet defined that it should be e
+            xecute in /frontend.php
+    \-- calculator_excluded_text - section for function calculator_excluded_text not yet defined that it should be execu
+            te in /frontend.php
     \-- url_to_back_url - section for function url_to_back_url not yet defined that it should be execute in /frontend.ph
             p
     \-- url_with_selected_phrase - section for function url_with_selected_phrase not yet defined that it should be execu
@@ -11278,6 +11282,11 @@
                 dded, e.g.
     \-- calculator_removed_text
         \-- frontend - the confirmation of an instance of the database whose is a triple the save has deleted
+    \-- calculator_excluded_values
+        \-- frontend - the numbers of the database that a remove has taken from a field,
+                 which the save excludes (see calculator_json.js
+    \-- calculator_excluded_text
+        \-- frontend - the confirmation of a number of the database that the save has excluded
     \-- url_to_back_url
         \-- frontend - the previous page of a url built from its '9'-prefixed back targets, ready to be used directly as
     \-- url_with_selected_phrase

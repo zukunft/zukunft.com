@@ -15,6 +15,26 @@ const CASE_PAGE = "page";
 /* the key of a case with the buttons that the case presses before it types the numbers, e.g. "Add child", because a
    pressed button can add a field that the numbers fill */
 const CASE_PRESS = "press";
+/* the texts of the dialogs that the case has answered with cancel, and the ids of the forms whose save the page has
+   sent, which the case keeps on the page, so that no case writes to the database */
+const CASE_DIALOGS = "dialogs";
+const CASE_SENT = "sent";
+const caseDialogs = [];
+const caseSent = [];
+
+window.confirm = function (text) {
+    caseDialogs.push(text);
+    return false;
+};
+
+/* after the listeners of the page, so only a save that the page has not stopped counts as sent */
+window.addEventListener("submit", function (event) {
+    if (!event.defaultPrevented) {
+        // the attribute, because the property id of a form is its hidden input named id
+        caseSent.push(event.target.getAttribute("id"));
+    }
+    event.preventDefault();
+});
 
 /* the button of the page with the text, the title or the aria label e.g. "Remove the second child" */
 function buttonOf(label) {
@@ -88,6 +108,8 @@ window.addEventListener("load", function () {
     }));
     const caseResult = {};
     caseResult[CASE_MISSING] = missing;
+    caseResult[CASE_DIALOGS] = caseDialogs;
+    caseResult[CASE_SENT] = caseSent;
     caseResult[CASE_PAGE] = document.documentElement.outerHTML;
     const caseElement = document.createElement("pre");
     caseElement.textContent = JSON.stringify(caseResult);

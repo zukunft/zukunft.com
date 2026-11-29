@@ -291,6 +291,8 @@ class html_base
     const string CLASS_LOGO_SECTION = 'logo-section';
     // the links to the pinned views below the search field of the start page
     const string CLASS_PINNED_SECTION = 'pinned-section';
+    // the descriptions of the pinned views below their links
+    const string CLASS_PINNED_DESCRIPTIONS = 'pinned-descriptions';
     const string CLASS_CONTAINER = 'container';
     // the css-only tab box classes (see tab_box and the matching :target rules in style_html.css)
     const string CLASS_TABS = 'css-tabs';
@@ -362,18 +364,28 @@ class html_base
      * (see docs/llm/frontend.md)
      *
      * @param string $page the html code of the start page e.g. of index.html
-     * @param array $pin_lst the pinned views by url name, each with the url, name and tooltip of config.yaml
+     * @param array $pin_lst the pinned views by url name, each with the url, name, tooltip and description of config.yaml
      * @param user_message|Message $msg to report a configured font or colour that css could misread
-     * @return string the start page with the style and the links or the unchanged part if its markers are missing
+     * @return string the start page with the style, the links and below them the descriptions or the unchanged part if
+     *                its markers are missing
      */
     function start_page(string $page, array $pin_lst, user_message|Message $msg): string
     {
         $links = '';
+        $texts = '';
         foreach ($pin_lst as $pin) {
             $links .= $this->ref($pin[words::URL] ?? '', $pin[words::NAME] ?? '',
                 $pin[words::TOOLTIP] ?? '', with_user: false);
+            // e.g. "Global problems: this is a priority list ..."; a pinned view without a description has no paragraph
+            $text = $pin[words::DESCRIPTION] ?? '';
+            if ($text != '') {
+                $texts .= $this->p($this->esc(($pin[words::NAME] ?? '') . ': ' . $text));
+            }
         }
         $pinned = $this->div($links, self::CLASS_PINNED_SECTION);
+        if ($texts != '') {
+            $pinned .= $this->div($texts, self::CLASS_PINNED_DESCRIPTIONS);
+        }
         $result = $this->static_page($page, $msg);
         return $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
     }

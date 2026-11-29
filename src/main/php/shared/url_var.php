@@ -197,6 +197,8 @@ class url_var
     const string FORMULA_TYPE = 'fy';
     const string GROUP = 'g';
     const string GROUP_NAME = 'gn'; // TODO Prio 3 maybe it is possible to use NAME
+    // the group id of a value that the save excludes e.g. the number of the database that a remove has taken from a calculator field
+    const string GROUP_EXCLUDE = 'gx';
     const string SOURCE_GROUP_NAME = 'gs'; // the group of the numbers that a result is calculated from
     const string LOG = 'h'; // h for history of the object
     const string LOG_STATUS = 'ha'; // the stAtus of a system log entry
@@ -696,6 +698,7 @@ class url_var
     // group
     const string GROUP_HUMAN = 'group_ig';
     const string GROUP_NAME_HUMAN = 'group_name';
+    const string GROUP_EXCLUDE_HUMAN = 'group_exclude';
     const string SOURCE_GROUP_NAME_HUMAN = 'source_group_name';
 
     // value
@@ -980,6 +983,7 @@ class url_var
         // group
         [self::GROUP_HUMAN, self::GROUP],
         [self::GROUP_NAME_HUMAN, self::GROUP_NAME],
+        [self::GROUP_EXCLUDE_HUMAN, self::GROUP_EXCLUDE],
         [self::SOURCE_GROUP_NAME_HUMAN, self::SOURCE_GROUP_NAME],
 
         // value

@@ -329,6 +329,7 @@ class system_page extends component
         msg_id::CALCULATOR_ADDED_NO_NUMBER,
         msg_id::CALCULATOR_REMOVED_NOT_SAVED,
         msg_id::CALCULATOR_MOVED_NOT_SAVED,
+        msg_id::CALCULATOR_UNSAVED_LOST,
         msg_id::CALCULATOR_CHECK_VALUE,
         msg_id::CALCULATOR_CHECK_EXPECTED,
         msg_id::CALCULATOR_CHECK_CALCULATED,
@@ -1709,7 +1710,7 @@ class system_page extends component
                     styles::INPUTS);
                 $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions);
                 $asm_form = $this->calculator_assumption_form($calc, $form_name);
-                $asm_save = $this->calculator_assumption_save($calc, $form_name, $msk_key, $dbo);
+                $asm_save = $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo);
                 $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $asm_form, $url_arr, true)
                     . $list->assumption_fields($dbo, $msg, $cfg, $asm_form, $url_arr, $listed)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION), $asm_save);
@@ -1777,20 +1778,21 @@ class system_page extends component
     /**
      * @param calculator|null $calc the calculator reader of the page, null e.g. for the preview of the editor
      * @param string $form_name the id of the save form of the inputs
+     * @param string $asm_form the id of the form of the assumption fields (calculator_assumption_form)
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
      * @return string the html code of the own save form of the assumptions with the label of their save keyword e.g.
-     *                "Save FX rates", '' if they have none (calculator_assumption_form)
+     *                "Save FX rates", '' if they join the form of the inputs
      */
     private function calculator_assumption_save(
         ?calculator                                           $calc,
         string                                                $form_name,
+        string                                                $asm_form,
         string|int                                            $msk_key,
         db_object|type_object|combine_named|sandbox_list|null $dbo
     ): string
     {
         $result = '';
-        $asm_form = $this->calculator_assumption_form($calc, $form_name);
         if ($calc != null and $asm_form != $form_name) {
             $label = $calc->button_label($calc->group(triples::CALCULATOR_ASSUMPTION), triples::CALCULATOR_SAVE);
             $result = $this->calculator_button_save($asm_form, $msk_key, $dbo, $label);
@@ -2217,12 +2219,13 @@ class system_page extends component
     ): array
     {
         global $ui_sys;
+        $asm_form = $this->calculator_assumption_form($calc, $form_name);
         return [
             self::CALC_PAGE_FORMAT => new ui_list()->calculator_number_format(),
             self::CALC_PAGE_FORM => $form_name,
             self::CALC_PAGE_SAVE => $this->calculator_button_save($form_name, $msk_key, $dbo),
-            self::CALC_PAGE_ASSUMPTION_FORM => $this->calculator_assumption_form($calc, $form_name),
-            self::CALC_PAGE_ASSUMPTION_SAVE => $this->calculator_assumption_save($calc, $form_name, $msk_key, $dbo),
+            self::CALC_PAGE_ASSUMPTION_FORM => $asm_form,
+            self::CALC_PAGE_ASSUMPTION_SAVE => $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo),
             self::CALC_PAGE_REPORT => new ui_list()->calculator_report_url($dbo->phrase()->id()),
             self::CALC_PAGE_TEXTS => $this->message_texts(self::CALC_PAGE_TEXT_IDS),
             self::CALC_PAGE_KEYWORDS => self::CALC_PAGE_KEYWORD_NAMES,

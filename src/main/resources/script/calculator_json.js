@@ -91,6 +91,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const PHRASE_LIST_VAR = 'pl';
     const PHRASE_TO_VAR = 'pt';
     const TRIPLE_VAR = 't';
+    // the exclude of a number of the database that a remove has taken from a field, the same as url_var GROUP_EXCLUDE
+    const GROUP_EXCLUDE_VAR = 'gx';
     // the styles of the calculator page of the server (web/html/styles.php, view_styles::USE_CASE)
     const STYLE = {
         grid: 'grid', panel: 'panel', inputs: 'inputs', field: 'field',
@@ -140,6 +142,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         copy_json: 'calculator_copy_json', copy_csv: 'calculator_copy_csv', remove: 'calculator_remove',
         added_not_saved: 'calculator_added_not_saved', added_no_number: 'calculator_added_no_number',
         removed_not_saved: 'calculator_removed_not_saved', moved_not_saved: 'calculator_moved_not_saved',
+        unsaved_lost: 'calculator_unsaved_lost',
         diagram_final: 'calculator_diagram_final',
         case_name: 'calculator_case_name', case_failed: 'calculator_case_failed',
         check_value: 'calculator_check_value', check_expected: 'calculator_check_expected',
@@ -226,8 +229,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     // per instance of the database that the remove button has taken from the page the repeated phrase and the phrase ids
     // of its is a triples, which the save deletes
     const removedInstances = new Map();
-    // the instances of the database whose number of the database a remove has taken from the field, which the save does not exclude yet
-    const movedInstances = new Set();
+    // per instance of the database the entry of the database that a remove has taken from its field, which the save excludes
+    const takenEntries = new Map();
     // the sensitivity table calculates the page once per cell, so only while the user has it open
     let sensitivityOpen = false;
     // the values and results that the results of the page use (see operandValues)
@@ -1871,12 +1874,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         } else if (entry !== null) {
             input += saveVars(key, entry, lbl, unit, form);
         }
-        // the label also without a number, because the save confirms the added instance with it
+        // the label also without a number, because the save confirms the added instance and the excluded number with it
+        const taken = takenEntries.get(instance);
         if (addedInstances.has(instance)) {
             input += hidden(PHRASE_TO_VAR + key, idOf(name), form);
-            if (entry === null) {
-                input += hidden(NAME_VAR + key, lbl, form);
-            }
+        } else if (taken !== undefined) {
+            input += hidden(GROUP_EXCLUDE_VAR + key, taken.id, form);
+        }
+        if (entry === null && (addedInstances.has(instance) || taken !== undefined)) {
+            input += hidden(NAME_VAR + key, lbl, form);
         }
         if (entry !== null) {
             inputEntries.set(field, entry);
@@ -1891,14 +1897,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the hint of an instance that the add button has added until the save, with the reason first if it has no number;
-       or of an instance whose number of the database a remove has taken from the field, which the save does not
-       exclude yet */
+       or of an instance whose number of the database a remove has taken from the field, which the save excludes */
     function addedHint(instance, entry) {
         let text = '';
         if (addedInstances.has(instance)) {
             const noNumber = entry === null ? TEXTS[TXT.added_no_number] + ' ' : '';
             text = noNumber + TEXTS[TXT.added_not_saved];
-        } else if (movedInstances.has(instance)) {
+        } else if (takenEntries.has(instance)) {
             text = TEXTS[TXT.moved_not_saved];
         }
         return text === '' ? '' : block('span', esc(text), STYLE.hint);
@@ -2099,11 +2104,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function removedHint(item) {
         const names = [];
         let vars = '';
+        const form = formOf(item);
         removedInstances.forEach(function (removed, instance) {
             if (removed.name === item.to) {
                 names.push(phraseLabel(instance));
                 vars += removed.links.map(function (link) {
-                    const form = formOf(item);
                     return hidden(TRIPLE_VAR + idOf(instance), link.replace(/^-/, ''), form) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance), form);
                 }).join('');
             }
@@ -2180,7 +2185,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const last = list[list.length - 1];
             const links = removeKindLink(last, item.to);
             removeEntries(last);
-            movedInstances.delete(last);
+            takenEntries.delete(last);
             if (addedInstances.has(last)) {
                 addedInstances.delete(last);
             } else {
@@ -2194,17 +2199,21 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the number of the instance behind for the instance in front, like an input of the user: an entry of the database
        keeps its id, so the save writes the new number, and a field in front without a number gets an added one like a
        new instance (newInstanceEntry), which the save adds; without a number behind the field in front has none either,
-       and as the save does not exclude a number of the database yet, the field says so (addedHint) */
+       and the save excludes its number of the database (takenEntries), until a later move gives the field a number
+       again, which then updates the number of the database instead of adding a second value of the same phrases */
     function moveNumber(from, to, valuePhrase) {
         const source = optionEntry(valuePhrase, from);
         const target = optionEntry(valuePhrase, to);
+        const taken = takenEntries.get(to);
         if (!addedInstances.has(to) && takesStored(source, target)) {
-            movedInstances.add(to);
-        } else if (source !== null) {
-            movedInstances.delete(to);
+            takenEntries.set(to, target);
         }
         if (source === null) {
             removeEntry(target);
+        } else if (target === null && taken !== undefined) {
+            taken.number = source.number;
+            pool.push(taken);
+            takenEntries.delete(to);
         } else if (target === null) {
             const words = replacedPhrase(source.words, from, to);
             pool.push({
@@ -2537,7 +2546,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* a new case name first creates the case by the updatePut api and then opens its page, which loads the new database ids, so that the next save updates the values by the normal form */
     function saveCase(event) {
         const name = document.getElementById(CASE_FIELD_ID)?.value.trim() || '';
-        if (event.target.id === FORM && name !== '' && name !== caseName()) {
+        // the attribute, because the property id of a form is its hidden input named id
+        if (event.target.getAttribute('id') === FORM && name !== '' && name !== caseName()) {
             event.preventDefault();
             const token = event.target.querySelector('input[name="token"]').value;
             fetch(CASE_ROUTE, {
@@ -2561,6 +2571,68 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 caseProblem(error.message);
             });
         }
+    }
+
+    /* each save reloads the page, so a save of one form loses the changes of the other e.g. an added child after
+       "Save FX rates": the user confirms the loss or keeps the page (system_page::calculator_assumption_form) */
+    function confirmUnsaved(event) {
+        // the attribute, because the property id of a form is its hidden input named id
+        const form = event.target.getAttribute('id');
+        const other = form === FORM ? ASSUMPTION_FORM : (form === ASSUMPTION_FORM ? FORM : form);
+        const lost = other === form ? [] : unsavedLabels(other);
+        if (lost.length > 0 && !window.confirm(TEXTS[TXT.unsaved_lost] + ' ' + lost.join(', '))) {
+            event.preventDefault();
+            // also without the save of a case (saveCase)
+            event.stopImmediatePropagation();
+        }
+    }
+
+    /* the labels of the changes that the save of the form would write, by the rule of the save: a number that differs
+       from its shown number, a new number, an added and a removed instance (frontend::action_calculator_save) */
+    function unsavedLabels(form) {
+        const vars = new Map();
+        host.querySelectorAll('[form="' + form + '"]').forEach(function (el) {
+            vars.set(el.name, el);
+        });
+        const shownVar = PRE_VAR + NUMBER_VAR;
+        const keys = new Set();
+        vars.forEach(function (el, name) {
+            if (name.startsWith(shownVar)) {
+                const key = name.slice(shownVar.length);
+                const number = sentNumber(vars.get(NUMBER_VAR + key));
+                if (number !== '' && !isNaN(Number(number)) && Number(number) !== Number(el.value)) {
+                    keys.add(key);
+                }
+            } else if (name.startsWith(PHRASE_LIST_VAR)) {
+                const key = name.slice(PHRASE_LIST_VAR.length);
+                if (sentNumber(vars.get(NUMBER_VAR + key)) !== '') {
+                    keys.add(key);
+                }
+            } else if (name.startsWith(PHRASE_TO_VAR)) {
+                keys.add(name.slice(PHRASE_TO_VAR.length));
+            } else if (name.startsWith(GROUP_EXCLUDE_VAR)) {
+                keys.add(name.slice(GROUP_EXCLUDE_VAR.length));
+            } else if (name.startsWith(TRIPLE_VAR)) {
+                keys.add(name.slice(TRIPLE_VAR.length));
+            }
+        });
+        const labels = Array.from(keys).map(function (key) {
+            return vars.get(NAME_VAR + key)?.value || '';
+        }).filter(function (lbl) {
+            return lbl !== '';
+        });
+        // e.g. the six exchange rates, which have the same label
+        const result = Array.from(new Set(labels));
+        return result;
+    }
+
+    /* the number that the save gets of a field, '' without a field */
+    function sentNumber(field) {
+        let result = '';
+        if (field !== undefined) {
+            result = field.type === 'checkbox' ? (field.checked ? field.value : '0') : field.value;
+        }
+        return result;
     }
 
     /* the own hint of a table item below the table (ui_list::calculator_table_hint) */
@@ -3303,6 +3375,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     host.innerHTML = title() + block('div', inputPanel() + resultPanel(), STYLE.grid);
     host.addEventListener('input', refreshResults);
     host.addEventListener('change', refreshResults);
+    // first, so that a save that the user keeps from losing the changes of the other form sends no case either
+    host.addEventListener('submit', confirmUnsaved);
     host.addEventListener('submit', saveCase);
     host.addEventListener('click', applyPreset);
     host.addEventListener('click', addInstance);

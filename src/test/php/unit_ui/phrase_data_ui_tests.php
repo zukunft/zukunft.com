@@ -159,6 +159,9 @@ class phrase_data_ui_tests
     const string RATE_EUR_SHOWN = '0.98';
     const string SAVE_FX_LABEL = 'Save FX rates';
     const array ASSUMPTIONS_SAVE_TRIPLES = ['portfolio split assumptions save', 'portfolio split assumptions save label'];
+    // the hidden label var of the weight of the first child and of a rate, which joins the form of its field
+    const string FIRST_CHILD_NAME_VAR = 'value="Target weight first child" form="';
+    const string RATE_NAME_VAR = 'value="Exchange rate" form="';
     // the line of the EUR rate of the box of the exchange rates in the definition pdf of the calculator editor
     const string REPORT_RATE_LINE = 'EUR 0.98 CHF per EUR';
     // the id of the scaled exchange rate that the test of the fields per unit adds to the seed
@@ -752,7 +755,9 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $save_html, self::SAVE_FX_LABEL);
         // negative: the inputs e.g. the weights of the children stay in the form of the main save
         $test_name = '... but the inputs stay in the form of the inputs';
-        $t->assert_text_contains($test_name, $save_html, 'form="' . self::LIMIT_FORM . '"');
+        $t->assert_text_contains($test_name, $save_html, self::FIRST_CHILD_NAME_VAR . self::LIMIT_FORM . '"');
+        $test_name = '... which sends no rate';
+        $t->assert_text_not_contains($test_name, $save_html, self::RATE_NAME_VAR . self::LIMIT_FORM . '"');
         // negative: assumptions without the keyword e.g. of the other pages join the form of the inputs
         $test_name = 'without the save keyword the rates join the form of the inputs';
         $no_save_seed = $seed;

@@ -42,5 +42,19 @@ const CASES = {
        generated page (system_views_read_tests::assert_calculator_save_vars), so without a case report */
     remove_saved_child: {
         "press": ["Remove the second child"]
+    },
+    /* the first child takes the number of the second child, or without one loses its number of the database, which the
+       save excludes; only for the save vars of the generated page (system_views_read_tests::assert_taken_number) */
+    remove_first_child: {
+        "press": ["Remove the first child"]
+    },
+    /* the save of the rates after "Add child", which would lose the added child and the split weights, so the page
+       asks first; only for the generated page (system_views_read_tests::assert_unsaved_confirm), without a report */
+    save_fx_after_add: {
+        "press": ["Add child", "Save FX rates"]
+    },
+    /* the save of the rates without a change of the inputs, which the page sends without asking */
+    save_fx_unchanged: {
+        "press": ["Save FX rates"]
     }
 };

@@ -460,7 +460,9 @@ in *Using a config.yaml setting in a script* in `docs/llm/architecture.md`.
 `/index.html` and the short urls in the docroot (`/pv`, `/nnp`, …) are static
 files, so no request reads the config for them. The pinned views of
 `config.yaml` (`system` → `view` → `startup` → `pinned views`) are keyed by
-their url name, and each has a `url`, a `name` and a `tooltip`. A pinned view
+their url name, and each has a `url`, a `name`, a `tooltip` and optionally a
+`description`, which the start page shows below the links with the name in
+front. A pinned view
 with an empty `url`, which the import does not save as a value, and with a
 `view name` opens that view, with its `phrase name` if it has one,
 e.g. the view `Calculator` with the triple `example PV installation`,
