@@ -1903,6 +1903,21 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the values of the calculator input test and a number of the page, Bern and 2020, the
+     *         value phrase of the canton (canton side result), which makes Bern an instance of the repeated canton of
+     *         the page (calculator::is_instance)
+     */
+    function value_list_calculator_instance_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $page = new test_triples($this->env)->zh_city()->phrase();
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_bern()->phrase(), $t_wrd->word_2020()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * @param float $num the number of the verdict, below minus 10 for the first state, above 10 for the second and else the third
      * @return value_list_ui the number and the threshold of the verdict and the ends of its meter from -100 to 100 (test_triples::calculator_zh_decision)
      */

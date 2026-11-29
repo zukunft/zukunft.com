@@ -164,7 +164,7 @@ class calculator_report
     function pdf(word|triple|null $dbo, user_message $msg, data_object $dto, DateTime $time, ?Closure $step = null): string
     {
         $result = '';
-        $calc = $dbo == null ? null : new calculator($dbo->phrase(), $dto->phr_lst);
+        $calc = $dbo == null ? null : new calculator($dbo->phrase(), $dto->phr_lst, $dto->val_lst);
         if ($calc?->is_calculator()) {
             $list = new ui_list();
             $step?->__invoke(msg_id::CALCULATOR_REPORT_STEP_NUMBERS);

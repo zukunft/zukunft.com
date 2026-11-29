@@ -557,6 +557,8 @@ class base_ui_tests
         // negative: a pinned view without a description e.g. "PV and climate" adds no empty block of descriptions
         $test_name = '... but a pinned view without a description has none';
         $pin_plain = array_slice(array_filter($pin_lst, fn(array $p) => ($p[words::DESCRIPTION] ?? '') == ''), 0, 1, true);
+        // else the start page without any pinned view would pass the test
+        $t->assert_greater_zero($test_name, count($pin_plain));
         $page_plain = $html->start_page($markers, $pin_plain, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_plain, $html::CLASS_PINNED_DESCRIPTIONS);
         // the static start page has no php head, so the test run writes the font of every page into it

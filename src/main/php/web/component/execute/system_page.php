@@ -328,7 +328,6 @@ class system_page extends component
         msg_id::CALCULATOR_ADDED_NOT_SAVED,
         msg_id::CALCULATOR_ADDED_NO_NUMBER,
         msg_id::CALCULATOR_REMOVED_NOT_SAVED,
-        msg_id::CALCULATOR_MOVED_NOT_SAVED,
         msg_id::CALCULATOR_UNSAVED_LOST,
         msg_id::CALCULATOR_CHECK_VALUE,
         msg_id::CALCULATOR_CHECK_EXPECTED,
@@ -1654,7 +1653,7 @@ class system_page extends component
         $result = '';
         if (($dbo instanceof word or $dbo instanceof triple) and $dbo->name() != '') {
             $html = new html_base();
-            $calc = new calculator($dbo->phrase(), $cfg?->phr_lst ?? new phrase_list());
+            $calc = new calculator($dbo->phrase(), $cfg?->phr_lst ?? new phrase_list(), $cfg?->val_lst);
             // escape the user settable texts, because the title is shown as raw html;
             // a h4, because the use case style of style_html.css formats the h4 of the header
             $result = $html->block(html_base::H4, $html->esc($calc->title()));
@@ -1696,7 +1695,7 @@ class system_page extends component
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
             $html = new html_base();
             $list = new ui_list();
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $inputs = $calc->items(triples::CALCULATOR_INPUT);
             $assumptions = $calc->items(triples::CALCULATOR_ASSUMPTION);
             if ($inputs != [] or $assumptions != []) {
@@ -2065,7 +2064,7 @@ class system_page extends component
         $result = '';
         $calc = null;
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
         }
         // a phrase without calculator triples loads no result, because it shows none
         if ($calc?->is_calculator()) {
@@ -2167,7 +2166,7 @@ class system_page extends component
         $result = '';
         if ($this->is_javascript_calculator($dbo, $msg, $cfg)) {
             $html = new html_base();
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $settings = $this->calculator_page_settings($dbo, $calc, $form_name, $msk_key, $msg);
             // the host is the use case page itself, so that it has the width of the page of the server
             $result = $html->div('', view_styles::USE_CASE, self::CALC_PAGE_HOST_ID)
@@ -2193,7 +2192,7 @@ class system_page extends component
     {
         $result = false;
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $result = ($calc->is_calculator() and $this->calculator_uses_javascript($msg));
         }
         return $result;

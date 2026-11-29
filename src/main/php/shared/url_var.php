@@ -197,7 +197,7 @@ class url_var
     const string FORMULA_TYPE = 'fy';
     const string GROUP = 'g';
     const string GROUP_NAME = 'gn'; // TODO Prio 3 maybe it is possible to use NAME
-    // the group id of a value that the save excludes e.g. the number of the database that a remove has taken from a calculator field
+    // the group ids of the values that the save excludes e.g. the numbers of the page of an instance that the remove button of a calculator has taken
     const string GROUP_EXCLUDE = 'gx';
     const string SOURCE_GROUP_NAME = 'gs'; // the group of the numbers that a result is calculated from
     const string LOG = 'h'; // h for history of the object

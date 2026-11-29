@@ -7539,8 +7539,6 @@
             /frontend.php
     \-- calculator_new_links - section for function calculator_new_links not yet defined that it should be execute in /f
             rontend.php
-    \-- calculator_removed_links - section for function calculator_removed_links not yet defined that it should be execu
-            te in /frontend.php
     \-- calculator_saved_new_text - section for function calculator_saved_new_text not yet defined that it should be exe
             cute in /frontend.php
     \-- calculator_added_text - section for function calculator_added_text not yet defined that it should be execute in 
@@ -7549,8 +7547,6 @@
              in /frontend.php
     \-- calculator_excluded_values - section for function calculator_excluded_values not yet defined that it should be e
             xecute in /frontend.php
-    \-- calculator_excluded_text - section for function calculator_excluded_text not yet defined that it should be execu
-            te in /frontend.php
     \-- url_to_back_url - section for function url_to_back_url not yet defined that it should be execute in /frontend.ph
             p
     \-- url_with_selected_phrase - section for function url_with_selected_phrase not yet defined that it should be execu
@@ -11271,9 +11267,6 @@
     \-- calculator_new_links
         \-- frontend - the is a triples of the instances that the add button of a repeated input has added: each added i
                 nstance sends
-    \-- calculator_removed_links
-        \-- frontend - the is a triples of the instances of the database that the remove button has taken from the page:
-                 each sends the
     \-- calculator_saved_new_text
         \-- frontend - the confirmation of one added number as html,
                  because the number links to the default view of the new value
@@ -11281,12 +11274,10 @@
         \-- frontend - the confirmation of an instance that the add button has added and whose number the save has not a
                 dded, e.g.
     \-- calculator_removed_text
-        \-- frontend - the confirmation of an instance of the database whose is a triple the save has deleted
+        \-- frontend - the confirmation of an instance of the database whose numbers of the page the save has excluded
     \-- calculator_excluded_values
-        \-- frontend - the numbers of the database that a remove has taken from a field,
-                 which the save excludes (see calculator_json.js
-    \-- calculator_excluded_text
-        \-- frontend - the confirmation of a number of the database that the save has excluded
+        \-- frontend - the numbers of the page of the instances of the database that the remove button has taken from th
+                e page, which
     \-- url_to_back_url
         \-- frontend - the previous page of a url built from its '9'-prefixed back targets, ready to be used directly as
     \-- url_with_selected_phrase

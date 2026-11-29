@@ -161,6 +161,10 @@ class phrase_data_ui_tests
     const array ASSUMPTIONS_SAVE_TRIPLES = ['portfolio split assumptions save', 'portfolio split assumptions save label'];
     // the hidden label var of the weight of the first child and of a rate, which joins the form of its field
     const string FIRST_CHILD_NAME_VAR = 'value="Target weight first child" form="';
+    // the hidden label var of the weight of the second child, which the page has only with its target share
+    const string SECOND_CHILD_NAME_VAR = 'value="Target weight second child" form="';
+    // the value phrase of the children, whose number with the page phrase makes a child one of the page
+    const string TARGET_SHARE = 'target share';
     const string RATE_NAME_VAR = 'value="Exchange rate" form="';
     // the line of the EUR rate of the box of the exchange rates in the definition pdf of the calculator editor
     const string REPORT_RATE_LINE = 'EUR 0.98 CHF per EUR';
@@ -767,6 +771,23 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $no_save_html, $eur_input . self::LIMIT_FORM . '"');
         $test_name = '... and have no save button of their own';
         $t->assert_text_not_contains($test_name, $no_save_html, self::SAVE_FX_LABEL);
+
+        // the instances of a repeated input are the phrases with a number of the page, so that a case has its own
+        // children: without the target share of the second child the page has no field of it (calculator::is_instance)
+        $t->subheader($ts . 'instances by the numbers of the page');
+        $ins_msg = new user_message();
+        $no_second_seed = $seed;
+        $no_second_seed[json_fields::VALUES] = array_values(array_filter($seed[json_fields::VALUES] ?? [],
+            fn(array $val) => !(in_array(triple_names::PORTFOLIO_SECOND_CHILD, $val[json_fields::WORDS] ?? [])
+                and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? []))));
+        $no_second_html = $this->calculator_input_html($no_second_seed, $ins_msg);
+        $test_name = 'a child without a number of the page has no field';
+        $t->assert_text_not_contains($test_name, $no_second_html, self::SECOND_CHILD_NAME_VAR);
+        $test_name = '... but the first child has one';
+        $t->assert_text_contains($test_name, $no_second_html, self::FIRST_CHILD_NAME_VAR);
+        // negative: with its target share the second child has a field
+        $test_name = 'a child with a number of the page has a field';
+        $t->assert_text_contains($test_name, $save_html, self::SECOND_CHILD_NAME_VAR);
 
         // a leaf of the is a tree without any number of the page is a class that nothing is yet, e.g. alternative
         // investment, which bank_position_csv.json declares as a kind of stock, and so no row of a table

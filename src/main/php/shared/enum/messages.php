@@ -2510,12 +2510,10 @@ enum messages: string
     // the confirmation of one saved number with its label, the new and the old number, or that no number has been changed
     case CALCULATOR_SAVED = 'calculator_saved';
     // the confirmation of a number without a database row, of an added instance without a number and of an instance
-    // whose is a triple the save has deleted
+    // whose numbers of the page the save has excluded
     case CALCULATOR_SAVED_NEW = 'calculator_saved_new';
     case CALCULATOR_ADDED_SAVED = 'calculator_added_saved';
     case CALCULATOR_REMOVED_SAVED = 'calculator_removed_saved';
-    // the confirmation of a number of the database that a remove has taken from a field and the save has excluded
-    case CALCULATOR_EXCLUDED_SAVED = 'calculator_excluded_saved';
     case CALCULATOR_NOTHING_CHANGED = 'calculator_nothing_changed';
     // the first header of the result table, the default summary of the details and the sources heading
     case CALCULATOR_RESULT = 'calculator_result';
@@ -2725,8 +2723,6 @@ enum messages: string
     case CALCULATOR_ADDED_NO_NUMBER = 'calculator_added_no_number';
     // in front of the names of the instances that the remove button has taken from the page but not from the database
     case CALCULATOR_REMOVED_NOT_SAVED = 'calculator_removed_not_saved';
-    // the hint of an instance whose number of the database the remove button has taken, which the save excludes
-    case CALCULATOR_MOVED_NOT_SAVED = 'calculator_moved_not_saved';
     // in front of the labels of the changes of the other save form that a save loses, because it reloads the page
     case CALCULATOR_UNSAVED_LOST = 'calculator_unsaved_lost';
     // the header and the status texts of the check table of a calculator page

@@ -15,6 +15,23 @@ const CASE_PAGE = "page";
 /* the key of a case with the buttons that the case presses before it types the numbers, e.g. "Add child", because a
    pressed button can add a field that the numbers fill */
 const CASE_PRESS = "press";
+/* the key of a case with the buttons that the case presses after it has typed, e.g. "Save" after the case name */
+const CASE_SUBMIT = "submit";
+/* the bodies of the posts of the page e.g. the updatePut message of a new case, which the case keeps from the api */
+const CASE_FETCHED = "fetched";
+const caseFetched = [];
+const pageFetch = window.fetch;
+
+/* a post never gets an answer, so that no case writes to the database and the page stays as it is */
+window.fetch = function (url, options) {
+    if (options !== undefined && options.method === "POST") {
+        caseFetched.push(JSON.parse(options.body));
+        return new Promise(function () {
+        });
+    }
+    return pageFetch.apply(window, arguments);
+};
+
 /* the texts of the dialogs that the case has answered with cancel, and the ids of the forms whose save the page has
    sent, which the case keeps on the page, so that no case writes to the database */
 const CASE_DIALOGS = "dialogs";
@@ -100,14 +117,18 @@ window.addEventListener("load", function () {
     const pressMissing = (values[CASE_PRESS] || []).filter(function (label) {
         return !press(label);
     });
-    const missing = pressMissing.concat(Object.keys(values).filter(function (label) {
-        return label !== CASE_PRESS;
+    const typeMissing = Object.keys(values).filter(function (label) {
+        return label !== CASE_PRESS && label !== CASE_SUBMIT;
     }).filter(function (label) {
         const field = fieldOf(label);
         return field === null || !typeNumber(field, values[label]);
-    }));
+    });
+    const submitMissing = (values[CASE_SUBMIT] || []).filter(function (label) {
+        return !press(label);
+    });
     const caseResult = {};
-    caseResult[CASE_MISSING] = missing;
+    caseResult[CASE_MISSING] = pressMissing.concat(typeMissing, submitMissing);
+    caseResult[CASE_FETCHED] = caseFetched;
     caseResult[CASE_DIALOGS] = caseDialogs;
     caseResult[CASE_SENT] = caseSent;
     caseResult[CASE_PAGE] = document.documentElement.outerHTML;

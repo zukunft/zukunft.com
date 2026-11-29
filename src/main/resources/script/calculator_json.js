@@ -85,13 +85,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const PRE_VAR = '8';
     const NAME_VAR = 'k';
     const UNIT_VAR = 'p';
-    // the save of a number without a database row by its phrase ids, of the is a triple of an added instance by its
-    // repeated phrase and the delete of the is a triple of a removed instance, the same as url_var PHRASE_LIST,
-    // PHRASE_TO and TRIPLE (frontend::action_calculator_save)
+    // the save of a number without a database row by its phrase ids and of the is a triple of an added instance by its
+    // repeated phrase, the same as url_var PHRASE_LIST and PHRASE_TO (frontend::action_calculator_save)
     const PHRASE_LIST_VAR = 'pl';
     const PHRASE_TO_VAR = 'pt';
-    const TRIPLE_VAR = 't';
-    // the exclude of a number of the database that a remove has taken from a field, the same as url_var GROUP_EXCLUDE
+    // the exclude of the numbers of the page of a removed instance, the same as url_var GROUP_EXCLUDE
     const GROUP_EXCLUDE_VAR = 'gx';
     // the styles of the calculator page of the server (web/html/styles.php, view_styles::USE_CASE)
     const STYLE = {
@@ -141,7 +139,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         details: 'calculator_details', sources: 'calculator_sources', more: '... more',
         copy_json: 'calculator_copy_json', copy_csv: 'calculator_copy_csv', remove: 'calculator_remove',
         added_not_saved: 'calculator_added_not_saved', added_no_number: 'calculator_added_no_number',
-        removed_not_saved: 'calculator_removed_not_saved', moved_not_saved: 'calculator_moved_not_saved',
+        removed_not_saved: 'calculator_removed_not_saved',
         unsaved_lost: 'calculator_unsaved_lost',
         diagram_final: 'calculator_diagram_final',
         case_name: 'calculator_case_name', case_failed: 'calculator_case_failed',
@@ -224,13 +222,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     let pageSources = [];
     // per name of a number field its phrase, which a preset sets
     const inputPhrases = new Map();
-    // the names of the instances that the add button of a repeated input has added, which the save adds with their is a triple
+    // the names of the instances that the add button of a repeated input has added, which the save adds with their
+    // numbers and, if the phrase is no instance of the repeated phrase yet, with their is a triple
     const addedInstances = new Set();
-    // per instance of the database that the remove button has taken from the page the repeated phrase and the phrase ids
-    // of its is a triples, which the save deletes
+    // per instance of the database that the remove button has taken from the page the repeated phrase and its numbers
+    // of the page, which the save excludes (removedHint) and an add gives back (addInstance)
     const removedInstances = new Map();
-    // per instance of the database the entry of the database that a remove has taken from its field, which the save excludes
-    const takenEntries = new Map();
+    // the phrases that an input item repeats e.g. child portfolio, read once, because kinds asks for each call (isRepeated)
+    let repeatedNames = null;
     // the sensitivity table calculates the page once per cell, so only while the user has it open
     let sensitivityOpen = false;
     // the values and results that the results of the page use (see operandValues)
@@ -428,8 +427,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the phrases that are a kind of the phrase e.g. the months of a detail table */
+    /* the phrases that are a kind of the phrase e.g. the months of a detail table; of a repeated phrase only the
+       instances of the page, so that each case has its own e.g. children (calculator::kinds) */
     function kinds(name) {
+        const result = allKinds(name);
+        return isRepeated(name) ? result.filter(function (instance) {
+            return isInstance(name, instance);
+        }) : result;
+    }
+
+    /* the phrases that are a kind of the phrase by their is a triple, also those that are no instance of the page */
+    function allKinds(name) {
         const result = [];
         phrases.forEach(function (p) {
             if (p.verb === VERB.is && p.to === name) {
@@ -437,6 +445,24 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }
         });
         return sorted(result, false);
+    }
+
+    /* true if the page has a number of the instance and of the value phrase of the repeat if it has one e.g. the target
+       share of the first child, or if the add button has added it, because the is a triple only says that the phrase
+       can be an instance (calculator::is_instance) */
+    function isInstance(name, instance) {
+        const valuePhrase = repeatValuePhrase(name);
+        const wanted = valuePhrase === name ? [page.name, instance] : [page.name, instance, valuePhrase];
+        return addedInstances.has(instance) || pool.some(function (e) {
+            return !e.result && hasAll(e, wanted);
+        });
+    }
+
+    /* the is a triple of an added instance that the save adds, undefined for a phrase that is an instance already */
+    function newKindLink(instance, name) {
+        return triplesFrom(instance).find(function (t) {
+            return t.verb === VERB.is && t.to === name && !t.id;
+        });
     }
 
     /* the option that the page phrase uses */
@@ -1874,15 +1900,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         } else if (entry !== null) {
             input += saveVars(key, entry, lbl, unit, form);
         }
-        // the label also without a number, because the save confirms the added instance and the excluded number with it
-        const taken = takenEntries.get(instance);
-        if (addedInstances.has(instance)) {
+        // the is a triple only of a phrase that is no instance yet, and the label also without a number, because the
+        // save confirms the added instance with it
+        if (addedInstances.has(instance) && newKindLink(instance, name) !== undefined) {
             input += hidden(PHRASE_TO_VAR + key, idOf(name), form);
-        } else if (taken !== undefined) {
-            input += hidden(GROUP_EXCLUDE_VAR + key, taken.id, form);
-        }
-        if (entry === null && (addedInstances.has(instance) || taken !== undefined)) {
-            input += hidden(NAME_VAR + key, lbl, form);
+            if (entry === null) {
+                input += hidden(NAME_VAR + key, lbl, form);
+            }
         }
         if (entry !== null) {
             inputEntries.set(field, entry);
@@ -1896,15 +1920,12 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the hint of an instance that the add button has added until the save, with the reason first if it has no number;
-       or of an instance whose number of the database a remove has taken from the field, which the save excludes */
+    /* the hint of an instance that the add button has added until the save, with the reason first if it has no number */
     function addedHint(instance, entry) {
         let text = '';
         if (addedInstances.has(instance)) {
             const noNumber = entry === null ? TEXTS[TXT.added_no_number] + ' ' : '';
             text = noNumber + TEXTS[TXT.added_not_saved];
-        } else if (takenEntries.has(instance)) {
-            text = TEXTS[TXT.moved_not_saved];
         }
         return text === '' ? '' : block('span', esc(text), STYLE.hint);
     }
@@ -2100,7 +2121,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the hint below the fields of a repeated input with the instances of the database that the remove button has taken
-       from the page until the save, with the save vars that delete their is a triples (frontend::calculator_removed_links) */
+       from the page until the save, with the save vars that exclude their numbers of the page, so that they are no
+       instances of the page any more; their is a triples stay for the other pages (frontend::calculator_excluded_values) */
     function removedHint(item) {
         const names = [];
         let vars = '';
@@ -2108,9 +2130,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         removedInstances.forEach(function (removed, instance) {
             if (removed.name === item.to) {
                 names.push(phraseLabel(instance));
-                vars += removed.links.map(function (link) {
-                    return hidden(TRIPLE_VAR + idOf(instance), link.replace(/^-/, ''), form) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance), form);
-                }).join('');
+                const ids = removed.entries.map(function (e) {
+                    return e.id;
+                }).join(',');
+                vars += hidden(GROUP_EXCLUDE_VAR + idOf(instance), ids, form) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance), form);
             }
         });
         const text = TEXTS[TXT.removed_not_saved] + ' ' + names.join(', ');
@@ -2124,14 +2147,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return has === undefined ? name : has.to;
     }
 
-    /* the instances that the add button of a repeated input adds, in their order: what its repeat triple has, but is no instance yet */
+    /* the instances that the add button of a repeated input adds, in their order: the phrases that are an instance of
+       the repeated phrase, but not of the page e.g. a child that a remove has taken, then what its repeat triple has */
     function nextInstances(item) {
         const repeat = property(item.name, KW.repeat);
         const known = kinds(item.to);
-        const declared = repeat === null ? [] : subItems(repeat.name, VERB.has);
-        return declared.map(function (t) {
+        const declared = repeat === null ? [] : subItems(repeat.name, VERB.has).map(function (t) {
             return t.to;
-        }).filter(function (name) {
+        });
+        return Array.from(new Set(allKinds(item.to).concat(declared))).filter(function (name) {
             return known.indexOf(name) < 0;
         });
     }
@@ -2144,16 +2168,25 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const instance = item === undefined ? undefined : nextInstances(item)[0];
         if (instance !== undefined) {
             const template = kinds(item.to)[0];
-            const entry = newInstanceEntry(item.to, template, instance);
+            // an instance of the database that a remove has taken from the page gets its numbers back with the new
+            // number, so that the save updates them instead of excluding them and adding new ones
+            const removed = removedInstances.get(instance);
+            const stored = removed === undefined ? undefined : removed.entries;
+            const entry = newInstanceEntry(item.to, template, instance, stored);
             if (entry === null) {
                 console.warn('the first instance ' + template + ' has no number of ' + repeatValuePhrase(item.to) + ', so ' + instance + ' has none');
             }
-            // the triple has no database id until the save adds it (numberField), except the one of an instance of the
-            // database that a remove has taken from the page, which gets it back, so that the save neither adds nor deletes it
-            const removed = removedInstances.get(instance);
-            const linkId = removed === undefined ? '' : (removed.links[0] || '');
-            const link = {from: instance, verb: VERB.is, to: item.to};
-            addTriple(Object.assign({name: generatedName(link), id: linkId, type: '', description: '', impact: 0}, link));
+            (stored || []).filter(function (e) {
+                return e !== entry;
+            }).forEach(function (e) {
+                pool.push(e);
+            });
+            // a phrase that is no instance of the repeated phrase yet gets its is a triple, which has no database id
+            // until the save adds it (numberField)
+            if (allKinds(item.to).indexOf(instance) < 0) {
+                const link = {from: instance, verb: VERB.is, to: item.to};
+                addTriple(Object.assign({name: generatedName(link), id: '', type: '', description: '', impact: 0}, link));
+            }
             if (removed === undefined) {
                 addedInstances.add(instance);
             } else {
@@ -2167,9 +2200,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the remove button of a repeated input keeps the instances at their place, because e.g. the children are named by
        their position like in the sample: each field from the removed one on takes the number of the field behind it,
-       and the last instance is taken from the page with its is a triple, so that it is no instance and no column any
-       more, and with its numbers and results, so that no sum takes them; the save deletes the is a triple of an
-       instance of the database (removedHint), an added one can be added again */
+       and the last instance is taken from the page with its numbers and results, so that it is no instance and no
+       column of the page any more and no sum takes them; the save excludes the numbers of the page of an instance of
+       the database (removedHint), and the add button can add it again */
     function removeInstance(event) {
         const button = event.target.closest('[' + REMOVE_ATTR + ']');
         const field = button === null ? null : button.closest('[' + PART_ATTR + ']');
@@ -2183,13 +2216,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 moveNumber(list[i + 1], list[i], valuePhrase);
             }
             const last = list[list.length - 1];
-            const links = removeKindLink(last, item.to);
+            const stored = pool.filter(function (e) {
+                return !e.result && !e.added && hasAll(e, [page.name, last]);
+            });
             removeEntries(last);
-            takenEntries.delete(last);
             if (addedInstances.has(last)) {
                 addedInstances.delete(last);
             } else {
-                removedInstances.set(last, {name: item.to, links: links});
+                removedInstances.set(last, {name: item.to, entries: stored});
             }
             redrawRepeatFields(item);
             redrawResults();
@@ -2197,73 +2231,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the number of the instance behind for the instance in front, like an input of the user: an entry of the database
-       keeps its id, so the save writes the new number, and a field in front without a number gets an added one like a
-       new instance (newInstanceEntry), which the save adds; without a number behind the field in front has none either,
-       and the save excludes its number of the database (takenEntries), until a later move gives the field a number
-       again, which then updates the number of the database instead of adding a second value of the same phrases */
+       keeps its id, so the save writes the new number; each instance has a number, because its numbers make it an
+       instance of the page (isInstance), except an added one whose first instance has none */
     function moveNumber(from, to, valuePhrase) {
         const source = optionEntry(valuePhrase, from);
         const target = optionEntry(valuePhrase, to);
-        const taken = takenEntries.get(to);
-        if (!addedInstances.has(to) && takesStored(source, target)) {
-            takenEntries.set(to, target);
-        }
-        if (source === null) {
-            removeEntry(target);
-        } else if (target === null && taken !== undefined) {
-            taken.number = source.number;
-            pool.push(taken);
-            takenEntries.delete(to);
-        } else if (target === null) {
-            const words = replacedPhrase(source.words, from, to);
-            pool.push({
-                id: newId(words),
-                words: words,
-                number: source.number,
-                source: source.source,
-                description: source.description,
-                added: true
-            });
-        } else {
+        if (source !== null && target !== null) {
             target.number = source.number;
         }
-    }
-
-    /* true if the move takes the number of the database from the field, which the save keeps until it can exclude it */
-    function takesStored(source, target) {
-        return source === null && target !== null && !target.added;
-    }
-
-    /* the entry taken from the numbers and the inputs of the page, nothing for null */
-    function removeEntry(entry) {
-        const i = pool.indexOf(entry);
-        if (i >= 0) {
-            pool.splice(i, 1);
-        }
-        inputEntries.forEach(function (e, field) {
-            if (e === entry) {
-                inputEntries.delete(field);
-            }
-        });
-    }
-
-    /* the instance is no kind of the phrase any more on the page, the opposite of addTriple for its is a triple */
-    function removeKindLink(instance, name) {
-        const isLink = function (t) {
-            return t.verb === VERB.is && t.to === name;
-        };
-        const list = triplesFrom(instance);
-        const links = list.filter(isLink);
-        links.forEach(function (t) {
-            phrases.delete(t.name);
-        });
-        children.set(instance, list.filter(function (t) {
-            return !isLink(t);
-        }));
-        // the phrase ids of the triples of the database, which the save deletes; an added triple has none
-        return links.map(function (t) {
-            return t.id;
-        }).filter(Boolean);
     }
 
     /* the numbers and results that name the phrase in their phrases or their context, taken from the page */
@@ -2288,7 +2263,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the number of a new instance: the number of the first instance with the new instance, or for a share the split
        of the shares of the instances, which every instance gets (splitShare); null if the first instance has none */
-    function newInstanceEntry(name, template, instance) {
+    function newInstanceEntry(name, template, instance, stored) {
         const valuePhrase = repeatValuePhrase(name);
         const first = optionEntry(valuePhrase, template);
         let result = null;
@@ -2299,14 +2274,18 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 setShares(name, valuePhrase, number);
             }
             const words = replacedPhrase(first.words, template, instance);
-            result = {
+            // the number of the database of an instance that a remove has taken from the page, which the save updates
+            const own = stored === undefined ? undefined : stored.find(function (e) {
+                return hasAll(e, words);
+            });
+            result = own || {
                 id: newId(words),
                 words: words,
-                number: number,
                 source: first.source,
                 description: first.description,
                 added: true
             };
+            result.number = number;
             pool.push(result);
         }
         return result;
@@ -2507,9 +2486,19 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }).map(function (t) {
             return {name: t.name.replace(page.name, caseTriple), from: caseTriple, verb: t.verb, to: t.to};
         });
-        // without the number of a new instance, whose instance triple the case cannot save yet (step 3, change 6)
+        // the is a triple of an added instance by its from, verb and to, as the save of the page adds it (numberField)
+        const instanceTriples = [];
+        addedInstances.forEach(function (instance) {
+            triplesFrom(instance).filter(function (t) {
+                return t.verb === VERB.is && !t.id;
+            }).forEach(function (t) {
+                instanceTriples.push({from: t.from, verb: t.verb, to: t.to});
+            });
+        });
+        // also the numbers of an added instance (added), and without those of a removed one, so that the case has the
+        // instances of the page (isInstance)
         const values = pool.filter(function (e) {
-            return !e.result && !e.added && e.words.indexOf(page.name) >= 0;
+            return !e.result && e.words.indexOf(page.name) >= 0;
         }).map(function (e) {
             const json = {
                 words: e.words.map(function (w) {
@@ -2532,7 +2521,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             timestamp: new Date().toISOString(),
             body: {
                 words: [{name: name}],
-                triples: [{name: caseTriple, from: base, verb: VERB.of, to: name}].concat(pageTriples),
+                triples: [{name: caseTriple, from: base, verb: VERB.of, to: name}].concat(pageTriples, instanceTriples),
                 values: values
             }
         };
@@ -2588,41 +2577,33 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the labels of the changes that the save of the form would write, by the rule of the save: a number that differs
-       from its shown number, a new number, an added and a removed instance (frontend::action_calculator_save) */
+       from its shown number, a new number, an added and a removed instance (frontend::action_calculator_save); per
+       label var of a field, whose other vars are found by their full name, so that no var whose name only starts like
+       a save var counts e.g. a var that starts with the g of GROUP_EXCLUDE_VAR */
     function unsavedLabels(form) {
         const vars = new Map();
         host.querySelectorAll('[form="' + form + '"]').forEach(function (el) {
             vars.set(el.name, el);
         });
-        const shownVar = PRE_VAR + NUMBER_VAR;
-        const keys = new Set();
+        const labels = new Set();
         vars.forEach(function (el, name) {
-            if (name.startsWith(shownVar)) {
-                const key = name.slice(shownVar.length);
-                const number = sentNumber(vars.get(NUMBER_VAR + key));
-                if (number !== '' && !isNaN(Number(number)) && Number(number) !== Number(el.value)) {
-                    keys.add(key);
-                }
-            } else if (name.startsWith(PHRASE_LIST_VAR)) {
-                const key = name.slice(PHRASE_LIST_VAR.length);
-                if (sentNumber(vars.get(NUMBER_VAR + key)) !== '') {
-                    keys.add(key);
-                }
-            } else if (name.startsWith(PHRASE_TO_VAR)) {
-                keys.add(name.slice(PHRASE_TO_VAR.length));
-            } else if (name.startsWith(GROUP_EXCLUDE_VAR)) {
-                keys.add(name.slice(GROUP_EXCLUDE_VAR.length));
-            } else if (name.startsWith(TRIPLE_VAR)) {
-                keys.add(name.slice(TRIPLE_VAR.length));
+            const key = name.startsWith(NAME_VAR) ? name.slice(NAME_VAR.length) : null;
+            if (key !== null && el.value !== '' && isUnsaved(vars, key)) {
+                // e.g. the six exchange rates, which have the same label
+                labels.add(el.value);
             }
         });
-        const labels = Array.from(keys).map(function (key) {
-            return vars.get(NAME_VAR + key)?.value || '';
-        }).filter(function (lbl) {
-            return lbl !== '';
-        });
-        // e.g. the six exchange rates, which have the same label
-        const result = Array.from(new Set(labels));
+        const result = Array.from(labels);
+        return result;
+    }
+
+    /* true if the save vars of the field key would write a change (unsavedLabels) */
+    function isUnsaved(vars, key) {
+        const number = sentNumber(vars.get(NUMBER_VAR + key));
+        const shown = vars.get(PRE_VAR + NUMBER_VAR + key);
+        const changed = shown !== undefined && number !== '' && !isNaN(Number(number)) && Number(number) !== Number(shown.value);
+        const added = vars.has(PHRASE_LIST_VAR + key) && number !== '';
+        const result = changed || added || vars.has(PHRASE_TO_VAR + key) || vars.has(GROUP_EXCLUDE_VAR + key);
         return result;
     }
 
@@ -2711,9 +2692,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the colour style of a column: the first colour once, then the others cycling (calculator::column_colour) */
     function isRepeated(name) {
-        return items(KW.input).some(function (i) {
-            return i.to === name && hasFlag(i, KW.repeat);
-        });
+        if (repeatedNames === null) {
+            repeatedNames = new Set(items(KW.input).filter(function (i) {
+                return hasFlag(i, KW.repeat);
+            }).map(function (i) {
+                return i.to;
+            }));
+        }
+        return repeatedNames.has(name);
     }
 
     function columnColour(repeated, pos) {

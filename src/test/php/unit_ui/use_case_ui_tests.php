@@ -1182,7 +1182,14 @@ class use_case_ui_tests
         $t->assert_text_not_contains($test_name, $chk_off_html, $chk_html);
         $test_name = 'a repeated field has a field per instance with the name of the instance';
         $rep_id = $dto_fld->phr_lst->get_by_name(word_names::BE, $msg)->id();
-        $t->assert_text_contains($test_name, $fld_html, 'name="' . url_var::NUMERIC_VALUE . $rep_id . '"');
+        $rep_field = 'name="' . url_var::NUMERIC_VALUE . $rep_id . '"';
+        $dto_rep = clone $dto_fld;
+        $dto_rep->val_lst = $t_val->value_list_calculator_instance_ui();
+        $rep_html = $page->calculator_input($zh_city, $msg, $dto_rep, $form, views::CALCULATOR, []);
+        $t->assert_text_contains($test_name, $rep_html, $rep_field);
+        // negative: the is a triple only says that Bern can be a canton, so without a number of the page Bern is none
+        $test_name = '... but a phrase without a number of the page is no instance';
+        $t->assert_text_not_contains($test_name, $fld_html, $rep_field);
         $test_name = 'a warning is shown while the result of the page phrase is above zero';
         $wrn_html = '<div class="' . styles::INPUT_WARNING . '">' . triple_names::CALC_WARNING_COM;
         $dto_wrn = clone $dto_in;
@@ -2372,17 +2379,18 @@ class use_case_ui_tests
         $t->assert($test_name, $bad_links, []);
         $test_name = '... which is reported';
         $t->assert_false($test_name, $link_msg->is_ok());
-        // an instance of the database that the remove button has taken from the page sends the id of its is a triple
+        // an instance of the database that the remove button has taken from the page sends the group ids of its numbers
+        // of the page, so that it is no instance of the page any more, and keeps its is a triple for the other pages
         $removed = (string)word_names::CANTON_ID;
         $removed_form = array_merge($form, [
-            url_var::TRIPLE . $removed => (string)triple_names::CITY_ZH_ID,
+            url_var::GROUP_EXCLUDE . $removed => values::PI_MATH_ID . ',' . values::E_ID,
             url_var::NAME . $removed => word_names::INHABITANTS,
         ]);
         $del_msg = new user_message();
-        $del_links = $ui->calculator_removed_links($removed_form, $del_msg);
-        $test_name = 'the calculator save deletes the is a triple of a removed instance';
-        $del_id = $del_links[$removed]->id();
-        $t->assert($test_name, $del_id, triple_names::CITY_ZH_ID);
+        $del_values = $ui->calculator_excluded_values($removed_form, $del_msg);
+        $test_name = 'the calculator save excludes the numbers of the page of a removed instance';
+        $del_ids = array_map(fn(value_ui $val) => $val->id(), $del_values[$removed] ?? []);
+        $t->assert($test_name, $del_ids, [values::PI_MATH_ID, values::E_ID]);
         $test_name = '... and names the instance in the confirmation';
         $del_txt = $lib->msg_var_text([$ui->calculator_removed_text($removed_form, $removed)]);
         $t->assert($test_name, $del_txt, word_names::INHABITANTS . ' removed');
@@ -2395,29 +2403,9 @@ class use_case_ui_tests
         $test_name = '... and an added instance without a number by its label';
         $add_txt = $lib->msg_var_text([$ui->calculator_added_text($added_form, $added)]);
         $t->assert($test_name, $add_txt, triple_names::CALC_INHABITANTS_LABEL_COM . ' added without a number');
-        // negative: a triple id that is no number is reported and deletes nothing
-        $test_name = '... but a triple id that is no number deletes nothing';
-        $bad_del_form = array_merge($form, [url_var::TRIPLE . $removed => word_names::INHABITANTS]);
-        $bad_del_links = $ui->calculator_removed_links($bad_del_form, $del_msg);
-        $t->assert($test_name, $bad_del_links, []);
-        $test_name = '... which is reported';
-        $t->assert_false($test_name, $del_msg->is_ok());
-        // a number of the database that a remove has taken from a field sends the group id of its value
-        $test_name = 'the calculator save excludes the number of the database that a remove has taken from a field';
-        $taken_form = array_merge($form, [
-            url_var::GROUP_EXCLUDE . $removed => (string)values::PI_MATH_ID,
-            url_var::NAME . $removed => word_names::INHABITANTS,
-        ]);
-        $exc_msg = new user_message();
-        $excluded = $ui->calculator_excluded_values($taken_form, $exc_msg);
-        $exc_id = isset($excluded[$removed]) ? $excluded[$removed]->id() : null;
-        $t->assert($test_name, $exc_id, values::PI_MATH_ID);
-        $test_name = '... and names the field in the confirmation';
-        $exc_txt = $lib->msg_var_text([$ui->calculator_excluded_text($taken_form, $removed)]);
-        $t->assert($test_name, $exc_txt, word_names::INHABITANTS . ': the number is deleted');
-        // negative: a changed number of a field that keeps its number excludes nothing
-        $test_name = '... but a form without a taken number excludes nothing';
-        $t->assert($test_name, $ui->calculator_excluded_values($form, $exc_msg), []);
+        // negative: a changed number of an instance that stays excludes nothing
+        $test_name = '... but a form without a removed instance excludes nothing';
+        $t->assert($test_name, $ui->calculator_excluded_values($form, $del_msg), []);
         // an added instance is a write even without a changed number, so the save does not say that nothing has changed
         $test_name = 'a save with an added instance does not say that nothing has been saved';
         $add_act_msg = new user_message();

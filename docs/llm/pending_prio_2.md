@@ -243,7 +243,8 @@ page, below the same expression with the term names and the hint `result_tooltip
 - the selected option of a selector is not saved, so a case takes the options that the page has stored
 - a name that exists already updates this case, and only the source of a value is sent by its database id, because a value does not keep a source that is named only
 - the page of the server (no javascript) has no case name, because the updatePut api needs javascript
-- `caseMessage` and `saveCase` have only been checked with a stubbed api in a browser, a run against a pod and a page test are missing
+- a case has the instances of the page e.g. the children by their numbers: an added one with its numbers and, if it is no instance of the repeated phrase yet, with its `is a` triple, and a removed one without its numbers
+- the message of `caseMessage` is tested in the browser with a recorded post (`system_views_read_tests::assert_case_message`); a run against a pod is missing
 
 ## pdf report of a calculator page
 

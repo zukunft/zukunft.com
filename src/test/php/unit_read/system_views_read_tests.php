@@ -94,6 +94,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data as phrase_data_ui;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -141,7 +142,12 @@ class system_views_read_tests
     // the stored weight of a child and the weight of the parent before the add
     const string FIELD_FIRST_CHILD = html_page_diff::KIND_FIELD . ': Target weight first child';
     const string FIELD_THIRD_CHILD = html_page_diff::KIND_FIELD . ': Target weight third child';
+    const string FIELD_SECOND_CHILD = html_page_diff::KIND_FIELD . ': Target weight second child';
     const string SPLIT_CHILD_WEIGHT = '23';
+    // the stored ratio of SPLIT_CHILD_WEIGHT, which the message of a new case sends to the api
+    const string SPLIT_CHILD_SHARE = '0.23';
+    // the weight of each of two children after the second one is removed and added again (35 % split by two, rounded down)
+    const string HALF_CHILD_WEIGHT = '17';
     const string STORED_CHILD_WEIGHT = '35';
     const string PARENT_WEIGHT = '30';
     // the hidden label var of the weight of the first child and of a rate, which the script puts in the form of its field
@@ -152,6 +158,13 @@ class system_views_read_tests
     const string LABEL_THIRD_CHILD = 'Target weight third child';
     // the phrase of the weight of a child in the seed of the portfolio split page
     const string TARGET_SHARE = 'target share';
+    // the bodies of the posts that a case has recorded (use_case_cases.js CASE_FETCHED)
+    const string CASE_FETCHED = 'fetched';
+    // the case triple of the case name "test case" of portfolio_split_calculator_cases.js, from the base phrase
+    // portfolio split of the page, and the instance that "Add child" adds with its repeated phrase
+    const string TEST_CASE_TRIPLE = 'test case portfolio split';
+    const string THIRD_CHILD_PORTFOLIO = 'third child portfolio';
+    const string CHILD_PORTFOLIO = 'child portfolio';
 
     /**
      * render every system view with the data read from the database and compare it with the snapshot
@@ -1552,9 +1565,10 @@ class system_views_read_tests
                 $this->assert_sample_case($t, $brw, $sample, $page, test_files::PORTFOLIO_SPLIT_CALCULATOR_SAMPLE,
                     test_files::PORTFOLIO_SPLIT_CALCULATOR_JS, test_files::PORTFOLIO_CASE_DIFF_PREFIX, $case, true);
             }
-            $this->assert_calculator_save_vars($t, $brw, $page);
+            $this->assert_calculator_save_vars($t, $brw, $page_html, $page);
             $this->assert_unsaved_confirm($t, $brw, $page);
-            $this->assert_taken_number($t, $brw, $page_html, $page);
+            $this->assert_case_message($t, $brw, $page);
+            $this->assert_value_instances($t, $brw, $page_html, $page);
             $this->assert_instance_results($t, $brw, $page_html, $page);
             unlink($sample);
             unlink($page);
@@ -1569,10 +1583,11 @@ class system_views_read_tests
      *
      * @param test_cleanup $t the test environment
      * @param headless_browser $brw the started headless browser
+     * @param string $page_html the generated javascript page
      * @param string $page the path of the copy of the generated page with the case script
      * @return void
      */
-    private function assert_calculator_save_vars(test_cleanup $t, headless_browser $brw, string $page): void
+    private function assert_calculator_save_vars(test_cleanup $t, headless_browser $brw, string $page_html, string $page): void
     {
         $added_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_ADD_CHILD)[self::CASE_PAGE];
         $added_to = $this->hidden_vars($added_html, url_var::PHRASE_TO);
@@ -1609,21 +1624,45 @@ class system_views_read_tests
         // negative: the save of the inputs sends no rate
         $test_name = '... which has no rate';
         $t->assert_text_not_contains($test_name, $added_html, self::RATE_NAME_VAR . views::CALCULATOR . '"');
+        // a child is one of the page by its numbers of the page, so the remove excludes them and keeps the is a triple
+        // for the other pages e.g. the other cases
+        $second_ids = array_column(array_filter($t->page_seed($page_html)[json_fields::VALUES] ?? [],
+            fn(array $val) => $this->is_share_of($val, triple_names::PORTFOLIO_SECOND_CHILD)), json_fields::ID);
         $removed_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
-        $removed_trp = $this->hidden_vars($removed_html, url_var::TRIPLE);
-        $test_name = 'a removed child of the database sends the id of its is a triple';
-        $t->assert($test_name, count($removed_trp), 1);
-        $test_name = '... as a triple id';
-        $trp_id = (string)($removed_trp[array_key_first($removed_trp)] ?? '');
-        // the id of the triple and not its phrase id, which is negative
-        $is_trp_id = filter_var($trp_id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false;
-        $t->assert($test_name, $is_trp_id, true);
+        $test_name = 'the seed of the test has one target share of the second child';
+        $t->assert($test_name, count($second_ids), 1);
+        $test_name = 'a removed child of the database sends the group id of its target share to exclude';
+        $removed_ids = array_values($this->hidden_vars($removed_html, url_var::GROUP_EXCLUDE));
+        $t->assert($test_name, $removed_ids, array_map('strval', $second_ids));
         // negative: a child that is added and removed again is in the database neither before nor after the save
         $readded_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
-        $test_name = 'a child that is added and removed again sends no triple to delete';
-        $t->assert($test_name, $this->hidden_vars($readded_html, url_var::TRIPLE), []);
-        $test_name = '... and none to add';
+        $test_name = 'a child that is added and removed again sends no number to exclude';
+        $t->assert($test_name, $this->hidden_vars($readded_html, url_var::GROUP_EXCLUDE), []);
+        $test_name = '... and no triple to add';
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::PHRASE_TO), []);
+        // a removed child of the database is the next one that the add button adds, without a reload of the page, and
+        // gets its number of the database back, so that the save updates it
+        $back_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_READD_SAVED_CHILD)[self::CASE_PAGE];
+        $test_name = 'a removed child of the database can be added again';
+        $back_items = new html_page_diff()->page_items($back_html);
+        $t->assert($test_name, $back_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '', self::HALF_CHILD_WEIGHT);
+        $test_name = '... with its number of the database, which the save neither excludes';
+        $t->assert($test_name, $this->hidden_vars($back_html, url_var::GROUP_EXCLUDE), []);
+        $test_name = '... nor adds again';
+        $t->assert($test_name, $this->hidden_vars($back_html, url_var::PHRASE_LIST), []);
+        $test_name = '... and without a new is a triple';
+        $t->assert($test_name, $this->hidden_vars($back_html, url_var::PHRASE_TO), []);
+    }
+
+    /**
+     * @param array $val a value of the seed of the portfolio split page
+     * @param string $child the name of a child portfolio e.g. second child portfolio
+     * @return bool true if the value is the target share of the child
+     */
+    private function is_share_of(array $val, string $child): bool
+    {
+        return (in_array($child, $val[json_fields::WORDS] ?? [])
+            and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? []));
     }
 
     /**
@@ -1659,9 +1698,63 @@ class system_views_read_tests
     }
 
     /**
-     * a remove moves the number behind into the field in front, so without a number behind the field in front loses its
-     * number of the database, which the save excludes (calculator_json.js moveNumber): the seed without the target share
-     * of the second child and "Remove the first child"
+     * a new case name creates the case by the updatePut api with the triples and the values of the page, which also
+     * has an added child with its is a triple and its weight (calculator_json.js caseMessage); the case records the
+     * post and keeps it from the api, so that no case writes to the database
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_case_message(test_cleanup $t, headless_browser $brw, string $page): void
+    {
+        $is_third_link = fn(array $trp) => (($trp[json_fields::EX_FROM] ?? '') == self::THIRD_CHILD_PORTFOLIO
+            and ($trp[json_fields::EX_VERB] ?? '') == verbs::IS_NAME
+            and ($trp[json_fields::EX_TO] ?? '') == self::CHILD_PORTFOLIO);
+        $is_third_share = fn(array $val) => (in_array(self::THIRD_CHILD_PORTFOLIO, $val[json_fields::WORDS] ?? [])
+            and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? [])
+            and in_array(self::TEST_CASE_TRIPLE, $val[json_fields::WORDS] ?? []));
+        $added = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD);
+        $test_name = 'a new case name after "Add child" posts one message to the api';
+        $added_posts = $added[self::CASE_FETCHED] ?? [];
+        $t->assert($test_name, count($added_posts), 1);
+        $added_body = $added_posts[0][json_fields::BODY] ?? [];
+        $test_name = '... with the is a triple of the added child';
+        $added_links = array_filter($added_body[json_fields::TRIPLES] ?? [], $is_third_link);
+        $t->assert($test_name, count($added_links), 1);
+        $test_name = '... and its weight for the case';
+        $added_shares = array_values(array_filter($added_body[json_fields::VALUES] ?? [], $is_third_share));
+        $added_numbers = array_map(fn(array $val) => (string)($val[json_fields::NUMBER] ?? ''), $added_shares);
+        $t->assert($test_name, $added_numbers, [self::SPLIT_CHILD_SHARE]);
+        // negative: without "Add child" the case has no third child
+        $plain = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE);
+        $plain_body = ($plain[self::CASE_FETCHED] ?? [])[0][json_fields::BODY] ?? [];
+        $test_name = 'a new case name without "Add child" posts a message';
+        // the time of the browser case is charged to this assert
+        $t->assert_greater_zero($test_name, count($plain_body[json_fields::VALUES] ?? []), $t::TIMEOUT_LIMIT_LONG);
+        $test_name = '... without a triple of a third child';
+        $t->assert($test_name, count(array_filter($plain_body[json_fields::TRIPLES] ?? [], $is_third_link)), 0);
+        $test_name = '... and without its weight';
+        $t->assert($test_name, count(array_filter($plain_body[json_fields::VALUES] ?? [], $is_third_share)), 0);
+        // a child is one of a case by its numbers, so a new case after the remove of the second child has none of it
+        $is_case_share = fn(array $val, string $child) => ($this->is_share_of($val, $child)
+            and in_array(self::TEST_CASE_TRIPLE, $val[json_fields::WORDS] ?? []));
+        $removed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE);
+        $removed_values = (($removed[self::CASE_FETCHED] ?? [])[0][json_fields::BODY] ?? [])[json_fields::VALUES] ?? [];
+        $test_name = 'a new case name after the remove of the second child has no weight of it';
+        $second_shares = array_filter($removed_values, fn(array $val) => $is_case_share($val, triple_names::PORTFOLIO_SECOND_CHILD));
+        $t->assert($test_name, count($second_shares), 0);
+        // negative: the first child stays a child of the case
+        $test_name = '... but the weight of the first child';
+        $first_shares = array_filter($removed_values, fn(array $val) => $is_case_share($val, triple_names::FIRST_CHILD_PORTFOLIO));
+        $t->assert($test_name, count($first_shares), 1);
+    }
+
+    /**
+     * the instances of a repeated input are the phrases with a number of the page, because the is a triple only says
+     * that a phrase can be an instance (calculator_json.js isInstance): the seed without the target share of the second
+     * child has no field of it, as a case that has no second child
      *
      * @param test_cleanup $t the test environment
      * @param headless_browser $brw the started headless browser
@@ -1669,29 +1762,28 @@ class system_views_read_tests
      * @param string $page the path of the copy of the generated page with the case script
      * @return void
      */
-    private function assert_taken_number(test_cleanup $t, headless_browser $brw, string $page_html, string $page): void
+    private function assert_value_instances(test_cleanup $t, headless_browser $brw, string $page_html, string $page): void
     {
         $seed = $t->page_seed($page_html);
         $values = $seed[json_fields::VALUES] ?? [];
-        $is_share_of = fn(array $val, string $child) => (in_array($child, $val[json_fields::WORDS] ?? [])
-            and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? []));
         $part_seed = $seed;
         $part_seed[json_fields::VALUES] = array_values(array_filter($values,
-            fn(array $val) => !$is_share_of($val, triple_names::PORTFOLIO_SECOND_CHILD)));
-        $first = array_values(array_filter($values, fn(array $val) => $is_share_of($val, triple_names::FIRST_CHILD_PORTFOLIO)));
-        $first_id = (string)($first[0][json_fields::ID] ?? '');
+            fn(array $val) => !$this->is_share_of($val, triple_names::PORTFOLIO_SECOND_CHILD)));
         $part = $brw->page_copy($t->with_page_seed($page_html, $part_seed),
             test_files::PORTFOLIO_SPLIT_CALCULATOR_CASES, test_files::USE_CASE_CASES);
-        $taken_html = $this->pv_case($brw, $part, test_files::PORTFOLIO_CASE_REMOVE_FIRST_CHILD)[self::CASE_PAGE];
+        $part_html = $this->pv_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE];
         unlink($part);
         $test_name = 'the seed of the test has no target share of the second child';
         $t->assert($test_name, count($part_seed[json_fields::VALUES]), count($values) - 1);
-        $test_name = 'a remove that takes the number of the database from the first child sends its group id to exclude';
-        $t->assert($test_name, array_values($this->hidden_vars($taken_html, url_var::GROUP_EXCLUDE)), [$first_id]);
-        // negative: with the number of the second child the first child keeps a number, so nothing is excluded
-        $test_name = '... but not if the field behind has a number';
-        $full_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_FIRST_CHILD)[self::CASE_PAGE];
-        $t->assert($test_name, $this->hidden_vars($full_html, url_var::GROUP_EXCLUDE), []);
+        $test_name = 'a child without a number of the page is no child of the page';
+        $part_items = new html_page_diff()->page_items($part_html);
+        $t->assert_false($test_name, isset($part_items[self::FIELD_SECOND_CHILD]));
+        $test_name = '... and the first child stays';
+        $t->assert_true($test_name, isset($part_items[self::FIELD_FIRST_CHILD]));
+        // negative: with its target share the second child is a child of the page
+        $test_name = '... but with its number it is one';
+        $full_items = new html_page_diff()->page_items($this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $t->assert_true($test_name, isset($full_items[self::FIELD_SECOND_CHILD]));
     }
 
     /**

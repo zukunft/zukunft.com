@@ -38,15 +38,15 @@ const CASES = {
     remove_child: {
         "press": ["Add child", "Remove the second child"]
     },
-    /* the second child of the database removed, whose is a triple the save deletes; only for the save vars of the
+    /* the second child of the database removed, whose number of the page the save excludes; only for the save vars of the
        generated page (system_views_read_tests::assert_calculator_save_vars), so without a case report */
     remove_saved_child: {
         "press": ["Remove the second child"]
     },
-    /* the first child takes the number of the second child, or without one loses its number of the database, which the
-       save excludes; only for the save vars of the generated page (system_views_read_tests::assert_taken_number) */
-    remove_first_child: {
-        "press": ["Remove the first child"]
+    /* the second child of the database removed and added again, which gets its number of the database back; only for
+       the save vars of the generated page (system_views_read_tests::assert_calculator_save_vars) */
+    readd_saved_child: {
+        "press": ["Remove the second child", "Add child"]
     },
     /* the save of the rates after "Add child", which would lose the added child and the split weights, so the page
        asks first; only for the generated page (system_views_read_tests::assert_unsaved_confirm), without a report */
@@ -56,5 +56,23 @@ const CASES = {
     /* the save of the rates without a change of the inputs, which the page sends without asking */
     save_fx_unchanged: {
         "press": ["Save FX rates"]
+    },
+    /* a new case after "Add child", whose updatePut message has the added child with its is a triple and its weight;
+       only for the generated page (system_views_read_tests::assert_case_message), without a report */
+    save_case_after_add: {
+        "press": ["Add child"],
+        "Case name": "test case",
+        "submit": ["Save"]
+    },
+    /* a new case without an added child, whose message has no third child */
+    save_case: {
+        "Case name": "test case",
+        "submit": ["Save"]
+    },
+    /* a new case after the remove of the second child, whose message has no number of the second child */
+    save_case_after_remove: {
+        "press": ["Remove the second child"],
+        "Case name": "test case",
+        "submit": ["Save"]
     }
 };

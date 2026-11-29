@@ -1,5 +1,14 @@
 # pending - list of planned llm prompts with prio 1
 
+can be deleted after next full test.php:
+- *portfolio split page compared with its sample*: the paragraph "For the developer: `addChild()` …", if the two
+  changes of `portfolio_split_calculator_sample.html` are done and the run shows the case reports
+  `portfolio_split_calculator_diff_*.md` at 0 differences
+- *csv import defined by phrases*: the changes 1 to 3, if the run has written the fixtures
+  `bank_positions_sample.json` and `bank_positions_portfolio_split.json`; the still open points of change 3 (the
+  message `import_csv_unknown_kind` and the page or api of an uploaded csv) and "What the phrases cannot define"
+  stay
+
 ## Calculator editor
 
 ### portfolio split page compared with its sample
@@ -16,39 +25,26 @@ src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the
 4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
    a negative number; the sample is not followed in this point
 
-Waiting for the runs of the developer (`test/reset_db.php`, `test/test_re_pin.php`, `test/test_part.php` with the
-write workflow tests): the save of an added and a removed child (6a), the weights after "Add child", the button
-"Save FX rates", the description of a pinned view on the start page, the question before a save that loses the
-changes of the other save form and the exclude of a number of the database that a remove has taken from a field
-(sections 8, 13, 16, 18, 19 and 20 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
-
 For the developer: `addChild()` of `portfolio_split_calculator_sample.html` with the equal split rounded down to
 `number format > high round`, and the button "Save FX rates" next to "Import FX rates" in the sample, so that the
 case reports are at 0 differences again.
 
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-#### 2. the save of a changed instance (step 3, change 6)
-
-- a new case leaves out an added child
-- the values of a removed child stay in the database without an instance
-- a removed child of the database can be added again only by a reload of the page, because the add button adds only
-  the declared instances
-
-#### 3. the context of a walk formula in the backend (step 9, part 1)
+#### 1. the context of a walk formula in the backend (step 9, part 1)
 
 A figure selects its number by the exact phrase group of the context and the operand, so check with a calculation
 job that the context of a walk formula is the phrases of the row, e.g. `LISN` and `first child portfolio`, and not
 the context of the calc-validation, which has more phrases (`docs/llm/log/2026-11-24_operand_groups.md`; needs a run
 of the developer).
 
-#### 4. the number fields of the holdings (step 5 (6), step 9 part 5)
+#### 2. the number fields of the holdings (step 5 (6), step 9 part 5)
 
 `calculator editable` has no renderer code yet: the quantity, the price and the lot size of a holding as number
 fields that join the save form, and the walk calculated again in the browser after a change (the realised rows are
 done, `docs/llm/log/2026-11-24_sum_over_results.md`).
 
-#### 5. the buttons (step 7 (13))
+#### 3. the buttons (step 7 (13))
 
 The buttons "Download", "Import", "Import FX rates" and "Copy as zukunft.com JSON" have no function: each function is
 a task of its own, and an import is a write that needs the usual permission and log rules.

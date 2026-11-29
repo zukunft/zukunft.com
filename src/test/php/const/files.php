@@ -150,12 +150,18 @@ class files
     CONST string PORTFOLIO_CASE_REMOVE_CHILD = 'remove_child';
     // the second child of the database removed, only for the save vars of the generated page, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_REMOVE_SAVED_CHILD = 'remove_saved_child';
-    // the first child removed, only for the excluded number of the database of the generated page, so not in PORTFOLIO_CASES
-    CONST string PORTFOLIO_CASE_REMOVE_FIRST_CHILD = 'remove_first_child';
+    // the second child of the database removed and added again, only for the save vars of the generated page, so not in
+    // PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_READD_SAVED_CHILD = 'readd_saved_child';
     // "Save FX rates" after "Add child" and without a change, only for the dialog of a save that loses the changes of
     // the other form, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_SAVE_FX_AFTER_ADD = 'save_fx_after_add';
     CONST string PORTFOLIO_CASE_SAVE_FX_UNCHANGED = 'save_fx_unchanged';
+    // a new case name with and without "Add child" and after the remove of the second child, only for the updatePut
+    // message of the case, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD = 'save_case_after_add';
+    CONST string PORTFOLIO_CASE_SAVE_CASE = 'save_case';
+    CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE = 'save_case_after_remove';
     CONST array PORTFOLIO_CASES = [self::PORTFOLIO_CASE_STANDARD, self::PORTFOLIO_CASE_HIGH, self::PORTFOLIO_CASE_LOW,
         self::PORTFOLIO_CASE_OVER, self::PORTFOLIO_CASE_DIFFER, self::PORTFOLIO_CASE_ADD_CHILD,
         self::PORTFOLIO_CASE_REMOVE_CHILD];

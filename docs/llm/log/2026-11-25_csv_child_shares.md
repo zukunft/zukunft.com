@@ -1495,3 +1495,275 @@ Planned before the first edit (no open question: the cause is clear and the fix 
 | the served copy `/var/www/html` | the old `calculator_json.js` | the new one | the page loads the script of the served copy |
 
 ### Unexpected changes
+
+## 22. the findings of the review of sections 18 to 21
+
+Part of #247 (2026-11-29).
+
+### Request
+
+"fix the findings of the review" of the uncommitted changes of sections 18 to 21:
+1. `files::AUTO_UPDATE_TEST_FILES` is `true` after the run of the developer
+2. `src/test/resources/import/wikipedia/cache/live_Geneva.json` has only a new `tid` of the cache refresh
+3. the fix of section 21 and the exclude of section 20 wait for a run
+4. the negative test of a pinned view without a description passes also without such a pinned view
+5. `unsavedLabels` takes each var that starts with `t` as a removed instance, because the prefix of `TRIPLE_VAR` is
+   one letter
+6. the empty group id of `calculator_excluded_values` has no test
+7. the open tasks of `docs/llm/pending.md` start with 2
+
+Planned before the first edit:
+- 1: back to `false`, as the pre-commit checklist asks; the developer switches it on only for the snapshot runs
+- 2: an existing test resource, so not edited; the developer leaves it out of the commit
+- 3: the runs of the developer, no code change
+- 4: assert first that config.yaml has a pinned view without a description
+- 5: `unsavedLabels` starts from the label var `k<key>` of each field and looks up the other save vars of the key by
+  their full name, so no prefix of another var can count as a change
+- 6: stays without a test, because the error path writes to the system log (section 20)
+- 7: the open tasks numbered from 1; the numbers in the log sections before stay as written then
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/const/files.php` | `AUTO_UPDATE_TEST_FILES = true` | `false` | finding 1, already done by the developer in the commit `fc1626511` |
+| `src/test/php/unit_ui/base_ui_tests.php` | — | the check that a pinned view without a description exists | finding 4 |
+| `src/main/resources/script/calculator_json.js` (`unsavedLabels`) | per var by its prefix | per label var by the full names of the key | finding 5 |
+| `docs/llm/pending.md` | the tasks 2 to 5 | 1 to 4 | finding 7 |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the javascript snapshots | — | unchanged | the snapshots have the settings, not the script |
+| the served copy `/var/www/html` | the old `calculator_json.js` | the new one | the page loads the script of the served copy |
+
+### Unexpected changes
+
+## 23. a new case keeps an added child
+
+Part of #247, task 1 of "portfolio split page compared with its sample" of `docs/llm/pending.md`, its first point
+"a new case leaves out an added child" (2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and start with the next issue in pending.md of 'portfolio split page compared with its
+sample'"
+
+Checked before the first edit:
+- a case name creates the case by the updatePut api (`calculator_json.js` `saveCase`, `caseMessage`): the word of
+  the name, the triple of the case from the base phrase, the triples of the page phrase with the case triple instead
+  and the values of the page with the case triple instead of the page phrase
+- `caseMessage` leaves out every entry with `added`, so the numbers of an added child and also a number that a
+  remove has moved into a field without a number of the database; and the `is a` triple of the added child is no
+  triple of the page phrase, so the case has neither
+- the normal save adds the `is a` triple of an added instance by its from, verb and to without a name
+  (`frontend::calculator_new_links`); the triple is not of the case, so the added child is an instance on every page
+  of `child portfolio`, the same as after the normal save of the page
+- the test page `example portfolio split` is `kind of` `portfolio split`, so it has the field "Case name"
+- no test covers the case message (`docs/llm/pending_prio_2.md`, "case name of a calculator page"), and a case of
+  `use_case_cases.js` presses its buttons before it types, so a save after the case name needs a step of its own
+
+Planned before the first edit (no open question: the target follows the normal save, which adds the triple without a
+name):
+- `caseMessage` sends the values of the added entries too and the `is a` triple of each added instance by its from,
+  verb and to
+- `use_case_cases.js`: the new key `submit` with the buttons that the case presses after it has typed, and a stub of
+  `fetch` that records the body of a post and never answers, so that no case writes to the database and the page
+  stays
+- the cases `save_case_after_add` ("Add child", the case name, "Save") and, negative, `save_case` (the case name and
+  "Save"), with the test `system_views_read_tests::assert_case_message`: the triple of the third child and its
+  weight of 23 for the case, and without the add no third child
+- found, not in this change: a removed child of the database stays an instance of the new case, because its `is a`
+  triple is not of the case; a new point of task 1 in `docs/llm/pending.md`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (`caseMessage`) | without the added entries and their triple | with them | the task |
+| `src/test/js/use_case_cases.js`, `src/test/js/portfolio_split_calculator_cases.js`, `src/test/php/const/files.php`, `src/test/php/unit_read/system_views_read_tests.php` | — | the step after the typing, the recorded post and the test of the case message | the test |
+| `docs/llm/pending.md`, `docs/llm/pending_prio_2.md` | the point open; no page test of the case message | the point done, the new point of a removed child; the page test with a recorded api | the task list |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the javascript snapshots, the case reports | — | unchanged | the snapshots have the settings, not the script, and no report case has a case name |
+| the served copy `/var/www/html` | the old `calculator_json.js` | the new one | the page loads the script of the served copy |
+
+### Unexpected changes
+
+## 24. the instances of a repeated input by the numbers of the page
+
+Part of #247, task 1 of "portfolio split page compared with its sample" of `docs/llm/pending.md`, all three points
+(2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and start with the next issue in pending.md of 'portfolio split page compared with its
+sample' and remove the tasks already done"; the next point is "a removed child of the database stays an instance of a
+new case, because its `is a` triple is not of the case".
+
+Decisions of the developer (2026-11-29), asked before the first edit:
+- "Children per case": a case has its own children, and the base page keeps its children
+- "By its values": a child is on a page if the page has its number of the value phrase of the repeat, e.g. a target
+  share with `test case portfolio split` and `second child portfolio`; the global `is a` triple only says that the
+  phrase can be a child portfolio and stays; a remove is the logged exclude of the numbers of the child of this page,
+  an add adds its numbers; no new triple
+
+Checked before the first edit:
+- the backend formulas of the children, e.g. `"child","count" = count( "child portfolio" )`, take only the numbers
+  with the page phrase, so they follow the numbers of a case already
+- the instances are read by `kinds` in `calculator_json.js` and in `calculator.php`; the server reader gets no values,
+  but each caller has the `data_object` with `val_lst`
+- the repeat of `calculator_editor_sample.json` (`occupant`) has no value phrase of its own, and its numbers do not
+  name `occupant`, e.g. `sample house`, `first occupant`, `litre per day`; so a number of the instance with the page
+  phrase is enough, and the value phrase is needed only if the repeat has one (`repeatValuePhrase`)
+- the add button adds only the declared instances of the repeat triple, e.g. only `third child portfolio`, so a
+  removed `second child portfolio` could not be added again (point 3)
+- with the instances by their numbers each instance has a number, so a remove never moves "no number" into a field:
+  the taken number of section 20 (`takenEntries`, the `gx` var per field, `calculator_moved_not_saved`,
+  `calculator_excluded_saved`) cannot happen any more, and its test needs a child of the database without a number,
+  which is no instance now
+
+Planned before the first edit:
+- `kinds` of a repeated phrase in `calculator_json.js` and `calculator.php` (with the new optional value list of the
+  constructor, passed by `system_page` and `calculator_report`): only the instances with a number of the page phrase,
+  of the instance and of the value phrase of the repeat, if it has one; in the browser also the instances that the add
+  button has added
+- the add button adds the next instance of the `is a` instances that are none of the page, then of the declared
+  ones; a new `is a` triple only for a phrase that has none yet (`pt` only for it); a removed instance of the
+  database added again gets its numbers of the database back with the new number, so the save updates them
+- the remove keeps the `is a` triple and sends the group ids of the numbers of the removed instance of the page as
+  `gx<instance>` (a comma list); the save excludes them with the logged `del()` and confirms "Second child removed"
+  (`calculator_removed_saved`); the delete of the `is a` triple (`calculator_removed_links`) is deleted
+- deleted as no longer reachable: the taken number of section 20 (`takenEntries`, `takesStored`,
+  `removeKindLink`, `calculator_moved_not_saved`, `calculator_excluded_saved`, `calculator_excluded_text`, the case
+  `remove_first_child` with `assert_taken_number`)
+- tests: the remove of the second child sends the group id of its target share; added and removed again sends
+  nothing; removed and added again sends neither an exclude nor a new number (point 3); the page without the target
+  share of the second child has no field of it, in the browser and on the server; a new case after the remove of the
+  second child has no number of it (point 1); the exclude parser with a list and its negative tests
+- `docs/json_structure.md` (repeat row), `docs/llm/pending.md` (task 1 done), `docs/llm/pending_prio_2.md` (case)
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (`kinds`, `nextInstances`, `addInstance`, `removeInstance`, `moveNumber`, `removedHint`, `numberField`, `addedHint`, `isUnsaved`) | the instances by the `is a` triples, the remove deletes the triple | by the numbers of the page, the remove excludes the numbers | the task |
+| `src/main/php/web/component/execute/calculator.php`, `system_page.php`, `calculator_report.php` | `kinds` by the triples | by the numbers of the page for a repeated phrase | the page without javascript and the report |
+| `src/main/php/web/frontend.php`, `src/main/php/shared/url_var.php`, `src/main/php/shared/enum/messages.php`, `src/main/resources/translations/en.yaml`, `de.yaml` | the delete of the `is a` triple, the taken number | the exclude of the numbers of a removed instance | the task |
+| `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/unit_ui/phrase_data_ui_tests.php`, `src/test/php/unit_read/system_views_read_tests.php`, `src/test/js/portfolio_split_calculator_cases.js`, `src/test/php/const/files.php` | the tests of the triple delete and of the taken number | the tests of the instances by the numbers | the tests |
+| `docs/json_structure.md`, `docs/llm/pending.md`, `docs/llm/pending_prio_2.md` | — | the target | the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the javascript snapshots e.g. `portfolio_split_calculator_js.html` | the texts `calculator_moved_not_saved` | without it | the settings embed the texts of the page |
+| `docs/code_*` lists of the developer run | the deleted functions and messages | without them | generated by the run |
+| the case reports, the ids | — | unchanged | every child of the seed has its target share; no seed object |
+| the served copy `/var/www/html` | the old script and php | the new ones | the served copy runs them |
+
+### Unexpected changes
+
+## 25. the weight of an added child in the message of a new case is its stored share
+
+Part of #247, the failures of the developer run of `test/test.php` in the case test of section 23 (2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '…' and add the findings to docs/llm/log", with the lines of
+`system_views_read_tests::assert_case_message`:
+- `... and its weight for the case`: `number 0.23 != 23`, actual `0.23`, expected `23`
+- `timeout: a new case name without "Add child" posts a message section not_specified: 1.6222 sec`
+
+### Findings
+
+- the page keeps a share as its stored ratio (the `number` of the entry, 0.23) and shows it in percent (23,
+  `calculator_json.js` `fieldShown`); `caseMessage` sends the stored number, which the `updatePut` api stores as it
+  is, so 0.23 is right: a message with 23 would give the case a share of 2300 %
+- the test compares with `SPLIT_CHILD_WEIGHT` (23), the shown number of the field, which the other tests of the add
+  read from the page; the expectation is the error, not the page
+- the timeout is the time of the browser case: `pv_case` opens the page, presses the buttons and types the case name
+  in the headless browser, and the time since the assert before is charged to the next assert, which has the
+  default limit of 0.03 s, like the read of the json of the import tests in the first section of this log; the
+  1.6 s of the case is the time between the timestamps of the two lines
+- the other asserts after a browser case of this test have the same default limit; the run has reported only this
+  one, so only this one gets a limit
+
+Planned before the first edit (no open question: the stored number is what the api writes):
+- the new const `SPLIT_CHILD_SHARE = '0.23'`, the stored ratio of `SPLIT_CHILD_WEIGHT`, as the expected weight of
+  the message
+- `$t::TIMEOUT_LIMIT_LONG` for the first assert after the case without "Add child"
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/unit_read/system_views_read_tests.php` (consts, `assert_case_message`) | the expected weight `[SPLIT_CHILD_WEIGHT]`, the default limit | `[SPLIT_CHILD_SHARE]`, `TIMEOUT_LIMIT_LONG` | the message has the stored share; the browser case is no normal function |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | only the expectations of the test change |
+
+### Unexpected changes
+
+## 26. the field test of a repeated input has a number of its instance
+
+Part of #247, the failure of the developer run of `test/test.php` in the field types test of the calculator
+(2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '…' if needed and add the findings to docs/llm/log", with the lines of
+`use_case_ui_tests` (the calculator input test):
+- `a repeated field has a field per instance with the name of the instance`: the page has the button "Add canton",
+  but no field `n<id of Bern>`
+- `timeout: a warning is shown while the result of the page phrase is above zero`: 0.0611 s
+
+### Findings
+
+- the result of section 24: an instance of a repeated phrase is a phrase that `is a` the repeated phrase and has a
+  number with the page phrase (`calculator::is_instance`); the field test has the triple `Bern canton instance`, but
+  its values (`test_values::calculator_values`) have no number of `Zurich city` and Bern, so Bern is no canton of the
+  page and the page shows only the add button; the page is right, the fixture is from before section 24
+- the canton has no value phrase (`has a` of the repeated phrase), so the number needs only the page phrase and Bern
+  (wrong, see "Unexpected changes" below)
+- the other tests of the instances build the `calculator` without the values, which keeps all is a phrases, so only
+  this test reads the instances of a page
+- the timeout is the render of the warning page right after the error, 0.06 s against the default 0.03 s; the
+  warning page has no repeated input, so section 24 does not slow it down; no change, because the other renders of
+  this test stay below the limit; if it comes back it gets `TIMEOUT_LIMIT_PAGE` like a page render
+
+Planned before the first edit (no open question: the test follows the model of section 24):
+- `test_values::value_list_calculator_instance_ui`: the values of the input test and a number of the page and Bern
+- the test renders the fields with these values and finds the field of Bern; negative: the fields without the
+  number of Bern (`$fld_html`) have no field of Bern, only the add button
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/create/test_values.php` | — | `value_list_calculator_instance_ui` | a page with a number of its instance |
+| `src/test/php/unit_ui/use_case_ui_tests.php` (calculator input test) | the field of Bern in `$fld_html` | in the page with the number of Bern; negative: none in `$fld_html` | the instances by the numbers of the page |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `docs/code_*` lists of the developer run | — | the new fixture function | generated by the run |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `src/test/php/create/test_values.php` (`value_list_calculator_instance_ui`) | the number of the page and Bern | of the page, Bern and 2020 | the next run failed the same way: the finding above that the canton has no value phrase is wrong, the fixture has `canton side result` (`canton has 2020`, `test_triples::calculator_zh`), and the first `has a` of the repeated phrase is its value phrase (`calculator::is_instance`, `calculator_repeat_value`, `calculator_json.js` `repeatValuePhrase`), so an instance needs a number of the page, the instance and 2020 |
+
+### Lessons learned by llm (2026-11-29)
+
+- Before a fixture states that a phrase has no `has a`, read all triples of the request cache of the test
+  (`test_phrases::calculator_input_ui` adds `calculator_zh`), not only the triples of the extra fixture.

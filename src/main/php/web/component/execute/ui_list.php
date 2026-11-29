@@ -5525,7 +5525,7 @@ class ui_list extends ui_base
      */
     private function add_instance_results(word|triple $dbo, value_list $lst, data_object $dto, user_message $msg): bool
     {
-        $calc = new calculator($dbo->phrase(), $dto->phr_lst);
+        $calc = new calculator($dbo->phrase(), $dto->phr_lst, $dto->val_lst);
         $frm_lst = $dto->formula_list();
         $copies = [];
         foreach ($calc->repeated_phrases() as $rep) {
