@@ -123,6 +123,9 @@
       "name": "copy"
     },
     {
+      "name": "save"
+    },
+    {
       "name": "case"
     },
     {
@@ -455,6 +458,14 @@
       "verb": "has a",
       "to": "copy",
       "code_id": "system_calculator_copy"
+    },
+    {
+      "name": "calculator save",
+      "description": "button: a triple from the assumptions list to this keyword shows a save button whose label is the label of the triple, e.g. save the exchange rates; the fields of the list join a form of their own, so that this button saves only them and the save of the inputs does not send them",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "save",
+      "code_id": "system_calculator_save"
     },
     {
       "name": "calculator case",

@@ -39,6 +39,8 @@ class Config
     const int ROW_LIMIT = 20;
     const string DEFAULT_DEC_POINT = ".";
     const int DEFAULT_PERCENT_DECIMALS = 2;
+    // the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const int DEFAULT_HIGH_ROUND = 0;
     // the number of digits shown of a number per precision tier (config.yaml number format > digits);
     // the full precision tier shows all decimals and has therefore no number
     const int DEFAULT_DIGITS = 4;

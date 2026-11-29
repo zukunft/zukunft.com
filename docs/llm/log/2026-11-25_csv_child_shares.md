@@ -982,7 +982,66 @@ Planned before the first edit:
 
 ## 13. the button "Save FX rates"
 
-Planned for after the run of section 12, decision 3.
+Part of #247, decision 3 of section 11 of the task "range of FX rates" of `docs/llm/pending.md`: "a button "Save FX
+rates" below the rates saves only the rates, and the main "Save" saves the inputs without them" (started on
+2026-11-28 after section 16, because sections 14 to 16 came first).
+
+### Request
+
+The next open task of `docs/llm/pending.md`.
+
+Checked before the first edit:
+- every field of the page joins the one save form of the inputs by its form attribute (`system_page::calculator_input`
+  with `calculator_button_save`, `calculator_json.js` `FORM` and `settings.save`), so the main "Save" sends also the
+  exchange rates and the other assumptions
+- the save writes what the form sends (`frontend::calculator_changes`, `calculator_new_values`), so a form with only
+  the rates saves only the rates without a change of the save
+- the buttons of a group are keywords with a label e.g. "Import FX rates" (`portfolio split assumptions import` ·
+  `has a` · `calculator file import`); the save button of the inputs has no keyword
+- the sample has the one "Save" of the inputs and no "Save FX rates"
+
+Decisions of the developer (2026-11-28):
+1. a new keyword "calculator save" in `calculator_keywords.json`: a group with it gets a save button of its own,
+   labelled by the label of the triple, and its fields join a form of their own; the portfolio split assumptions get
+   it with the label "Save FX rates"; a re-pin follows
+2. the developer adds the button to the sample; until then every case report lists it as only in the generated page
+
+Planned before the first edit:
+- `calculator_keywords.json`: the word "save" and the triple "calculator save" after "calculator copy";
+  `portfolio_split_calculator.json`: the keyword repeated without the code id, "portfolio split assumptions save" and
+  its label "Save FX rates" after "portfolio split assumptions import label"; `triples::CALCULATOR_SAVE` with its code
+  id in `CALCULATOR_BUTTONS`
+- `system_page`: the new `calculator_assumption_form` (the form of the inputs with a suffix if the assumptions have the
+  keyword, else the form of the inputs) and `calculator_assumption_save` (the save button of that form with the label
+  of the keyword); `calculator_input` lets the assumptions join that form and puts the button between "Import FX
+  rates" and the next button; `calculator_button_save` takes the label; the page settings get the form and the button
+  for the script
+- `calculator_json.js`: `formOf(item)` for the form of each field, the assumptions in the own form, and the parameter
+  form of `hidden`, `saveVars` and `newSaveVars`; the button of the settings in the buttons of the assumptions
+- tests in `phrase_data_ui_tests.php` with the seed of the javascript snapshot and the keyword triples of the test:
+  the assumption fields in the own form and its button (positive), the inputs still in the form of the inputs and the
+  assumptions of a page without the keyword in the one form (negative)
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/calculator_keywords.json`, `src/main/resources/messages/use_cases/portfolio_split_calculator.json`, `src/main/php/shared/const/triples.php` | — | the keyword "calculator save" and the save of the portfolio split assumptions | decision 1 |
+| `src/main/php/web/component/execute/system_page.php` (`calculator_input`, `calculator_button_save`, `calculator_page_settings`, new `calculator_assumption_form`, `calculator_assumption_save`), `src/main/resources/script/calculator_json.js` (`inputPanel`, `hidden`, `saveVars`, `newSaveVars`, the field functions, new `formOf`) | every field in the form of the inputs | the assumptions with the keyword in a form of their own with its save button | decision 1 |
+| `src/test/php/unit_ui/phrase_data_ui_tests.php`, `docs/json_structure.md`, `docs/llm/pending.md` | — | the tests; the keyword; the task done, waiting for the run | the tests and the task lists |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the ids of every seed object after "calculator copy" of `calculator_keywords.json`, the `list.csv` files and the snapshots with an id | — | shifted by the word "save" if it is new there, the keyword and the two triples of the use case | `test/reset_db.php` and `test/test_re_pin.php` before `test/test_part.php` |
+| `portfolio_split_calculator_no_js.html`, `portfolio_split_calculator_js.html` | the rates in the form of the inputs | the rates in the form of the assumptions and the button "Save FX rates" | decision 1 |
+| the case reports of the portfolio split page | 0 differences, apart from the weights of section 16 | "Only in the generated page: button: Save FX rates" | decision 2 |
+| the snapshots of the other calculator pages | — | unchanged | no other group has the keyword |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-28)
 
 ## 14. the button "Copy as CSV"
 
@@ -1140,3 +1199,64 @@ of its own.
 
 - Before a test of a pdf part, follow which html the pdf renders: the page report and the definition report share the
   html reader (`calculator_report::add_html`), but not the parts of the page that they hand to it.
+
+## 16. the weights of the children after a child is added
+
+Part of #247, the task "add child" of `docs/llm/pending.md` (2026-11-28).
+
+### Request
+
+"if a child is added the weight parent should stay as it ist and but the weight of the children should be reduce to
+the increase number of children using a 'high round' (config.yaml value), which means that it should be rounded to 0
+decimal. So if there has been two children with each 35% the parent has 30%. If a thrid child is added the parent
+stays at 30% and each child gets 23.3333 the rounding rules says 0 so the number for each child gets 23%. 3 x 23 is 69
+and the rest goes to the parent which gets 31%."
+
+Checked before the first edit:
+- only the javascript page adds a child (`calculator_json.js` `addInstance`); the new child gets the weight of the
+  first child, at most what the children leave of 100 % (`newInstanceEntry`), like `addChild()` of the sample, so a
+  third child gets 30 % and the parent 0 %
+- the weight of the parent is the read only rest of the children, so it follows the children without a change
+- a changed number of a child of the database is saved like an input of the user, because its shown number is the
+  stored one (`saveVars`)
+- config.yaml has no rounding key; the config import makes a key of two words a triple of them e.g. "percent decimal",
+  so "high round" is a new triple of "high" and a new word "round"
+
+Decisions of the developer (2026-11-28):
+1. every child gets the same weight: the sum of the weights of the children divided by their new count, also if the
+   weights differed before
+2. rounded down to the decimals of `number format > high round`, so that the parent never gets less than it had,
+   e.g. 70 % for four children are 17 % each and 32 % for the parent
+3. the developer changes `addChild()` of `portfolio_split_calculator_sample.html`; until then the case reports
+   `_add_child.md` and `_remove_child.md` show the weights as a difference
+
+Planned before the first edit:
+- `config.yaml` `number format > high round` with 0, `triples::HIGH_ROUND`, `shared_config::DEFAULT_HIGH_ROUND`,
+  `config::high_round()` of the frontend like `digits()`, and the decimals in `ui_list::calculator_number_format` for
+  the script
+- `calculator_json.js`: a new share instance sets the same share for every instance (new `splitShare`), only for a
+  share; a number that is no share keeps the number of the first instance
+- tests: the config value with and without a pod value and in the number format of the script
+  (`use_case_ui_tests`), the weights after "Add child" in the browser (`system_views_read_tests`), and the comment of
+  the case `add_child` (`src/test/js/portfolio_split_calculator_cases.js`)
+- not in this change: the weights after a remove of a child, which the request does not name
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/config.yaml`, `src/main/php/shared/const/triples.php`, `src/main/php/shared/helper/Config.php`, `src/main/php/web/helper/config.php`, `src/main/php/web/component/execute/ui_list.php` (`calculator_number_format`) | — | the key "high round" with 0 and its reading for the script | decision 2 |
+| `src/main/resources/script/calculator_json.js` (`newInstanceEntry`, new `splitShare`) | a new child gets the weight of the first child, at most the rest | every child gets the sum of the children divided by their new count, rounded down | decision 1 and 2 |
+| `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/create/test_values.php`, `src/test/php/unit_read/system_views_read_tests.php`, `src/test/js/portfolio_split_calculator_cases.js`, `src/test/php/unit_write/a_selected_test.php` (the javascript page and the cases of the portfolio split page switched on), `docs/llm/pending.md` | — | the tests; the task done, waiting for the run | the tests and the task list |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the ids of every word and triple after the config import, the `list.csv` files and the snapshots with such an id | — | shifted by the word "round" and the triple "high round"; the config has one number more | `test/reset_db.php` and `test/test_re_pin.php` before `test/test_part.php` |
+| `portfolio_split_calculator_diff_add_child.md`, `portfolio_split_calculator_diff_remove_child.md` | 0 differences | the weights of the children as a difference | decision 3: the sample still gives the third child 30 % |
+| the other case reports and the snapshots of the portfolio split page | — | unchanged | the page adds no child at the load |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-28)

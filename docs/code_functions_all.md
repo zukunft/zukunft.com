@@ -7590,6 +7590,7 @@
     \-- percent_decimals - section for function percent_decimals not yet defined that it should be interface in /helper/
             config.php
     \-- digits - section for function digits not yet defined that it should be interface in /helper/config.php
+    \-- high_round - section for function high_round not yet defined that it should be interface in /helper/config.php
     \-- dec_point - section for function dec_point not yet defined that it should be interface in /helper/config.php
     \-- thousand_sep - section for function thousand_sep not yet defined that it should be interface in /helper/config.p
             hp
@@ -11112,10 +11113,15 @@
                  the
     \-- digits
         \-- config - the full precision tier has no number of digits, because it shows all decimals
+    \-- high_round
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- dec_point
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- thousand_sep
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- date_time_format
         \-- config - @return string with the date format as requested by the user
 \-- classifications

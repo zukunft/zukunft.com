@@ -70,6 +70,8 @@ class triples
     const string FUTURE_PERCENT = 'future percent';
     // the start page lists the children of this triple, so the frontend needs its name
     const string GLOBAL_PROBLEM = 'global problem';
+    // config key: the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const string HIGH_ROUND = 'high round';
     const string INCREASE_LIST = 'increase list';
     const string IP_USER = 'ip user';
     const string LINK_LIST = 'link list';
@@ -624,6 +626,9 @@ class triples
     const string CALCULATOR_REPORT_CODE_ID = 'system_calculator_printable_report';
     const string CALCULATOR_COPY = 'calculator copy';
     const string CALCULATOR_COPY_CODE_ID = 'system_calculator_copy';
+    // the own save button of a list, whose fields join a form of their own e.g. "Save FX rates"
+    const string CALCULATOR_SAVE = 'calculator save';
+    const string CALCULATOR_SAVE_CODE_ID = 'system_calculator_save';
     const string CALCULATOR_CASE = 'calculator case';
     const string CALCULATOR_CASE_CODE_ID = 'system_calculator_case';
     // a selector option that walks the "is alternative follower of" order e.g. the bank report order of the holdings
@@ -635,6 +640,7 @@ class triples
         self::CALCULATOR_DOWNLOAD => self::CALCULATOR_DOWNLOAD_CODE_ID,
         self::CALCULATOR_REPORT => self::CALCULATOR_REPORT_CODE_ID,
         self::CALCULATOR_COPY => self::CALCULATOR_COPY_CODE_ID,
+        self::CALCULATOR_SAVE => self::CALCULATOR_SAVE_CODE_ID,
     ];
     const string CALCULATOR_NOTE = 'calculator note';
     const string CALCULATOR_NOTE_CODE_ID = 'system_calculator_note';

@@ -154,6 +154,11 @@ class phrase_data_ui_tests
     const string RATE_FIELD_LABEL = '>Exchange rate';
     const string PORTFOLIO_CURRENCY = 'CHF';
     const string RATE_CURRENCY_JPY = 'JPY';
+    // the EUR rate as its input shows it, the label of the own save of the assumptions and its two triples, as the use
+    // case names them
+    const string RATE_EUR_SHOWN = '0.98';
+    const string SAVE_FX_LABEL = 'Save FX rates';
+    const array ASSUMPTIONS_SAVE_TRIPLES = ['portfolio split assumptions save', 'portfolio split assumptions save label'];
     // the line of the EUR rate of the box of the exchange rates in the definition pdf of the calculator editor
     const string REPORT_RATE_LINE = 'EUR 0.98 CHF per EUR';
     // the id of the scaled exchange rate that the test of the fields per unit adds to the seed
@@ -733,6 +738,31 @@ class phrase_data_ui_tests
         $test_name = '... and an option without the number of its cash';
         $t->assert_text_contains($test_name, $unit_html, ' >' . self::RATE_CURRENCY_JPY . '</option>');
 
+        // the assumptions with their own save keyword join a form of their own, so that only their button saves them
+        $t->subheader($ts . 'own save of the assumptions');
+        $save_msg = new user_message();
+        $test_name = 'the exchange rates join the form of the assumptions';
+        $save_html = $this->calculator_input_html($seed, $save_msg);
+        $asm_form = self::LIMIT_FORM . system_page::CALC_ASSUMPTION_FORM_SUFFIX;
+        $eur_input = 'id="' . url_var::NUMERIC_VALUE . $eur_id . '" value="' . self::RATE_EUR_SHOWN . '" form="';
+        $t->assert_text_contains($test_name, $save_html, $eur_input . $asm_form . '"');
+        $test_name = '... which is the form of their own save button';
+        $t->assert_text_contains($test_name, $save_html, ' id="' . $asm_form . '">');
+        $test_name = '... with the label of the keyword';
+        $t->assert_text_contains($test_name, $save_html, self::SAVE_FX_LABEL);
+        // negative: the inputs e.g. the weights of the children stay in the form of the main save
+        $test_name = '... but the inputs stay in the form of the inputs';
+        $t->assert_text_contains($test_name, $save_html, 'form="' . self::LIMIT_FORM . '"');
+        // negative: assumptions without the keyword e.g. of the other pages join the form of the inputs
+        $test_name = 'without the save keyword the rates join the form of the inputs';
+        $no_save_seed = $seed;
+        $no_save_seed[json_fields::TRIPLES] = array_values(array_filter($seed[json_fields::TRIPLES] ?? [],
+            fn(array $trp) => !in_array($trp[json_fields::NAME] ?? '', self::ASSUMPTIONS_SAVE_TRIPLES)));
+        $no_save_html = $this->calculator_input_html($no_save_seed, $save_msg);
+        $t->assert_text_contains($test_name, $no_save_html, $eur_input . self::LIMIT_FORM . '"');
+        $test_name = '... and have no save button of their own';
+        $t->assert_text_not_contains($test_name, $no_save_html, self::SAVE_FX_LABEL);
+
         // a leaf of the is a tree without any number of the page is a class that nothing is yet, e.g. alternative
         // investment, which bank_position_csv.json declares as a kind of stock, and so no row of a table
         $t->subheader($ts . 'table rows with numbers');
@@ -1061,6 +1091,18 @@ class phrase_data_ui_tests
         $calc = new calculator($trp->phrase(), $dto->phr_lst);
         $items = $calc->items(triples::CALCULATOR_ASSUMPTION);
         return new ui_list()->calculator_fields($calc, $items, $trp, $msg, $dto, self::LIMIT_FORM, [], true);
+    }
+
+    /**
+     * @param array $seed the data of the portfolio split page e.g. without the own save of the assumptions
+     * @param user_message $msg to collect the messages of the page
+     * @return string the html of the inputs and of the assumptions of the page with their save forms
+     */
+    private function calculator_input_html(array $seed, user_message $msg): string
+    {
+        $dto = $this->complete_page_cache($seed, $msg);
+        $trp = $dto->phr_lst->get_by_name(triple_names::EXAMPLE_PORTFOLIO_SPLIT, $msg)?->obj();
+        return new system_page()->calculator_input($trp, $msg, $dto, self::LIMIT_FORM, views::CALCULATOR, []);
     }
 
     /**

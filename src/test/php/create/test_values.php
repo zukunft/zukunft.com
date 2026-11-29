@@ -1989,6 +1989,24 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list the config of a pod that rounds a split of shares to one decimal more than the shared config
+     *                    const (config.yaml number format > high round)
+     */
+    function value_list_config_high_round(): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::DEFAULT, triples::NUMBER_FORMAT, triples::HIGH_ROUND];
+        $lst = new value_list($this->env->usr1);
+        // set directly like config_cache_switch, because add() skips a value without a group name
+        $lst->set_lst([
+            new value($this->env->usr1, shared_config::DEFAULT_HIGH_ROUND + 1,
+                $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
      * the config of a pod that sets one text e.g. the font or a colour of the pages
      * (config.yaml user > default > frontend > layout > font)
      *

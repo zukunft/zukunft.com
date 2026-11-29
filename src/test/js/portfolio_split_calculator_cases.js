@@ -30,7 +30,7 @@ const CASES = {
         "Target weight first child": "30",
         "Target weight second child": "40"
     },
-    /* a third child, which gets the weight of the first child if the parent can still give it, so 30 % */
+    /* a third child: the 70 % of the children split by three and rounded down, so 23 % each and 31 % for the parent */
     add_child: {
         "press": ["Add child"]
     },

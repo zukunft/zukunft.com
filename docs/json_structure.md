@@ -229,6 +229,7 @@ The description of a text triple or an argument can contain:
 | download | `house heating inputs` · `has a` · `calculator download` | exports the tables of the page as a spreadsheet |
 | printable report | `house heating inputs` · `has a` · `calculator printable report` | a link to the pdf report of the page: the logo of the user setting `report logo` or of zukunft.com, a table per column filtered by `split count` with the positions of this portfolio, the other tables, notes and sources of the page and the formulas used |
 | copy | `house heating detail fuel` · `has a` · `calculator copy` | copies the rows of the table as zukunft.com json or as csv |
+| save | `portfolio split assumptions` · `has a` · `calculator save` | a save button of the assumptions with the label of the triple e.g. "Save FX rates"; their fields join a form of their own, so that this button saves only them and the save of the inputs does not send them |
 | case | `portfolio split inputs` · `has a` · `calculator case` | the field for the name of a case above the save button of a page that is built from another phrase; a page without this triple has no such field |
 
 ### Calculations

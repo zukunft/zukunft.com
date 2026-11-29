@@ -30,8 +30,6 @@ The remaining tasks in the suggested order:
 1. phase 1, in parallel:
    - part 1 of step 9: the open check of the context of a walk formula with a calculation job (needs a run of the
      developer)
-   - "import": the csv of a bank statement converted by the phrases of its format (the task "csv import defined by
-     phrases", change 3 of 3 done, waiting for `test/reset_db.php` and `test/test_part.php`)
    - stop for a run: `/test/test_part.php` with the tests that are likely to break by these changes, and before
      the commit an error free full `/test/test.php`
 2. phase 2, in parallel: part 5 of step 9 with the number fields of the holdings (step 5 (6)) and step 3 (add child
@@ -45,41 +43,32 @@ if there are more than two children the pdf report should also contain all child
 
 The report takes every child of the database already; a child added in the browser is missing, because the save
 did not keep it (decisions of 2026-11-27, section 8 of `docs/llm/log/2026-11-25_csv_child_shares.md`):
-- 6a, the logged save of an added child and the delete of the `is a` triple of a removed child (done; the run of
-  2026-11-27 stopped before the write workflow tests, so its save waits for a `/test/test_part.php` run)
-- 6b, the results of an instance without stored results, copied from the first instance and calculated again on the
-  javascript page, the page without javascript and in the pdf report (done, waiting for a `/test/test_part.php`
-  run, section 9 of `docs/llm/log/2026-11-25_csv_child_shares.md`)
-
-#### first page of PDF report
-
-Done, waiting for a `/test/test_part.php` run: the first portfolio follows the title on the first page
-(section 10 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
+- 6a, the logged save of an added child and the delete of the `is a` triple of a removed child (done; the runs since
+  2026-11-27 had the write workflow tests switched off, so its save waits for a `/test/test_part.php` run with them)
 
 #### add child
 
 if a child is added the weight parent should stay as it ist and but the weight of the children should be reduce to the increase number of children using a 'high round' (config.yaml value), which means that it should be rounded to 0 decimal. So if there has been two children with each 35% the parent has 30%. If a thrid child is added the parent stays at 30% and each child gets 23.3333 the rounding rules says 0 so the number for each child gets 23%. 3 x 23 is 69 and the rest goes to the parent which gets 31%.
 
+Done on the javascript page, waiting for `test/reset_db.php`, `test/test_re_pin.php` and `test/test_part.php`
+(section 16 of `docs/llm/log/2026-11-25_csv_child_shares.md`); still open: `addChild()` of
+`portfolio_split_calculator_sample.html` with the same rule, which the developer changes, so that the case reports
+`_add_child.md` and `_remove_child.md` are at 0 differences again.
+
 #### range of FX rates
 
 remove the limits on FX rates so that all FX rates could be save and add a separate button to save FX rates.
 
-The open changes by the decisions of 2026-11-27 (sections 12 and 13 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`), each with a run before the next:
-2. an input per exchange rate, since section 15 in a box labelled by the currency like the sample (done, waiting
-   for the run of section 15)
-3. a button "Save FX rates" below the rates that saves only the rates, and the main "Save" without them
-4. the field "Portfolio currency" at the start of the exchange rates like the sample, with the options in alphabetic
-   order (done, waiting for `test/reset_db.php`, `test/test_re_pin.php` and `test/test_part.php`, section 15 of the
-   log); the order by the value of each currency in the portfolio is in `docs/llm/pending_prio_2.md`
+The button "Save FX rates" below the rates saves only the rates, and the main "Save" saves the inputs without them
+(the keyword `calculator save`, done, waiting for `test/reset_db.php`, `test/test_re_pin.php` and `test/test_part.php`,
+section 13 of `docs/llm/log/2026-11-25_csv_child_shares.md`); still open: the button in
+`portfolio_split_calculator_sample.html`, which the developer adds.
 
 #### the description of a pinned view
 
-The key `description` of the pinned view "problems" in `src/main/resources/config.yaml` with `words::DESCRIPTION`
-is done in the re-pin of section 15 of `docs/llm/log/2026-11-25_csv_child_shares.md`, waiting for `test/reset_db.php`,
-`test/test_re_pin.php` and `test/test_part.php`. Still open:
-- not yet shown: the start page uses only the url, the view name, the name and the tooltip of a pinned view
-  (`html_base::start_page`); showing the description is a task of its own
+The key `description` of the pinned view "problems" is in `src/main/resources/config.yaml`, but the start page uses
+only the url, the view name, the name and the tooltip of a pinned view (`html_base::start_page`); showing the
+description is a task of its own.
 
 #### step 9: calculate the split again in the browser (18)
 
@@ -106,8 +95,8 @@ change 4, the button "Add child", and change 5, the button "Remove the ..." in t
 in the sample, so a remove moves the numbers behind it up by one and takes the last child from the page):
 6. the logged save of the changed instances, split by the decision of 2026-11-27 (see "report with three and more
    children" above): 6a, the save of an added child with its `is a child portfolio` triple and its numbers and the
-   logged delete of the `is a` triple of a removed child, and 6b, the results of a saved new instance, are done and
-   wait for the run. Still open:
+   logged delete of the `is a` triple of a removed child, is done and waits for a run with the write workflow tests;
+   6b, the results of a saved new instance, is done. Still open:
    - a number of the database that a remove has taken from a field (`calculator_moved_not_saved`): the save does
      not exclude the value yet
    - a new case leaves out an added child
@@ -118,14 +107,6 @@ in the sample, so a remove moves the numbers behind it up by one and takes the l
 #### step 7: the buttons (13)
 
 - the buttons "Download", "Import", "Import FX rates" and "Copy as zukunft.com JSON" have no function: each function is a task of its own, and an import is a write that needs the usual permission and log rules
-- "Copy as CSV" is a collapsed box with the walk as csv, which the javascript page copies to the clipboard when it is
-  opened (done, waiting for a `/test/test_part.php` run, section 14 of `docs/llm/log/2026-11-25_csv_child_shares.md`)
-
-#### PDF report
-
-in the PDF report switch the format for 'Formulas used' from portrait to landscape (done, waiting for a
-`/test/test_part.php` run: `calculator_report::add_formulas` starts a landscape page, tested in
-`phrase_data_ui_tests` "calculator report")
 
 ### Swiss NPP
 

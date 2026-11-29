@@ -257,6 +257,7 @@ class ui_list extends ui_base
     const string CALC_UNIT_SEP = 'unit_sep';
     const string CALC_THOUSAND_SEP = 'thousand_sep';
     const string CALC_PERCENT_DECIMALS = 'percent_decimals';
+    const string CALC_HIGH_ROUND = 'high_round';
     const string CALC_DIGITS = 'digits';
     const string CALC_ROUGH_DIGITS = 'rough_digits';
     // the phrases of a value that make it a property of a calculator field and not the number of the field
@@ -4311,8 +4312,8 @@ class ui_list extends ui_base
     }
 
     /**
-     * the values of a field phrase that differ only by their unit e.g. the six exchange rates, so that each gets a
-     * field of its own (calculator_json.js unitEntries)
+     * the values of a field phrase that differ only by their unit e.g. the six exchange rates, so that each gets an
+     * input of its own in the box of the field (calculator_unit_box, calculator_json.js unitEntries)
      *
      * @param phrase $phr the phrase of the field e.g. exchange rate
      * @param word|triple $dbo the phrase of the page
@@ -6133,8 +6134,8 @@ class ui_list extends ui_base
 
     /**
      * @return array the number format of the user for the calculator scripts: the decimal point,
-     *               the thousand separator, the separator before the unit, the decimals of a share
-     *               and the styles of a positive and a negative number
+     *               the thousand separator, the separator before the unit, the decimals of a share,
+     *               the decimals of a split of shares and the styles of a positive and a negative number
      */
     function calculator_number_format(): array
     {
@@ -6145,6 +6146,8 @@ class ui_list extends ui_base
             self::CALC_THOUSAND_SEP => $ui_sys?->cfg?->thousand_sep() ?? shared_config::DEFAULT_THOUSAND_SEP,
             self::CALC_UNIT_SEP => sandbox_value::UNIT_SEPARATOR,
             self::CALC_PERCENT_DECIMALS => $ui_sys?->cfg?->percent_decimals() ?? shared_config::DEFAULT_PERCENT_DECIMALS,
+            // the decimals of a percent of the weights of the instances after an instance is added (calculator_json.js splitShare)
+            self::CALC_HIGH_ROUND => $ui_sys?->cfg?->high_round() ?? shared_config::DEFAULT_HIGH_ROUND,
             // the digits that a column of numbers shows, which decide its decimals (number_format)
             self::CALC_DIGITS => $this->calculator_digits(words::DEFAULT),
             // the digits of the number in the label of a row, which is only an indication (calculator_row_number)
@@ -6322,7 +6325,7 @@ class ui_list extends ui_base
                 $val = $this->calculator_field_value($calc, $phr, $dbo, $dto, $msg);
                 $unit_vals = $this->calculator_unit_values($phr, $dbo, $dto, $msg);
             }
-            // keyed like the fields of calculator_number
+            // keyed like the inputs of calculator_unit_box and the field of calculator_number
             foreach ($unit_vals as $unit_val) {
                 $field = (string)$unit_val->id();
                 $result[url_var::NUMERIC_VALUE . $field] = $this->calculator_field_format($calc, $item, $phr, $unit_val, $field, $dto, $msg);

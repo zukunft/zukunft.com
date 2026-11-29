@@ -132,6 +132,14 @@ class system_views_read_tests
     const string EDITOR_PREVIEW_ID = 'pane';
     // the text of the toggle of the csv box of a detail table, which the compare reads as a button
     const string COPY_CSV = 'Copy as CSV';
+    // the weight fields of the first and of the added child of the portfolio split page, the weight of each child after
+    // "Add child" (70 % of two children of 35 % split by three, rounded down to config.yaml number format > high round),
+    // the stored weight of a child and the weight of the parent before the add
+    const string FIELD_FIRST_CHILD = html_page_diff::KIND_FIELD . ': Target weight first child';
+    const string FIELD_THIRD_CHILD = html_page_diff::KIND_FIELD . ': Target weight third child';
+    const string SPLIT_CHILD_WEIGHT = '23';
+    const string STORED_CHILD_WEIGHT = '35';
+    const string PARENT_WEIGHT = '30';
 
     /**
      * render every system view with the data read from the database and compare it with the snapshot
@@ -1542,7 +1550,8 @@ class system_views_read_tests
 
     /**
      * the save vars that the script of the portfolio split page draws as hidden inputs, which no case report shows,
-     * because a report compares the texts of the page (frontend::action_calculator_save reads them)
+     * because a report compares the texts of the page (frontend::action_calculator_save reads them), and the weights
+     * of the children after "Add child", which the save writes
      *
      * @param test_cleanup $t the test environment
      * @param headless_browser $brw the started headless browser
@@ -1563,6 +1572,20 @@ class system_views_read_tests
         $test_name = '... and its number by the phrase ids of its value, which include the added child';
         $added_ids = explode(',', $this->hidden_vars($added_html, url_var::PHRASE_LIST)[$added_key] ?? '');
         $t->assert_contains($test_name, $added_ids, $added_key);
+        // the weights of the children split by their new count and rounded down, so that the rest stays with the parent
+        $test_name = 'the added child gets the weights of the children split by their count';
+        $added_items = new html_page_diff()->page_items($added_html);
+        $third_weight = $added_items[self::FIELD_THIRD_CHILD][html_page_diff::PROP_VALUE] ?? '';
+        $t->assert($test_name, $third_weight, self::SPLIT_CHILD_WEIGHT);
+        $test_name = '... which the first child gets too';
+        $first_weight = $added_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '';
+        $t->assert($test_name, $first_weight, self::SPLIT_CHILD_WEIGHT);
+        $test_name = '... and sends with its stored weight, so that the save writes the change';
+        $shown_weights = $this->hidden_vars($added_html, url_var::PRE . url_var::NUMERIC_VALUE);
+        $t->assert_contains($test_name, array_values($shown_weights), self::STORED_CHILD_WEIGHT);
+        // negative: the added child does not take the weight that the parent has
+        $test_name = '... but not the weight of the parent';
+        $t->assert_not($test_name, $third_weight, self::PARENT_WEIGHT);
         $removed_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
         $removed_trp = $this->hidden_vars($removed_html, url_var::TRIPLE);
         $test_name = 'a removed child of the database sends the id of its is a triple';

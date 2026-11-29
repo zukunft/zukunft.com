@@ -1968,6 +1968,22 @@ class use_case_ui_tests
         $test_name = 'an unknown tier has the digits of the default tier';
         $t->assert($test_name, $cfg_digits->digits(words::DIGITS), shared_config::DEFAULT_DIGITS + 1);
 
+        // the decimals of a percent to which the weights of the children are rounded down after a child is added
+        $t->subheader($ts . 'number format high round');
+        $test_name = 'the high round of a pod overwrites the shared config const';
+        $cfg_high = new config_ui($t_val->value_list_config_high_round()->api_json([api_types::INCL_PHRASES]));
+        $t->assert($test_name, $cfg_high->high_round(), shared_config::DEFAULT_HIGH_ROUND + 1);
+        $test_name = '... and reaches the calculator script by the number format';
+        $cfg_keep = $ui_sys->cfg;
+        $ui_sys->cfg = $cfg_high;
+        $script_fmt = new ui_list()->calculator_number_format();
+        $ui_sys->cfg = $cfg_keep;
+        $script_high_round = $script_fmt[ui_list::CALC_HIGH_ROUND] ?? null;
+        $t->assert($test_name, $script_high_round, shared_config::DEFAULT_HIGH_ROUND + 1);
+        // negative: without a config value, also if the pod sets other numbers, the shared config const is used
+        $test_name = '... but without a config value the shared config const';
+        $t->assert($test_name, $cfg_digits->high_round(), shared_config::DEFAULT_HIGH_ROUND);
+
         $t->subheader($ts . 'calculator page title');
         // the calculator page is named by the calculator label of the page phrase instead of the view name
         $msk_calc = new view_ui($t_msk->view()->api_json());

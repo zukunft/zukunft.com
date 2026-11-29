@@ -13,15 +13,15 @@
         "delete": [
             {
                 "class": "triple",
-                "id": 5839
+                "id": 5843
             },
             {
                 "class": "triple",
-                "id": 5845
+                "id": 5849
             },
             {
                 "class": "triple",
-                "id": 5800
+                "id": 5804
             }
         ]
     }

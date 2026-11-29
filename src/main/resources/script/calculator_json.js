@@ -127,8 +127,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const ADD_ATTR = 'data-add';
     // the attribute of the remove button of an instance of a repeated input with the name of the instance
     const REMOVE_ATTR = 'data-remove';
-    // the shares of the instances of a repeated input together, which a new instance never exceeds (100 %)
-    const WHOLE_SHARE = 1;
+    // a share times this is its percent e.g. 23 for 0.23, to round a share to the decimals of a percent
+    const PERCENT = 100;
+    // the decimals of a percent of a split of shares for settings without them, the same as shared_config DEFAULT_HIGH_ROUND
+    const DEFAULT_HIGH_ROUND = 0;
     // in front of the phrase names of a number that the page adds for a new instance, which has no database id yet
     const NEW_ID_PREFIX = 'new: ';
     // the translated texts by their message id (system_page::CALC_PAGE_TEXT_IDS)
@@ -160,6 +162,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const FMT = settings.format || {};
     const TEXTS = settings.texts || {};
     const FORM = settings.form || '';
+    // the form of the assumption fields, an own one if the assumptions have their own save (system_page::calculator_assumption_form)
+    const ASSUMPTION_FORM = settings.assumption_form || FORM;
 
     /* ------------------------------------------------------------------ */
     /* the data of the seed                                                 */
@@ -608,7 +612,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the values of a field that differ only by their unit e.g. the six exchange rates, each with a field of its own;
+    /* the values of a field that differ only by their unit e.g. the six exchange rates, each with an input in the box;
        none for a single value and for values that differ also by another phrase (ui_list::calculator_unit_values) */
     function unitEntries(name) {
         const best = bestEntries(name);
@@ -653,7 +657,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 }
             }
         });
-        // e.g. the six exchange rates of the same rank, each in a field of its own (unitEntries)
+        // e.g. the six exchange rates of the same rank, each with an input in the box (unitEntries)
         const result = sortedEntries(best);
         return result;
     }
@@ -1703,8 +1707,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    function hidden(name, value) {
-        const result = '<input type="hidden" name="' + esc(name) + '" value="' + esc(value) + '" form="' + esc(FORM) + '">';
+    /* form: the save form that sends the var e.g. the one of the assumptions (formOf) */
+    function hidden(name, value, form) {
+        const result = '<input type="hidden" name="' + esc(name) + '" value="' + esc(value) + '" form="' + esc(form) + '">';
+        return result;
+    }
+
+    /* the save form that the inputs of an item join: the one of the assumptions for an assumption item, so that only
+       their own save sends them if they have one e.g. "Save FX rates" (system_page::calculator_assumption_form) */
+    function formOf(item) {
+        const grp = group(KW.assumption);
+        const result = grp !== null && item.from === grp.name ? ASSUMPTION_FORM : FORM;
         return result;
     }
 
@@ -1760,22 +1773,24 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the hidden vars that the save needs for a number field, with the stored number as the shown one (ui_list::calculator_save_vars) */
-    function saveVars(key, entry, lbl, unit) {
-        let result = hidden(GROUP_VAR + key, entry.id) + hidden(PRE_VAR + NUMBER_VAR + key, unit === UNIT_PERCENT ? fieldShown(entry.stored, entry) : entry.stored) + hidden(NAME_VAR + key, lbl);
+    /* the hidden vars that the save needs for a number field, with the stored number as the shown one, in the save form
+       of the field (ui_list::calculator_save_vars) */
+    function saveVars(key, entry, lbl, unit, form) {
+        const shown = unit === UNIT_PERCENT ? fieldShown(entry.stored, entry) : entry.stored;
+        let result = hidden(GROUP_VAR + key, entry.id, form) + hidden(PRE_VAR + NUMBER_VAR + key, shown, form) + hidden(NAME_VAR + key, lbl, form);
         if (unit !== '') {
-            result += hidden(UNIT_VAR + key, unit);
+            result += hidden(UNIT_VAR + key, unit, form);
         }
         return result;
     }
 
     /* the hidden vars that the save needs for a number without a database row: its phrase ids instead of a group id and
        a shown number, so that the save adds the value (frontend::calculator_new_values) */
-    function newSaveVars(key, entry, lbl, unit) {
+    function newSaveVars(key, entry, lbl, unit, form) {
         const ids = entry.words.map(idOf);
-        let result = hidden(PHRASE_LIST_VAR + key, ids.join(',')) + hidden(NAME_VAR + key, lbl);
+        let result = hidden(PHRASE_LIST_VAR + key, ids.join(','), form) + hidden(NAME_VAR + key, lbl, form);
         if (unit !== '') {
-            result += hidden(UNIT_VAR + key, unit);
+            result += hidden(UNIT_VAR + key, unit, form);
         }
         return result;
     }
@@ -1791,12 +1806,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the values that differ only by their unit as one box with a label and an input per value e.g. EUR 0.98, keyed by
        the value id, because the field phrase is the same (ui_list::calculator_unit_box) */
     function unitBox(item, name, units) {
+        const form = formOf(item);
         const cells = units.map(function (e) {
             const field = NUMBER_VAR + e.id;
             inputEntries.set(field, e);
             const input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(e.number, e)) + '"'
-                + limitAttrs(item, name, e) + ' form="' + esc(FORM) + '">';
-            return '<label for="' + field + '">' + esc(unitBoxLabel(e)) + '</label>' + input + saveVars(e.id, e, label(item), fieldUnit(e));
+                + limitAttrs(item, name, e) + ' form="' + esc(form) + '">';
+            return '<label for="' + field + '">' + esc(unitBoxLabel(e)) + '</label>' + input + saveVars(e.id, e, label(item), fieldUnit(e), form);
         }).join('');
         const result = block('div', cells, STYLE.rateBox, item.name) + hintHtml(hint(item), '');
         return result;
@@ -1836,7 +1852,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }
         const limits = limitAttrs(item, name, entry);
         const shown = entry === null ? '' : fieldShown(entry.number, entry);
-        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(shown) + '"' + limits + ' form="' + esc(FORM) + '">';
+        const form = formOf(item);
+        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(shown) + '"' + limits + ' form="' + esc(form) + '">';
         if (hasFlag(item, KW.slider)) {
             const slider = property(item.name, KW.slider);
             const ownStep = slider === null ? null : fieldProperty(slider.name, KW.step);
@@ -1850,15 +1867,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const unit = entry === null ? '' : fieldUnit(entry);
         // a number without a database row is saved by its phrases, and an added instance with its is a triple
         if (entry !== null && entry.added) {
-            input += newSaveVars(key, entry, lbl, unit);
+            input += newSaveVars(key, entry, lbl, unit, form);
         } else if (entry !== null) {
-            input += saveVars(key, entry, lbl, unit);
+            input += saveVars(key, entry, lbl, unit, form);
         }
         // the label also without a number, because the save confirms the added instance with it
         if (addedInstances.has(instance)) {
-            input += hidden(PHRASE_TO_VAR + key, idOf(name));
+            input += hidden(PHRASE_TO_VAR + key, idOf(name), form);
             if (entry === null) {
-                input += hidden(NAME_VAR + key, lbl);
+                input += hidden(NAME_VAR + key, lbl, form);
             }
         }
         if (entry !== null) {
@@ -1914,8 +1931,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const field = NUMBER_VAR + entry.id;
         const unit = fieldUnit(entry);
         const text = esc(lbl) + ' ' + block('span', esc(tagText(entry)), STYLE.tag);
-        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(entry.number, entry)) + '" form="' + esc(FORM) + '">'
-            + saveVars(entry.id, entry, lbl, unit);
+        // an operand field is one of the assumptions (inputPanel)
+        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(entry.number, entry)) + '" form="' + esc(ASSUMPTION_FORM) + '">'
+            + saveVars(entry.id, entry, lbl, unit, ASSUMPTION_FORM);
         if (unit !== '') {
             input += block('span', esc(unit), STYLE.unit);
         }
@@ -1998,7 +2016,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         if (usedOpt && !inputEntries.has(field) && first !== undefined) {
             inputEntries.set(field, first);
         }
-        const select = '<select class="' + STYLE.select + '" name="' + field + '" form="' + esc(FORM) + '" id="' + domId + '">' + html + '</select>';
+        const select = '<select class="' + STYLE.select + '" name="' + field + '" form="' + esc(formOf(item)) + '" id="' + domId + '">' + html + '</select>';
         const result = block('div', '<label for="' + domId + '">' + esc(label(item)) + '</label>' + select
             + hintHtml(hint(item), ''), STYLE.field, item.name);
         return result;
@@ -2043,8 +2061,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const field = NUMBER_VAR + key;
         const lbl = label(item);
         const checked = entry !== null && Number(entry.number) === 1 ? ' checked' : '';
-        const input = hidden(field, 0) + '<input type="checkbox" name="' + field + '" id="' + field + '" value="1" form="' + esc(FORM) + '"' + checked + '>';
-        const vars = entry === null ? '' : saveVars(key, entry, lbl, '');
+        const form = formOf(item);
+        const input = hidden(field, 0, form) + '<input type="checkbox" name="' + field + '" id="' + field + '" value="1" form="' + esc(form) + '"' + checked + '>';
+        const vars = entry === null ? '' : saveVars(key, entry, lbl, '', form);
         if (entry !== null) {
             inputEntries.set(field, entry);
         }
@@ -2084,7 +2103,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             if (removed.name === item.to) {
                 names.push(phraseLabel(instance));
                 vars += removed.links.map(function (link) {
-                    return hidden(TRIPLE_VAR + idOf(instance), link.replace(/^-/, '')) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance));
+                    const form = formOf(item);
+                    return hidden(TRIPLE_VAR + idOf(instance), link.replace(/^-/, ''), form) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance), form);
                 }).join('');
             }
         });
@@ -2257,8 +2277,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return entry.words.indexOf(name) >= 0 || (entry.context || []).indexOf(name) >= 0;
     }
 
-    /* the number of a new instance: the number of the first instance with the new instance, a share at most what the
-       other instances leave of 100 %, like the weight of a new child in the sample; null if the first instance has none */
+    /* the number of a new instance: the number of the first instance with the new instance, or for a share the split
+       of the shares of the instances, which every instance gets (splitShare); null if the first instance has none */
     function newInstanceEntry(name, template, instance) {
         const valuePhrase = repeatValuePhrase(name);
         const first = optionEntry(valuePhrase, template);
@@ -2266,8 +2286,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         if (first !== null) {
             let number = Number(first.number);
             if (isPercentEntry(first)) {
-                const rest = WITHOUT_NOISE(WHOLE_SHARE - instancesSum(name, valuePhrase));
-                number = Math.max(0, Math.min(number, rest));
+                number = splitShare(name, valuePhrase);
+                setShares(name, valuePhrase, number);
             }
             const words = replacedPhrase(first.words, template, instance);
             result = {
@@ -2281,6 +2301,31 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             pool.push(result);
         }
         return result;
+    }
+
+    /* the share of each instance after a new one is added: the sum of the shares of the instances divided by their new
+       count, rounded down to the high round decimals of a percent, so that the rest of the rounding stays with the
+       parent, e.g. 0.23 for three children of 70 % and 0.31 for the parent (ui_list::calculator_number_format) */
+    function splitShare(name, valuePhrase) {
+        const count = kinds(name).length + 1;
+        // e.g. a page of the cache that is older than the setting
+        const decimals = Number.isInteger(FMT.high_round) ? FMT.high_round : DEFAULT_HIGH_ROUND;
+        const scale = PERCENT * Math.pow(10, decimals);
+        // without the noise first, so that e.g. 69 % for three children is 23 % and not 22 %
+        const scaled = WITHOUT_NOISE(instancesSum(name, valuePhrase) / count * scale);
+        const result = WITHOUT_NOISE(Math.floor(scaled) / scale);
+        return result;
+    }
+
+    /* the share for every instance with a number, like an input of the user, so that the save writes the changed
+       number of an instance of the database (saveVars) */
+    function setShares(name, valuePhrase, share) {
+        kinds(name).forEach(function (instance) {
+            const entry = optionEntry(valuePhrase, instance);
+            if (entry !== null) {
+                entry.number = share;
+            }
+        });
     }
 
     /* the sum of the numbers of the instances of a repeated input e.g. 0.7 for two children of 35 % */
@@ -2423,7 +2468,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const listed = assumptions.map(function (item) {
                 return item.to;
             });
-            const assumed = fields(assumptions, true) + operandFields(listed) + buttons(group(KW.assumption));
+            const assumed = fields(assumptions, true) + operandFields(listed) + buttons(group(KW.assumption), settings.assumption_save || '');
             if (assumed !== '') {
                 const summary = ownText((group(KW.assumption) || {}).name, KW.label) || TEXTS[TXT.assumptions];
                 result += block('details', block('summary', esc(summary)) + assumed);
