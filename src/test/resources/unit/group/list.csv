@@ -1019,22 +1019,21 @@ hP-hG-1b+2d+3r+6P+,1,,the offshore financial wealth of the households as share o
 hP-hG-2d+3l+3p+6P+,1,,"12 trillion USD at the ECB 2023 average of 1.0813 USD per EUR; financial assets only, reported and unreported"
 hQ-0o-1Z+2T+Mb+PX+UU+,1,,"upwards of 1.5 million deaths in 30 OECD countries that could be averted by levelling the Gini coefficient of the income below 0.3, if the relation is causal"
 hQ-1b+Mb+PX+UU+,1,,"the share of the adult mortality in 30 OECD countries that could be averted by levelling the Gini coefficient of the income below 0.3, if the relation is causal"
-/Hq-/Gp-wF-4N+,1,,the years of explicit cash flow growth before the terminal value
-/Hq-/Gq-1b+4N+,1,,"the perpetual growth after the explicit stage, the long-run nominal growth of the world economy"
-/Hq-/Gr-1b+4N+,1,,the perpetual growth of the dividend in the Gordon model; 0.82 to 0.94 CHF from 2021 to 2025 is about 3.5 % a year
-/Hq-/Gs-1b+4N+,1,,"the cost of equity, the sixth input of the page"
-/Hq-/Gs-1b+4N+4Q+,1,,"the risk-free rate of the Swiss franc is low, the equity premium of 5 to 6 % is a convention"
-/Hq-/Gu-wF-4N+,1,,the years over which the price is expected to reach the target; only used for the expected annual return
-/Hq-/Gv-/Gp-1e+4d+,1,,"the sum over the years t = 1 to 10 of ((1 + 0.08) / (1 + 0.08)) to the power of t: with a growth equal to the required return every year's cash flow has the present value of the first year's, so the factor is the number of years; needs a power, so stored as a modelled value"
-/Hq-/H0-1b+4N+4Q+,1,,a quality industrial with 10 % growth trades between 18 and 26 times; the middle is a judgement
-/Hq-/H0-1e+4N+,1,,"the price-earnings ratio the reader considers fair on the 2027 earnings, the third input of the page"
-/Hq-/H5-1b+4N+J1+,1,,the weight of the earnings multiple in the weighted target price
-/Hq-/H6-1b+4N+J1+,1,,the weight of the discounted cash flow in the weighted target price
-/Hq-/H7-1b+4N+J1+,1,,the weight of the dividend discount in the weighted target price
-/Hq-/H9-1b+4N+,1,,"the ninth input of the page: buy only above, sell only below this difference between target and price"
-/Hq-/Hp-/Gv-1e+4d+,1,,"(1 + 0.08) to the power of 10 times (1 + 0.025) divided by (0.08 - 0.025), divided by (1 + 0.08) to the power of 10, so 1.025 / 0.055; the present value of the terminal value per CHF of first-year cash flow; needs a power, so stored as a modelled value"
 HR-1J-14-3l+3p+5H+,1,,"the monetised value of the heat-related deaths of people over 65 in 2023 in the world, the 222 billion EUR of problem_global_warming.json in trillion EUR; 240 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
 hS-Fx-1b+2d+,1,,"the share of all wealth owned by the richest 10 percent of the global population; the concentration itself, so no due to triple"
+/Hs-/Gp-wF-4N+,1,,the years of explicit cash flow growth before the terminal value
+/Hs-/Gq-4N+gS+,1,,"the perpetual growth after the explicit stage, the long-run nominal growth of the world economy"
+/Hs-/Gr-4N+gS+,1,,the perpetual growth of the dividend in the Gordon model; 0.82 to 0.94 CHF from 2021 to 2025 is about 3.5 % a year
+/Hs-/Gs-1b+4N+4Q+,1,,"the risk-free rate of the Swiss franc is low, the equity premium of 5 to 6 % is a convention"
+/Hs-/Gs-4N+gS+,1,,"the cost of equity, the sixth input of the page"
+/Hs-/Gu-wF-4N+,1,,the years over which the price is expected to reach the target; only used for the expected annual return
+/Hs-/H0-1b+4N+4Q+,1,,a quality industrial with 10 % growth trades between 18 and 26 times; the middle is a judgement
+/Hs-/H0-1e+4N+,1,,"the price-earnings ratio the reader considers fair on the 2027 earnings, the third input of the page"
+/Hs-/H5-1b+4N+J1+,1,,the weight of the earnings multiple in the weighted target price
+/Hs-/H6-1b+4N+J1+,1,,the weight of the discounted cash flow in the weighted target price
+/Hs-/H7-1b+4N+J1+,1,,the weight of the dividend discount in the weighted target price
+/Hs-/H9-1b+4N+,1,,"the ninth input of the page: buy only above, sell only below this difference between target and price"
+/Hs-/Hp-/Gv-1e+4d+,1,,"(1 + 0.08) to the power of 10 times (1 + 0.025) divided by (0.08 - 0.025), divided by (1 + 0.08) to the power of 10, so 1.025 / 0.055; the present value of the terminal value per CHF of first-year cash flow; needs a power, so stored as a modelled value"
 HT-1J-3T+3l+3p+4N+5H+,1,,"the potential loss of the lack of education is the lifetime earnings lost by the learning poor (problem_education.json), so this reason causes the whole loss: 0.4998 percent of the world GDP of 110.047 trillion EUR"
 hT-Fx-1b+2d+,1,,"the share of all wealth owned by the poorest half of the global population; the concentration itself, so no due to triple"
 /HT-/Gn-4Y+6R+8s+9t+,1,,the consensus the adjusted EPS missed by 12.6 %
@@ -1043,8 +1042,6 @@ HU-1J-14-3l+3p+5H+,1,,"the annual cost 2000-2019 of the extreme weather attribut
 /HU-/H8-/H4-4N+6f+,1,,the UBS target
 hU-hP-1b+UV+,1,,"the share of their taxes that the 0.01 percent richest households of Norway, Sweden and Denmark evade, compared to less than 5 percent detected in random tax audits throughout the distribution"
 /HV-/H8-/H4-4N+6f+,1,,the Jefferies target
-/Hv-/Hq-/Gp-1b+4N+,1,,"the annual growth of the free cash flow per share over the explicit stage, the fifth input of the page"
-/Hv-/Hq-/Gp-1b+4N+4Q+,1,,"the backlog and the guidance support a high growth in the near years, the ten-year average is a guess"
 HW-Go-0n-39+,1,,"the loss is stated as a negative share, so the smaller share is the numerically higher bound"
 HW-Go-0n-3P+,1,,"the loss is stated as a negative share, so the smaller share is the numerically higher bound"
 HW-Go-0n-3R+,1,,"the loss is stated as a negative share, so the smaller share is the numerically higher bound"
@@ -1071,8 +1068,9 @@ HW-Go-1U-0n-,1,,"the loss is stated as a negative share, so the smaller share is
 HW-Go-1U-0o-,1,,"the loss is stated as a negative share, so the bigger share is the numerically lower bound"
 HW-Go-2J-0n-,1,,"the loss is stated as a negative share, so the smaller share is the numerically higher bound"
 HW-Go-2J-0o-,1,,"the loss is stated as a negative share, so the bigger share is the numerically lower bound"
-/Hw-/Hq-1b+4d+,1,,"(66.87 / 72.88) to the power of one third minus one: the price return per year if the price reaches the weighted target in three years; needs a power, so stored as a modelled value"
 hX-hP-1b+2d+,1,,"the share of the global offshore financial wealth that still evades taxation in the central scenario of the report of October 2023, down by a factor of about three in less than 10 years"
+/Hx-/Hs-/Gp-1b+4N+4Q+,1,,"the backlog and the guidance support a high growth in the near years, the ten-year average is a guess"
+/Hx-/Hs-/Gp-4N+gS+,1,,"the annual growth of the free cash flow per share over the explicit stage, the fifth input of the page"
 HY-14-1e+4N+,1,,"how much bigger the loss in happy time points is than the loss in GDP, because htp counts the healthy life years that a warming costs and the GDP does not (concept paper: htp extends the lower two levels of Maslow by the DALY index); tuned so that the calculated share matches the number that the start page has used until now"
 HY-1e+39+4N+,1,,how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now
 HY-1e+3P+4N+,1,,how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now
@@ -1086,6 +1084,7 @@ HY-1S-1e+4N+,1,,"how much bigger the loss in happy time points is than the loss 
 HY-1T-1e+4N+,1,,"the loss in happy time points equals the loss in GDP, because the steering error costs welfare in the same proportion as money; tuned so that the calculated share matches the number that the start page has used until now"
 HY-1U-1e+4N+,1,,"the loss in happy time points equals the loss in GDP, because the lock-in cost welfare in the same proportion as money; tuned so that the calculated share matches the number that the start page has used until now"
 HY-2J-1e+4N+,1,,how much bigger the loss in happy time points is than the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now
+/Hy-/Hs-1b+4d+,1,,"(66.87 / 72.88) to the power of one third minus one: the price return per year if the price reaches the weighted target in three years; needs a power, so stored as a modelled value"
 HZ-1g-14-1b+4N+,1,,"the share of the potential loss of 2.2 trillion EUR that the public CBAM calculation avoids, so that its gain is 1.6 trillion EUR; assumed, because a public calculation of the embedded emissions lets a carbon price reach most of the 72 percent of the global emissions that no direct carbon price covers yet (carbon price coverage of 28 percent), which is far more than the 8 percent leakage that the carbon tariff alone avoids (Branger & Quirion (2014b): 14 percent leakage without and 6 percent with a carbon tariff)"
 HZ-2K-1K-14-1a+3k+4N+5H+,1,,"the gain of the public CBAM calculation on the loss of 2.2 trillion EUR that the climate gas emissions cause (solution_prio.json), calculated like the avoided welfare loss of problem_global_warming.json: the loss as a share of the world GDP of 110.047 trillion EUR, times the long run factor 16, the htp factor 1.15625 and the 1189.19 billion world htp, times the assumed loss reduction of 72.73 percent of the public CBAM calculation"
 HZ-2K-1K-14-3l+3p+4N+5H+,1,,"the gain of the public CBAM calculation in the unit of the loss, calculated like the avoided loss in trillion EUR of problem_global_warming.json: the loss of 2.2 trillion EUR that the climate gas emissions cause times the assumed loss reduction of 72.73 percent of the public CBAM calculation"
@@ -1095,13 +1094,12 @@ HZ-Go-14-0o-1a+3k+,1,,"the centre divided by 1.5, the range factor of a structur
 HZ-Go-14-0o-1b+,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 HZ-Go-1j-14-0n-,1,,the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 HZ-Go-1j-14-0o-,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
-/Hz-/Hq-1b+4N+4Q+,1,,between the 11 times ABB paid for the Mitsubishi business and the 19 times the market pays for ABB
-/Hz-/Hq-1e+4N+,1,,"the multiple the reader considers fair for the whole business, the seventh input of the page"
-/I1-/Gn-1b+8s+9t+,1,,"a record Q3 margin, up 1.6 points"
-/I1-/Gn-1b+8s+9t+gG+,1,,"the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
-/I4-/Gn-1a+6R+8s+9t+,1,,including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork
-/I5-1a+6R+9u+JW+,1,,about 102 billion JPY in fiscal 2025
-/I6-1e+1t+8s+9t+,1,,the leverage the CFO named at the end of Q3
+/I0-/Hs-1b+4N+J1+,1,,the weight of the enterprise value multiple in the weighted target price
+/I3-/Gn-1b+8s+9t+,1,,"a record Q3 margin, up 1.6 points"
+/I3-/Gn-1b+8s+9t+gG+,1,,"the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
+/I6-/Gn-1a+6R+8s+9t+,1,,including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork
+/I7-1a+6R+9u+JW+,1,,about 102 billion JPY in fiscal 2025
+/I8-1e+1t+8s+9t+,1,,the leverage the CFO named at the end of Q3
 ia-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the payment system
 ia-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because the dividend is small next to the concentration"
 ib-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the agencies and the cases
@@ -1110,7 +1108,6 @@ ic-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the le
 ic-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because patents are one rent among several"
 ie-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the valuation and collection
 ie-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a bigger share, because it is the only tax that reaches the stock, not the flow"
-/IE-/Hq-1b+4N+,1,,the weight of the analyst consensus in the weighted target price
 If-1a+3p+4O+9v+K2+,1,,"1.45 percent of the GDP of China, in 2020 USD; 229.8 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
 If-IR-1a+2d+3p+9v+,1,,0.82 percent of the gross world product; 835 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 If-IR-1a+3p+9v+Fs+,1,,103 billion USD at the ECB 2023 average of 1.0813 USD per EUR
@@ -1130,6 +1127,7 @@ Ig-Go-0o-1b+39+,1,,the centre divided by 2.5 for the 80 percent probability rang
 Ig-Go-1j-0n-39+,1,,the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 Ig-Go-1j-0o-39+,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 ig-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because it is temporary and rare"
+/IG-/Hs-1b+4N+,1,,the weight of the analyst consensus in the weighted target price
 Ih-1d-1U-1e+4N+,1,,"the share of the world htp that the proprietary software gain uses, because the world htp is tuned to global warming and would give 11.9 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
 Ih-1e-1S-1e+4N+,1,,"the share of the world htp that the citizen participation gain uses, because the world htp is tuned to global warming and would give 23.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
 Ih-1e+39+4N+,1,,"the share of the world htp that the populism gain uses, because the world htp is tuned to global warming and would give 333 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
@@ -1149,7 +1147,8 @@ Ih-1Z-1e+3u+4N+,1,,"the share of the world htp that the disinformation gain uses
 Ih-2J-1e+4N+,1,,"the share of the world htp that the black-box AI gain uses, because the world htp is tuned to global warming and would give 23.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
 Ih-2N-1P-1e+4N+,1,,"the share of the world htp that the market power gain uses, because the world htp is tuned to global warming and would give 17.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
 Ih-2O-1T-1e+4N+,1,,"the share of the world htp that the GDP mismeasurement gain uses, because the world htp is tuned to global warming and would give 35.7 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
-/I.-/Hq-1b+4N+J1+,1,,the weight of the enterprise value multiple in the weighted target price
+/I/-/Hs-1b+4N+4Q+,1,,between the 11 times ABB paid for the Mitsubishi business and the 19 times the market pays for ABB
+/I/-/Hs-1e+4N+,1,,"the multiple the reader considers fair for the whole business, the seventh input of the page"
 ij-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of public funding and enforcement
 ij-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because it protects the other measures from being undone; in 1779 US policy issues the economic elites and the business groups had a strong influence on the decisions, the average citizens almost none (Gilens and Page 2014)"
 ik-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of independent agencies and courts in many countries
@@ -1158,6 +1157,7 @@ iL-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of valuat
 iL-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a bigger share, because inherited wealth is the most durable form of concentration; the OECD finds that inheritance taxes can be an important tool against wealth inequality, but today 24 OECD countries levy them and raise very little (OECD 2021)"
 in-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the negotiations and the joint administration
 in-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the untaxed capital abroad is a main driver of concentration; households hold about 12 trillion USD offshore, about 12 percent of the world GDP, and billionaires pay an effective tax of only 0 to 0.5 percent of their wealth (EU Tax Observatory 2023)"
+/In-/Hs-/Gv-1e+4d+,1,,"the sum over the years t = 1 to 10 of ((1 + 0.08) / (1 + 0.08)) to the power of t: with a growth equal to the required return every year's cash flow has the present value of the first year's, so the factor is the number of years; needs a power, so stored as a modelled value"
 IO-14-1e+4N+,1,,"the person years needed to set up a solution per trillion EUR of annual damage, because a bigger problem needs a bigger first step; tuned so that the calculated effort matches the number that the start page has used until now"
 IO-1e+39+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
 IO-1e+3P+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
@@ -1242,17 +1242,17 @@ iz-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution
 j0-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the collection system
 j0-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because it reduces the return of trading but not the ownership"
 j.-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the rule change and the enforcement
-/J4-/I9-1e+4N+,1,,the fair P/E of this row of the grid
-/J4-/IA-1e+4N+,1,,the fair P/E of this row of the grid
-/J4-/IB-1e+4N+,1,,the fair P/E of this row of the grid
-/J4-/IC-1e+4N+,1,,the fair P/E of this row of the grid
-/J4-/ID-1e+4N+,1,,the fair P/E of this row of the grid
-/J4-/Im-4N+6R+,1,,the EPS 2027 of this column of the grid
-/J4-/In-4N+6R+,1,,the EPS 2027 of this column of the grid
-/J4-/Io-4N+6R+,1,,the EPS 2027 of this column of the grid
 J6-F9-0n-1b+3q+,1,,the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service
 j7-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the valuation and collection
 j7-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: the biggest share, because it caps the concentration itself instead of slowing it"
+/J7-/IB-1e+4N+,1,,the fair P/E of this row of the grid
+/J7-/IC-1e+4N+,1,,the fair P/E of this row of the grid
+/J7-/ID-1e+4N+,1,,the fair P/E of this row of the grid
+/J7-/IE-1e+4N+,1,,the fair P/E of this row of the grid
+/J7-/IF-1e+4N+,1,,the fair P/E of this row of the grid
+/J7-/Ip-4N+6R+,1,,the EPS 2027 of this column of the grid
+/J7-/Iq-4N+6R+,1,,the EPS 2027 of this column of the grid
+/J7-/Ir-4N+6R+,1,,the EPS 2027 of this column of the grid
 j8-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the reporting
 j8-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because top pay is a small part of the large fortunes"
 JA-1J-3P+3l+3p+4N+5H+,1,,"the potential loss of ill health is the lost labour input and the avoidable treatment cost, the output that the economy loses (problem_health.json), so this reason causes the whole loss: 4.998 percent of the world GDP of 110.047 trillion EUR"

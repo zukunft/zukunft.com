@@ -391,6 +391,9 @@ class triple_names
     const string CALC_CONTRA_COM = 'Less space';
     const string CALC_PRESET_LABEL = 'Last census';
     const string CALC_VERDICT_YES = 'Clear yes';
+    // a label with a result placeholder, like the size of the upside in the label of the ABB share decision
+    const string CALC_VERDICT_NO_START = 'Clear no with ';
+    const string CALC_VERDICT_NO = self::CALC_VERDICT_NO_START . '{result:' . word_names::INHABITANTS . ':0}';
     const string CALC_VERDICT_NOTE = 'A rough estimate';
     const string CALC_VERDICT_SCALE = 'Zurich verdict scale';
     const string CALC_SCALE_COM = 'yes | no';

@@ -112,7 +112,10 @@ editor shows the name of the phrase.
   first phrase of the chain has the number 0, and a context with phrases of two chains selects no number
 - **units**: a triple with the type `measure unit`, e.g. `kWh per year`, or a
   symbol, e.g. `m²` · `is symbol for` · `square metre`; a share with the unit
-  `percent` is shown in %
+  `percent` is shown in %, a share with another word of the type percent with its symbol, e.g. `percent per year`
+  as `%/a`, which must be a word, because a percent typed triple is a ratio unit that is never shown times 100; a
+  `factor` is shown with its symbol `x`, and the name of a scaling before the unit, e.g. `billion $`, because the
+  number is stated in the scaling
 - **the unit of the result table**: if all numbers of the table except the shares have one unit, the first header
   names it and the cells show only the number, e.g. `CHF`; else each cell shows its unit
 - **side results**: a result shown below a row, e.g.
@@ -172,7 +175,7 @@ A repeated input:
 | colour | `house heating column heat pump` · `has a` · `calculator colour` | a flagged single column gets the first colour of the page palette and the instances of a repeated column the others cycling, in the header and in the cells of a detail table |
 | difference column | `house heating column difference` · `has a` · `calculator difference` | the result column shows the first column minus the second column of its row; the cell stays empty if one of them has no number |
 | cell | `house heating row annual heat demand` · `has a` · `calculator cell` | a list: an item with a `with` triple to a column phrase shows the number of the page phrase and the item phrase in this column of the row, e.g. the cost of the alternative in the column without the plant; the first column shows the number of the row phrase also without the column phrase if no number has both |
-| sensitivity | `house heating` · `has a` · `calculator sensitivity` | a collapsed table that the browser calculates per cell while it is open: its first `has a` item names the input of the rows, the second the input of the columns; their `has a` items are the levels with a label, and the value of the table phrase and the level replaces the input; the items of its `calculator cell` list are the numbers of a cell, and the verdict colours the cell; without javascript the cells are empty |
+| sensitivity | `house heating` · `has a` · `calculator sensitivity` | a collapsed table that the browser calculates per cell while it is open: its first `has a` item names the input of the rows, the second the input of the columns; their `has a` items are the levels with a label, and the value of the table phrase and the level replaces the input; the items of its `calculator cell` list are the numbers of a cell, the first without decimals and the others as a change in brackets, a share in whole percent e.g. "59 (-18 %)", and the verdict colours the cell; without javascript the page of the server fills the cells |
 
 Two proposed rules for the detail tables need no keyword:
 
@@ -219,7 +222,7 @@ The description of a text triple or an argument can contain:
 |---|---|---|
 | `{num:text}` | the text in the style of a number | `{num:820 CHF}` |
 | `{source:name}` | the `[n]` link to the source in the source list; the sources are numbered in the order of `calculator sources`, then of their first placeholder in the lead text, the arguments and the hints, then of the values; a source that only a text names is in the list too | `{source:sample fuel price statistic}` |
-| `{result:phrase:decimals}` | the live number of the phrase for the page phrase, formatted with these decimals, or without decimals if the placeholder names none; also a sub text of a row and a verdict text use it | `{result:annual saving:0}` |
+| `{result:phrase:decimals}` | the live number of the phrase for the page phrase, formatted with these decimals, or without decimals if the placeholder names none, a share in percent e.g. -8 for an upside of -0.08; also a sub text of a row and the label and the text of a verdict state use it | `{result:annual saving:0}` |
 
 ### Buttons
 

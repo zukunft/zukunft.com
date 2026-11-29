@@ -599,13 +599,13 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_system_pages($this);
             //$msk_tests->run_use_cases($this, $cfg);
             // the PV page without javascript and its differences to the hand made sample as a prompt for an llm
-            //$msk_tests->run_pv_lifetime_balance($this);
+            $msk_tests->run_pv_lifetime_balance($this);
             //$msk_tests->run_pv_lifetime_balance_diff($this);
             // the sample and the page built by javascript with the standard, high and low input numbers
             //$msk_tests->run_pv_lifetime_balance_cases($this);
             // the portfolio split pages without and with javascript next to the hand made
             // portfolio_split_calculator_sample.html, their differences and the input cases standard, high and low
-            //$msk_tests->run_portfolio_split_calculator($this);
+            $msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
             //$msk_tests->run_portfolio_split_calculator_cases($this);
             // the ABB share decision pages without and with javascript next to the hand made
@@ -615,7 +615,7 @@ class a_selected_test extends all_unit_tests
             $msk_tests->run_share_buy_sell_abb_cases($this);
             // the Swiss NPP vote pages, their differences to the sample, the editor preview compared with the page
             // and the sensitivity table of the pdf; the calculator editor of the PV lifetime balance as its regression
-            //$msk_tests->run_npp_ch_vote($this);
+            $msk_tests->run_npp_ch_vote($this);
             //$msk_tests->run_npp_ch_vote_editor($this);
             //$msk_tests->run_npp_sensitivity($this);
             //$msk_tests->run_calculator_editor($this);

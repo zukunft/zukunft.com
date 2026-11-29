@@ -313,9 +313,10 @@ class word_read_tests
         }
 
         // load a word list by type
+        // contains, because a use case may add a word of the type e.g. percent per year of the ABB share
         $wrd_lst = new word_list ($t->usr1);
         $wrd_lst->load_by_type($sys->typ_lst->phr_typ->id(phrase_type_shared::PERCENT), $msg);
-        $t->assert('load_by_type', $wrd_lst->name(), '"' . words::PCT . '"');
+        $t->assert_contains('load_by_type', $wrd_lst->names(), words::PCT);
 
         // load a word list by name pattern
         $wrd_lst = new word_list ($t->usr1);

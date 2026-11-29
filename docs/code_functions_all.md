@@ -7269,6 +7269,7 @@
     \-- calculator_sensitivity - section for function calculator_sensitivity missing in /component/execute/ui_list.php
     \-- calculator_sensitivity_filled - section for function calculator_sensitivity_filled missing in /component/execute
             /ui_list.php
+    \-- sensitivity_change - section for function sensitivity_change missing in /component/execute/ui_list.php
     \-- calculator_remove_button - section for function calculator_remove_button missing in /component/execute/ui_list.p
             hp
     \-- calculator_imports - section for function calculator_imports missing in /component/execute/ui_list.php
@@ -7276,6 +7277,7 @@
     \-- field_decimals - section for function field_decimals missing in /component/execute/ui_list.php
     \-- field_shown - section for function field_shown missing in /component/execute/ui_list.php
     \-- field_unit - section for function field_unit missing in /component/execute/ui_list.php
+    \-- field_unit_text - section for function field_unit_text missing in /component/execute/ui_list.php
     \-- calculator_option_text - section for function calculator_option_text missing in /component/execute/ui_list.php
     \-- calculator_source_ids - section for function calculator_source_ids missing in /component/execute/ui_list.php
     \-- calculator_hint - section for function calculator_hint missing in /component/execute/ui_list.php
@@ -10250,6 +10252,8 @@
     \-- calculator_sensitivity_filled
         \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf,
                  which have no script
+    \-- sensitivity_change
+        \-- ui_list - @param sandbox_value|null $res the result of the change, null if the page has none
     \-- calculator_remove_button
         \-- ui_list - the button to remove an instance of a repeated field at its place,
                  without a function so far (docs/llm/pending.md)
@@ -10265,6 +10269,9 @@
         \-- ui_list - @param float|null $num a number of the field e.g. its value or a limit
     \-- field_unit
         \-- ui_list - @param sandbox_value $val the value that a number field shows
+    \-- field_unit_text
+        \-- ui_list - the unit that a number field shows, which can differ from the unit that it saves (field_unit),
+                 because the save
     \-- calculator_option_text
         \-- ui_list - @param string $label the label of the option
     \-- calculator_source_ids

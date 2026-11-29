@@ -23,7 +23,7 @@ Change the generated page npp_ch_vote.html so that it shows what the hand made s
 - list item: No cheaper electricity bill The models do not show a lower energy part of the tariff with new plants than with renewables; subsidies paid through the grid surcharge raise the bill.
 - list item: Accident, waste and cluster risk A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be covered - the pro study leaves the risk side out; an insurance study prices the risk below 0.0001 Rp/kWh, the opponents call it uninsurable. [2]
 
-## Different (48)
+## Different (47)
 
 - field: Construction cost (overnight), unit: the sample shows "CHF/kW" and the generated page "CHF per kW"
 - field: Construction cost (overnight), hint: the sample shows "Olkiluoto 3: 6'875 EUR/kW nominal; Flamanville 3: about 10'000 CHF/kW; BAK base case 8'826 CHF/kW incl. 11 % Swiss surcharge [2]" and the generated page "Olkiluoto 3: 6'875 EUR/kW nominal; Flamanville 3: about 10'000 CHF/kW; BAK base case 8'826 CHF/kW incl. 11 % Swiss surcharge [4]"
@@ -63,12 +63,11 @@ Change the generated page npp_ch_vote.html so that it shows what the hand made s
 - field: Energy tariff 2050 without new plants, hint: the sample shows "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference" and the generated page "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference [10]"
 - field: Decision threshold, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
 - row: New nuclear plant / Annual production, cells: the sample shows "12.14 TWh | 0 TWh | 12.14 TWh" and the generated page "12.14 TWh | 0.00 TWh | +12.14 TWh"
-- row: New nuclear plant / Investment incl. interest during construction, cells: the sample shows "17.3 billion CHF |  | " and the generated page "17.3 CHF |  | "
 - row: New nuclear plant / Levelised cost of electricity, cells: the sample shows "114.4 CHF/MWh | 100.0 CHF/MWh | +14.4 CHF/MWh" and the generated page "114.4 CHF per MWh | 100.0 CHF per MWh | +14.4 CHF per MWh"
-- row: New nuclear plant / Subsidy need above the market price, cells: the sample shows "612 million CHF/a |  | " and the generated page "612 CHF |  | "
-- row: Winter balance / Net value of the shifted trade, cells: the sample shows "182 million CHF/a |  | " and the generated page "182 CHF |  | "
-- row: Winter balance / Value of secured winter supply, cells: the sample shows "0 million CHF/a |  | " and the generated page "0 CHF |  | "
-- row: Cost for the consumers / Annual cost of the compared kilowatt-hours, cells: the sample shows "1'389 million CHF/a | 1'396 million CHF/a | -7 million CHF/a" and the generated page "1'389 CHF | 1'396 CHF | -7 CHF"
+- row: New nuclear plant / Subsidy need above the market price, cells: the sample shows "612 million CHF/a |  | " and the generated page "612 million CHF |  | "
+- row: Winter balance / Net value of the shifted trade, cells: the sample shows "182 million CHF/a |  | " and the generated page "182 million CHF |  | "
+- row: Winter balance / Value of secured winter supply, cells: the sample shows "0 million CHF/a |  | " and the generated page "0 million CHF |  | "
+- row: Cost for the consumers / Annual cost of the compared kilowatt-hours, cells: the sample shows "1'389 million CHF/a | 1'396 million CHF/a | -7 million CHF/a" and the generated page "1'389 million CHF | 1'396 million CHF | -7 million CHF"
 - row: Cost for the consumers / Average electricity cost, cells: the sample shows "12.09 Rp/kWh | 12.10 Rp/kWh | -0.01 Rp/kWh" and the generated page "12.09 Rp per kWh | 12.10 Rp per kWh | -0.01 Rp per kWh"
 - row: Cost for the consumers / Household price, cells: the sample shows "27.69 Rp/kWh | 27.70 Rp/kWh | -0.01 Rp/kWh" and the generated page "27.69 Rp per kWh | 27.70 Rp per kWh | -0.01 Rp per kWh"
 - row: Cost for the consumers / Household bill at 4'500 kWh, cells: the sample shows "1'246 CHF/a | 1'247 CHF/a | -0 CHF/a" and the generated page "1'246 CHF | 1'247 CHF | 0 CHF"

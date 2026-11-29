@@ -628,24 +628,41 @@ class use_case_ui_tests
         $gen_num = $list->calculator_general_value([$zh_phr, $inh_phr], $gen_res_lst, $msg, [$cnt_phr], true);
         $t->assert($test_name, $gen_num?->number(), 2.0);
         // a unit is shown by its symbol e.g. "kWh/a" for kilowatthours per year like behind a
-        // number, so also the symbol "€" of Euro for the unit EUR that stands for Euro
-        $test_name = 'a field shows the symbol of its unit';
+        // number, so also the symbol "€" of Euro for the unit EUR that stands for Euro, after the
+        // name of the scaling, without which the number would be wrong by its factor
+        $test_name = 'a field shows the scaling and the symbol of its unit';
         $unit_val = new test_lib()->ui_value($t_val->value_mio_eur());
         $phr_sys_keep = $ui_sys->typ_lst_cache->phr_sys;
         $phr_lst_keep = $ui_sys->phr_lst;
         $ui_sys->phr_lst = $t_phr->list_unit_symbol_cache_ui();
-        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::EURO_SIGN);
+        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::MIO . ' ' . word_names::EURO_SIGN);
+        // a factor is no measure, but shown with its symbol e.g. the fair P/E of the ABB share decision as "22 x"
+        $test_name = '... and the symbol of a factor';
+        $ui_sys->phr_lst = $t_phr->list_factor_symbol_cache_ui();
+        $factor_val = new test_lib()->ui_value($t_val->value_factor());
+        $t->assert($test_name, $list->unit_name($factor_val, $msg), word_names::FACTOR_SYMBOL);
+        $ui_sys->phr_lst = $t_phr->list_unit_symbol_cache_ui();
         // the null safe calls report a missing unit phrase as a failed assert and not as a fatal
         $test_name = '... because the unit EUR is a symbol of Euro';
         $eur_phr = $unit_val->phr_lst()->get_by_name(word_names::EUR, $msg);
         $t->assert($test_name, $eur_phr?->symbol_owner()->name(), word_names::EURO);
         $test_name = '... whose symbol is the unit text';
         $t->assert($test_name, $eur_phr?->unit_text($msg), word_names::EURO_SIGN);
+        // a column that converts the unit of its numbers keeps their scaling e.g. the market capitalisation in billion CHF
+        $test_name = 'a cell of a column with a unit shows the scaling before the unit';
+        $cell_fmt = new number_format();
+        $cell_fmt->unit = $eur_phr;
+        $cell_txt = $list->calculator_cell_text($unit_val, $cell_fmt, true, $msg);
+        $t->assert_text_contains($test_name, $cell_txt, sandbox_value::UNIT_SEPARATOR . word_names::MIO . ' ' . word_names::EURO_SIGN);
+        // negative: a cell without its unit e.g. of a table whose header names the unit shows neither
+        $test_name = '... but neither without the unit';
+        $no_unit_txt = $list->calculator_cell_text($unit_val, $cell_fmt, false, $msg);
+        $t->assert_text_not_contains($test_name, $no_unit_txt, word_names::MIO);
         // negative: without the symbol triple in any cache the unit is named
         $test_name = '... and the name of a unit without a symbol';
         $ui_sys->typ_lst_cache->phr_sys = new phrase_list_ui();
         $ui_sys->phr_lst = new phrase_list_ui();
-        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::EUR);
+        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::MIO . ' ' . word_names::EUR);
         // negative: without the triple the unit is no symbol of another phrase
         $test_name = '... which is its own symbol owner';
         $t->assert($test_name, $eur_phr?->symbol_owner()->name(), word_names::EUR);
@@ -658,10 +675,19 @@ class use_case_ui_tests
         // the symbol of the percent word is shown behind the number times 100 instead
         $test_name = '... which is the percent symbol of the number';
         $t->assert($test_name, $pct_val->percent_symbol($msg), word_names::PERCENT_SYMBOL);
+        // a field shows the symbol of the percent phrase e.g. "%/a" for the percent per year of the ABB share decision
+        $test_name = 'a number field of a share shows the symbol of its percent phrase';
+        $t->assert($test_name, $list->field_unit_text($pct_val, $msg), word_names::PERCENT_SYMBOL);
+        // ... but sends the unit % with the number, which the save divides by 100
+        $test_name = '... but saves it with the unit %';
+        $t->assert($test_name, $list->field_unit($pct_val, $msg), sandbox_value::UNIT_PERCENT);
+        // negative: another number shows its unit, like the save
+        $test_name = '... and another number its unit';
+        $t->assert($test_name, $list->field_unit_text($unit_val, $msg), $list->field_unit($unit_val, $msg));
         // one unit of all numbers is named by the first header, and a share does not count
         $test_name = 'a result table with one unit names it';
         $one_unit = $list->calculation_table_unit([[[$unit_val, $pct_val, null]]], $msg);
-        $t->assert($test_name, $one_unit, word_names::EUR);
+        $t->assert($test_name, $one_unit, word_names::MIO . ' ' . word_names::EUR);
         // negative: two units or no unit stay in the cells
         $test_name = '... but not with a second number without this unit';
         $two_units = $list->calculation_table_unit([[[$unit_val, $inh_val]]], $msg);
@@ -767,6 +793,16 @@ class use_case_ui_tests
         // negative: the value of the page phrase is an input, not an assumption
         $test_name = 'the value of the page phrase is no assumption';
         $t->assert_text_not_contains($test_name, $assumptions, triple_names::CITY_ZH_NAME);
+        // the inhabitants are an input of the calculator reader test, like the share price of the ABB share decision,
+        // which is a value of the ABB share and not of the page phrase
+        $test_name = 'the assumptions of a calculator list a value that no field shows';
+        $dto_as_in = clone $dto_as;
+        $dto_as_in->phr_lst = $t_phr->list_calculator_ui();
+        $as_in_html = $page->calculator_input($wrd, $msg, $dto_as_in, $form, views::CALCULATOR, []);
+        $t->assert_text_contains($test_name, $as_in_html, word_names::BE . ' <span class="' . styles::INPUT_TAG . '">');
+        // negative: a value that an input shows is not repeated as an assumption
+        $test_name = '... but not the value of an input';
+        $t->assert_text_not_contains($test_name, $as_in_html, word_names::INHABITANTS . ' <span class="' . styles::INPUT_TAG . '">');
 
         $t->subheader($ts . 'sources and notes of the calculation');
         // the sources of the page are the sources of the values that its results use as well, named
@@ -2133,10 +2169,22 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $vd_no_html, '<div class="' . styles::CALC_VERDICT . ' ' . ui_list::CALC_VERDICT_STATES[1] . '"');
         $test_name = '... and not the first';
         $t->assert_text_not_contains($test_name, $vd_no_html, $yes_class);
+        // the label of a state shows its placeholders like its hint e.g. the size of the upside of the ABB share decision
+        $test_name = '... with the number of the placeholder of its label';
+        $t->assert_text_contains($test_name, $vd_no_html, triple_names::CALC_VERDICT_NO_START . '50');
+        // negative: the placeholder itself is not shown
+        $test_name = '... but not the placeholder';
+        $t->assert_text_not_contains($test_name, $vd_no_html, '{result:');
         $test_name = 'a result placeholder shows the named decimals';
         $t->assert($test_name, $list->calculator_text('{result:' . word_names::INHABITANTS . ':1}', $zh_city, $dto, $dto->val_lst, [], $msg), '50.0');
         $test_name = '... and no decimals if it names none';
         $t->assert($test_name, $list->calculator_text('{result:' . word_names::INHABITANTS . '}', $zh_city, $dto, $dto->val_lst, [], $msg), '50');
+        // a share is shown in percent as a field shows it, e.g. the upside of the ABB share decision in its verdict;
+        // the negative is the number 50 above, which is no share
+        $test_name = 'a result placeholder shows a share in percent';
+        $pct_lst = $t_val->value_list_calculator_percent_ui();
+        $pct_text = $list->calculator_text('{result:' . word_names::INHABITANTS . ':1}', $zh_city, $dto, $pct_lst, [], $msg);
+        $t->assert($test_name, $pct_text, '18.3');
         // a result placeholder names a number of the page, which a study value of the same phrase must not hide
         $test_name = 'a result placeholder shows the number of the page before the value of a study';
         $page_lst = $dto->val_lst;
@@ -2209,6 +2257,16 @@ class use_case_ui_tests
             '<' . html_base::DETAILS . ' ' . html_base::CLASS_HTML . '="' . styles::CALC_SENSITIVITY . '">');
         $test_name = 'a page without the table has none';
         $t->assert($test_name, $list->calculator_sensitivity($calc_no), '');
+        // a change of a share is shown in whole percent, like the upside of the ABB share decision
+        $test_name = 'a change in a sensitivity cell shows a share in whole percent';
+        $pct_val = $t_val->value_list_calculator_percent_ui()->get_by_names([$zh_city->name(), word_names::INHABITANTS, words::PCT]);
+        $t->assert($test_name, $list->sensitivity_change($pct_val, $msg), ' (+18 %)');
+        // negative: another number keeps the decimals of a change e.g. a cost of the NPP page
+        $test_name = '... but another number with its decimals';
+        $num_val = $t_val->value_list_calculator_verdict_ui(5)->get_by_names([$zh_city->name(), word_names::INHABITANTS]);
+        $t->assert($test_name, $list->sensitivity_change($num_val, $msg), ' (+5.00)');
+        $test_name = '... and no number without a result';
+        $t->assert($test_name, $list->sensitivity_change(null, $msg), ' (0.00)');
 
         $t->subheader($ts . 'calculator case');
         $test_name = 'a page built from another phrase has a base';

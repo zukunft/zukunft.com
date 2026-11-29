@@ -103,6 +103,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const CHECK_TOLERANCE = 1e-9;
     // a shown number is first rounded to these decimals, the same as number_format NOISE_DECIMALS
     const NOISE_DECIMALS = 8;
+    // the decimals of a change in a cell of the sensitivity table, of a share in whole percent (ui_list SENSITIVITY_CHANGE_DECIMALS and SENSITIVITY_PERCENT_DECIMALS)
+    const SENSITIVITY_CHANGE_DECIMALS = 2;
+    const SENSITIVITY_PERCENT_DECIMALS = 0;
     // the suffix of the html id of a selector, the same as html_selector builds it from its name
     const SELECT_ID_SUFFIX = '_form_select';
     // between the label of a selector option and its number (ui_list::CALC_OPTION_SEP)
@@ -701,12 +704,21 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function unitOf(entry) {
         let result = '';
         entry.words.forEach(function (w) {
-            if (result === '' && (isMeasure(w) || isRatioUnit(w))) {
+            if (result === '' && (isMeasure(w) || isRatioUnit(w) || hasType(w, PT.factor))) {
                 result = symbols.get(w) || w;
             } else if (result === '' && isPercent(w)) {
                 result = w;
             }
         });
+        return scaledUnit(result, entry);
+    }
+
+    /* the name of the scaling of the number before the unit e.g. "billion $" or "billion" alone, because the number is stated in the scaling (ui_list::scaled_unit) */
+    function scaledUnit(unit, entry) {
+        const scaling = entry.words.find(function (w) {
+            return hasType(w, PT.scaling);
+        }) || '';
+        const result = (scaling + ' ' + unit).trim();
         return result;
     }
 
@@ -740,6 +752,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the unit behind a number field (ui_list::field_unit) */
     function fieldUnit(entry) {
         return showsPercent(entry) ? UNIT_PERCENT : unitOf(entry);
+    }
+
+    /* the unit that a number field shows, the symbol of the percent phrase of a share e.g. "%/a", while the save reads % (ui_list::field_unit_text) */
+    function fieldUnitText(entry) {
+        const word = showsPercent(entry) ? entry.words.find(isPercent) : undefined;
+        const result = (word === undefined ? '' : symbols.get(word)) || fieldUnit(entry);
+        return result;
     }
 
     /* the number of the source of a value in the source list of the page e.g. [2] */
@@ -1419,7 +1438,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             result = percentText(entry, rowDecimals);
         } else {
             const fmt = formats.get(unitOf(entry));
-            const unit = withUnit ? (fmt.text === null ? unitOf(entry) : fmt.text) : '';
+            // the conversion changes the measure e.g. kg to tonne, but not the scaling of the number (ui_list::calculator_cell_unit)
+            const unit = withUnit ? (fmt.text === null ? unitOf(entry) : scaledUnit(fmt.text, entry)) : '';
             result = formatNumber(Number(entry.number) * fmt.factor, rowDecimals === null ? fmt.decimals : rowDecimals) + (unit === '' ? '' : FMT.unit_sep + unit);
         }
         return result;
@@ -1539,7 +1559,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 const decimals = sep < 0 ? 0 : Number(name.slice(sep + 1));
                 // the number of the page first, which a value of a study with the same phrase must not hide (ui_list::calculator_text_value)
                 const entry = cellEntry([page.name, phrase]) || fieldEntry(phrase);
-                result = entry === null ? '' : formatNumber(entry.number, decimals);
+                // a share in percent as a field shows it e.g. -8 for the upside -0.08 (ui_list::field_shown)
+                result = entry === null ? '' : formatNumber(fieldShown(entry.number, entry), decimals);
             }
             return result;
         });
@@ -1604,7 +1625,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         let result = '';
         if (state !== null && states.length >= 3) {
             const item = states[state.idx];
-            let body = block('p', block('span', esc(label(item)), STYLE.headline)) + block('p', textHtml(hint(item)));
+            let body = block('p', block('span', textHtml(label(item)), STYLE.headline)) + block('p', textHtml(hint(item)));
             const scale = property(grp.name, KW.scale);
             const down = scale === null ? null : fieldProperty(scale.name, KW.limit_down);
             const up = scale === null ? null : fieldProperty(scale.name, KW.limit_up);
@@ -1653,8 +1674,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                         const nums = cellItems.map(function (item, pos) {
                             const entry = cellEntry([page.name, item.to]);
                             const num = entry === null ? 0 : Number(entry.number);
-                            const text = formatNumber(num, pos === 0 ? 0 : 2);
-                            return pos === 0 ? text : ' (' + (num > 0 ? '+' : '') + text + ')';
+                            return pos === 0 ? formatNumber(num, 0) : sensitivityChange(entry, num);
                         }).join('');
                         const state = verdictGroup === null ? null : verdictState(verdictGroup);
                         const style = state === null || state.idx === 2 ? '' : (state.idx === 0 ? FMT.positive : FMT.negative);
@@ -1673,6 +1693,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             result = block('details', block('summary', esc(label(grp))) + block('div', table(head, body)
                 + (text ? block('p', block('span', esc(text), STYLE.hint)) : ''), STYLE.more), STYLE.sensitivity, axes[0].name);
         }
+        return result;
+    }
+
+    /* a change of a sensitivity cell in brackets with its sign, a share in whole percent e.g. " (-18 %)", else e.g. " (+0.25)" (ui_list::sensitivity_change) */
+    function sensitivityChange(entry, num) {
+        const percent = entry !== null && showsPercent(entry);
+        const shown = percent ? num * 100 : num;
+        const text = formatNumber(shown, percent ? SENSITIVITY_PERCENT_DECIMALS : SENSITIVITY_CHANGE_DECIMALS);
+        const result = ' (' + (shown > 0 ? '+' : '') + text + (percent ? ' ' + UNIT_PERCENT : '') + ')';
         return result;
     }
 
@@ -1800,8 +1829,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         if (entry !== null) {
             inputEntries.set(field, entry);
         }
-        if (unit !== '') {
-            input += block('span', esc(unit), STYLE.unit);
+        const unitText = entry === null ? '' : fieldUnitText(entry);
+        if (unitText !== '') {
+            input += block('span', esc(unitText), STYLE.unit);
         }
         input += removeButton(name, instance);
         const result = block('div', '<label for="' + field + '">' + text + '</label>' + block('div', input, STYLE.row)
@@ -1852,8 +1882,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const text = esc(lbl) + ' ' + block('span', esc(tagText(entry)), STYLE.tag);
         let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(entry.number, entry)) + '" form="' + esc(FORM) + '">'
             + saveVars(entry.id, entry, lbl, unit);
-        if (unit !== '') {
-            input += block('span', esc(unit), STYLE.unit);
+        const unitText = fieldUnitText(entry);
+        if (unitText !== '') {
+            input += block('span', esc(unitText), STYLE.unit);
         }
         input += hintHtml(entry.source || '', '');
         inputEntries.set(field, entry);

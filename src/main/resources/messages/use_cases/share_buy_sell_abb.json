@@ -649,6 +649,23 @@
     },
     {
       "name": "confidence"
+    },
+    {
+      "name": "downside",
+      "description": "how far the price is above the target, as a share: the upside with the other sign, so that the sell verdict names a positive number"
+    },
+    {
+      "name": "percent per year",
+      "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
+      "type": "percent"
+    },
+    {
+      "name": "%/a",
+      "description": "the symbol shown behind a number that is a percentage per year"
+    },
+    {
+      "name": "CHF/USD",
+      "description": "the symbol shown behind an exchange rate in Swiss francs per US dollar"
     }
   ],
   "triples": [
@@ -2788,35 +2805,35 @@
       "from": "ABB share decision verdict",
       "verb": "has a",
       "to": "calculator scale",
-      "description": "target below price: sell | -30 ... 0 ... +30 % upside | target above price: buy; the needle stands at the upside, 30 % to each side of the middle"
+      "description": "target below price: sell | -30 ... 0 ... +30 % upside | target above price: buy"
     },
     {
       "name": "buy verdict label",
       "from": "buy verdict",
       "verb": "has a",
       "to": "calculator label",
-      "description": "Buy - under your assumptions the share trades {upside} % below its target"
+      "description": "Buy - under your assumptions the share trades {result:upside:0} % below its target"
     },
     {
       "name": "buy verdict hint",
       "from": "buy verdict",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The weighted target price is {target} CHF against a price of {price} CHF, more than your margin of safety of {margin} %. If the price reaches the target in {holding period} years, the return is about {expected return} % a year including the dividend. The verdict turns to hold above {buy threshold} CHF."
+      "description": "The weighted target price is {result:weighted target price:0} CHF against a price of {result:price:2} CHF, more than your margin of safety of {result:margin of safety:0} %. If the price reaches the target in {result:holding period:0} years, the return is about {result:expected return:1} % a year including the dividend. The verdict turns to hold above {result:buy threshold:0} CHF."
     },
     {
       "name": "sell verdict label",
       "from": "sell verdict",
       "verb": "has a",
       "to": "calculator label",
-      "description": "Sell - under your assumptions the share trades {upside} % above its target"
+      "description": "Sell - under your assumptions the share trades {result:downside:0} % above its target"
     },
     {
       "name": "sell verdict hint",
       "from": "sell verdict",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The weighted target price is {target} CHF against a price of {price} CHF, more than your margin of safety of {margin} % below the price. Held for {holding period} years until the price meets the target, the return is about {expected return} % a year including the dividend. The verdict turns to hold below {sell threshold} CHF."
+      "description": "The weighted target price is {result:weighted target price:0} CHF against a price of {result:price:2} CHF, more than your margin of safety of {result:margin of safety:0} % below the price. Held for {result:holding period:0} years until the price meets the target, the return is about {result:expected return:1} % a year including the dividend. The verdict turns to hold below {result:sell threshold:0} CHF."
     },
     {
       "name": "hold verdict label",
@@ -2830,7 +2847,7 @@
       "from": "hold verdict",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The weighted target price is {target} CHF against a price of {price} CHF, a difference of {upside} %: less than the margin of safety of {margin} % you require, so the key figures neither call for buying nor for selling. The expected return is about {expected return} % a year including the dividend. Buy below {buy threshold} CHF, sell above {sell threshold} CHF - or change the assumptions that move the target most: the fair P/E, the cash flow growth and the required return."
+      "description": "The weighted target price is {result:weighted target price:0} CHF against a price of {result:price:2} CHF, a difference of {result:upside:0} %: less than the margin of safety of {result:margin of safety:0} % you require, so the key figures neither call for buying nor for selling. The expected return is about {result:expected return:1} % a year including the dividend. Buy below {result:buy threshold:0} CHF, sell above {result:sell threshold:0} CHF - or change the assumptions that move the target most: the fair P/E, the cash flow growth and the required return."
     },
     {
       "name": "ABB share decision result columns",
@@ -2945,7 +2962,7 @@
       "from": "ABB share decision row earnings multiple",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "{EPS 2027 estimate in CHF} CHF x {fair P/E}"
+      "description": "{result:EPS 2027 estimate:2} CHF x {result:fair P/E:1}"
     },
     {
       "name": "ABB share decision row discounted cash flow",
@@ -2958,7 +2975,7 @@
       "from": "ABB share decision row discounted cash flow",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "{free cash flow per share} CHF free cash flow per share, {growth} % for {years} years, then {terminal growth} %, at {required return} %"
+      "description": "{result:free cash flow per share:2} CHF free cash flow per share, {result:free cash flow growth:1} % for {result:explicit stage:0} years, then {result:terminal growth:2} %, at {result:required return:1} %"
     },
     {
       "name": "ABB share decision row discounted cash flow order",
@@ -2977,7 +2994,7 @@
       "from": "ABB share decision row enterprise value multiple",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "{operational EBITA} billion USD x {fair EV/EBITA} minus {net debt} billion net debt"
+      "description": "{result:operational EBITA:1} billion USD x {result:fair EV/EBITA:1} minus {result:net debt:2} billion net debt"
     },
     {
       "name": "ABB share decision row enterprise value multiple order",
@@ -3052,7 +3069,7 @@
       "from": "ABB share decision row expected return",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "price to target over {holding period} years, plus {dividend yield} % dividend yield"
+      "description": "price to target over {result:holding period:0} years, plus {result:dividend yield:2} % dividend yield"
     },
     {
       "name": "ABB share decision row expected return order",
@@ -3078,7 +3095,7 @@
       "from": "ABB share decision row buy threshold",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "the prices at which the verdict flips, with your margin of safety; the buy threshold in the target column, the sell threshold in the vs. price column"
+      "description": "the prices at which the verdict flips, with your margin of safety"
     },
     {
       "name": "ABB share decision row buy threshold highlight",
@@ -3149,7 +3166,7 @@
       "from": "ABB share decision row PEG",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "forward P/E divided by {EPS growth} % earnings growth 2026 to 2027"
+      "description": "forward P/E divided by {result:EPS growth:1} % earnings growth 2026 to 2027"
     },
     {
       "name": "ABB share decision row PEG order",
@@ -3785,6 +3802,23 @@
       "verb": "kind of",
       "to": "terminal",
       "description": "the value of the cash flows after the explicit stage, which grow at the terminal growth forever; its present value factor is a phrase of its own, so that the field of the terminal growth shows only the growth"
+    },
+    {
+      "name": "explicit stage value",
+      "from": "value",
+      "verb": "kind of",
+      "to": "explicit stage",
+      "description": "the value of the cash flows of the explicit stage; its present value factor is a phrase of its own, so that the field of the years of the explicit stage shows only the years"
+    },
+    {
+      "from": "%/a",
+      "verb": "is symbol for",
+      "to": "percent per year"
+    },
+    {
+      "from": "CHF/USD",
+      "verb": "is symbol for",
+      "to": "CHF per USD"
     }
   ],
   "formulas": [
@@ -3838,7 +3872,7 @@
     {
       "name": "discounted cash flow target",
       "description": "two stages: the free cash flow per share grows at the explicit rate for the number of years set and each year's cash flow is discounted at the required return; after the last year a terminal value is the next year's cash flow divided by the required return minus the terminal growth, discounted over the explicit years; the net debt per share is subtracted because the cash flow belongs to the creditors first. The sums of the discount factors of the two stages need a power, which the zukunft.com formulas do not have, so they are stored as the modelled present value factors: the explicit stage factor is the sum over the years t = 1 to n of ((1 + growth) / (1 + return)) to the power of t, the terminal factor is (1 + growth) to the power of n times (1 + terminal growth) divided by (return - terminal growth) divided by (1 + return) to the power of n",
-      "expression": "\"target price\",\"discounted cash flow\" = \"free cash flow per share\" * ( \"present value factor\",\"explicit stage\" + \"present value factor\",\"terminal value\" ) - \"net debt per share\"",
+      "expression": "\"target price\",\"discounted cash flow\" = \"free cash flow per share\" * ( \"present value factor\",\"explicit stage value\" + \"present value factor\",\"terminal value\" ) - \"net debt per share\"",
       "assigned": [
         "free cash flow per share",
         "present value factor",
@@ -3995,6 +4029,15 @@
         "dividend",
         "price"
       ]
+    },
+    {
+      "name": "downside formula",
+      "description": "one minus the target divided by the price, the upside with the other sign; positive means the share is above its target",
+      "expression": "\"downside\" = 1 - \"weighted target price\" / \"price\"",
+      "assigned": [
+        "weighted target price",
+        "price"
+      ]
     }
   ],
   "sources": [
@@ -4127,7 +4170,7 @@
         "ABB share decision",
         "free cash flow growth",
         "explicit stage",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.08",
@@ -4149,7 +4192,7 @@
       "words": [
         "ABB share decision",
         "required return",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.08",
@@ -4282,7 +4325,7 @@
       "words": [
         "ABB share decision",
         "dividend growth",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.05",
@@ -4322,7 +4365,7 @@
       "words": [
         "ABB share decision",
         "terminal growth",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.025",
@@ -4522,7 +4565,7 @@
       "words": [
         "ABB share decision",
         "present value factor",
-        "explicit stage",
+        "explicit stage value",
         "factor",
         "modelled"
       ],
@@ -5246,7 +5289,7 @@
       "words": [
         "consensus case",
         "free cash flow growth",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.08"
@@ -5341,7 +5384,7 @@
       "words": [
         "bull case",
         "free cash flow growth",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.11"
@@ -5388,7 +5431,7 @@
       "words": [
         "bear case",
         "free cash flow growth",
-        "percent",
+        "percent per year",
         "assumed"
       ],
       "number": "0.04"
@@ -6067,6 +6110,22 @@
       ],
       "number": "4.2",
       "description": "the EPS 2027 of this column of the grid"
+    },
+    {
+      "words": [
+        "ABB share decision verdict scale",
+        "field limit down"
+      ],
+      "number": "-0.3",
+      "description": "the left end of the meter of the verdict: an upside of -30 %"
+    },
+    {
+      "words": [
+        "ABB share decision verdict scale",
+        "field limit up"
+      ],
+      "number": "0.3",
+      "description": "the right end of the meter of the verdict: an upside of +30 %"
     }
   ],
   "calc-validation": [
@@ -6186,7 +6245,7 @@
         "free cash flow per share",
         "CHF",
         "present value factor",
-        "explicit stage",
+        "explicit stage value",
         "terminal value",
         "factor",
         "modelled",
@@ -6238,7 +6297,7 @@
         "CHF",
         "ABB share decision",
         "dividend growth",
-        "percent",
+        "percent per year",
         "assumed",
         "required return"
       ],

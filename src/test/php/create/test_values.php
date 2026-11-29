@@ -1926,6 +1926,20 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the share of the inhabitants of the page in percent, which a text and a sensitivity cell
+     *                       show in percent, like the upside of the ABB share decision
+     */
+    function value_list_calculator_percent_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $page = new test_triples($this->env)->zh_city()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_inhabitant()->phrase(), $t_wrd->word_percent()->phrase()], values::SAMPLE_PCT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * @return value_list_ui a number of the inhabitants without the page phrase, like the value of a study that a field
      *                       would show, e.g. the capital cost of the BAK base case next to the result of the NPP vote page
      */

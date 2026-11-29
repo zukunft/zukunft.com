@@ -462,6 +462,14 @@ Planned:
 - the triple `terminal value` at the end of the triples, the modelled value, the discounted cash flow formula and the
   context of its calc validation with `terminal value` instead of `terminal growth`
 
+#### Follow-up request of 2026-11-29
+
+"fix the review findings 1, 4 and 5" of the review of the first run: 1. the share price is shown twice, as the field
+"Share price" and as the assumption "close price ABB share", because `system_page::calculator_input` skips in the
+assumptions only the phrases of the assumption items and not of the inputs; 4. the two new asserts of
+`phrase_data_read_tests.php` read a `??` and a call chain in the assert line; 5. the unexpected changes of this
+section are still empty. The changes are rows of "Unexpected changes".
+
 ### Expected changes
 
 | file | old lines | new lines | target / reason |
@@ -486,3 +494,134 @@ Planned:
 
 | file | old | new | reason |
 |---|---|---|---|
+| `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_diff*.md` | — | the assumption field "close price ABB share" next to the field "Share price" | run: the share price is now a value of the page data without the page phrase, which `ui_list::assumption_fields` shows unless a phrase of `$skip` names it, and `system_page::calculator_input` passes only the phrases of the assumption items; the older extra fields "ABB EPS 2027 estimate", "ABB guidance free cash flow" and "ABB share analyst consensus target price" are inputs too and have the same cause |
+| `share_buy_sell_abb_diff.md` | the trailing EPS empty | still empty | run: the expected change was wrong, because `trailing EPS` is a formula result and not a value, so the page of the server has no number for the field; the trailing P/E (31.81) shows that the calculation has it; left |
+| `share_buy_sell_abb_diff.md` | the row Analyst consensus | still "5.65 % \|  \| +5.65 %" | run: the expected change was wrong, the row does not differ for the missing price only; the target cell shows the upside and the weight is empty; left, like the empty placeholders of the verdict text |
+| `src/main/php/web/component/execute/system_page.php` (`calculator_input`) | `$listed` of the assumption items | of the inputs and the assumption items | follow-up finding 1: a value that a field shows is no assumption, also an input value without the page phrase |
+| `src/main/php/web/component/execute/ui_list.php` (`assumption_fields`) | `$skip` e.g. the assumptions | e.g. the inputs and the assumptions | follow-up finding 1: the docblock of the parameter |
+| `src/test/php/unit_ui/use_case_ui_tests.php` (assumptions) | — | the assumptions of a calculator list a value that no field shows, (negative) but not the value of an input | follow-up finding 1: the test of the fix with the calculator reader test, whose inhabitants are an input only |
+| `src/test/php/unit_read/phrase_data_read_tests.php` | the `??` and the call chain in the two asserts | named variables in the line before | follow-up finding 4 |
+| this log | the empty unexpected changes | these rows | follow-up finding 5 |
+| `src/test/php/unit_write/a_selected_test.php` | the PV, portfolio split and NPP pages off | on | follow-up finding 1: their assumptions lose a field if one of their input values lacks the page phrase |
+
+A value that the walk adds without the page phrase is an assumption of the page unless a field shows it, so a change
+of the walk is checked against the assumption fields too; and the field of a formula result has no number on the page
+of the server, which an expected change has to know.
+
+
+## 8. the sub texts of the rows, the verdict and the sensitivity cells of the ABB page
+
+### Request
+
+"try to reduce the differences reported in share_buy_sell_abb_diff.md e.g. 'Missing in the generated page (4) ...
+Different (46) ... Only in the generated page (5) ...'" (the report of the run before the fix of section 7, so the four
+assumption fields of "Only in the generated page" go with that fix)
+
+Asked: which of the separate causes this change fixes; answer: the row sub texts, the verdict placeholders, the
+sensitivity as percent and the units. A log section has at most three expected changes, so the units are section 9.
+
+Checked before the first edit:
+- the row hints of the ABB file name phrases in curly brackets (`calculator_hint_numbers`), but
+  `{EPS 2027 estimate in CHF}`, `{growth}` and `{years}` are no phrases, so the hint is empty; the others show the
+  rough number with its unit before the unit of the text ("8.30 $ billion USD", "1.59 % %", "3.0 a years") and the
+  dividend yield prefers the stored value of 2025 (1.59 %) to the result (1.29 %); a hint with a `{result:...}`
+  placeholder is shown by `calculator_text` (`calculator_sub`, `calculator_json.js` row sub text), which takes the result
+  first and the named decimals, as the sample does
+- the verdict texts use `{target}`, `{upside}` etc., which no renderer knows; `calculator_text` knows
+  `{result:phrase:decimals}`, but shows a percent as the ratio (-0.08 instead of -8), and the label of a verdict state is
+  only escaped (`ui_list::calculator_verdict`, `calculator_json.js` verdict); the sample shows the size of the upside in
+  the labels, so the sell label needs a number that is positive for a negative upside: the formula `downside`; the
+  scale of the verdict has no limits, so the meter and the scale text are missing
+- the sensitivity cells show the change of the upside as the ratio with two decimals (`ui_list::sensitivity_text`,
+  `calculator_json.js` sensitivity), the sample as a whole percent ("-18 %")
+- no other page has a `{result:...}` placeholder of a percent (only the NPP page, in CHF and Rp/kWh), and the NPP
+  sensitivity changes are no percent, so both keep their texts
+
+Planned:
+- `share_buy_sell_abb.json`: the row hints of the earnings multiple, the discounted cash flow, the enterprise value
+  multiple, the expected return and the PEG with `{result:phrase:decimals}`, the hint of the buy threshold as the sample
+- the verdict labels and hints with `{result:phrase:decimals}`, the word and the formula `downside`, the limits of the
+  verdict scale and its description without the explanation, which the third part of the scale would show
+- `ui_list::calculator_text` and `calculator_json.js` `textHtml` show a percent result in percent, and the label of a
+  verdict state gets its placeholders
+- `ui_list::sensitivity_change` and `calculator_json.js` `sensitivityChange` show a percent change in whole percent
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` (row hints) | `{EPS 2027 estimate in CHF}`, `{growth}`, `{years}`, `{dividend yield} %` etc. | `{result:phrase:decimals}`; the buy threshold hint as the sample | the sub texts of the rows as the sample |
+| `share_buy_sell_abb.json` (verdict), `src/main/php/web/component/execute/ui_list.php` (`calculator_text`, `calculator_verdict`), `src/main/resources/script/calculator_json.js` (`textHtml`, `verdict`), `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/create/test_values.php`, `docs/json_structure.md` | `{target}` etc., a percent as the ratio, the label only escaped, no scale limits | `{result:...}`, a percent result in percent, the label with placeholders, the word and formula `downside`, the scale limits; the tests of a percent placeholder and of a label placeholder | the verdict as the sample |
+| `ui_list.php` (`sensitivity_text`, `sensitivity_change`), `calculator_json.js` (`sensitivity`), `use_case_ui_tests.php`, `docs/json_structure.md` | " (-0.18)" | " (-18 %)" for a percent, " (+0.25)" for another number | the sensitivity cells as the sample |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md`, `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | the differences of the sub texts, the verdict and the sensitivity | fewer; the verdict of the low case "Sell - ... 19 % above" | the reports and pages of the next run |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file, the pinned ids of the table editor sample | — | moved ids | re-pin: one word and one formula more in the ABB file; `test/reset_db.php`, `test/test_re_pin.php` and a run with `files::AUTO_UPDATE_TEST_FILES` |
+| the snapshots of the NPP page | — | none | its placeholders and sensitivity changes are no percent |
+| the other tests of the decision page in `use_case_ui_tests.php` | — | the label "Clear no with 50" in the verdict of the second state | the test fixture `test_triples::calculator_zh_decision` has the label at its end; no snapshot shows the fixture |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 9. the units of the ABB page
+
+### Request
+
+The fourth cause of the request of section 8: the units of the fields and the cells.
+
+Asked: the symbol or the ISO code of a currency; answer: keep the symbol ("$" for USD stays a difference). Asked: the
+scaling in the unit; answer: in the fields and in the cells. Asked: the unit "%/a"; answer: add percent per year.
+
+Checked before the first edit:
+- `ui_list::unit_name` and `calculator_json.js` `unitOf` take only a measure, a ratio unit or a percent, so the
+  scaling is lost: a field shows "5 $" for 5 billion USD and the cell of the market capitalisation "131.8 CHF" for the
+  result in billion CHF, which is wrong by the factor of the scaling; a converted cell takes its unit from the
+  conversion (`calculator_cell_unit`, `numberText`), also without the scaling
+- `factor` has the type factor and no measure, so a fair P/E and the EV/EBITA show no unit, although the page data has
+  "x is symbol for factor"
+- a percent field always shows "%" (`field_unit`, `fieldUnit`), and the save divides the entered number by 100 only if
+  the unit var of the field is exactly "%" (`frontend::calculator_stored_number`, `calculator_save_map`); so a field
+  of percent per year shows the symbol of its percent phrase, but sends "%" as its unit
+- a percent typed triple is a ratio unit, which is never shown times 100 (`phrase::is_ratio_unit`), so percent per
+  year is a word with the type percent
+- the field of the years of the explicit stage shows the modelled present value factor (an operand of the discounted
+  cash flow), so it has no unit "a" and its hint is the description of the factor, like the terminal growth of section 7
+- `CHF per USD` has no symbol, so its name is shown instead of "CHF/USD"
+
+Planned:
+- `ui_list::unit_name` and `unitOf`: the name of the scaling before the unit, also alone e.g. "billion" for the shares
+  outstanding, and the symbol of a factor; `calculator_cell_unit` and `numberText` add the scaling to a converted unit
+- `ui_list::field_unit_text` and `fieldUnitText`: the unit that a field shows, the symbol of its percent phrase for a
+  share; `field_unit` and `fieldUnit` stay the unit that the save reads
+- `share_buy_sell_abb.json`: the words `percent per year` (type percent), `%/a`, `CHF/USD` and their symbol triples,
+  the growth and return values in percent per year, also the presets and the context of the dividend discount check;
+  the present value factor of the explicit stage as the triple `explicit stage value`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/component/execute/ui_list.php` (`unit_name`, `scaled_unit`, `calculator_cell_unit`), `src/main/resources/script/calculator_json.js` (`unitOf`, `scaledUnit`, `numberText`), `system_page.php` (the type factor for the script), `src/test/php/unit_ui/use_case_ui_tests.php` (the expected units of million EUR with the scaling, the factor, a cell) | the measure only | the name of the scaling before the unit and the symbol of a factor | "billion $", "billion", "x" as the sample, and the number with its scaling; unlike `sandbox_value::name_link`, which shows the symbol of a scaling e.g. "mio", the calculator names it, because the symbol "b" of billion is not readable behind "$" |
+| `ui_list.php` (`field_unit_text` and its callers), `calculator_json.js` (`fieldUnitText` and its callers), `share_buy_sell_abb.json` (percent per year), `use_case_ui_tests.php`, `docs/json_structure.md` | "%" for every share | the symbol of the percent phrase e.g. "%/a", the save unit "%" | the growth and return fields as the sample |
+| `share_buy_sell_abb.json` (explicit stage value, CHF/USD) | the factor `present value factor`, `explicit stage`; `CHF per USD` without symbol | `present value factor`, `explicit stage value`; "CHF/USD" | the field of the years with the unit "a" and without the hint of the factor; the unit of the exchange rate as the sample |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md`, `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | the unit differences | fewer; "$" instead of "USD" stays | the reports and pages of the next run |
+| the snapshots of the PV, NPP, portfolio split and other calculator pages, the pdf of the calculator editor | — | a scaling or "x" in a unit, if a value of the page has one | `unit_name` is shared by every page |
+| the calculator pages with javascript (`*_js.html`) | the phrase types of the settings | also `factor` | the script needs the type to show the symbol of a factor |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file, the pinned ids of the table editor sample | — | moved ids | re-pin: three words and three triples more in the ABB file |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `src/test/php/unit_read/word_read_tests.php` (`load_by_type`) | the words of the type percent are exactly "percent" | contain "percent" | the run failed with `actual: "percent","percent per year"`: the ABB file adds the word `percent per year` with the type percent, so the read test checks only that the system word is found, not that no use case adds a word of the type |

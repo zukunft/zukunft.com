@@ -199,6 +199,8 @@ class ui_list extends ui_base
     const int CALC_VERDICT_OPEN = 2;
     // the decimals of a change in a cell of the sensitivity table, like the script of the page
     const int SENSITIVITY_CHANGE_DECIMALS = 2;
+    // a change of a share in whole percent e.g. " (-18 %)", because a cell is an indication
+    const int SENSITIVITY_PERCENT_DECIMALS = 0;
     // a change in a cell of the sensitivity table e.g. " (+0.25)"
     const string SENSITIVITY_CHANGE_START = ' (';
     const string SENSITIVITY_CHANGE_END = ')';
@@ -2542,7 +2544,7 @@ class ui_list extends ui_base
             $this->field_shown($this->field_property($phr, triples::FIELD_LIMIT_DOWN, $dto), $val, $msg),
             $this->field_shown($this->field_property($phr, triples::FIELD_LIMIT_UP, $dto), $val, $msg),
             $this->field_shown($this->field_property($phr, triples::FIELD_STEP, $dto), $val, $msg), $form_name);
-        $unit = $this->field_unit($val, $msg);
+        $unit = $this->field_unit_text($val, $msg);
         if ($unit != '') {
             $input .= $html->span($unit, styles::INPUT_UNIT);
         }
@@ -2552,20 +2554,39 @@ class ui_list extends ui_base
     /**
      * @param sandbox_value $val a value of the page
      * @param user_message $msg to report a problem of the phrase types
-     * @return string the symbol of the unit phrase of the value e.g. "kWh/a", else its name, or '' if the value has no unit
+     * @return string the symbol of the unit phrase of the value e.g. "kWh/a" or "x" of a factor, else its name, after the
+     *                name of the scaling e.g. "billion $", or '' if the value has no unit
      */
     function unit_name(sandbox_value $val, user_message $msg): string
     {
         $result = '';
         foreach ($val->phr_lst()->lst() as $phr) {
-            if ($result == '' and ($phr->is_measure($msg) or $phr->is_ratio_unit($msg))) {
+            if ($result == '' and ($phr->is_measure($msg) or $phr->is_ratio_unit($msg) or $phr->is_factor($msg))) {
                 $result = $phr->unit_text($msg);
             } elseif ($result == '' and $phr->is_percent($msg)) {
                 // not the symbol "%" of the percent word, because the unit of a table cell is the name; a field uses field_unit
                 $result = $phr->name();
             }
         }
-        return $result;
+        return $this->scaled_unit($result, $val, $msg);
+    }
+
+    /**
+     * @param string $unit the unit of the number e.g. "$" or '' for a number without unit
+     * @param sandbox_value $val the value or result with the phrases of the number
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the name of the shown scaling of the number before the unit e.g. "billion $" or "billion" alone,
+     *                because the number is stated in the scaling, else the unit
+     */
+    private function scaled_unit(string $unit, sandbox_value $val, user_message $msg): string
+    {
+        $scaling = '';
+        foreach ($val->phr_lst()->lst() as $phr) {
+            if ($scaling == '' and $phr->is_scaling($msg) and $phr->is_shown_unit($msg)) {
+                $scaling = $phr->name();
+            }
+        }
+        return trim($scaling . sandbox_value::UNIT_SEPARATOR . $unit);
     }
 
     /**
@@ -2763,7 +2784,7 @@ class ui_list extends ui_base
      * @param string $form_name the name of the refresh form that the fields join
      * @param array $url_arr the url parameters of the page with the entered numbers
      * @param array $skip the names of the phrases whose values are shown already e.g. the
-     *                    assumptions that the calculator lists
+     *                    inputs and the assumptions that the calculator lists
      * @param api_type_list $typ_lst with api_types::LOAD_PER_PHRASE the context of a result is loaded with a call per phrase instead of one paged call
      * @return string the html code of the fields sorted by label or an empty string if the page has no assumption
      */
@@ -2915,8 +2936,9 @@ class ui_list extends ui_base
         $unit = $this->field_unit($val, $msg);
         $input = $html->input_number($name, $num, null, null, null, $form_name)
             . $this->calculator_save_vars((string)$val->id(), $val, $label, $unit, $form_name);
-        if ($unit != '') {
-            $input .= $html->span($unit, styles::INPUT_UNIT);
+        $unit_text = $this->field_unit_text($val, $msg);
+        if ($unit_text != '') {
+            $input .= $html->span($unit_text, styles::INPUT_UNIT);
         }
         $hint = $val->src?->name() ?? '';
         if ($hint != '') {
@@ -3071,8 +3093,9 @@ class ui_list extends ui_base
         if ($val != null) {
             $input .= $this->calculator_save_vars((string)$field_phr->id(), $val, $label, $unit, $form_name);
         }
-        if ($unit != '') {
-            $input .= $html->span($unit, styles::INPUT_UNIT);
+        $unit_text = $val == null ? '' : $this->field_unit_text($val, $msg);
+        if ($unit_text != '') {
+            $input .= $html->span($unit_text, styles::INPUT_UNIT);
         }
         $input .= $this->calculator_remove_button($calc, $phr, $instance);
         // a text that names its sources by a placeholder gets no generated source number
@@ -3085,6 +3108,7 @@ class ui_list extends ui_base
     /**
      * a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
      * of the source and {result:phrase:decimals} as the number of the phrase for the page, without decimals if they are not named
+     * and a share in percent
      *
      * @param string $text the text e.g. the description of an argument
      * @param word|triple $dbo the phrase of the page
@@ -3111,7 +3135,8 @@ class ui_list extends ui_base
                 $name = $sep === false ? $arg : substr($arg, 0, $sep);
                 $decimals = $sep === false ? 0 : (int)substr($arg, $sep + 1);
                 $val = $this->calculator_text_value($name, $dbo, $dto, $lst, $msg);
-                $result = $val == null ? '' : $this->calculator_fixed_number((float)$val->number(), $decimals);
+                // a share in percent as a field shows it e.g. -8 for the upside -0.08
+                $result = $val == null ? '' : $this->calculator_fixed_number($this->field_shown((float)$val->number(), $val, $msg), $decimals);
             }
             return $result;
         }, $html->esc($text));
@@ -3224,7 +3249,7 @@ class ui_list extends ui_base
             $scale = $calc->property($grp, triples::CALCULATOR_SCALE);
             $down = $scale == null ? null : $this->field_property($scale, triples::FIELD_LIMIT_DOWN, $dto);
             $up = $scale == null ? null : $this->field_property($scale, triples::FIELD_LIMIT_UP, $dto);
-            $body = $html->p($html->span($html->esc($calc->label($state)), styles::CALC_HEADLINE))
+            $body = $html->p($html->span($this->calculator_text($calc->label($state), $dbo, $dto, $lst, $src_ids, $msg), styles::CALC_HEADLINE))
                 . $html->p($this->calculator_text($calc->hint($state), $dbo, $dto, $lst, $src_ids, $msg));
             if ($scale != null and $down !== null and $up !== null and $up > $down) {
                 $left = max(1, min(99, ($num - $down) / ($up - $down) * 100));
@@ -3421,25 +3446,33 @@ class ui_list extends ui_base
         $cell_grp = $calc->property($grp, triples::CALCULATOR_CELL);
         $items = $cell_grp == null ? [] : $calc->sub_items($cell_grp, verbs::HAS_ID);
         $fmt = new number_format();
+        $fmt->decimals = 0;
         $result = '';
         foreach ($items as $pos => $item) {
             $res = $this->calculator_result([$dbo->phrase(), $calc->item_phrase($item)], $lst, $msg);
-            $num = $res?->number() ?? 0;
-            $fmt->decimals = $pos == 0 ? 0 : self::SENSITIVITY_CHANGE_DECIMALS;
-            $result .= $pos == 0 ? $fmt->text($num) : $this->sensitivity_change($fmt->text($num), $num);
+            $result .= $pos == 0 ? $fmt->text($res?->number() ?? 0) : $this->sensitivity_change($res, $msg);
         }
         return $result;
     }
 
     /**
-     * @param string $text the formatted change
-     * @param float $num the change
-     * @return string the change in brackets with its sign e.g. " (+0.25)"
+     * @param sandbox_value|null $res the result of the change, null if the page has none
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the change in brackets with its sign, a share in whole percent e.g. " (-18 %)", else e.g. " (+0.25)"
      */
-    private function sensitivity_change(string $text, float $num): string
+    function sensitivity_change(?sandbox_value $res, user_message $msg): string
     {
+        $fmt = new number_format();
+        $fmt->decimals = self::SENSITIVITY_CHANGE_DECIMALS;
+        $num = $res?->number() ?? 0;
+        $unit = '';
+        if ($this->shows_percent($res, $msg)) {
+            $fmt->decimals = self::SENSITIVITY_PERCENT_DECIMALS;
+            $num = $num * 100;
+            $unit = sandbox_value::UNIT_SEPARATOR . sandbox_value::UNIT_PERCENT;
+        }
         $sign = $num > 0 ? self::SENSITIVITY_PLUS : '';
-        return self::SENSITIVITY_CHANGE_START . $sign . $text . self::SENSITIVITY_CHANGE_END;
+        return self::SENSITIVITY_CHANGE_START . $sign . $fmt->text($num) . $unit . self::SENSITIVITY_CHANGE_END;
     }
 
     /**
@@ -3933,6 +3966,23 @@ class ui_list extends ui_base
     function field_unit(sandbox_value $val, user_message $msg): string
     {
         return $this->shows_percent($val, $msg) ? sandbox_value::UNIT_PERCENT : $this->unit_name($val, $msg);
+    }
+
+    /**
+     * the unit that a number field shows, which can differ from the unit that it saves (field_unit), because the save
+     * reads % as the sign that the entered number is a share in percent
+     *
+     * @param sandbox_value $val the value that a number field shows
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the symbol of the percent phrase of a share e.g. "%/a" for percent per year, else the unit of the field
+     */
+    function field_unit_text(sandbox_value $val, user_message $msg): string
+    {
+        $result = $this->field_unit($val, $msg);
+        if ($this->shows_percent($val, $msg) and $val->percent_symbol($msg) != '') {
+            $result = $val->percent_symbol($msg);
+        }
+        return $result;
     }
 
     /**
@@ -5676,7 +5726,8 @@ class ui_list extends ui_base
     {
         $result = '';
         if ($with_unit and $fmt->unit != null) {
-            $result = $fmt->unit_text($msg);
+            // the conversion changes the measure e.g. kg to tonne, but not the scaling of the number
+            $result = $this->scaled_unit($fmt->unit_text($msg), $val, $msg);
         } elseif ($with_unit) {
             // a ratio unit e.g. "share" is no measure, so it is never converted
             $result = $this->unit_name($val, $msg);

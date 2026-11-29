@@ -175,7 +175,7 @@ log: $log_ui
 markdown: $md
 math_function_report: $mth
 message: $ui_msg
-number_format: $fmt, $fmt_two, $no_cnv, $noise_fmt
+number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt
 pdf_writer: $pdf
 phr_ids: $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui

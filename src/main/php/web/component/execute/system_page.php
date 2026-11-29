@@ -240,6 +240,7 @@ class system_page extends component
         'scaling' => phrase_types::SCALING,
         'scaling_hidden' => phrase_types::SCALING_HIDDEN,
         'time' => phrase_types::TIME,
+        'factor' => phrase_types::FACTOR,
     ];
     // the names of the calculator and field keywords by the key that the script reads
     const array CALC_PAGE_KEYWORD_NAMES = [
@@ -1707,7 +1708,8 @@ class system_page extends component
                     . $list->calculator_case_field($calc)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_INPUT), $this->calculator_button_save($form_name, $msk_key, $dbo)),
                     styles::INPUTS);
-                $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions);
+                // also the inputs, whose value may lack the page phrase e.g. the share price of the ABB share
+                $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), [...$inputs, ...$assumptions]);
                 $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $form_name, $url_arr, true)
                     . $list->assumption_fields($dbo, $msg, $cfg, $form_name, $url_arr, $listed)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION));

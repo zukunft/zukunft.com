@@ -1855,6 +1855,8 @@ class test_triples extends test_objects
         $kw[triples::CALCULATOR_SOURCES] = new triple($this->env->usr1);
         $kw[triples::CALCULATOR_SOURCES]->set($id--, triples::CALCULATOR_SOURCES);
         $add('sources', 'Zurich sources', $zh, $has, $kw[triples::CALCULATOR_SOURCES], triple_names::CALC_SOURCES_COM);
+        // the label of the second state with a placeholder at the end, so that no id above moves
+        $add('no label', 'Zurich verdict no label', $kw['no']->phrase(), $has, $lbl, triple_names::CALC_VERDICT_NO);
         return array_values($kw);
     }
 
