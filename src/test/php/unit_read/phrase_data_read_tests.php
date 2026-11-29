@@ -276,6 +276,16 @@ class phrase_data_read_tests
         $test_name = '... but no source that neither a text nor a value names';
         $other_src_names = array_values(array_diff($abb_src_names, $abb_text_src_names, $abb_val_src_names));
         $t->assert($test_name, $other_src_names, []);
+        // the page phrase is a kind of decision of the ABB share, so the walk adds the values of its from side
+        $test_name = 'the phrase data of the ABB share decision contains the values of the share e.g. the price';
+        $abb_file = json_decode(file_get_contents(files::SHARE_BUY_SELL_ABB_FILE), true);
+        $abb_share_keys = $this->value_keys($this->values_by_phrase(
+            $abb_file[json_fields::VALUES] ?? [], triple_names::ABB_SHARE, true));
+        $t->assert_contains($test_name, $this->value_keys($abb_vars[json_fields::VALUES] ?? []), $abb_share_keys);
+        // negative: no value of another triple of the shared word ABB e.g. a row of the table editor sample
+        $test_name = '... but no value of another phrase of ABB';
+        $t->assert($test_name, $this->values_by_phrase(
+            $abb_vars[json_fields::VALUES] ?? [], triple_names::ABB_ELECTRIFICATION, true), []);
 
         // the format of a csv as phrases is a use case file, whose definition convert_csv reads from the database by
         // the walk of the format phrase, so the import file is the expected minimum of the walk (docs/json_structure.md

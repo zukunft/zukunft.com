@@ -668,9 +668,9 @@
     },
     {
       "name": "ABB share decision",
-      "from": "decision",
-      "verb": "of",
-      "to": "ABB share",
+      "from": "ABB share",
+      "verb": "kind of",
+      "to": "decision",
       "description": "the question whether an investor should buy, sell or hold the ABB share: the page derives a target price from five valuation methods on the key figures of the company, weights them, compares the result with the price of 72.88 CHF of 28 October 2026 and gives the verdict buy, hold or sell with a margin of safety; every input can be changed, the numbers of this phrase are the worked example",
       "view": "Calculator"
     },
@@ -3778,6 +3778,13 @@
       "from": "a",
       "verb": "is symbol for",
       "to": "year (duration unit)"
+    },
+    {
+      "name": "terminal value",
+      "from": "value",
+      "verb": "kind of",
+      "to": "terminal",
+      "description": "the value of the cash flows after the explicit stage, which grow at the terminal growth forever; its present value factor is a phrase of its own, so that the field of the terminal growth shows only the growth"
     }
   ],
   "formulas": [
@@ -3792,7 +3799,7 @@
     {
       "name": "currency conversion per share",
       "description": "ABB reports in US dollars and the share is quoted in Swiss francs, so every per-share figure in USD is multiplied by the USD/CHF rate before it meets the price",
-      "expression": "\"EPS 2027 estimate\",\"CHF\" = \"EPS 2027 estimate\",\"USD\" * \"exchange rate\"",
+      "expression": "\"EPS 2027 estimate\",\"CHF\" = \"EPS 2027 estimate\",\"USD\" * \"exchange rate\",\"US dollar\"",
       "assigned": [
         "EPS 2027 estimate",
         "exchange rate"
@@ -3801,7 +3808,7 @@
     {
       "name": "earnings multiple target",
       "description": "the target by the earnings multiple: the earnings per share 2027 times the fair price-earnings ratio, in CHF",
-      "expression": "\"target price\",\"earnings multiple\" = \"EPS 2027 estimate\",\"USD\" * \"fair P/E\" * \"exchange rate\"",
+      "expression": "\"target price\",\"earnings multiple\" = \"EPS 2027 estimate\",\"USD\" * \"fair P/E\" * \"exchange rate\",\"US dollar\"",
       "assigned": [
         "EPS 2027 estimate",
         "fair P/E",
@@ -3811,7 +3818,7 @@
     {
       "name": "free cash flow per share formula",
       "description": "the free cash flow of 2026 divided by the shares outstanding; billion USD divided by billion shares gives USD per share, times the exchange rate CHF per share",
-      "expression": "\"free cash flow per share\" = \"free cash flow\",\"guidance\" / \"shares outstanding\" * \"exchange rate\"",
+      "expression": "\"free cash flow per share\" = \"free cash flow\",\"guidance\" / \"shares outstanding\" * \"exchange rate\",\"US dollar\"",
       "assigned": [
         "free cash flow",
         "shares outstanding",
@@ -3821,7 +3828,7 @@
     {
       "name": "net debt per share formula",
       "description": "the net debt divided by the shares outstanding, in CHF",
-      "expression": "\"net debt per share\" = \"net debt\" / \"shares outstanding\" * \"exchange rate\"",
+      "expression": "\"net debt per share\" = \"net debt\" / \"shares outstanding\" * \"exchange rate\",\"US dollar\"",
       "assigned": [
         "net debt",
         "shares outstanding",
@@ -3831,7 +3838,7 @@
     {
       "name": "discounted cash flow target",
       "description": "two stages: the free cash flow per share grows at the explicit rate for the number of years set and each year's cash flow is discounted at the required return; after the last year a terminal value is the next year's cash flow divided by the required return minus the terminal growth, discounted over the explicit years; the net debt per share is subtracted because the cash flow belongs to the creditors first. The sums of the discount factors of the two stages need a power, which the zukunft.com formulas do not have, so they are stored as the modelled present value factors: the explicit stage factor is the sum over the years t = 1 to n of ((1 + growth) / (1 + return)) to the power of t, the terminal factor is (1 + growth) to the power of n times (1 + terminal growth) divided by (return - terminal growth) divided by (1 + return) to the power of n",
-      "expression": "\"target price\",\"discounted cash flow\" = \"free cash flow per share\" * ( \"present value factor\",\"explicit stage\" + \"present value factor\",\"terminal growth\" ) - \"net debt per share\"",
+      "expression": "\"target price\",\"discounted cash flow\" = \"free cash flow per share\" * ( \"present value factor\",\"explicit stage\" + \"present value factor\",\"terminal value\" ) - \"net debt per share\"",
       "assigned": [
         "free cash flow per share",
         "present value factor",
@@ -3841,7 +3848,7 @@
     {
       "name": "enterprise value multiple target",
       "description": "the operational EBITA 2026 times the fair EV/EBITA multiple gives the enterprise value; minus the net debt gives the equity value; divided by the shares and converted gives the target per share",
-      "expression": "\"target price\",\"enterprise value multiple\" = ( \"operational EBITA\" * \"fair EV/EBITA\" - \"net debt\" ) / \"shares outstanding\" * \"exchange rate\"",
+      "expression": "\"target price\",\"enterprise value multiple\" = ( \"operational EBITA\" * \"fair EV/EBITA\" - \"net debt\" ) / \"shares outstanding\" * \"exchange rate\",\"US dollar\"",
       "assigned": [
         "operational EBITA",
         "fair EV/EBITA",
@@ -3917,7 +3924,7 @@
     {
       "name": "trailing P/E formula",
       "description": "the price divided by the last twelve months' EPS in CHF",
-      "expression": "\"trailing P/E\" = \"price\" / ( \"trailing EPS\" * \"exchange rate\" )",
+      "expression": "\"trailing P/E\" = \"price\" / ( \"trailing EPS\" * \"exchange rate\",\"US dollar\" )",
       "assigned": [
         "price",
         "trailing EPS",
@@ -3963,7 +3970,7 @@
     {
       "name": "enterprise value multiple formula",
       "description": "the market capitalisation in USD plus the net debt, divided by the operational EBITA 2026",
-      "expression": "\"EV/EBITA\" = ( \"market capitalisation\" / \"exchange rate\" + \"net debt\" ) / \"operational EBITA\"",
+      "expression": "\"EV/EBITA\" = ( \"market capitalisation\" / \"exchange rate\",\"US dollar\" + \"net debt\" ) / \"operational EBITA\"",
       "assigned": [
         "market capitalisation",
         "exchange rate",
@@ -4526,7 +4533,7 @@
       "words": [
         "ABB share decision",
         "present value factor",
-        "terminal growth",
+        "terminal value",
         "factor",
         "modelled"
       ],
@@ -5219,7 +5226,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "EPS 2027 estimate",
         "USD",
@@ -5229,7 +5235,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "fair P/E",
         "factor",
@@ -5239,7 +5244,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "free cash flow growth",
         "percent",
@@ -5249,7 +5253,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "fair EV/EBITA",
         "factor",
@@ -5259,7 +5262,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "target price",
         "analyst consensus",
@@ -5270,7 +5272,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "weight",
         "earnings multiple",
@@ -5281,7 +5282,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "weight",
         "discounted cash flow",
@@ -5292,7 +5292,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "weight",
         "enterprise value multiple",
@@ -5303,7 +5302,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "weight",
         "dividend discount",
@@ -5314,7 +5312,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "consensus case",
         "analyst consensus weight",
         "percent",
@@ -5324,7 +5321,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bull case",
         "EPS 2027 estimate",
         "USD",
@@ -5334,7 +5330,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bull case",
         "fair P/E",
         "factor",
@@ -5344,7 +5339,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bull case",
         "free cash flow growth",
         "percent",
@@ -5354,7 +5348,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bull case",
         "fair EV/EBITA",
         "factor",
@@ -5364,7 +5357,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bull case",
         "target price",
         "analyst consensus",
@@ -5376,7 +5368,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bear case",
         "EPS 2027 estimate",
         "USD",
@@ -5386,7 +5377,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bear case",
         "fair P/E",
         "factor",
@@ -5396,7 +5386,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bear case",
         "free cash flow growth",
         "percent",
@@ -5406,7 +5395,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bear case",
         "fair EV/EBITA",
         "factor",
@@ -5416,7 +5404,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "bear case",
         "target price",
         "analyst consensus",
@@ -5428,7 +5415,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "cash flow case",
         "weight",
         "earnings multiple",
@@ -5439,7 +5425,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "cash flow case",
         "weight",
         "discounted cash flow",
@@ -5450,7 +5435,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "cash flow case",
         "weight",
         "enterprise value multiple",
@@ -5461,7 +5445,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "cash flow case",
         "weight",
         "dividend discount",
@@ -5472,7 +5455,6 @@
     },
     {
       "words": [
-        "ABB share decision",
         "cash flow case",
         "analyst consensus weight",
         "percent",
@@ -6205,7 +6187,7 @@
         "CHF",
         "present value factor",
         "explicit stage",
-        "terminal growth",
+        "terminal value",
         "factor",
         "modelled",
         "net debt per share"

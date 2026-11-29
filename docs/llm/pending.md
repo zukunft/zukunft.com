@@ -28,6 +28,10 @@ From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.m
    the numbers of the url (like `ui_list::calculator_sensitivity_filled` per cell), then add a get form per preset
 2. the calculator editor keeps the `calculator sources` triple of a page unchanged but cannot edit it, and a renamed
    source does not change its `{source:name}` placeholders; add it to the page settings like `calculator more`
+3. the page of the server fills the cells of the sensitivity table with the stored numbers, but its script
+   `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
+   sees an empty table without a hint; either calculate the cells in `calculator.js` like `calculator_json.js`
+   (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
 
 ## Calculator editor
 

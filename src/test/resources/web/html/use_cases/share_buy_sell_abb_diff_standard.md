@@ -4,10 +4,8 @@ Change the generated page share_buy_sell_abb_js.html#standard so that it shows w
 
 ## Missing in the generated page (0)
 
-## Different (47)
+## Different (43)
 
-- field: Share price, tag: the sample shows "measured 28.10.2026" and the generated page ""
-- field: Share price, unit: the sample shows "CHF" and the generated page ""
 - field: Fair price-earnings ratio, unit: the sample shows "x" and the generated page ""
 - field: Free cash flow 2026, unit: the sample shows "billion USD" and the generated page "USD"
 - field: Cash flow growth over the next ten years, unit: the sample shows "%/a" and the generated page "%"
@@ -15,12 +13,10 @@ Change the generated page share_buy_sell_abb_js.html#standard so that it shows w
 - field: Fair EV/EBITA multiple, unit: the sample shows "x" and the generated page ""
 - field: Earnings per share, last twelve months, tag: the sample shows "measured" and the generated page ""
 - field: Earnings per share, last twelve months, unit: the sample shows "USD" and the generated page ""
-- field: Dividend per share, tag: the sample shows "measured" and the generated page ""
-- field: Dividend per share, unit: the sample shows "CHF" and the generated page ""
 - field: Dividend growth, perpetual, unit: the sample shows "%/a" and the generated page "%"
 - field: Years of explicit cash flow growth, unit: the sample shows "a" and the generated page ""
 - field: Years of explicit cash flow growth, hint: the sample shows "" and the generated page "the sum over the years t = 1 to 10 of ((1 + 0.08) / (1 + 0.08)) to the power of t: with a growth equal to the required return every year's cash flow has the present value of the first year's, so the factor is the number of years; needs a power, so stored as a modelled value"
-- field: Terminal growth after that, unit: the sample shows "%/a" and the generated page ""
+- field: Terminal growth after that, unit: the sample shows "%/a" and the generated page "%"
 - field: Operational EBITA 2026, unit: the sample shows "billion USD" and the generated page "USD"
 - field: Net debt, unit: the sample shows "billion USD" and the generated page "USD"
 - field: Shares outstanding, unit: the sample shows "billion" and the generated page ""
@@ -32,34 +28,34 @@ Change the generated page share_buy_sell_abb_js.html#standard so that it shows w
 - row: Target price by method / Earnings multiple, sub text: the sample shows "3.11 CHF x 22.0" and the generated page ""
 - row: Target price by method / Earnings multiple, cells: the sample shows "68.47 CHF | 30 % | -6.0 %" and the generated page "68.5 CHF | 30 % | -6.04 %"
 - row: Target price by method / Discounted cash flow, sub text: the sample shows "2.30 CHF free cash flow per share, 8.0 % for 10 years, then 2.50 %, at 8.0 %" and the generated page ""
-- row: Target price by method / Discounted cash flow, cells: the sample shows "65.12 CHF | 30 % | -10.6 %" and the generated page "28.1 CHF | 30 % | -11 %"
+- row: Target price by method / Discounted cash flow, cells: the sample shows "65.12 CHF | 30 % | -10.6 %" and the generated page "65.1 CHF | 30 % | -11 %"
 - row: Target price by method / Enterprise value multiple, sub text: the sample shows "8.3 billion USD x 18.0 minus 1.33 billion net debt" and the generated page "8.30 USD billion USD x 18.0 minus 1.33 USD billion net debt"
 - row: Target price by method / Enterprise value multiple, cells: the sample shows "67.97 CHF | 20 % | -6.7 %" and the generated page "68.0 CHF | 20 % | -6.73 %"
 - row: Target price by method / Dividend discount, cells: the sample shows "32.90 CHF | 5 % | -54.9 %" and the generated page "32.9 CHF | 5 % | -55 %"
 - row: Target price by method / Analyst consensus, cells: the sample shows "77.00 CHF | 15 % | +5.7 %" and the generated page "5.65 % |  | +5.65 %"
-- row: Target price by method / Weighted target price, cells: the sample shows "66.87 CHF | 100 % | -8.2 %" and the generated page "55.8 CHF |  | "
+- row: Target price by method / Weighted target price, cells: the sample shows "66.87 CHF | 100 % | -8.2 %" and the generated page "66.9 CHF |  | "
 - row: Target price by method / Expected annual return, sub text: the sample shows "price to target over 3 years, plus 1.29 % dividend yield" and the generated page "price to target over 3.0 a years, plus 1.59 % % dividend yield"
 - row: Target price by method / Expected annual return, cells: the sample shows "-1.5 %/a |  | " and the generated page "-1.54 % |  | "
 - row: Target price by method / Buy below / sell above, sub text: the sample shows "the prices at which the verdict flips, with your margin of safety" and the generated page "the prices at which the verdict flips, with your margin of safety; the buy threshold in the target column, the sell threshold in the vs. price column"
-- row: Target price by method / Buy below / sell above, cells: the sample shows "60.79 CHF |  | 74.30 CHF" and the generated page "50.7 CHF |  | "
+- row: Target price by method / Buy below / sell above, cells: the sample shows "60.79 CHF |  | 74.30 CHF" and the generated page "60.8 CHF |  | "
 - row: Key figures at the current price / Price-earnings ratio, last twelve months, cells: the sample shows "31.8 x |  | " and the generated page "31.81 |  | "
 - row: Key figures at the current price / Price-earnings ratio on 2027 estimate, cells: the sample shows "23.4 x |  | +1.4 x vs. fair" and the generated page "23.42 |  | "
 - row: Key figures at the current price / PEG ratio, sub text: the sample shows "forward P/E divided by 11.9 % earnings growth 2026 to 2027" and the generated page "forward P/E divided by 12 % % earnings growth 2026 to 2027"
 - row: Key figures at the current price / EV/EBITA 2026, cells: the sample shows "19.3 x |  | +1.3 x vs. fair" and the generated page "19.29 |  | "
 - row: Key figures at the current price / Market capitalisation, cells: the sample shows "131.8 billion CHF |  | " and the generated page "131.8 CHF |  | "
 - row: Key figures at the current price / Net debt per share, cells: the sample shows "0.61 CHF |  | " and the generated page "0.6 CHF |  | "
-- row: Fair P/E / 16 x, cells: the sample shows "59 (-18 %) | 61 (-16 %) | 63 (-13 %)" and the generated page "48 (-0.08) | 50 (-0.08) | 52 (-0.08)"
-- row: Fair P/E / 19 x, cells: the sample shows "62 (-15 %) | 64 (-12 %) | 66 (-9 %)" and the generated page "51 (-0.08) | 53 (-0.08) | 55 (-0.08)"
-- row: Fair P/E / 22 x, cells: the sample shows "64 (-12 %) | 67 (-8 %) | 69 (-5 %)" and the generated page "53 (-0.08) | 56 (-0.08) | 58 (-0.08)"
-- row: Fair P/E / 25 x, cells: the sample shows "67 (-8 %) | 70 (-4 %) | 72 (-1 %)" and the generated page "56 (-0.08) | 59 (-0.08) | 61 (-0.08)"
-- row: Fair P/E / 28 x, cells: the sample shows "69 (-5 %) | 72 (-1 %) | 76 (+4 %)" and the generated page "58 (-0.08) | 61 (-0.08) | 64 (-0.08)"
+- row: Fair P/E / 16 x, cells: the sample shows "59 (-18 %) | 61 (-16 %) | 63 (-13 %)" and the generated page "59 (-0.18) | 61 (-0.16) | 63 (-0.13)"
+- row: Fair P/E / 19 x, cells: the sample shows "62 (-15 %) | 64 (-12 %) | 66 (-9 %)" and the generated page "62 (-0.15) | 64 (-0.12) | 66 (-0.09)"
+- row: Fair P/E / 22 x, cells: the sample shows "64 (-12 %) | 67 (-8 %) | 69 (-5 %)" and the generated page "64 (-0.12) | 67 (-0.08) | 69 (-0.05)"
+- row: Fair P/E / 25 x, cells: the sample shows "67 (-8 %) | 70 (-4 %) | 72 (-1 %)" and the generated page "67 (-0.08) | 70 (-0.04) | 72 (-0.01)"
+- row: Fair P/E / 28 x, cells: the sample shows "69 (-5 %) | 72 (-1 %) | 76 (+4 %)" and the generated page "69 (-0.05) | 72 (-0.01) | 76 (+0.04)"
 
 ## Only in the generated page (5)
 
 - field: ABB EPS 2027 estimate
 - field: ABB guidance free cash flow
 - field: ABB share analyst consensus target price
+- field: close price ABB share
 - button: Save
-- list item: bank reporting bank leu client xy
 
 ## Different order (0)

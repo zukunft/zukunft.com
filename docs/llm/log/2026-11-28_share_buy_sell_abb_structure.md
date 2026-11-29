@@ -376,3 +376,113 @@ Planned:
 | file | old | new | reason |
 |---|---|---|---|
 | `src/main/resources/messages/calculator_keywords.json` | the description of `calculator sources` explains its syntax by a literal `{source:name}` | "by source placeholders" without the literal | run: "the phrase data of the ABB share decision contains every source that a text names" expected the 13 sources and "name", because the walk exports the keyword triple with its description; the export itself skips "name" (no source of that name), so only the test saw it; a description of a keyword must not contain a placeholder |
+| `src/test/php/const/triple_names.php`, `list.csv`, the snapshots, `index.html`, `nnp`, `pv`, `portfolio_split` | `SHARE_RATIO_ID` 3805, the pinned view -3810 | 3806, -3811 | the check above was wrong: the keyword file is the last of the system data, but the use cases of `files::USE_CASE_FILES_APPENDED` (PV lifetime balance, NPP, portfolio split, AHV, ABB) are imported after it, so the new keyword triple moves their triple ids by one; the run with `files::AUTO_UPDATE_TEST_FILES` has re-pinned them |
+
+
+## 6. the review findings 2 to 4 of the run of 2026-11-29
+
+### Request
+
+"fix the review findings 2 to 4": 2. `docs/json_structure.md` does not describe the keyword `calculator sources` and
+not the order of the source numbers; 3. the check of section 5 that the new keyword moves no tested id was wrong;
+4. on the page of the server with its script, `calculator.js` empties the cells of the sensitivity after an input
+without a hint, so the user sees an empty table.
+
+Checked before the first edit:
+- `docs/json_structure.md` "Arguments and verdict" describes `calculator more`, the placeholder table explains
+  `{source:name}` without the numbers
+- finding 4 is a consequence of the design of section 4 (`calculator.js` does not calculate the sensitivity); a
+  hint needs a translated message and a test, so the finding is fixed as a planned prompt in `pending.md`, as the
+  review proposed
+
+Planned:
+- `docs/json_structure.md`: the keyword `calculator sources` below `calculator more` and the order of the numbers in
+  the row of `{source:name}`
+- this log: the correction of the check of section 5 as an unexpected change of section 5 (its tables are frozen)
+- `docs/llm/pending.md`: the empty sensitivity table after an input in "calculator page without javascript"
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `docs/json_structure.md` | — | the keyword `calculator sources`, the numbers of `{source:name}` | finding 2 |
+| `docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` | — | the moved ids in the unexpected changes of section 5 | finding 3 |
+| `docs/llm/pending.md` | — | the empty sensitivity table after an input | finding 4 |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | only docs change |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 7. the values of the share, the exchange rate, the presets and the terminal growth of the ABB page
+
+### Request
+
+"try to reduce the differences reported in share_buy_sell_abb_diff.md e.g. 'Missing in the generated page (4):
+button: Consensus ... Different (55): field: Share price, tag ... field: US dollar in Swiss francs, value: the
+sample shows "0.83" and the generated page "0.9" ... row: Fair P/E / 16 x, cells: ... "63 (-0.08) ..." ... Only in
+the generated page (5): ... list item: bank reporting bank leu client xy'"
+
+Asked: how the walk reaches `ABB share`; answer: change the ABB page triple. Asked: how the field of the terminal
+growth is separated from the modelled factor; answer: an own phrase for the factor.
+
+Checked before the first edit:
+- the share price, the dividends, the market capitalisation and the analyst consensus target are values of
+  `ABB share`, which the page data does not contain (no 72.88 in the seed of `share_buy_sell_abb_js.html`): the
+  page phrase is "decision of ABB share" and `phrase_data::built_from` follows the from side only, which is the word
+  `decision`, so `ABB share` is never walked; the PV, NPP and portfolio pages have the triple of their base on the
+  from side (e.g. `PV installation` · `kind of` · `example`); the empty fields (share price, dividend, trailing EPS),
+  the row Analyst consensus and the constant upside "(-0.08)" of the sensitivity cells (the upside needs the price)
+  follow from it
+- the exchange rate: seven formulas use `"exchange rate"`, which the value of the portfolio split
+  (`exchange rate`, `CHF per USD` = 0.9, source "bank reporting bank leu client xy") also has, with fewer phrases
+  than the ABB value (`US dollar`, `Swiss franc`, `exchange rate`, `October`, `2026`, `CHF per USD` = 0.83), so the
+  results use 0.9 (earnings multiple 3.75 x 22 x 0.9 = 74.3 instead of 68.47); only the ABB value has `US dollar`
+- the field of the cash flow growth shows 0.11 of the bull case: the 25 preset values have the page phrase, so they
+  rank like the value of the page (`ui_list::calculator_value` page rank 0) and the tie is decided by the number;
+  the preset values of the NPP page have no page phrase; the preset phrases are triples, so the walk still adds
+  their values
+- the field of the terminal growth shows 18.636364: the modelled value `present value factor`, `terminal growth`
+  is an operand of the discounted cash flow, so it ranks before the assumed 2.5 %; `present value` is the triple
+  "value kind of present", so the new phrase is the triple `terminal value` = "value kind of terminal"
+- the units ("$" for USD, no "billion"), the format of the sensitivity cells as percent and the presets without
+  javascript are left for a later step
+
+Planned:
+- `share_buy_sell_abb.json`: "ABB share decision" = `ABB share` · `kind of` · `decision` with its name and description
+- the seven formulas with `"exchange rate","US dollar"`
+- the 25 preset values without `ABB share decision`
+- the triple `terminal value` at the end of the triples, the modelled value, the discounted cash flow formula and the
+  context of its calc validation with `terminal value` instead of `terminal growth`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` | "decision of ABB share" | `ABB share` · `kind of` · `decision` | the values of the share in the page data |
+| ″ | `"exchange rate"` in seven formulas | `"exchange rate","US dollar"` | the exchange rate of the ABB page |
+| ″ | the 25 preset values with `ABB share decision` | without it | the fields show the values of the page, not of a preset |
+| ″ | `present value factor`, `terminal growth` | `present value factor`, `terminal value` and the triple `terminal value` | the field of the terminal growth shows the assumption |
+| `src/test/php/unit_read/phrase_data_read_tests.php`, `src/test/php/const/triple_names.php` | — | the values of `ABB share` in the page data, (negative) no value of `ABB Electrification`; `ABB_SHARE` | added while editing: the test of the walk |
+| `docs/json_structure.md` | — | the values of the triple on the from side of a page phrase | added while editing: the rule behind the change |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md` | the share price, the dividend and the trailing EPS empty, 0.9, the cash flow growth 11, the terminal growth 18.636364, the analyst consensus row, the sensitivity "(-0.08)", the source bank leu | the numbers of the sample or closer to them; the units and the format of the sensitivity cells still differ | the reports of the next run |
+| `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html`, `phrase_data` api fixtures of the ABB page | — | the values of `ABB share`, other results | the pages of the next run |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file | — | moved ids | re-pin: one triple more in the ABB file; `test/reset_db.php`, `test/test_re_pin.php` and a run with `files::AUTO_UPDATE_TEST_FILES` |
+| `src/test/php/unit_read/phrase_data_read_tests.php` (the ABB sources) | — | maybe more sources of values | the walk adds the values of `ABB share` and their sources |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|

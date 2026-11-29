@@ -19,7 +19,9 @@ by **numbers**. The editor turns these triples into the page structure and back.
 Two phrases matter most:
 
 - the **page phrase** in `selection`, e.g. `sample house`: its values and results are
-  the numbers that the page shows
+  the numbers that the page shows; a page phrase that is a triple also has the values of the triple on its from
+  side, e.g. the share price of `ABB share` for `ABB share decision` = `ABB share` · `kind of` · `decision`, but
+  not of a word on its from side, because a word is shared by every page
 - the **base phrase**, e.g. `house heating`: it holds the lists and the texts of the page,
   so that several page phrases can share one page layout
 
@@ -194,6 +196,9 @@ Two proposed rules for the detail tables need no keyword:
 ### Arguments and verdict
 
 - **more**: `house heating` · `has a` · `calculator more` is a lead text in a collapsed section below the hint.
+- **sources**: `house heating sources` = `house heating` · `has a` · `calculator sources` is not shown. The
+  `{source:name}` placeholders of its description give the numbers of the sources of the page in their order, e.g.
+  the order of a hand made sample. A source that it does not name follows in the order of the other texts.
 - **arguments**: `house heating arguments` = `house heating` · `has a` · `calculator argument` is a list. The label of
   the list is the heading of the two sides separated by `|`. An item names a triple: a `supports` triple is an argument
   of the first side and a `limits` triple one of the second side, with its label in bold and its description as the
@@ -213,7 +218,7 @@ The description of a text triple or an argument can contain:
 | placeholder | shows | example |
 |---|---|---|
 | `{num:text}` | the text in the style of a number | `{num:820 CHF}` |
-| `{source:name}` | the `[n]` link to the source in the source list | `{source:sample fuel price statistic}` |
+| `{source:name}` | the `[n]` link to the source in the source list; the sources are numbered in the order of `calculator sources`, then of their first placeholder in the lead text, the arguments and the hints, then of the values; a source that only a text names is in the list too | `{source:sample fuel price statistic}` |
 | `{result:phrase:decimals}` | the live number of the phrase for the page phrase, formatted with these decimals, or without decimals if the placeholder names none; also a sub text of a row and a verdict text use it | `{result:annual saving:0}` |
 
 ### Buttons
