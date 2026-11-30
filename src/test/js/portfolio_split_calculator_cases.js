@@ -57,6 +57,16 @@ const CASES = {
     save_fx_unchanged: {
         "press": ["Save FX rates"]
     },
+    /* the rates of the page as a csv file, which the page builds without a request; only for the generated page
+       (system_views_read_tests::assert_rates_download), without a report */
+    download_fx: {
+        "press": ["Download FX"]
+    },
+    /* the csv after a changed rate, which has the rate of the input and not the one of the database */
+    download_fx_changed: {
+        "EUR": "0.99",
+        "submit": ["Download FX"]
+    },
     /* a new case after "Add child", whose updatePut message has the added child with its is a triple and its weight;
        only for the generated page (system_views_read_tests::assert_case_message), without a report */
     save_case_after_add: {

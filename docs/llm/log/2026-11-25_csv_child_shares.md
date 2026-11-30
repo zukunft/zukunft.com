@@ -1767,3 +1767,790 @@ Planned before the first edit (no open question: the test follows the model of s
 
 - Before a fixture states that a phrase has no `has a`, read all triples of the request cache of the test
   (`test_phrases::calculator_input_ui` adds `calculator_zh`), not only the triples of the extra fixture.
+
+## 27. the findings of the review of sections 22 to 26
+
+Part of #247 (2026-11-29).
+
+### Request
+
+"fix the findings of the review" of the uncommitted changes:
+1. the error branch of `frontend::calculator_excluded_values` has no test: the negative test of a malformed remove
+   var was deleted with `calculator_removed_links`, and nothing tests a list of group ids with an empty id
+2. `src/test/resources/import/wikipedia/cache/live_Health.json` differs only by the `tid` of the live read of the
+   run, which is not part of the change
+3. `kinds` of `calculator_json.js` scans the numbers once per instance on every call: no change, because a page has
+   only a few instances
+
+### Findings
+
+- an empty id in the list is a form that the page does not send, so the parser logs it as an internal error
+  (`log_err_msg_ui`); the test sets `log_test_only` of its message like `expression_tests`, so that the expected error
+  is neither written to the system log nor counted as an error of the run
+- the cache file is restored to its committed version, because its only change is the id of the read
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/unit_ui/use_case_ui_tests.php` (calculator save test) | — | a list with an empty group id excludes nothing of the instance and is reported with the text of the log; negative: the list without the empty id excludes both numbers (the test above) | finding 1 |
+| `src/test/resources/import/wikipedia/cache/live_Health.json` | the new `tid` | the committed one | finding 2 |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/import/wikipedia/cache/live_Health.json` | — | a new `tid` again | the next run with a live read may write it again |
+
+### Unexpected changes
+
+## 28. the context of a walk formula in the backend
+
+Part of #247, task 1 of *portfolio split page compared with its sample* in `docs/llm/pending.md` (step 9, part 1)
+(2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and start with the next issue in pending.md of 'portfolio split page compared with its
+sample' and remove the tasks already done": "check with a calculation job that the context of a walk formula is the
+phrases of the row, e.g. `LISN` and `first child portfolio`, and not the context of the calc-validation, which has
+more phrases".
+
+### Findings
+
+- a recalculation of a stored result (`result::update`, which the value update job calls per result) calculates the
+  formula with the source group of the result as the context (`formula::calc`); the source group of an imported
+  check result is its `context` of the calc-validation, e.g. for the deviation of LISN of the first child
+  `example portfolio split, first child portfolio, target share, percent, LISN, holding value, CHF, unit value,
+  split count, cumulative deviation`
+- `element_group::figures` selects the number of an operand by the exact group of the context and the operand
+  (`add_figure`), so with this context no operand of the walk finds its number
+- no single context selects them exactly either, because the numbers of one walk row have different phrases: the
+  target share `example portfolio split, first child portfolio, target share, percent` (without the row), the holding
+  value and the unit value `LISP, holding value, CHF` (without the child) and the split count `LISP, split count,
+  first child portfolio` (without the currency); the read test of 2026-11-24 sets a context per operand
+- the import check selects such a number by `data_object::number_by_names`: the number has all phrases of the
+  operand, its other phrases are in the context, and of several the one with the fewest phrases outside the operand
+  and the checked result wins, the first on a tie; a simulation over the 462 walk entries of
+  `portfolio_split_calculator.json` (scratch script, not committed) finds a number for each operand, and in 168 cases
+  only the tie-break by the result phrases decides, e.g. `GBP cash, first child portfolio, rounded count` (69988.5)
+  and not the sum of the children `GBP cash, child, rounded count` (139977)
+- the backend builds the group of a result from its context (`formula::create_result`) and adds the result phrases
+  and the formula name word (`save_calc_result`); so the long context would also give the result another group,
+  which is why the row is the result without its result phrases and the long context only limits the selection
+- the job does not run at all: `job::exe_val_upd` calls `res_lst_depending()` and `result::update()` without the
+  required message, and `value_base::res_lst_depending` finds only the results whose source group is the group of the
+  value; and the formula name word that `save_calc_result` adds is not part of a stored check result, so a
+  recalculated walk result is saved under a group with the name word; both are written to `pending.md` as their own
+  task
+
+Decisions of the developer (2026-11-29), asked three times, because the first two questions had a wrong premise:
+1. "Best match (Recommended)": the backend selects the most specific number, like the import check, and the json
+   stays; the first answer "Row context in the json" was given to a question that assumed that one row context
+   selects all operands, which the second question corrected
+2. "Mirror the import check (Recommended)": `result::update` calculates with the result phrases without the result
+   phrases and the name word of the formula as the row and with its stored source group as the limit of the
+   selection; a `formula::calc` without a limit keeps the exact selection
+3. "Context first, job later": the job bugs are a task of their own
+
+Plan:
+- `element_group`: a new `limit` (the phrases that the number of an operand may have besides the operand and the
+  row) and, if no number has the exact group, `best_figure`: the values and then the results that have all phrases of
+  the operand, whose phrases are all in the limit or the selection, with the fewest phrases outside the operand and
+  the row, the first on a tie (a value before a result); the previous row of `"cumulative deviation","prior"` shifts
+  the limit like the row (`prior_operand::select`)
+- `formula::calc`, `build_result_list`, `calc_num`, `to_num_new` and `fill_element_group` pass an optional limit;
+  a list operand e.g. `sum( "child portfolio" )` is selected by the limit, because the import check selects a list by
+  the whole context (`data_object::list_numbers`), e.g. the split count of all children of LISN by `LISN, split
+  count`, of which the row `LISN` of the result has not the split count (found by the second simulation, before the
+  edit of `to_num_new`)
+- `result::update`: `calc_row` (the result phrases without the result phrases and the name word of the formula) as
+  the context and the source phrases as the limit
+- the second simulation with the rule as implemented (the fewest phrases outside the row and the operand, a value
+  before a result, the first on a tie) selects for all 1512 operands without an exact number the same number as the
+  import check, and 252 operands have an exact number
+- tests in `unit_read/element_group_read_tests.php` with the stored check results of the import: the source group of
+  the deviation of LISN is the long context; `calc_row` gives `LISN, first child portfolio, CHF`; the walk deviation
+  calculated with the row and the stored context gives 3500, negative: without the limit no number; the operand
+  `rounded count` of GBP cash of the first child gives 69988.5 and not the sum of the children, negative: without the
+  limit no number; the walk count of the children of LISN calculated with the stored context gives 18, negative: by
+  the row alone not 18
+- `pending.md`: task 1 removed, the job and the name word as a new task
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/cfg/element/element_group.php` (`figures`, `add_figure`, `prior_row_figures`, new `limit`, `best_figure`, `best_of`) | the exact group of the context and the operand only | also the best number within the limit, if a limit is set | the walk formulas in the backend |
+| `src/main/php/cfg/formula/formula.php` (`calc`, `build_result_list`, `calc_num`, `to_num_new`, `fill_element_group`) | — | an optional limit; a list by the limit if one is set | passed to the element groups |
+| `src/main/php/cfg/result/result.php` (`update`, new `calc_row`) | the source group as the context | the row as the context and the source group as the limit | decision 2 |
+| `src/test/php/unit_read/element_group_read_tests.php`, consts in `word_names`, `triple_names`, `formula_names` | — | the tests of the plan | the check of the task |
+| `docs/llm/pending.md` | task 1 | the job and the name word as their own task | the tasks already done |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the results of `result::update` of a result whose source group has more phrases than its row | no number | a number | the best match; a plain `formula::calc` without a limit is unchanged |
+| `docs/code_*` lists of the developer run | — | the new functions | generated by the run |
+| the ids | — | — | no seed object |
+
+### Unexpected changes
+
+## 29. the weight of a removed child goes to the other children
+
+Part of #247, task 4 of *portfolio split page compared with its sample* in `docs/llm/pending.md` (2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and do '#### 4. remove child weight … #### 7. import FX rates …' if possible", task 4: "if a
+child is removed the weight of the child should be distributed to the other children so that the parent weight stays
+more or less the same. E.g. if the are two with 35% and the parent has 30% and one is added each get 23%. If one child
+is removed the parent should get 30% again."
+
+### Findings
+
+- `calculator_json.js` `removeInstance` moves the numbers to keep the children at their place and takes the last
+  instance from the page, so the weight of the removed child goes to the parent: 23/23/23 and a remove give 23/23 and
+  54 % for the parent
+- an equal split of the sum of the weights of all children (69 %) over the two that remain, rounded down to whole
+  percent (`number format > high round`), gives 34/34 and 32 % for the parent, not the 30 % of the example, because
+  the add has rounded down
+
+Decision of the developer (2026-11-29): "Undo, else equal split": if the instance that the remove takes from the page
+has been added on this page and the remaining children still have the weight of its split, they get back their
+weights from before the add (35/35, parent 30); else the sum of the weights of all children, the removed one
+included, is split equally over the remaining ones, rounded down like the split of an add.
+
+Plan:
+- `addSplits`: per added instance the weights of the instances before its add and the split weight
+  (`newInstanceEntry`)
+- `removeInstance`: the sum before the move, and after the remove the weights back from before the add or the equal
+  split (`restoreShares`, `roundedShare` shared with `splitShare`)
+- tests in `system_views_read_tests::assert_calculator_save_vars`: after "Add child" and the remove of the second child
+  both children have 35 again; negative: the remove of a child of the database (no add before) gives the first child
+  70; the re-add of the removed second child then splits the 70 into 35 and 35 (before 17, the weight of the parent
+  stayed with the parent)
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/script/calculator_json.js` (`newInstanceEntry`, `removeInstance`, `splitShare`, new `addSplits`, `restoreShares`, `roundedShare`) | the weight of a removed child goes to the parent | to the other children | the task |
+| `src/test/php/unit_read/system_views_read_tests.php` (`assert_calculator_save_vars`, consts) | the re-add of the second child gives 17 | 35; the weights after the undo and after the remove of a child of the database | the tests |
+| `docs/llm/pending.md` | task 4 | removed; the sample note names `removeChild` too | the task is done |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_diff_remove_child.md` | the generated page 23/23 and 54 % | 35/35 and 30 % | the case adds a child and removes the second; the sample keeps its weights until the developer changes `removeChild` too |
+| the javascript snapshots | — | unchanged | the snapshots have the settings, not the script |
+| the served copy `/var/www/html` | the old script | the new one | the page loads the script of the served copy |
+
+### Unexpected changes
+
+## 30. the weight of a child has no source
+
+Part of #247, task 5 of *portfolio split page compared with its sample* in `docs/llm/pending.md` (2026-11-29).
+
+### Request
+
+Task 5 of the same prompt: "the children should not have a source, because this is almost always an direct user
+input value. Because this might differ for other cases the use of the source should be optional in the calculator
+editor."
+
+### Findings
+
+- the target shares of the two children in `portfolio_split_calculator.json` have the source `split agreement`, so
+  the page shows them as measured with the source number `[2]`, and the case message sends the source
+- `calculator_json.js` `newInstanceEntry` copies the source of the first instance to an added instance
+- the calculator editor has no options of a repeated input yet
+
+Decision of the developer (2026-11-29): "Keyword, default none": a number of an added instance gets the source of the
+first instance only if the input item has the new keyword `calculator source`; the target shares of the children lose
+their source (re-pin); the option in the calculator editor is a task of its own in `pending.md`.
+
+Plan:
+- `calculator_keywords.json`: the word `source` and the keyword triple `calculator source` (flag) with its code id
+  `system_calculator_source`; `triples::CALCULATOR_SOURCE` in `CALCULATOR_PROPERTIES`, so that the import test checks
+  its code id; `system_page::CALC_PAGE_KEYWORDS` gives it to the script
+- `newInstanceEntry` takes the source only if the item has the keyword
+- `portfolio_split_calculator.json`: the target shares of the two children without a source; the target share of the
+  whole portfolio keeps `split agreement`
+- tests in `system_views_read_tests::assert_case_message`: the weight of the added child in the message of a new case
+  has no source; negative: the target share of the whole portfolio of the page has its source; the path with the
+  keyword has no test page, because no use case has the keyword yet (named in the report)
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/calculator_keywords.json`, `src/main/php/shared/const/triples.php`, `src/main/php/web/component/execute/system_page.php` | — | the keyword `calculator source` | the option of the source |
+| `src/main/resources/script/calculator_json.js` (`addInstance`, `newInstanceEntry`) | the source of the first instance | only with the keyword | the task |
+| `src/main/resources/messages/use_cases/portfolio_split_calculator.json` | the source of the target shares of the children | none | the task |
+| `src/test/php/unit_read/system_views_read_tests.php` (`assert_case_message`) | — | the tests of the plan | the tests |
+| `docs/llm/pending.md` | task 5 | the option of the calculator editor as a task; the sample note without the `[2]` of the child weights | the task is done |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the ids of the seed | — | one more triple and maybe one more word after the calculator keywords | a new keyword (accepted id shift); re-pin |
+| `src/test/resources/unit/triple/list.csv` and the other lists of the seed triples | — | the new keyword | the seed |
+| the portfolio snapshots and reports (`portfolio_split_calculator_js.html`, `_no_js.html`, `_diff*.md`, the pdf report) | the child weights as measured with `[2]` | as assumed without a source | the data; the sample shows `[2]` until the developer changes it |
+| the served copy `/var/www/html` | the old script and json | the new ones | the served copy runs them |
+
+### Unexpected changes
+
+## 31. the rates of the page as a csv file
+
+Part of #247, task 6 of *portfolio split page compared with its sample* in `docs/llm/pending.md` (2026-11-29).
+
+### Request
+
+Task 6 of the same prompt: "pressing the button 'save FX rates' should create a simple csv file from the page without
+reloading the data from the database. Create a workflow test for this and compare the FX rate CSV file with a file in
+src/test/resources/export/use_cases that should be created."
+
+Decision of the developer (2026-11-29), as the answer to the question what "Save FX rates" should do: "keep save, but
+do not reload and create another button 'download FX rates' that created the CSV without database save and reload".
+
+### Findings
+
+- a button of a list is a keyword of the list (`calculator_buttons`: import, save, download, report), so the new
+  button is the triple `portfolio split assumptions download` with the label `Download FX rates` in the use case json,
+  and the server page shows it like the other buttons
+- the rates are one box with an input per currency (`unitBox`), so the csv takes the numbers of the inputs as they
+  are on the page, without a request
+- a save without a reload needs an answer of the save that the script can read: today the save answers with the
+  whole page and its messages (`frontend::action_calculator_save`), so this part is a task of its own in `pending.md`
+  together with the import of task 7, which also needs new vars of the save form for a new word and triple
+
+Plan:
+- `portfolio_split_calculator.json`: the download triple of the assumptions and its label (re-pin)
+- `calculator_json.js`: the download button gets the attribute `data-download` with the name of the list;
+  `downloadNumbers` builds the csv of the unit boxes of the list, a header `unit,number` and a row per unit in
+  alphabetic order e.g. `EUR,0.98`, and downloads it as a data url named by the label of the list
+- `use_case_cases.js`: a click of a download link is recorded with its name and text (`downloads`), not done
+- the case `download_fx` presses "Download FX rates"; the test compares the csv with the new
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` and checks that nothing is sent; negative: the
+  case without the press records no download
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/portfolio_split_calculator.json` | — | the download button of the assumptions | the button |
+| `src/main/resources/script/calculator_json.js` (`keywordButton`, `iconButton`, new `downloadNumbers`, `unitCsv`, `DOWNLOAD_ATTR`) | a download button without a function | the csv of the unit boxes | the task |
+| `src/test/js/use_case_cases.js`, `src/test/js/portfolio_split_calculator_cases.js`, `src/test/php/const/files.php` | — | the recorded download and the case | the test |
+| `src/test/php/unit_read/system_views_read_tests.php` | — | the compare with the export file | the test |
+| `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` (new) | — | the six rates of the use case | the expected file |
+| `docs/llm/pending.md` | task 6 | the save without a reload with task 7 | the rest of the task |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the portfolio snapshots and reports | — | the button "Download FX rates" next to "Save FX rates" | the data; the sample lacks it until the developer adds it |
+| the ids | — | two more triples of the use case | re-pin |
+
+### Unexpected changes
+
+## 32. the number columns of the result table have the same width
+
+Part of #247 (2026-11-29).
+
+### Request
+
+"in http://localhost/http/view.php?m=16&id=-4640 below 'Result per beneficiary' the column weight at 'CHF Parent First
+child Second child Third child Total' should not differ between the children, parent and total"
+
+### Findings
+
+- a headless screenshot of the page (scratch, not committed) shows the columns Parent, First child, Second child and
+  Total with different widths, because the table has the automatic layout and each column gets the width of its
+  longest text, e.g. "Second child" is wider than "First child"; the font weight of the headers is the same and their
+  colours are the ones of the sample (`col-first`, `col-1`, ...), so "weight" is read as the width
+- the result table is built by `calculator_json.js` `resultTable` and by `ui_list::calculation_table`, both with the
+  table helper of the page, which gives the table no class
+
+Plan (no open question: the screenshot shows the widths):
+- the result table gets the class `result` (`styles::CALC_RESULT_TABLE`, `STYLE.resultTable`), passed by the table
+  helpers `table` and `calculator_table` as an optional style
+- `style_html.css` and `calculator_editor.css`: each number column of `table.result` the same width of 18 % and the
+  labels the rest; not the fixed layout, which would cut a number of a narrow column with many children, while the
+  automatic layout shrinks the columns alike, but never below their numbers
+- no test of the width, because the width is the css of the browser; the class of the table is checked in
+  `use_case_ui_tests` (server) with a negative test that another table of the page has no such class
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/html/styles.php`, `src/main/php/web/component/execute/ui_list.php` (`calculation_table`, `calculator_table`) | the result table without a class | with the class `result` | the server page |
+| `src/main/resources/script/calculator_json.js` (`resultTable`, `table`, `STYLE`) | the same | the same | the page of the browser |
+| `src/main/resources/style/style_html.css`, `src/main/resources/style/calculator_editor.css` | each column as wide as its text | the number columns of the same width | the request |
+| `src/test/php/unit_ui/use_case_ui_tests.php` | — | the class of the result table | the test |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the snapshots of the server calculator pages e.g. `portfolio_split_calculator_no_js.html`, `pv_lifetime_balance_no_js.html` and the view snapshots of the calculator | `<table>` of the result table | `<table class="result">` | the class |
+| the javascript snapshots | — | unchanged | the script builds the table |
+| the served copy `/var/www/html` | the old css, script and php | the new ones | the page loads them from the served copy |
+
+### Unexpected changes
+
+## 33. the check section is named by the split agreement
+
+Part of #247 (2026-11-29).
+
+### Request
+
+"on http://localhost/http/view.php?m=16&id=-4640 the 'Check against the sample files' should probably better be named
+something like 'Check against the target weight'"
+
+### Findings
+
+- the heading and the hint are the label and the hint of `portfolio split checks` in
+  `portfolio_split_calculator.json`; the rows compare the calculated split count per holding and beneficiary and the
+  portfolio value with the expected numbers, whose source is the split agreement, not with the target weights
+
+Decision of the developer (2026-11-29): "Check against the split agreement", and the hint "The split agreement splits
+the depot between the parent and two children."
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/portfolio_split_calculator.json` | "Check against the sample files", "The sample files split …" | "Check against the split agreement", "The split agreement splits …" | the request |
+| `docs/llm/pending.md` | — | the heading in the note for the sample | the sample has the old heading |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `portfolio_split_calculator_js.html`, `_no_js.html`, `phrase_data_portfolio_split.json`, `unit/triple/list.csv`, the case reports `portfolio_split_calculator_diff*.md` | the old texts | the new texts; the reports list the heading as a difference until the sample has it | re-pin of the descriptions |
+
+### Unexpected changes
+
+## 34. the copy buttons of a table in one line on the right
+
+Part of #247 (2026-11-29).
+
+### Request
+
+"on http://localhost/http/view.php?m=16&id=-4640 below 'Splitting walk' the buttons 'Copy as zukunft.com JSON' and
+'Copy as CSV' should be in the same line on the right and there should be a smalle space between them"
+
+### Findings
+
+- the page of the browser and of the server put the button "Copy as zukunft.com JSON" and the box "Copy as CSV" (a
+  `details` with the button as its summary) directly behind the table (`calculator_buttons`, `buttons`), so the box
+  is a block on its own line on the left and no css places the two
+- the box has the csv as a text area of the full width, which stays below the buttons when the box is open
+
+Plan (no open question):
+- the copy button and the box in a div `copy-actions` (`styles::CALC_COPY_ACTIONS`, `STYLE.copyActions`)
+- `style_html.css` and `calculator_editor.css`: the div as a flex row on the right with a gap of 6 px; the open box
+  takes the whole line, so that its text area has the full width, with its button on the right
+- test in `phrase_data_ui_tests` (copy as csv): the walk has its two copy buttons in one div; negative: no other
+  table has one
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/html/styles.php`, `src/main/php/web/component/execute/ui_list.php` (`calculator_buttons`) | the copy button and the box behind the table | in the div `copy-actions` | the server page |
+| `src/main/resources/script/calculator_json.js` (`buttons`, `STYLE`) | the same | the same | the page of the browser |
+| `src/main/resources/style/style_html.css`, `src/main/resources/style/calculator_editor.css` | — | the row on the right with the gap | the request |
+| `src/test/php/unit_ui/phrase_data_ui_tests.php` | — | the test of the plan | the test |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `portfolio_split_calculator_no_js.html` and the other snapshots of the server with a copy box | the button and the box | in the div | the markup |
+| the served copy `/var/www/html` | the old css, script and php | the new ones | the page loads them |
+
+### Unexpected changes
+
+## 35. the limit of an element group clashes with the page size of its list
+
+Part of #247, the failure of `test/reset_db.php` after section 28 (2026-11-29).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix 'PHP Fatal error: Type of …element_group::$limit must be int (as in class
+…list_db_read) in …element_group.php on line 95 …' and add the findings to docs/llm/log"
+
+### Findings
+
+- `element_group` extends `list_db_write` and so `list_db_read`, which has the public `int $limit`, the page size of a
+  list load; section 28 has added `public ?phrase_list $limit` for the phrases that the number of an operand may also
+  have, and php refuses a property of the same name with another type, so no script can include `element_group.php`
+- the `php -l` of section 28 has passed, because the lint checks one file only and not its parent class; the name
+  clash shows only when the class is loaded
+
+Plan (no open question): the property is renamed to `limit_lst` in `element_group`, in `formula::fill_element_group`
+and in `element_group_read_tests`; the parameters `$limit` of the functions of `formula` stay, because they are no
+property of a list.
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/cfg/element/element_group.php` (property, `figures`, `prior_row_figures`) | `$limit` | `$limit_lst` | the clash with `list_db_read::$limit` |
+| `src/main/php/cfg/formula/formula.php` (`fill_element_group`) | `$elm_grp->limit` | `$elm_grp->limit_lst` | the same |
+| `src/test/php/unit_read/element_group_read_tests.php` | `$rnd_grp->limit` | `$rnd_grp->limit_lst` | the same |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | only the name |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-29)
+
+- Before a new property of a class that extends another, check that no parent class has a property of the same name
+  (`grep` the parents), because `php -l` checks one file only and the clash is a fatal error when the class is loaded.
+
+## 36. the rounded count of a child is the exact group of its row
+
+Part of #247, a failure of the read test of section 28 (2026-11-30).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '781.2604 ERROR ... but without a limit only the exact group, which has no
+number: actual: false, expected: true' and add the findings to docs/llm/log"
+
+### Findings
+
+- the row of the stored walk count `GBP cash, split count, first child portfolio` is `GBP cash, first child
+  portfolio` (`result::calc_row`), so the operand `rounded count` selects `GBP cash, rounded count, first child
+  portfolio`, which is a stored result (69988.5, the walk rounded count of a child); the number is found by the exact
+  group, also without a limit, and the negative test of section 28 has a wrong premise
+- the premise came from the simulation of section 28, which selected by the long context of the import check: there
+  the child is no part of the row and only the fewest foreign phrases decide between the child and the sum of the
+  children; the backend row has the child, so the positive test of section 28 has passed by the exact group and has
+  not tested the rule of the fewest foreign phrases at all
+- the operand `"child","rounded count"` of the same formula has no exact group (`GBP cash, first child portfolio,
+  child, rounded count`), so it needs the limit: within the stored context it reads the sum of the children
+  `GBP cash, child, rounded count` (139977), the rounded counts of the other holdings are outside the limit
+
+Plan (no open question, the fix is in the test only):
+- the operand `rounded count` reads 69988.5 with and without the limit, because the exact group of the row has it
+- the operand `"child","rounded count"` reads 139977 with the stored context as the limit, negative: without the limit
+  no number
+- the rule of the fewest foreign phrases is tested by `element_group::best_of` with the stored results: of the sum of
+  the children (first in the list) and the rounded count of the first child the one of the child wins, negative: the
+  rounded count of the first child of LISN is outside the limit and gives no number
+- `stored_result` gets the formula as an option, because `best_of` needs only the phrases of a result
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/unit_read/element_group_read_tests.php` (the walk count of a child, `stored_result`) | the best number is 69988.5, negative: without a limit no number | the exact group with and without a limit; `"child","rounded count"` with and without the limit; `best_of` with two results and a negative | the wrong premise |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | a read test only, no stored row and no baseline file |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-30)
+
+- A simulation that mirrors another selection (here the import check with the long context) is no proof for the
+  premise of a test of the backend with another context (the row of the result); check the exact group of the backend
+  in the json before a negative test claims that it has no number.
+
+## 37. the heading test of the result table expects the class of the result columns
+
+Part of #247, a failure of `unit_ui/use_case_ui_tests.php` after section 32 (2026-11-30).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '1550.7854 ERROR the result starts with the label of the result columns as
+the heading: … expected: <h2>Main numbers</h2><div class="scroll"><table>' if needed and add the findings to
+docs/llm/log"
+
+### Findings
+
+- section 32 gives the table of the results the style `result` (`styles::CALC_RESULT_TABLE`), so that its number
+  columns have the same width; the html of the page is right, `<table class="result">`
+- the older test of the heading of the zh city result still expects a table without a class; section 32 has searched
+  only for the tests of the calculation table of the portfolio and missed this one
+
+Plan (no open question): the test expects the table with the style of the result columns; the check table keeps no
+class, which the negative test of section 32 checks, and the other hits of a plain `<table>` in the tests are no
+calculator table.
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/unit_ui/use_case_ui_tests.php` (the heading of the result) | `<table>` | `<table class="result">` by `styles::CALC_RESULT_TABLE` | the style of section 32 |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | a test only |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-30)
+
+- After a change of a shared html builder (here `ui_list::calculator_table`), search all tests for the old html of
+  the builder (e.g. `html_base::TABLE . '>'`), not only the tests of the page that asked for the change.
+
+## 38. the short names of the FX buttons
+
+Part of #247, a request of the developer (2026-11-30).
+
+### Request
+
+"in http://localhost/http/view.php?m=16&id=-4641 in 'Exchange rates' change the name of the button 'Import FX rates'
+to 'Import FX' and 'Download FX rates' to 'Download FX'"
+
+### Findings
+
+- both labels are the descriptions of the label triples `portfolio split assumptions import label` and
+  `portfolio split assumptions download label` in `portfolio_split_calculator.json`; no code has the text
+- the browser cases `download_fx` and `download_fx_changed` press the button by its label, so they need the new name;
+  the other hits are comments, test names and `pending.md`
+- "Save FX rates" stays, because it was not asked
+
+Plan (no open question): the two descriptions in the json, the label in the two cases, the comments, test names and
+`pending.md` with the new names; the sample gets the new names by the developer.
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/portfolio_split_calculator.json` | "Import FX rates", "Download FX rates" | "Import FX", "Download FX" | the request |
+| `src/test/js/portfolio_split_calculator_cases.js` (`download_fx`, `download_fx_changed`) | press "Download FX rates" | press "Download FX" | the case finds the button by its label |
+| `src/test/js/use_case_cases.js`, `src/test/php/const/files.php`, `src/test/php/unit_read/system_views_read_tests.php`, `src/main/resources/script/calculator_json.js` | the old name in comments and test names | the new name | the same name everywhere |
+| `docs/llm/pending.md` | the old names | the new names | the same |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/unit/triple/list.csv` | the two descriptions | the new ones | the seed of the label triples |
+| `src/test/resources/api/phrase_data/phrase_data_portfolio_split.json` | "Import FX rates" | "Import FX" | the api of the page |
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html`, `..._no_js.html` | the two labels | the new ones | the html of the page |
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_diff*.md` | only in the generated page: `- button: Download FX rates` | only in the generated page: "Import FX" and "Download FX", only in the sample: "Import FX rates" | the sample still has the old name |
+
+### Unexpected changes
+
+## 39. the download case of the rates runs on the generated page from before the new label
+
+Part of #247, a failure of `unit_read/system_views_read_tests.php` after section 38 (2026-11-30).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '456.8250 ERROR "Download FX" gives the rates of the page as one csv file:
+… actual: 0, expected: 1 … ERROR ... with the rates of the use case … actual: , … updated …/portfolio_split_fx_rates.csv …
+ERROR ... and with a changed rate as it is on the page … actual: , expected: EUR,0.99 …' and add the findings to
+docs/llm/log"
+
+### Findings
+
+- the cases run on a copy of the stored generated page `portfolio_split_calculator_js.html`
+  (`run_portfolio_split_calculator_cases`), whose file is from 2026-11-29 22:52 and so from before the new labels of
+  section 38 (2026-11-30 00:27): the page has the button "Download FX rates", the cases `download_fx` and
+  `download_fx_changed` press "Download FX", find no button and give no file
+- the generated page gets its labels from the database, so it has the new label only after the import of the json
+  (`reset_db`) and the run that writes the generated page again; the code and the cases are right
+- with `AUTO_UPDATE_TEST_FILES = true` the empty csv of the failed case has overwritten the expected file
+  `portfolio_split_fx_rates.csv`; it is restored from the version in the git index (the one of section 31), because
+  it is the target and not a result of the run
+- the two timeouts after the errors ("the seed of the test has …") are other tests and no failure
+
+Plan (no open question): no code change; the csv restored by `git checkout` from the index; the developer imports the
+json again and runs the test with `AUTO_UPDATE_TEST_FILES = false`.
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` | empty (overwritten by the run) | the rates of section 31 | the target of the download |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html` | "Download FX rates" | "Download FX" | written by the run after the import of the json |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-30)
+
+- A change of a label that a browser case presses also needs the stored generated page of the case; tell the
+  developer that the import and the run that writes the page come before the case can pass, and that an auto update
+  of the expected files during such a run overwrites a target with the empty result.
+
+## 40. the same download failure from a run before the import
+
+Part of #247, the failure of section 39 again (2026-11-30).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '328.2978 ERROR "Download FX" gives the rates of the page as one csv file: …
+actual: 0, expected: 1 … updated …/portfolio_split_fx_rates.csv … ERROR ... and with a changed rate as it is on the
+page …' and add the findings to docs/llm/log"
+
+### Findings
+
+- the same three errors as in section 39; `portfolio_split_fx_rates.csv` is again empty, written at 00:51:40 by the
+  "updated" of this run (`test_base::assert_file` writes only a differing file)
+- `portfolio_split_calculator_js.html` is still the one of 2026-11-29 22:52 with "Download FX rates": the run has not
+  written it again, so its page from the database was the old one; the run was before the import
+- the export of the database rows `src/test/resources/unit/triple/list.csv` (`test_db_load::fixed_row_files`) has
+  the new labels "Import FX" and "Download FX" since 01:09, so the database has been set up again after this run
+- so nothing is wrong in the code or the cases; the next run writes the generated page with "Download FX" first
+  (`run_portfolio_split_calculator` before `run_portfolio_split_calculator_cases`) and the cases find the button
+
+Plan (no open question): no code change; the csv restored again from the git index; the developer runs the test
+again on the database of 01:09, best with `AUTO_UPDATE_TEST_FILES = false`.
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` | empty (overwritten by the run) | the rates of section 31 | the target of the download |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html` | "Download FX rates" | "Download FX" | written by the next run on the new database |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-30)
+
+- Before a second analysis of the same failure, compare the time of the written files (the expected file of the
+  error, the generated page and the export of the database rows) with the time of the change and of the setup of the
+  database: they tell which state of the database the run had.
+
+## 41. the triples of the database differ from list.csv by the new labels
+
+Part of #247, a failure of the check of the database setup (`test_db_load::csv_recreate`) after section 38
+(2026-11-30).
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '1374.2963 ERROR the triples of the database match …/unit/triple/list.csv:
+diff: 518688//+,,,,,,,,,,, 4828,-4758,23,-3703,1,portfolio split assumptions save label,,,Save FX//518791//-8// and
+777134 more …' and add the findings to docs/llm/log"
+
+### Findings
+
+- the check compares the triples of the database after the setup with `src/test/resources/unit/triple/list.csv`; the
+  diff is a diff of characters at the row of the save label, which is next to the two labels that section 38 has
+  shortened ("Import FX rates" to "Import FX", "Download FX rates" to "Download FX"), so the shorter rows move the
+  characters that follow; "and 777134 more" is the rest of the text, not a count of changed rows
+- the run has written the actual to `list.csv` (01:09, `AUTO_UPDATE_TEST_FILES = true`); compared by the triple name
+  with the committed `list.csv` the file has only the intended changes: the new triples `calculator source`
+  (section 30), `portfolio split assumptions download` and its label (section 31), the check label and hint
+  (section 33) and "Import FX" (section 38); no row is missing; the ids from triple 3712 on are one higher than in
+  the commit, because the keyword triple `calculator source` comes before them (the accepted id shift of section 30,
+  re-pin), and section 38 shifts no id, because it changes only two descriptions
+- so this is the change of the baseline that section 38 has expected ("Changes that the expected changes might
+  cause"); the code is right, and the next run of the setup check passes with the written file
+
+Plan (no open question): no change; the developer reviews the written `list.csv` (scratch compare by name, not
+committed).
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| — | — | — | the baseline is already written by the run |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | — |
+
+### Unexpected changes
+
+### Lessons learned by llm (2026-11-30)
+
+- A failure of the setup check of a list.csv after a change of the json is first compared by the names of the rows
+  with the committed file; a diff of characters after a shorter text looks like a change of the whole rest.
+
+## 42. the case report of the portfolio split page after sections 30 to 38
+
+Part of #247 (2026-11-30).
+
+### Request
+
+"see /docs/llm/coding.md and try to reduce the diff" of `portfolio_split_calculator_diff.md`: missing in the
+generated page the heading "Check against the sample files" and the button "Import FX rates"; different the hint of
+the target weight of the first and the second child (sample "[2]", generated page ""); only in the generated page the
+heading "Check against the split agreement" and the buttons "Import FX", "Save FX rates" and "Download FX"; "and add
+the findings to docs/llm/log"
+
+#### Follow-up request of 2026-11-30
+
+"see /docs/llm/coding.md and update the sample to reduce the diff" of the same report: the developer asks for the
+change of the sample explicitly, so the seven points of the note in `docs/llm/pending.md` that this report shows go
+into `portfolio_split_calculator_sample.html`; `addChild()` and `removeChild()` (section 29) stay in the note,
+because this report does not show them.
+
+### Findings
+
+- `portfolio_split_calculator_sample.html` is unchanged since commit 91b333280 (2026-11-28); the committed report has
+  only "Save FX rates" as a difference, so the seven new lines come from the uncommitted changes of the json, not from
+  the renderer
+- every line is a decision of the developer that the sample does not have yet:
+  - the hint "[2]" of the child weights is the source number of `split agreement`; section 30 has removed the source
+    of the target shares of the children ("the children should not have a source")
+  - "Check against the split agreement" instead of "Check against the sample files": section 33
+  - "Import FX" instead of "Import FX rates" and "Download FX": section 38; "Save FX rates" and the download button:
+    section 31
+- so the generated page is the target and the sample is outdated in these points; the report itself says to fix a
+  finding in the json or the renderer, never in the sample, and an existing file of `src/test/resources/` is not
+  changed by the llm; the json changes cannot be undone without reverting the decisions
+- the note "For the developer" of *portfolio split page compared with its sample* in `docs/llm/pending.md` already
+  lists all seven points (sections 30, 31, 33 and 38); with the sample changed as there, the report is at 0 differences
+
+Plan (no open question): no change of the code or the json; the developer updates the sample as the note in
+`docs/llm/pending.md` says.
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| — | — | — | the differences are intended until the sample has the decisions |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | — |
+
+### Unexpected changes
+
+| file | old lines | new lines | reason |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_sample.html` (Exchange rates) | the button "Import FX rates" | the buttons "Import FX", "Save FX rates" and "Download FX" in one `input-actions` box, as the generated page has them | follow-up request, sections 31 and 38 |
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_sample.html` (check section) | "Check against the sample files", "The sample files split …" | "Check against the split agreement", "The split agreement splits …" | follow-up request, section 33 |
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_sample.html` (`renderChildren`) | the hint `[2]` of every child weight | no hint | follow-up request, section 30 |
+| `docs/llm/pending.md` (note for the sample) | the seven points of sections 30, 31, 33 and 38 | only `addChild()` and `removeChild()` | the points are in the sample |
+
+### Lessons learned by llm (2026-11-30)
+
+- Before reducing a case report, compare it with the committed report and the log sections since: a difference that
+  a decision of the developer has created is closed in the sample, not by undoing the decision.

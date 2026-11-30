@@ -1076,6 +1076,27 @@ a:hover {
     width: 100%;
     margin-left: 0;
 }
+/* the copy buttons of a table e.g. "Copy as zukunft.com JSON" and "Copy as CSV" in one line on the right with a small
+   gap; the open box of the csv takes the whole line for its text, with its button on the right */
+.use-case .copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+}
+.use-case .copy-actions .btn {
+    margin-left: 0;
+}
+.use-case .copy-actions details[open] {
+    flex-basis: 100%;
+}
+.use-case .copy-actions details[open] summary {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+}
 /* the values of a field that differ only by their unit e.g. the exchange rates: a label and an input per line */
 .use-case .fx {
     display: grid;
@@ -1212,6 +1233,11 @@ a:hover {
     text-align: right;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+/* the number columns of the result table have the same width e.g. each beneficiary and the total, and the labels take
+   the rest; with many columns the browser shrinks them alike, but never below their numbers */
+.use-case table.result th.n {
+    width: 18%;
 }
 /* the section row of a row group and the key row of a highlighted item */
 .use-case tr.sec td {

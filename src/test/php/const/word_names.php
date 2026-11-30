@@ -252,6 +252,8 @@ class word_names
     const string LISP = 'LISP';
     // the row of the split walk after LISP, so that its previous row is LISP
     const string LISN = 'LISN';
+    // the word of the sums of all children of a row of the split walk e.g. the split count of all children
+    const string CHILD = 'child';
     const string ORIGINAL = 'original';
     // the word of solution_prio.json whose values of populism have a variance range
     const string FIFTEEN_YEAR = '15-year';

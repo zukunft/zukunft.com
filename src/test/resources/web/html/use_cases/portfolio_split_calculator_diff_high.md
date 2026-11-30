@@ -6,8 +6,6 @@ Change the generated page portfolio_split_calculator_js.html#high so that it sho
 
 ## Different (0)
 
-## Only in the generated page (1)
-
-- button: Save FX rates
+## Only in the generated page (0)
 
 ## Different order (0)

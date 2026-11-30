@@ -146,9 +146,9 @@ class system_views_read_tests
     const string SPLIT_CHILD_WEIGHT = '23';
     // the stored ratio of SPLIT_CHILD_WEIGHT, which the message of a new case sends to the api
     const string SPLIT_CHILD_SHARE = '0.23';
-    // the weight of each of two children after the second one is removed and added again (35 % split by two, rounded down)
-    const string HALF_CHILD_WEIGHT = '17';
     const string STORED_CHILD_WEIGHT = '35';
+    // the weight of the first child after the remove of the second child of the database, which gets its 35 %
+    const string BOTH_CHILDREN_WEIGHT = '70';
     const string PARENT_WEIGHT = '30';
     // the hidden label var of the weight of the first child and of a rate, which the script puts in the form of its field
     const string FIRST_CHILD_NAME_VAR = 'value="Target weight first child" form="';
@@ -160,6 +160,11 @@ class system_views_read_tests
     const string TARGET_SHARE = 'target share';
     // the bodies of the posts that a case has recorded (use_case_cases.js CASE_FETCHED)
     const string CASE_FETCHED = 'fetched';
+    // the files that a case has recorded instead of the download, each with its name and text (use_case_cases.js CASE_DOWNLOADS)
+    const string CASE_DOWNLOADS = 'downloads';
+    const string DOWNLOAD_TEXT = 'text';
+    // the row of the euro in the csv of the rates after the case download_fx_changed has typed 0.99
+    const string EUR_CHANGED_ROW = 'EUR,0.99';
     // the case triple of the case name "test case" of portfolio_split_calculator_cases.js, from the base phrase
     // portfolio split of the page, and the instance that "Add child" adds with its repeated phrase
     const string TEST_CASE_TRIPLE = 'test case portfolio split';
@@ -1568,6 +1573,7 @@ class system_views_read_tests
             $this->assert_calculator_save_vars($t, $brw, $page_html, $page);
             $this->assert_unsaved_confirm($t, $brw, $page);
             $this->assert_case_message($t, $brw, $page);
+            $this->assert_rates_download($t, $brw, $page);
             $this->assert_value_instances($t, $brw, $page_html, $page);
             $this->assert_instance_results($t, $brw, $page_html, $page);
             unlink($sample);
@@ -1634,18 +1640,31 @@ class system_views_read_tests
         $test_name = 'a removed child of the database sends the group id of its target share to exclude';
         $removed_ids = array_values($this->hidden_vars($removed_html, url_var::GROUP_EXCLUDE));
         $t->assert($test_name, $removed_ids, array_map('strval', $second_ids));
+        // the weight of a removed child goes to the other children, so that the parent keeps its weight
+        $test_name = '... and its weight to the first child';
+        $removed_items = new html_page_diff()->page_items($removed_html);
+        $t->assert($test_name, $removed_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '', self::BOTH_CHILDREN_WEIGHT);
         // negative: a child that is added and removed again is in the database neither before nor after the save
         $readded_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
         $test_name = 'a child that is added and removed again sends no number to exclude';
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::GROUP_EXCLUDE), []);
         $test_name = '... and no triple to add';
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::PHRASE_TO), []);
+        // the remove of an added child gives the others their weights from before the add, not an equal split
+        $readded_items = new html_page_diff()->page_items($readded_html);
+        $test_name = '... and the children get back their weights from before the add';
+        $t->assert($test_name, $readded_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '', self::STORED_CHILD_WEIGHT);
+        $test_name = '... also the second child, which has taken the weight of the added one';
+        $t->assert($test_name, $readded_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '', self::STORED_CHILD_WEIGHT);
+        // negative: not the equal split of the sum of the three children, which is 34 % each
+        $test_name = '... and not the equal split of the sum';
+        $t->assert_not($test_name, $readded_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '', '34');
         // a removed child of the database is the next one that the add button adds, without a reload of the page, and
-        // gets its number of the database back, so that the save updates it
+        // gets its number of the database back, so that the save updates it; the 70 % of the first child split by two
         $back_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_READD_SAVED_CHILD)[self::CASE_PAGE];
         $test_name = 'a removed child of the database can be added again';
         $back_items = new html_page_diff()->page_items($back_html);
-        $t->assert($test_name, $back_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '', self::HALF_CHILD_WEIGHT);
+        $t->assert($test_name, $back_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '', self::STORED_CHILD_WEIGHT);
         $test_name = '... with its number of the database, which the save neither excludes';
         $t->assert($test_name, $this->hidden_vars($back_html, url_var::GROUP_EXCLUDE), []);
         $test_name = '... nor adds again';
@@ -1698,6 +1717,36 @@ class system_views_read_tests
     }
 
     /**
+     * "Download FX" builds the csv of the rates from the inputs of the page, without a save and without a request
+     * (calculator_json.js downloadNumbers); the case records the file instead of the download
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_rates_download(test_cleanup $t, headless_browser $brw, string $page): void
+    {
+        $test_name = '"Download FX" gives the rates of the page as one csv file';
+        $res = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX);
+        $files = $res[self::CASE_DOWNLOADS] ?? [];
+        $t->assert($test_name, count($files), 1, $t::TIMEOUT_LIMIT_LONG);
+        $test_name = '... with the rates of the use case';
+        $t->assert_file($test_name, (string)($files[0][self::DOWNLOAD_TEXT] ?? ''), test_files::PORTFOLIO_FX_RATES_CSV);
+        $test_name = '... without a save and without a request';
+        $t->assert($test_name, [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null], [[], []]);
+        // the file has the rates of the inputs, not the ones of the database
+        $test_name = '... and with a changed rate as it is on the page';
+        $changed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED);
+        $changed_text = (string)(($changed[self::CASE_DOWNLOADS] ?? [])[0][self::DOWNLOAD_TEXT] ?? '');
+        $t->assert_text_contains($test_name, $changed_text, self::EUR_CHANGED_ROW, $t::TIMEOUT_LIMIT_LONG);
+        // negative: another button gives no file
+        $test_name = '... but "Save FX rates" gives none';
+        $saved = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
+        $t->assert($test_name, $saved[self::CASE_DOWNLOADS] ?? null, [], $t::TIMEOUT_LIMIT_LONG);
+    }
+
+    /**
      * a new case name creates the case by the updatePut api with the triples and the values of the page, which also
      * has an added child with its is a triple and its weight (calculator_json.js caseMessage); the case records the
      * post and keeps it from the api, so that no case writes to the database
@@ -1727,6 +1776,18 @@ class system_views_read_tests
         $added_shares = array_values(array_filter($added_body[json_fields::VALUES] ?? [], $is_third_share));
         $added_numbers = array_map(fn(array $val) => (string)($val[json_fields::NUMBER] ?? ''), $added_shares);
         $t->assert($test_name, $added_numbers, [self::SPLIT_CHILD_SHARE]);
+        // the weight of a child is a direct input of the user, so an added child takes no source without the keyword
+        // calculator source
+        $test_name = '... without a source';
+        $added_sources = array_filter($added_shares, fn(array $val) => array_key_exists(json_fields::SOURCE_ID, $val));
+        $t->assert($test_name, count($added_sources), 0);
+        // negative: a number of the page with a source keeps it e.g. the target share of the whole portfolio
+        $test_name = '... but a number of the page with a source keeps it';
+        $whole_share = array_filter($added_body[json_fields::VALUES] ?? [],
+            fn(array $val) => (in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? [])
+                and in_array(word_names::ORIGINAL, $val[json_fields::WORDS] ?? [])
+                and array_key_exists(json_fields::SOURCE_ID, $val)));
+        $t->assert($test_name, count($whole_share), 1);
         // negative: without "Add child" the case has no third child
         $plain = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE);
         $plain_body = ($plain[self::CASE_FETCHED] ?? [])[0][json_fields::BODY] ?? [];

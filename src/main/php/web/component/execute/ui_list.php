@@ -4608,7 +4608,8 @@ class ui_list extends ui_base
                     $rows .= $this->calculator_row($first, $cells, $calc->has_flag($row, triples::CALCULATOR_HIGHLIGHT));
                 }
             }
-            $result = $this->calculator_table($head, $rows);
+            // the number columns of the same width e.g. each beneficiary and the total
+            $result = $this->calculator_table($head, $rows, styles::CALC_RESULT_TABLE);
         }
         return $result;
     }
@@ -5098,7 +5099,8 @@ class ui_list extends ui_base
             $title = $calc->button_hint($item, triples::CALCULATOR_REPORT);
             $result .= $html->ref_to_frame($url, $report, styles::CALC_REPORT_FRAME, styles::CALC_BUTTON_LINK, icons::CALC_REPORT, $title);
         }
-        $result .= $this->calculator_plain_buttons($copy) . $copy_box;
+        $copy_html = $this->calculator_plain_buttons($copy) . $copy_box;
+        $result .= $copy_html == '' ? '' : $html->div($copy_html, styles::CALC_COPY_ACTIONS);
         if ($report != '') {
             $result .= $html->frame(styles::CALC_REPORT_FRAME, $report);
         }
@@ -6642,14 +6644,15 @@ class ui_list extends ui_base
     /**
      * @param string $head the html code of the header cells
      * @param string $rows the html code of the rows
+     * @param string $style the class of the table e.g. styles::CALC_RESULT_TABLE, '' for none
      * @return string the html code of the table in the frame that scrolls a wide table on a phone
      */
-    private function calculator_table(string $head, string $rows): string
+    private function calculator_table(string $head, string $rows, string $style = ''): string
     {
         $html = new html_base();
         return $html->div($html->block(html_base::TABLE,
             $html->block(html_base::THEAD, $html->block(html_base::TR, $head))
-            . $html->block(html_base::TBODY, $rows)), styles::CALC_SCROLL);
+            . $html->block(html_base::TBODY, $rows), $style), styles::CALC_SCROLL);
     }
 
     /**

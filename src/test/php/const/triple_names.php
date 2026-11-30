@@ -627,6 +627,13 @@ class triple_names
     // the results of the rows of the split walk that the next row reads with prior and the count of a child per row
     const string CUMULATIVE_DEVIATION = 'cumulative deviation';
     const string SPLIT_COUNT = 'split count';
+    // the operands of the walk whose numbers have other phrases than the row, and the rounded count of a child, which
+    // the walk count of a child reads next to the rounded count of all children
+    const string TARGET_SHARE = 'target share';
+    const string HOLDING_VALUE = 'holding value';
+    const string ROUNDED_COUNT = 'rounded count';
+    // a cash row of the split walk, whose rounded count of a child is half of the one of all children
+    const string GBP_CASH = 'GBP cash';
     // an input of the use case cbam_calculator.json that two results of its chain depend on
     const string CBAM_CERTIFICATE_PRICE = 'CBAM certificate price';
     // an input of the use case ahv_vat_vote.json that the extra VAT revenue and its chain depend on
@@ -733,9 +740,9 @@ class triple_names
     const int EURO_SIGN_SYMBOL_ID = 482;
     // the percent typed share unit of use_cases/pv_lifetime_balance.json and its symbol "share"
     const string SHARE_RATIO = 'share (ratio)';
-    const int SHARE_RATIO_ID = 3807;
+    const int SHARE_RATIO_ID = 3808;
     const string SHARE_SYMBOL = 'share is symbol for share (ratio)';
-    const int SHARE_SYMBOL_ID = 3859;
+    const int SHARE_SYMBOL_ID = 3860;
     const string EURO_SIGN_ALIAS = "€ is alias of Euro";
     const int EURO_SIGN_ALIAS_ID = 492;
     const string IN_EUR = "in EUR";

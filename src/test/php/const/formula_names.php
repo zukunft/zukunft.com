@@ -98,6 +98,10 @@ class formula_names
     // the formula of portfolio_split_calculator.json that reads the deviation of the previous row of the split walk
     // with "cumulative deviation","prior" and the count and unit value of its own row
     const string WALK_DEVIATION = 'walk deviation of a child';
+    // the formula of portfolio_split_calculator.json that reads the rounded count of a child and of all children
+    const string WALK_COUNT_CHILD = 'walk count of a child';
+    // the formula of portfolio_split_calculator.json that sums the split counts of all children of a row
+    const string WALK_COUNT_CHILDREN = 'walk count of the children';
     const string PERCENT = 'percent';
     const string INCREASE = shared_formulas::INCREASE;
     const int INCREASE_ID = shared_formulas::INCREASE_ID;

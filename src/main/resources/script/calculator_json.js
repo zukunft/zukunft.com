@@ -95,12 +95,12 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const STYLE = {
         grid: 'grid', panel: 'panel', inputs: 'inputs', field: 'field',
         row: 'row', unit: 'unit', hint: 'hint', tag: 'tag', tagMeasured: 'tag m', tagAssumed: 'tag a',
-        scroll: 'scroll', section: 'sec', key: 'key', sub: 'sub', number: 'n', more: 'more',
+        scroll: 'scroll', resultTable: 'result', section: 'sec', key: 'key', sub: 'sub', number: 'n', more: 'more',
         arguments: 'arguments', argumentList: 'argument-list', num: 'num', ref: 'ref', presets: 'presets', headline: 'headline', scale: 'scale', sensitivity: 'sensitivity',
         notes: 'notes', sources: 'src', select: 'form-control', check: 'check', readOnly: 'ro',
         addButton: 'btn btn-outline-primary btn-sm', removeButton: 'btn btn-outline-secondary btn-sm', imports: 'imports',
         warnings: 'warnings', warning: 'warn', actions: 'input-actions', reportFrame: 'report-frame',
-        copy: 'copy', fullWidth: 'w-100', rateBox: 'fx',
+        copy: 'copy', copyActions: 'copy-actions', fullWidth: 'w-100', rateBox: 'fx',
         button: 'btn btn-outline-primary', chart: 'chart', legend: 'legend', statusOk: 'pill ok', statusFail: 'pill fail',
         // the colours of the flagged columns, the first for a single column, the others cycling for the instances (styles::CALC_COLUMN_COLOURS)
         colours: ['col-first', 'col-1', 'col-2', 'col-3', 'col-4']
@@ -127,6 +127,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const ADD_ATTR = 'data-add';
     // the attribute of the remove button of an instance of a repeated input with the name of the instance
     const REMOVE_ATTR = 'data-remove';
+    // the attribute of the download button of a list with the name of the list (downloadNumbers)
+    const DOWNLOAD_ATTR = 'data-download';
     // a share times this is its percent e.g. 23 for 0.23, to round a share to the decimals of a percent
     const PERCENT = 100;
     // the decimals of a percent of a split of shares for settings without them, the same as shared_config DEFAULT_HIGH_ROUND
@@ -228,6 +230,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     // per instance of the database that the remove button has taken from the page the repeated phrase and its numbers
     // of the page, which the save excludes (removedHint) and an add gives back (addInstance)
     const removedInstances = new Map();
+    // per instance that the add button has added with a split of the shares, the shares of the instances before the
+    // add and the split share, which a remove of the instance gives back (restoreShares)
+    const addSplits = new Map();
     // the phrases that an input item repeats e.g. child portfolio, read once, because kinds asks for each call (isRepeated)
     let repeatedNames = null;
     // the sensitivity table calculates the page once per cell, so only while the user has it open
@@ -2172,7 +2177,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             // number, so that the save updates them instead of excluding them and adding new ones
             const removed = removedInstances.get(instance);
             const stored = removed === undefined ? undefined : removed.entries;
-            const entry = newInstanceEntry(item.to, template, instance, stored);
+            const entry = newInstanceEntry(item.to, template, instance, stored, hasFlag(item, KW.source));
             if (entry === null) {
                 console.warn('the first instance ' + template + ' has no number of ' + repeatValuePhrase(item.to) + ', so ' + instance + ' has none');
             }
@@ -2201,8 +2206,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the remove button of a repeated input keeps the instances at their place, because e.g. the children are named by
        their position like in the sample: each field from the removed one on takes the number of the field behind it,
        and the last instance is taken from the page with its numbers and results, so that it is no instance and no
-       column of the page any more and no sum takes them; the save excludes the numbers of the page of an instance of
-       the database (removedHint), and the add button can add it again */
+       column of the page any more and no sum takes them; its share goes to the other instances (restoreShares); the
+       save excludes the numbers of the page of an instance of the database (removedHint), and the add button can add
+       it again */
     function removeInstance(event) {
         const button = event.target.closest('[' + REMOVE_ATTR + ']');
         const field = button === null ? null : button.closest('[' + PART_ATTR + ']');
@@ -2212,6 +2218,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const pos = list.indexOf(instance);
         if (pos >= 0 && list.length > MIN_INSTANCES) {
             const valuePhrase = repeatValuePhrase(item.to);
+            // the sum before the move, which the removed share is still part of
+            const first = optionEntry(valuePhrase, list[0]);
+            const isShare = first !== null && isPercentEntry(first);
+            const sum = instancesSum(item.to, valuePhrase);
             for (let i = pos; i < list.length - 1; i++) {
                 moveNumber(list[i + 1], list[i], valuePhrase);
             }
@@ -2224,6 +2234,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 addedInstances.delete(last);
             } else {
                 removedInstances.set(last, {name: item.to, entries: stored});
+            }
+            // the share of the removed instance goes to the others, not to the parent
+            if (isShare) {
+                restoreShares(item.to, valuePhrase, last, sum);
             }
             redrawRepeatFields(item);
             redrawResults();
@@ -2263,7 +2277,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the number of a new instance: the number of the first instance with the new instance, or for a share the split
        of the shares of the instances, which every instance gets (splitShare); null if the first instance has none */
-    function newInstanceEntry(name, template, instance, stored) {
+    function newInstanceEntry(name, template, instance, stored, withSource) {
         const valuePhrase = repeatValuePhrase(name);
         const first = optionEntry(valuePhrase, template);
         let result = null;
@@ -2271,6 +2285,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             let number = Number(first.number);
             if (isPercentEntry(first)) {
                 number = splitShare(name, valuePhrase);
+                // the shares before the split, which a remove of the instance gives back (restoreShares)
+                const before = new Map();
+                kinds(name).forEach(function (kind) {
+                    const entry = optionEntry(valuePhrase, kind);
+                    if (entry !== null) {
+                        before.set(kind, entry.number);
+                    }
+                });
+                addSplits.set(instance, {before: before, share: number});
                 setShares(name, valuePhrase, number);
             }
             const words = replacedPhrase(first.words, template, instance);
@@ -2281,7 +2304,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             result = own || {
                 id: newId(words),
                 words: words,
-                source: first.source,
+                // mostly a direct input of the user, so the source of the first instance only with the keyword
+                source: withSource ? first.source : '',
                 description: first.description,
                 added: true
             };
@@ -2295,14 +2319,44 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
        count, rounded down to the high round decimals of a percent, so that the rest of the rounding stays with the
        parent, e.g. 0.23 for three children of 70 % and 0.31 for the parent (ui_list::calculator_number_format) */
     function splitShare(name, valuePhrase) {
-        const count = kinds(name).length + 1;
+        const result = roundedShare(instancesSum(name, valuePhrase), kinds(name).length + 1);
+        return result;
+    }
+
+    /* the sum of shares divided by the count, rounded down to the high round decimals of a percent, e.g. 0.23 for 0.7
+       and three instances (splitShare) and 0.34 for 0.69 and two (restoreShares) */
+    function roundedShare(sum, count) {
         // e.g. a page of the cache that is older than the setting
         const decimals = Number.isInteger(FMT.high_round) ? FMT.high_round : DEFAULT_HIGH_ROUND;
         const scale = PERCENT * Math.pow(10, decimals);
         // without the noise first, so that e.g. 69 % for three children is 23 % and not 22 %
-        const scaled = WITHOUT_NOISE(instancesSum(name, valuePhrase) / count * scale);
+        const scaled = WITHOUT_NOISE(sum / count * scale);
         const result = WITHOUT_NOISE(Math.floor(scaled) / scale);
         return result;
+    }
+
+    /* the shares of the instances that remain after a remove: if the removed instance has been added on this page and
+       the others still have the share of its split, the shares from before its add e.g. 35 % and 35 % again after
+       23 % each, else the sum of the shares of all instances, the removed one included, split equally over the others,
+       so that the share of the parent stays about the same (removeInstance) */
+    function restoreShares(name, valuePhrase, removed, sum) {
+        const split = addSplits.get(removed);
+        const rest = kinds(name);
+        const isSplit = split !== undefined && rest.every(function (instance) {
+            const entry = optionEntry(valuePhrase, instance);
+            return entry === null || Number(entry.number) === split.share;
+        });
+        if (isSplit) {
+            rest.forEach(function (instance) {
+                const entry = optionEntry(valuePhrase, instance);
+                if (entry !== null && split.before.has(instance)) {
+                    entry.number = split.before.get(instance);
+                }
+            });
+        } else if (rest.length > 0) {
+            setShares(name, valuePhrase, roundedShare(sum, rest.length));
+        }
+        addSplits.delete(removed);
     }
 
     /* the share for every instance with a number, like an input of the user, so that the save writes the changed
@@ -2622,8 +2676,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return hint ? block('p', esc(hint), STYLE.hint) : '';
     }
 
-    function table(head, rows) {
-        const result = block('div', block('table', block('thead', block('tr', head)) + block('tbody', rows)), STYLE.scroll);
+    /* the table in the frame that scrolls a wide table on a phone; style the class of the table e.g. STYLE.resultTable
+       (ui_list::calculator_table) */
+    function table(head, rows, style) {
+        const result = block('div', block('table', block('thead', block('tr', head)) + block('tbody', rows), style || ''), STYLE.scroll);
         return result;
     }
 
@@ -2790,7 +2846,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     body += block('tr', block('td', first) + cells, hasFlag(r.row, KW.highlight) ? STYLE.key : '', r.row.name);
                 });
             });
-            result = table(head, body);
+            // the number columns of the same width e.g. each beneficiary and the total
+            result = table(head, body, STYLE.resultTable);
         }
         return result;
     }
@@ -2912,14 +2969,56 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const title = report ? titleAttr(buttonHint(item, KW.report)) : '';
         const link = report ? '<a href="' + esc(settings.report) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
         const frame = report ? '<iframe name="' + STYLE.reportFrame + '" class="' + STYLE.reportFrame + '" title="' + esc(report) + '"></iframe>' : '';
-        const result = keywordButton(item, KW.file_import, ICON.fileImport) + (save || '') + keywordButton(item, KW.download, ICON.download) + link + plainButtons(copy) + box + frame;
+        // the copy buttons in one line on the right (ui_list::calculator_buttons)
+        const copyHtml = plainButtons(copy) + box;
+        const copyRow = copyHtml === '' ? '' : block('div', copyHtml, STYLE.copyActions);
+        const result = keywordButton(item, KW.file_import, ICON.fileImport) + (save || '') + keywordButton(item, KW.download, ICON.download) + link + copyRow + frame;
         return save ? block('div', result, STYLE.actions) : result;
     }
 
     /* the button of the keyword with its label, its icon and its hint as tooltip, '' if the item has no such button (ui_list::calculator_keyword_button) */
     function keywordButton(item, keyword, icon) {
         const hasItem = item !== null && item !== undefined;
-        return hasItem ? iconButton(buttonLabel(item, keyword), icon, buttonHint(item, keyword)) : '';
+        // the download builds the file of its list from the page (downloadNumbers)
+        const attrs = hasItem && keyword === KW.download ? ' ' + DOWNLOAD_ATTR + '="' + esc(item.name) + '"' : '';
+        return hasItem ? iconButton(buttonLabel(item, keyword), icon, buttonHint(item, keyword), attrs) : '';
+    }
+
+    /* the download button of a list e.g. "Download FX": the numbers of the unit boxes of the list as a csv file
+       of the page as it is, without a save and without a reload; nothing for a list without a unit box */
+    function downloadNumbers(event) {
+        const button = event.target.closest('[' + DOWNLOAD_ATTR + ']');
+        const grp = button === null ? undefined : phrases.get(button.getAttribute(DOWNLOAD_ATTR));
+        const csv = grp === undefined ? '' : unitCsv(grp);
+        if (csv !== '') {
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = grp.name + '.csv';
+            link.click();
+        }
+    }
+
+    /* the numbers of the unit boxes of the items of the list as they are in the inputs, with the header "unit,number"
+       and a row per unit in alphabetic order e.g. "EUR,0.98"; '' if the list has no unit box */
+    function unitCsv(grp) {
+        const rows = [];
+        [KW.input, KW.assumption].filter(function (kw) {
+            return group(kw)?.name === grp.name;
+        }).forEach(function (kw) {
+            items(kw).forEach(function (item) {
+                unitEntries(item.to).forEach(function (e) {
+                    const input = host.querySelector('[name="' + NUMBER_VAR + e.id + '"]');
+                    rows.push([unitBoxLabel(e), input === null ? String(e.number) : input.value]);
+                });
+            });
+        });
+        rows.sort(function (a, b) {
+            return textCompare(a[0], b[0]);
+        });
+        const result = rows.length === 0 ? '' : ['unit,number'].concat(rows.map(function (r) {
+            return r.join(',');
+        })).join('\n') + '\n';
+        return result;
     }
 
     /* the hint of the triple from the item to the button keyword, which is the tooltip of the button, '' if none (calculator::button_hint) */
@@ -2948,8 +3047,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the button without a function so far with the icon of its kind, '' without a text (ui_list::calculator_icon_button) */
-    function iconButton(text, icon, title) {
-        return text ? '<button type="button" class="' + STYLE.button + '"' + titleAttr(title) + '>' + iconText(icon, text) + '</button>' : '';
+    function iconButton(text, icon, title, attrs) {
+        return text ? '<button type="button" class="' + STYLE.button + '"' + titleAttr(title) + (attrs || '') + '>' + iconText(icon, text) + '</button>' : '';
     }
 
     /* the icon and the escaped text of a button or a link, like the sample pages (html_base::icon_and_text) */
@@ -3367,6 +3466,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     host.addEventListener('click', applyPreset);
     host.addEventListener('click', addInstance);
     host.addEventListener('click', removeInstance);
+    host.addEventListener('click', downloadNumbers);
     host.addEventListener('toggle', toggleSensitivity, true);
     host.addEventListener('toggle', toggleCopy, true);
 

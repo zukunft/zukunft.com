@@ -350,10 +350,13 @@
     \-- update_depending - section for function update_depending not yet defined that it should be display in /result/re
             sult.php
     \-- update - section for function update not yet defined that it should be display in /result/result.php
+    \-- calc_row - section for function calc_row not yet defined that it should be the context of a recalculation of thi
+            s result: its phrases without those that the formula adds to a result, in /result/result.php
     \-- save_if_updated - section for function save_if_updated is expected to be save in /result/result.php
     \-- save - section for function save is expected to be save in /result/result.php
-    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be save a copy of th
-            is result as the result without time, which is shown if the user asks e.g. for the in /result/result.php
+    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be the context of a 
+            recalculation of this result: its phrases without those that the formula adds to a result,
+             in /result/result.php
     \-- del - section for function del is expected to be del in /result/result.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_multi
 \-- user
@@ -1882,6 +1885,7 @@
             roup.php
     \-- set_join - section for function set_join is expected to be set and get in /element/element_group.php
     \-- figures - section for function figures not yet defined that it should be display in /element/element_group.php
+    \-- best_of - section for function best_of not yet defined that it should be display in /element/element_group.php
     \-- reads_prior_row - section for function reads_prior_row not yet defined that it should be display in /element/ele
             ment_group.php
     \-- ids - section for function ids not yet defined that it should be debug in /element/element_group.php
@@ -6079,6 +6083,8 @@
     \-- figures
         \-- element_group - get a list of figures related to the formula element group and a context defined by a list o
                 f words
+    \-- best_of
+        \-- element_group - @param array $numbers the values and then the results e.g. the rounded counts of GBP cash
     \-- reads_prior_row
         \-- element_group - @return bool true if the group is an operand with prior next to another phrase e.g. "cumulat
                 ive deviation","prior",

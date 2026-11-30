@@ -1501,7 +1501,7 @@ class use_case_ui_tests
         $t->assert_null($test_name, $mix_none);
         $test_name = 'the result starts with the label of the result columns as the heading';
         $t->assert_text_contains($test_name, $res_html, $html->block(html_base::H2, triple_names::CALC_ZH_COLUMNS_LABEL_COM)
-            . '<div class="' . styles::CALC_SCROLL . '"><' . html_base::TABLE . '>');
+            . '<div class="' . styles::CALC_SCROLL . '"><' . html_base::TABLE . ' class="' . styles::CALC_RESULT_TABLE . '">');
         $test_name = '... and the header with the default first header and the label of each column';
         $t->assert_text_contains($test_name, $res_html, $html->block(html_base::TR,
             $html->block(html_base::TH, $mtr->txt(msg_id::CALCULATOR_RESULT))
@@ -1845,7 +1845,14 @@ class use_case_ui_tests
         $js_list = new ui_list();
         $js_calc = new calculator($wrd->phrase(), $dto_res->phr_lst);
         $js_lst = $js_list->calculator_numbers($wrd, $dto_res, $msg);
-        $js_list->calculation_table($js_calc, $wrd, $js_lst, $dto_res, $msg);
+        $res_table = $js_list->calculation_table($js_calc, $wrd, $js_lst, $dto_res, $msg);
+        // the number columns of the result table have the same width e.g. each beneficiary and the total
+        $test_name = 'the result table has the style of its number columns of the same width';
+        $res_class = '<table class="' . styles::CALC_RESULT_TABLE . '">';
+        $t->assert_text_contains($test_name, $res_table, $res_class);
+        // negative: another table of the page keeps the width of its texts
+        $test_name = '... but not the check table';
+        $t->assert_text_not_contains($test_name, $chk_same, $res_class);
         $script = $js_list->calculator_script($js_calc, $wrd, $js_lst, $dto_res, $msg);
         $test_name = 'the calculator script gets the numbers of the page as data';
         $t->assert_text_contains($test_name, $script, '<script type="application/json" id="' . ui_list::CALC_DATA_ID . '">');
@@ -2391,6 +2398,15 @@ class use_case_ui_tests
         $test_name = 'the calculator save excludes the numbers of the page of a removed instance';
         $del_ids = array_map(fn(value_ui $val) => $val->id(), $del_values[$removed] ?? []);
         $t->assert($test_name, $del_ids, [values::PI_MATH_ID, values::E_ID]);
+        // negative: a list with an empty group id is a form that the page does not send, so nothing of the instance is
+        // excluded; the expected error is kept on the message and not written to the system log
+        $test_name = '... but a list with an empty group id excludes nothing of the instance';
+        $bad_del_form = array_merge($removed_form, [url_var::GROUP_EXCLUDE . $removed => values::PI_MATH_ID . ',,' . values::E_ID]);
+        $bad_del_msg = new user_message();
+        $bad_del_msg->log_test_only = true;
+        $t->assert($test_name, $ui->calculator_excluded_values($bad_del_form, $bad_del_msg), []);
+        $test_name = '... which is reported';
+        $t->assert_text_contains($test_name, $bad_del_msg->log_test_txt, 'without the group id of a number');
         $test_name = '... and names the instance in the confirmation';
         $del_txt = $lib->msg_var_text([$ui->calculator_removed_text($removed_form, $removed)]);
         $t->assert($test_name, $del_txt, word_names::INHABITANTS . ' removed');

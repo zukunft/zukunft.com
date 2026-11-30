@@ -2029,13 +2029,42 @@ class result extends sandbox_value
             $this->load_phrases($msg);
             $this->load_formula($msg);
 
-            $frm = $this->frm;
-            $phr_lst = $this->src_grp->phrase_list();
-            $frm->calc($phr_lst, $msg);
+            // the row as the context, so that the result gets its group again, and the stored source group as the
+            // limit of the selection, because the numbers of e.g. a walk row are not all of the row
+            $limit = $this->src_grp->phrase_list();
+            $this->frm->calc($this->calc_row($msg), $msg, $limit->is_empty() ? null : $limit);
 
             //$this->save_if_updated ();
             log_debug('result->update ' . $this->dsp_id() . ' to ' . $this->number() . ' done');
         }
+    }
+
+    /**
+     * the context of a recalculation of this result: its phrases without those that the formula adds to a result,
+     * which are the phrases left of the equation sign and the name word of the formula (formula::save_calc_result),
+     * e.g. LISN, first child portfolio and CHF for the cumulative deviation of LISN
+     *
+     * @param user_message $msg to report a problem of the load
+     * @return phrase_list the phrases of the row of this result
+     */
+    function calc_row(user_message $msg): phrase_list
+    {
+        $added = new phrase_list($this->get_user());
+        $exp = new expression($this->frm);
+        $exp->set_ref_text($this->frm->ref_text, $msg);
+        if ($exp->is_valid($msg)) {
+            foreach ($exp->load_result_phrases($msg)->lst() as $phr) {
+                $added->add($phr);
+            }
+        }
+        // without the automatic fix, because the row is only read
+        $this->frm->reload_wrd($msg, false);
+        if ($this->frm->name_phr != null) {
+            $added->add($this->frm->name_phr);
+        }
+        $result = clone $this->phr_lst();
+        $result->remove($added);
+        return $result;
     }
 
     /**

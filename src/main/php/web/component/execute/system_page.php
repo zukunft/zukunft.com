@@ -256,6 +256,7 @@ class system_page extends component
         'highlight' => triples::CALCULATOR_HIGHLIGHT,
         'signed' => triples::CALCULATOR_SIGNED,
         'number_note' => triples::CALCULATOR_NUMBER_NOTE,
+        'source' => triples::CALCULATOR_SOURCE,
         'warning' => triples::CALCULATOR_WARNING,
         'colour' => triples::CALCULATOR_COLOUR,
         'file_import' => triples::CALCULATOR_FILE_IMPORT,

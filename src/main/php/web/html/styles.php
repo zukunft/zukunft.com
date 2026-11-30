@@ -199,6 +199,8 @@ class styles
     const string CALC_STATUS_OK = 'pill ok';
     const string CALC_STATUS_FAIL = 'pill fail';
     const string CALC_SCROLL = 'scroll';
+    // the result table of a calculator page, whose number columns have the same width e.g. each beneficiary and the total
+    const string CALC_RESULT_TABLE = 'result';
     const string CALC_SECTION = 'sec';
     const string CALC_KEY = 'key';
     const string CALC_SUB = 'sub';
@@ -215,6 +217,8 @@ class styles
     const string CALC_RATE_BOX = 'fx';
     // the collapsed box with a table as csv, without a css rule of its own, which the pdf report leaves out
     const string CALC_COPY = 'copy';
+    // the copy buttons of a table e.g. "Copy as zukunft.com JSON" and "Copy as CSV" in one line on the right
+    const string CALC_COPY_ACTIONS = 'copy-actions';
     // the bootstrap class of an element over the full width of its parent e.g. the text area of the csv box
     const string FULL_WIDTH = 'w-100';
     const string CALC_VERDICT = 'verdict';

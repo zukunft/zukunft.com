@@ -25,6 +25,9 @@
       "description": "whether a number is positive or negative"
     },
     {
+      "name": "source"
+    },
+    {
       "name": "zukunft.com"
     },
     {
@@ -260,6 +263,14 @@
       "verb": "has a",
       "to": "sign",
       "code_id": "system_calculator_signed"
+    },
+    {
+      "name": "calculator source",
+      "description": "flag: a number of an instance that the add button of a repeated input with a triple to this keyword adds gets the source of the first instance; without it the number has no source, because a repeated input e.g. the target weight of a child is mostly a direct input of the user",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "source",
+      "code_id": "system_calculator_source"
     },
     {
       "name": "number note",

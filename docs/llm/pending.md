@@ -1,17 +1,33 @@
 # pending - list of planned llm prompts with prio 1
 
-can be deleted after next full test.php:
-- *portfolio split page compared with its sample*: the paragraph "For the developer: `addChild()` …", if the two
-  changes of `portfolio_split_calculator_sample.html` are done and the run shows the case reports
-  `portfolio_split_calculator_diff_*.md` at 0 differences
-- *csv import defined by phrases*: the changes 1 to 3, if the run has written the fixtures
-  `bank_positions_sample.json` and `bank_positions_portfolio_split.json`; the still open points of change 3 (the
-  message `import_csv_unknown_kind` and the page or api of an uploaded csv) and "What the phrases cannot define"
-  stay
-
 ## Calculator editor
 
 ### portfolio split page compared with its sample
+
+#### Questions to the developer
+
+1. shall the llm change `addChild()` and `removeChild()` of `portfolio_split_calculator_sample.html` (as the labels in
+   section 42 of `docs/llm/log/2026-11-25_csv_child_shares.md`), or does the developer? The reports
+   `_diff_add_child.md` (61) and `_diff_remove_child.md` (55) are the only ones not at 0 after the run of 2026-11-30
+   10:07.
+2. shall the sample show the hint "Added on this page only until the save." of an added child, as the generated page
+   does (`_diff_add_child.md`)?
+3. "Import FX" of task 5 reads `unit,number`, but task 6 changes the file to
+   `from_ccy,to_ccy,pip,number,timestamp,source`: is task 6 done first, so that the import reads only the new format,
+   and does "Download FX" write the new format too?
+4. task 6: is the database value the rate per unit (`0.1304` for DKK) and `pip` only the scale of the file
+   (`13.04` per 100), and do `timestamp` and `source` become the time and the source of the value (with a new source
+   `zukunft.com test data`)?
+5. task 5: the save without a reload needs an answer that the script can read, because today the save answers with
+   the whole page and its messages (`frontend::action_calculator_save`): is it the answer of the save as json for a
+   request of the script, with the messages and the ids of the new values, so that the page keeps its state and a
+   second save updates the same values?
+
+#### can be deleted after next full test.php
+
+- the paragraph "For the developer: `addChild()` …", if the two changes of `portfolio_split_calculator_sample.html`
+  are done and the run shows the case reports `portfolio_split_calculator_diff_add_child.md` and
+  `_diff_remove_child.md` at 0 differences (the others are at 0 since the run of 2026-11-30 10:07)
 
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
@@ -25,18 +41,25 @@ src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the
 4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
    a negative number; the sample is not followed in this point
 
-For the developer: `addChild()` of `portfolio_split_calculator_sample.html` with the equal split rounded down to
-`number format > high round`, and the button "Save FX rates" next to "Import FX rates" in the sample, so that the
-case reports are at 0 differences again.
+For the developer: in `portfolio_split_calculator_sample.html` `addChild()` with the equal split rounded down to
+`number format > high round`, `removeChild()` with the weights from before the add of the removed child or else the
+equal split of the sum of all children over the others (section 29 of `docs/llm/log/2026-11-25_csv_child_shares.md`),
+so that the case reports are at 0 differences again.
 
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-#### 1. the context of a walk formula in the backend (step 9, part 1)
+#### 1. the calculation job of a walk result (step 9, part 1)
 
-A figure selects its number by the exact phrase group of the context and the operand, so check with a calculation
-job that the context of a walk formula is the phrases of the row, e.g. `LISN` and `first child portfolio`, and not
-the context of the calc-validation, which has more phrases (`docs/llm/log/2026-11-24_operand_groups.md`; needs a run
-of the developer).
+`result::update` calculates a stored result with its row and its stored source group as the limit of the selection
+(section 28 of `docs/llm/log/2026-11-25_csv_child_shares.md`), but the job that calls it does not run yet:
+- `job::exe_val_upd` calls `res_lst_depending()` and `result::update()` without the required message
+- `value_base::res_lst_depending` finds only the results whose source group is the group of the changed value, which
+  a walk result never has, e.g. a change of the unit value of LISP finds no result
+- `formula::save_calc_result` adds the name word of the formula to the result, which a stored check result of the
+  import has not, so a recalculated walk result is saved under another group instead of updating the stored one
+
+Then a write test that runs a value update job for the unit value of LISP and finds the updated deviations of LISP
+and LISN.
 
 #### 2. the number fields of the holdings (step 5 (6), step 9 part 5)
 
@@ -46,8 +69,54 @@ done, `docs/llm/log/2026-11-24_sum_over_results.md`).
 
 #### 3. the buttons (step 7 (13))
 
-The buttons "Download", "Import", "Import FX rates" and "Copy as zukunft.com JSON" have no function: each function is
+The buttons "Download", "Import", "Import FX" and "Copy as zukunft.com JSON" have no function: each function is
 a task of its own, and an import is a write that needs the usual permission and log rules.
+
+#### 4. the source option of a repeated input in the calculator editor
+
+A number of an added instance gets the source of the first instance only if the input item has the keyword
+`calculator source` (section 30 of `docs/llm/log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
+use case has it yet.
+
+#### 5. save FX rates without a reload and import FX rates
+
+Decisions of the developer (2026-11-29):
+- "Save FX rates" keeps its save, but without a reload of the page; "Download FX" gives the csv of the page
+  (done, section 31)
+- "Import FX" reads a csv file in the format of `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv`
+  (`unit,number`) on the page and sets the rate fields: a new currency gets a field, a missing one is removed and a
+  changed rate is changed; nothing is written until "Save FX rates"
+- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
+  the database does not know: the save form gets a new kind of var for a new word and triple
+
+Open before the code (the answer of the save: question 5 of this section):
+- the remove of a rate by the import uses the exclude of `gx` of the save form
+- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
+  adds one currency, removes another and changes the rate of a third compared to the export file
+
+#### 6. FX CSV
+
+The FX csv file e.g. src/test/resources/export/use_cases/portfolio_split_fx_rates.csv should contain additopnal the source currency, the pip (https://en.wikipedia.org/wiki/Percentage_in_point) as 1 or 100, the timestamp and the source of the fx rate. So instead of 
+
+unit,number
+DKK,0.1304
+EUR,0.98
+GBP,1.13
+JPY,0.006
+SEK,0.0875
+USD,0.9
+
+the file should be 
+
+from_ccy,to_ccy,pip,number,timestamp,source
+DKK,CHF,100,13.04,2026-11-30T00:00:00+01:00,zukunft.com test data
+EUR,CHF,1,0.98,2026-11-30T00:00:00+01:00,zukunft.com test data
+GBP,CHF,1,1.13,2026-11-30T00:00:00+01:00,zukunft.com test data
+JPY,CHF,100,0.6,2026-11-30T00:00:00+01:00,zukunft.com test data
+SEK,CHF,100,8.75,2026-11-30T00:00:00+01:00,zukunft.com test data
+USD,CHF,1,0.9,2026-11-30T00:00:00+01:00,zukunft.com test data
+
 
 ### Swiss NPP
 
@@ -143,30 +212,11 @@ and finally show the translated page if the url has something link =de
 
 ## csv import defined by phrases
 
-**Prompt:** replace `src/main/php/cfg/import/convert_portfolio_csv.php` by a general
-`src/main/php/cfg/import/convert_csv.php` whose parameters are all words, triples and values, so that a new csv
-format e.g. of another bank is a definition json and no code change (size L; the TODO of the developer "should be
-based on phrases without specific code" in `convert_portfolio_csv.php`; no re-pin, if the definition json is a test
-import file, else re-pin for its new words and triples). Three changes, each with its own log and a run before the
-next one:
-
-1. the keywords and the definition json (done, with its follow-up, the keyword `csv name` instead of the name prefix
-   rule, `docs/llm/log/2026-11-26_csv_format_phrases.md`): `csv_keywords.json` with the code ids in `triples::CSV_KEYWORDS`, the definition
-   json `src/test/resources/import/portfolio_csv/bank_position_csv.json` and the rules in `docs/json_structure.md`
-   *csv format*; decisions of the developer (2026-11-26): the keywords are a system file with code ids, the
-   definition is a test resource until change 3, a cell text is the description of a triple, and a written triple
-   gets its name only by `csv name`
-2. `convert_csv` (done, the run of 2026-11-27 has written both reports as planned, section 2 of
-   `docs/llm/log/2026-11-26_csv_format_phrases.md`): reads the decoded definition json and the name of the format
-   phrase; the reports `bank_positions_sample_diff.md` and `bank_positions_portfolio_split_diff.md` list its
-   differences to `convert_portfolio_csv`, which are the decisions of 2026-11-26: no walk, the bond fund as a bond
-3. `convert_portfolio_csv.php` and its tests removed, and the definition json a use case file at the end of the
-   setup, from which a db read test converts the sample csv by the export of the format phrase (done, waiting for
-   `test/reset_db.php` and `test/test_part.php`, section 3 of `docs/llm/log/2026-11-26_csv_format_phrases.md`); the
-   next run writes the fixtures `bank_positions_sample.json` and `bank_positions_portfolio_split.json` as the json of
-   `convert_csv` with the auto update. Still open: the message `import_csv_unknown_kind` names the asset class of
-   the bank csv, which a second format needs in general words, and a page or an api that converts an uploaded csv
-   (the "Import" button of step 7).
+A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
+(`docs/llm/log/2026-11-26_csv_format_phrases.md`). Still open:
+- the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
+  general words
+- a page or an api that converts an uploaded csv (the "Import" button of step 7)
 
 What the phrases cannot define, because it is a calculation and not a fact of the csv, each a task of its own by
 the decisions of 2026-11-26:

@@ -600,6 +600,9 @@ class triples
     const string CALCULATOR_SIGNED_CODE_ID = 'system_calculator_signed';
     const string CALCULATOR_NUMBER_NOTE = 'calculator number note';
     const string CALCULATOR_NUMBER_NOTE_CODE_ID = 'system_calculator_number_note';
+    // flag: an added instance of a repeated input gets the source of the first instance
+    const string CALCULATOR_SOURCE = 'calculator source';
+    const string CALCULATOR_SOURCE_CODE_ID = 'system_calculator_source';
     const string CALCULATOR_SECTION = 'calculator section';
     const string CALCULATOR_SECTION_CODE_ID = 'system_calculator_section';
     const string CALCULATOR_ROW_NUMBER = 'calculator row number';
@@ -721,6 +724,7 @@ class triples
         self::CALCULATOR_HIGHLIGHT => self::CALCULATOR_HIGHLIGHT_CODE_ID,
         self::CALCULATOR_SIGNED => self::CALCULATOR_SIGNED_CODE_ID,
         self::CALCULATOR_NUMBER_NOTE => self::CALCULATOR_NUMBER_NOTE_CODE_ID,
+        self::CALCULATOR_SOURCE => self::CALCULATOR_SOURCE_CODE_ID,
         self::CALCULATOR_WARNING => self::CALCULATOR_WARNING_CODE_ID,
     ];
     // the keywords of the calculator and of the input fields by their code id, which the data of a

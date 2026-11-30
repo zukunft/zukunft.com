@@ -45,6 +45,7 @@ include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase_data.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VIEW . 'view.php';
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\html\pdf_writer;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_calc;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
@@ -829,6 +831,13 @@ class phrase_data_ui_tests
         $test_name = '... but no other table has one';
         $box_count = substr_count($csv_html, '<' . html_base::TEXTAREA);
         $t->assert($test_name, $box_count, 1);
+        // the two copy buttons of the walk in one line on the right
+        $test_name = 'the copy buttons of the walk are in one line';
+        $copy_row = '<div class="' . styles::CALC_COPY_ACTIONS . '"><button';
+        $t->assert_text_contains($test_name, $csv_html, $copy_row);
+        // negative: no other table has copy buttons, so no other line of them
+        $test_name = '... which no other table has';
+        $t->assert($test_name, substr_count($csv_html, styles::CALC_COPY_ACTIONS), 1);
 
         $t->subheader($ts . 'calculator report');
         $msg = new user_message();

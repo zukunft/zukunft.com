@@ -32,6 +32,21 @@ window.fetch = function (url, options) {
     return pageFetch.apply(window, arguments);
 };
 
+/* the files that the page has given to download e.g. the csv of "Download FX", each with its name and text, which
+   the case keeps on the page */
+const CASE_DOWNLOADS = "downloads";
+const caseDownloads = [];
+const pageClick = HTMLAnchorElement.prototype.click;
+
+HTMLAnchorElement.prototype.click = function () {
+    const data = "data:text/csv;charset=utf-8,";
+    if (this.download && this.href.startsWith(data)) {
+        caseDownloads.push({name: this.download, text: decodeURIComponent(this.href.slice(data.length))});
+    } else {
+        pageClick.apply(this, arguments);
+    }
+};
+
 /* the texts of the dialogs that the case has answered with cancel, and the ids of the forms whose save the page has
    sent, which the case keeps on the page, so that no case writes to the database */
 const CASE_DIALOGS = "dialogs";
@@ -129,6 +144,7 @@ window.addEventListener("load", function () {
     const caseResult = {};
     caseResult[CASE_MISSING] = pressMissing.concat(typeMissing, submitMissing);
     caseResult[CASE_FETCHED] = caseFetched;
+    caseResult[CASE_DOWNLOADS] = caseDownloads;
     caseResult[CASE_DIALOGS] = caseDialogs;
     caseResult[CASE_SENT] = caseSent;
     caseResult[CASE_PAGE] = document.documentElement.outerHTML;

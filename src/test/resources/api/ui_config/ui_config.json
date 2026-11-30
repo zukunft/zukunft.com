@@ -30691,7 +30691,7 @@
                 "class": "triple"
             },
             {
-                "id": 5306,
+                "id": 5309,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
                 "from_id": 2652,
@@ -31043,7 +31043,7 @@
                 "class": "triple"
             },
             {
-                "id": 3901,
+                "id": 3902,
                 "name": "a is symbol for year (duration unit)",
                 "from_id": 1262,
                 "from_phrase": {
@@ -31067,9 +31067,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3858,
+                "to_id": -3859,
                 "to_phrase": {
-                    "id": 3858,
+                    "id": 3859,
                     "name": "year (duration unit)",
                     "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                     "type_id": 2,
@@ -31749,7 +31749,7 @@
                 "class": "word"
             },
             {
-                "id": 3858,
+                "id": 3859,
                 "name": "year (duration unit)",
                 "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                 "type_id": 2,
@@ -32446,7 +32446,7 @@
                 "class": "triple"
             },
             {
-                "id": 3808,
+                "id": 3809,
                 "name": "g\/kWh is symbol for gram per kWh",
                 "from_id": 2473,
                 "from_phrase": {
@@ -33385,7 +33385,7 @@
                 "class": "triple"
             },
             {
-                "id": 3860,
+                "id": 3861,
                 "name": "kg\/kWh is symbol for kg per kWh",
                 "from_id": 2474,
                 "from_phrase": {
@@ -33409,9 +33409,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3773,
+                "to_id": -3774,
                 "to_phrase": {
-                    "id": 3773,
+                    "id": 3774,
                     "name": "kg per kWh",
                     "description": "the unit of the production emission of a battery per kWh of storage capacity",
                     "type_id": 2,
@@ -33846,7 +33846,7 @@
                 "class": "word"
             },
             {
-                "id": 3773,
+                "id": 3774,
                 "name": "kg per kWh",
                 "description": "the unit of the production emission of a battery per kWh of storage capacity",
                 "type_id": 2,
@@ -34065,7 +34065,7 @@
                 "class": "triple"
             },
             {
-                "id": 3856,
+                "id": 3857,
                 "name": "kWh\/a is symbol for kilowatthours per year",
                 "from_id": 2471,
                 "from_phrase": {
@@ -34089,9 +34089,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3804,
+                "to_id": -3805,
                 "to_phrase": {
-                    "id": 3804,
+                    "id": 3805,
                     "name": "kilowatthours per year",
                     "description": "the unit of an annual electricity amount e.g. the household consumption",
                     "type_id": 2,
@@ -34102,7 +34102,7 @@
                 "class": "triple"
             },
             {
-                "id": 3857,
+                "id": 3858,
                 "name": "kWh\/kWp\u00b7a is symbol for kilowatthours per kilowatt peak and year",
                 "from_id": 2472,
                 "from_phrase": {
@@ -34126,9 +34126,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3805,
+                "to_id": -3806,
                 "to_phrase": {
-                    "id": 3805,
+                    "id": 3806,
                     "name": "kilowatthours per kilowatt peak and year",
                     "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
                     "type_id": 2,
@@ -34757,7 +34757,7 @@
                 "class": "word"
             },
             {
-                "id": 3804,
+                "id": 3805,
                 "name": "kilowatthours per year",
                 "description": "the unit of an annual electricity amount e.g. the household consumption",
                 "type_id": 2,
@@ -34770,7 +34770,7 @@
                 "class": "word"
             },
             {
-                "id": 3805,
+                "id": 3806,
                 "name": "kilowatthours per kilowatt peak and year",
                 "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
                 "type_id": 2,
@@ -36138,7 +36138,7 @@
                 "class": "triple"
             },
             {
-                "id": 3859,
+                "id": 3860,
                 "name": "share is symbol for share (ratio)",
                 "from_id": 401,
                 "from_phrase": {
@@ -36162,9 +36162,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3807,
+                "to_id": -3808,
                 "to_phrase": {
-                    "id": 3807,
+                    "id": 3808,
                     "name": "share (ratio)",
                     "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                     "type_id": 9,
@@ -36759,7 +36759,7 @@
                 "class": "word"
             },
             {
-                "id": 3807,
+                "id": 3808,
                 "name": "share (ratio)",
                 "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                 "type_id": 9,

@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1774 of 6575 public functions have at least 2 unit test calls; the 4591 functions below do not; the 210 functions of the last section are called nowhere
+1774 of 6577 public functions have at least 2 unit test calls; the 4593 functions below do not; the 210 functions of the last section are called nowhere
 
 ## 1826 functions of main backend have no test at all
 
@@ -3099,7 +3099,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1202 functions of main backend have incomplete tests
+## 1204 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -3316,8 +3316,9 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- sql_insert - 4 unit test calls shared by 9 classes
     \-- sql_update - 5 unit test calls shared by 8 classes
 \-- element_group
+    \-- best_of - 1 unit test calls
     \-- build_symbol - 1 unit test calls shared by 2 classes
-    \-- figures - 1 unit test calls shared by 2 classes
+    \-- figures - 2 unit test calls shared by 2 classes
 \-- element_list
     \-- del_sql_without_log - 1 unit test calls shared by 2 classes
     \-- diff - 4 unit test calls shared by 3 classes
@@ -3661,6 +3662,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- default_id - 1 unit test calls shared by 46 classes
     \-- load_dummy - 3 unit test calls shared by 37 classes
 \-- result
+    \-- calc_row - 1 unit test calls
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 28 unit test calls shared by 44 classes
     \-- del - 31 unit test calls shared by 22 classes
@@ -4649,7 +4651,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- link - 3 unit test calls shared by 2 classes
 \-- element_group
     \-- build_symbol - 1 unit test calls shared by 2 classes
-    \-- figures - 1 unit test calls shared by 2 classes
+    \-- figures - 2 unit test calls shared by 2 classes
 \-- figure
     \-- api_array - 21 unit test calls shared by 37 classes
     \-- display - 9 unit test calls shared by 24 classes

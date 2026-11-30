@@ -6,10 +6,11 @@ Change the generated page portfolio_split_calculator_js.html#add_child so that i
 
 - warning: Weights differ, so every child is rounded on its own deviation.
 
-## Different (60)
+## Different (61)
 
 - field: Target weight first child, value: the sample shows "35" and the generated page "23"
 - field: Target weight second child, value: the sample shows "35" and the generated page "23"
+- field: Target weight third child, hint: the sample shows "" and the generated page "Added on this page only until the save."
 - field: Target weight third child, value: the sample shows "30" and the generated page "23"
 - field: Target weight parent, value: the sample shows "0 %" and the generated page "31 %"
 - row: Target / Target weight, cells: the sample shows "0.0 % | 35.0 % | 35.0 % | 30.0 % | 100.0 %" and the generated page "31.0 % | 23.0 % | 23.0 % | 23.0 % | 100.0 %"
@@ -69,8 +70,6 @@ Change the generated page portfolio_split_calculator_js.html#add_child so that i
 - row: # / 41, cells: the sample shows "cash SEK Cash SEK | 1'000'000.00 SEK | 0.0009 | 4'597'568.960 | 333'333.33 | 333'333.33 | 300'000.00 | 33'333.34 | -373'120.62" and the generated page "cash SEK Cash SEK | 1'000'000.00 SEK | 0.0009 | 229'999.997 | 230'000.00 | 230'000.00 | 230'000.00 | 310'000.00 | 0.00"
 - row: # / 42, cells: the sample shows "cash JPY Cash JPY | 30'000'000.00 JPY | 0.0001 | 72'686'769.599 | 10'000'000.00 | 10'000'000.00 | 9'000'000.00 | 1'000'000.00 | -376'120.62" and the generated page "cash JPY Cash JPY | 30'000'000.00 JPY | 0.0001 | 6'899'999.952 | 6'899'999.95 | 6'899'999.95 | 6'899'999.95 | 9'300'000.15 | 0.00"
 
-## Only in the generated page (1)
-
-- button: Save FX rates
+## Only in the generated page (0)
 
 ## Different order (0)
