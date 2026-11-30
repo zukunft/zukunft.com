@@ -15,6 +15,58 @@ const CASE_PAGE = "page";
 /* the key of a case with the buttons that the case presses before it types the numbers, e.g. "Add child", because a
    pressed button can add a field that the numbers fill */
 const CASE_PRESS = "press";
+/* the key of a case with the buttons that the case presses after it has typed, e.g. "Save" after the case name */
+const CASE_SUBMIT = "submit";
+/* the bodies of the posts of the page e.g. the updatePut message of a new case, which the case keeps from the api */
+const CASE_FETCHED = "fetched";
+const caseFetched = [];
+const pageFetch = window.fetch;
+
+/* a post never gets an answer, so that no case writes to the database and the page stays as it is */
+window.fetch = function (url, options) {
+    if (options !== undefined && options.method === "POST") {
+        caseFetched.push(JSON.parse(options.body));
+        return new Promise(function () {
+        });
+    }
+    return pageFetch.apply(window, arguments);
+};
+
+/* the files that the page has given to download e.g. the csv of "Download FX", each with its name and text, which
+   the case keeps on the page */
+const CASE_DOWNLOADS = "downloads";
+const caseDownloads = [];
+const pageClick = HTMLAnchorElement.prototype.click;
+
+HTMLAnchorElement.prototype.click = function () {
+    const data = "data:text/csv;charset=utf-8,";
+    if (this.download && this.href.startsWith(data)) {
+        caseDownloads.push({name: this.download, text: decodeURIComponent(this.href.slice(data.length))});
+    } else {
+        pageClick.apply(this, arguments);
+    }
+};
+
+/* the texts of the dialogs that the case has answered with cancel, and the ids of the forms whose save the page has
+   sent, which the case keeps on the page, so that no case writes to the database */
+const CASE_DIALOGS = "dialogs";
+const CASE_SENT = "sent";
+const caseDialogs = [];
+const caseSent = [];
+
+window.confirm = function (text) {
+    caseDialogs.push(text);
+    return false;
+};
+
+/* after the listeners of the page, so only a save that the page has not stopped counts as sent */
+window.addEventListener("submit", function (event) {
+    if (!event.defaultPrevented) {
+        // the attribute, because the property id of a form is its hidden input named id
+        caseSent.push(event.target.getAttribute("id"));
+    }
+    event.preventDefault();
+});
 
 /* the button of the page with the text, the title or the aria label e.g. "Remove the second child" */
 function buttonOf(label) {
@@ -80,14 +132,21 @@ window.addEventListener("load", function () {
     const pressMissing = (values[CASE_PRESS] || []).filter(function (label) {
         return !press(label);
     });
-    const missing = pressMissing.concat(Object.keys(values).filter(function (label) {
-        return label !== CASE_PRESS;
+    const typeMissing = Object.keys(values).filter(function (label) {
+        return label !== CASE_PRESS && label !== CASE_SUBMIT;
     }).filter(function (label) {
         const field = fieldOf(label);
         return field === null || !typeNumber(field, values[label]);
-    }));
+    });
+    const submitMissing = (values[CASE_SUBMIT] || []).filter(function (label) {
+        return !press(label);
+    });
     const caseResult = {};
-    caseResult[CASE_MISSING] = missing;
+    caseResult[CASE_MISSING] = pressMissing.concat(typeMissing, submitMissing);
+    caseResult[CASE_FETCHED] = caseFetched;
+    caseResult[CASE_DOWNLOADS] = caseDownloads;
+    caseResult[CASE_DIALOGS] = caseDialogs;
+    caseResult[CASE_SENT] = caseSent;
     caseResult[CASE_PAGE] = document.documentElement.outerHTML;
     const caseElement = document.createElement("pre");
     caseElement.textContent = JSON.stringify(caseResult);

@@ -1194,6 +1194,35 @@ textarea.inp {
     white-space: nowrap;
 }
 
+/* the copy buttons of a table in one line on the right with a small gap (style_html.css) */
+.use-case .copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.use-case .copy-actions .btn {
+    margin-left: 0;
+}
+
+.use-case .copy-actions details[open] {
+    flex-basis: 100%;
+}
+
+.use-case .copy-actions details[open] summary {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+}
+
+/* the number columns of the result table have the same width e.g. each beneficiary and the total (style_html.css) */
+.use-case table.result th.n {
+    width: 18%;
+}
+
 .use-case tr.sec td {
     background: var(--pv-sec);
     font-weight: 600;

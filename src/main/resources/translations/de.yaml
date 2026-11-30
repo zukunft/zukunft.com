@@ -640,7 +640,7 @@ messages:
   calculator_added_not_saved: "Nur auf dieser Seite hinzugefügt, bis zum Speichern."
   calculator_added_no_number: "Keine Zahl, weil der erste Eintrag oben keine hat."
   calculator_removed_not_saved: "Nur auf dieser Seite entfernt, bis zum Speichern:"
-  calculator_moved_not_saved: "Nur auf dieser Seite verschoben: das Speichern ändert die Zahl der Datenbank noch nicht."
+  calculator_unsaved_lost: "Trotzdem speichern? Dieses Speichern lädt die Seite neu und verwirft die Änderungen, die das andere Speichern noch nicht gespeichert hat:"
   calculator_check_value: "Wert"
   calculator_check_expected: "Erwartet"
   calculator_check_calculated: "Berechnet"

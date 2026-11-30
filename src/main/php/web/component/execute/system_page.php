@@ -223,6 +223,11 @@ class system_page extends component
     const string CALC_PAGE_FORMAT = 'format';
     const string CALC_PAGE_FORM = 'form';
     const string CALC_PAGE_SAVE = 'save';
+    // the form of the assumption fields and its save button, if the assumptions have their own save (calculator_assumption_form)
+    const string CALC_PAGE_ASSUMPTION_FORM = 'assumption_form';
+    const string CALC_PAGE_ASSUMPTION_SAVE = 'assumption_save';
+    // behind the id of the save form of the inputs for the own form of the assumptions
+    const string CALC_ASSUMPTION_FORM_SUFFIX = '_assumptions';
     const string CALC_PAGE_REPORT = 'report';
     const string CALC_PAGE_TEXTS = 'texts';
     const string CALC_PAGE_KEYWORDS = 'keywords';
@@ -251,6 +256,7 @@ class system_page extends component
         'highlight' => triples::CALCULATOR_HIGHLIGHT,
         'signed' => triples::CALCULATOR_SIGNED,
         'number_note' => triples::CALCULATOR_NUMBER_NOTE,
+        'source' => triples::CALCULATOR_SOURCE,
         'warning' => triples::CALCULATOR_WARNING,
         'colour' => triples::CALCULATOR_COLOUR,
         'file_import' => triples::CALCULATOR_FILE_IMPORT,
@@ -323,7 +329,7 @@ class system_page extends component
         msg_id::CALCULATOR_ADDED_NOT_SAVED,
         msg_id::CALCULATOR_ADDED_NO_NUMBER,
         msg_id::CALCULATOR_REMOVED_NOT_SAVED,
-        msg_id::CALCULATOR_MOVED_NOT_SAVED,
+        msg_id::CALCULATOR_UNSAVED_LOST,
         msg_id::CALCULATOR_CHECK_VALUE,
         msg_id::CALCULATOR_CHECK_EXPECTED,
         msg_id::CALCULATOR_CHECK_CALCULATED,
@@ -1648,7 +1654,7 @@ class system_page extends component
         $result = '';
         if (($dbo instanceof word or $dbo instanceof triple) and $dbo->name() != '') {
             $html = new html_base();
-            $calc = new calculator($dbo->phrase(), $cfg?->phr_lst ?? new phrase_list());
+            $calc = new calculator($dbo->phrase(), $cfg?->phr_lst ?? new phrase_list(), $cfg?->val_lst);
             // escape the user settable texts, because the title is shown as raw html;
             // a h4, because the use case style of style_html.css formats the h4 of the header
             $result = $html->block(html_base::H4, $html->esc($calc->title()));
@@ -1690,7 +1696,7 @@ class system_page extends component
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
             $html = new html_base();
             $list = new ui_list();
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $inputs = $calc->items(triples::CALCULATOR_INPUT);
             $assumptions = $calc->items(triples::CALCULATOR_ASSUMPTION);
             if ($inputs != [] or $assumptions != []) {
@@ -1703,9 +1709,11 @@ class system_page extends component
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_INPUT), $this->calculator_button_save($form_name, $msk_key, $dbo)),
                     styles::INPUTS);
                 $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions);
-                $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $form_name, $url_arr, true)
-                    . $list->assumption_fields($dbo, $msg, $cfg, $form_name, $url_arr, $listed)
-                    . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION));
+                $asm_form = $this->calculator_assumption_form($calc, $form_name);
+                $asm_save = $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo);
+                $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $asm_form, $url_arr, true)
+                    . $list->assumption_fields($dbo, $msg, $cfg, $asm_form, $url_arr, $listed)
+                    . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION), $asm_save);
                 if ($fields != '') {
                     $summary = $calc->own_label($calc->group(triples::CALCULATOR_ASSUMPTION))
                         ?: $mtr->txt(msg_id::CALCULATOR_ASSUMPTIONS);
@@ -1724,12 +1732,14 @@ class system_page extends component
      * @param string $form_name the id of the form that the fields of the page join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @param string $label the text of the button e.g. "Save FX rates", '' for the translated "Save"
      * @return string the html code of the save form or an empty string if the component is shown on no page
      */
     private function calculator_button_save(
         string                                                $form_name,
         string|int                                            $msk_key,
-        db_object|type_object|combine_named|sandbox_list|null $dbo
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        string                                                $label = ''
     ): string
     {
         global $mtr;
@@ -1740,10 +1750,52 @@ class system_page extends component
             $page_vars = $html->form_hidden(url_var::MASK, (string)$msk_key);
             $page_vars .= $html->form_hidden(url_var::ID, (string)$this->process_catch_phrase_id($dbo));
             $page_vars .= $html->form_hidden(url_var::ACTION, url_var::ACTION_SAVE);
+            $text = $label == '' ? $mtr->txt(msg_id::CALCULATOR_SAVE) : $label;
             // not button_bs, whose bootstrap column would cut the button to a twelfth of the form
-            $button = $html->button($html->esc($mtr->txt(msg_id::CALCULATOR_SAVE)), html_base::INPUT_SUBMIT,
-                styles::CALC_BUTTON_SAVE, url_var::POST_SUBMIT);
+            $button = $html->button($html->esc($text), html_base::INPUT_SUBMIT, styles::CALC_BUTTON_SAVE, url_var::POST_SUBMIT);
             $result = $html->form_post($form_name, $page_vars . $button);
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator|null $calc the calculator reader of the page, null e.g. for the preview of the editor
+     * @param string $form_name the id of the save form of the inputs, '' for a page without a save e.g. the pdf
+     * @return string the id of the form that the assumption fields join: a form of their own if the assumptions have
+     *                their own save button e.g. "Save FX rates", so that the save of the inputs does not send them,
+     *                else the form of the inputs
+     */
+    private function calculator_assumption_form(?calculator $calc, string $form_name): string
+    {
+        $result = $form_name;
+        $grp = $calc?->group(triples::CALCULATOR_ASSUMPTION);
+        if ($form_name != '' and $grp != null and $calc->has_flag($grp, triples::CALCULATOR_SAVE)) {
+            $result = $form_name . self::CALC_ASSUMPTION_FORM_SUFFIX;
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator|null $calc the calculator reader of the page, null e.g. for the preview of the editor
+     * @param string $form_name the id of the save form of the inputs
+     * @param string $asm_form the id of the form of the assumption fields (calculator_assumption_form)
+     * @param string|int $msk_key the code id or the id of the view that the save shows again
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @return string the html code of the own save form of the assumptions with the label of their save keyword e.g.
+     *                "Save FX rates", '' if they join the form of the inputs
+     */
+    private function calculator_assumption_save(
+        ?calculator                                           $calc,
+        string                                                $form_name,
+        string                                                $asm_form,
+        string|int                                            $msk_key,
+        db_object|type_object|combine_named|sandbox_list|null $dbo
+    ): string
+    {
+        $result = '';
+        if ($calc != null and $asm_form != $form_name) {
+            $label = $calc->button_label($calc->group(triples::CALCULATOR_ASSUMPTION), triples::CALCULATOR_SAVE);
+            $result = $this->calculator_button_save($asm_form, $msk_key, $dbo, $label);
         }
         return $result;
     }
@@ -1781,7 +1833,7 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_TEXTS_ID, $this->calculator_editor_texts())
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
                 // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
-                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, '', '', $msg))
+                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, null, '', '', $msg))
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT)
                 . $html->script_src(files::FORMULA_EDITOR_SCRIPT)
                 . $html->script_src(files::CALCULATOR_EDITOR_SCRIPT);
@@ -2013,7 +2065,7 @@ class system_page extends component
         $result = '';
         $calc = null;
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
         }
         // a phrase without calculator triples loads no result, because it shows none
         if ($calc?->is_calculator()) {
@@ -2115,10 +2167,12 @@ class system_page extends component
         $result = '';
         if ($this->is_javascript_calculator($dbo, $msg, $cfg)) {
             $html = new html_base();
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
+            $settings = $this->calculator_page_settings($dbo, $calc, $form_name, $msk_key, $msg);
             // the host is the use case page itself, so that it has the width of the page of the server
             $result = $html->div('', view_styles::USE_CASE, self::CALC_PAGE_HOST_ID)
                 . $this->calculator_page_data($cfg, $msg)
-                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, $form_name, $msk_key, $msg))
+                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $settings)
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT);
         }
         return $result;
@@ -2139,7 +2193,7 @@ class system_page extends component
     {
         $result = false;
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $result = ($calc->is_calculator() and $this->calculator_uses_javascript($msg));
         }
         return $result;
@@ -2147,20 +2201,31 @@ class system_page extends component
 
     /**
      * @param word|triple $dbo the phrase of the page
+     * @param calculator|null $calc the calculator reader of the page, null for the preview of the editor, which saves nothing
      * @param string $form_name the id of the save form that the fields of the page join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param user_message $msg to report a problem of the unit lookup
-     * @return array the number format of the user, the id and the html of the save form, the
-     *               translated texts of the page by their message id, the names of the keywords,
-     *               the verbs and the phrase types and the unit conversions of the system formulas
+     * @return array the number format of the user, the id and the html of the save form and of the
+     *               own save form of the assumptions, the translated texts of the page by their
+     *               message id, the names of the keywords, the verbs and the phrase types and the
+     *               unit conversions of the system formulas
      */
-    private function calculator_page_settings(word|triple $dbo, string $form_name, string|int $msk_key, user_message $msg): array
+    private function calculator_page_settings(
+        word|triple  $dbo,
+        ?calculator  $calc,
+        string       $form_name,
+        string|int   $msk_key,
+        user_message $msg
+    ): array
     {
         global $ui_sys;
+        $asm_form = $this->calculator_assumption_form($calc, $form_name);
         return [
             self::CALC_PAGE_FORMAT => new ui_list()->calculator_number_format(),
             self::CALC_PAGE_FORM => $form_name,
             self::CALC_PAGE_SAVE => $this->calculator_button_save($form_name, $msk_key, $dbo),
+            self::CALC_PAGE_ASSUMPTION_FORM => $asm_form,
+            self::CALC_PAGE_ASSUMPTION_SAVE => $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo),
             self::CALC_PAGE_REPORT => new ui_list()->calculator_report_url($dbo->phrase()->id()),
             self::CALC_PAGE_TEXTS => $this->message_texts(self::CALC_PAGE_TEXT_IDS),
             self::CALC_PAGE_KEYWORDS => self::CALC_PAGE_KEYWORD_NAMES,

@@ -605,9 +605,11 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_pv_lifetime_balance_cases($this);
             // the portfolio split pages without and with javascript next to the hand made
             // portfolio_split_calculator_sample.html, their differences and the input cases standard, high and low
-            //$msk_tests->run_portfolio_split_calculator($this);
+            // the javascript page with the high round in its settings, which the cases below read
+            $msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
-            //$msk_tests->run_portfolio_split_calculator_cases($this);
+            // the weights of the children after "Add child" (number format > high round)
+            $msk_tests->run_portfolio_split_calculator_cases($this);
             // the Swiss NPP vote pages, their differences to the sample, the editor preview compared with the page
             // and the sensitivity table of the pdf; the calculator editor of the PV lifetime balance as its regression
             //$msk_tests->run_npp_ch_vote($this);
@@ -712,7 +714,8 @@ class a_selected_test extends all_unit_tests
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
             new use_case_ui_tests()->run($this);
-            //new phrase_data_ui_tests()->run($this);
+            // the box with an input per unit e.g. per exchange rate of the portfolio split page
+            new phrase_data_ui_tests()->run($this);
             //new language_ui_tests()->run($this);
             //new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);

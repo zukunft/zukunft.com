@@ -350,10 +350,13 @@
     \-- update_depending - section for function update_depending not yet defined that it should be display in /result/re
             sult.php
     \-- update - section for function update not yet defined that it should be display in /result/result.php
+    \-- calc_row - section for function calc_row not yet defined that it should be the context of a recalculation of thi
+            s result: its phrases without those that the formula adds to a result, in /result/result.php
     \-- save_if_updated - section for function save_if_updated is expected to be save in /result/result.php
     \-- save - section for function save is expected to be save in /result/result.php
-    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be save a copy of th
-            is result as the result without time, which is shown if the user asks e.g. for the in /result/result.php
+    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be the context of a 
+            recalculation of this result: its phrases without those that the formula adds to a result,
+             in /result/result.php
     \-- del - section for function del is expected to be del in /result/result.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_multi
 \-- user
@@ -1882,6 +1885,7 @@
             roup.php
     \-- set_join - section for function set_join is expected to be set and get in /element/element_group.php
     \-- figures - section for function figures not yet defined that it should be display in /element/element_group.php
+    \-- best_of - section for function best_of not yet defined that it should be display in /element/element_group.php
     \-- reads_prior_row - section for function reads_prior_row not yet defined that it should be display in /element/ele
             ment_group.php
     \-- ids - section for function ids not yet defined that it should be debug in /element/element_group.php
@@ -6079,6 +6083,8 @@
     \-- figures
         \-- element_group - get a list of figures related to the formula element group and a context defined by a list o
                 f words
+    \-- best_of
+        \-- element_group - @param array $numbers the values and then the results e.g. the rounded counts of GBP cash
     \-- reads_prior_row
         \-- element_group - @return bool true if the group is an operand with prior next to another phrase e.g. "cumulat
                 ive deviation","prior",
@@ -6807,6 +6813,8 @@
             /execute/calculator.php
     \-- options - section for function options not yet defined that it should be texts and flags in /component/execute/c
             alculator.php
+    \-- options_are_kinds - section for function options_are_kinds not yet defined that it should be texts and flags in 
+            /component/execute/calculator.php
     \-- warnings - section for function warnings not yet defined that it should be texts and flags in /component/execute
             /calculator.php
     \-- columns - section for function columns not yet defined that it should be texts and flags in /component/execute/c
@@ -7287,6 +7295,7 @@
             hp
     \-- calculation_detail_tables - section for function calculation_detail_tables missing in /component/execute/ui_list
             .php
+    \-- calculator_csv_line - section for function calculator_csv_line missing in /component/execute/ui_list.php
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
     \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
@@ -7536,14 +7545,14 @@
             /frontend.php
     \-- calculator_new_links - section for function calculator_new_links not yet defined that it should be execute in /f
             rontend.php
-    \-- calculator_removed_links - section for function calculator_removed_links not yet defined that it should be execu
-            te in /frontend.php
     \-- calculator_saved_new_text - section for function calculator_saved_new_text not yet defined that it should be exe
             cute in /frontend.php
     \-- calculator_added_text - section for function calculator_added_text not yet defined that it should be execute in 
             /frontend.php
     \-- calculator_removed_text - section for function calculator_removed_text not yet defined that it should be execute
              in /frontend.php
+    \-- calculator_excluded_values - section for function calculator_excluded_values not yet defined that it should be e
+            xecute in /frontend.php
     \-- url_to_back_url - section for function url_to_back_url not yet defined that it should be execute in /frontend.ph
             p
     \-- url_with_selected_phrase - section for function url_with_selected_phrase not yet defined that it should be execu
@@ -7587,6 +7596,7 @@
     \-- percent_decimals - section for function percent_decimals not yet defined that it should be interface in /helper/
             config.php
     \-- digits - section for function digits not yet defined that it should be interface in /helper/config.php
+    \-- high_round - section for function high_round not yet defined that it should be interface in /helper/config.php
     \-- dec_point - section for function dec_point not yet defined that it should be interface in /helper/config.php
     \-- thousand_sep - section for function thousand_sep not yet defined that it should be interface in /helper/config.p
             hp
@@ -8047,6 +8057,8 @@
     \-- button_bs - section for function button_bs not yet defined that it should be internal in /html/html_base.php
     \-- list_item - section for function list_item not yet defined that it should be internal in /html/html_base.php
     \-- details - section for function details not yet defined that it should be internal in /html/html_base.php
+    \-- text_area_read_only - section for function text_area_read_only not yet defined that it should be internal in /ht
+            ml/html_base.php
     \-- definition - section for function definition not yet defined that it should be internal in /html/html_base.php
     \-- mark - section for function mark not yet defined that it should be internal in /html/html_base.php
     \-- search_input - section for function search_input not yet defined that it should be internal in /html/html_base.p
@@ -10286,9 +10298,11 @@
         \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- calculation_detail_tables
         \-- ui_list - the detail tables of a calculation result: per table its label as the heading, the table
+    \-- calculator_csv_line
+        \-- ui_list - @param array $cells the texts of the cells of a csv line
     \-- calculator_buttons
-        \-- ui_list - the buttons of a list or a detail table at their place: the report is a link to the pdf,
-                 which also
+        \-- ui_list - the buttons of a list or a detail table at their place: the report is a link to the pdf and the co
+                py as csv a
     \-- calculator_case_field
         \-- ui_list - the field of the name of a case of the page of the server, which only shows the name, because
     \-- calculator_report_url
@@ -10654,6 +10668,8 @@
                 able
     \-- options
         \-- calculator - the options of a phrase selector (rule 6): the "has a" triples of the field phrase in their
+    \-- options_are_kinds
+        \-- calculator - @param phrase $phr the field phrase of a selector e.g. replacement mix
     \-- warnings
         \-- calculator - @return array per warning of the page its phrase e.g. target share excess and its text,
                  sorted by the text
@@ -10710,6 +10726,8 @@
         \-- html_base - html list item entry
     \-- details
         \-- html_base - a part that the user can open and close without javascript, e.g. a node of a tree
+    \-- text_area_read_only
+        \-- html_base - a text that the user can select and copy but not change, e.g. a table as csv
     \-- definition
         \-- html_base - one row of a description list, e.g. a setting and its value
     \-- mark
@@ -11101,10 +11119,15 @@
                  the
     \-- digits
         \-- config - the full precision tier has no number of digits, because it shows all decimals
+    \-- high_round
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- dec_point
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- thousand_sep
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- date_time_format
         \-- config - @return string with the date format as requested by the user
 \-- classifications
@@ -11250,9 +11273,6 @@
     \-- calculator_new_links
         \-- frontend - the is a triples of the instances that the add button of a repeated input has added: each added i
                 nstance sends
-    \-- calculator_removed_links
-        \-- frontend - the is a triples of the instances of the database that the remove button has taken from the page:
-                 each sends the
     \-- calculator_saved_new_text
         \-- frontend - the confirmation of one added number as html,
                  because the number links to the default view of the new value
@@ -11260,7 +11280,10 @@
         \-- frontend - the confirmation of an instance that the add button has added and whose number the save has not a
                 dded, e.g.
     \-- calculator_removed_text
-        \-- frontend - the confirmation of an instance of the database whose is a triple the save has deleted
+        \-- frontend - the confirmation of an instance of the database whose numbers of the page the save has excluded
+    \-- calculator_excluded_values
+        \-- frontend - the numbers of the page of the instances of the database that the remove button has taken from th
+                e page, which
     \-- url_to_back_url
         \-- frontend - the previous page of a url built from its '9'-prefixed back targets, ready to be used directly as
     \-- url_with_selected_phrase

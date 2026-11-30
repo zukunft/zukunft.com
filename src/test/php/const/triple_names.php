@@ -274,7 +274,7 @@ class triple_names
     // a populism solution with only a few results, so that the load of its context values is fast
     const string ONE_CLICK_HIDE_POPULISM = 'one-click hide (populism solution)';
     const int ONE_CLICK_HIDE_POPULISM_ID = 1635;
-    const int POPULISM_SOLUTION_ID = 1647;
+    const int POPULISM_SOLUTION_ID = 1648;
     const string SYSTEM_COLUMN_MAIN = 'main column (system)';
     const int SYSTEM_COLUMN_MAIN_ID = 271;
     // the config.yaml switch of the javascript of the calculator pages
@@ -294,23 +294,23 @@ class triple_names
     // db setup imports last, so the ids follow the highest triple id of the seed data in the
     // order of the import levels; check them in the triple list.csv
     const string SYSTEM_CHART_TYPE_MAYOR = shared_triples::SYSTEM_CHART_TYPE_MAYOR;
-    const int SYSTEM_CHART_TYPE_MAYOR_ID = 3542;
+    const int SYSTEM_CHART_TYPE_MAYOR_ID = 3543;
     const string GAIN_AND_LOSS = 'potential gain and potential loss';
-    const int GAIN_AND_LOSS_ID = 3543;
+    const int GAIN_AND_LOSS_ID = 3544;
     const string LEVERAGE_OF_GAIN_AND_LOSS = 'leverage plot of potential gain and potential loss';
-    const int LEVERAGE_OF_GAIN_AND_LOSS_ID = 3544;
+    const int LEVERAGE_OF_GAIN_AND_LOSS_ID = 3545;
     const string CHART_LEVERAGE_OF_GAIN_AND_LOSS = 'chart leverage plot of potential gain and potential loss';
-    const int CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID = 3545;
+    const int CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID = 3546;
     // the field types and properties of process_catch_fields.json, appended like the chart
     // triples above, so they move with them; check them in the triple list.csv
     const string FIELD_NUMBER_WITH_LIMITS = shared_triples::FIELD_NUMBER_WITH_LIMITS;
-    const int FIELD_NUMBER_WITH_LIMITS_ID = 3676;
+    const int FIELD_NUMBER_WITH_LIMITS_ID = 3677;
     const string FIELD_PHRASE_SELECTOR_TYPE = shared_triples::FIELD_PHRASE_SELECTOR_TYPE;
-    const int FIELD_PHRASE_SELECTOR_TYPE_ID = 3678;
+    const int FIELD_PHRASE_SELECTOR_TYPE_ID = 3679;
     const string FIELD_LIMIT_DOWN = shared_triples::FIELD_LIMIT_DOWN;
-    const int FIELD_LIMIT_DOWN_ID = 3662;
+    const int FIELD_LIMIT_DOWN_ID = 3663;
     const string FIELD_STEP = shared_triples::FIELD_STEP;
-    const int FIELD_STEP_ID = 3663;
+    const int FIELD_STEP_ID = 3664;
     // the fields of the input field test (unit_ui/use_case_ui_tests.php), which exist in no
     // database, so their ids are fixed like SYSTEM_TEST_ADD_ID
     const string FIELD_INHABITANTS = 'field inhabitants';
@@ -444,7 +444,7 @@ class triple_names
     const string SCATTER_PLOT = 'scatter plot';
     const int SCATTER_PLOT_ID = 193;
     const string LEVERAGE_PLOT = 'leverage plot';
-    const int LEVERAGE_PLOT_ID = 3541;
+    const int LEVERAGE_PLOT_ID = 3542;
     const string NUMERIC_DESCENDING = 'numeric descending';
     const int NUMERIC_DESCENDING_ID = 195;
     const string RANGE_BARS_OF_LOSS = 'range bars of potential loss';
@@ -535,30 +535,30 @@ class triple_names
     const int COLUMN_LOSS_OF_REASON_EXPLAINS_REASON_ID = 366;
     // the reasons of global warming of problem_global_warming_reasons.json, whose table page lists them
     const string GLOBAL_WARMING_REASON = 'global warming reason';
-    const int GLOBAL_WARMING_REASON_ID = 1373;
+    const int GLOBAL_WARMING_REASON_ID = 1374;
     const string HEAT_MORTALITY = 'heat mortality';
-    const int HEAT_MORTALITY_ID = 1245;
+    const int HEAT_MORTALITY_ID = 1246;
     const string HEAT_MORTALITY_REASON = 'heat mortality (reason)';
-    const int HEAT_MORTALITY_REASON_ID = 1375;
+    const int HEAT_MORTALITY_REASON_ID = 1376;
     const string CLIMATE_GAS_EMISSIONS_GLOBAL_WARMING_REASON = 'climate gas emissions (global warming reason)';
-    const int CLIMATE_GAS_EMISSIONS_GLOBAL_WARMING_REASON_ID = 1397;
+    const int CLIMATE_GAS_EMISSIONS_GLOBAL_WARMING_REASON_ID = 1398;
     const string HEAT_MORTALITY_GLOBAL_WARMING_REASON = 'heat mortality (global warming reason)';
-    const int HEAT_MORTALITY_GLOBAL_WARMING_REASON_ID = 1399;
+    const int HEAT_MORTALITY_GLOBAL_WARMING_REASON_ID = 1400;
     // the solutions of global warming of problem_global_warming_reasons.json, whose table page lists them
     const string CLIMATE_ADAPTATION = 'climate adaptation';
-    const int CLIMATE_ADAPTATION_ID = 1377;
+    const int CLIMATE_ADAPTATION_ID = 1378;
     const string CLIMATE_ADAPTATION_SOLUTION = 'climate adaptation (solution)';
-    const int CLIMATE_ADAPTATION_SOLUTION_ID = 1408;
+    const int CLIMATE_ADAPTATION_SOLUTION_ID = 1409;
     const string GLOBAL_WARMING_SOLUTION = 'global warming solution';
-    const int GLOBAL_WARMING_SOLUTION_ID = 1378;
+    const int GLOBAL_WARMING_SOLUTION_ID = 1379;
     // a result that the potential gain of a global warming solution is calculated from
     const string AVOIDED_EMISSION = 'avoided emission';
     // the unit of the social cost of carbon, which the potential gain names as an operand of its own
     const string EUR_PER_TONNE = 'EUR per tonne';
     const string REDUCE_EMISSIONS_GLOBAL_WARMING_SOLUTION = 'reduce climate gas emissions (global warming solution)';
-    const int REDUCE_EMISSIONS_GLOBAL_WARMING_SOLUTION_ID = 1409;
+    const int REDUCE_EMISSIONS_GLOBAL_WARMING_SOLUTION_ID = 1410;
     const string CLIMATE_ADAPTATION_GLOBAL_WARMING_SOLUTION = 'climate adaptation (global warming solution)';
-    const int CLIMATE_ADAPTATION_GLOBAL_WARMING_SOLUTION_ID = 1411;
+    const int CLIMATE_ADAPTATION_GLOBAL_WARMING_SOLUTION_ID = 1412;
     const string COLUMN_POTENTIAL_LOSS_EXPLAINS_PROBLEM = 'column potential loss is explaining column for column problem (high prio)';
     const int COLUMN_POTENTIAL_LOSS_EXPLAINS_PROBLEM_ID = 355;
     const string COLUMN_POTENTIAL_GAIN_EXPLAINS_SOLUTION = 'column potential gain is explaining column for column solution (high prio)';
@@ -627,6 +627,13 @@ class triple_names
     // the results of the rows of the split walk that the next row reads with prior and the count of a child per row
     const string CUMULATIVE_DEVIATION = 'cumulative deviation';
     const string SPLIT_COUNT = 'split count';
+    // the operands of the walk whose numbers have other phrases than the row, and the rounded count of a child, which
+    // the walk count of a child reads next to the rounded count of all children
+    const string TARGET_SHARE = 'target share';
+    const string HOLDING_VALUE = 'holding value';
+    const string ROUNDED_COUNT = 'rounded count';
+    // a cash row of the split walk, whose rounded count of a child is half of the one of all children
+    const string GBP_CASH = 'GBP cash';
     // an input of the use case cbam_calculator.json that two results of its chain depend on
     const string CBAM_CERTIFICATE_PRICE = 'CBAM certificate price';
     // an input of the use case ahv_vat_vote.json that the extra VAT revenue and its chain depend on
@@ -700,7 +707,7 @@ class triple_names
     const int PERCENT_SYMBOL_ID = 135;
     // the share of the happy time points of the start page problem files, one number type per value
     const string PERCENT_HTP = 'percent htp';
-    const int PERCENT_HTP_ID = 1250;
+    const int PERCENT_HTP_ID = 1251;
     const string CHF_SYMBOL = "CHF is symbol for Swiss franc";
     const int CHF_SYMBOL_ID = 542;
     // the currency names are built in currencies.json from the genus word and the issuing
@@ -733,9 +740,9 @@ class triple_names
     const int EURO_SIGN_SYMBOL_ID = 482;
     // the percent typed share unit of use_cases/pv_lifetime_balance.json and its symbol "share"
     const string SHARE_RATIO = 'share (ratio)';
-    const int SHARE_RATIO_ID = 3805;
+    const int SHARE_RATIO_ID = 3808;
     const string SHARE_SYMBOL = 'share is symbol for share (ratio)';
-    const int SHARE_SYMBOL_ID = 3857;
+    const int SHARE_SYMBOL_ID = 3860;
     const string EURO_SIGN_ALIAS = "€ is alias of Euro";
     const int EURO_SIGN_ALIAS_ID = 492;
     const string IN_EUR = "in EUR";

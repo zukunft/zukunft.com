@@ -70,6 +70,8 @@ class triples
     const string FUTURE_PERCENT = 'future percent';
     // the start page lists the children of this triple, so the frontend needs its name
     const string GLOBAL_PROBLEM = 'global problem';
+    // config key: the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const string HIGH_ROUND = 'high round';
     const string INCREASE_LIST = 'increase list';
     const string IP_USER = 'ip user';
     const string LINK_LIST = 'link list';
@@ -598,6 +600,9 @@ class triples
     const string CALCULATOR_SIGNED_CODE_ID = 'system_calculator_signed';
     const string CALCULATOR_NUMBER_NOTE = 'calculator number note';
     const string CALCULATOR_NUMBER_NOTE_CODE_ID = 'system_calculator_number_note';
+    // flag: an added instance of a repeated input gets the source of the first instance
+    const string CALCULATOR_SOURCE = 'calculator source';
+    const string CALCULATOR_SOURCE_CODE_ID = 'system_calculator_source';
     const string CALCULATOR_SECTION = 'calculator section';
     const string CALCULATOR_SECTION_CODE_ID = 'system_calculator_section';
     const string CALCULATOR_ROW_NUMBER = 'calculator row number';
@@ -624,6 +629,9 @@ class triples
     const string CALCULATOR_REPORT_CODE_ID = 'system_calculator_printable_report';
     const string CALCULATOR_COPY = 'calculator copy';
     const string CALCULATOR_COPY_CODE_ID = 'system_calculator_copy';
+    // the own save button of a list, whose fields join a form of their own e.g. "Save FX rates"
+    const string CALCULATOR_SAVE = 'calculator save';
+    const string CALCULATOR_SAVE_CODE_ID = 'system_calculator_save';
     const string CALCULATOR_CASE = 'calculator case';
     const string CALCULATOR_CASE_CODE_ID = 'system_calculator_case';
     // a selector option that walks the "is alternative follower of" order e.g. the bank report order of the holdings
@@ -635,6 +643,7 @@ class triples
         self::CALCULATOR_DOWNLOAD => self::CALCULATOR_DOWNLOAD_CODE_ID,
         self::CALCULATOR_REPORT => self::CALCULATOR_REPORT_CODE_ID,
         self::CALCULATOR_COPY => self::CALCULATOR_COPY_CODE_ID,
+        self::CALCULATOR_SAVE => self::CALCULATOR_SAVE_CODE_ID,
     ];
     const string CALCULATOR_NOTE = 'calculator note';
     const string CALCULATOR_NOTE_CODE_ID = 'system_calculator_note';
@@ -715,6 +724,7 @@ class triples
         self::CALCULATOR_HIGHLIGHT => self::CALCULATOR_HIGHLIGHT_CODE_ID,
         self::CALCULATOR_SIGNED => self::CALCULATOR_SIGNED_CODE_ID,
         self::CALCULATOR_NUMBER_NOTE => self::CALCULATOR_NUMBER_NOTE_CODE_ID,
+        self::CALCULATOR_SOURCE => self::CALCULATOR_SOURCE_CODE_ID,
         self::CALCULATOR_WARNING => self::CALCULATOR_WARNING_CODE_ID,
     ];
     // the keywords of the calculator and of the input fields by their code id, which the data of a

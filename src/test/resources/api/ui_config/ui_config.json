@@ -30506,11 +30506,11 @@
                 "class": "triple"
             },
             {
-                "id": 3046,
+                "id": 3047,
                 "name": "9 780674 000780 is symbol for A Theory of Justice, revised edition",
-                "from_id": 2116,
+                "from_id": 2118,
                 "from_phrase": {
-                    "id": 2116,
+                    "id": 2118,
                     "name": "9 780674 000780",
                     "description": null,
                     "type_id": 1,
@@ -30530,9 +30530,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3042,
+                "to_id": -3043,
                 "to_phrase": {
-                    "id": 3042,
+                    "id": 3043,
                     "name": "A Theory of Justice, revised edition",
                     "description": "the revised edition of 1999 of the book by John Rawls, first published by the Belknap Press of Harvard University Press in 1971",
                     "type_id": null,
@@ -30543,11 +30543,11 @@
                 "class": "triple"
             },
             {
-                "id": 3045,
+                "id": 3046,
                 "name": "978-0-674-00078-0 is symbol for A Theory of Justice, revised edition",
-                "from_id": 2115,
+                "from_id": 2117,
                 "from_phrase": {
-                    "id": 2115,
+                    "id": 2117,
                     "name": "978-0-674-00078-0",
                     "description": null,
                     "type_id": 1,
@@ -30567,9 +30567,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3042,
+                "to_id": -3043,
                 "to_phrase": {
-                    "id": 3042,
+                    "id": 3043,
                     "name": "A Theory of Justice, revised edition",
                     "description": "the revised edition of 1999 of the book by John Rawls, first published by the Belknap Press of Harvard University Press in 1971",
                     "type_id": null,
@@ -30580,11 +30580,11 @@
                 "class": "triple"
             },
             {
-                "id": 3035,
+                "id": 3036,
                 "name": "978-0-679-73373-7 is symbol for The Myth of Sisyphus",
-                "from_id": 2113,
+                "from_id": 2115,
                 "from_phrase": {
-                    "id": 2113,
+                    "id": 2115,
                     "name": "978-0-679-73373-7",
                     "description": null,
                     "type_id": 1,
@@ -30604,9 +30604,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2119,
+                "to_id": 2121,
                 "to_phrase": {
-                    "id": 2119,
+                    "id": 2121,
                     "name": "The Myth of Sisyphus",
                     "description": "the essay by Albert Camus, first published in French in 1942, here in its English translation",
                     "type_id": 1,
@@ -30617,11 +30617,11 @@
                 "class": "triple"
             },
             {
-                "id": 3037,
+                "id": 3038,
                 "name": "978-0-8021-3098-3 is symbol for Rhinoceros and Other Plays",
-                "from_id": 2114,
+                "from_id": 2116,
                 "from_phrase": {
-                    "id": 2114,
+                    "id": 2116,
                     "name": "978-0-8021-3098-3",
                     "description": null,
                     "type_id": 1,
@@ -30641,9 +30641,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2120,
+                "to_id": 2122,
                 "to_phrase": {
-                    "id": 2120,
+                    "id": 2122,
                     "name": "Rhinoceros and Other Plays",
                     "description": "the book of Grove Press with the play Rhinoceros by Eug\u00e8ne Ionesco in the English translation of Derek Prouse",
                     "type_id": 1,
@@ -30691,12 +30691,12 @@
                 "class": "triple"
             },
             {
-                "id": 5290,
+                "id": 5309,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
-                "from_id": 2650,
+                "from_id": 2652,
                 "from_phrase": {
-                    "id": 2650,
+                    "id": 2652,
                     "name": "ABBN",
                     "description": "the SIX ticker of the share of ABB Ltd",
                     "type_id": 1,
@@ -30898,44 +30898,44 @@
                 "class": "triple"
             },
             {
-                "id": 2116,
+                "id": 2118,
                 "name": "9 780674 000780",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3042,
+                "id": 3043,
                 "name": "A Theory of Justice, revised edition",
                 "description": "the revised edition of 1999 of the book by John Rawls, first published by the Belknap Press of Harvard University Press in 1971",
                 "class": "triple"
             },
             {
-                "id": 2115,
+                "id": 2117,
                 "name": "978-0-674-00078-0",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2113,
+                "id": 2115,
                 "name": "978-0-679-73373-7",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2119,
+                "id": 2121,
                 "name": "The Myth of Sisyphus",
                 "description": "the essay by Albert Camus, first published in French in 1942, here in its English translation",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2114,
+                "id": 2116,
                 "name": "978-0-8021-3098-3",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2120,
+                "id": 2122,
                 "name": "Rhinoceros and Other Plays",
                 "description": "the book of Grove Press with the play Rhinoceros by Eug\u00e8ne Ionesco in the English translation of Derek Prouse",
                 "type_id": 1,
@@ -30955,7 +30955,7 @@
                 "class": "triple"
             },
             {
-                "id": 2650,
+                "id": 2652,
                 "name": "ABBN",
                 "description": "the SIX ticker of the share of ABB Ltd",
                 "type_id": 1,
@@ -31043,11 +31043,11 @@
                 "class": "triple"
             },
             {
-                "id": 3899,
+                "id": 3902,
                 "name": "a is symbol for year (duration unit)",
-                "from_id": 1260,
+                "from_id": 1262,
                 "from_phrase": {
-                    "id": 1260,
+                    "id": 1262,
                     "name": "a",
                     "description": null,
                     "type_id": 1,
@@ -31067,9 +31067,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3856,
+                "to_id": -3859,
                 "to_phrase": {
-                    "id": 3856,
+                    "id": 3859,
                     "name": "year (duration unit)",
                     "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                     "type_id": 2,
@@ -31530,11 +31530,11 @@
                 "class": "triple"
             },
             {
-                "id": 3047,
+                "id": 3048,
                 "name": "CH0038863350 is symbol for Nestl\u00e9 registered share",
-                "from_id": 2118,
+                "from_id": 2120,
                 "from_phrase": {
-                    "id": 2118,
+                    "id": 2120,
                     "name": "CH0038863350",
                     "description": null,
                     "type_id": 1,
@@ -31554,9 +31554,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3043,
+                "to_id": -3044,
                 "to_phrase": {
-                    "id": 3043,
+                    "id": 3044,
                     "name": "Nestl\u00e9 registered share",
                     "description": "the registered share of Nestl\u00e9 S.A.",
                     "type_id": null,
@@ -31743,13 +31743,13 @@
                 "class": "triple"
             },
             {
-                "id": 1260,
+                "id": 1262,
                 "name": "a",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3856,
+                "id": 3859,
                 "name": "year (duration unit)",
                 "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                 "type_id": 2,
@@ -31896,13 +31896,13 @@
                 "class": "word"
             },
             {
-                "id": 2118,
+                "id": 2120,
                 "name": "CH0038863350",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3043,
+                "id": 3044,
                 "name": "Nestl\u00e9 registered share",
                 "description": "the registered share of Nestl\u00e9 S.A.",
                 "class": "triple"
@@ -32105,11 +32105,11 @@
                 "class": "triple"
             },
             {
-                "id": 3044,
+                "id": 3045,
                 "name": "DE0007100000 is symbol for Mercedes-Benz Group share",
-                "from_id": 2117,
+                "from_id": 2119,
                 "from_phrase": {
-                    "id": 2117,
+                    "id": 2119,
                     "name": "DE0007100000",
                     "description": null,
                     "type_id": 1,
@@ -32129,9 +32129,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3032,
+                "to_id": -3033,
                 "to_phrase": {
-                    "id": 3032,
+                    "id": 3033,
                     "name": "Mercedes-Benz Group share",
                     "description": "the registered share of Mercedes-Benz Group AG",
                     "type_id": null,
@@ -32370,7 +32370,7 @@
                 "class": "triple"
             },
             {
-                "id": 1025,
+                "id": 1026,
                 "name": "GDP is symbol for gross domestic product",
                 "from_id": 375,
                 "from_phrase": {
@@ -32394,9 +32394,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -1010,
+                "to_id": -1011,
                 "to_phrase": {
-                    "id": 1010,
+                    "id": 1011,
                     "name": "gross domestic product",
                     "description": "total market value of goods and services produced",
                     "type_id": null,
@@ -32446,11 +32446,11 @@
                 "class": "triple"
             },
             {
-                "id": 3806,
+                "id": 3809,
                 "name": "g\/kWh is symbol for gram per kWh",
-                "from_id": 2471,
+                "from_id": 2473,
                 "from_phrase": {
-                    "id": 2471,
+                    "id": 2473,
                     "name": "g\/kWh",
                     "description": null,
                     "type_id": 1,
@@ -32756,13 +32756,13 @@
                 "class": "triple"
             },
             {
-                "id": 2117,
+                "id": 2119,
                 "name": "DE0007100000",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3032,
+                "id": 3033,
                 "name": "Mercedes-Benz Group share",
                 "description": "the registered share of Mercedes-Benz Group AG",
                 "class": "triple"
@@ -32847,7 +32847,7 @@
                 "class": "word"
             },
             {
-                "id": 1010,
+                "id": 1011,
                 "name": "gross domestic product",
                 "description": "total market value of goods and services produced",
                 "class": "triple"
@@ -32869,7 +32869,7 @@
                 "class": "word"
             },
             {
-                "id": 2471,
+                "id": 2473,
                 "name": "g\/kWh",
                 "type_id": 1,
                 "class": "word"
@@ -33385,11 +33385,11 @@
                 "class": "triple"
             },
             {
-                "id": 3858,
+                "id": 3861,
                 "name": "kg\/kWh is symbol for kg per kWh",
-                "from_id": 2472,
+                "from_id": 2474,
                 "from_phrase": {
-                    "id": 2472,
+                    "id": 2474,
                     "name": "kg\/kWh",
                     "description": null,
                     "type_id": 1,
@@ -33409,9 +33409,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3771,
+                "to_id": -3774,
                 "to_phrase": {
-                    "id": 3771,
+                    "id": 3774,
                     "name": "kg per kWh",
                     "description": "the unit of the production emission of a battery per kWh of storage capacity",
                     "type_id": 2,
@@ -33840,13 +33840,13 @@
                 "class": "word"
             },
             {
-                "id": 2472,
+                "id": 2474,
                 "name": "kg\/kWh",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3771,
+                "id": 3774,
                 "name": "kg per kWh",
                 "description": "the unit of the production emission of a battery per kWh of storage capacity",
                 "type_id": 2,
@@ -34065,11 +34065,11 @@
                 "class": "triple"
             },
             {
-                "id": 3854,
+                "id": 3857,
                 "name": "kWh\/a is symbol for kilowatthours per year",
-                "from_id": 2469,
+                "from_id": 2471,
                 "from_phrase": {
-                    "id": 2469,
+                    "id": 2471,
                     "name": "kWh\/a",
                     "description": null,
                     "type_id": 1,
@@ -34089,9 +34089,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3802,
+                "to_id": -3805,
                 "to_phrase": {
-                    "id": 3802,
+                    "id": 3805,
                     "name": "kilowatthours per year",
                     "description": "the unit of an annual electricity amount e.g. the household consumption",
                     "type_id": 2,
@@ -34102,11 +34102,11 @@
                 "class": "triple"
             },
             {
-                "id": 3855,
+                "id": 3858,
                 "name": "kWh\/kWp\u00b7a is symbol for kilowatthours per kilowatt peak and year",
-                "from_id": 2470,
+                "from_id": 2472,
                 "from_phrase": {
-                    "id": 2470,
+                    "id": 2472,
                     "name": "kWh\/kWp\u00b7a",
                     "description": null,
                     "type_id": 1,
@@ -34126,9 +34126,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3803,
+                "to_id": -3806,
                 "to_phrase": {
-                    "id": 3803,
+                    "id": 3806,
                     "name": "kilowatthours per kilowatt peak and year",
                     "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
                     "type_id": 2,
@@ -34751,26 +34751,26 @@
                 "class": "word"
             },
             {
-                "id": 2469,
+                "id": 2471,
                 "name": "kWh\/a",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3802,
+                "id": 3805,
                 "name": "kilowatthours per year",
                 "description": "the unit of an annual electricity amount e.g. the household consumption",
                 "type_id": 2,
                 "class": "triple"
             },
             {
-                "id": 2470,
+                "id": 2472,
                 "name": "kWh\/kWp\u00b7a",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3803,
+                "id": 3806,
                 "name": "kilowatthours per kilowatt peak and year",
                 "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
                 "type_id": 2,
@@ -36138,7 +36138,7 @@
                 "class": "triple"
             },
             {
-                "id": 3857,
+                "id": 3860,
                 "name": "share is symbol for share (ratio)",
                 "from_id": 401,
                 "from_phrase": {
@@ -36162,9 +36162,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3805,
+                "to_id": -3808,
                 "to_phrase": {
-                    "id": 3805,
+                    "id": 3808,
                     "name": "share (ratio)",
                     "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                     "type_id": 9,
@@ -36759,7 +36759,7 @@
                 "class": "word"
             },
             {
-                "id": 3805,
+                "id": 3808,
                 "name": "share (ratio)",
                 "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                 "type_id": 9,
@@ -37421,7 +37421,7 @@
                 "class": "triple"
             },
             {
-                "id": 1108,
+                "id": 1109,
                 "name": "global warming is alias of climate change",
                 "from_id": -198,
                 "from_phrase": {
@@ -37445,9 +37445,9 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": -1102,
+                "to_id": -1103,
                 "to_phrase": {
-                    "id": 1102,
+                    "id": 1103,
                     "name": "climate change",
                     "description": "the long-term shifts in temperatures and weather patterns, caused since the 1800s mainly by the burning of fossil fuels.",
                     "type_id": null,
@@ -37907,7 +37907,7 @@
                 "class": "triple"
             },
             {
-                "id": 1102,
+                "id": 1103,
                 "name": "climate change",
                 "description": "the long-term shifts in temperatures and weather patterns, caused since the 1800s mainly by the burning of fossil fuels.",
                 "class": "triple"
@@ -38244,7 +38244,7 @@
                 "class": "word"
             },
             {
-                "id": 2131,
+                "id": 2133,
                 "name": "kWp",
                 "description": "kilowatt peak, the nominal power of photovoltaic panels under the standard test conditions of 1000 W per m2 at 25 degree Celsius",
                 "type_id": 2,
@@ -38843,7 +38843,7 @@
                 "description": "the conversion of an initial effort in billion USD into person years, calibrated on the carbon border tariff, whose effort in person years is the initial effort of the solution public CBAM calculation in problem_global_warming.json and whose effort in billion USD is the middle of its range in this file",
                 "type_id": 1,
                 "user_text": "\"person year per billion USD\",\"factor\" = \"initial effort\",\"person year\" \/ ( ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) \/ 2 )",
-                "ref_text": "{t1307},{w234}={t237},{t239}\/(({t237},{w1323}+{t237},{w1320})\/2)",
+                "ref_text": "{t1308},{w234}={t237},{t239}\/(({t237},{w1325}+{t237},{w1322})\/2)",
                 "latex": "\\text{person year per billion USD},\\text{factor} = \\text{initial effort},\\text{person year} \/ ( ( \\text{initial effort},\\text{minimum} + \\text{initial effort},\\text{maximum} ) \/ 2 )"
             }
         ]

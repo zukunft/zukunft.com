@@ -226,6 +226,10 @@ class html_base
     const string SMALL = 'small';
     const string SCOPE = 'scope';
     const string DETAILS = 'details';
+    const string TEXTAREA = 'textarea';
+    // the text lines that a text area shows without scrolling
+    const int TEXTAREA_ROWS = 8;
+    const string ROWS = 'rows';
     // only for the calculator pages if config.yaml allows javascript for them (docs/llm/frontend.md)
     const string SCRIPT = 'script';
     const string JSON_TYPE = 'application/json';
@@ -287,6 +291,8 @@ class html_base
     const string CLASS_LOGO_SECTION = 'logo-section';
     // the links to the pinned views below the search field of the start page
     const string CLASS_PINNED_SECTION = 'pinned-section';
+    // the descriptions of the pinned views below their links
+    const string CLASS_PINNED_DESCRIPTIONS = 'pinned-descriptions';
     const string CLASS_CONTAINER = 'container';
     // the css-only tab box classes (see tab_box and the matching :target rules in style_html.css)
     const string CLASS_TABS = 'css-tabs';
@@ -358,18 +364,28 @@ class html_base
      * (see docs/llm/frontend.md)
      *
      * @param string $page the html code of the start page e.g. of index.html
-     * @param array $pin_lst the pinned views by url name, each with the url, name and tooltip of config.yaml
+     * @param array $pin_lst the pinned views by url name, each with the url, name, tooltip and description of config.yaml
      * @param user_message|Message $msg to report a configured font or colour that css could misread
-     * @return string the start page with the style and the links or the unchanged part if its markers are missing
+     * @return string the start page with the style, the links and below them the descriptions or the unchanged part if
+     *                its markers are missing
      */
     function start_page(string $page, array $pin_lst, user_message|Message $msg): string
     {
         $links = '';
+        $texts = '';
         foreach ($pin_lst as $pin) {
             $links .= $this->ref($pin[words::URL] ?? '', $pin[words::NAME] ?? '',
                 $pin[words::TOOLTIP] ?? '', with_user: false);
+            // e.g. "Global problems: this is a priority list ..."; a pinned view without a description has no paragraph
+            $text = $pin[words::DESCRIPTION] ?? '';
+            if ($text != '') {
+                $texts .= $this->p($this->esc(($pin[words::NAME] ?? '') . ': ' . $text));
+            }
         }
         $pinned = $this->div($links, self::CLASS_PINNED_SECTION);
+        if ($texts != '') {
+            $pinned .= $this->div($texts, self::CLASS_PINNED_DESCRIPTIONS);
+        }
         $result = $this->static_page($page, $msg);
         return $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
     }
@@ -4180,9 +4196,17 @@ class html_base
      * @param string $style the css class of the part
      * @param string $id the html id e.g. the anchor of a tree node
      * @param string $title the mouseover text of the summary line
+     * @param string $summary_style the css class of the summary line e.g. the button style of a box to copy
      * @return string the html code of the details element
      */
-    function details(string $summary, string $body, string $style = '', string $id = '', string $title = ''): string
+    function details(
+        string $summary,
+        string $body,
+        string $style = '',
+        string $id = '',
+        string $title = '',
+        string $summary_style = ''
+    ): string
     {
         $attr = '';
         if ($style != '') {
@@ -4191,9 +4215,31 @@ class html_base
         if ($id != '') {
             $attr .= ' ' . self::ID . '="' . htmlspecialchars($id, ENT_QUOTES) . '"';
         }
+        $summary_attr = $this->title_attr($title);
+        if ($summary_style != '') {
+            $summary_attr .= ' ' . self::CLASS_HTML . '="' . $summary_style . '"';
+        }
         $result = '<' . self::DETAILS . $attr . '>';
-        $result .= '<' . self::SUMMARY . $this->title_attr($title) . '>' . $summary . '</' . self::SUMMARY . '>';
+        $result .= '<' . self::SUMMARY . $summary_attr . '>' . $summary . '</' . self::SUMMARY . '>';
         return $result . $body . '</' . self::DETAILS . '>';
+    }
+
+    /**
+     * a text that the user can select and copy but not change, e.g. a table as csv
+     *
+     * @param string $txt the raw text, which is escaped here
+     * @param string $label the accessible name of the text area e.g. "Copy as CSV"
+     * @param string $style the css class of the text area e.g. w-100 for the full width
+     * @return string the html code of the text area
+     */
+    function text_area_read_only(string $txt, string $label, string $style = ''): string
+    {
+        $attr = ' ' . self::READONLY . ' ' . self::ROWS . '="' . self::TEXTAREA_ROWS . '"';
+        $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
+        if ($style != '') {
+            $attr .= ' ' . self::CLASS_HTML . '="' . $style . '"';
+        }
+        return '<' . self::TEXTAREA . $attr . '>' . $this->esc($txt) . '</' . self::TEXTAREA . '>';
     }
 
     /**

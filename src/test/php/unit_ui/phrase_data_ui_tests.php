@@ -45,6 +45,7 @@ include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase_data.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VIEW . 'view.php';
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\html\pdf_writer;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_calc;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
@@ -145,6 +147,39 @@ class phrase_data_ui_tests
     const string LIMIT_ITEM_ID = 'system_test_limit_of_the_item';
     // the form of the fields of the test of the field limits
     const string LIMIT_FORM = 'calculator';
+    // two units of the exchange rates of the portfolio split page, each the generated name of its triple
+    const string RATE_UNIT_EUR = 'CHF per EUR';
+    const string RATE_UNIT_SEK = 'CHF per SEK';
+    // the label of an input of the box of the rates, the label of the former field per rate, the currency that the
+    // portfolio split page uses and a currency whose cash has one number, as the use case names them
+    const string RATE_CURRENCY_EUR = 'EUR';
+    const string RATE_FIELD_LABEL = '>Exchange rate';
+    const string PORTFOLIO_CURRENCY = 'CHF';
+    const string RATE_CURRENCY_JPY = 'JPY';
+    // the EUR rate as its input shows it, the label of the own save of the assumptions and its two triples, as the use
+    // case names them
+    const string RATE_EUR_SHOWN = '0.98';
+    const string SAVE_FX_LABEL = 'Save FX rates';
+    const array ASSUMPTIONS_SAVE_TRIPLES = ['portfolio split assumptions save', 'portfolio split assumptions save label'];
+    // the hidden label var of the weight of the first child and of a rate, which joins the form of its field
+    const string FIRST_CHILD_NAME_VAR = 'value="Target weight first child" form="';
+    // the hidden label var of the weight of the second child, which the page has only with its target share
+    const string SECOND_CHILD_NAME_VAR = 'value="Target weight second child" form="';
+    // the value phrase of the children, whose number with the page phrase makes a child one of the page
+    const string TARGET_SHARE = 'target share';
+    const string RATE_NAME_VAR = 'value="Exchange rate" form="';
+    // the line of the EUR rate of the box of the exchange rates in the definition pdf of the calculator editor
+    const string REPORT_RATE_LINE = 'EUR 0.98 CHF per EUR';
+    // the id of the scaled exchange rate that the test of the fields per unit adds to the seed
+    const string RATE_MIO_ID = 'system_test_scaled_exchange_rate';
+    // the cells of a csv line and the line, plain and with the chars that a cell is quoted for
+    const array CSV_PLAIN_CELLS = ['LISP', '10', '117000'];
+    const string CSV_PLAIN_LINE = 'LISP;10;117000';
+    const array CSV_QUOTED_CELLS = ['Lindt; Sprüngli', 'the "PS"', "two\nlines"];
+    const string CSV_QUOTED_LINE = "\"Lindt; Sprüngli\";\"the \"\"PS\"\"\";\"two\nlines\"";
+    // the head line of the csv of the splitting walk and the start of its first row, as the snapshot of the page shows them
+    const string CSV_WALK_HEAD = '#;Position;Original;Lot value CHF;Target first;First;Second;Parent;Cum. dev. first CHF';
+    const string CSV_WALK_FIRST_ROW = '1;LISP;10;117000;';
     // a kind of stock of bank_position_csv.json that no holding of the portfolio split page is, so a class without numbers
     const string CLASS_WITHOUT_NUMBERS = 'alternative investment';
     // the format of a page of a pdf with the content that follows it and the number of pages
@@ -556,6 +591,11 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string(self::PV_PAGE_TITLE));
         $test_name = '... the number of an input field with its unit';
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string(self::PV_FIELD_NUMBER));
+        // the box of the rates as a line per rate, because the pdf shows the numbers and no input
+        $test_name = '... each rate of the box of the exchange rates';
+        $ps_json = json_decode(file_get_contents(test_files::PHRASE_DATA_PORTFOLIO_SPLIT), true);
+        $ps_pdf = new calculator_definition_report()->pdf($ps_json, new DateTime(self::PDF_TIME), $msg);
+        $t->assert_text_contains($test_name, $ps_pdf, $this->pdf_string(self::REPORT_RATE_LINE));
         $test_name = '... the sources numbered like the references of the page';
         $source_start = calculator_report::NUMBER_START . '1' . calculator_report::NUMBER_END . self::PV_SOURCE_START;
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string_start($source_start));
@@ -675,6 +715,82 @@ class phrase_data_ui_tests
         $test_name = '... so the field has not the limit of the phrase';
         $t->assert_text_not_contains($test_name, $item_html, 'min="0.6"');
 
+        // the exchange rates rank the same and differ only by their unit, so each gets an input in the box of the rates
+        $t->subheader($ts . 'a box per unit');
+        $unit_msg = new user_message();
+        $test_name = 'the exchange rate has an input per rate';
+        $unit_html = $this->assumption_fields($seed, $unit_msg);
+        $eur_id = $this->value_id_by_words($seed, [triple_names::EXCHANGE_RATE, self::RATE_UNIT_EUR]);
+        $eur_label = '<label for="' . url_var::NUMERIC_VALUE . $eur_id . '">' . self::RATE_CURRENCY_EUR . '</label>';
+        $t->assert_text_contains($test_name, $unit_html, $eur_label);
+        $test_name = '... also of the rate that is not the first';
+        $t->assert_text_contains($test_name, $unit_html, self::RATE_UNIT_SEK);
+        $test_name = '... keyed by the value, because the field phrase is the same';
+        $t->assert_text_contains($test_name, $unit_html, 'name="' . url_var::NUMERIC_VALUE . $eur_id . '"');
+        // negative: the box replaces the fields, so the label of the item is not repeated per rate
+        $test_name = '... in one box without a field per rate';
+        $t->assert_text_not_contains($test_name, $unit_html, self::RATE_FIELD_LABEL);
+        // negative: without results no rate is an operand, so a value with a scaling ranks the same as the rates
+        $test_name = 'values that differ by another phrase than the unit keep one field';
+        $mio_seed = $seed;
+        $mio_seed[json_fields::RESULTS] = [];
+        $mio_seed[json_fields::VALUES][] = [json_fields::ID => self::RATE_MIO_ID, json_fields::NUMBER => 0.5,
+            json_fields::WORDS => [triple_names::EXCHANGE_RATE, word_names::MIO]];
+        $mio_html = $this->assumption_fields($mio_seed, $unit_msg);
+        $t->assert_text_not_contains($test_name, $mio_html, self::RATE_UNIT_SEK);
+
+        // the currency of the portfolio is a selector of the currencies, which only select their phrase
+        $t->subheader($ts . 'portfolio currency');
+        $test_name = 'the portfolio currency is a selector with the currency of the page selected';
+        $t->assert_text_contains($test_name, $unit_html, ' selected >' . self::PORTFOLIO_CURRENCY . '</option>');
+        // negative: an option of a has a list takes no own number e.g. not the cash in JPY
+        $test_name = '... and an option without the number of its cash';
+        $t->assert_text_contains($test_name, $unit_html, ' >' . self::RATE_CURRENCY_JPY . '</option>');
+
+        // the assumptions with their own save keyword join a form of their own, so that only their button saves them
+        $t->subheader($ts . 'own save of the assumptions');
+        $save_msg = new user_message();
+        $test_name = 'the exchange rates join the form of the assumptions';
+        $save_html = $this->calculator_input_html($seed, $save_msg);
+        $asm_form = self::LIMIT_FORM . system_page::CALC_ASSUMPTION_FORM_SUFFIX;
+        $eur_input = 'id="' . url_var::NUMERIC_VALUE . $eur_id . '" value="' . self::RATE_EUR_SHOWN . '" form="';
+        $t->assert_text_contains($test_name, $save_html, $eur_input . $asm_form . '"');
+        $test_name = '... which is the form of their own save button';
+        $t->assert_text_contains($test_name, $save_html, ' id="' . $asm_form . '">');
+        $test_name = '... with the label of the keyword';
+        $t->assert_text_contains($test_name, $save_html, self::SAVE_FX_LABEL);
+        // negative: the inputs e.g. the weights of the children stay in the form of the main save
+        $test_name = '... but the inputs stay in the form of the inputs';
+        $t->assert_text_contains($test_name, $save_html, self::FIRST_CHILD_NAME_VAR . self::LIMIT_FORM . '"');
+        $test_name = '... which sends no rate';
+        $t->assert_text_not_contains($test_name, $save_html, self::RATE_NAME_VAR . self::LIMIT_FORM . '"');
+        // negative: assumptions without the keyword e.g. of the other pages join the form of the inputs
+        $test_name = 'without the save keyword the rates join the form of the inputs';
+        $no_save_seed = $seed;
+        $no_save_seed[json_fields::TRIPLES] = array_values(array_filter($seed[json_fields::TRIPLES] ?? [],
+            fn(array $trp) => !in_array($trp[json_fields::NAME] ?? '', self::ASSUMPTIONS_SAVE_TRIPLES)));
+        $no_save_html = $this->calculator_input_html($no_save_seed, $save_msg);
+        $t->assert_text_contains($test_name, $no_save_html, $eur_input . self::LIMIT_FORM . '"');
+        $test_name = '... and have no save button of their own';
+        $t->assert_text_not_contains($test_name, $no_save_html, self::SAVE_FX_LABEL);
+
+        // the instances of a repeated input are the phrases with a number of the page, so that a case has its own
+        // children: without the target share of the second child the page has no field of it (calculator::is_instance)
+        $t->subheader($ts . 'instances by the numbers of the page');
+        $ins_msg = new user_message();
+        $no_second_seed = $seed;
+        $no_second_seed[json_fields::VALUES] = array_values(array_filter($seed[json_fields::VALUES] ?? [],
+            fn(array $val) => !(in_array(triple_names::PORTFOLIO_SECOND_CHILD, $val[json_fields::WORDS] ?? [])
+                and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? []))));
+        $no_second_html = $this->calculator_input_html($no_second_seed, $ins_msg);
+        $test_name = 'a child without a number of the page has no field';
+        $t->assert_text_not_contains($test_name, $no_second_html, self::SECOND_CHILD_NAME_VAR);
+        $test_name = '... but the first child has one';
+        $t->assert_text_contains($test_name, $no_second_html, self::FIRST_CHILD_NAME_VAR);
+        // negative: with its target share the second child has a field
+        $test_name = 'a child with a number of the page has a field';
+        $t->assert_text_contains($test_name, $save_html, self::SECOND_CHILD_NAME_VAR);
+
         // a leaf of the is a tree without any number of the page is a class that nothing is yet, e.g. alternative
         // investment, which bank_position_csv.json declares as a kind of stock, and so no row of a table
         $t->subheader($ts . 'table rows with numbers');
@@ -698,6 +814,30 @@ class phrase_data_ui_tests
         $t->assert_contains_not($test_name, $row_names, self::CLASS_WITHOUT_NUMBERS);
         $test_name = '... which keeps the holdings with their numbers';
         $t->assert_contains($test_name, $row_names, word_names::LISP);
+
+        // the walk as csv for a spreadsheet: the cells as the page shows them, the numbers without format
+        $t->subheader($ts . 'copy as csv');
+        $test_name = 'a csv line has the cells separated by a semicolon';
+        $t->assert($test_name, new ui_list()->calculator_csv_line(self::CSV_PLAIN_CELLS), self::CSV_PLAIN_LINE);
+        // negative: a cell with the separator, a quote or a line break is quoted, so that it stays one cell
+        $test_name = '... and a cell with a separator or a quote in quotes';
+        $t->assert($test_name, new ui_list()->calculator_csv_line(self::CSV_QUOTED_CELLS), self::CSV_QUOTED_LINE);
+        $test_name = 'the walk has a box with its csv';
+        $csv_html = new ui_list()->calculation_detail_tables($row_calc, $row_trp, $full_lst, $row_msg, true);
+        $t->assert_text_contains($test_name, $csv_html, self::CSV_WALK_HEAD);
+        $test_name = '... with the numbers without format';
+        $t->assert_text_contains($test_name, $csv_html, self::CSV_WALK_FIRST_ROW);
+        // negative: e.g. the holdings have no triple to calculator copy
+        $test_name = '... but no other table has one';
+        $box_count = substr_count($csv_html, '<' . html_base::TEXTAREA);
+        $t->assert($test_name, $box_count, 1);
+        // the two copy buttons of the walk in one line on the right
+        $test_name = 'the copy buttons of the walk are in one line';
+        $copy_row = '<div class="' . styles::CALC_COPY_ACTIONS . '"><button';
+        $t->assert_text_contains($test_name, $csv_html, $copy_row);
+        // negative: no other table has copy buttons, so no other line of them
+        $test_name = '... which no other table has';
+        $t->assert($test_name, substr_count($csv_html, styles::CALC_COPY_ACTIONS), 1);
 
         $t->subheader($ts . 'calculator report');
         $msg = new user_message();
@@ -752,12 +892,23 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $report, $this->pdf_string('0.9000'));
         $test_name = '... but not the dated exchange rate';
         $t->assert_text_not_contains($test_name, $report, $this->pdf_string('0.8300'));
+        // negative: the report of the page shows the results without the assumption fields, so also without the rates
+        $test_name = '... but not the box of the exchange rates';
+        $t->assert_text_not_contains($test_name, $report, $this->pdf_string(self::REPORT_RATE_LINE));
         $test_name = '... the logo';
         $t->assert_text_contains($test_name, $report, '/DCTDecode');
         $test_name = '... the other results of the page';
         $t->assert_text_contains($test_name, $report, $this->pdf_string(self::REPORT_WALK));
         $test_name = '... and the formulas used';
         $t->assert_text_contains($test_name, $report, $this->pdf_string('walk target of a child'));
+        // the formula expressions are long lines, which a landscape page shows with fewer line breaks
+        $test_name = '... on a landscape page';
+        [$frm_box] = $this->pdf_page_with($report, $this->pdf_string(msg_id::CALCULATOR_REPORT_FORMULAS->text()));
+        $t->assert($test_name, $frm_box, self::PDF_LANDSCAPE_BOX);
+        // negative: the sources before the formulas stay on a portrait page
+        $test_name = '... but the sources before them on a portrait page';
+        [$src_box] = $this->pdf_page_with($report, $this->pdf_string(msg_id::CALCULATOR_SOURCES->text()));
+        $t->assert($test_name, $src_box, self::PDF_PORTRAIT_BOX);
         // negative: a phrase without calculator triples has no report, so the page is shown
         $test_name = 'a phrase without calculator triples has no report';
         $no_calc_dto = $this->complete_page_cache([
@@ -975,6 +1126,37 @@ class phrase_data_ui_tests
         $calc = new calculator($trp->phrase(), $dto->phr_lst);
         $items = $calc->items(triples::CALCULATOR_ASSUMPTION);
         return new ui_list()->calculator_fields($calc, $items, $trp, $msg, $dto, self::LIMIT_FORM, [], true);
+    }
+
+    /**
+     * @param array $seed the data of the portfolio split page e.g. without the own save of the assumptions
+     * @param user_message $msg to collect the messages of the page
+     * @return string the html of the inputs and of the assumptions of the page with their save forms
+     */
+    private function calculator_input_html(array $seed, user_message $msg): string
+    {
+        $dto = $this->complete_page_cache($seed, $msg);
+        $trp = $dto->phr_lst->get_by_name(triple_names::EXAMPLE_PORTFOLIO_SPLIT, $msg)?->obj();
+        return new system_page()->calculator_input($trp, $msg, $dto, self::LIMIT_FORM, views::CALCULATOR, []);
+    }
+
+    /**
+     * @param array $seed the data of a page
+     * @param array $words the phrase names of the value e.g. exchange rate and CHF per EUR
+     * @return string the id of the value of the seed with exactly these phrases, empty if the seed has none
+     */
+    private function value_id_by_words(array $seed, array $words): string
+    {
+        sort($words);
+        $result = '';
+        foreach ($seed[json_fields::VALUES] ?? [] as $val) {
+            $val_words = $val[json_fields::WORDS] ?? [];
+            sort($val_words);
+            if ($val_words == $words) {
+                $result = (string)($val[json_fields::ID] ?? '');
+            }
+        }
+        return $result;
     }
 
     /**
