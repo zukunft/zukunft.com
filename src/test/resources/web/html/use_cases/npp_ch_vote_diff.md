@@ -2,12 +2,8 @@
 
 Change the generated page npp_ch_vote.html so that it shows what the hand made sample npp_ch_vote_sample.html shows: add what is missing, correct what differs and remove what only the generated page has, unless the sample lacks it by mistake. A number can differ for a good reason, because the sample calculates its numbers with its own script, so check the value or the formula before changing it. Fix a finding in the use case json or in the calculator renderer, never in the sample or in the generated snapshot.
 
-## Missing in the generated page (18)
+## Missing in the generated page (14)
 
-- button: Optimistic (5'000 CHF/kW)
-- button: BAK base case
-- button: Recent projects (12'000 CHF/kW)
-- button: Academies pessimistic
 - list item: Winter supply gap The four existing plants deliver 36 % of Swiss electricity and almost half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about 76 TWh by 2050. Without new plants the winter net import grows to 7.5 TWh in 2050; one EPR cuts it to 3.2 TWh . [2]
 - list item: Competitive if the construction cost stays moderate With state support and financing at 5 % instead of 8 %, two of four ETH/PSI models build 2 GW at 8'000 CHF/kW , and all four build 2.6 to 4.9 GW at 5'000 CHF/kW. [1]
 - list item: Lower and steadier wholesale prices A new plant lowers the average wholesale price by 7 to 9 CHF/MWh and dampens winter peaks of 130 to 135 CHF/MWh ; the avoided price volatility, outage and shortage risks are valued at about 520 million CHF per year. [2]

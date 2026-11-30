@@ -1670,7 +1670,7 @@ class system_page extends component
 
     /**
      * the input panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
-     * the heading, the input fields and the save button in the inputs frame, then a collapsed
+     * the heading, the presets, the input fields and the save button in the inputs frame, then a collapsed
      * block with the assumptions that the calculator lists and after them the other values that
      * the results of the page use; the headings are the labels of the groups, else the default text
      *
@@ -1703,6 +1703,7 @@ class system_page extends component
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_INPUT))
                     ?: $mtr->txt(msg_id::CALCULATOR_INPUTS);
                 $result = $html->div($html->block(html_base::H2, $html->esc($heading))
+                    . $list->calculator_presets($calc, $dbo, $cfg, $msg)
                     . $list->calculator_fields($calc, $inputs, $dbo, $msg, $cfg, $form_name, $url_arr)
                     . $list->calculator_warnings($calc, $dbo, $cfg, $msg)
                     . $list->calculator_case_field($calc)

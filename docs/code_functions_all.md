@@ -7301,6 +7301,7 @@
             .php
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
+    \-- calculator_presets - section for function calculator_presets missing in /component/execute/ui_list.php
     \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
     \-- calculator_check - section for function calculator_check missing in /component/execute/ui_list.php
     \-- calculator_check_same - section for function calculator_check_same missing in /component/execute/ui_list.php
@@ -10323,6 +10324,9 @@
                  which also
     \-- calculator_case_field
         \-- ui_list - the field of the name of a case of the page of the server, which only shows the name, because
+    \-- calculator_presets
+        \-- ui_list - the presets of the page of the server as links like buttons: the server page has no script,
+                 so a preset sends
     \-- calculator_report_url
         \-- ui_list - @param int $phr_id the phrase id of the page, which is negative for a triple
     \-- calculator_check

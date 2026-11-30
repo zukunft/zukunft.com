@@ -4,18 +4,8 @@ Change the generated page share_buy_sell_abb_js.html#high so that it shows what 
 
 ## Missing in the generated page (0)
 
-## Different (7)
+## Different (0)
 
-- field: Earnings per share, last twelve months, unit: the sample shows "USD" and the generated page ""
-- field: Earnings per share, last twelve months, value: the sample shows "2.76" and the generated page "2.76 USD"
-- field: Years of explicit cash flow growth, hint: the sample shows "" and the generated page "the years of explicit cash flow growth before the terminal value"
-- field: Weight: earnings multiple, hint: the sample shows "" and the generated page "the weight of the earnings multiple in the weighted target price"
-- field: Weight: discounted cash flow, hint: the sample shows "" and the generated page "the weight of the discounted cash flow in the weighted target price"
-- field: Weight: enterprise value multiple, hint: the sample shows "" and the generated page "the weight of the enterprise value multiple in the weighted target price"
-- row: Key figures at the current price / PEG ratio, cells: the sample shows "1.43 |  | " and the generated page "1.43 x |  | "
-
-## Only in the generated page (1)
-
-- button: Save
+## Only in the generated page (0)
 
 ## Different order (0)

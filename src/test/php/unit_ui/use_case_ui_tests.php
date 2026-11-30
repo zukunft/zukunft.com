@@ -627,15 +627,15 @@ class use_case_ui_tests
         $test_name = '... but the one result again if the other has the phrase of another column';
         $gen_num = $list->calculator_general_value([$zh_phr, $inh_phr], $gen_res_lst, $msg, [$cnt_phr], true);
         $t->assert($test_name, $gen_num?->number(), 2.0);
-        // a unit is shown by its symbol e.g. "kWh/a" for kilowatthours per year like behind a
-        // number, so also the symbol "€" of Euro for the unit EUR that stands for Euro, after the
-        // name of the scaling, without which the number would be wrong by its factor
-        $test_name = 'a field shows the scaling and the symbol of its unit';
+        // a unit is shown by its symbol e.g. "kWh/a" for kilowatthours per year like behind a number, but a unit that
+        // is a symbol itself e.g. EUR of Euro as it is, like the browser page shows the USD of the ABB share decision;
+        // after the name of the scaling, without which the number would be wrong by its factor
+        $test_name = 'a field shows the scaling and its unit, which is a symbol itself';
         $unit_val = new test_lib()->ui_value($t_val->value_mio_eur());
         $phr_sys_keep = $ui_sys->typ_lst_cache->phr_sys;
         $phr_lst_keep = $ui_sys->phr_lst;
         $ui_sys->phr_lst = $t_phr->list_unit_symbol_cache_ui();
-        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::MIO . ' ' . word_names::EURO_SIGN);
+        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::MIO . ' ' . word_names::EUR);
         // a factor is no measure, but shown with its symbol e.g. the fair P/E of the ABB share decision as "22 x"
         $test_name = '... and the symbol of a factor';
         $ui_sys->phr_lst = $t_phr->list_factor_symbol_cache_ui();
@@ -646,14 +646,17 @@ class use_case_ui_tests
         $test_name = '... because the unit EUR is a symbol of Euro';
         $eur_phr = $unit_val->phr_lst()->get_by_name(word_names::EUR, $msg);
         $t->assert($test_name, $eur_phr?->symbol_owner()->name(), word_names::EURO);
-        $test_name = '... whose symbol is the unit text';
-        $t->assert($test_name, $eur_phr?->unit_text($msg), word_names::EURO_SIGN);
+        $test_name = '... which is the unit text and not the symbol of Euro';
+        $t->assert($test_name, $eur_phr?->unit_text($msg), word_names::EUR);
+        // the phrase that the symbol stands for shows its own symbol
+        $test_name = '... while Euro shows its symbol';
+        $t->assert($test_name, $eur_phr?->symbol_owner()->unit_text($msg), word_names::EURO_SIGN);
         // a column that converts the unit of its numbers keeps their scaling e.g. the market capitalisation in billion CHF
         $test_name = 'a cell of a column with a unit shows the scaling before the unit';
         $cell_fmt = new number_format();
         $cell_fmt->unit = $eur_phr;
         $cell_txt = $list->calculator_cell_text($unit_val, $cell_fmt, true, $msg);
-        $t->assert_text_contains($test_name, $cell_txt, sandbox_value::UNIT_SEPARATOR . word_names::MIO . ' ' . word_names::EURO_SIGN);
+        $t->assert_text_contains($test_name, $cell_txt, sandbox_value::UNIT_SEPARATOR . word_names::MIO . ' ' . word_names::EUR);
         // negative: a cell without its unit e.g. of a table whose header names the unit shows neither
         $test_name = '... but neither without the unit';
         $no_unit_txt = $list->calculator_cell_text($unit_val, $cell_fmt, false, $msg);
@@ -1220,9 +1223,9 @@ class use_case_ui_tests
         $t->assert_text_not_contains($test_name, $fld_html, triple_names::CALC_READ_ONLY_TAG);
         // the style of the own tag says how the number has been found: by its source, else assumed, or by a formula
         $test_name = 'the own tag of a value with a source is measured';
-        $src_val = new value_ui();
-        $src_val->set_source_id(sources::BFS_ID);
-        $t->assert($test_name, $list->read_only_tag_style($src_val), styles::INPUT_TAG_MEASURED);
+        $val = new value_ui();
+        $val->set_source_id(sources::BFS_ID);
+        $t->assert($test_name, $list->read_only_tag_style($val), styles::INPUT_TAG_MEASURED);
         // negative: a value without a source is assumed
         $test_name = '... but of a value without a source assumed';
         $t->assert($test_name, $list->read_only_tag_style(new value_ui()), styles::INPUT_TAG_ASSUMED);
@@ -2193,15 +2196,30 @@ class use_case_ui_tests
         $test_name = '... but not without a request cache';
         $t->assert_text_not_contains($test_name, $page->calculator_title($zh_city, $msg, null), triple_names::CALC_CONTRA_COM);
 
-        // a preset and a slider need the script, so the page of the server has no control without a function
+        // a slider needs the script, so the page of the server has no control without a function
         $t->subheader($ts . 'calculator preset and slider');
         $input_html = $page->calculator_input($zh_city, $msg, $dto, views::CALCULATOR, views::CALCULATOR, []);
         $test_name = 'the page of the server shows the input with a slider flag';
         $t->assert_text_contains($test_name, $input_html, 'type="number"');
         $test_name = '... but no slider';
         $t->assert_text_not_contains($test_name, $input_html, 'type="range"');
-        $test_name = '... and no preset';
-        $t->assert_text_not_contains($test_name, $input_html, triple_names::CALC_PRESET_LABEL);
+        // a preset of the server page is a link that fills the number fields by the url, like the bull case of the ABB page
+        $test_name = '... and the preset as a link like a button';
+        $t->assert_text_contains($test_name, $input_html, 'class="' . styles::CALC_PRESET . '">' . triple_names::CALC_PRESET_LABEL . '</a>');
+        $test_name = 'a preset link sends the number of the preset for each number field';
+        $dto_pre = clone $dto;
+        $dto_pre->val_lst = $t_val->value_list_calculator_preset_ui();
+        $inh_id = $dto->phr_lst->get_by_name(word_names::INHABITANTS, $msg)->id();
+        $pre_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
+        $t->assert_text_contains($test_name, $pre_html, url_var::NUMERIC_VALUE . $inh_id . '=' . values::SAMPLE_INT);
+        // negative: a preset without a number of a field leaves the field as it is
+        $test_name = '... but no number without a value of the preset';
+        $dto_pre->val_lst = new value_list_ui();
+        $t->assert_text_not_contains($test_name, $list->calculator_presets($calc, $zh_city, $dto_pre, $msg), url_var::NUMERIC_VALUE . $inh_id . '=');
+        // negative: a page without presets has none
+        $test_name = '... and a page without presets has no link';
+        $calc_no_pre = new calculator($zh_city->phrase(), $dto_no->phr_lst);
+        $t->assert($test_name, $list->calculator_presets($calc_no_pre, $zh_city, $dto_no, $msg), '');
 
         $t->subheader($ts . 'calculator verdict');
         $yes_class = '<div class="' . styles::CALC_VERDICT . ' ' . ui_list::CALC_VERDICT_STATES[0] . '"';

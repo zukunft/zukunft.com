@@ -1065,6 +1065,7 @@ Planned:
 |---|---|---|---|
 | `src/test/php/unit_ui/use_case_ui_tests.php` (the run of `test/test.php` of 2026-11-30 after section 20) | the test of the measured tag style took `test_values::value_source_by_id_ui($msg)` | a `value_ui` with the source id `sources::BFS_ID` | fatal TypeError: the helper wants the `user_message` of the backend, because it builds the value by the backend `api_json`, but the ui test holds the one of the frontend; the style only needs a frontend value with a source id, so the test builds it itself and needs no message. Lesson: before calling a test builder from a ui test, check which `user_message` class its parameter is |
 | `src/main/php/web/component/execute/ui_list.php` (`calculation_table`, the review of 2026-11-30 after section 20) | the comment "the label of a cell item is shown behind the number" above the line that finds the cell item | the comment names all three uses of the item | the comment named only one of the three uses (plus sign, decimals, label); a comment says why the line is there, so it names what the found item is used for |
+| `src/test/php/unit_ui/use_case_ui_tests.php` (the test of the measured tag style; the run of 2026-11-30 after section 21) | `$src_val` | `$val` | the run added `$src_val` to `docs/code_object_name_exceptions.md`; a value is held in the suggested var name `$val`, which is free at this place; lesson: a test variable that the fix of an error adds follows the var name rule as well |
 
 ## 19. the position of the column phrase by a const
 
@@ -1174,3 +1175,122 @@ of a column; the destructuring `[, $col_phr, $flt]` names its parts by the varia
 | file | old | new | reason |
 |---|---|---|---|
 | `src/main/php/web/component/execute/calculator.php` (the review of 2026-11-30 after section 21) | the comment "the phrases and triples of the request cache" above the column consts | above `$cac`, which it describes | the comment had been left above the consts when they were added before `$cac`; asked by the developer as the small point of the review |
+
+## 22. the sample of the ABB page as an exception
+
+### Request
+
+"try to fix '## Missing in the generated page (4) - button: Consensus ... Different (12) ... unit: the sample shows
+"USD" and the generated page "$" ... hint: the sample shows "" ... PEG ratio ... "1.96 x" ... Only in the generated
+page (1) - button: Save' and log the unexpected change and for the $ / USD maybe use USD if this cause less changes",
+after "so change the sample as an exception".
+
+The report is the one of the run after section 20; no change of it is unexpected. The remaining differences were kept
+by earlier answers; now the sample follows the generated page as an exception, where both the server page and the
+javascript page show the same (the case reports of the javascript page list the same hints, the PEG "x", the Save
+button and the trailing EPS with its unit inside).
+
+Answers: the unit by "USD" if it causes fewer changes (section 23); the presets stay in the sample and are added to
+the server page (section 24).
+
+Planned in `share_buy_sell_abb_sample.html`:
+- the hint of "Years of explicit cash flow growth" and of the weights of the earnings multiple, the discounted cash
+  flow and the enterprise value multiple, as the generated page shows them
+- the PEG ratio with the factor symbol "x" (`fmt_unit(r.peg, 2, "x")`)
+- the Save button below the inputs; the trailing EPS read only with its unit inside ("2.76 USD"), its number kept in
+  hidden inputs, because the script of the sample reads it
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/share_buy_sell_abb_sample.html` (four fields) | no hint | the hint of the generated page | four differences less in all four ABB reports |
+| `share_buy_sell_abb_sample.html` (PEG, Save) | "1.96"; no Save button | "1.96 x"; a Save button | two differences less in all four ABB reports |
+| `share_buy_sell_abb_sample.html` (trailing EPS) | a number field "2.76" with the unit "USD" | read only "2.76 USD" | two differences less in the case reports; on the server page after section 23 |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md` | the hints, the PEG, the Save button, the trailing EPS | none | the reports of the next run |
+| the case script `src/test/js/share_buy_sell_abb_cases.js` | — | unchanged | the trailing EPS is no case field since section 13 |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+## 23. a unit that is a symbol itself shown as it is
+
+### Request
+
+The unit of the request of section 22: the server page shows "$" for the values in USD, the javascript page and the
+sample "USD"; answer: "use USD if this cause less changes".
+
+Checked before the first edit:
+- `phrase::unit_text` (web) takes the best symbol of the symbol owner: "USD" is a symbol of "US dollar", whose
+  shortest symbol is "$"; the javascript page (`unitOf`) takes the symbol of the phrase itself, and its seed has no
+  "$" triple, so it shows "USD"
+- "$" on the server: only `share_buy_sell_abb_no_js.html` of all snapshots; "€" for "EUR" by this step only in the
+  unit test (`use_case_ui_tests.php`), whose comment names it
+- the way to "$" would need the symbols of the system cache in the seed of the javascript page and change every
+  `*_js.html`; the way to "USD" changes one line of the server and the unit tests
+
+Planned: `phrase::unit_text` shows the own symbol of the phrase, else its name, without the step to the symbol owner,
+like `unitOf`; the stored unit word "USD" or "EUR" is then the unit text, while e.g. the factor still shows "x"
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/phrase/phrase.php` (`unit_text`), `src/test/php/unit_ui/use_case_ui_tests.php` | "$" for USD, "€" for EUR | "USD", "EUR"; the owner Euro still "€" | the server page like the javascript page and the sample, by the answer |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_diff.md` | "$", "billion $", "2.76 $" | "USD", "billion USD", "2.76 USD" | six differences less |
+| the other `*_no_js.html` and pdf reports | a number with a unit that is a symbol of another phrase | the stored unit | no other snapshot shows such a symbol, so none expected |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+## 24. the presets on the server page
+
+### Request
+
+The presets of the request of section 22: the server page has no preset buttons; answer: "keep the preset and add them
+to the server page".
+
+Checked before the first edit:
+- the server page has no script, so a number entered in a field is calculated by the save (`calculator_button_save`),
+  and a number in the url only fills its field (`calculator_number`: `url_var::NUMERIC_VALUE` and the phrase id, the
+  number as shown e.g. times 100 for a share)
+- the javascript page sets each number field whose phrase has a value with the preset phrase (`applyPreset`,
+  `cellEntry([preset, phrase])`), e.g. [bull case, EPS 2027 estimate] = 4.2; the server page has these values
+- the diff reads a link with the class `btn` as a button
+
+Planned: `ui_list::calculator_presets`: per preset item a link like a button with its label and its hint, to the page
+with the number of each number field of the preset in the url, so that the fields show the preset and the save
+calculates it; in `system_page::calculator_input` below the heading like `presets()` of the javascript page
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/component/execute/ui_list.php` (`calculator_presets`), `src/main/php/web/component/execute/system_page.php` (`calculator_input`), `src/main/php/web/html/styles.php`, `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/create/test_values.php`, `docs/json_structure.md` | no preset on the server page | one link per preset with the numbers of the preset | the four preset buttons of the sample on the server page |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_diff.md` | no presets | the four links | four differences less |
+| the `*_no_js.html` of the other pages with presets e.g. the PV page, the NPP vote | no presets | the links | the server pages of the next run; their reports lose the missing preset buttons |
+| the pdf of the definition of a calculator (`calculator_definition_report`), the tests of the server page that expected no preset | no preset | the preset labels | the pdf adds the html of `calculator_input`; `use_case_ui_tests` "... and no preset" turns into the test of the links |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|

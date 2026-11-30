@@ -4996,6 +4996,61 @@ class ui_list extends ui_base
     }
 
     /**
+     * the presets of the page of the server as links like buttons: the server page has no script, so a preset sends
+     * the page again with its numbers in the url, which fill the number fields, and the save calculates them like a
+     * number that the user enters; the browser page sets the fields at once (calculator_json.js applyPreset)
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache with the values of the presets e.g. [bull case, EPS 2027 estimate]
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the preset links, empty if the page has no preset
+     */
+    function calculator_presets(calculator $calc, word|triple $dbo, data_object $dto, user_message $msg): string
+    {
+        $html = new html_base();
+        $links = '';
+        $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
+        foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
+            $preset = $calc->item_phrase($item);
+            $numbers = [];
+            foreach ($fields as $field) {
+                $phr = $calc->item_phrase($field);
+                if ($preset != null and $phr != null and $this->is_number_field($calc, $field, $dto, $msg)) {
+                    $val = $this->calculator_general_value([$preset, $phr], $dto->val_lst, $msg);
+                    if ($val != null) {
+                        $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($this->field_shown($val->number(), $val, $msg));
+                    }
+                }
+            }
+            // the page url keeps only the page vars, so the numbers are added behind it
+            $url = $html->page_url([url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()])
+                . ($numbers == [] ? '' : url_var::ADD . http_build_query($numbers));
+            $links .= $html->ref($url, $calc->label($item), $calc->hint($item), styles::CALC_PRESET);
+        }
+        return $links == '' ? '' : $html->div($links, styles::CALC_PRESETS);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $item an input or an assumption of the page
+     * @param data_object $dto the request cache with the field triples
+     * @param user_message $msg to report a problem of the phrase types
+     * @return bool true if the item is shown as a number field (calculator_fields), which a preset can set, and not as a
+     *              read only, a repeated, a checkbox or a selector field
+     */
+    private function is_number_field(calculator $calc, phrase $item, data_object $dto, user_message $msg): bool
+    {
+        $phr = $calc->item_phrase($item);
+        $type = $phr == null ? '' : $this->field_type($phr, $dto, $msg);
+        return ($phr != null
+            and !$calc->has_flag($item, triples::CALCULATOR_READ_ONLY)
+            and !$calc->has_flag($item, triples::CALCULATOR_REPEAT)
+            and $type != triples::CALCULATOR_CHECKBOX
+            and $type != triples::FIELD_PHRASE_SELECTOR_TYPE);
+    }
+
+    /**
      * @param int $phr_id the phrase id of the page, which is negative for a triple
      * @return string the url of the pdf report of the page with the user
      */

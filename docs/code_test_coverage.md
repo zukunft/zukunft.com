@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1782 of 6581 public functions have at least 2 unit test calls; the 4589 functions below do not; the 210 functions of the last section are called nowhere
+1783 of 6582 public functions have at least 2 unit test calls; the 4589 functions below do not; the 210 functions of the last section are called nowhere
 
 ## 1826 functions of main backend have no test at all
 
@@ -2101,7 +2101,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 891 functions of frontend have no test at all
+## 889 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2478,7 +2478,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- send - 0 unit test calls
 \-- number_format
     \-- unit_conversions - 0 unit test calls
-    \-- unit_text - 0 unit test calls shared by 2 classes
 \-- pdf_font
     \-- glyph_id - 0 unit test calls
     \-- has_glyphs - 0 unit test calls
@@ -2517,7 +2516,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- symbol_name - 0 unit test calls
     \-- symbol_owner - 0 unit test calls
     \-- tooltip - 0 unit test calls shared by 2 classes
-    \-- unit_text - 0 unit test calls shared by 2 classes
     \-- wikipedia_confirm_url - 0 unit test calls
     \-- wrd_lst - 0 unit test calls shared by 6 classes
 \-- phrase_data
@@ -4522,7 +4520,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 561 functions of frontend have incomplete tests
+## 563 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4768,6 +4766,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- markdown
     \-- doc_url - 1 unit test calls
     \-- title - 5 unit test calls shared by 4 classes
+\-- number_format
+    \-- unit_text - 1 unit test calls shared by 2 classes
 \-- pdf_writer
     \-- table - 4 unit test calls shared by 5 classes
     \-- text_code - 1 unit test calls
@@ -4788,6 +4788,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- parents - 1 unit test calls shared by 7 classes
     \-- set_from_json - 9 unit test calls shared by 9 classes
     \-- similar - 1 unit test calls shared by 3 classes
+    \-- unit_text - 1 unit test calls shared by 2 classes
     \-- url_mapper - 44 unit test calls shared by 27 classes
     \-- view_id - 5 unit test calls shared by 3 classes
 \-- phrase_data

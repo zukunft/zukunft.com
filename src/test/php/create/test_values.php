@@ -1948,6 +1948,19 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the inhabitants of the preset 2019 of the decision page, which the preset link of the
+     *                       server page sends in the url, like [bull case, EPS 2027 estimate] of the ABB share decision
+     */
+    function value_list_calculator_preset_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_wrd->word_2019()->phrase(), $t_wrd->word_inhabitant()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * @param float $share the share e.g. 0.004 for a change that rounds to zero percent
      * @return value_list_ui the share of the inhabitants of the page in percent, which a text and a sensitivity cell
      *                       show in percent, like the upside of the ABB share decision

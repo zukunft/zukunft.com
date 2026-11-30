@@ -118,6 +118,10 @@ class styles
     const string CALC_BUTTON_SAVE = 'btn-outline-primary btn-space px-3';
     // the button that adds an instance of a repeated input of a calculator page
     const string CALC_BUTTON_ADD = 'btn-outline-primary btn-sm';
+    // a preset of the server page, a link like the preset button of the browser page (calculator_json.js STYLE.addButton)
+    const string CALC_PRESET = 'btn btn-outline-primary btn-sm';
+    // the block of the presets below the heading of the inputs (calculator_json.js STYLE.presets)
+    const string CALC_PRESETS = 'presets';
     // a button of a list or a detail table of a calculator page e.g. download
     const string CALC_BUTTON = 'btn-outline-primary';
     // the same for a link e.g. the pdf report, and the two buttons per line of the input list (style_html.css)

@@ -593,6 +593,9 @@
                                     Buy only if the target is this much above the price, sell only if this much below; in between hold, because the error of the model is larger than the difference
                                 </span>
                     </div>
+                    <div class="input-actions">
+                        <button type="submit" class="btn btn-outline-primary btn-space px-3" name="submit">Save</button>
+                    </div>
                 </div>
                 <details>
                     <summary>
@@ -617,11 +620,10 @@
                             Earnings per share, last twelve months
                             <span class="tag m">measured</span>
                         </label>
-                        <div class="row">
-                            <input type="range" id="r-epsttm" min="1.5" max="4" step="0.01">
-                            <input type="number" id="n-epsttm" value="2.76" min="1.5" max="4" step="0.01">
-                            <span class="unit">USD</span>
-                        </div>
+                        <div class="ro">2.76 USD</div>
+                        <!-- read only like the generated page, which calculates it from the reported EPS; the script of the sample reads the number -->
+                        <input type="hidden" id="r-epsttm">
+                        <input type="hidden" id="n-epsttm" value="2.76">
                         <span class="hint">
                                     Basic EPS: 2.59 for 2025 minus 1.89 for nine months 2025 plus 2.06 for nine months 2026 [1][4]
                                 </span>
@@ -664,6 +666,9 @@
                             <input type="number" id="n-years1" value="10" min="3" max="20" step="1">
                             <span class="unit">a</span>
                         </div>
+                        <span class="hint">
+                                    the years of explicit cash flow growth before the terminal value
+                                </span>
                     </div>
                     <div class="field">
                         <label for="n-g2">
@@ -759,6 +764,9 @@
                             <input type="number" id="n-wpe" value="30" min="0" max="100" step="5">
                             <span class="unit">%</span>
                         </div>
+                        <span class="hint">
+                                    the weight of the earnings multiple in the weighted target price
+                                </span>
                     </div>
                     <div class="field">
                         <label for="n-wdcf">
@@ -770,6 +778,9 @@
                             <input type="number" id="n-wdcf" value="30" min="0" max="100" step="5">
                             <span class="unit">%</span>
                         </div>
+                        <span class="hint">
+                                    the weight of the discounted cash flow in the weighted target price
+                                </span>
                     </div>
                     <div class="field">
                         <label for="n-wev">
@@ -781,6 +792,9 @@
                             <input type="number" id="n-wev" value="20" min="0" max="100" step="5">
                             <span class="unit">%</span>
                         </div>
+                        <span class="hint">
+                                    the weight of the enterprise value multiple in the weighted target price
+                                </span>
                     </div>
                     <div class="field">
                         <label for="n-wddm">
@@ -1657,7 +1671,7 @@
                             set_text("res-pefwd", fmt_unit(r.pe_fwd, 1, "x"));
                             set_text("res-pefwd-vs", fmt_signed(r.pe_fwd - inp.pe, 1, "x vs. fair"));
                             set_text("res-peg-sub", "forward P/E divided by " + fmt(r.eps_growth, 1) + " % earnings growth 2026 to 2027");
-                            set_text("res-peg", fmt_unit(r.peg, 2, ""));
+                            set_text("res-peg", fmt_unit(r.peg, 2, "x"));
                             set_text("res-evnow", fmt_unit(r.ev_now, 1, "x"));
                             set_text("res-evnow-vs", fmt_signed(r.ev_now - inp.evm, 1, "x vs. fair"));
                             set_text("res-fcfy", fmt_unit(r.fcf_yield, 2, "%"));
