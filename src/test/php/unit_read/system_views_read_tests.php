@@ -175,6 +175,7 @@ class system_views_read_tests
         $this->run_share_buy_sell_abb_diff($t);
         $this->run_share_buy_sell_abb_cases($t);
         $this->run_npp_ch_vote($t);
+        $this->run_npp_ch_vote_cases($t);
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
         $this->run_global_warming_solutions_csv($t);
@@ -790,6 +791,15 @@ class system_views_read_tests
         $test_name = '... but another source number is a difference';
         $other_ref = $hpd->page_items(str_replace('[3]', '[2]', sprintf($ref_html, '', '')));
         $t->assert_false($test_name, $no_space_ref == $other_ref);
+        // the NPP sample writes a space between a number and the punctuation mark behind it, the javascript page none
+        $test_name = 'the compare reads a number before a punctuation mark the same with and without white space';
+        $num_end_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2 TWh</span>%s.</li></ul></main>';
+        $no_space_num = $hpd->page_items(sprintf($num_end_html, ''));
+        $t->assert($test_name, $hpd->page_items(sprintf($num_end_html, ' ')), $no_space_num);
+        // negative: another punctuation mark stays a difference
+        $test_name = '... but another punctuation mark is a difference';
+        $other_end = $hpd->page_items(str_replace('%s.', ',', $num_end_html));
+        $t->assert_false($test_name, $no_space_num == $other_end);
 
         $test_name = 'the sample ' . $sample_file . ' has items to compare';
         $t->assert_true($test_name, count($sample) > 0);
@@ -1389,6 +1399,50 @@ class system_views_read_tests
             test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_JS);
         $this->assert_sample_diff($t, test_files::NPP_CH_VOTE_SAMPLE, test_files::NPP_CH_VOTE_NO_JS,
             test_files::NPP_CH_VOTE_DIFF, test_files::NPP_CH_VOTE_CASES);
+    }
+
+    /**
+     * the Swiss NPP vote page that the browser builds (run_npp_ch_vote) and the hand made sample get the same preset
+     * pressed like a user, so that the differences of the two pages show if the data of a preset has the numbers of
+     * the sample; the actions run in a headless browser, so without one they are skipped
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_cases(test_cleanup $t): void
+    {
+        $brw = new headless_browser();
+        $browser_name = $brw->start();
+        if ($browser_name == '') {
+            $t->dsp_warning('no headless browser found, so the NPP vote preset cases are skipped');
+        } else {
+            $hpd = new html_page_diff();
+            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+            $sample_html = $t->path_file($dir . test_files::NPP_CH_VOTE_SAMPLE . test_files::HTML);
+            $page_html = $t->path_file($dir . test_files::NPP_CH_VOTE_JS . test_files::HTML);
+            $sample = $brw->page_copy($sample_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
+            $page = $brw->page_copy($page_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
+            $page_rows = [];
+            foreach (test_files::NPP_CASES as $case) {
+                $page_items = $this->assert_sample_case($t, $brw, $sample, $page, test_files::NPP_CH_VOTE_SAMPLE,
+                    test_files::NPP_CH_VOTE_JS, test_files::NPP_CASE_DIFF_PREFIX, $case, true);
+                $page_rows[$case] = $this->row_items($page_items);
+            }
+            $test_name = 'the generated NPP vote page shows its rows without a preset';
+            $unchanged_html = $this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE];
+            $unchanged = $this->row_items($hpd->page_items($unchanged_html));
+            $t->assert_true($test_name, $unchanged != []);
+            $test_name = '... and the optimistic preset changes a row of them';
+            $optimistic = $this->differing_items($unchanged, $page_rows[test_files::NPP_CASE_OPTIMISTIC]);
+            $t->assert_true($test_name, $optimistic != []);
+            // negative: the base case has the numbers that the page shows without a preset, so none of its rows changes
+            $test_name = '... but the base case changes none of them';
+            $base = $this->differing_items($unchanged, $page_rows[test_files::NPP_CASE_BASE]);
+            $t->assert($test_name, $base, []);
+            unlink($sample);
+            unlink($page);
+        }
+        $brw->stop();
     }
 
     /**

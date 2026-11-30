@@ -2218,8 +2218,7 @@ class use_case_ui_tests
         $t->assert_text_not_contains($test_name, $list->calculator_presets($calc, $zh_city, $dto_pre, $msg), url_var::NUMERIC_VALUE . $inh_id . '=');
         // negative: a page without presets has none
         $test_name = '... and a page without presets has no link';
-        $calc_no_pre = new calculator($zh_city->phrase(), $dto_no->phr_lst);
-        $t->assert($test_name, $list->calculator_presets($calc_no_pre, $zh_city, $dto_no, $msg), '');
+        $t->assert($test_name, $list->calculator_presets($calc_no, $zh_city, $dto_no, $msg), '');
 
         $t->subheader($ts . 'calculator verdict');
         $yes_class = '<div class="' . styles::CALC_VERDICT . ' ' . ui_list::CALC_VERDICT_STATES[0] . '"';

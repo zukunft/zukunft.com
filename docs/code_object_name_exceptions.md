@@ -86,7 +86,7 @@ api_type_list: $api_typ_lst, $one_call_typ, $per_phr_typ, $per_typ, $typ_lst, $w
 arithmetic: $calc
 button_dsp: $btn
 calc_internal: $calc
-calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_no_pre, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $one_calc, $row_calc, $wrn_calc
+calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $one_calc, $row_calc, $wrn_calc
 calculator_definition_report: $def_rpt
 calculator_report: $rpt
 change_action: $act, $typ

@@ -1193,6 +1193,12 @@ button and the trailing EPS with its unit inside).
 Answers: the unit by "USD" if it causes fewer changes (section 23); the presets stay in the sample and are added to
 the server page (section 24).
 
+#### Follow-up request of 2026-11-30
+
+"in config.yaml fill '[the empty pinned view company_sheet]' with the values for
+src/test/resources/web/html/use_cases/share_buy_sell_abb_js.html", and after the run "try to fix '... and each short
+url of a pinned view: diff: 0//-company_sheet//' and log the unexpected change".
+
 Planned in `share_buy_sell_abb_sample.html`:
 - the hint of "Years of explicit cash flow growth" and of the weights of the earnings multiple, the discounted cash
   flow and the enterprise value multiple, as the generated page shows them
@@ -1219,6 +1225,9 @@ Planned in `share_buy_sell_abb_sample.html`:
 
 | file | old | new | reason |
 |---|---|---|---|
+| none (the run after sections 22 to 24) | | | all four ABB reports show no difference, as planned |
+| `src/main/resources/config.yaml` (pinned view `company_sheet`, follow-up of 2026-11-30) | `view name: ""`, `phrase name: ""` | `view name: "Calculator"`, `phrase name: "ABB share decision"` | the start page links the ABB page; the run added the link to `index.html` and wrote the short url file `company_sheet` |
+| `.htaccess` (the allow-list of the files without extension) | `...\|nnp\|portfolio_split` | `...\|nnp\|portfolio_split\|company_sheet` | the filled pinned view is active, so its short url needs the allow-list entry (`base_ui_tests` "... and each short url of a pinned view"); lesson: activating a pinned view in `config.yaml` always needs its name in `.htaccess` |
 
 ## 23. a unit that is a symbol itself shown as it is
 
@@ -1256,6 +1265,7 @@ like `unitOf`; the stored unit word "USD" or "EUR" is then the unit text, while 
 
 | file | old | new | reason |
 |---|---|---|---|
+| none (the run after sections 22 to 24) | | | only the ABB server page shows "USD" instead of "$", also in its hidden unit vars and its data block |
 
 ## 24. the presets on the server page
 
@@ -1294,3 +1304,6 @@ calculates it; in `system_page::calculator_input` below the heading like `preset
 
 | file | old | new | reason |
 |---|---|---|---|
+| the PV page (the run after sections 22 to 24) | no presets | unchanged | the PV page has no preset, so of the other pages only the NPP vote got the links, as planned |
+| `src/test/php/unit_ui/use_case_ui_tests.php` (the review of 2026-11-30 after the run) | `$calc_no_pre` | `$calc_no` | the same calculator as `$calc_no` of the same function, which had grown `code_object_name_exceptions.md`; small point 1 of the review |
+| `src/main/php/web/component/execute/ui_list.php` (`calculator_presets`, `is_number_field`) | the phrase of a field read and guarded twice, the preset guarded per field; two lines with more than three elements | `calculator_preset_query` (the preset guarded once, the shown number as a named step, the query only for a preset with numbers) and `preset_field_phrase` instead of `is_number_field` (the phrase read and guarded once and returned for a number field, else null) | small points 2 and 3 of the review |

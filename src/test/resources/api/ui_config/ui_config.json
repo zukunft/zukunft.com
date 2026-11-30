@@ -30691,7 +30691,7 @@
                 "class": "triple"
             },
             {
-                "id": 5291,
+                "id": 5292,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
                 "from_id": 2650,
@@ -31043,7 +31043,7 @@
                 "class": "triple"
             },
             {
-                "id": 5366,
+                "id": 5367,
                 "name": "%\/a is symbol for percent per year",
                 "from_id": 2847,
                 "from_phrase": {
@@ -31641,7 +31641,7 @@
                 "class": "triple"
             },
             {
-                "id": 5367,
+                "id": 5368,
                 "name": "CHF\/USD is symbol for CHF per USD",
                 "from_id": 2848,
                 "from_phrase": {

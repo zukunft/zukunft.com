@@ -5012,20 +5012,9 @@ class ui_list extends ui_base
         $links = '';
         $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
         foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
-            $preset = $calc->item_phrase($item);
-            $numbers = [];
-            foreach ($fields as $field) {
-                $phr = $calc->item_phrase($field);
-                if ($preset != null and $phr != null and $this->is_number_field($calc, $field, $dto, $msg)) {
-                    $val = $this->calculator_general_value([$preset, $phr], $dto->val_lst, $msg);
-                    if ($val != null) {
-                        $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($this->field_shown($val->number(), $val, $msg));
-                    }
-                }
-            }
+            $query = $this->calculator_preset_query($calc, $calc->item_phrase($item), $fields, $dto, $msg);
             // the page url keeps only the page vars, so the numbers are added behind it
-            $url = $html->page_url([url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()])
-                . ($numbers == [] ? '' : url_var::ADD . http_build_query($numbers));
+            $url = $html->page_url([url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()]) . $query;
             $links .= $html->ref($url, $calc->label($item), $calc->hint($item), styles::CALC_PRESET);
         }
         return $links == '' ? '' : $html->div($links, styles::CALC_PRESETS);
@@ -5033,21 +5022,63 @@ class ui_list extends ui_base
 
     /**
      * @param calculator $calc the calculator reader of the page
+     * @param phrase|null $preset the phrase of the preset e.g. bull case, null if the preset item has none
+     * @param array $fields the inputs and the assumptions of the page
+     * @param data_object $dto the request cache with the values of the preset
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the numbers of the preset as url vars behind the page url e.g. "&n-5371=4.2", empty if it has none
+     */
+    private function calculator_preset_query(
+        calculator   $calc,
+        ?phrase      $preset,
+        array        $fields,
+        data_object  $dto,
+        user_message $msg
+    ): string
+    {
+        if ($preset == null) {
+            return '';
+        }
+        $html = new html_base();
+        $result = '';
+        $numbers = [];
+        foreach ($fields as $field) {
+            $phr = $this->preset_field_phrase($calc, $field, $dto, $msg);
+            if ($phr != null) {
+                $val = $this->calculator_general_value([$preset, $phr], $dto->val_lst, $msg);
+                if ($val != null) {
+                    $shown = $this->field_shown($val->number(), $val, $msg);
+                    $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($shown);
+                }
+            }
+        }
+        if ($numbers != []) {
+            $result = url_var::ADD . http_build_query($numbers);
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
      * @param phrase $item an input or an assumption of the page
      * @param data_object $dto the request cache with the field triples
      * @param user_message $msg to report a problem of the phrase types
-     * @return bool true if the item is shown as a number field (calculator_fields), which a preset can set, and not as a
-     *              read only, a repeated, a checkbox or a selector field
+     * @return phrase|null the phrase of the item if it is shown as a number field (calculator_fields), which a preset
+     *                     can set, null for a read only, a repeated, a checkbox or a selector field
      */
-    private function is_number_field(calculator $calc, phrase $item, data_object $dto, user_message $msg): bool
+    private function preset_field_phrase(calculator $calc, phrase $item, data_object $dto, user_message $msg): ?phrase
     {
+        $result = null;
         $phr = $calc->item_phrase($item);
         $type = $phr == null ? '' : $this->field_type($phr, $dto, $msg);
-        return ($phr != null
+        if ($phr != null
             and !$calc->has_flag($item, triples::CALCULATOR_READ_ONLY)
             and !$calc->has_flag($item, triples::CALCULATOR_REPEAT)
             and $type != triples::CALCULATOR_CHECKBOX
-            and $type != triples::FIELD_PHRASE_SELECTOR_TYPE);
+            and $type != triples::FIELD_PHRASE_SELECTOR_TYPE) {
+            $result = $phr;
+        }
+        return $result;
     }
 
     /**

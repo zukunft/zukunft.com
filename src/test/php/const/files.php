@@ -130,6 +130,15 @@ class files
     CONST string NPP_CH_VOTE_CASES = test_paths::JS . 'npp_ch_vote_cases' . self::JS;
     // ... and opens the sensitivity table, whose cells the page and the editor preview calculate only while it is open
     CONST string NPP_CH_VOTE_SENSITIVITY_CASES = test_paths::JS . 'npp_ch_vote_sensitivity_cases' . self::JS;
+    // the four presets of the page as cases of the sample and of the page of the browser, reported in
+    // NPP_CASE_DIFF_PREFIX + case name; the base case has the numbers that the page shows without a preset
+    CONST string NPP_CASE_DIFF_PREFIX = self::NPP_CH_VOTE_DIFF . '_';
+    CONST string NPP_CASE_OPTIMISTIC = 'optimistic';
+    CONST string NPP_CASE_BASE = 'base';
+    CONST string NPP_CASE_RECENT = 'recent';
+    CONST string NPP_CASE_PESSIMISTIC = 'pessimistic';
+    CONST array NPP_CASES = [self::NPP_CASE_OPTIMISTIC, self::NPP_CASE_BASE, self::NPP_CASE_RECENT,
+        self::NPP_CASE_PESSIMISTIC];
     // the calculator page of the example portfolio split that the server renders without javascript
     CONST string PORTFOLIO_SPLIT_CALCULATOR_NO_JS ='portfolio_split_calculator_no_js';
     // the same page that the browser builds with javascript from the database

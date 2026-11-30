@@ -548,6 +548,7 @@
     {"name": "preset"},
     {"name": "tag"},
     {"name": "more"},
+    {"name": "sources"},
     {"name": "scale"},
     {"name": "cell"},
     {"name": "sensitivity"},
@@ -1329,6 +1330,7 @@
       "to": "verdict"
     },
     {"name": "calculator more", "from": "calculator (system)", "verb": "has a", "to": "more"},
+    {"name": "calculator sources", "from": "calculator (system)", "verb": "has a", "to": "sources"},
     {
       "name": "new NPP label",
       "description": "New nuclear power plants in Switzerland: the vote of 28 February 2027",
@@ -2078,7 +2080,8 @@
     {"name": "new NPP detail tables", "from": "new NPP", "verb": "has a", "to": "calculator detail table"},
     {"name": "new NPP detail tables label", "description": "Formulas and sources", "from": "new NPP detail tables", "verb": "has a", "to": "calculator label"},
     {"name": "new NPP notes", "from": "new NPP", "verb": "has a", "to": "calculator note"},
-    {"name": "new NPP note model limits", "description": "annual balance in prices of 2024 for one year of operation around 2050, no hourly dispatch, no learning or escalation of costs over time, no construction delay beyond the construction time set, no risk cost, no CO₂ price, no grid expansion difference between central and decentral supply; the ETH/PSI models and the BAK balance model are the places to look for these effects", "from": "new NPP notes", "verb": "has a", "to": "model limits"}
+    {"name": "new NPP note model limits", "description": "annual balance in prices of 2024 for one year of operation around 2050, no hourly dispatch, no learning or escalation of costs over time, no construction delay beyond the construction time set, no risk cost, no CO₂ price, no grid expansion difference between central and decentral supply; the ETH/PSI models and the BAK balance model are the places to look for these effects", "from": "new NPP notes", "verb": "has a", "to": "model limits"},
+    {"name": "new NPP sources", "description": "{source:ETH PSI white paper 2026}{source:BAK economiesuisse study 2026}{source:Swiss Academies NPP cost report 2026}{source:Fraunhofer ISE LCOE 2024 via Faktenfackel}{source:Nuklearforum production cost}{source:ElCom tariffs 2026 media release}", "from": "new NPP", "verb": "has a", "to": "calculator sources"}
   ],
   "formulas": [
     {

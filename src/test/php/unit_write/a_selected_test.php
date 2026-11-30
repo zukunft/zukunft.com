@@ -616,6 +616,8 @@ class a_selected_test extends all_unit_tests
             // the Swiss NPP vote pages, their differences to the sample, the editor preview compared with the page
             // and the sensitivity table of the pdf; the calculator editor of the PV lifetime balance as its regression
             $msk_tests->run_npp_ch_vote($this);
+            // the four presets of the NPP vote pressed on the sample and on the page of the browser
+            $msk_tests->run_npp_ch_vote_cases($this);
             //$msk_tests->run_npp_ch_vote_editor($this);
             //$msk_tests->run_npp_sensitivity($this);
             //$msk_tests->run_calculator_editor($this);

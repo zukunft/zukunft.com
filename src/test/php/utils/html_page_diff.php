@@ -51,8 +51,10 @@ class html_page_diff
     // the html classes that the generated page and the sample use for the same parts
     // the separator of the numbers of the generated pages, which a number input of a sample cannot hold
     const string THOUSAND_SEP = "'";
-    // the white space behind a source number e.g. [2] before another source number or a punctuation mark
-    const string SOURCE_NUMBER_SPACE = '/(\[\d+\]) (?=\[\d+\]|[;,.:)])/u';
+    // the white space between two source numbers e.g. [1] [3]
+    const string SOURCE_NUMBER_SPACE = '/(\[\d+\]) (?=\[\d+\])/u';
+    // the white space before a punctuation mark e.g. behind a source number or a number of a sample "3.2 TWh ."
+    const string PUNCTUATION_SPACE = '/ (?=[;,.:)])/u';
     const string CLASS_FIELD = 'field';
     const string CLASS_BUTTON = 'btn';
     const string CLASS_CHECK = 'check';
@@ -360,14 +362,15 @@ class html_page_diff
 
     /**
      * @param DOMNode $node any node of the page
-     * @return string the text of the node as the reader sees it, with single spaces and without a space between a
-     *                source number and a following source number or punctuation mark e.g. "[1][3];", because the
-     *                snapshot puts each number of a source on its own line (library::format_html)
+     * @return string the text of the node as the reader sees it, with single spaces and without a space between two
+     *                source numbers or before a punctuation mark e.g. "[1][3];" or "3.2 TWh.", because the snapshot
+     *                puts each number on its own line (library::format_html) and a sample may write a space there
      */
     private function text(DOMNode $node): string
     {
         $txt = trim(preg_replace('/\s+/u', ' ', $node->textContent));
-        return preg_replace(self::SOURCE_NUMBER_SPACE, '$1', $txt);
+        $txt = preg_replace(self::SOURCE_NUMBER_SPACE, '$1', $txt);
+        return preg_replace(self::PUNCTUATION_SPACE, '', $txt);
     }
 
     /**

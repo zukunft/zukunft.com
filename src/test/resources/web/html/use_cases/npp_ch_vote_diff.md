@@ -2,61 +2,34 @@
 
 Change the generated page npp_ch_vote.html so that it shows what the hand made sample npp_ch_vote_sample.html shows: add what is missing, correct what differs and remove what only the generated page has, unless the sample lacks it by mistake. A number can differ for a good reason, because the sample calculates its numbers with its own script, so check the value or the formula before changing it. Fix a finding in the use case json or in the calculator renderer, never in the sample or in the generated snapshot.
 
-## Missing in the generated page (14)
+## Missing in the generated page (3)
 
-- list item: Winter supply gap The four existing plants deliver 36 % of Swiss electricity and almost half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about 76 TWh by 2050. Without new plants the winter net import grows to 7.5 TWh in 2050; one EPR cuts it to 3.2 TWh . [2]
-- list item: Competitive if the construction cost stays moderate With state support and financing at 5 % instead of 8 %, two of four ETH/PSI models build 2 GW at 8'000 CHF/kW , and all four build 2.6 to 4.9 GW at 5'000 CHF/kW. [1]
-- list item: Lower and steadier wholesale prices A new plant lowers the average wholesale price by 7 to 9 CHF/MWh and dampens winter peaks of 130 to 135 CHF/MWh ; the avoided price volatility, outage and shortage risks are valued at about 520 million CHF per year. [2]
-- list item: Generation cost in the range of renewables Levelised cost 2050 of a new plant 80 to 155 CHF/MWh versus 60 to 130 CHF/MWh for rooftop PV and 60 to 100 CHF/MWh for Swiss onshore wind - before the storage, backup and grid cost that intermittent sources add. [2]
-- list item: Climate and land 10 to 20 g CO₂-eq/kWh over the life cycle against about 198 g for today's winter import mix; about 7'500 GWh per km² and year, 54 times the density of rooftop PV. [2]
-- list item: Value added and jobs About 1.6 billion CHF value added and 2'900 full-time jobs per year over 60 years of operation (study commissioned by economiesuisse). [2]
-- list item: An option, not an obligation Lifting the ban keeps the nuclear option open; whether a plant is built is decided later on cost and demand. [1][3]
-- list item: Not competitive under present conditions 19 energy experts of ETH Zurich and PSI, four models: new plants are too expensive without subsidies and state-borne financing risk, even at 5'000 to 8'000 CHF/kW . At 12'000 CHF/kW , the level of recent projects in Europe and the US, three of four models build none even with support. [1]
-- list item: 14 to 43 billion CHF The Swiss Academies of Sciences put the cost of one plant at 14 billion CHF (Westinghouse AP1000) or 21 billion CHF (EDF EPR) in the optimistic case, 25 or 43 billion CHF if the overruns of Olkiluoto, Flamanville, Hinkley Point and Vogtle repeat. [3]
-- list item: Permanent subsidies Even the pro study calculates a levelised cost of 115.5 CHF/MWh against a market price of 64 CHF/MWh : the market pays 55 %, the state about 625 million CHF per year. No Western new build of the last twenty years was financed without state support. [2]
 - list item: Too late for the gap it is meant to close About 23 years from the vote to commercial operation (2050); the existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten years of debate with nothing built. [2]
-- list item: Net zero is reachable without All four models reach net zero 2050 with 36 to 43 TWh of solar and 0.3 to 8.6 TWh of wind; hydro and PV form three quarters of the supply. Winter imports stay in every scenario, with or without new plants. [1]
 - list item: No cheaper electricity bill The models do not show a lower energy part of the tariff with new plants than with renewables; subsidies paid through the grid surcharge raise the bill.
 - list item: Accident, waste and cluster risk A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be covered - the pro study leaves the risk side out; an insurance study prices the risk below 0.0001 Rp/kWh, the opponents call it uninsurable. [2]
 
-## Different (47)
+## Different (31)
 
 - field: Construction cost (overnight), unit: the sample shows "CHF/kW" and the generated page "CHF per kW"
-- field: Construction cost (overnight), hint: the sample shows "Olkiluoto 3: 6'875 EUR/kW nominal; Flamanville 3: about 10'000 CHF/kW; BAK base case 8'826 CHF/kW incl. 11 % Swiss surcharge [2]" and the generated page "Olkiluoto 3: 6'875 EUR/kW nominal; Flamanville 3: about 10'000 CHF/kW; BAK base case 8'826 CHF/kW incl. 11 % Swiss surcharge [4]"
-- field: Cost of capital (WACC, real), hint: the sample shows "8 % market rate for nuclear, 5 % if the state bears part of the risk [1]" and the generated page "8 % market rate for nuclear, 5 % if the state bears part of the risk [3]"
 - field: Construction time, unit: the sample shows "a" and the generated page ""
-- field: Construction time, hint: the sample shows "Olkiluoto 3 took 18 years, Flamanville 3 about 17; BAK assumes 10 [3][2]" and the generated page "Olkiluoto 3 took 18 years, Flamanville 3 about 17; BAK assumes 10 [5][4]"
-- field: New nuclear capacity, hint: the sample shows "One EPR 1.63 GW, one AP1000 1.157 GW, two AP1000 2.314 GW [2]" and the generated page "One EPR 1.63 GW, one AP1000 1.157 GW, two AP1000 2.314 GW [4]"
 - field: Cost of the renewable alternative, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Cost of the renewable alternative, hint: the sample shows "Levelised cost 2050 of the PV and wind that would replace the nuclear kilowatt-hours: rooftop PV 50-130, wind 60-100 CHF/MWh [2]; Fraunhofer: PV 41-50, wind 43-92 EUR/MWh in Germany [4]" and the generated page "Levelised cost 2050 of the PV and wind that would replace the nuclear kilowatt-hours: rooftop PV 50-130, wind 60-100 CHF/MWh [4]; Fraunhofer: PV 41-50, wind 43-92 EUR/MWh in Germany [11]"
 - field: System cost of intermittent supply, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: System cost of intermittent supply, hint: the sample shows "Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]" and the generated page "Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [4]"
 - field: Value of secured winter supply, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Value of secured winter supply, hint: the sample shows "Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [2]" and the generated page "Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [4]"
-- field: Capacity factor, hint: the sample shows "Swiss plants 85-90 % historically, OECD median 88 %; BAK uses 85 % [2]" and the generated page "Swiss plants 85-90 % historically, OECD median 88 %; BAK uses 85 % [4]"
 - field: Economic lifetime, unit: the sample shows "a" and the generated page ""
-- field: Economic lifetime, hint: the sample shows "" and the generated page "[4]"
+- field: Economic lifetime, hint: the sample shows "" and the generated page "[2]"
 - field: Operating cost incl. fuel, decommissioning, waste, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Operating cost incl. fuel, decommissioning, waste, hint: the sample shows "BAK: 39.3 CHF/MWh for the EPR, 37 for the AP1000; existing plants produce at 44 to 49 CHF/MWh all-in [2][5]" and the generated page "BAK: 39.3 CHF/MWh for the EPR, 37 for the AP1000; existing plants produce at 44 to 49 CHF/MWh all-in [4][9]"
 - field: Interest-during-construction factor, unit: the sample shows "share" and the generated page "%"
-- field: Interest-during-construction factor, hint: the sample shows "Share of the construction time over which the full capital is on average financed (S-curve); 0.4 reproduces BAK's 2'868 million CHF of interest [2]" and the generated page "Share of the construction time over which the full capital is on average financed (S-curve); 0.4 reproduces BAK's 2'868 million CHF of interest [4]"
 - field: Interest-during-construction factor, value: the sample shows "0.4" and the generated page "40"
-- field: Electricity demand 2050, hint: the sample shows "Energy Perspectives 2050+ ZERO basis: 76 TWh; VSE: up to 90 TWh [3][2]" and the generated page "Energy Perspectives 2050+ ZERO basis: 76 TWh; VSE: up to 90 TWh [5][4]"
 - field: Winter share of nuclear output, unit: the sample shows "share" and the generated page "%"
-- field: Winter share of nuclear output, hint: the sample shows "Revisions fall into summer, so 55 % of the output is winter output (October to March) [2]" and the generated page "Revisions fall into summer, so 55 % of the output is winter output (October to March) [4]"
 - field: Winter share of nuclear output, value: the sample shows "0.55" and the generated page "55"
 - field: Winter share of the renewable alternative, unit: the sample shows "share" and the generated page "%"
 - field: Winter share of the renewable alternative, value: the sample shows "0.3" and the generated page "30"
 - field: Winter import price 2050, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Winter import price 2050, hint: the sample shows "Winter peaks of 130-135 CHF/MWh against an annual average of about 90 CHF/MWh in the model year 2050 without new plants [2]" and the generated page "Winter peaks of 130-135 CHF/MWh against an annual average of about 90 CHF/MWh in the model year 2050 without new plants [4]"
 - field: Summer export price 2050, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
 - field: Market price 2050 (real), unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Market price 2050 (real), hint: the sample shows "Axpo market simulation in prices of 2024; only used for the subsidy need, not for the verdict [2]" and the generated page "Axpo market simulation in prices of 2024; only used for the subsidy need, not for the verdict [4]"
-- field: Winter net import 2050 without new plants, hint: the sample shows "BAK balance model 7.5 TWh; the four ETH/PSI models 5.4 to 12.4 TWh [1][2]" and the generated page "BAK balance model 7.5 TWh; the four ETH/PSI models 5.4 to 12.4 TWh [3][4]"
 - field: Grid, metering and levies per kWh, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
-- field: Grid, metering and levies per kWh, hint: the sample shows "ElCom median 2026 for an H4 household: 27.7 Rp total, of which energy 12.11 Rp [6]" and the generated page "ElCom median 2026 for an H4 household: 27.7 Rp total, of which energy 12.11 Rp [10]"
 - field: Energy tariff 2050 without new plants, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
-- field: Energy tariff 2050 without new plants, hint: the sample shows "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference" and the generated page "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference [10]"
+- field: Energy tariff 2050 without new plants, hint: the sample shows "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference" and the generated page "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference [6]"
 - field: Decision threshold, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
 - row: New nuclear plant / Annual production, cells: the sample shows "12.14 TWh | 0 TWh | 12.14 TWh" and the generated page "12.14 TWh | 0.00 TWh | +12.14 TWh"
 - row: New nuclear plant / Levelised cost of electricity, cells: the sample shows "114.4 CHF/MWh | 100.0 CHF/MWh | +14.4 CHF/MWh" and the generated page "114.4 CHF per MWh | 100.0 CHF per MWh | +14.4 CHF per MWh"
@@ -69,22 +42,11 @@ Change the generated page npp_ch_vote.html so that it shows what the hand made s
 - row: Cost for the consumers / Household bill at 4'500 kWh, cells: the sample shows "1'246 CHF/a | 1'247 CHF/a | -0 CHF/a" and the generated page "1'246 CHF | 1'247 CHF | 0 CHF"
 - row: Cost for the consumers / Break-even construction cost, cells: the sample shows "8'891 CHF/kW |  | " and the generated page "8'891 CHF per kW |  | "
 
-## Only in the generated page (19)
+## Only in the generated page (8)
 
-- list item: Winter supply gap The four existing plants deliver 36 % of Swiss electricity and almost half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about 76 TWh by 2050. Without new plants the winter net import grows to 7.5 TWh in 2050; one EPR cuts it to 3.2 TWh . [4]
-- list item: Competitive if the construction cost stays moderate With state support and financing at 5 % instead of 8 %, two of four ETH/PSI models build 2 GW at 8'000 CHF/kW , and all four build 2.6 to 4.9 GW at 5'000 CHF/kW. [3]
-- list item: Lower and steadier wholesale prices A new plant lowers the average wholesale price by 7 to 9 CHF/MWh and dampens winter peaks of 130 to 135 CHF/MWh ; the avoided price volatility, outage and shortage risks are valued at about 520 million CHF per year. [4]
-- list item: Generation cost in the range of renewables Levelised cost 2050 of a new plant 80 to 155 CHF/MWh versus 60 to 130 CHF/MWh for rooftop PV and 60 to 100 CHF/MWh for Swiss onshore wind - before the storage, backup and grid cost that intermittent sources add. [4]
-- list item: Climate and land 10 to 20 g CO₂-eq/kWh over the life cycle against about 198 g for today's winter import mix; about 7'500 GWh per km² and year, 54 times the density of rooftop PV. [4]
-- list item: Value added and jobs About 1.6 billion CHF value added and 2'900 full-time jobs per year over 60 years of operation (study commissioned by economiesuisse). [4]
-- list item: An option, not an obligation Lifting the ban keeps the nuclear option open; whether a plant is built is decided later on cost and demand. [3][5]
-- list item: Not competitive under present conditions 19 energy experts of ETH Zurich and PSI, four models: new plants are too expensive without subsidies and state-borne financing risk, even at 5'000 to 8'000 CHF/kW . At 12'000 CHF/kW , the level of recent projects in Europe and the US, three of four models build none even with support. [3]
-- list item: 14 to 43 billion CHF The Swiss Academies of Sciences put the cost of one plant at 14 billion CHF (Westinghouse AP1000) or 21 billion CHF (EDF EPR) in the optimistic case, 25 or 43 billion CHF if the overruns of Olkiluoto, Flamanville, Hinkley Point and Vogtle repeat. [5]
-- list item: Permanent subsidies Even the pro study calculates a levelised cost of 115.5 CHF/MWh against a market price of 64 CHF/MWh : the market pays 55 %, the state about 625 million CHF per year. No Western new build of the last twenty years was financed without state support. [4]
-- list item: Too late for the gap it is meant to close About 23 years from the vote to commercial operation (2050); the existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten years of debate with nothing built. [4][6]
-- list item: Net zero is reachable without All four models reach net zero 2050 with 36 to 43 TWh of solar and 0.3 to 8.6 TWh of wind; hydro and PV form three quarters of the supply. Winter imports stay in every scenario, with or without new plants. [3]
-- list item: No cheaper electricity bill The models do not show a lower energy part of the tariff with new plants than with renewables; subsidies paid through the grid surcharge raise the bill. [7]
-- list item: Accident, waste and cluster risk A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be covered - the pro study leaves the risk side out; an insurance study prices the risk below 0.0001 Rp/kWh, the opponents call it uninsurable. [4][8]
+- list item: Too late for the gap it is meant to close About 23 years from the vote to commercial operation (2050); the existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten years of debate with nothing built. [2][9]
+- list item: No cheaper electricity bill The models do not show a lower energy part of the tariff with new plants than with renewables; subsidies paid through the grid surcharge raise the bill. [10]
+- list item: Accident, waste and cluster risk A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be covered - the pro study leaves the risk side out; an insurance study prices the risk below 0.0001 Rp/kWh, the opponents call it uninsurable. [2][11]
 - list item: SRF Blackout initiative 2026
 - list item: 20 Minuten referendum filed 2026
 - list item: SRF Axpo energy report 2026
