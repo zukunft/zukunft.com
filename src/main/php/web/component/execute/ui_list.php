@@ -2816,6 +2816,29 @@ class ui_list extends ui_base
     }
 
     /**
+     * the phrases of the items whose number a field shows, so that no assumption field repeats it e.g. the share
+     * price of the ABB share decision (assumption_fields); not a phrase selector, which shows the option phrases and
+     * not the numbers of their values, so that e.g. the measured east-west yield factor of the PV page stays an assumption
+     *
+     * @param calculator $calc the calculator of the page
+     * @param array $items the input items of the calculator
+     * @param data_object $dto the request cache with the field triples
+     * @param user_message $msg to report a problem of the cache
+     * @return array the names of the field phrases e.g. "price"
+     */
+    function calculator_number_names(calculator $calc, array $items, data_object $dto, user_message $msg): array
+    {
+        $result = [];
+        foreach ($items as $item) {
+            $phr = $calc->item_phrase($item);
+            if ($phr != null and $this->field_type($phr, $dto, $msg) != triples::FIELD_PHRASE_SELECTOR_TYPE) {
+                $result[] = $phr->name();
+            }
+        }
+        return $result;
+    }
+
+    /**
      * add the values that a result may use to the request cache: the values of the phrases of
      * the context of the result, without the units, the times and the quality words, whose values
      * are too many to load and never an operand on their own; by default the values of all phrases
@@ -3098,11 +3121,37 @@ class ui_list extends ui_base
             $input .= $html->span($unit_text, styles::INPUT_UNIT);
         }
         $input .= $this->calculator_remove_button($calc, $phr, $instance);
-        // a text that names its sources by a placeholder gets no generated source number
-        $hint_html = preg_match(self::CALC_TEXT_PATTERN, $hint)
+        $hint_html = $this->calculator_field_hint($hint, $phr, $val, $dbo, $dto, $src_ids, $msg);
+        return $html->div($html->label($text, $name) . $html->div($input, styles::INPUT_ROW) . $hint_html, styles::INPUT_FIELD);
+    }
+
+    /**
+     * the hint of a number or a read only field; a text that names its sources by a placeholder gets no generated
+     * source number, like the hint of the trailing EPS of the ABB share decision
+     *
+     * @param string $hint the hint of the item of the field
+     * @param phrase $phr the phrase of the field e.g. trailing EPS
+     * @param sandbox_value|null $val the number that the field shows
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache with the values
+     * @param array $src_ids the sources of the page in the order of their number
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the hint with its placeholders replaced, else with the source numbers of the field
+     */
+    function calculator_field_hint(
+        string         $hint,
+        phrase         $phr,
+        ?sandbox_value $val,
+        word|triple    $dbo,
+        data_object    $dto,
+        array          $src_ids,
+        user_message   $msg
+    ): string
+    {
+        $html = new html_base();
+        return preg_match(self::CALC_TEXT_PATTERN, $hint)
             ? $html->span($this->calculator_text($hint, $dbo, $dto, $dto->val_lst, $src_ids, $msg), styles::INPUT_HINT)
             : $this->calculator_hint($hint, $this->field_source_refs($phr, $val, $dto, $src_ids, $msg));
-        return $html->div($html->label($text, $name) . $html->div($input, styles::INPUT_ROW) . $hint_html, styles::INPUT_FIELD);
     }
 
     /**
@@ -3471,7 +3520,8 @@ class ui_list extends ui_base
             $num = $num * 100;
             $unit = sandbox_value::UNIT_SEPARATOR . sandbox_value::UNIT_PERCENT;
         }
-        $sign = $num > 0 ? self::SENSITIVITY_PLUS : '';
+        // the sign of the shown number, so that a change that rounds to zero is " (0 %)" and not " (+0 %)"
+        $sign = round($num, $fmt->decimals) > 0 ? self::SENSITIVITY_PLUS : '';
         return self::SENSITIVITY_CHANGE_START . $sign . $fmt->text($num) . $unit . self::SENSITIVITY_CHANGE_END;
     }
 
@@ -3658,10 +3708,29 @@ class ui_list extends ui_base
             $val = $this->calculator_read_only_result($phr, $dto, $msg);
         }
         $number = $val == null ? '' : $this->calculator_rough_text($val, $msg, 1);
-        $refs = $this->field_source_refs($phr, $val, $dto, $src_ids, $msg);
-        return $html->div($html->label_no_for($html->esc($calc->label($item)))
+        $text = $html->esc($calc->label($item));
+        // the own tag of the item e.g. measured of the trailing EPS, which the page calculates from the reported EPS
+        $tag = $calc->tag($item);
+        if ($tag != '' and $val != null) {
+            $text .= ' ' . $html->span($html->esc($tag), $this->read_only_tag_style($val));
+        }
+        return $html->div($html->label_no_for($text)
             . $html->div($html->esc($number), styles::INPUT_READ_ONLY)
-            . $this->calculator_hint($calc->hint($item), $refs), styles::INPUT_FIELD);
+            . $this->calculator_field_hint($calc->hint($item), $phr, $val, $dbo, $dto, $src_ids, $msg), styles::INPUT_FIELD);
+    }
+
+    /**
+     * @param value|result $val the number of the read only field
+     * @return string the style of its own tag: measured or assumed by the source of a value, or of a tag for a result,
+     *                whose own tag says how its operands have been found
+     */
+    private function read_only_tag_style(value|result $val): string
+    {
+        $result = styles::INPUT_TAG;
+        if ($val instanceof value) {
+            $result = $val->source_id() == null ? styles::INPUT_TAG_ASSUMED : styles::INPUT_TAG_MEASURED;
+        }
+        return $result;
     }
 
     /**
@@ -4429,11 +4498,12 @@ class ui_list extends ui_base
                     // a flagged row shows the plus sign like a flagged column, a flagged group only the style of the sign
                     $plus = $calc->has_flag($row, triples::CALCULATOR_SIGNED);
                     $signed = ($grp_signed and !$plus);
-                    $decimals = $this->row_decimals($calc->item_phrase($row), $dto->val_lst);
                     $cells = '';
-                    foreach (array_keys($cols) as $c) {
-                        $col_plus = ($cols[$c][calculator::COLUMN_PLUS] ?? false);
-                        $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$col_plus, $with_unit, $msg, $decimals, $plus or $col_plus);
+                    foreach ($cols as $c => $col) {
+                        $cell_plus = $this->calculator_cell_plus($calc, $row, $col);
+                        $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$cell_plus, $with_unit, $msg,
+                            $this->calculator_cell_decimals($calc, $row, $col, $dto->val_lst), $plus or $cell_plus,
+                            $this->calculator_cell_sub($calc, $row, $col));
                     }
                     $first = $html->esc($calc->label($row, $grp) . $this->calculator_row_number($calc, $row, $dbo, $dto, $msg))
                         . $this->calculator_sub($calc, $row, $dbo, $dto, $lst, $msg);
@@ -4471,6 +4541,48 @@ class ui_list extends ui_base
     private function row_decimals(?phrase $phr, value_list $lst): ?int
     {
         return $phr == null ? null : $this->decimals_of([$phr], $lst);
+    }
+
+    /**
+     * the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with one decimal,
+     * else of the item that defines the cell, its calculator cell item or its column item e.g. the vs. price column;
+     * the item and not its phrase, because the phrase of a column may set the decimals of a detail table e.g. original
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $row the row item of the cell
+     * @param array $col the column of the cell (calculator::columns)
+     * @param value_list $lst the values with the property values
+     * @return int|null the decimals that the page sets, null for the decimals of the column format
+     */
+    function calculator_cell_decimals(calculator $calc, phrase $row, array $col, value_list $lst): ?int
+    {
+        $item = $calc->cell_item($row, $col[1]) ?? $col[calculator::COLUMN_ITEM] ?? null;
+        return $this->row_decimals($calc->item_phrase($row), $lst) ?? $this->row_decimals($item, $lst);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $row the row item of the cell
+     * @param array $col the column of the cell (calculator::columns)
+     * @return bool true if the cell shows the plus sign: a cell of a calculator cell item only by the flag of the item,
+     *              because it shows another number than the column e.g. the sell threshold in the vs. price column
+     */
+    function calculator_cell_plus(calculator $calc, phrase $row, array $col): bool
+    {
+        $item = $calc->cell_item($row, $col[1]);
+        return $item == null ? ($col[calculator::COLUMN_PLUS] ?? false) : $calc->has_flag($item, triples::CALCULATOR_SIGNED);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $row the row item of the cell
+     * @param array $col the column of the cell (calculator::columns)
+     * @return string the label of the calculator cell item of the cell behind its number e.g. "vs. fair", else ''
+     */
+    function calculator_cell_sub(calculator $calc, phrase $row, array $col): string
+    {
+        $item = $calc->cell_item($row, $col[1]);
+        return $item == null ? '' : $calc->own_label($item);
     }
 
     /**
@@ -6189,8 +6301,26 @@ class ui_list extends ui_base
         $shown = (float)$val->number() * $fmt->factor;
         if ($whole_decimals !== null and $shown == floor($shown)) {
             $fmt->decimals = min($fmt->decimals, $whole_decimals);
+        } elseif ($shown != floor($shown)) {
+            // no zero behind the last decimal of the number e.g. 8.3 g/kWh and not 8.30 g/kWh
+            $fmt->decimals = $this->shown_decimals($shown, $fmt->decimals);
         }
         return $this->calculator_cell_text($val, $fmt, true, $msg);
+    }
+
+    /**
+     * @param float $num the number as it is shown e.g. 8.3 in g/kWh
+     * @param int $decimals the most decimals that the number is shown with e.g. 2 for three digits
+     * @return int the decimals of the number up to the given ones e.g. 1 for 8.3, the given ones for 8.2967
+     */
+    function shown_decimals(float $num, int $decimals): int
+    {
+        $exact = round($num, number_format::NOISE_DECIMALS);
+        $result = 0;
+        while ($result < $decimals and abs(round($exact, $result) - $exact) >= pow(10, -number_format::NOISE_DECIMALS)) {
+            $result++;
+        }
+        return $result;
     }
 
     /**

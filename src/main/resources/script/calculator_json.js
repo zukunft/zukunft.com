@@ -1700,8 +1700,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function sensitivityChange(entry, num) {
         const percent = entry !== null && showsPercent(entry);
         const shown = percent ? num * 100 : num;
-        const text = formatNumber(shown, percent ? SENSITIVITY_PERCENT_DECIMALS : SENSITIVITY_CHANGE_DECIMALS);
-        const result = ' (' + (shown > 0 ? '+' : '') + text + (percent ? ' ' + UNIT_PERCENT : '') + ')';
+        const decimals = percent ? SENSITIVITY_PERCENT_DECIMALS : SENSITIVITY_CHANGE_DECIMALS;
+        const text = formatNumber(shown, decimals);
+        // the sign of the shown number, so that a change that rounds to zero is " (0 %)" and not " (+0 %)"
+        const result = ' (' + (roundedNumber(shown, decimals) > 0 ? '+' : '') + text + (percent ? ' ' + UNIT_PERCENT : '') + ')';
         return result;
     }
 
@@ -1727,10 +1729,24 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function roughText(entry, wholeDecimals) {
         const formats = columnFormats([entry], true, FMT.rough_digits);
         const fmt = formats.get(unitOf(entry));
-        if (Number.isInteger(Number(entry.number) * fmt.factor)) {
+        const shown = Number(entry.number) * fmt.factor;
+        if (Number.isInteger(shown)) {
             fmt.decimals = Math.min(fmt.decimals, wholeDecimals);
+        } else {
+            // no zero behind the last decimal of the number e.g. 8.3 g/kWh and not 8.30 g/kWh
+            fmt.decimals = shownDecimals(shown, fmt.decimals);
         }
         return numberText(entry, formats, true);
+    }
+
+    /* the decimals of the number up to the given ones e.g. 1 for 8.3, the given ones for 8.2967 (ui_list::shown_decimals) */
+    function shownDecimals(num, decimals) {
+        const exact = Number(num.toFixed(NOISE_DECIMALS));
+        let result = 0;
+        while (result < decimals && Math.abs(Number(exact.toFixed(result)) - exact) >= Math.pow(10, -NOISE_DECIMALS)) {
+            result++;
+        }
+        return result;
     }
 
     /* the hint of a row with the number of each phrase in curly brackets or an empty text if a number is missing (ui_list::calculator_hint_numbers) */
@@ -1968,7 +1984,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function readOnlyField(item, name) {
         const entry = fieldEntry(name) || readOnlyResult(name);
         const number = entry === null ? '' : roughText(entry, 1);
-        const result = block('div', '<label>' + esc(label(item)) + '</label>' + block('div', esc(number), STYLE.readOnly)
+        let text = esc(label(item));
+        // the own tag of the item e.g. measured of the trailing EPS (ui_list::read_only_tag_style)
+        const tagOwn = ownText(item.name, KW.tag);
+        if (tagOwn && entry !== null) {
+            const tagStyle = entry.result ? STYLE.tag : (entry.source ? STYLE.tagMeasured : STYLE.tagAssumed);
+            text += ' ' + block('span', esc(tagOwn), tagStyle);
+        }
+        const result = block('div', '<label>' + text + '</label>' + block('div', esc(number), STYLE.readOnly)
             + hintHtml(hint(item), fieldSourceRefs(name, entry)), STYLE.field, item.name);
         return result;
     }
@@ -2379,7 +2402,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const heading = ownText((group(KW.input) || {}).name, KW.label) || TEXTS[TXT.inputs];
             result = block('div', block('h2', esc(heading)) + presets() + fields(inputs, false)
                 + block('div', warningTexts(), STYLE.warnings) + caseField() + buttons(group(KW.input), settings.save || ''), STYLE.inputs);
-            const listed = assumptions.map(function (item) {
+            // also the inputs with a number, whose value may lack the page phrase e.g. the share price of the ABB share,
+            // but no phrase selector, whose option values e.g. the east-west yield factor stay assumptions (ui_list::calculator_number_names)
+            const listed = inputs.filter(function (item) {
+                return fieldType(item.to) !== KW.selector;
+            }).concat(assumptions).map(function (item) {
                 return item.to;
             });
             const assumed = fields(assumptions, true) + operandFields(listed) + buttons(group(KW.assumption));
@@ -2584,10 +2611,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 result = Object.assign({}, cells[0], {number: Number(cells[0].number) - Number(cells[1].number)});
             }
         } else {
-            const cellGroup = property(row.name, KW.cell);
-            const cell = cellGroup === null ? undefined : subItems(cellGroup.name, VERB.has).find(function (item) {
-                return filterOf(item) === col.to;
-            });
+            const cell = cellItem(row, col);
             if (cell !== undefined) {
                 result = cellEntry([page.name, cell.to]);
             } else {
@@ -2597,6 +2621,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 }
             }
         }
+        return result;
+    }
+
+    /* the item of the calculator cell list of the row whose filter is the column, undefined if the row has none (calculator::cell_item) */
+    function cellItem(row, col) {
+        const cellGroup = property(row.name, KW.cell);
+        const result = cellGroup === null ? undefined : subItems(cellGroup.name, VERB.has).find(function (item) {
+            return filterOf(item) === col.to;
+        });
         return result;
     }
 
@@ -2640,7 +2673,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     const signed = groupSigned && !plus;
                     const decimals = decimalsOf([r.row.to]);
                     const cells = r.cells.map(function (e, i) {
-                        return cellHtml(e, formats[i], signed && !cols[i].plus, withUnit, decimals, plus || cols[i].plus);
+                        // a cell of a cell item shows the plus sign by the flag of the item, the decimals of the row else of
+                        // the item or of the column item and the label of the item behind the number (ui_list::calculator_cell_plus,
+                        // calculator_cell_decimals, calculator_cell_sub)
+                        const cell = cellItem(r.row, cols[i]);
+                        const cellPlus = cell === undefined ? cols[i].plus : hasFlag(cell, KW.signed);
+                        const cellDecimals = decimals !== null ? decimals : decimalsOf([cell === undefined ? cols[i].name : cell.name]);
+                        const sub = cell === undefined ? '' : (ownText(cell.name, KW.label) || '');
+                        return cellHtml(e, formats[i], signed && !cellPlus, withUnit, cellDecimals, plus || cellPlus, sub);
                     }).join('');
                     const first = esc(label(r.row, g) + rowNumber(r.row)) + rowSub(r.row);
                     body += block('tr', block('td', first) + cells, hasFlag(r.row, KW.highlight) ? STYLE.key : '', r.row.name);

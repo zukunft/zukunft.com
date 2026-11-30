@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1775 of 6574 public functions have at least 2 unit test calls; the 4589 functions below do not; the 210 functions of the last section are called nowhere
+1780 of 6581 public functions have at least 2 unit test calls; the 4591 functions below do not; the 210 functions of the last section are called nowhere
 
 ## 1826 functions of main backend have no test at all
 
@@ -2101,7 +2101,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 892 functions of frontend have no test at all
+## 893 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2125,6 +2125,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- calculator
     \-- arguments - 0 unit test calls
     \-- button_label - 0 unit test calls
+    \-- cell_item - 0 unit test calls
     \-- diagram_title - 0 unit test calls
     \-- more - 0 unit test calls
     \-- number_note - 0 unit test calls
@@ -4523,7 +4524,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 560 functions of frontend have incomplete tests
+## 561 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -5050,6 +5051,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- calculator_arguments - 1 unit test calls
     \-- calculator_diagrams - 1 unit test calls
     \-- calculator_notes - 1 unit test calls
+    \-- calculator_number_names - 1 unit test calls
     \-- calculator_sensitivity - 1 unit test calls
     \-- calculator_sources - 1 unit test calls
     \-- formula_list - 6 unit test calls shared by 4 classes

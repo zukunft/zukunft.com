@@ -351,6 +351,9 @@ class triple_names
     // the read only, checkbox and repeated field of the calculator input test
     const int CALC_FIELDS_FIRST_ID = 920;
     const string CALC_ADD_LABEL = 'Add canton';
+    // the keyword and the own tag of the read only field of the field type test, with free ids above the detail style
+    const int CALC_READ_ONLY_TAG_FIRST_ID = 1999;
+    const string CALC_READ_ONLY_TAG = 'counted';
     // the warning of the calculator input test, which follows the triples of the field types
     const int CALC_WARNING_FIRST_ID = 910;
     const string CALC_WARNING_COM = 'Too many inhabitants.';
@@ -395,6 +398,8 @@ class triple_names
     const string CALC_VERDICT_NO_START = 'Clear no with ';
     const string CALC_VERDICT_NO = self::CALC_VERDICT_NO_START . '{result:' . word_names::INHABITANTS . ':0}';
     const string CALC_VERDICT_NOTE = 'A rough estimate';
+    // the label of a cell item behind its number, like "vs. fair" of the P/E of the ABB share decision
+    const string CALC_CELL_NOTE = 'in 2019';
     const string CALC_VERDICT_SCALE = 'Zurich verdict scale';
     const string CALC_SCALE_COM = 'yes | no';
     const string CALC_SENSITIVITY_LABEL = 'What if';

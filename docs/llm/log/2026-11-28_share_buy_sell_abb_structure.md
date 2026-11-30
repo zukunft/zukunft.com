@@ -503,6 +503,8 @@ section are still empty. The changes are rows of "Unexpected changes".
 | `src/test/php/unit_read/phrase_data_read_tests.php` | the `??` and the call chain in the two asserts | named variables in the line before | follow-up finding 4 |
 | this log | the empty unexpected changes | these rows | follow-up finding 5 |
 | `src/test/php/unit_write/a_selected_test.php` | the PV, portfolio split and NPP pages off | on | follow-up finding 1: their assumptions lose a field if one of their input values lacks the page phrase |
+| `pv_lifetime_balance_no_js.html`, `pv_lifetime_balance_diff.md` | the assumption field "east-west yield factor" | missing | run of 2026-11-29: the input "yield factor" of the PV page is a phrase selector, which shows the option phrases and not their numbers; the fix of follow-up finding 1 lists it and so skips the measured value [east-west, yield factor]; the auto update wrote the snapshot without the field; fixed in section 10 |
+| `src/main/resources/script/calculator_json.js` (`inputPanel`) | `listed` of the assumption items | unchanged | review of 2026-11-29: the fix of follow-up finding 1 was not done in the script, so the page with javascript still shows the input values without the page phrase as assumptions; fixed in section 10 |
 
 A value that the walk adds without the page phrase is an assumption of the page unless a field shows it, so a change
 of the walk is checked against the assumption fields too; and the field of a formula result has no number on the page
@@ -567,6 +569,8 @@ Planned:
 
 | file | old | new | reason |
 |---|---|---|---|
+| `share_buy_sell_abb_diff.md` (row Earnings multiple) | an empty sub text | "3.75 CHF x 22.0", the sample "3.11 CHF x 22.0" | run of 2026-11-29: `{result:EPS 2027 estimate:2}` finds no number of the page and takes the USD value of the field; the result [ABB, EPS 2027 estimate, CHF] of the formula `currency conversion per share` has no page phrase, so `phrase_data` does not export it; fixed in section 10 |
+| `ui_list.php` (`sensitivity_change`), `calculator_json.js` (`sensitivityChange`) | — | the sign of the change before it is rounded | review of 2026-11-29: a change of a share below 0.5 % shows as "+0 %"; fixed in section 10 |
 
 
 ## 9. the units of the ABB page
@@ -625,3 +629,401 @@ Planned:
 | file | old | new | reason |
 |---|---|---|---|
 | `src/test/php/unit_read/word_read_tests.php` (`load_by_type`) | the words of the type percent are exactly "percent" | contain "percent" | the run failed with `actual: "percent","percent per year"`: the ABB file adds the word `percent per year` with the type percent, so the read test checks only that the system word is found, not that no use case adds a word of the type |
+| `share_buy_sell_abb_diff.md` (row PEG ratio) | "1.96" as the sample | "1.96 x" | run of 2026-11-29: the formula engine gives the PEG result the word `factor` of its operand forward P/E, which the unit now shows; asked: kept, because the PEG is a multiple like the P/E |
+| `share_buy_sell_abb_diff.md` (field Years of explicit cash flow growth) | the hint of the present value factor | the hint "the years of explicit cash flow growth before the terminal value" | run of 2026-11-29: the expected change was wrong, the field shows the description of its own value as the hint like the three weight fields, which the sample lacks; asked: left, only this correction |
+| the NPP page, `npp_ch_vote_diff.md` | "17.3 CHF", "612 CHF" | "17.3 billion CHF", "612 million CHF" | run of 2026-11-29: as expected, the scaling of the cells; one difference less |
+
+
+## 10. the review findings 2 to 6 of the run of 2026-11-29
+
+### Request
+
+"fix the review findings 2 to 6": 2. the PV page lost the assumption field "east-west yield factor"; 3. the sub text
+of the earnings multiple shows the USD estimate "3.75" with the unit CHF; 4. the PEG cell shows "1.96 x"; 5. the
+field of the years still has a hint; 6. a change of a share below 0.5 % in a sensitivity cell shows as "+0 %".
+
+Asked: finding 3; answer: bring the CHF result to the page, so that the sub text shows "3.11 CHF" as the sample.
+Asked: finding 4; answer: keep the "x". Asked: finding 5; answer: only correct the log. Findings 4 and 5 are rows of
+the unexpected changes of section 9, findings 2 and 3 also rows of sections 7 and 8, whose tables are frozen.
+
+Checked before the first edit:
+- `system_page::calculator_input` lists the phrases of all input items; `ui_list::assumption_fields` skips a value
+  that has any listed phrase; a phrase selector (`ui_list::field_type`, `calculator_json.js` `fieldType`) shows the
+  option phrases and not the numbers of their values, so e.g. the measured value [east-west, yield factor] of the PV
+  page is no number of a field
+- `calculator_json.js` `inputPanel` lists only the assumption items, the fix of follow-up finding 1 of section 7 is
+  missing in the script
+- the result [ABB, EPS 2027 estimate, CHF] = 3.1125 of `currency conversion per share` (calc-validation) has no page
+  phrase, because no operand has it; `cfg/export/phrase_data` exports only the results of the page phrase
+- PHP `number_format` and `calculator_json.js` `formatNumber` show no "-0", only the sign is taken before the rounding
+
+Planned:
+- `ui_list::calculator_number_names` and `calculator_json.js` `inputPanel`: the inputs that are no phrase selector
+  are listed with the assumptions; a test with the selector canton of the calculator input test
+- `ui_list::sensitivity_change` and `sensitivityChange`: the sign of the rounded change; a test with a share of 0.4 %
+- finding 3: see the expected change
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/component/execute/system_page.php` (`calculator_input`), `src/main/php/web/component/execute/ui_list.php` (`calculator_number_names`), `src/main/resources/script/calculator_json.js` (`inputPanel`), `src/test/php/unit_ui/use_case_ui_tests.php` | every input listed; the script lists only the assumptions | the inputs without a phrase selector, also in the script | finding 2: the field "east-west yield factor" of the PV page back; the page with javascript without the input values as assumptions |
+| `ui_list.php` (`sensitivity_change`), `calculator_json.js` (`sensitivityChange`), `use_case_ui_tests.php`, `src/test/php/create/test_values.php` | the sign of the change | the sign of the rounded change | finding 6: " (0 %)" for a change of 0.4 % |
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` (calc-validation) | the result [ABB, EPS 2027 estimate, CHF] of `currency conversion per share`; the context of the forward P/E without the page phrase | the result with `ABB share decision`; the context of the forward P/E with it | finding 3: the sub text of the earnings multiple "3.11 CHF x 22.0"; the import stores the `words` of a calc-validation entry as the group of its result (`result::import_mapper`), and the check takes an operand only if all its phrases are in the context (`data_object::number_by_names`), so the forward P/E needs the page phrase in its context to find the converted EPS |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `pv_lifetime_balance_no_js.html`, `pv_lifetime_balance_diff.md` | without the field | the field "east-west yield factor" | finding 2 |
+| `share_buy_sell_abb_js.html`, `pv_lifetime_balance_js.html`, the other `*_js.html` | the input values without the page phrase as assumptions | without them | the script lists the number inputs |
+| `share_buy_sell_abb_diff.md` | "3.75 CHF x 22.0" | "3.11 CHF x 22.0" | finding 3 |
+| `src/test/resources/unit/result/list.csv`, the ABB pages and `src/test/js/share_buy_sell_abb_cases.js` | — | the group of the converted EPS and the context of the forward P/E | finding 3: a result more on the page; the input field of the EPS 2027 keeps the USD value, because a field takes only values (`ui_list::calculator_value`, `fieldEntry`) |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 11. the decimals of the result table, the expected return in %/a and the trailing EPS of the ABB page
+
+### Request
+
+"try to reduce the differences reported in share_buy_sell_abb_diff.md e.g. 'Missing in the generated page (4) ...
+Different (25) ... Only in the generated page (1) ...'" (the report of the run before section 10, so the sub text of
+the earnings multiple goes with section 10)
+
+Asked: which of the remaining differences; answer: the row decimals and %/a, the column decimals, the rows of the
+analyst consensus and of the weighted target price, and the "vs. fair" cells, the sell threshold and the trailing EPS.
+Asked: the trailing EPS, a formula result in an input field; answer: a read only field. Asked: the weight of 100 % of
+the weighted target price; answer: a stored value. Left by earlier answers: the presets without javascript (by design,
+`docs/json_structure.md`), "$" for USD, the hints of the values, the "x" of the PEG and 68.48 for the exact 68.475.
+The cells of the rows are section 12, because a section has at most three expected changes.
+
+Checked before the first edit:
+- the result table sets the decimals of a whole row by `[row phrase, calculator decimals]` (`ui_list::row_decimals`,
+  `calculator_json.js` `resultTable`); a column has no decimals in the result table, only in a detail table
+  (`cell_decimals`); the sample shows the P/E, the EV/EBITA and the expected return with one decimal, the CHF of the
+  methods with two and the vs. price column with one, also the sell threshold of the buy row with two
+- a cell with decimals shows a share with the symbol of its percent phrase (`calculator_cell_text`, `percentText`), so
+  the expected return in percent per year shows "%/a"
+- the trailing EPS is the result [ABB, trailing EPS, USD] of `trailing EPS formula` without the page phrase, so the page
+  data lacks it; a read only field takes the one result of the page with its phrase (`calculator_read_only_result`,
+  `readOnlyResult`); the trailing P/E takes it as an operand, so its context needs the page phrase too (section 10)
+
+Planned:
+- `share_buy_sell_abb.json`: `calculator decimals` = 1 for the rows trailing P/E, forward P/E, EV/EBITA and expected
+  return and for the phrase upside; the result of the expected return in percent per year
+- `ui_list::calculation_table` and `calculator_json.js` `resultTable`: without decimals of the row a cell takes the
+  decimals of the phrase that selects its number, the phrase of its calculator cell item or of its column
+- `share_buy_sell_abb.json`: the trailing EPS field read only, its result and the context of the trailing P/E with the
+  page phrase
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` (decimals, expected return) | no decimals; the expected return in percent | the keyword `calculator decimals`, the decimals 1 of the rows, of the column item upside and of the cell item of the upside of the weighted target price; the expected return in percent per year | "31.8 x", "23.4 x", "19.3 x", "-1.5 %/a" as the sample |
+| `src/main/php/web/component/execute/ui_list.php` (`calculation_table`, `calculator_cell_decimals`), `src/main/php/web/component/execute/calculator.php` (`cell_item`, `columns` with the column item), `src/main/resources/script/calculator_json.js` (`resultTable`, `cellItem`), `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/create/test_triples.php`, `src/test/php/create/test_values.php`, `docs/json_structure.md` | the decimals of the row or of the column format | without decimals of the row the decimals of the cell item or of the column item; the item and not its phrase, because the portfolio split sets `[original, calculator decimals]` for its detail tables and has the result column original | the vs. price column with one decimal e.g. "-10.6 %" |
+| `share_buy_sell_abb.json` (trailing EPS) | a number field without a number; the result without the page phrase | the keyword `calculator read only` and the flag; the result and the context of the trailing P/E with the page phrase | the calculated "2.76" in the field |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md`, `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | the decimal differences, the empty trailing EPS | fewer; the trailing EPS "2.76 $" without the tag "measured" and the unit of an input | the read only field shows the number with its unit in one text and no tag |
+| the other calculator pages | — | none | no other result table has a cell item or the decimals of a column phrase (checked by the run) |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file | — | moved ids | re-pin: the words decimals, read and only, the triples read only, `calculator decimals`, `calculator read only` and the flag, and the decimal values |
+| `use_case_ui_tests.php` (decision fixture) | — | the keyword `calculator decimals` | the test of the decimals of a cell item and of a column item, at the end of `calculator_zh_decision` |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `system_views_read_tests.php` (`assert_sample_case`, the run of 2026-11-30) | the cases standard, high and low type every number into the generated page | "... and into the generated page" fails with the missing field "Earnings per share, last twelve months" in each case | the trailing EPS is read only now, so the generated page has no input with that label, but `src/test/js/share_buy_sell_abb_cases.js` still types a number into it; not foreseen by the expected changes, because the case script was not checked for the fields that become read only; fixed in section 13 |
+| `share_buy_sell_abb_diff.md` (the run of 2026-11-30 after section 15) | no hint difference of the trailing EPS | the hint of the server page shows the placeholder "{source:ABB Ltd, Q..." instead of the source numbers "[1][4]" | `ui_list::calculator_read_only` gives the hint to `calculator_hint` without replacing its placeholders, which `calculator_number` does by `calculator_text`; the javascript page replaces them (`hintHtml`), so only the server page shows it; not foreseen, because the hint of a read only field had never a placeholder; fixed in section 16 |
+
+
+## 12. the cells of the analyst consensus, the weighted target price, the buy row and the P/E rows of the ABB page
+
+### Request
+
+The cells of the request of section 11.
+
+Checked before the first edit:
+- a cell takes the number with the page phrase, the row phrase and the column phrase and the fewest phrases
+  (`calculator_result`, `cellEntry`), or of the phrase of a calculator cell item of the row with the column as its
+  filter (`calculator::cell_phrase`, `resultCell`)
+- the analyst consensus row: its target cell takes the method upside [page, upside, target price, analyst consensus]
+  (5.65 %), because the target 77 is a value of the ABB share without the page phrase; its weight is the triple
+  `analyst consensus weight`, which the column weight does not name
+- the weighted target price row: no number names it and the weight or the upside; the upside of the page is the result
+  [page, upside, percent], which the verdict and the sensitivity take too
+- the buy row: the sample shows the sell threshold in the vs. price column; the P/E rows show the forward P/E and the
+  EV/EBITA minus their fair multiple with "x vs. fair" there; their hints `{forward P/E minus fair P/E} x vs. fair` name no
+  phrase, so no sub text is shown, and the sample has none
+- the vs. price column is signed, so each cell shows the plus sign (`calculator_cell`), but the sample shows the sell
+  threshold without it; only the NPP difference column is signed elsewhere, and it has no cell item
+
+Planned:
+- `ui_list::calculation_table` and `calculator_json.js` `resultTable`: a cell of a cell item shows the plus sign only if
+  the item has `calculator signed`, and the label of the item as the sub text behind the number
+- `share_buy_sell_abb.json`: the word and the formula `analyst consensus target` = the target of the analysts, cell
+  items of the analyst consensus row for the target and the weight, of the weighted target price row for the upside, and
+  the value [page, weight, weighted target price, percent] = 1
+- `share_buy_sell_abb.json`: the words and formulas `forward P/E vs fair` and `EV/EBITA vs fair`, cell items with the
+  label "vs. fair" of the P/E rows, a cell item of the sell threshold in the buy row; the two hints without a phrase
+  removed
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `ui_list.php` (`calculation_table`, `calculator_cell_plus`, `calculator_cell_sub`), `calculator_json.js` (`resultTable`), `use_case_ui_tests.php`, `test_triples.php`, `docs/json_structure.md` | the plus of the column; no sub text | the plus of the item; its label as the sub text | "74.30 CHF" without plus and "+1.4 x vs. fair" |
+| `share_buy_sell_abb.json` (analyst consensus, weighted target price) | — | `analyst consensus target`, the cell items, the weight of 100 % | "77.00 CHF \| 15 % \| +5.7 %", "66.87 CHF \| 100 % \| -8.2 %" |
+| `share_buy_sell_abb.json` (vs. fair, sell threshold) | the hints without a phrase | `forward P/E vs fair`, `EV/EBITA vs fair`, the cell items | "+1.4 x vs. fair", "+1.3 x vs. fair", "74.30 CHF" |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md`, `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html`, `src/test/js/share_buy_sell_abb_cases.js` | the cell differences | fewer | the reports and pages of the next run |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file, the pinned ids of the table editor sample, `src/test/resources/unit/result/list.csv` | — | moved ids, three results more | re-pin: three words, three formulas, the cell triples and one value more, two triples less |
+| `use_case_ui_tests.php` (decision fixture) | — | the cell item of Bern signed and with a label | the fixture triples at the end of `calculator_zh_decision`, so no id above moves |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 13. the cases of the ABB page without the read only trailing EPS
+
+### Request
+
+"try to fix '... the standard case types every number into the sample ... ERROR ... and into the generated page: diff:
+0//-Earnings per share, last twelve months// ...' and add the finding to the log" (the same error for the cases high and
+low; the finding is in the unexpected changes of section 11)
+
+Checked before the first edit:
+- `assert_sample_case` asserts with `$all_fields` that both pages have every field of the case; `use_case_cases.js`
+  `fieldOf` finds a field by its label and types the number into its input, so a read only field is missing
+- the generated page calculates the trailing EPS from the reported EPS (`trailing EPS formula`), which are no inputs,
+  so no case changes it; the sample has an input for it, so a case that types into it changes only the sample
+- without the field in the cases both pages keep 2.76, so the trailing P/E of high and low follows only the share
+  price and the exchange rate, on both pages
+
+Planned:
+- `src/test/js/share_buy_sell_abb_cases.js`: the field "Earnings per share, last twelve months" removed from the cases
+  standard, high and low, and the comment that a read only field of the generated page is not typed into
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/js/share_buy_sell_abb_cases.js` | the trailing EPS 2.76, 3.0 and 2.4 in the cases | none; the comment names the read only field | the cases type every number into both pages again |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff_high.md`, `share_buy_sell_abb_diff_low.md` | the trailing P/E of the sample with the EPS 3.0 and 2.4 | the trailing P/E with 2.76 on both pages | the sample keeps its EPS of 2.76 |
+| `share_buy_sell_abb_diff_standard.md` | — | none | the standard case typed the number of the sample |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 14. the present value factors and the annualised price return as formulas, the downside and the market capitalisation of the ABB page
+
+### Request
+
+"try to reduce the differences reported in share_buy_sell_abb_diff.md e.g. '## Missing in the generated page (0) ##
+Different (17) ...'" (the report of the case high: the trailing EPS field, the hints, the verdict, the rows discounted
+cash flow, weighted target price, expected annual return, buy below / sell above and PEG, the sensitivity rows; the
+case low has also the verdict "Sell ... trades % above its target" and the market capitalisation "93.50 billion CHF")
+
+Asked: the unit of a read only field, which the portfolio split sample shows inside the number ("30 %"); answer: keep
+the unit inside. Left by earlier answers: the hints of the values, the "x" of the PEG, "$" for USD on the server page and
+the presets without javascript. The button Save is a button of every calculator page with inputs.
+
+Checked before the first edit:
+- the standard case matches, the cases high and low differ in the discounted cash flow, so in the weighted target, the
+  thresholds, the verdict and the sensitivity, and in the expected return: the present value factors of the two stages
+  and the annualised price return are stored modelled values for 10 years, 8 % growth, 8 % return and 3 years, because
+  the file says that the formulas have no power; `arithmetic.php`, `calc_internal.php` and `calculator_json.js` have
+  `^` and `if( a = b ; then ; else )` with only the chosen part calculated (`npp_ch_vote.json`, the portfolio split)
+- the sum of the explicit stage is q (1 - q ^ n) / (1 - q) with q = (1 + growth) / (1 + return), which divides by zero
+  if the growth is the return, as in the standard case, where the sum is n; the terminal factor is q ^ n (1 + terminal
+  growth) / (return - terminal growth), the same as the loop of the sample
+- the verdict sell names `{result:downside:0}`, but the downside formula has no calc-validation, so the page has no
+  result of it; the upside has one
+- the market capitalisation has no decimals of its row, so the page shows four digits, "93.50" for 93.5; the sample
+  shows one decimal, "131.8" and "93.5"; no other file has the phrase market capitalisation
+
+Planned:
+- `share_buy_sell_abb.json`: the formulas `explicit stage factor formula`, `terminal value factor formula` and
+  `annualised price return formula` with their calc-validations instead of the three modelled values; the contexts of
+  the discounted cash flow and the expected return without modelled; the descriptions without the missing power
+- `share_buy_sell_abb.json`: the calc-validation of the downside formula
+- `share_buy_sell_abb.json`: [market capitalisation, calculator decimals] = 1
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` (present value factors, annualised price return) | three modelled values; "the zukunft.com formulas do not have" a power | three formulas with `^`, the explicit stage with `if` for a growth equal to the return; their calc-validations 10, 18.636364 and -0.028288; the expected return -0.01539 | the cases high and low follow the years, the growth, the return and the holding period like the sample e.g. "83.58 CHF \| 30 % \| -7.1 %" and "+0.2 %/a" |
+| `share_buy_sell_abb.json` (downside) | no result of the downside | the calc-validation 0.082486 | "Sell - under your assumptions the share trades 19 % above its target" in the case low |
+| `share_buy_sell_abb.json` (market capitalisation) | no decimals | `calculator decimals` = 1 | "93.5 billion CHF" in the case low |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff_high.md`, `share_buy_sell_abb_diff_low.md`, `share_buy_sell_abb_js.html`, `share_buy_sell_abb_no_js.html` | the differences of the cash flow, the return, the verdict and the sensitivity | fewer | the reports and pages of the next run |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file, the pinned ids of the table editor sample, `src/test/resources/unit/result/list.csv` | — | moved ids, four results more | re-pin: three formulas and one value more, three values less |
+| `share_buy_sell_abb_diff*.md` (a required return at or below the terminal growth) | — | a target of the cash flow, which the sample leaves out | the formulas have no compare of two numbers by size, like the dividend discount; within the limits only at a required return of 4 to 5 % |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `share_buy_sell_abb_diff_high.md` (the run of 2026-11-30 after section 15) | "+0.2 %/a" against "-1.6 %/a" | "+0.2 %/a" against "0.2 %/a" | the number follows the sample now, but the row of the expected return has no `calculator signed`, so a positive return shows no plus sign; the standard and the low case have a negative return, so the earlier reports did not show it; fixed in section 16 |
+| `share_buy_sell_abb_diff_high.md` (the run of 2026-11-30 after section 15) | "74.49 CHF \| \| 100.78 CHF" against "74.11 CHF \| \| 100.3 CHF" | "74.49 CHF \| \| 100.78 CHF" against "74.49 CHF \| \| 100.8 CHF" | the cell item of the sell threshold (section 12) has no decimals and the column item is only taken without a cell item, so the cell shows the four digits of the column format, "74.30" in the standard case but "100.8" above 100; fixed in section 16 |
+
+
+## 15. the own tag of a read only field
+
+### Request
+
+The trailing EPS of the request of section 14: the read only field shows no tag, but the sample shows "measured".
+
+Checked before the first edit:
+- a number field shows the own tag of its item (`calculator tag`) or the generated tag of an assumption
+  (`ui_list::calculator_number`, `numberField`); a read only field shows only the label (`calculator_read_only`,
+  `readOnlyField`); the item of the trailing EPS has the own tag "measured"
+- the read only field of the portfolio split has no own tag, so it keeps its label
+
+Planned:
+- `ui_list::calculator_read_only` and `calculator_json.js` `readOnlyField`: the own tag of the item behind the label if
+  the field has a number, in the style of a measured or an assumed value, or of a tag for a result
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/component/execute/ui_list.php` (`calculator_read_only`), `src/main/resources/script/calculator_json.js` (`readOnlyField`), `src/test/php/unit_ui/use_case_ui_tests.php`, `src/test/php/create/test_triples.php`, `src/test/php/create/test_phrases.php`, `src/test/php/const/triple_names.php`, `docs/json_structure.md` | the label without a tag | the own tag behind the label | the trailing EPS with the tag "measured" like the sample |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff*.md`, `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | the tag difference of the trailing EPS | none | the reports and pages of the next run; the unit and the value differences stay by the answer |
+| `use_case_ui_tests.php` (field fixture) | — | the keyword `calculator tag` and the tag of the read only inhabitants | a fixture of its own with the free ids 1999 and 1998, so no id of another fixture moves |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 16. the hint of a read only field, the plus sign of the expected return and the decimals of the sell threshold
+
+### Request
+
+"try to fix '... ERROR the differences of share_buy_sell_abb_no_js.html to the sample are reported: diff: ... (15)
+... (14) ... tag: ... unit: ... "measured" ... "USD" ... hint: the sample ...' if needed and log the unexpected change"
+
+The report differs from the file of the last run by the expected changes of the sections 11 to 15, which the auto
+update has written; the three changes that no section expected are in the unexpected changes of the sections 11 and 14.
+
+Checked before the first edit:
+- `ui_list::calculator_number` replaces the placeholders of a hint by `calculator_text` and gives a hint without one
+  to `calculator_hint` with the source numbers of the field; `calculator_read_only` always takes `calculator_hint`;
+  `calculator_json.js` `hintHtml` replaces them for both fields
+- a row with `calculator signed` shows the plus sign in each cell (`calculation_table`, `resultTable`), so the flag of
+  the row of the expected return gives "+0.2 %/a"; its other cells are empty
+- a cell takes the decimals of the row, else of its cell item, else of the column item only without a cell item
+  (`calculator_cell_decimals`, `cellDecimals`), so the decimals 2 of the cell item of the sell threshold give "100.78"
+  and keep "74.30"
+
+Planned:
+- `ui_list.php`: the hint of a number field and of a read only field by one function `calculator_field_hint`
+- `share_buy_sell_abb.json`: `ABB share decision row expected return signed`
+- `share_buy_sell_abb.json`: [ABB share decision row buy threshold cell sell threshold, calculator decimals] = 2
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/web/component/execute/ui_list.php` (`calculator_number`, `calculator_read_only`, `calculator_field_hint`), `src/test/php/unit_ui/use_case_ui_tests.php` | the hint of a read only field with its placeholders | the placeholders replaced like in a number field | "... plus 2.06 for nine months 2026 [1][4]" on the server page as in the sample |
+| `src/main/resources/messages/use_cases/share_buy_sell_abb.json` (expected return) | the row without a flag | `calculator signed` | "+0.2 %/a" in the case high |
+| `share_buy_sell_abb.json` (sell threshold) | no decimals of the cell item | `calculator decimals` = 2 | "100.78 CHF" in the case high, "74.30 CHF" kept |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `share_buy_sell_abb_diff.md`, `share_buy_sell_abb_diff_high.md`, `share_buy_sell_abb_no_js.html`, `share_buy_sell_abb_js.html` | the three differences | none | the reports and pages of the next run; the negative return of the standard case keeps its sign and gets the style of a negative number |
+| the other calculator pages | — | none | no other read only field has a hint with a placeholder |
+| `list.csv`, the snapshots and api fixtures with an id after the ABB file | — | moved ids | re-pin: one triple and one value more |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+
+
+## 17. the energy of the PV sample in MWh and the rough numbers without the zeros that the number does not have
+
+### Request
+
+"try to reduce the differences '# Differences of pv_lifetime_balance_no_js.html to pv_lifetime_balance_sample.html ...
+Missing in the generated page (1) ... vs. Swiss hydropower (8.3 g/kWh) ... Different (6) ... "248'880 kWh | 8'296 kWh"
+... "248.9 MWh | 8'296 kWh" ...' and log the unexpected change"
+
+The report differs from the committed one only by the field "east-west yield factor", which is no longer missing; this
+is the expected change of section 10 (finding 2), so there is no unexpected change of the PV report; the six energy
+differences and the hydropower label are older than this branch's sections.
+
+Asked: the lifetime electricity in MWh, which the sample shows in kWh; answer: "MWh is fine so update the sample", so
+the hand made sample follows the generated page by the explicit request. Asked: the "(8.30 g/kWh)" of the hydropower
+row; answer: every rough number drops the zeros that the stored number does not have.
+
+Checked before the first edit:
+- the result table formats each column per unit by its largest number (`ui_list::calculator_formats`,
+  `number_format::group`): a number with more than four digits is shown in the next larger unit, 248'880 kWh as 248.9
+  MWh, and every cell of the column gets the decimals of the largest one, so "47.3 MWh" and "21.0 MWh"; the sample
+  shows its lifetime and its annual energy in kWh with no decimals
+- the number of a row label and of a hint is a rough text with three digits (`calculator_rough_text`, `roughText`), so
+  8.3 is "8.30"; a whole number keeps at most the decimals the caller gives (0 for a row label, 1 for a hint)
+
+Planned:
+- `src/test/resources/web/html/use_cases/pv_lifetime_balance_sample.html`: the energy of each column in kWh, or in MWh
+  or GWh if the largest number of the column has more than four digits, with the decimals of the largest number, like
+  the generated page
+- `ui_list::calculator_rough_text` and `calculator_json.js` `roughText`: a number that is not whole shows no more
+  decimals than it has, e.g. "8.3" and not "8.30"; a whole number as before
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/pv_lifetime_balance_sample.html` (`render`, `energyFormat`, `energy`) | the energy in kWh with no decimals | the unit and the decimals of the column like the generated page | "248.9 MWh \| 8'296 kWh" in both pages, by the answer |
+| `src/main/php/web/component/execute/ui_list.php` (`calculator_rough_text`, `shown_decimals`), `src/main/resources/script/calculator_json.js` (`roughText`, `shownDecimals`), `src/test/php/unit_ui/use_case_ui_tests.php` | "8.30 g/kWh" | "8.3 g/kWh" | the hydropower row as in the sample |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `pv_lifetime_balance_diff*.md`, `pv_lifetime_balance_no_js.html`, `pv_lifetime_balance_js.html` | the six energy rows and the hydropower row | none | the reports and pages of the next run |
+| the other `*_no_js.html`, `*_js.html` and `*_diff*.md` of the calculator pages | a rough number with a zero at its end e.g. "2.50" | without the zero e.g. "2.5" | the rule applies to every rough number of a label, a hint and a read only field; a whole number e.g. "60.0" keeps its decimal |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `pv_lifetime_balance_diff.md` (the run of 2026-11-30 after section 17) | the six energy rows "248'880 kWh" against "248.9 MWh" | unchanged, while the hydropower row is gone and the case reports standard, high and low have no difference | the case reports read the sample after its script has filled the table, but the report of the server page reads the table that the sample html has written out, which section 17 did not change; the planned change named only the script (`render`); fixed by the six lifetime cells of the html table in MWh as the script shows them |

@@ -1857,6 +1857,11 @@ class test_triples extends test_objects
         $add('sources', 'Zurich sources', $zh, $has, $kw[triples::CALCULATOR_SOURCES], triple_names::CALC_SOURCES_COM);
         // the label of the second state with a placeholder at the end, so that no id above moves
         $add('no label', 'Zurich verdict no label', $kw['no']->phrase(), $has, $lbl, triple_names::CALC_VERDICT_NO);
+        // the flag and the label of the cell of Bern and the keyword of the decimals at the end, so that no id above moves
+        $kw[triples::CALCULATOR_DECIMALS] = new triple($this->env->usr1);
+        $kw[triples::CALCULATOR_DECIMALS]->set($id--, triples::CALCULATOR_DECIMALS);
+        $add('cell signed', 'Zurich row Bern cell inhabitants signed', $kw['cell']->phrase(), $has, $calc[triples::CALCULATOR_SIGNED]);
+        $add('cell label', 'Zurich row Bern cell inhabitants label', $kw['cell']->phrase(), $has, $lbl, triple_names::CALC_CELL_NOTE);
         return array_values($kw);
     }
 
@@ -2023,6 +2028,29 @@ class test_triples extends test_objects
             $this->calc_triple($id, 'Bern canton instance', $t_wrd->word_bern()->phrase(), $t_vrb->verb_is(), $t_wrd->word_canton()->phrase()),
             $this->calc_triple($id, 'Zurich below Bern', $t_wrd->word_zh()->phrase(), $t_vrb->verb_is(), $t_wrd->word_bern()->phrase()),
             $this->calc_triple($id, 'field 2019', $t_wrd->word_2019()->phrase(), $t_vrb->verb_can_be(), $kw[triples::CALCULATOR_CHECKBOX]),
+        ];
+    }
+
+    /**
+     * the field type test with an own tag of the read only inhabitants, like measured of the trailing EPS of the ABB
+     * share decision; with ids of its own, so that no id of the field type test moves
+     *
+     * @return triple[] the triples of the field types, the keyword of the tag and the tag of the inhabitants
+     */
+    function calculator_zh_read_only_tag(): array
+    {
+        $id = triple_names::CALC_READ_ONLY_TAG_FIRST_ID;
+        $kw = new triple($this->env->usr1);
+        $kw->set($id--, triples::CALCULATOR_TAG);
+        $calc = [];
+        foreach ($this->calculator_zh() as $trp) {
+            $calc[$trp->name()] = $trp;
+        }
+        return [
+            ...$this->calculator_zh_fields(),
+            $kw,
+            $this->calc_triple($id, 'Zurich input inhabitants tag', $calc[triple_names::CALC_ZH_INPUT_INHABITANTS]->phrase(),
+                new test_verbs($this->env)->verb_has(), $kw, triple_names::CALC_READ_ONLY_TAG),
         ];
     }
 

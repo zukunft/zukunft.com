@@ -1033,7 +1033,6 @@ hS-Fx-1b+2d+,1,,"the share of all wealth owned by the richest 10 percent of the 
 /Hs-/H6-1b+4N+J1+,1,,the weight of the discounted cash flow in the weighted target price
 /Hs-/H7-1b+4N+J1+,1,,the weight of the dividend discount in the weighted target price
 /Hs-/H9-1b+4N+,1,,"the ninth input of the page: buy only above, sell only below this difference between target and price"
-/Hs-/Hp-/Gv-1e+4d+,1,,"(1 + 0.08) to the power of 10 times (1 + 0.025) divided by (0.08 - 0.025), divided by (1 + 0.08) to the power of 10, so 1.025 / 0.055; the present value of the terminal value per CHF of first-year cash flow; needs a power, so stored as a modelled value"
 HT-1J-3T+3l+3p+4N+5H+,1,,"the potential loss of the lack of education is the lifetime earnings lost by the learning poor (problem_education.json), so this reason causes the whole loss: 0.4998 percent of the world GDP of 110.047 trillion EUR"
 hT-Fx-1b+2d+,1,,"the share of all wealth owned by the poorest half of the global population; the concentration itself, so no due to triple"
 /HT-/Gn-4Y+6R+8s+9t+,1,,the consensus the adjusted EPS missed by 12.6 %
@@ -1084,7 +1083,6 @@ HY-1S-1e+4N+,1,,"how much bigger the loss in happy time points is than the loss 
 HY-1T-1e+4N+,1,,"the loss in happy time points equals the loss in GDP, because the steering error costs welfare in the same proportion as money; tuned so that the calculated share matches the number that the start page has used until now"
 HY-1U-1e+4N+,1,,"the loss in happy time points equals the loss in GDP, because the lock-in cost welfare in the same proportion as money; tuned so that the calculated share matches the number that the start page has used until now"
 HY-2J-1e+4N+,1,,how much bigger the loss in happy time points is than the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now
-/Hy-/Hs-1b+4d+,1,,"(66.87 / 72.88) to the power of one third minus one: the price return per year if the price reaches the weighted target in three years; needs a power, so stored as a modelled value"
 HZ-1g-14-1b+4N+,1,,"the share of the potential loss of 2.2 trillion EUR that the public CBAM calculation avoids, so that its gain is 1.6 trillion EUR; assumed, because a public calculation of the embedded emissions lets a carbon price reach most of the 72 percent of the global emissions that no direct carbon price covers yet (carbon price coverage of 28 percent), which is far more than the 8 percent leakage that the carbon tariff alone avoids (Branger & Quirion (2014b): 14 percent leakage without and 6 percent with a carbon tariff)"
 HZ-2K-1K-14-1a+3k+4N+5H+,1,,"the gain of the public CBAM calculation on the loss of 2.2 trillion EUR that the climate gas emissions cause (solution_prio.json), calculated like the avoided welfare loss of problem_global_warming.json: the loss as a share of the world GDP of 110.047 trillion EUR, times the long run factor 16, the htp factor 1.15625 and the 1189.19 billion world htp, times the assumed loss reduction of 72.73 percent of the public CBAM calculation"
 HZ-2K-1K-14-3l+3p+4N+5H+,1,,"the gain of the public CBAM calculation in the unit of the loss, calculated like the avoided loss in trillion EUR of problem_global_warming.json: the loss of 2.2 trillion EUR that the climate gas emissions cause times the assumed loss reduction of 72.73 percent of the public CBAM calculation"
@@ -1095,6 +1093,7 @@ HZ-Go-14-0o-1b+,1,,the centre divided by 2.5 for the 80 percent probability rang
 HZ-Go-1j-14-0n-,1,,the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 HZ-Go-1j-14-0o-,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 /I0-/Hs-1b+4N+J1+,1,,the weight of the enterprise value multiple in the weighted target price
+/I1-/Hs-1b+J1+,1,,"the weights are normalised, so the weighted target price has the weight of all methods together"
 /I3-/Gn-1b+8s+9t+,1,,"a record Q3 margin, up 1.6 points"
 /I3-/Gn-1b+8s+9t+gG+,1,,"the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
 /I6-/Gn-1a+6R+8s+9t+,1,,including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork
@@ -1157,7 +1156,6 @@ iL-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of valuat
 iL-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a bigger share, because inherited wealth is the most durable form of concentration; the OECD finds that inheritance taxes can be an important tool against wealth inequality, but today 24 OECD countries levy them and raise very little (OECD 2021)"
 in-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the negotiations and the joint administration
 in-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the untaxed capital abroad is a main driver of concentration; households hold about 12 trillion USD offshore, about 12 percent of the world GDP, and billionaires pay an effective tax of only 0 to 0.5 percent of their wealth (EU Tax Observatory 2023)"
-/In-/Hs-/Gv-1e+4d+,1,,"the sum over the years t = 1 to 10 of ((1 + 0.08) / (1 + 0.08)) to the power of t: with a growth equal to the required return every year's cash flow has the present value of the first year's, so the factor is the number of years; needs a power, so stored as a modelled value"
 IO-14-1e+4N+,1,,"the person years needed to set up a solution per trillion EUR of annual damage, because a bigger problem needs a bigger first step; tuned so that the calculated effort matches the number that the start page has used until now"
 IO-1e+39+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
 IO-1e+3P+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now

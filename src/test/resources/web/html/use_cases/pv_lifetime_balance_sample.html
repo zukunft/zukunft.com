@@ -281,32 +281,32 @@
                         </tr>
                         <tr class="key">
                             <td>PV production<span class="sub">10.0 kWp × 976 kWh/kWp × factor 0.85</span></td>
-                            <td class="n">248'880 kWh</td>
+                            <td class="n">248.9 MWh</td>
                             <td class="n">8'296 kWh</td>
                         </tr>
                         <tr>
                             <td>Used directly</td>
-                            <td class="n">47'250 kWh</td>
+                            <td class="n">47.3 MWh</td>
                             <td class="n">1'575 kWh</td>
                         </tr>
                         <tr>
                             <td>Used via battery<span class="sub">after losses</span></td>
-                            <td class="n">66'713 kWh</td>
+                            <td class="n">66.7 MWh</td>
                             <td class="n">2'224 kWh</td>
                         </tr>
                         <tr>
                             <td>Exported to grid</td>
-                            <td class="n">127'504 kWh</td>
+                            <td class="n">127.5 MWh</td>
                             <td class="n">4'250 kWh</td>
                         </tr>
                         <tr>
                             <td>Battery losses</td>
-                            <td class="n">7'413 kWh</td>
+                            <td class="n">7.4 MWh</td>
                             <td class="n">247 kWh</td>
                         </tr>
                         <tr>
                             <td>Grid import still needed</td>
-                            <td class="n">21'037 kWh</td>
+                            <td class="n">21.0 MWh</td>
                             <td class="n">701 kWh</td>
                         </tr>
                         <tr>
@@ -645,6 +645,26 @@
         return max > 0 ? Math.max(0, 3 - Math.floor(Math.log10(max))) : 0;
     }
 
+    // the unit and the decimals of an energy column like the generated page: the next larger unit while the largest
+    // number has more than four digits, e.g. 248'880 kWh as 248.9 MWh
+    function energyFormat(values) {
+        const units = [" kWh", " MWh", " GWh"];
+        let step = 0;
+        let factor = 1;
+        const max = Math.max(...values.map(Math.abs));
+        while (step < units.length - 1 && max / factor >= 10000) {
+            step++;
+            factor = factor * 1000;
+        }
+        const result = {unit: units[step], factor: factor, digits: columnDecimals(values.map((kwh) => kwh / factor))};
+        return result;
+    }
+
+    function energy(kwh, format) {
+        const result = fmt(kwh / format.factor, format.digits) + format.unit;
+        return result;
+    }
+
     function simulate(p, battKwh) {
         const months = [];
         const sum = {pv: 0, load: 0, direct: 0, battIn: 0, battOut: 0, export: 0, grid: 0, chWeighted: 0};
@@ -764,12 +784,15 @@
 
         let h = "";
         h += section("Electricity");
-        h += row("PV production", `${fmt(p.kwp, 1)} kWp × ${fmt(p.yield, 0)} kWh/kWp × factor ${fmt(p.factor, 2)}`, fmt(lifePv, 0) + " kWh", fmt(s.pv, 0) + " kWh", "key");
-        h += row("Used directly", "", fmt(s.direct * L, 0) + " kWh", fmt(s.direct, 0) + " kWh");
-        h += row("Used via battery", "after losses", fmt(s.battOut * L, 0) + " kWh", fmt(s.battOut, 0) + " kWh");
-        h += row("Exported to grid", "", fmt(s.export * L, 0) + " kWh", fmt(s.export, 0) + " kWh");
-        h += row("Battery losses", "", fmt((s.battIn - s.battOut) * L, 0) + " kWh", fmt(s.battIn - s.battOut, 0) + " kWh");
-        h += row("Grid import still needed", "", fmt(s.grid * L, 0) + " kWh", fmt(s.grid, 0) + " kWh");
+        const energyValues = [s.pv, s.direct, s.battOut, s.export, s.battIn - s.battOut, s.grid];
+        const lifeEnergy = energyFormat(energyValues.map((kwh) => kwh * L));
+        const yearEnergy = energyFormat(energyValues);
+        h += row("PV production", `${fmt(p.kwp, 1)} kWp × ${fmt(p.yield, 0)} kWh/kWp × factor ${fmt(p.factor, 2)}`, energy(lifePv, lifeEnergy), energy(s.pv, yearEnergy), "key");
+        h += row("Used directly", "", energy(s.direct * L, lifeEnergy), energy(s.direct, yearEnergy));
+        h += row("Used via battery", "after losses", energy(s.battOut * L, lifeEnergy), energy(s.battOut, yearEnergy));
+        h += row("Exported to grid", "", energy(s.export * L, lifeEnergy), energy(s.export, yearEnergy));
+        h += row("Battery losses", "", energy((s.battIn - s.battOut) * L, lifeEnergy), energy(s.battIn - s.battOut, yearEnergy));
+        h += row("Grid import still needed", "", energy(s.grid * L, lifeEnergy), energy(s.grid, yearEnergy));
         h += row("Self-consumption rate", "share of PV used on site", fmt(selfRate, 0) + " %", fmt(selfRate, 0) + " %");
         h += row("Autarky", "share of load covered by PV", fmt(autarky, 0) + " %", fmt(autarky, 0) + " %", "key");
 

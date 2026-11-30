@@ -1708,8 +1708,9 @@ class system_page extends component
                     . $list->calculator_case_field($calc)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_INPUT), $this->calculator_button_save($form_name, $msk_key, $dbo)),
                     styles::INPUTS);
-                // also the inputs, whose value may lack the page phrase e.g. the share price of the ABB share
-                $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), [...$inputs, ...$assumptions]);
+                // also the inputs with a number, whose value may lack the page phrase e.g. the share price of the ABB share
+                $listed = [...$list->calculator_number_names($calc, $inputs, $cfg, $msg),
+                    ...array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions)];
                 $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $form_name, $url_arr, true)
                     . $list->assumption_fields($dbo, $msg, $cfg, $form_name, $url_arr, $listed)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION));

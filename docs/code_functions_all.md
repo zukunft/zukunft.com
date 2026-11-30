@@ -6752,6 +6752,8 @@
             tor.php
     \-- cell_phrase - section for function cell_phrase not yet defined that it should be lists in /component/execute/cal
             culator.php
+    \-- cell_item - section for function cell_item not yet defined that it should be lists in /component/execute/calcula
+            tor.php
     \-- is_difference - section for function is_difference is expected to be info in /component/execute/calculator.php
     \-- source_order - section for function source_order not yet defined that it should be lists in /component/execute/c
             alculator.php
@@ -7260,8 +7262,10 @@
     \-- unit_name - section for function unit_name missing in /component/execute/ui_list.php
     \-- formula_notes - section for function formula_notes missing in /component/execute/ui_list.php
     \-- assumption_fields - section for function assumption_fields missing in /component/execute/ui_list.php
+    \-- calculator_number_names - section for function calculator_number_names missing in /component/execute/ui_list.php
     \-- assumption_tag - section for function assumption_tag missing in /component/execute/ui_list.php
     \-- calculator_fields - section for function calculator_fields missing in /component/execute/ui_list.php
+    \-- calculator_field_hint - section for function calculator_field_hint missing in /component/execute/ui_list.php
     \-- calculator_text - section for function calculator_text missing in /component/execute/ui_list.php
     \-- calculator_arguments - section for function calculator_arguments missing in /component/execute/ui_list.php
     \-- calculator_more - section for function calculator_more missing in /component/execute/ui_list.php
@@ -7284,6 +7288,10 @@
     \-- calculator_hint_numbers - section for function calculator_hint_numbers missing in /component/execute/ui_list.php
     \-- calculation_table - section for function calculation_table missing in /component/execute/ui_list.php
     \-- calculation_table_unit - section for function calculation_table_unit missing in /component/execute/ui_list.php
+    \-- calculator_cell_decimals - section for function calculator_cell_decimals missing in /component/execute/ui_list.p
+            hp
+    \-- calculator_cell_plus - section for function calculator_cell_plus missing in /component/execute/ui_list.php
+    \-- calculator_cell_sub - section for function calculator_cell_sub missing in /component/execute/ui_list.php
     \-- result_width - section for function result_width missing in /component/execute/ui_list.php
     \-- calculator_difference - section for function calculator_difference missing in /component/execute/ui_list.php
     \-- calculation_row_context - section for function calculation_row_context missing in /component/execute/ui_list.php
@@ -7311,6 +7319,7 @@
             hp
     \-- calculator_needed_results - section for function calculator_needed_results missing in /component/execute/ui_list
             .php
+    \-- shown_decimals - section for function shown_decimals missing in /component/execute/ui_list.php
     \-- calculator_general_value - section for function calculator_general_value missing in /component/execute/ui_list.p
             hp
     \-- sources_used - section for function sources_used missing in /component/execute/ui_list.php
@@ -10234,10 +10243,16 @@
         \-- ui_list - the notes of a page: the descriptions of the formulas that calculate the results of the
     \-- assumption_fields
         \-- ui_list - the assumptions of a page: the values that the calculation of the results of the page uses
+    \-- calculator_number_names
+        \-- ui_list - the phrases of the items whose number a field shows,
+                 so that no assumption field repeats it e.g. the share
     \-- assumption_tag
         \-- ui_list - @param value $val the value used by a result of the page
     \-- calculator_fields
         \-- ui_list - the fields of a calculator list (docs/llm/new_view_sample_pv_balance.md section 3.2): one
+    \-- calculator_field_hint
+        \-- ui_list - the hint of a number or a read only field; a text that names its sources by a placeholder gets no 
+                generated
     \-- calculator_text
         \-- ui_list - a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
     \-- calculator_arguments
@@ -10286,6 +10301,13 @@
     \-- calculation_table_unit
         \-- ui_list - @param array $vals per row group,
                  row and column the number of the cell or null (calculation_table_values)
+    \-- calculator_cell_decimals
+        \-- ui_list - the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with
+                 one decimal,
+    \-- calculator_cell_plus
+        \-- ui_list - @param calculator $calc the calculator reader of the page
+    \-- calculator_cell_sub
+        \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- result_width
         \-- ui_list - @param phrase $phr the phrase of the calculator page
     \-- calculator_difference
@@ -10336,6 +10358,8 @@
         \-- ui_list - @return array the number format of the user for the calculator scripts: the decimal point,
     \-- calculator_needed_results
         \-- ui_list - the results that the calculator script calculates: the result of each cell and the results
+    \-- shown_decimals
+        \-- ui_list - @param float $num the number as it is shown e.g. 8.3 in g/kWh
     \-- calculator_general_value
         \-- ui_list - a fact that does not name the page e.g. the Swiss consumption mix of a month in the table of one P
                 V installation;
@@ -10597,6 +10621,8 @@
         \-- calculator - @param bool $pro true for the items whose triple supports the claim,
                  false for those that limit it
     \-- cell_phrase
+        \-- calculator - @param phrase $row a row of the result table
+    \-- cell_item
         \-- calculator - @param phrase $row a row of the result table
     \-- is_difference
         \-- calculator - @param phrase|null $col_phr the phrase of a result column

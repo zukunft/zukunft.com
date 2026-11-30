@@ -1926,16 +1926,39 @@ class test_values extends test_objects
     }
 
     /**
+     * @param bool $with_row true to add the decimals of the row of the inhabitants
+     * @return value_list_ui the decimals of the cell item of Bern, of the column 2019 and with $with_row of the row of the
+     *                       inhabitants of the decision page, like the vs. price column of the ABB share decision
+     */
+    function value_list_calculator_cell_decimals_ui(bool $with_row): value_list_ui
+    {
+        $tl = new test_lib();
+        $trp_by_name = [];
+        foreach ([...new test_triples($this->env)->calculator_zh_result(), ...new test_triples($this->env)->calculator_zh_decision()] as $trp) {
+            $trp_by_name[$trp->name()] = $trp;
+        }
+        $dec = $trp_by_name[triples::CALCULATOR_DECIMALS]->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$trp_by_name['Zurich row Bern cell inhabitants']->phrase(), $dec], 3));
+        $lst->add($this->value_for_phrases([$trp_by_name['Zurich column 2019']->phrase(), $dec], 2));
+        if ($with_row) {
+            $lst->add($this->value_for_phrases([new test_words($this->env)->word_inhabitant()->phrase(), $dec], 1));
+        }
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param float $share the share e.g. 0.004 for a change that rounds to zero percent
      * @return value_list_ui the share of the inhabitants of the page in percent, which a text and a sensitivity cell
      *                       show in percent, like the upside of the ABB share decision
      */
-    function value_list_calculator_percent_ui(): value_list_ui
+    function value_list_calculator_percent_ui(float $share = values::SAMPLE_PCT): value_list_ui
     {
         $tl = new test_lib();
         $t_wrd = new test_words($this->env);
         $page = new test_triples($this->env)->zh_city()->phrase();
         $lst = new value_list($this->env->usr1);
-        $lst->add($this->value_for_phrases([$page, $t_wrd->word_inhabitant()->phrase(), $t_wrd->word_percent()->phrase()], values::SAMPLE_PCT));
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_inhabitant()->phrase(), $t_wrd->word_percent()->phrase()], $share));
         return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
     }
 

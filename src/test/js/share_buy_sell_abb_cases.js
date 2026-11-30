@@ -8,7 +8,8 @@
 
 /* per case the number per field label: standard has the numbers of the sample, high and low change every input and
    assumption that both pages show, within the limits of the fields of the sample; the five weights add up to 100 %
-   and the required return stays above both growth rates, so that each method has a target price */
+   and the required return stays above both growth rates, so that each method has a target price; the trailing EPS is
+   no case field, because the generated page calculates it from the reported EPS and shows it read only */
 const CASES = {
     /* no input, to read the sample after its script has filled the sensitivity table */
     unchanged: {},
@@ -23,7 +24,6 @@ const CASES = {
         "Analyst consensus target": "77",
         "Margin of safety (decision threshold)": "10",
         "Earnings per share 2026 (estimate)": "3.35",
-        "Earnings per share, last twelve months": "2.76",
         "Dividend per share": "0.94",
         "Dividend growth, perpetual": "5",
         "Years of explicit cash flow growth": "10",
@@ -50,7 +50,6 @@ const CASES = {
         "Analyst consensus target": "88",
         "Margin of safety (decision threshold)": "15",
         "Earnings per share 2026 (estimate)": "3.6",
-        "Earnings per share, last twelve months": "3.0",
         "Dividend per share": "1.1",
         "Dividend growth, perpetual": "6",
         "Years of explicit cash flow growth": "12",
@@ -77,7 +76,6 @@ const CASES = {
         "Analyst consensus target": "57",
         "Margin of safety (decision threshold)": "5",
         "Earnings per share 2026 (estimate)": "3.0",
-        "Earnings per share, last twelve months": "2.4",
         "Dividend per share": "0.8",
         "Dividend growth, perpetual": "3",
         "Years of explicit cash flow growth": "5",

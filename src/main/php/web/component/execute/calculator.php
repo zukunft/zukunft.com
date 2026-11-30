@@ -60,6 +60,8 @@ class calculator
     // the position in a column of self::columns of the flag that it shows the plus sign
     // TODO Prio 2 review
     const int COLUMN_PLUS = 6;
+    // the position in a column of self::columns of its column item, which sets the decimals of the column in the result table
+    const int COLUMN_ITEM = 8;
 
     private phrase_list $cac;
     // the phrase of the page e.g. example PV installation
@@ -178,12 +180,24 @@ class calculator
      */
     function cell_phrase(phrase $row, ?phrase $col_phr): ?phrase
     {
+        $cell = $this->cell_item($row, $col_phr);
+        return $cell == null ? null : $this->item_phrase($cell);
+    }
+
+    /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $col_phr the phrase of a column
+     * @return phrase|null the item of the calculator cell list of the row whose filter is the column, with its label
+     *                     and its flags e.g. the forward P/E minus the fair P/E "vs. fair" of the ABB share decision
+     */
+    function cell_item(phrase $row, ?phrase $col_phr): ?phrase
+    {
         $result = null;
         $grp = $this->property($row, triples::CALCULATOR_CELL);
         if ($grp != null and $col_phr != null) {
             foreach ($this->sub_items($grp, verbs::HAS_ID) as $cell) {
                 if ($this->filter($cell)?->name() == $col_phr->name()) {
-                    $result = $this->item_phrase($cell);
+                    $result = $cell;
                 }
             }
         }
@@ -605,7 +619,7 @@ class calculator
      * @param phrase[] $cols the column items of the table
      * @return array per column its label, its phrase, its filter phrase, its colour style ('' without the colour flag),
      *               if it is an instance of a repeated phrase, if it shows a phrase instead of a number,
-     *               if it shows the plus sign and if it shows the unit of each number
+     *               if it shows the plus sign, if it shows the unit of each number and its column item
      */
     function columns(array $cols): array
     {
@@ -624,7 +638,7 @@ class calculator
             foreach (array_values($repeated ? $this->kinds($phr) : [$phr]) as $pos => $col_phr) {
                 $label = $repeated ? ($short[$col_phr->id()] ?? mb_ucfirst($this->phrase_label($col_phr))) : $this->label($col);
                 $result[] = [$label, $col_phr, $flt, $has_colour ? $this->column_colour($repeated, $pos) : '', $repeated, $is_phrase,
-                    $this->has_flag($col, triples::CALCULATOR_SIGNED), $this->has_flag($col, triples::CALCULATOR_COLUMN_UNIT)];
+                    $this->has_flag($col, triples::CALCULATOR_SIGNED), $this->has_flag($col, triples::CALCULATOR_COLUMN_UNIT), $col];
             }
         }
         return $result;

@@ -6,7 +6,7 @@
   "selection": [
     "ABB share decision"
   ],
-  "description": "Use case: should an investor buy, sell or hold the shares of ABB Ltd (SIX: ABBN) at the closing price of 28 October 2026, as shown by the system view 'Calculator' for the phrase 'ABB share decision'. The page derives a target price from five valuation methods on the key figures of equity valuation - the earnings multiple (EPS 2027 estimate times a fair P/E), a two-stage discounted cash flow of the free cash flow per share, the enterprise value multiple (operational EBITA 2026 times a fair EV/EBITA minus net debt), the Gordon dividend discount and the analyst consensus - weights them as the reader says, compares the weighted target with the price and turns the upside into the verdict buy, hold or sell with a margin of safety. ABB reports in US dollars and the share is quoted in Swiss francs, so every per-share figure is converted with the USD/CHF rate. The inputs are the price, the EPS estimate 2027, the fair P/E, the free cash flow guidance 2026, the cash flow growth, the required return, the fair EV/EBITA, the analyst consensus target and the margin of safety; the assumptions are the EPS 2026 and trailing, the dividend and its growth, the years and the terminal growth of the cash flow model, the EBITA, the net debt, the shares outstanding, the exchange rate, the holding period and the five method weights. The arguments of the bull and the bear case, the presets, the labels, the hints, the tags, the verdict texts, the sensitivity grid and the sources of the page are the calculator triples and values of 'ABB share decision'. Two numbers need a power that the zukunft.com formulas do not have, the present value factors of the discounted cash flow and the annualised price return, so they are stored as modelled values; all other results are formulas of the file and reproduced by the calc-validation. The inputs that are not measured carry the word assumed and a confidence. State of the data: close of 28 October 2026, Q3 2026 results of 20 October 2026. The page is a model of the key figures, not investment advice.",
+  "description": "Use case: should an investor buy, sell or hold the shares of ABB Ltd (SIX: ABBN) at the closing price of 28 October 2026, as shown by the system view 'Calculator' for the phrase 'ABB share decision'. The page derives a target price from five valuation methods on the key figures of equity valuation - the earnings multiple (EPS 2027 estimate times a fair P/E), a two-stage discounted cash flow of the free cash flow per share, the enterprise value multiple (operational EBITA 2026 times a fair EV/EBITA minus net debt), the Gordon dividend discount and the analyst consensus - weights them as the reader says, compares the weighted target with the price and turns the upside into the verdict buy, hold or sell with a margin of safety. ABB reports in US dollars and the share is quoted in Swiss francs, so every per-share figure is converted with the USD/CHF rate. The inputs are the price, the EPS estimate 2027, the fair P/E, the free cash flow guidance 2026, the cash flow growth, the required return, the fair EV/EBITA, the analyst consensus target and the margin of safety; the assumptions are the EPS 2026 and trailing, the dividend and its growth, the years and the terminal growth of the cash flow model, the EBITA, the net debt, the shares outstanding, the exchange rate, the holding period and the five method weights. The arguments of the bull and the bear case, the presets, the labels, the hints, the tags, the verdict texts, the sensitivity grid and the sources of the page are the calculator triples and values of 'ABB share decision'. The present value factors of the discounted cash flow and the annualised price return are formulas with a power, so that they follow the years, the growth, the return and the holding period; all results are formulas of the file and reproduced by the calc-validation. The inputs that are not measured carry the word assumed and a confidence. State of the data: close of 28 October 2026, Q3 2026 results of 20 October 2026. The page is a model of the key figures, not investment advice.",
   "words": [
     {
       "name": "ABB",
@@ -666,6 +666,27 @@
     {
       "name": "CHF/USD",
       "description": "the symbol shown behind an exchange rate in Swiss francs per US dollar"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "read"
+    },
+    {
+      "name": "only"
+    },
+    {
+      "name": "analyst consensus target",
+      "description": "the consensus target price of the analysts as a number of the page, so that the row of the analyst consensus shows it next to the targets of the methods"
+    },
+    {
+      "name": "forward P/E vs fair",
+      "description": "how far the price-earnings ratio on the 2027 estimate is above the fair P/E, in multiples of the earnings"
+    },
+    {
+      "name": "EV/EBITA vs fair",
+      "description": "how far the EV/EBITA 2026 is above the fair EV/EBITA, in multiples of the EBITA"
     }
   ],
   "triples": [
@@ -3078,6 +3099,13 @@
       "to": "ABB share decision row weighted target price"
     },
     {
+      "name": "ABB share decision row expected return signed",
+      "from": "ABB share decision row expected return",
+      "verb": "has a",
+      "to": "calculator signed",
+      "description": "the expected return with its sign, also the plus sign of a positive return"
+    },
+    {
       "name": "ABB share decision row buy threshold",
       "from": "ABB share decision rows method",
       "verb": "has a",
@@ -3136,13 +3164,6 @@
       "description": "Price-earnings ratio on 2027 estimate"
     },
     {
-      "name": "ABB share decision row forward P/E hint",
-      "from": "ABB share decision row forward P/E",
-      "verb": "has a",
-      "to": "calculator hint",
-      "description": "{forward P/E minus fair P/E} x vs. fair"
-    },
-    {
       "name": "ABB share decision row forward P/E order",
       "from": "ABB share decision row forward P/E",
       "verb": "is follower of",
@@ -3186,13 +3207,6 @@
       "verb": "has a",
       "to": "calculator label",
       "description": "EV/EBITA 2026"
-    },
-    {
-      "name": "ABB share decision row EV/EBITA hint",
-      "from": "ABB share decision row EV/EBITA",
-      "verb": "has a",
-      "to": "calculator hint",
-      "description": "{EV/EBITA minus fair EV/EBITA} x vs. fair"
     },
     {
       "name": "ABB share decision row EV/EBITA order",
@@ -3819,6 +3833,165 @@
       "from": "CHF/USD",
       "verb": "is symbol for",
       "to": "CHF per USD"
+    },
+    {
+      "name": "read only",
+      "from": "only",
+      "verb": "kind of",
+      "to": "read"
+    },
+    {
+      "name": "calculator decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator read only",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "read only"
+    },
+    {
+      "name": "ABB share decision assumption trailing EPS read only",
+      "from": "ABB share decision assumption trailing EPS",
+      "verb": "has a",
+      "to": "calculator read only",
+      "description": "the trailing EPS is calculated from the reported EPS, so the field shows the number and is no input"
+    },
+    {
+      "name": "ABB share decision row analyst consensus cells",
+      "from": "ABB share decision row analyst consensus",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "ABB share decision row analyst consensus cell target",
+      "from": "ABB share decision row analyst consensus cells",
+      "verb": "has a",
+      "to": "analyst consensus target"
+    },
+    {
+      "name": "ABB share decision row analyst consensus cell target column",
+      "from": "ABB share decision row analyst consensus cell target",
+      "verb": "with",
+      "to": "target price"
+    },
+    {
+      "name": "ABB share decision row analyst consensus cell weight",
+      "from": "ABB share decision row analyst consensus cells",
+      "verb": "has a",
+      "to": "analyst consensus weight"
+    },
+    {
+      "name": "ABB share decision row analyst consensus cell weight column",
+      "from": "ABB share decision row analyst consensus cell weight",
+      "verb": "with",
+      "to": "weight"
+    },
+    {
+      "name": "ABB share decision row weighted target price cells",
+      "from": "ABB share decision row weighted target price",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "ABB share decision row weighted target price cell upside",
+      "from": "ABB share decision row weighted target price cells",
+      "verb": "has a",
+      "to": "upside"
+    },
+    {
+      "name": "ABB share decision row weighted target price cell upside column",
+      "from": "ABB share decision row weighted target price cell upside",
+      "verb": "with",
+      "to": "upside"
+    },
+    {
+      "name": "ABB share decision row weighted target price cell upside signed",
+      "from": "ABB share decision row weighted target price cell upside",
+      "verb": "has a",
+      "to": "calculator signed"
+    },
+    {
+      "name": "ABB share decision row buy threshold cells",
+      "from": "ABB share decision row buy threshold",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "ABB share decision row buy threshold cell sell threshold",
+      "from": "ABB share decision row buy threshold cells",
+      "verb": "has a",
+      "to": "sell threshold"
+    },
+    {
+      "name": "ABB share decision row buy threshold cell sell threshold column",
+      "from": "ABB share decision row buy threshold cell sell threshold",
+      "verb": "with",
+      "to": "upside"
+    },
+    {
+      "name": "ABB share decision row forward P/E cells",
+      "from": "ABB share decision row forward P/E",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "ABB share decision row forward P/E cell vs fair",
+      "from": "ABB share decision row forward P/E cells",
+      "verb": "has a",
+      "to": "forward P/E vs fair"
+    },
+    {
+      "name": "ABB share decision row forward P/E cell vs fair column",
+      "from": "ABB share decision row forward P/E cell vs fair",
+      "verb": "with",
+      "to": "upside"
+    },
+    {
+      "name": "ABB share decision row forward P/E cell vs fair label",
+      "from": "ABB share decision row forward P/E cell vs fair",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "vs. fair"
+    },
+    {
+      "name": "ABB share decision row forward P/E cell vs fair signed",
+      "from": "ABB share decision row forward P/E cell vs fair",
+      "verb": "has a",
+      "to": "calculator signed"
+    },
+    {
+      "name": "ABB share decision row EV/EBITA cells",
+      "from": "ABB share decision row EV/EBITA",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "ABB share decision row EV/EBITA cell vs fair",
+      "from": "ABB share decision row EV/EBITA cells",
+      "verb": "has a",
+      "to": "EV/EBITA vs fair"
+    },
+    {
+      "name": "ABB share decision row EV/EBITA cell vs fair column",
+      "from": "ABB share decision row EV/EBITA cell vs fair",
+      "verb": "with",
+      "to": "upside"
+    },
+    {
+      "name": "ABB share decision row EV/EBITA cell vs fair label",
+      "from": "ABB share decision row EV/EBITA cell vs fair",
+      "verb": "has a",
+      "to": "calculator label",
+      "description": "vs. fair"
+    },
+    {
+      "name": "ABB share decision row EV/EBITA cell vs fair signed",
+      "from": "ABB share decision row EV/EBITA cell vs fair",
+      "verb": "has a",
+      "to": "calculator signed"
     }
   ],
   "formulas": [
@@ -3871,12 +4044,33 @@
     },
     {
       "name": "discounted cash flow target",
-      "description": "two stages: the free cash flow per share grows at the explicit rate for the number of years set and each year's cash flow is discounted at the required return; after the last year a terminal value is the next year's cash flow divided by the required return minus the terminal growth, discounted over the explicit years; the net debt per share is subtracted because the cash flow belongs to the creditors first. The sums of the discount factors of the two stages need a power, which the zukunft.com formulas do not have, so they are stored as the modelled present value factors: the explicit stage factor is the sum over the years t = 1 to n of ((1 + growth) / (1 + return)) to the power of t, the terminal factor is (1 + growth) to the power of n times (1 + terminal growth) divided by (return - terminal growth) divided by (1 + return) to the power of n",
+      "description": "two stages: the free cash flow per share grows at the explicit rate for the number of years set and each year's cash flow is discounted at the required return; after the last year a terminal value is the next year's cash flow divided by the required return minus the terminal growth, discounted over the explicit years; the net debt per share is subtracted because the cash flow belongs to the creditors first. The sums of the discount factors of the two stages are the present value factors of the explicit stage factor formula and the terminal value factor formula",
       "expression": "\"target price\",\"discounted cash flow\" = \"free cash flow per share\" * ( \"present value factor\",\"explicit stage value\" + \"present value factor\",\"terminal value\" ) - \"net debt per share\"",
       "assigned": [
         "free cash flow per share",
         "present value factor",
         "net debt per share"
+      ]
+    },
+    {
+      "name": "explicit stage factor formula",
+      "description": "the present value of the cash flows of the explicit stage per CHF of the cash flow of the year before: the sum over the years t = 1 to n of q to the power of t with q = (1 + growth) / (1 + return), which is q (1 - q to the power of n) / (1 - q); with a growth equal to the return each year has the present value of the first year's, so the sum is the number of years",
+      "expression": "\"present value factor\",\"explicit stage value\" = if( \"free cash flow growth\" = \"required return\" ; \"explicit stage\",\"year (duration unit)\" ; ( 1 + \"free cash flow growth\" ) / ( 1 + \"required return\" ) * ( 1 - ( ( 1 + \"free cash flow growth\" ) / ( 1 + \"required return\" ) ) ^ \"explicit stage\",\"year (duration unit)\" ) / ( 1 - ( 1 + \"free cash flow growth\" ) / ( 1 + \"required return\" ) ) )",
+      "assigned": [
+        "free cash flow growth",
+        "required return",
+        "explicit stage"
+      ]
+    },
+    {
+      "name": "terminal value factor formula",
+      "description": "the present value of the terminal value per CHF of the cash flow of the year before: (1 + growth) to the power of n times (1 + terminal growth) divided by (return - terminal growth) divided by (1 + return) to the power of n",
+      "expression": "\"present value factor\",\"terminal value\" = ( ( 1 + \"free cash flow growth\" ) / ( 1 + \"required return\" ) ) ^ \"explicit stage\",\"year (duration unit)\" * ( 1 + \"terminal growth\" ) / ( \"required return\" - \"terminal growth\" )",
+      "assigned": [
+        "free cash flow growth",
+        "required return",
+        "explicit stage",
+        "terminal growth"
       ]
     },
     {
@@ -3930,11 +4124,20 @@
     },
     {
       "name": "share expected return formula",
-      "description": "the annual return if the price reaches the target over the holding period: the annualised price return, a modelled value because it needs the power of one over the years, plus the dividend yield",
+      "description": "the annual return if the price reaches the target over the holding period: the annualised price return plus the dividend yield",
       "expression": "\"expected return\" = \"annualised price return\" + \"dividend yield\"",
       "assigned": [
         "annualised price return",
         "dividend yield"
+      ]
+    },
+    {
+      "name": "annualised price return formula",
+      "description": "the price return per year if the price reaches the weighted target over the holding period: the ratio of target to price to the power of one over the years, minus one",
+      "expression": "\"annualised price return\" = ( \"weighted target price\" / \"price\" ) ^ ( 1 / \"holding period\" ) - 1",
+      "assigned": [
+        "weighted target price",
+        "holding period"
       ]
     },
     {
@@ -4037,6 +4240,32 @@
       "assigned": [
         "weighted target price",
         "price"
+      ]
+    },
+    {
+      "name": "analyst consensus target formula",
+      "description": "the consensus target price of the analysts as a number of the page, which the row of the analyst consensus shows",
+      "expression": "\"analyst consensus target\" = \"target price\",\"analyst consensus\"",
+      "assigned": [
+        "analyst consensus"
+      ]
+    },
+    {
+      "name": "forward P/E vs fair formula",
+      "description": "the price-earnings ratio on the 2027 estimate minus the fair P/E; positive means the share is more expensive than the fair multiple",
+      "expression": "\"forward P/E vs fair\" = \"forward P/E\" - \"fair P/E\"",
+      "assigned": [
+        "forward P/E",
+        "fair P/E"
+      ]
+    },
+    {
+      "name": "EV/EBITA vs fair formula",
+      "description": "the EV/EBITA 2026 minus the fair EV/EBITA; positive means the enterprise is valued above the fair multiple",
+      "expression": "\"EV/EBITA vs fair\" = \"EV/EBITA\" - \"fair EV/EBITA\"",
+      "assigned": [
+        "EV/EBITA",
+        "fair EV/EBITA"
       ]
     }
   ],
@@ -4560,38 +4789,6 @@
         "percent"
       ],
       "number": "0.3"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "present value factor",
-        "explicit stage value",
-        "factor",
-        "modelled"
-      ],
-      "number": "10",
-      "description": "the sum over the years t = 1 to 10 of ((1 + 0.08) / (1 + 0.08)) to the power of t: with a growth equal to the required return every year's cash flow has the present value of the first year's, so the factor is the number of years; needs a power, so stored as a modelled value"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "present value factor",
-        "terminal value",
-        "factor",
-        "modelled"
-      ],
-      "number": "18.636364",
-      "description": "(1 + 0.08) to the power of 10 times (1 + 0.025) divided by (0.08 - 0.025), divided by (1 + 0.08) to the power of 10, so 1.025 / 0.055; the present value of the terminal value per CHF of first-year cash flow; needs a power, so stored as a modelled value"
-    },
-    {
-      "words": [
-        "ABB share decision",
-        "annualised price return",
-        "percent",
-        "modelled"
-      ],
-      "number": "-0.028287",
-      "description": "(66.87 / 72.88) to the power of one third minus one: the price return per year if the price reaches the weighted target in three years; needs a power, so stored as a modelled value"
     },
     {
       "words": [
@@ -6126,6 +6323,72 @@
       ],
       "number": "0.3",
       "description": "the right end of the meter of the verdict: an upside of +30 %"
+    },
+    {
+      "words": [
+        "ABB share decision",
+        "weight",
+        "weighted target price",
+        "percent"
+      ],
+      "number": "1",
+      "description": "the weights are normalised, so the weighted target price has the weight of all methods together"
+    },
+    {
+      "words": [
+        "trailing P/E",
+        "calculator decimals"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "forward P/E",
+        "calculator decimals"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "EV/EBITA",
+        "calculator decimals"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "expected return",
+        "calculator decimals"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "market capitalisation",
+        "calculator decimals"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "ABB share decision row buy threshold cell sell threshold",
+        "calculator decimals"
+      ],
+      "number": "2"
+    },
+    {
+      "words": [
+        "ABB share decision column upside",
+        "calculator decimals"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "ABB share decision row weighted target price cell upside",
+        "calculator decimals"
+      ],
+      "number": "1"
     }
   ],
   "calc-validation": [
@@ -6141,6 +6404,7 @@
       ],
       "formula": "trailing EPS formula",
       "words": [
+        "ABB share decision",
         "ABB",
         "trailing EPS",
         "USD"
@@ -6161,6 +6425,7 @@
       ],
       "formula": "currency conversion per share",
       "words": [
+        "ABB share decision",
         "ABB",
         "EPS 2027 estimate",
         "CHF"
@@ -6242,13 +6507,51 @@
     {
       "context": [
         "ABB share decision",
+        "free cash flow growth",
+        "explicit stage",
+        "percent per year",
+        "assumed",
+        "required return",
+        "year (duration unit)"
+      ],
+      "formula": "explicit stage factor formula",
+      "words": [
+        "ABB share decision",
+        "present value factor",
+        "explicit stage value",
+        "factor"
+      ],
+      "number": "10"
+    },
+    {
+      "context": [
+        "ABB share decision",
+        "free cash flow growth",
+        "explicit stage",
+        "percent per year",
+        "assumed",
+        "required return",
+        "year (duration unit)",
+        "terminal growth"
+      ],
+      "formula": "terminal value factor formula",
+      "words": [
+        "ABB share decision",
+        "present value factor",
+        "terminal value",
+        "factor"
+      ],
+      "number": "18.636364"
+    },
+    {
+      "context": [
+        "ABB share decision",
         "free cash flow per share",
         "CHF",
         "present value factor",
         "explicit stage value",
         "terminal value",
         "factor",
-        "modelled",
         "net debt per share"
       ],
       "formula": "discounted cash flow target",
@@ -6354,6 +6657,25 @@
         "percent"
       ],
       "number": "-0.082486"
+    },
+    {
+      "context": [
+        "ABB share decision",
+        "weighted target price",
+        "CHF",
+        "ABB share",
+        "price",
+        "close",
+        "October",
+        "2026"
+      ],
+      "formula": "downside formula",
+      "words": [
+        "ABB share decision",
+        "downside",
+        "percent"
+      ],
+      "number": "0.082486"
     },
     {
       "context": [
@@ -6486,18 +6808,39 @@
     {
       "context": [
         "ABB share decision",
+        "weighted target price",
+        "CHF",
+        "ABB share",
+        "price",
+        "close",
+        "October",
+        "2026",
+        "holding period",
+        "year (duration unit)",
+        "assumed"
+      ],
+      "formula": "annualised price return formula",
+      "words": [
+        "ABB share decision",
+        "annualised price return",
+        "percent"
+      ],
+      "number": "-0.028288"
+    },
+    {
+      "context": [
+        "ABB share decision",
         "annualised price return",
         "percent",
-        "modelled",
         "dividend yield"
       ],
       "formula": "share expected return formula",
       "words": [
         "ABB share decision",
         "expected return",
-        "percent"
+        "percent per year"
       ],
-      "number": "-0.015389"
+      "number": "-0.01539"
     },
     {
       "context": [
@@ -6535,6 +6878,7 @@
     },
     {
       "context": [
+        "ABB share decision",
         "ABB",
         "trailing EPS",
         "USD",
@@ -6559,6 +6903,7 @@
     },
     {
       "context": [
+        "ABB share decision",
         "ABB",
         "EPS 2027 estimate",
         "CHF",
@@ -6674,6 +7019,55 @@
         "percent"
       ],
       "number": "0.031495"
+    },
+    {
+      "context": [
+        "ABB share",
+        "target price",
+        "analyst consensus",
+        "October",
+        "2026",
+        "CHF"
+      ],
+      "formula": "analyst consensus target formula",
+      "words": [
+        "ABB share decision",
+        "analyst consensus target",
+        "CHF"
+      ],
+      "number": "77"
+    },
+    {
+      "context": [
+        "ABB share decision",
+        "forward P/E",
+        "factor",
+        "fair P/E",
+        "assumed"
+      ],
+      "formula": "forward P/E vs fair formula",
+      "words": [
+        "ABB share decision",
+        "forward P/E vs fair",
+        "factor"
+      ],
+      "number": "1.415261"
+    },
+    {
+      "context": [
+        "ABB share decision",
+        "EV/EBITA",
+        "factor",
+        "fair EV/EBITA",
+        "assumed"
+      ],
+      "formula": "EV/EBITA vs fair formula",
+      "words": [
+        "ABB share decision",
+        "EV/EBITA vs fair",
+        "factor"
+      ],
+      "number": "1.287406"
     }
   ],
   "view-validation": [

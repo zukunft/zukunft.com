@@ -1112,6 +1112,15 @@ class use_case_ui_tests
         $test_name = '... but a phrase selector sends no group id';
         $canton_id = $dto_in->phr_lst->get_by_name(word_names::CANTON, $msg)->id();
         $t->assert_text_not_contains($test_name, $in_html, 'name="' . url_var::GROUP . $canton_id . '"');
+        // the value that a number field shows is no assumption, like the share price of the ABB share decision
+        $in_calc = new calculator($zh_city->phrase(), $dto_in->phr_lst);
+        $in_names = new ui_list()->calculator_number_names($in_calc, $in_calc->items(triples::CALCULATOR_INPUT), $dto_in, $msg);
+        $test_name = 'the phrase of a number field names a value that no assumption repeats';
+        $t->assert_contains($test_name, $in_names, word_names::INHABITANTS);
+        // negative: a phrase selector shows no number, so a value of its phrase e.g. the measured east-west yield
+        // factor of the PV page stays an assumption
+        $test_name = '... but not the phrase of a phrase selector';
+        $t->assert_contains_not($test_name, $in_names, word_names::CANTON);
         // an option without a number selects only its phrase e.g. the walk order, so its value is no number that a result could read
         $test_name = 'a selector option without a number is offered and selected by its phrase';
         $opt_id = $dto_in->phr_lst->get_by_name(word_names::YEAR_2020, $msg)->id();
@@ -1198,6 +1207,37 @@ class use_case_ui_tests
         $ro_number = $this->read_only_number($fld_html);
         $ro_url_number = $this->read_only_number($ro_url_html);
         $t->assert($test_name, $ro_url_number, $ro_number);
+        // the own tag of a read only field e.g. measured of the trailing EPS of the ABB share decision
+        $test_name = 'a read only field shows the own tag of its item behind the label';
+        $dto_ro_tag = clone $dto_in;
+        $dto_ro_tag->phr_lst = $t_phr->list_calculator_read_only_tag_ui();
+        $ro_tag_html = $page->calculator_input($zh_city, $msg, $dto_ro_tag, $form, views::CALCULATOR, []);
+        $t->assert_text_contains($test_name, $ro_tag_html, '>' . triple_names::CALC_READ_ONLY_TAG . '</span></label>');
+        $test_name = '... after the label';
+        $t->assert_text_contains($test_name, $ro_tag_html, '<label>' . triple_names::CALC_INHABITANTS_LABEL_COM . ' <span class="');
+        // negative: a read only field whose item has no own tag shows only its label, like the parent of the portfolio split
+        $test_name = '... but a read only field without an own tag has none';
+        $t->assert_text_not_contains($test_name, $fld_html, triple_names::CALC_READ_ONLY_TAG);
+        // the hint of a number or a read only field with a placeholder e.g. the sources of the trailing EPS
+        $test_name = 'the hint of a field replaces its placeholders';
+        $ro_phr = $dto_fld->phr_lst->get_by_name(word_names::INHABITANTS, $msg);
+        $ro_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM . ' {num:5}', $ro_phr, null,
+            $zh_city, $dto_fld, [], $msg);
+        $t->assert_text_contains($test_name, $ro_hint, '<span class="' . styles::CALC_NUM . '">5</span>');
+        // negative: a hint without a placeholder is shown as it is
+        $test_name = '... but a hint without one keeps its text';
+        $ro_plain_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM, $ro_phr, null,
+            $zh_city, $dto_fld, [], $msg);
+        $t->assert_text_contains($test_name, $ro_plain_hint, triple_names::CALC_INHABITANTS_HINT_COM);
+        $t->assert_text_not_contains($test_name, $ro_plain_hint, styles::CALC_NUM);
+        // a rough number shows no zero behind its last decimal e.g. the hydropower mix of the PV page as 8.3 g/kWh
+        $test_name = 'a rough number shows only the decimals that it has';
+        $t->assert($test_name, $list->shown_decimals(8.3, 2), 1);
+        // negative: a number with more decimals keeps the decimals of the rough tier
+        $test_name = '... but a number with more decimals keeps the given ones';
+        $t->assert($test_name, $list->shown_decimals(8.2967, 2), 2);
+        $test_name = '... and the float noise of a calculation is no decimal';
+        $t->assert($test_name, $list->shown_decimals(0.1 + 0.2, 2), 1);
         // a read only number that the page calculates e.g. the target weight of the parent as what the children leave
         $test_name = 'a read only field without a value shows the one result of its phrase';
         $dto_ro_res = clone $dto_fld;
@@ -2240,6 +2280,28 @@ class use_case_ui_tests
         $test_name = '... and is empty if a number is missing';
         $t->assert_null($test_name, $list->calculator_difference($first, null)?->number());
         $t->assert_null($test_name, $list->calculator_difference(null, $second)?->number());
+        // a cell item shows another number than its column e.g. the sell threshold in the vs. price column of the ABB
+        // share decision, so its plus sign, its decimals and its text behind the number are those of the item
+        $cols = $calc->columns($calc->items(triples::CALCULATOR_RESULT_COLUMN));
+        $col_2019 = array_values(array_filter($cols, fn(array $col) => $col[1]?->name() == word_names::YEAR_2019))[0];
+        $test_name = 'a cell of a cell item shows the plus sign by the flag of the item';
+        $t->assert_true($test_name, $list->calculator_cell_plus($calc, $row_be, $col_2019));
+        // negative: another cell of the column follows the column, which has no flag
+        $test_name = '... and another cell by the flag of its column';
+        $t->assert_false($test_name, $list->calculator_cell_plus($calc, $row_inh, $col_2019));
+        $test_name = 'a cell of a cell item shows the label of the item behind the number';
+        $t->assert($test_name, $list->calculator_cell_sub($calc, $row_be, $col_2019), triple_names::CALC_CELL_NOTE);
+        $test_name = '... and another cell no text';
+        $t->assert($test_name, $list->calculator_cell_sub($calc, $row_inh, $col_2019), '');
+        $dec_lst = $t_val->value_list_calculator_cell_decimals_ui(false);
+        $test_name = 'a cell of a cell item shows the decimals of the item';
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_be, $col_2019, $dec_lst), 3);
+        $test_name = '... and another cell the decimals of its column item';
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $col_2019, $dec_lst), 2);
+        // negative: the decimals of the row are taken first e.g. the P/E of the ABB share decision with one decimal
+        $test_name = '... but the decimals of the row first';
+        $row_dec_lst = $t_val->value_list_calculator_cell_decimals_ui(true);
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $col_2019, $row_dec_lst), 1);
 
         $t->subheader($ts . 'calculator sensitivity');
         $sens_html = $list->calculator_sensitivity($calc);
@@ -2261,6 +2323,10 @@ class use_case_ui_tests
         $test_name = 'a change in a sensitivity cell shows a share in whole percent';
         $pct_val = $t_val->value_list_calculator_percent_ui()->get_by_names([$zh_city->name(), word_names::INHABITANTS, words::PCT]);
         $t->assert($test_name, $list->sensitivity_change($pct_val, $msg), ' (+18 %)');
+        // negative: a change that rounds to zero has no plus sign
+        $test_name = '... without a sign if it rounds to zero';
+        $zero_val = $t_val->value_list_calculator_percent_ui(0.004)->get_by_names([$zh_city->name(), word_names::INHABITANTS, words::PCT]);
+        $t->assert($test_name, $list->sensitivity_change($zero_val, $msg), ' (0 %)');
         // negative: another number keeps the decimals of a change e.g. a cost of the NPP page
         $test_name = '... but another number with its decimals';
         $num_val = $t_val->value_list_calculator_verdict_ui(5)->get_by_names([$zh_city->name(), word_names::INHABITANTS]);
