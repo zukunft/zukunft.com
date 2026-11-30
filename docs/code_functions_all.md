@@ -7278,6 +7278,7 @@
             hp
     \-- calculator_imports - section for function calculator_imports missing in /component/execute/ui_list.php
     \-- calculator_warnings - section for function calculator_warnings missing in /component/execute/ui_list.php
+    \-- read_only_tag_style - section for function read_only_tag_style missing in /component/execute/ui_list.php
     \-- field_decimals - section for function field_decimals missing in /component/execute/ui_list.php
     \-- field_shown - section for function field_shown missing in /component/execute/ui_list.php
     \-- field_unit - section for function field_unit missing in /component/execute/ui_list.php
@@ -7291,7 +7292,6 @@
     \-- calculator_cell_decimals - section for function calculator_cell_decimals missing in /component/execute/ui_list.p
             hp
     \-- calculator_cell_plus - section for function calculator_cell_plus missing in /component/execute/ui_list.php
-    \-- calculator_cell_sub - section for function calculator_cell_sub missing in /component/execute/ui_list.php
     \-- result_width - section for function result_width missing in /component/execute/ui_list.php
     \-- calculator_difference - section for function calculator_difference missing in /component/execute/ui_list.php
     \-- calculation_row_context - section for function calculation_row_context missing in /component/execute/ui_list.php
@@ -10278,6 +10278,8 @@
     \-- calculator_warnings
         \-- ui_list - the warnings of a calculator whose result of the page phrase is above zero e.g. the excess of the 
                 target shares
+    \-- read_only_tag_style
+        \-- ui_list - @param value|result $val the number of the read only field
     \-- field_decimals
         \-- ui_list - @param sandbox_value $val the value that a field shows
     \-- field_shown
@@ -10305,8 +10307,6 @@
         \-- ui_list - the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with
                  one decimal,
     \-- calculator_cell_plus
-        \-- ui_list - @param calculator $calc the calculator reader of the page
-    \-- calculator_cell_sub
         \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- result_width
         \-- ui_list - @param phrase $phr the phrase of the calculator page

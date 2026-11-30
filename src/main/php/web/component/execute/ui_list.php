@@ -3724,7 +3724,7 @@ class ui_list extends ui_base
      * @return string the style of its own tag: measured or assumed by the source of a value, or of a tag for a result,
      *                whose own tag says how its operands have been found
      */
-    private function read_only_tag_style(value|result $val): string
+    function read_only_tag_style(value|result $val): string
     {
         $result = styles::INPUT_TAG;
         if ($val instanceof value) {
@@ -4500,10 +4500,12 @@ class ui_list extends ui_base
                     $signed = ($grp_signed and !$plus);
                     $cells = '';
                     foreach ($cols as $c => $col) {
-                        $cell_plus = $this->calculator_cell_plus($calc, $row, $col);
+                        // the cell item of the column e.g. vs. fair sets the plus sign, the decimals and the label behind the number
+                        $cell = $calc->cell_item($row, $col[calculator::COLUMN_PHRASE]);
+                        $cell_plus = $this->calculator_cell_plus($calc, $cell, $col);
                         $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$cell_plus, $with_unit, $msg,
-                            $this->calculator_cell_decimals($calc, $row, $col, $dto->val_lst), $plus or $cell_plus,
-                            $this->calculator_cell_sub($calc, $row, $col));
+                            $this->calculator_cell_decimals($calc, $row, $cell, $col, $dto->val_lst), $plus or $cell_plus,
+                            $calc->own_label($cell));
                     }
                     $first = $html->esc($calc->label($row, $grp) . $this->calculator_row_number($calc, $row, $dbo, $dto, $msg))
                         . $this->calculator_sub($calc, $row, $dbo, $dto, $lst, $msg);
@@ -4550,39 +4552,27 @@ class ui_list extends ui_base
      *
      * @param calculator $calc the calculator reader of the page
      * @param phrase $row the row item of the cell
+     * @param phrase|null $cell the calculator cell item of the cell (calculator::cell_item), null for the column item
      * @param array $col the column of the cell (calculator::columns)
      * @param value_list $lst the values with the property values
      * @return int|null the decimals that the page sets, null for the decimals of the column format
      */
-    function calculator_cell_decimals(calculator $calc, phrase $row, array $col, value_list $lst): ?int
+    function calculator_cell_decimals(calculator $calc, phrase $row, ?phrase $cell, array $col, value_list $lst): ?int
     {
-        $item = $calc->cell_item($row, $col[1]) ?? $col[calculator::COLUMN_ITEM] ?? null;
+        $item = $cell ?? $col[calculator::COLUMN_ITEM] ?? null;
         return $this->row_decimals($calc->item_phrase($row), $lst) ?? $this->row_decimals($item, $lst);
     }
 
     /**
      * @param calculator $calc the calculator reader of the page
-     * @param phrase $row the row item of the cell
+     * @param phrase|null $cell the calculator cell item of the cell (calculator::cell_item), null for the flag of the column
      * @param array $col the column of the cell (calculator::columns)
      * @return bool true if the cell shows the plus sign: a cell of a calculator cell item only by the flag of the item,
      *              because it shows another number than the column e.g. the sell threshold in the vs. price column
      */
-    function calculator_cell_plus(calculator $calc, phrase $row, array $col): bool
+    function calculator_cell_plus(calculator $calc, ?phrase $cell, array $col): bool
     {
-        $item = $calc->cell_item($row, $col[1]);
-        return $item == null ? ($col[calculator::COLUMN_PLUS] ?? false) : $calc->has_flag($item, triples::CALCULATOR_SIGNED);
-    }
-
-    /**
-     * @param calculator $calc the calculator reader of the page
-     * @param phrase $row the row item of the cell
-     * @param array $col the column of the cell (calculator::columns)
-     * @return string the label of the calculator cell item of the cell behind its number e.g. "vs. fair", else ''
-     */
-    function calculator_cell_sub(calculator $calc, phrase $row, array $col): string
-    {
-        $item = $calc->cell_item($row, $col[1]);
-        return $item == null ? '' : $calc->own_label($item);
+        return $cell == null ? ($col[calculator::COLUMN_PLUS] ?? false) : $calc->has_flag($cell, triples::CALCULATOR_SIGNED);
     }
 
     /**
@@ -4633,7 +4623,7 @@ class ui_list extends ui_base
      */
     private function cell_decimals(calculator $calc, ?phrase $row_phr, array $col, value_list $lst): ?int
     {
-        $col_phrases = array_filter([$col[1], $col[2]]);
+        $col_phrases = array_filter([$col[calculator::COLUMN_PHRASE], $col[calculator::COLUMN_FILTER]]);
         $result = null;
         foreach ($row_phr == null ? [] : $calc->row_kinds($row_phr) as $kind) {
             foreach ($col_phrases as $phr) {
@@ -4656,13 +4646,13 @@ class ui_list extends ui_base
     private function calculator_column_unit(?sandbox_value $val, ?phrase $row_phr, array $col, user_message $msg): string
     {
         $result = '';
-        if ($col[7] and $val != null) {
+        if ($col[calculator::COLUMN_UNIT] and $val != null) {
             foreach ($val->phr_lst()->lst() as $phr) {
                 if ($result == '' and $phr->is_measure($msg)) {
                     $result = $phr->name();
                 }
             }
-            $others = array_diff($val->phr_lst()->names(), [$row_phr?->name(), $col[1]?->name(), $col[2]?->name()]);
+            $others = array_diff($val->phr_lst()->names(), [$row_phr?->name(), $col[calculator::COLUMN_PHRASE]?->name(), $col[calculator::COLUMN_FILTER]?->name()]);
             if ($result == '' and count($others) == 1) {
                 $result = reset($others);
             }
@@ -6412,7 +6402,7 @@ class ui_list extends ui_base
         $result = [];
         $row_phr = array_slice($ctx, 1);
         // the phrases of the other single columns, so that the count of a child is not taken for its cumulative deviation
-        $single = array_column(array_filter($cols, fn($col) => !$col[4] and $col[1] != null), 1);
+        $single = array_column(array_filter($cols, fn($col) => !$col[calculator::COLUMN_REPEATED] and $col[calculator::COLUMN_PHRASE] != null), calculator::COLUMN_PHRASE);
         foreach ($cols as $c => [, $col_phr, $col_flt, , $repeated, $is_phrase]) {
             $result[$c] = null;
             // a column also selects the kinds of its phrase e.g. the stock price and the bond price for the price

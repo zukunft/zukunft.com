@@ -9,7 +9,7 @@ Change the generated page share_buy_sell_abb_no_js.html so that it shows what th
 - button: Bear: reversion
 - button: Cash flow only
 
-## Different (13)
+## Different (12)
 
 - field: Earnings per share 2027 (estimate), unit: the sample shows "USD" and the generated page "$"
 - field: Free cash flow 2026, unit: the sample shows "billion USD" and the generated page "billion $"
@@ -22,7 +22,6 @@ Change the generated page share_buy_sell_abb_no_js.html so that it shows what th
 - field: Weight: earnings multiple, hint: the sample shows "" and the generated page "the weight of the earnings multiple in the weighted target price"
 - field: Weight: discounted cash flow, hint: the sample shows "" and the generated page "the weight of the discounted cash flow in the weighted target price"
 - field: Weight: enterprise value multiple, hint: the sample shows "" and the generated page "the weight of the enterprise value multiple in the weighted target price"
-- row: Target price by method / Earnings multiple, cells: the sample shows "68.47 CHF | 30 % | -6.0 %" and the generated page "68.48 CHF | 30 % | -6.0 %"
 - row: Key figures at the current price / PEG ratio, cells: the sample shows "1.96 |  | " and the generated page "1.96 x |  | "
 
 ## Only in the generated page (1)

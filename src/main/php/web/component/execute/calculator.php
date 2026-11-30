@@ -56,13 +56,23 @@ use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 class calculator
 {
 
-    // the phrases and triples of the request cache
+    // the position in a column of self::columns of its phrase, which selects the numbers of the column
+    const int COLUMN_PHRASE = 1;
+    // the position in a column of self::columns of its filter phrase, which also selects the numbers of the column
+    const int COLUMN_FILTER = 2;
+    // the position in a column of self::columns of the flag that it is an instance of a repeated phrase
+    const int COLUMN_REPEATED = 4;
+    // the position in a column of self::columns of the flag that it shows a phrase instead of a number
+    const int COLUMN_IS_PHRASE = 5;
     // the position in a column of self::columns of the flag that it shows the plus sign
     // TODO Prio 2 review
     const int COLUMN_PLUS = 6;
+    // the position in a column of self::columns of the flag that it shows the unit of each number
+    const int COLUMN_UNIT = 7;
     // the position in a column of self::columns of its column item, which sets the decimals of the column in the result table
     const int COLUMN_ITEM = 8;
 
+    // the phrases and triples of the request cache
     private phrase_list $cac;
     // the phrase of the page e.g. example PV installation
     private phrase $phr;

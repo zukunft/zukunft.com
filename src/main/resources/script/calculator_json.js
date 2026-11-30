@@ -1357,7 +1357,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function roundedNumber(num, decimals) {
         const factor = Math.pow(10, decimals);
         const clean = Number(num.toFixed(NOISE_DECIMALS));
-        return Math.sign(clean) * Math.round(Math.abs(clean) * factor) / factor;
+        // also the noise of the multiplication, so that 68.475 is 68.48 like PHP round and not 68.47 by 6847.4999...
+        return Math.sign(clean) * Math.round(Number((Math.abs(clean) * factor).toFixed(NOISE_DECIMALS))) / factor;
     }
 
     function formatNumber(num, decimals) {
@@ -2675,7 +2676,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     const cells = r.cells.map(function (e, i) {
                         // a cell of a cell item shows the plus sign by the flag of the item, the decimals of the row else of
                         // the item or of the column item and the label of the item behind the number (ui_list::calculator_cell_plus,
-                        // calculator_cell_decimals, calculator_cell_sub)
+                        // calculator_cell_decimals, calculator::own_label)
                         const cell = cellItem(r.row, cols[i]);
                         const cellPlus = cell === undefined ? cols[i].plus : hasFlag(cell, KW.signed);
                         const cellDecimals = decimals !== null ? decimals : decimalsOf([cell === undefined ? cols[i].name : cell.name]);

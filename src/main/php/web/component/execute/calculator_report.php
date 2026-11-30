@@ -269,7 +269,7 @@ class calculator_report
         foreach ($tables as $tbl) {
             $cols = [...$cols, ...$calc->columns($calc->sub_items($tbl, verbs::HAS_ID))];
         }
-        $unit_cols = array_values(array_filter($cols, fn($col) => $col[5]));
+        $unit_cols = array_values(array_filter($cols, fn($col) => $col[calculator::COLUMN_IS_PHRASE]));
         $is_first = true;
         foreach ($tables as $tbl) {
             $tbl_phr = $calc->item_phrase($tbl);

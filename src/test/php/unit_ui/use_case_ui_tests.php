@@ -1218,6 +1218,16 @@ class use_case_ui_tests
         // negative: a read only field whose item has no own tag shows only its label, like the parent of the portfolio split
         $test_name = '... but a read only field without an own tag has none';
         $t->assert_text_not_contains($test_name, $fld_html, triple_names::CALC_READ_ONLY_TAG);
+        // the style of the own tag says how the number has been found: by its source, else assumed, or by a formula
+        $test_name = 'the own tag of a value with a source is measured';
+        $src_val = new value_ui();
+        $src_val->set_source_id(sources::BFS_ID);
+        $t->assert($test_name, $list->read_only_tag_style($src_val), styles::INPUT_TAG_MEASURED);
+        // negative: a value without a source is assumed
+        $test_name = '... but of a value without a source assumed';
+        $t->assert($test_name, $list->read_only_tag_style(new value_ui()), styles::INPUT_TAG_ASSUMED);
+        $test_name = '... and of a result the tag style, because its own tag says how the operands have been found';
+        $t->assert($test_name, $list->read_only_tag_style($t_res->result_zh_sum_ui(1.0)), styles::INPUT_TAG);
         // the hint of a number or a read only field with a placeholder e.g. the sources of the trailing EPS
         $test_name = 'the hint of a field replaces its placeholders';
         $ro_phr = $dto_fld->phr_lst->get_by_name(word_names::INHABITANTS, $msg);
@@ -1375,10 +1385,12 @@ class use_case_ui_tests
         $test_name = '... and no instance has none';
         $t->assert($test_name, $list->calculator_remove_button($ins_calc, $ins_canton, null), '');
         $test_name = 'a column shows the plus sign and the unit if it has the flags';
-        $t->assert_true($test_name, $ins_calc->columns([$ins_item])[0][6] and $ins_calc->columns([$ins_item])[0][7]);
+        $t->assert_true($test_name, $ins_calc->columns([$ins_item])[0][calculator::COLUMN_PLUS]
+            and $ins_calc->columns([$ins_item])[0][calculator::COLUMN_UNIT]);
         // negative: without the flags a column has neither
         $test_name = '... but not without the flags';
-        $t->assert_false($test_name, $one_calc->columns([$ins_item])[0][6] or $one_calc->columns([$ins_item])[0][7]);
+        $t->assert_false($test_name, $one_calc->columns([$ins_item])[0][calculator::COLUMN_PLUS]
+            or $one_calc->columns([$ins_item])[0][calculator::COLUMN_UNIT]);
         $test_name = 'the hint of a row phrase is its sub text';
         $t->assert($test_name, $ins_calc->phrase_hint($ins_first), triple_names::CALC_ROW_HINT);
         // negative: another phrase has no hint
@@ -2283,25 +2295,32 @@ class use_case_ui_tests
         // a cell item shows another number than its column e.g. the sell threshold in the vs. price column of the ABB
         // share decision, so its plus sign, its decimals and its text behind the number are those of the item
         $cols = $calc->columns($calc->items(triples::CALCULATOR_RESULT_COLUMN));
-        $col_2019 = array_values(array_filter($cols, fn(array $col) => $col[1]?->name() == word_names::YEAR_2019))[0];
+        $col_2019 = array_values(array_filter($cols, fn(array $col) => $col[calculator::COLUMN_PHRASE]?->name() == word_names::YEAR_2019))[0];
+        $test_name = 'the cell of a row with a cell item of the column has that item';
+        $cell_be = $calc->cell_item($row_be, $col_2019[calculator::COLUMN_PHRASE]);
+        $t->assert_true($test_name, $cell_be != null);
+        // negative: a row without a cell item of the column has none
+        $test_name = '... but another row has none';
+        $cell_inh = $calc->cell_item($row_inh, $col_2019[calculator::COLUMN_PHRASE]);
+        $t->assert_null($test_name, $cell_inh);
         $test_name = 'a cell of a cell item shows the plus sign by the flag of the item';
-        $t->assert_true($test_name, $list->calculator_cell_plus($calc, $row_be, $col_2019));
+        $t->assert_true($test_name, $list->calculator_cell_plus($calc, $cell_be, $col_2019));
         // negative: another cell of the column follows the column, which has no flag
         $test_name = '... and another cell by the flag of its column';
-        $t->assert_false($test_name, $list->calculator_cell_plus($calc, $row_inh, $col_2019));
+        $t->assert_false($test_name, $list->calculator_cell_plus($calc, $cell_inh, $col_2019));
         $test_name = 'a cell of a cell item shows the label of the item behind the number';
-        $t->assert($test_name, $list->calculator_cell_sub($calc, $row_be, $col_2019), triple_names::CALC_CELL_NOTE);
+        $t->assert($test_name, $calc->own_label($cell_be), triple_names::CALC_CELL_NOTE);
         $test_name = '... and another cell no text';
-        $t->assert($test_name, $list->calculator_cell_sub($calc, $row_inh, $col_2019), '');
+        $t->assert($test_name, $calc->own_label($cell_inh), '');
         $dec_lst = $t_val->value_list_calculator_cell_decimals_ui(false);
         $test_name = 'a cell of a cell item shows the decimals of the item';
-        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_be, $col_2019, $dec_lst), 3);
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_be, $cell_be, $col_2019, $dec_lst), 3);
         $test_name = '... and another cell the decimals of its column item';
-        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $col_2019, $dec_lst), 2);
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $cell_inh, $col_2019, $dec_lst), 2);
         // negative: the decimals of the row are taken first e.g. the P/E of the ABB share decision with one decimal
         $test_name = '... but the decimals of the row first';
         $row_dec_lst = $t_val->value_list_calculator_cell_decimals_ui(true);
-        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $col_2019, $row_dec_lst), 1);
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $cell_inh, $col_2019, $row_dec_lst), 1);
 
         $t->subheader($ts . 'calculator sensitivity');
         $sens_html = $list->calculator_sensitivity($calc);
