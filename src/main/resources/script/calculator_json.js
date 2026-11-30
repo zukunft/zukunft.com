@@ -64,6 +64,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const CSV_SEPARATOR = ';';
     const CSV_QUOTE = /[;"\r\n]/;
     const CSV_DECIMALS = 12;
+    // the header, the separator and the chars that put a cell in quotes of the csv of the numbers of a unit box
+    // e.g. the exchange rates of "Download FX" (unitCsv)
+    const UNIT_CSV_HEAD = ['unit', 'number'];
+    const UNIT_CSV_SEPARATOR = ',';
+    const UNIT_CSV_QUOTE = /[,"\r\n]/;
     // the text lines of the csv box, the same as html_base TEXTAREA_ROWS
     const TEXTAREA_ROWS = 8;
     // the icon of the button to remove an instance and the instances that a field keeps, the same as ui_list CALC_REMOVE_ICON and CALC_MIN_INSTANCES
@@ -3015,9 +3020,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         rows.sort(function (a, b) {
             return textCompare(a[0], b[0]);
         });
-        const result = rows.length === 0 ? '' : ['unit,number'].concat(rows.map(function (r) {
-            return r.join(',');
-        })).join('\n') + '\n';
+        const lines = [UNIT_CSV_HEAD].concat(rows).map(function (r) {
+            return csvLine(r, UNIT_CSV_SEPARATOR, UNIT_CSV_QUOTE);
+        });
+        const result = rows.length === 0 ? '' : lines.join('\n') + '\n';
         return result;
     }
 
@@ -3275,12 +3281,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the cells separated by ";", a cell with ";", '"' or a line break in quotes with each '"' doubled, so that it stays
-       one cell (ui_list::calculator_csv_line) */
-    function csvLine(cells) {
+       one cell (ui_list::calculator_csv_line); separator and quote e.g. UNIT_CSV_SEPARATOR and UNIT_CSV_QUOTE for
+       another separator */
+    function csvLine(cells, separator = CSV_SEPARATOR, quote = CSV_QUOTE) {
         const result = cells.map(function (cell) {
             const text = String(cell);
-            return CSV_QUOTE.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
-        }).join(CSV_SEPARATOR);
+            return quote.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }).join(separator);
         return result;
     }
 

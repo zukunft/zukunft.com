@@ -1786,17 +1786,36 @@ class value_base extends sandbox_value
      */
 
     /**
-     * get a list of all formula results that are depending on this value
-     * TODO Prio 1 add a loop over the calculation if the are more formula results needs to be updated than defined with sql_db::ROW_MAX
+     * the stored results that are calculated of this value: those whose source group has all phrases of this value
+     * e.g. the holding value of LISP for the stock price of LISP (result_list::load_depending)
+     *
+     * @param user_message $msg to report a problem of the load
+     * @return result_list the results that a change of this value recalculates first (job::exe_val_upd)
      */
     function res_lst_depending(user_message $msg): result_list
     {
-        log_debug('value->res_lst_depending group id "' . $this->grp()->id() . '" for user ' . $this->get_user()->name . '');
+        $this->load_phrases($msg);
         $res_lst = new result_list($this->get_user());
-        $res_lst->load_by_grp($this->grp(), $msg, true);
-
-        log_debug('done');
+        $res_lst->load_depending($this->grp()->phrase_list(), false, $msg);
         return $res_lst;
+    }
+
+    /**
+     * calculate again the chain of results that depend on this value e.g. the stock price of LISP gives the holding
+     * value, the unit value and the walk results of LISP and of the follower rows; each result once and after the
+     * results that it uses (result_list::load_chain), because e.g. the deviation of LISP reads the unit value and the
+     * split count, which the chain reaches by paths of a different length
+     *
+     * @param user_message $msg to report why a result cannot be calculated again
+     * @return void
+     */
+    function update_depending(user_message $msg): void
+    {
+        $chain = new result_list($this->get_user());
+        $chain->load_chain($this, $msg);
+        foreach ($chain->lst() as $res) {
+            $res->update($msg);
+        }
     }
 
 

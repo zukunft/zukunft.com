@@ -278,6 +278,12 @@
         "class": "triple"
     },
     {
+        "id": 8768,
+        "name": "major currency",
+        "description": "one of the most traded currencies of the foreign exchange market: the US dollar, the euro, the Japanese yen, the pound sterling, the Australian dollar, the Canadian dollar and the Swiss franc",
+        "class": "triple"
+    },
+    {
         "id": 2688,
         "name": "market power reason",
         "description": "a reason of the potential loss of market power; the page of this phrase shows the table of the reasons with the loss that each causes",

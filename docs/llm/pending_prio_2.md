@@ -26,6 +26,14 @@ if a value is updated a  'value update' job should be started in the backend tha
 depending on this value and if the number of results is bigger than a threshold of e.g. 256 (a config.yaml value)
 create sub-jobs of which each one updates 256 values
 
+For the moment one job updates the whole chain of results (`job::exe_val_upd`, section 46 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Later config.yaml parameters define how the jobs are split; the
+target is a reasonable response time for the user about the progress.
+
+A recalculation without a number keeps the stored result and reports it, but the rule of `docs/json_structure.md`
+is that a failed calculation overwrites the stored result with nothing: `numeric_value` is `NOT NULL`, so this needs
+the delete of the derived result row with its guards (`docs/llm/delete.md`).
+
 ### result update
 
 ... suggest a recalc job similar to the value update job
@@ -125,6 +133,12 @@ received from the database with a second sql call
 check that the json messages are as compact as possible, so one rule is that within one message data should not be repeated
 this implies e.g. that for values that have a group id and where the phrase with name is already included in the message
 the phrase names and also the phrase id should not be repeated in the values because the group id contains already this information
+
+## test log
+
+make sure that the test log is updated more or less within the time period defined in config.yaml. So if the next log entry is much faster probably the throttle is missing in the message drop, but this is only an indication because sometimes a short period to the next log entry is wanted e.g. because a log section changes.
+
+If the time period between two log entries is much longer more log entry calls are needed. there is probably no good reason, why the developer should wait for the next log entry longer, so this should be fixed with priority. 
 
 ## test entries only for the test group that needs them
 

@@ -113,7 +113,10 @@
       "name": "CHF"
     },
     {
-      "name": "Swiss franc"
+      "name": "franc"
+    },
+    {
+      "name": "Swiss"
     },
     {
       "name": "percent"
@@ -3536,6 +3539,12 @@
       "from": "a",
       "verb": "is symbol for",
       "to": "year (duration unit)"
+    },
+    {
+      "name": "Swiss franc",
+      "from": "franc",
+      "verb": "kind of",
+      "to": "Swiss"
     }
   ],
   "formulas": [

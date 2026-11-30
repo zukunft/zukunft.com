@@ -953,6 +953,28 @@ class test_base
     }
 
     /**
+     * check that the result is not null e.g. that a search has found an object
+     *
+     * @param string $msg (unique) description of the test
+     * @param mixed $result the result of the previously called test
+     * @param string $searched what the test has searched e.g. the name of the object, shown if the result is null
+     * @return bool true is the result is fine
+     */
+    function assert_not_null(
+        string $msg,
+        mixed  $result,
+        string $searched,
+        float  $exe_max_time = self::TIMEOUT_LIMIT
+    ): bool
+    {
+        $ok = true;
+        if ($result === null) {
+            $ok = $this->assert_dsp($msg, false, $searched, 'null', '', $exe_max_time);
+        }
+        return $ok;
+    }
+
+    /**
      * check if the user message does not contain any error messages
      *
      * @param string $msg (unique) description of the test

@@ -149,6 +149,9 @@ class system_views_read_tests
     const string STORED_CHILD_WEIGHT = '35';
     // the weight of the first child after the remove of the second child of the database, which gets its 35 %
     const string BOTH_CHILDREN_WEIGHT = '70';
+    // the equal split of the sum of the three children after "Add child" (3 × 23 %) over the two that remain after a
+    // remove, rounded down
+    const string EQUAL_SPLIT_CHILD_WEIGHT = '34';
     const string PARENT_WEIGHT = '30';
     // the hidden label var of the weight of the first child and of a rate, which the script puts in the form of its field
     const string FIRST_CHILD_NAME_VAR = 'value="Target weight first child" form="';
@@ -1643,7 +1646,8 @@ class system_views_read_tests
         // the weight of a removed child goes to the other children, so that the parent keeps its weight
         $test_name = '... and its weight to the first child';
         $removed_items = new html_page_diff()->page_items($removed_html);
-        $t->assert($test_name, $removed_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '', self::BOTH_CHILDREN_WEIGHT);
+        $removed_first = $removed_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '';
+        $t->assert($test_name, $removed_first, self::BOTH_CHILDREN_WEIGHT);
         // negative: a child that is added and removed again is in the database neither before nor after the save
         $readded_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
         $test_name = 'a child that is added and removed again sends no number to exclude';
@@ -1652,19 +1656,22 @@ class system_views_read_tests
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::PHRASE_TO), []);
         // the remove of an added child gives the others their weights from before the add, not an equal split
         $readded_items = new html_page_diff()->page_items($readded_html);
+        $readded_first = $readded_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '';
+        $readded_second = $readded_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '';
         $test_name = '... and the children get back their weights from before the add';
-        $t->assert($test_name, $readded_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '', self::STORED_CHILD_WEIGHT);
+        $t->assert($test_name, $readded_first, self::STORED_CHILD_WEIGHT);
         $test_name = '... also the second child, which has taken the weight of the added one';
-        $t->assert($test_name, $readded_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '', self::STORED_CHILD_WEIGHT);
-        // negative: not the equal split of the sum of the three children, which is 34 % each
+        $t->assert($test_name, $readded_second, self::STORED_CHILD_WEIGHT);
+        // negative: not the equal split of the sum of the three children
         $test_name = '... and not the equal split of the sum';
-        $t->assert_not($test_name, $readded_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '', '34');
+        $t->assert_not($test_name, $readded_first, self::EQUAL_SPLIT_CHILD_WEIGHT);
         // a removed child of the database is the next one that the add button adds, without a reload of the page, and
         // gets its number of the database back, so that the save updates it; the 70 % of the first child split by two
         $back_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_READD_SAVED_CHILD)[self::CASE_PAGE];
         $test_name = 'a removed child of the database can be added again';
         $back_items = new html_page_diff()->page_items($back_html);
-        $t->assert($test_name, $back_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '', self::STORED_CHILD_WEIGHT);
+        $back_second = $back_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '';
+        $t->assert($test_name, $back_second, self::STORED_CHILD_WEIGHT);
         $test_name = '... with its number of the database, which the save neither excludes';
         $t->assert($test_name, $this->hidden_vars($back_html, url_var::GROUP_EXCLUDE), []);
         $test_name = '... nor adds again';
@@ -1730,11 +1737,14 @@ class system_views_read_tests
         $test_name = '"Download FX" gives the rates of the page as one csv file';
         $res = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX);
         $files = $res[self::CASE_DOWNLOADS] ?? [];
-        $t->assert($test_name, count($files), 1, $t::TIMEOUT_LIMIT_LONG);
+        $file_count = count($files);
+        $t->assert($test_name, $file_count, 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the rates of the use case';
-        $t->assert_file($test_name, (string)($files[0][self::DOWNLOAD_TEXT] ?? ''), test_files::PORTFOLIO_FX_RATES_CSV);
+        $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_CSV);
         $test_name = '... without a save and without a request';
-        $t->assert($test_name, [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null], [[], []]);
+        $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
+        $t->assert($test_name, $sent_and_fetched, [[], []]);
         // the file has the rates of the inputs, not the ones of the database
         $test_name = '... and with a changed rate as it is on the page';
         $changed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED);
@@ -1743,7 +1753,8 @@ class system_views_read_tests
         // negative: another button gives no file
         $test_name = '... but "Save FX rates" gives none';
         $saved = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
-        $t->assert($test_name, $saved[self::CASE_DOWNLOADS] ?? null, [], $t::TIMEOUT_LIMIT_LONG);
+        $saved_files = $saved[self::CASE_DOWNLOADS] ?? null;
+        $t->assert($test_name, $saved_files, [], $t::TIMEOUT_LIMIT_LONG);
     }
 
     /**
@@ -1780,14 +1791,16 @@ class system_views_read_tests
         // calculator source
         $test_name = '... without a source';
         $added_sources = array_filter($added_shares, fn(array $val) => array_key_exists(json_fields::SOURCE_ID, $val));
-        $t->assert($test_name, count($added_sources), 0);
+        $source_count = count($added_sources);
+        $t->assert($test_name, $source_count, 0);
         // negative: a number of the page with a source keeps it e.g. the target share of the whole portfolio
         $test_name = '... but a number of the page with a source keeps it';
         $whole_share = array_filter($added_body[json_fields::VALUES] ?? [],
             fn(array $val) => (in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? [])
                 and in_array(word_names::ORIGINAL, $val[json_fields::WORDS] ?? [])
                 and array_key_exists(json_fields::SOURCE_ID, $val)));
-        $t->assert($test_name, count($whole_share), 1);
+        $whole_count = count($whole_share);
+        $t->assert($test_name, $whole_count, 1);
         // negative: without "Add child" the case has no third child
         $plain = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE);
         $plain_body = ($plain[self::CASE_FETCHED] ?? [])[0][json_fields::BODY] ?? [];

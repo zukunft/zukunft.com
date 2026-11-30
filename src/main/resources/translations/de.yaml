@@ -772,6 +772,8 @@ messages:
   protection_reduce_denied: "Nur ein Admin kann den Schutz von z$VarObjName$z von z$VarProtect$z auf z$VarProtectCheck$z reduzieren."
   protection_raise_denied: "Nur ein Admin kann den Schutz von z$VarObjName$z auf z$VarProtectCheck$z setzen, deshalb bleibt der Schutz z$VarProtect$z."
   result_differs_from_value: "Der Wert z$VarValue$z von z$VarObjName$z weicht vom Ergebnis z$VarValueCheck$z ab, das seine Formel berechnet; der Wert wird angezeigt, bitte prüfe den Wert oder die Formel."
+  result_chain_cycle: "Die Ergebnisse z$VarObjName$z wurden nicht aktualisiert, weil sie sich gegenseitig verwenden, deshalb kann keine Reihenfolge sie berechnen; bitte prüfe die \"is follower of\"-Kette ihrer Begriffe auf eine Schleife."
+  result_recalc_not_one_number: "Das Ergebnis z$VarObjName$z wurde nicht aktualisiert, weil seine Formel für seine Zeile z$VarCounter$z Zahlen statt einer ergibt, deshalb bleibt die gespeicherte Zahl; bitte prüfe die Zahlen, die die Formel verwendet."
   term_row_id_missing: "Ein Wort, Triple, eine Formel oder ein Verb konnte nicht gelesen werden, weil der Datenbankzeile das Feld z$VarObjName$z fehlt. Der Admin wurde informiert. Bitte versuchen Sie es später erneut."
   internal_admin_informed: "Der Admin wurde informiert."
   db_row_id_missing: "Ein z$VarClassName$z konnte nicht gelesen werden, weil die Zuordnung keine Datenbankzeile mit einer Id im Feld z$VarObjName$z erhalten hat. Das ist ein Fehler des Programms, bitte melden Sie ihn dem Admin."

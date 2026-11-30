@@ -1855,6 +1855,29 @@ class formula extends formula_map
     }
 
     /**
+     * the phrases that the operands of this formula read in the row before or in their own row, because the source
+     * group of a result names a phrase of the context without saying in which row it is read e.g. the walk target
+     * of LISP names LISP and the cumulative deviation, but reads the deviation of the row before
+     *
+     * @param bool $prior true for the operands that read the row before e.g. "cumulative deviation","prior", false for
+     *                    the operands of the own row
+     * @param user_message $msg to report a problem of the expression
+     * @return array the names of the words and triples of these operands, each once
+     */
+    function operand_names(bool $prior, user_message $msg): array
+    {
+        $trm_lst = $this->load_exp_terms($msg);
+        $exp = $this->expression($msg, $trm_lst);
+        $result = [];
+        foreach ($exp->element_grp_lst($msg, $trm_lst)->lst() as $elm_grp) {
+            if ($elm_grp->reads_prior_row() == $prior) {
+                $result = [...$result, ...$elm_grp->phrase_names()];
+            }
+        }
+        return array_values(array_unique($result));
+    }
+
+    /**
      * data retrieval: add the formula name word (reloaded if needed) to the result phrases
      * @param result $res the result whose phrase list gets the formula name word
      */

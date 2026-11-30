@@ -634,6 +634,10 @@ class triple_names
     const string ROUNDED_COUNT = 'rounded count';
     // a cash row of the split walk, whose rounded count of a child is half of the one of all children
     const string GBP_CASH = 'GBP cash';
+    // the input of the holding value of a stock in the split walk and the walk target of a child, which the
+    // value update job recalculates (result::res_lst_depending)
+    const string STOCK_PRICE = 'stock price';
+    const string TARGET_QUANTITY = 'target quantity';
     // an input of the use case cbam_calculator.json that two results of its chain depend on
     const string CBAM_CERTIFICATE_PRICE = 'CBAM certificate price';
     // an input of the use case ahv_vat_vote.json that the extra VAT revenue and its chain depend on

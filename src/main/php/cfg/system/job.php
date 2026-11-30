@@ -639,26 +639,15 @@ class job extends db_object_seq_id_user
     }
 
     /**
-     * update all result depending on one value
+     * update the chain of results that depend on one value (value_base::update_depending)
+     *
+     * @param user_message $msg to report why a result cannot be updated
+     * @return bool true if the job has been completed without a problem
      */
     function exe_val_upd(user_message $msg): bool
     {
-        log_debug();
-
-        // load all depending formula results
         if (isset($this->obj)) {
-            log_debug('get list for user ' . $this->obj->get_user()->name());
-            $res_lst = $this->obj->res_lst_depending();
-            if ($res_lst != null) {
-                log_debug('got ' . $res_lst->dsp_id());
-                if ($res_lst->lst() != null) {
-                    foreach ($res_lst->lst() as $res) {
-                        log_debug('update ' . get_class($res) . ' ' . $res->dsp_id());
-                        $res->update();
-                        log_debug('update ' . get_class($res) . ' ' . $res->dsp_id() . ' done');
-                    }
-                }
-            }
+            $this->obj->update_depending($msg);
         }
 
         $this->end_time = new DateTime();

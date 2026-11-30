@@ -408,8 +408,7 @@ class element_group extends list_db_write
                 $fig_lst->add($fig, $msg);
                 log_debug('result for ' . $val_phr_lst->dsp_name() . ' (word group ' . $val_phr_grp->id() . ', user ' . $this->usr->id() . ') = ' . $grp_res->number());
             } else {
-                $best = ($limit_names === null or $opr_lst === null or $opr_lst->is_empty())
-                    ? null : $this->best_figure($opr_lst, $val_phr_lst, $limit_names, $msg);
+                $best = $this->best_figure($opr_lst, $val_phr_lst, $limit_names, $msg);
                 if ($best != null) {
                     $best->set_symbol($val_symbol);
                     $fig_lst->add($best, $msg);
@@ -430,33 +429,43 @@ class element_group extends list_db_write
      * the rounded count of the first child and not the one of all children is taken; a value before a result and
      * the first on a tie
      *
-     * @param phrase_list $opr_lst the phrases of the operand e.g. rounded count
+     * @param phrase_list|null $opr_lst the phrases of the operand e.g. rounded count, null or empty for no best number
      * @param phrase_list $val_phr_lst the phrases of the exact selection: the context, the operand and the time
-     * @param array $limit_names the names of the phrases that the number may also have e.g. the stored source group
+     * @param array|null $limit_names the names of the phrases that the number may also have e.g. the stored source
+     *                                group, null for the exact number only
      * @param user_message $msg to report a problem of the load
      * @return figure|null the figure of the number or null if no number matches
      */
-    private function best_figure(phrase_list $opr_lst, phrase_list $val_phr_lst, array $limit_names, user_message $msg): ?figure
+    private function best_figure(?phrase_list $opr_lst, phrase_list $val_phr_lst, ?array $limit_names, user_message $msg): ?figure
     {
-        $val_lst = new value_list($this->usr);
-        $val_lst->load_by_phr_lst($opr_lst, $msg);
-        $val_lst->load_phrases($msg);
-        $res_lst = new result_list($this->usr);
-        $res_lst->load_by_phrase_list($opr_lst, $msg);
-        $res_lst->load_phrases($msg);
-        $sel_names = $val_phr_lst->names();
-        $best = $this->best_of([...$val_lst->lst(), ...$res_lst->lst()], $opr_lst->names(), [...$limit_names, ...$sel_names], $sel_names);
-        return $best?->figure();
+        $result = null;
+        if ($limit_names !== null and $opr_lst !== null and !$opr_lst->is_empty()) {
+            $val_lst = new value_list($this->usr);
+            $val_lst->load_by_phr_lst($opr_lst, $msg);
+            $val_lst->load_phrases($msg);
+            $res_lst = new result_list($this->usr);
+            $res_lst->load_by_phrase_list($opr_lst, $msg);
+            $res_lst->load_phrases($msg);
+            $numbers = [...$val_lst->lst(), ...$res_lst->lst()];
+            $sel_names = $val_phr_lst->names();
+            $allowed_names = [...$limit_names, ...$sel_names];
+            $best = self::best_of($numbers, $opr_lst->names(), $allowed_names, $sel_names);
+            $result = $best?->figure();
+        }
+        return $result;
     }
 
     /**
+     * the number with all phrases of the operand and only allowed phrases that has the fewest phrases outside the
+     * selection (best_figure)
+     *
      * @param array $numbers the values and then the results e.g. the rounded counts of GBP cash
      * @param array $opr_names the names of the phrases of the operand, which the number has all
      * @param array $allowed_names the names of the phrases that the number may have: the limit and the selection
      * @param array $sel_names the names of the phrases of the selection, which are no foreign phrases of the number
      * @return value|result|null the matching number with the fewest foreign phrases, the first on a tie, or null
      */
-    function best_of(array $numbers, array $opr_names, array $allowed_names, array $sel_names): value|result|null
+    static function best_of(array $numbers, array $opr_names, array $allowed_names, array $sel_names): value|result|null
     {
         $result = null;
         $fewest_foreign = PHP_INT_MAX;
@@ -464,12 +473,39 @@ class element_group extends list_db_write
         $allowed_set = array_flip($allowed_names);
         $sel_set = array_flip($sel_names);
         foreach ($numbers as $num) {
-            $names = array_flip($num->grp()->phrase_list()->names());
-            $matches = (array_diff_key($opr_set, $names) == [] and array_diff_key($names, $allowed_set) == []);
+            $names = array_flip($num->phr_names());
             $foreign = count(array_diff_key($names, $sel_set));
-            if ($matches and $foreign < $fewest_foreign) {
+            if (self::is_within($names, $opr_set, $allowed_set) and $foreign < $fewest_foreign) {
                 $result = $num;
                 $fewest_foreign = $foreign;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $names the phrase names of a number as the keys of a set
+     * @param array $opr_set the phrase names of the operand as the keys of a set
+     * @param array $allowed_set the phrase names that the number may have as the keys of a set
+     * @return bool true if the number has all phrases of the operand and no phrase outside the allowed ones
+     */
+    private static function is_within(array $names, array $opr_set, array $allowed_set): bool
+    {
+        $has_operand = (array_diff_key($opr_set, $names) == []);
+        $only_allowed = (array_diff_key($names, $allowed_set) == []);
+        return ($has_operand and $only_allowed);
+    }
+
+    /**
+     * @return array the names of the words and triples of this operand without a formula e.g. without "prior", so
+     *               "cumulative deviation" for "cumulative deviation","prior"
+     */
+    function phrase_names(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $elm) {
+            if ($this->is_phrase_element($elm)) {
+                $result[] = $elm->obj->name();
             }
         }
         return $result;
@@ -511,12 +547,25 @@ class element_group extends list_db_write
         } elseif ($sel_names == $names) {
             $fig_lst->fig_missing = true;
         } else {
-            // the limit of the row before e.g. with LISP instead of LISN
-            $sel_limit = $this->limit_lst === null ? null : $pri->select($names, $this->limit_lst->names())[1];
+            $sel_limit = $this->prior_limit_names($pri, $names);
             $opr_lst = $this->prior_phrases($sel_names, [], $msg);
             $this->add_figure($fig_lst, $this->prior_phrases($sel_names, $sel_ctx, $msg), $this->symbol, $msg, $opr_lst, $sel_limit);
         }
         return $fig_lst;
+    }
+
+    /**
+     * @param prior_operand $pri the previous rows of the context
+     * @param array $names the phrase names of the operand with the previous phrase
+     * @return array|null the names of the limit of the row before e.g. with LISP instead of LISN, null without a limit
+     */
+    private function prior_limit_names(prior_operand $pri, array $names): ?array
+    {
+        $result = null;
+        if ($this->limit_lst !== null) {
+            [, $result] = $pri->select($names, $this->limit_lst->names());
+        }
+        return $result;
     }
 
     /**

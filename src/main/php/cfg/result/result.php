@@ -83,11 +83,14 @@ include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'element_types.php';
+include_once paths::SHARED_TYPES . 'verbs.php';
 //include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -125,10 +128,13 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\element_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -2015,28 +2021,125 @@ class result extends sandbox_value
         return $result;
     }
 
-    // update the result of this result (without loading or saving)
+    /**
+     * calculate this stored result again and save only its own number, so that e.g. a check result of the import
+     * keeps its group (job::exe_val_upd)
+     *
+     * @param user_message $msg to report why the result cannot be calculated
+     * @return void
+     */
     function update(user_message $msg): void
     {
-        log_debug('result->update ' . $this->dsp_id());
-        // check parameters
         if ($this->phr_lst()->is_empty()) {
-            log_err("Phrase list is missing.", "result->update");
+            log_err_msg('the result ' . $this->dsp_id() . ' is not calculated again, because its phrase list is missing', $msg);
         } elseif ($this->frm->id() <= 0) {
-            log_err("Formula ID is missing.", "result->update");
+            log_err_msg('the result ' . $this->dsp_id() . ' is not calculated again, because its formula id is missing', $msg);
         } else {
-            // prepare update
             $this->load_phrases($msg);
             $this->load_formula($msg);
-
-            // the row as the context, so that the result gets its group again, and the stored source group as the
-            // limit of the selection, because the numbers of e.g. a walk row are not all of the row
-            $limit = $this->src_grp->phrase_list();
-            $this->frm->calc($this->calc_row($msg), $msg, $limit->is_empty() ? null : $limit);
-
-            //$this->save_if_updated ();
-            log_debug('result->update ' . $this->dsp_id() . ' to ' . $this->number() . ' done');
+            $number = $this->calculated_number($msg);
+            if ($number !== null and $number != $this->number()) {
+                $this->set_number($number);
+                $this->save($msg);
+            }
         }
+    }
+
+    /**
+     * the stored results that use this result: those of its own row whose source group has all phrases of this result
+     * (result_list::load_depending) and those of each follower row whose formula reads it with "prior", e.g. the walk
+     * target and the deviation of LISN for the deviation of LISP, but not the walk target of LISP
+     *
+     * @param user_message $msg to report a problem of the load
+     * @return result_list the results that a change of this result calculates again (value_base::update_depending)
+     */
+    function res_lst_depending(user_message $msg): result_list
+    {
+        $res_lst = new result_list($this->get_user());
+        $res_lst->load_depending($this->phr_lst(), false, $msg);
+        foreach ($this->follower_rows($msg) as $row_lst) {
+            $res_lst->load_depending($row_lst, true, $msg);
+        }
+        return $res_lst;
+    }
+
+    /**
+     * @param array $phr_ids the phrase ids of a changed value or result
+     * @return bool true if the source group of this result has all the phrases, so the result is calculated of them
+     */
+    function has_source_phrases(array $phr_ids): bool
+    {
+        $result = false;
+        if ($this->src_grp->is_id_set()) {
+            $grp_id = new group_id();
+            $src_ids = $grp_id->get_array($this->src_grp->id());
+            $result = (array_diff($phr_ids, $src_ids) == []);
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the load
+     * @return array per phrase of this result that has a follower in its "is follower of" chain the phrases of this
+     *               result with the follower instead, e.g. LISN, cumulative deviation, first child portfolio and CHF
+     *               for the deviation of LISP
+     */
+    private function follower_rows(user_message $msg): array
+    {
+        global $sys;
+        $phr_lst = $this->phr_lst();
+        $trp_lst = new triple_list($this->get_user());
+        $trp_lst->load_by_phr_lst($phr_lst, $msg, $sys->verb(verbs::FOLLOW), foaf_direction::BOTH);
+        $result = [];
+        foreach ($trp_lst->lst() as $trp) {
+            $before = $trp->get_to();
+            $follower = $trp->get_from();
+            if ($phr_lst->does_contain($before) and !$phr_lst->does_contain($follower)) {
+                $before_lst = new phrase_list($this->get_user());
+                $before_lst->add($before);
+                $row_lst = clone $phr_lst;
+                $row_lst->remove($before_lst);
+                $row_lst->add($follower);
+                $result[] = $row_lst;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the number of this result calculated with its row as the context, so that the result gets its group again, and
+     * with its stored source group as the limit of the selection, because the numbers of e.g. a walk row are not all
+     * of the row
+     *
+     * @param user_message $msg to report why the row gives not one number
+     * @return float|null the one number that the formula gives for the row, null if it gives none or several
+     */
+    private function calculated_number(user_message $msg): ?float
+    {
+        $limit = $this->src_grp->phrase_list();
+        if ($limit->is_empty()) {
+            $limit = null;
+        }
+        $res_add_phr_lst = null;
+        $has_result_phrases = false;
+        $row = $this->calc_row($msg);
+        $res_lst = $this->frm->build_result_list($row, $msg, $res_add_phr_lst, $has_result_phrases, $limit);
+        $numbers = [];
+        foreach ($res_lst->lst() as $res) {
+            if (!$res->val_missing and $res->number() !== null) {
+                $numbers[] = $res->number();
+            }
+        }
+        $result = null;
+        if (count($numbers) == 1) {
+            $result = $numbers[0];
+        } else {
+            $msg->add(msg_id::RESULT_RECALC_NOT_ONE_NUMBER, [
+                msg_id::VAR_NAME => $this->name(),
+                msg_id::VAR_COUNTER => count($numbers)
+            ]);
+        }
+        return $result;
     }
 
     /**

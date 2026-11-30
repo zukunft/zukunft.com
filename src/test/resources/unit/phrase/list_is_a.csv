@@ -1,4 +1,12 @@
 phrase_id,phrase_name
+-8783,base currency priority (convention)
+-8780,Swiss franc as major currency
+-8779,Canadian dollar as major currency
+-8778,Australian dollar as major currency
+-8777,Sterling as major currency
+-8776,Japanese yen as major currency
+-8775,Euro as major currency
+-8774,US dollar as major currency
 -8724,alternative investment stock
 -6902,low voltage products (sector)
 -6901,discrete automation and motion (sector)

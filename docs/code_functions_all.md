@@ -87,6 +87,8 @@
     \-- save_calc_result - section for function save_calc_result is expected to be save in /formula/formula.php
     \-- apply_result_phrases - section for function apply_result_phrases not yet defined that it should be calc in /form
             ula/formula.php
+    \-- operand_names - section for function operand_names not yet defined that it should be calc in /formula/formula.ph
+            p
     \-- add_formula_name_phrase - section for function add_formula_name_phrase not yet defined that it should be calc in
              /formula/formula.php
     \-- calc_with - section for function calc_with not yet defined that it should be calc in /formula/formula.php
@@ -349,14 +351,21 @@
     \-- name_linked - section for function name_linked not yet defined that it should be display in /result/result.php
     \-- update_depending - section for function update_depending not yet defined that it should be display in /result/re
             sult.php
-    \-- update - section for function update not yet defined that it should be display in /result/result.php
-    \-- calc_row - section for function calc_row not yet defined that it should be the context of a recalculation of thi
-            s result: its phrases without those that the formula adds to a result, in /result/result.php
+    \-- update - section for function update not yet defined that it should be calculate this stored result again and sa
+            ve only its own number, so that e.g. a check result of the import in /result/result.php
+    \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be calculate this stor
+            ed result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- has_source_phrases - section for function has_source_phrases not yet defined that it should be calculate this st
+            ored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- calc_row - section for function calc_row not yet defined that it should be calculate this stored result again an
+            d save only its own number, so that e.g. a check result of the import in /result/result.php
     \-- save_if_updated - section for function save_if_updated is expected to be save in /result/result.php
     \-- save - section for function save is expected to be save in /result/result.php
-    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be the context of a 
-            recalculation of this result: its phrases without those that the formula adds to a result,
-             in /result/result.php
+    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be calculate this st
+            ored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
     \-- del - section for function del is expected to be del in /result/result.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_multi
 \-- user
@@ -1146,6 +1155,9 @@
         \-- formula - data save: add the result words to one result and store it
     \-- apply_result_phrases
         \-- formula - calculation (unit testable): apply the result word rules to a result and add the result phrases;
+    \-- operand_names
+        \-- formula - the phrases that the operands of this formula read in the row before or in their own row,
+                 because the source
     \-- add_formula_name_phrase
         \-- formula - data retrieval: add the formula name word (reloaded if needed) to the result phrases
     \-- calc_with
@@ -1885,7 +1897,8 @@
             roup.php
     \-- set_join - section for function set_join is expected to be set and get in /element/element_group.php
     \-- figures - section for function figures not yet defined that it should be display in /element/element_group.php
-    \-- best_of - section for function best_of not yet defined that it should be display in /element/element_group.php
+    \-- phrase_names - section for function phrase_names not yet defined that it should be display in /element/element_g
+            roup.php
     \-- reads_prior_row - section for function reads_prior_row not yet defined that it should be display in /element/ele
             ment_group.php
     \-- ids - section for function ids not yet defined that it should be debug in /element/element_group.php
@@ -4202,6 +4215,8 @@
             objects in /value/value_base.php
     \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be Select functions in
              /value/value_base.php
+    \-- update_depending - section for function update_depending not yet defined that it should be Select functions in /
+            value/value_base.php
     \-- used - section for function used not yet defined that it should be @param user_message $msg to enrich with probl
             ems and suggested solutions in /value/value_base.php
     \-- not_used - section for function not_used is expected to be sandbox in /value/value_base.php
@@ -6083,8 +6098,9 @@
     \-- figures
         \-- element_group - get a list of figures related to the formula element group and a context defined by a list o
                 f words
-    \-- best_of
-        \-- element_group - @param array $numbers the values and then the results e.g. the rounded counts of GBP cash
+    \-- phrase_names
+        \-- element_group - @return array the names of the words and triples of this operand without a formula e.g. with
+                out "prior", so
     \-- reads_prior_row
         \-- element_group - @return bool true if the group is an operand with prior next to another phrase e.g. "cumulat
                 ive deviation","prior",

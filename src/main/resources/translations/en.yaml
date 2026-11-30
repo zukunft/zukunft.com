@@ -203,6 +203,8 @@ messages:
   protection_reduce_denied: "Only an admin can reduce the protection of z$VarObjName$z from z$VarProtect$z to z$VarProtectCheck$z."
   protection_raise_denied: "Only an admin can set the protection of z$VarObjName$z to z$VarProtectCheck$z, so the protection stays z$VarProtect$z."
   result_differs_from_value: "The value z$VarValue$z of z$VarObjName$z differs from the result z$VarValueCheck$z that its formula calculates; the value is shown, so please check the value or the formula."
+  result_chain_cycle: "The results z$VarObjName$z have not been updated, because they use each other, so no order can calculate them; please check the \"is follower of\" chain of their phrases for a loop."
+  result_recalc_not_one_number: "The result z$VarObjName$z has not been updated, because its formula gives z$VarCounter$z numbers instead of one for its row, so the stored number is kept; please check the numbers that the formula uses."
   term_row_id_missing: "A word, triple, formula or verb could not be read, because the database row misses the field z$VarObjName$z. The admin has been informed. Please try again later."
   internal_admin_informed: "The admin has been informed."
   db_row_id_missing: "A z$VarClassName$z could not be read, because the row mapper got no database row with an id in the field z$VarObjName$z. This is a problem of the program, please report it to the admin."

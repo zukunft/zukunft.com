@@ -6,28 +6,19 @@
 
 #### Questions to the developer
 
-1. shall the llm change `addChild()` and `removeChild()` of `portfolio_split_calculator_sample.html` (as the labels in
-   section 42 of `docs/llm/log/2026-11-25_csv_child_shares.md`), or does the developer? The reports
-   `_diff_add_child.md` (61) and `_diff_remove_child.md` (55) are the only ones not at 0 after the run of 2026-11-30
-   10:07.
-2. shall the sample show the hint "Added on this page only until the save." of an added child, as the generated page
-   does (`_diff_add_child.md`)?
-3. "Import FX" of task 5 reads `unit,number`, but task 6 changes the file to
-   `from_ccy,to_ccy,pip,number,timestamp,source`: is task 6 done first, so that the import reads only the new format,
-   and does "Download FX" write the new format too?
-4. task 6: is the database value the rate per unit (`0.1304` for DKK) and `pip` only the scale of the file
-   (`13.04` per 100), and do `timestamp` and `source` become the time and the source of the value (with a new source
-   `zukunft.com test data`)?
-5. task 5: the save without a reload needs an answer that the script can read, because today the save answers with
-   the whole page and its messages (`frontend::action_calculator_save`): is it the answer of the save as json for a
-   request of the script, with the messages and the ids of the new values, so that the page keeps its state and a
-   second save updates the same values?
+Task 1 (findings in sections 45 and 46 of `docs/llm/log/2026-11-25_csv_child_shares.md`):
+1. the job of `bin/job_runner.php` never sets `job::$obj`, so `exe_val_upd` does nothing there, and the value
+   cannot be loaded from `jobs.row_id`, because a `bigint` cannot hold the text key of a value: a new field e.g.
+   `jobs.group_id text` (setup sql and `db_upgrade_0_0_4`), or another way? -> convert the row_id to string so that it can also contain a group id. The sql needs to be changes but no upgrade because 0.0.3 is still not live
+2. the write test changes the stock price of LISP, which the read tests of the seed also read: a portfolio of its
+   own for the test (e.g. two holdings and one child in a test import file), or a change by `$t->usr2` only, whose
+   user value and user results the cleanup removes? -> use user values
 
 #### can be deleted after next full test.php
 
-- the paragraph "For the developer: `addChild()` …", if the two changes of `portfolio_split_calculator_sample.html`
-  are done and the run shows the case reports `portfolio_split_calculator_diff_add_child.md` and
-  `_diff_remove_child.md` at 0 differences (the others are at 0 since the run of 2026-11-30 10:07)
+- the paragraph "The sample: `addChild()` …", if the run shows the case reports
+  `portfolio_split_calculator_diff_add_child.md` and `_diff_remove_child.md` at 0 differences (the others are at 0
+  since the run of 2026-11-30 10:07)
 
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
@@ -41,25 +32,24 @@ src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the
 4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
    a negative number; the sample is not followed in this point
 
-For the developer: in `portfolio_split_calculator_sample.html` `addChild()` with the equal split rounded down to
+The sample: `addChild()` of `portfolio_split_calculator_sample.html` with the equal split rounded down to
 `number format > high round`, `removeChild()` with the weights from before the add of the removed child or else the
-equal split of the sum of all children over the others (section 29 of `docs/llm/log/2026-11-25_csv_child_shares.md`),
-so that the case reports are at 0 differences again.
+equal split of the sum of all children over the others, and the hint of an added child, changed by the llm as an
+exception confirmed by the developer (section 44 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
 
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
 #### 1. the calculation job of a walk result (step 9, part 1)
 
-`result::update` calculates a stored result with its row and its stored source group as the limit of the selection
-(section 28 of `docs/llm/log/2026-11-25_csv_child_shares.md`), but the job that calls it does not run yet:
-- `job::exe_val_upd` calls `res_lst_depending()` and `result::update()` without the required message
-- `value_base::res_lst_depending` finds only the results whose source group is the group of the changed value, which
-  a walk result never has, e.g. a change of the unit value of LISP finds no result
-- `formula::save_calc_result` adds the name word of the formula to the result, which a stored check result of the
-  import has not, so a recalculated walk result is saved under another group instead of updating the stored one
+Decisions of the developer (2026-11-30), done in section 46 of `docs/llm/log/2026-11-25_csv_child_shares.md`: the
+results whose source group has all phrases of a changed value or result, repeated for every changed result, also in
+the follower rows of a formula with `prior`; `result::update` saves only its own number; one job per chain (the split
+of the jobs by config.yaml is in `pending_prio_2.md`).
 
-Then a write test that runs a value update job for the unit value of LISP and finds the updated deviations of LISP
-and LISN.
+Still open (questions 1 and 2 above):
+- the value of the job in `bin/job_runner.php`
+- a write test that runs a value update job for the stock price of LISP and finds the updated deviations of LISP and
+  LISN
 
 #### 2. the number fields of the holdings (step 5 (6), step 9 part 5)
 
@@ -79,23 +69,31 @@ A number of an added instance gets the source of the first instance only if the 
 options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
 use case has it yet.
 
-#### 5. save FX rates without a reload and import FX rates
+#### 5. save FX rates to the database without a full reload and import FX rates
 
-Decisions of the developer (2026-11-29):
-- "Save FX rates" keeps its save, but without a reload of the page; "Download FX" gives the csv of the page
-  (done, section 31)
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
+  "Download FX" gives the csv of the page without a save
 - "Import FX" reads a csv file in the format of `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv`
   (`unit,number`) on the page and sets the rate fields: a new currency gets a field, a missing one is removed and a
   changed rate is changed; nothing is written until "Save FX rates"
 - the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
   the database does not know: the save form gets a new kind of var for a new word and triple
 
-Open before the code (the answer of the save: question 5 of this section):
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
 - the remove of a rate by the import uses the exclude of `gx` of the save form
 - a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
   adds one currency, removes another and changes the rate of a third compared to the export file
 
 #### 6. FX CSV
+
+Decisions of the developer (2026-11-30):
+- "Download FX" writes the new format too, and "Import FX" (task 5) reads it
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is added to the import (done, section 47) and is
+  the base of the conversion between the file (`pip`, the rate per 1 or 100 units) and the value of the database
 
 The FX csv file e.g. src/test/resources/export/use_cases/portfolio_split_fx_rates.csv should contain additopnal the source currency, the pip (https://en.wikipedia.org/wiki/Percentage_in_point) as 1 or 100, the timestamp and the source of the fx rate. So instead of 
 

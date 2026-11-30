@@ -398,7 +398,8 @@ class a_selected_test extends all_unit_tests
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);
         //new result_tests()->run($this);
-        //new result_list_tests()->run($this);
+        // the order of the chain of a value update job
+        new result_list_tests()->run($this);
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
         //new view_tests()->run($this);
@@ -645,8 +646,9 @@ class a_selected_test extends all_unit_tests
             //new formula_list_read_tests()->run($this);
             //new expression_read_tests()->run($this);
             //new element_list_read_tests()->run($this);
-            // the previous row and the operands of the split walk read from the stored rows
-            //new element_group_read_tests()->run($this);
+            // the previous row and the operands of the split walk read from the stored rows and the results that a
+            // value update job calculates again
+            new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
             //new view_read_tests()->run($this);
             //new view_list_read_tests()->run($this);

@@ -42,7 +42,9 @@ include_once paths::MODEL_ELEMENT . 'element_group.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result.php';
+include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED . 'library.php';
 include_once test_paths::CONST . 'formula_names.php';
@@ -54,7 +56,9 @@ use Zukunft\ZukunftCom\main\php\cfg\element\element_group;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
@@ -65,6 +69,13 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class element_group_read_tests
 {
+    // the stored numbers of portfolio_split_calculator.json: the walk deviation of LISN of the first child
+    // (58500 + 9 * 11000 - 0.35 * 440000), the split counts of LISN of both children (9 each) and the rounded count of
+    // GBP cash of one child and of all children
+    const string WALK_DEVIATION_LISN = '3500';
+    const string SPLIT_COUNT_LISN_CHILDREN = '18';
+    const string ROUNDED_COUNT_GBP_CASH_CHILD = '69988.5';
+    const string ROUNDED_COUNT_GBP_CASH_CHILDREN = '139977';
 
     function run(test_cleanup $t): void
     {
@@ -153,18 +164,21 @@ class element_group_read_tests
         $dev_res = $this->stored_result($t_db, $dev_names, $frm, $msg);
         $dev_limit = $dev_res->src_grp->phrase_list();
         $test_name = 'the source group of a stored check result is the context of its calc-validation';
-        $t->assert_contains($test_name, $dev_limit->names(), [triple_names::TARGET_SHARE, triple_names::HOLDING_VALUE, triple_names::UNIT_VALUE]);
+        $dev_limit_names = $dev_limit->names();
+        $t->assert_contains($test_name, $dev_limit_names, [triple_names::TARGET_SHARE, triple_names::HOLDING_VALUE, triple_names::UNIT_VALUE]);
         $test_name = '... and its row is the result without the result phrase of the formula';
         $dev_row = $dev_res->calc_row($msg);
-        $t->assert($test_name, $this->sorted_names($dev_row->names()),
-            $this->sorted_names([word_names::LISN, triple_names::FIRST_CHILD_PORTFOLIO, words::CHF]));
-        // LISN of the first child in portfolio_split_calculator.json: 58500 + 9 * 11000 - 0.35 * 440000 = 3500
+        $dev_row_names = $this->sorted_names($dev_row->names());
+        $dev_row_expected = $this->sorted_names([word_names::LISN, triple_names::FIRST_CHILD_PORTFOLIO, words::CHF]);
+        $t->assert($test_name, $dev_row_names, $dev_row_expected);
         $test_name = 'the walk deviation calculated with the row and the stored context is the stored result';
-        $t->assert($test_name, $this->calculated($frm, $dev_row, $dev_limit, $msg), ['3500']);
+        $dev_numbers = $this->calculated($frm, $dev_row, $dev_limit, $msg);
+        $t->assert($test_name, $dev_numbers, [self::WALK_DEVIATION_LISN]);
         $msg->reset();
         // negative: with the exact selection the target share, the holding value and the unit value have no number
         $test_name = '... but without the stored context the deviation has no number';
-        $t->assert($test_name, $this->calculated($frm, $dev_row, null, $msg), []);
+        $dev_exact = $this->calculated($frm, $dev_row, null, $msg);
+        $t->assert($test_name, $dev_exact, []);
         $msg->reset();
 
         // a list selects its numbers by the whole context, so the sum of the split counts of the children of LISN reads
@@ -172,18 +186,19 @@ class element_group_read_tests
         $sum_frm = $t_db->load_formula(formula_names::WALK_COUNT_CHILDREN);
         $sum_res = $this->stored_result($t_db, [word_names::LISN, word_names::CHILD, triple_names::SPLIT_COUNT], $sum_frm, $msg);
         $sum_row = $sum_res->calc_row($msg);
-        // 9 for each of the two children of LISN in portfolio_split_calculator.json
+        $sum_limit = $sum_res->src_grp->phrase_list();
         $test_name = 'a list of a recalculated result is selected by the stored context';
-        $t->assert($test_name, $this->calculated($sum_frm, $sum_row, $sum_res->src_grp->phrase_list(), $msg), ['18']);
+        $sum_numbers = $this->calculated($sum_frm, $sum_row, $sum_limit, $msg);
+        $t->assert($test_name, $sum_numbers, [self::SPLIT_COUNT_LISN_CHILDREN]);
         $msg->reset();
         // negative: by the row alone the list would also take the other numbers of the children of LISN
         $test_name = '... and not by the row alone';
-        $t->assert_not($test_name, $this->calculated($sum_frm, $sum_row, null, $msg), ['18']);
+        $sum_by_row = $this->calculated($sum_frm, $sum_row, null, $msg);
+        $t->assert_not($test_name, $sum_by_row, [self::SPLIT_COUNT_LISN_CHILDREN]);
         $msg->reset();
 
         // the walk count of a child reads the rounded count of the child and of all children; the row of the stored
-        // walk count of GBP cash of the first child is GBP cash and the first child, and the rounded count of GBP cash
-        // is 69988.5 for each child and 139977 for all children in portfolio_split_calculator.json
+        // walk count of GBP cash of the first child is GBP cash and the first child
         $cnt_frm = $t_db->load_formula(formula_names::WALK_COUNT_CHILD);
         $cnt_trm_lst = $cnt_frm->load_exp_terms($msg);
         $cnt_grp_lst = $cnt_frm->expression($msg, $cnt_trm_lst)->element_grp_lst($msg, $cnt_trm_lst)->lst();
@@ -193,32 +208,37 @@ class element_group_read_tests
         $cnt_limit = $cnt_res->src_grp->phrase_list();
         $rnd_grp = $this->group($cnt_grp_lst, triple_names::ROUNDED_COUNT);
         $test_name = 'the operand "rounded count" of the walk count of a child is one element group';
-        $t->assert_true($test_name, !is_null($rnd_grp));
+        $t->assert_not_null($test_name, $rnd_grp, triple_names::ROUNDED_COUNT);
         if (!is_null($rnd_grp)) {
             $rnd_grp->phr_lst = $cnt_row;
             $rnd_grp->limit_lst = $cnt_limit;
             $test_name = '... which reads the rounded count of the child by the exact group of the row';
-            $t->assert($test_name, $this->one_number($rnd_grp, $msg), '69988.5');
+            $rnd_number = $this->one_number($rnd_grp, $msg);
+            $t->assert($test_name, $rnd_number, self::ROUNDED_COUNT_GBP_CASH_CHILD);
             $msg->reset();
             $test_name = '... also without a limit';
             $rnd_grp->limit_lst = null;
-            $t->assert($test_name, $this->one_number($rnd_grp, $msg), '69988.5');
+            $rnd_exact = $this->one_number($rnd_grp, $msg);
+            $t->assert($test_name, $rnd_exact, self::ROUNDED_COUNT_GBP_CASH_CHILD);
             $msg->reset();
         }
         $all_names = [word_names::CHILD, triple_names::ROUNDED_COUNT];
-        $all_grp = $this->group($cnt_grp_lst, $lib->dsp_array($all_names));
+        $all_name = $lib->dsp_array($all_names);
+        $all_grp = $this->group($cnt_grp_lst, $all_name);
         $test_name = 'the operand "child","rounded count" of the walk count of a child is one element group';
-        $t->assert_true($test_name, !is_null($all_grp));
+        $t->assert_not_null($test_name, $all_grp, $all_name);
         if (!is_null($all_grp)) {
             $all_grp->phr_lst = $cnt_row;
             $all_grp->limit_lst = $cnt_limit;
             $test_name = '... which has no exact group and reads the sum of the children within the stored context';
-            $t->assert($test_name, $this->one_number($all_grp, $msg), '139977');
+            $all_number = $this->one_number($all_grp, $msg);
+            $t->assert($test_name, $all_number, self::ROUNDED_COUNT_GBP_CASH_CHILDREN);
             $msg->reset();
             // negative: the row has the first child, which no rounded count of all children has
             $test_name = '... but without a limit only the exact group, which has no number';
             $all_grp->limit_lst = null;
-            $t->assert_true($test_name, $all_grp->figures($msg)->fig_missing);
+            $all_missing = $all_grp->figures($msg)->fig_missing;
+            $t->assert_true($test_name, $all_missing);
             $msg->reset();
         }
 
@@ -228,14 +248,115 @@ class element_group_read_tests
         $rnd_allowed = [...$cnt_limit->names(), ...$rnd_sel];
         $rnd_sum = $this->stored_result($t_db, [triple_names::GBP_CASH, word_names::CHILD, triple_names::ROUNDED_COUNT], null, $msg);
         $rnd_child = $this->stored_result($t_db, [triple_names::GBP_CASH, triple_names::ROUNDED_COUNT, triple_names::FIRST_CHILD_PORTFOLIO], null, $msg);
-        $best = (new element_group)->best_of([$rnd_sum, $rnd_child], [triple_names::ROUNDED_COUNT], $rnd_allowed, $rnd_sel);
         $test_name = 'the best number of an operand is the one with the fewest phrases outside the selection';
-        $t->assert($test_name, (string)$best?->number(), '69988.5');
+        $best = element_group::best_of([$rnd_sum, $rnd_child], [triple_names::ROUNDED_COUNT], $rnd_allowed, $rnd_sel);
+        $best_number = (string)$best?->number();
+        $t->assert($test_name, $best_number, self::ROUNDED_COUNT_GBP_CASH_CHILD);
         // negative: LISN is outside the stored context of GBP cash
         $rnd_lisn = $this->stored_result($t_db, [word_names::LISN, triple_names::ROUNDED_COUNT, triple_names::FIRST_CHILD_PORTFOLIO], null, $msg);
         $test_name = '... and a number with a phrase outside the limit is not taken';
-        $t->assert_true($test_name, is_null((new element_group)->best_of([$rnd_lisn], [triple_names::ROUNDED_COUNT], $rnd_allowed, $rnd_sel)));
+        $lisn_best = element_group::best_of([$rnd_lisn], [triple_names::ROUNDED_COUNT], $rnd_allowed, $rnd_sel);
+        $lisn_taken = $lisn_best?->dsp_id();
+        $t->assert_null($test_name, $lisn_taken);
         $msg->reset();
+
+        // a value update recalculates the results whose source group has all phrases of the changed number, and for
+        // a formula that reads the row before also those of the follower row (LISN is follower of LISP)
+        $t->subheader($ts . 'results depending on a number');
+
+        $test_name = 'the walk deviation reads the cumulative deviation of the row before';
+        $prior_names = $frm->operand_names(true, $msg);
+        $t->assert($test_name, $prior_names, [triple_names::CUMULATIVE_DEVIATION]);
+        $msg->reset();
+        // negative: the other operands are read in the own row
+        $test_name = '... and the split count, the unit value, the target share and the holding value of its own row';
+        $own_names = $this->sorted_names($frm->operand_names(false, $msg));
+        $own_expected = $this->sorted_names([triple_names::SPLIT_COUNT, triple_names::UNIT_VALUE, triple_names::TARGET_SHARE, triple_names::HOLDING_VALUE]);
+        $t->assert($test_name, $own_names, $own_expected);
+        $msg->reset();
+
+        $test_name = 'the stock price of LISP is used by the holding value of LISP';
+        $price = new value($t->usr1);
+        $price->load_by_grp($t_db->load_phrase_group([word_names::LISP, triple_names::STOCK_PRICE, words::CHF]), $msg);
+        $price_deps = $this->depending_names($price->res_lst_depending($msg));
+        $lisp_holding = $this->names_key([word_names::LISP, triple_names::HOLDING_VALUE, words::CHF]);
+        $t->assert_contains($test_name, $price_deps, [$lisp_holding]);
+        $msg->reset();
+        // negative: the holding value of LISN has not the phrase LISP in its source group
+        $test_name = '... but not by the holding value of LISN';
+        $lisn_holding = $this->names_key([word_names::LISN, triple_names::HOLDING_VALUE, words::CHF]);
+        $t->assert_contains_not($test_name, $price_deps, [$lisn_holding]);
+
+        $lisp_dev_names = [word_names::LISP, triple_names::CUMULATIVE_DEVIATION, triple_names::FIRST_CHILD_PORTFOLIO, words::CHF];
+        $lisp_dev = $this->stored_result($t_db, $lisp_dev_names, $frm, $msg);
+        $test_name = 'the deviation of LISP is read by the deviation of the follower row LISN';
+        $dev_deps = $this->depending_names($lisp_dev->res_lst_depending($msg));
+        $lisn_dev = $this->names_key([word_names::LISN, triple_names::CUMULATIVE_DEVIATION, triple_names::FIRST_CHILD_PORTFOLIO, words::CHF]);
+        $t->assert_contains($test_name, $dev_deps, [$lisn_dev]);
+        $msg->reset();
+        $test_name = '... and by the walk target of LISN, which is another formula';
+        $lisn_target = $this->names_key([word_names::LISN, triple_names::TARGET_QUANTITY, triple_names::FIRST_CHILD_PORTFOLIO]);
+        $t->assert_contains($test_name, $dev_deps, [$lisn_target]);
+        // negative: the walk target of LISP names the row of LISP in its source group, but reads the deviation of the
+        // row before, so it does not use the deviation of LISP, which itself uses the walk target of LISP
+        $test_name = '... but not by the walk target of LISP';
+        $lisp_target = $this->names_key([word_names::LISP, triple_names::TARGET_QUANTITY, triple_names::FIRST_CHILD_PORTFOLIO]);
+        $t->assert_contains_not($test_name, $dev_deps, [$lisp_target]);
+        // negative: the second child has its own walk
+        $test_name = '... but not by the deviation of LISN of the second child';
+        $lisn_second = $this->names_key([word_names::LISN, triple_names::CUMULATIVE_DEVIATION, triple_names::PORTFOLIO_SECOND_CHILD, words::CHF]);
+        $t->assert_contains_not($test_name, $dev_deps, [$lisn_second]);
+
+        // negative: the holding value reads no row before, so the unit value of the follower row is not recalculated
+        $hold_frm = $t_db->load_formula(formula_names::STOCK_HOLDING_VALUE);
+        $lisp_hold = $this->stored_result($t_db, [word_names::LISP, triple_names::HOLDING_VALUE, words::CHF], $hold_frm, $msg);
+        $test_name = 'the holding value of LISP is used by the unit value of LISP';
+        $hold_deps = $this->depending_names($lisp_hold->res_lst_depending($msg));
+        $lisp_unit = $this->names_key([word_names::LISP, triple_names::UNIT_VALUE, words::CHF]);
+        $t->assert_contains($test_name, $hold_deps, [$lisp_unit]);
+        $msg->reset();
+        $test_name = '... but not by the unit value of the follower row LISN';
+        $lisn_unit = $this->names_key([word_names::LISN, triple_names::UNIT_VALUE, words::CHF]);
+        $t->assert_contains_not($test_name, $hold_deps, [$lisn_unit]);
+
+        // the value update job calculates each result of the chain once, after the results that it uses
+        $test_name = 'the chain of the stock price of LISP has each result after the results that it uses';
+        $chain = new result_list($t->usr1);
+        $chain->load_chain($price, $msg);
+        $chain_names = $this->depending_names($chain);
+        $lisp_dev_key = $this->names_key($lisp_dev_names);
+        $wanted = [$lisp_holding, $lisp_unit, $lisp_dev_key, $lisn_dev];
+        $chain_order = array_values(array_intersect($chain_names, $wanted));
+        $t->assert($test_name, $chain_order, $wanted, $t::TIMEOUT_LIMIT_LONG);
+        $msg->reset();
+        // negative: a result that the chain reaches by several paths is calculated only once
+        $test_name = '... and each result only once';
+        $unique_count = count(array_unique($chain_names));
+        $chain_count = count($chain_names);
+        $t->assert($test_name, $chain_count, $unique_count);
+    }
+
+    /**
+     * @param result_list $res_lst the results that depend on a number
+     * @return array per result the key of its phrase names (names_key)
+     */
+    private function depending_names(result_list $res_lst): array
+    {
+        $result = [];
+        foreach ($res_lst->lst() as $res) {
+            $result[] = $this->names_key($res->phr_lst()->names());
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $names phrase names
+     * @return string the names in alphabetic order separated by a comma, so that two lists of the same phrases are
+     *                equal e.g. "CHF,holding value,LISP"
+     */
+    private function names_key(array $names): string
+    {
+        return implode(',', $this->sorted_names($names));
     }
 
     /**

@@ -220,6 +220,13 @@
                             "type": "hidden scaling"
                         },
                         {
+                            "id": 18,
+                            "protection": "admin_protection",
+                            "name": "base",
+                            "description": "A base is something that serves as a foundation, reference point or starting value from which other things are built, derived or measured.",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 19,
                             "protection": "admin_protection",
                             "name": "unit",
@@ -565,6 +572,12 @@
                             "type_code_id": "default"
                         },
                         {
+                            "id": 313,
+                            "name": "priority",
+                            "description": "the rank that decides which problem is worked on first",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 315,
                             "protection": "admin_protection",
                             "name": "expected",
@@ -685,6 +698,12 @@
                             "type_code_id": "default"
                         },
                         {
+                            "id": 412,
+                            "name": "confidence",
+                            "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value.",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 413,
                             "protection": "admin_protection",
                             "name": "initial",
@@ -759,6 +778,12 @@
                             "id": 496,
                             "name": "spread",
                             "description": "The difference between two prices, rates, or yields. In foreign exchange, the bid-ask spread is the difference between the ask price (at which a dealer sells) and the bid price (at which a dealer buys), and represents a transaction cost.",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 497,
+                            "name": "quote",
+                            "description": "In a currency pair, the quote currency (also called the counter currency) is the second currency listed and indicates how much of it is required to buy one unit of the base currency. For example, in EUR/USD, USD is the quote currency.",
                             "type_code_id": "default"
                         },
                         {
@@ -2384,80 +2409,70 @@
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2708,
-                            "name": "Swiss franc",
-                            "type_code_id": "default"
-                        },
-                        {
-                            "id": 2787,
-                            "name": "US dollar",
-                            "type_code_id": "default"
-                        },
-                        {
-                            "id": 2791,
+                            "id": 2789,
                             "name": "EPS",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2792,
+                            "id": 2790,
                             "name": "trailing",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2798,
+                            "id": 2796,
                             "name": "enterprise",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2799,
+                            "id": 2797,
                             "name": "multiple",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2805,
+                            "id": 2803,
                             "name": "upside",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2807,
+                            "id": 2805,
                             "name": "capitalisation",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2808,
+                            "id": 2806,
                             "name": "outstanding",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2809,
+                            "id": 2807,
                             "name": "guidance",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2810,
+                            "id": 2808,
                             "name": "operational",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2813,
+                            "id": 2811,
                             "name": "EBITA",
                             "description": "earnings before interest, taxes and amortisation, the operating profit measure ABB reports",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2815,
+                            "id": 2813,
                             "name": "EV",
                             "description": "the usual acronym for enterprise value",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2816,
+                            "id": 2814,
                             "name": "P/E",
                             "description": "the price-earnings ratio: the share price divided by the earnings per share",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 3133,
+                            "id": 3131,
                             "name": "instrument",
                             "type_code_id": "default"
                         }
@@ -8087,6 +8102,30 @@
                             "from": "bank position csv reference currency",
                             "verb": "per",
                             "to": "bank position csv price currency"
+                        },
+                        {
+                            "id": 8763,
+                            "name": "base currency",
+                            "description": "the first currency of a currency pair, also called the transaction currency: the currency of which one unit (or a fixed number of units) is priced in the quote currency, e.g. EUR in EUR/CHF",
+                            "from": "currency",
+                            "verb": "can be",
+                            "to": "base"
+                        },
+                        {
+                            "id": 8764,
+                            "name": "quote currency",
+                            "description": "the second currency of a currency pair, also called the counter currency: the currency in which the price of the base currency is stated, e.g. CHF in EUR/CHF",
+                            "from": "currency",
+                            "verb": "can be",
+                            "to": "quote"
+                        },
+                        {
+                            "id": 8781,
+                            "name": "base currency priority",
+                            "description": "the market convention that decides which currency of a pair is the base currency: of two currencies the one with the higher priority, i.e. the lower rank number, is the base currency, e.g. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF and CHF/JPY; no standards-setting body defines the order, so it is a convention of the market",
+                            "from": "priority",
+                            "verb": "of",
+                            "to": "base currency"
                         }
                     ],
                     "formulas": [
@@ -8714,6 +8753,18 @@
                             "name": "Trading Economics USD/CHF",
                             "description": "Trading Economics: Swiss franc, USD/CHF 0.82711 on 15 October 2026.",
                             "url": "https://de.tradingeconomics.com/liechtenstein/currency"
+                        },
+                        {
+                            "id": 529,
+                            "name": "Wikipedia: Currency pair",
+                            "description": "Wikipedia article Currency pair: base and quote currency, the list of the major currencies and the established priority ranking of the base currency",
+                            "url": "https://en.wikipedia.org/wiki/Currency_pair"
+                        },
+                        {
+                            "id": 531,
+                            "name": "CMC Markets: Base currency explained",
+                            "description": "CMC Markets learning page Base currency explained: common market convention of the base currency EUR, GBP, AUD, NZD, USD, then the others; a broker page, so weaker than an official source",
+                            "url": "https://www.cmcmarkets.com/en-au/cfd/learn/cfds-explained/base-currency-explained"
                         }
                     ],
                     "values": [
@@ -8831,6 +8882,16 @@
                             "number": 88.5
                         },
                         {
+                            "id": 2175771213,
+                            "words": [
+                                "base currency priority",
+                                "US dollar"
+                            ],
+                            "source": "Wikipedia: Currency pair",
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+                            "number": 5
+                        },
+                        {
                             "id": 2175894012,
                             "words": [
                                 "Australian dollar",
@@ -8858,6 +8919,16 @@
                             "number": 6.4
                         },
                         {
+                            "id": 2175902285,
+                            "words": [
+                                "Australian dollar",
+                                "base currency priority"
+                            ],
+                            "source": "Wikipedia: Currency pair",
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+                            "number": 3
+                        },
+                        {
                             "id": 2175959548,
                             "words": [
                                 "Canadian dollar",
@@ -8883,6 +8954,16 @@
                             ],
                             "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover",
                             "number": 6.2
+                        },
+                        {
+                            "id": 2175967821,
+                            "words": [
+                                "base currency priority",
+                                "Canadian dollar"
+                            ],
+                            "source": "Wikipedia: Currency pair",
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+                            "number": 6
                         },
                         {
                             "id": 2176025084,
@@ -8966,6 +9047,16 @@
                             "number": 1.7
                         },
                         {
+                            "id": 2176164429,
+                            "words": [
+                                "base currency priority",
+                                "New Zealand dollar"
+                            ],
+                            "source": "CMC Markets: Base currency explained",
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. CMC Markets places the New Zealand dollar after the Australian dollar and before the US dollar, e.g. NZD/USD and AUD/NZD",
+                            "number": 4
+                        },
+                        {
                             "id": 2176287228,
                             "words": [
                                 "Growth rate (2019\u20132022)",
@@ -8993,6 +9084,16 @@
                             "number": 5.2
                         },
                         {
+                            "id": 2176295501,
+                            "words": [
+                                "base currency priority",
+                                "Swiss franc"
+                            ],
+                            "source": "Wikipedia: Currency pair",
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+                            "number": 7
+                        },
+                        {
                             "id": 2176352764,
                             "words": [
                                 "Growth rate (2019\u20132022)",
@@ -9018,6 +9119,16 @@
                             ],
                             "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover",
                             "number": 16.7
+                        },
+                        {
+                            "id": 2176361037,
+                            "words": [
+                                "base currency priority",
+                                "Japanese yen"
+                            ],
+                            "source": "Wikipedia: Currency pair",
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+                            "number": 11
                         },
                         {
                             "id": 2176418300,
@@ -9888,6 +9999,36 @@
                                 "example portfolio split"
                             ],
                             "number": 896
+                        },
+                        {
+                            "id": 1758818050637,
+                            "words": [
+                                "assumed",
+                                "base currency priority",
+                                "Swedish krona"
+                            ],
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK and NOK/SEK",
+                            "number": 9
+                        },
+                        {
+                            "id": 1758818116173,
+                            "words": [
+                                "assumed",
+                                "base currency priority",
+                                "Danish krone"
+                            ],
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK; the order against SEK and NOK is the least certain",
+                            "number": 10
+                        },
+                        {
+                            "id": 1758818181709,
+                            "words": [
+                                "assumed",
+                                "base currency priority",
+                                "Norwegian krone"
+                            ],
+                            "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and NOK/SEK against each other",
+                            "number": 8
                         },
                         {
                             "id": 1759087333921,
@@ -11345,6 +11486,42 @@
                             "number": 1
                         },
                         {
+                            "id": "07B-4t-1b+4N+4Q+",
+                            "words": [
+                                "assumed",
+                                "confidence",
+                                "percent",
+                                "base currency priority",
+                                "Swedish krona"
+                            ],
+                            "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+                            "number": 0.5
+                        },
+                        {
+                            "id": "07B-4u-1b+4N+4Q+",
+                            "words": [
+                                "assumed",
+                                "confidence",
+                                "percent",
+                                "base currency priority",
+                                "Danish krone"
+                            ],
+                            "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+                            "number": 0.4
+                        },
+                        {
+                            "id": "07B-4v-1b+4N+4Q+",
+                            "words": [
+                                "assumed",
+                                "confidence",
+                                "percent",
+                                "base currency priority",
+                                "Norwegian krone"
+                            ],
+                            "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+                            "number": 0.6
+                        },
+                        {
                             "id": "4r-1a+2E+2f+9t+ER+",
                             "words": [
                                 "2026",
@@ -11382,14 +11559,14 @@
                             "number": 1.09
                         },
                         {
-                            "id": "5l-46-1u+9t+eI+fX+",
+                            "id": "5l-4r-4j-46-1u+9t+",
                             "words": [
                                 "2026",
                                 "October",
-                                "Swiss franc",
-                                "US dollar",
                                 "CHF per USD",
-                                "exchange rate"
+                                "exchange rate",
+                                "Swiss franc",
+                                "US dollar"
                             ],
                             "source": "Trading Economics USD/CHF",
                             "description": "0.827 on 15 October 2026, rounded; converts the USD figures of the company into the CHF of the share",

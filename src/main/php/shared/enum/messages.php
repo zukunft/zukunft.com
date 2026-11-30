@@ -882,6 +882,10 @@ enum messages: string
         . ' calculated with the values of this page, which is shown instead';
     // a measured value and its formula result of the same phrases, e.g. a GDP and the sum of its expenditure parts
     case RESULT_DIFFERS_FROM_VALUE = 'result_differs_from_value';
+    // the recalculation of a stored result by a value update job (result::update)
+    case RESULT_RECALC_NOT_ONE_NUMBER = 'result_recalc_not_one_number';
+    // results of a value update job that use each other e.g. by a loop of the "is follower of" chain
+    case RESULT_CHAIN_CYCLE = 'result_chain_cycle';
     case XBRL_FACT_VALUE_CONFLICT = 'the XBRL fact "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" for the context "'
