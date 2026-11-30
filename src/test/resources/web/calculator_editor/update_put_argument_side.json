@@ -10,7 +10,7 @@
         "triples": [
             {
                 "name": "supply gap limits lifting the NPP ban",
-                "description": "The four existing plants deliver {num:36 %} of Swiss electricity and almost half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about {num:76 TWh} by 2050. Without new plants the winter net import grows to {num:7.5 TWh} in 2050; one EPR cuts it to {num:3.2 TWh}. {source:BAK economiesuisse study 2026}",
+                "description": "The four existing plants deliver {num:27 %} of the Swiss electricity production 2025 ({num:28 %} in 2024) and {num:36 %} of the winter production 2024/25 {source:BFE electricity balance 2025}; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about {num:76 TWh} by 2050. Without new plants the winter net import grows to {num:7.5 TWh} in 2050; one EPR cuts it to {num:3.2 TWh}. {source:BAK economiesuisse study 2026}",
                 "from": "supply gap",
                 "verb": "limits",
                 "to": "lifting the NPP ban"
@@ -37,19 +37,19 @@
         "delete": [
             {
                 "class": "triple",
-                "id": 4429
+                "id": 4442
             },
             {
                 "class": "triple",
-                "id": 4348
+                "id": 4359
             },
             {
                 "class": "triple",
-                "id": 4362
+                "id": 4373
             },
             {
                 "class": "triple",
-                "id": 4188
+                "id": 4193
             }
         ]
     }

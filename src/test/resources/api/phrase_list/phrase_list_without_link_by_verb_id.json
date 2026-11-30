@@ -31,7 +31,7 @@
         "class": "triple"
     },
     {
-        "id": 4458,
+        "id": 4474,
         "name": "bond (finance)",
         "description": "the finance reading of the ambiguous word 'bond': a debt security under which the issuer owes the holders the face value and the interest",
         "class": "triple"
@@ -56,7 +56,7 @@
         "class": "triple"
     },
     {
-        "id": 4544,
+        "id": 4560,
         "name": "child portfolio",
         "description": "the part of the original portfolio that one child receives; every child portfolio is a child portfolio, so that the page shows one input and one column per child",
         "class": "triple"
@@ -251,7 +251,7 @@
         "class": "triple"
     },
     {
-        "id": 2590,
+        "id": 2592,
         "name": "holding",
         "description": "the quantity of one security or currency in a portfolio, also called a position",
         "type_id": 1,
@@ -436,7 +436,7 @@
         "class": "word"
     },
     {
-        "id": 5751,
+        "id": 5767,
         "name": "sector of revenue",
         "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case",
         "class": "triple"

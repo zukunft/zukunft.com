@@ -5011,10 +5011,13 @@ class ui_list extends ui_base
         $html = new html_base();
         $links = '';
         $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
+        // the page url keeps only the page vars, so the numbers of each preset are added behind it
+        $page_vars = [url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()];
+        $page_url = $html->page_url($page_vars);
         foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
-            $query = $this->calculator_preset_query($calc, $calc->item_phrase($item), $fields, $dto, $msg);
-            // the page url keeps only the page vars, so the numbers are added behind it
-            $url = $html->page_url([url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()]) . $query;
+            $preset = $calc->item_phrase($item);
+            $query = $this->calculator_preset_query($calc, $preset, $fields, $dto, $html, $msg);
+            $url = $page_url . $query;
             $links .= $html->ref($url, $calc->label($item), $calc->hint($item), styles::CALC_PRESET);
         }
         return $links == '' ? '' : $html->div($links, styles::CALC_PRESETS);
@@ -5025,6 +5028,7 @@ class ui_list extends ui_base
      * @param phrase|null $preset the phrase of the preset e.g. bull case, null if the preset item has none
      * @param array $fields the inputs and the assumptions of the page
      * @param data_object $dto the request cache with the values of the preset
+     * @param html_base $html the html builder of the page that formats the numbers
      * @param user_message $msg to report a problem of the phrase types
      * @return string the numbers of the preset as url vars behind the page url e.g. "&n-5371=4.2", empty if it has none
      */
@@ -5033,13 +5037,13 @@ class ui_list extends ui_base
         ?phrase      $preset,
         array        $fields,
         data_object  $dto,
+        html_base    $html,
         user_message $msg
     ): string
     {
         if ($preset == null) {
             return '';
         }
-        $html = new html_base();
         $result = '';
         $numbers = [];
         foreach ($fields as $field) {

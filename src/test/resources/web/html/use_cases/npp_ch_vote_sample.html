@@ -313,8 +313,9 @@
                         <b>
                             Winter supply gap
                         </b>
-                        The four existing plants deliver <span class="num">36 %</span> of Swiss electricity and almost
-                        half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while
+                        The four existing plants deliver <span class="num">27 %</span> of the Swiss electricity
+                        production 2025 (<span class="num">28 %</span> in 2024) and <span class="num">36 %</span> of the
+                        winter production 2024/25 <span class="ref">[7]</span> ; the last one (Leibstadt) is expected to stop around 2044, while
                         demand rises to about <span class="num">76 TWh</span> by 2050. Without new plants the winter net
                         import grows to <span class="num">7.5 TWh</span> in 2050; one EPR cuts it to <span class="num">3.2 TWh</span> .
                         <span class="ref">[2]</span>
@@ -447,6 +448,16 @@
                         covered - the pro study leaves the risk side out; an insurance study prices the risk below
                         0.0001 Rp/kWh, the opponents call it uninsurable. <span class="ref">[2]</span>
                     </li>
+                    <li>
+                        <b>
+                            Jobs at risk in PV and construction
+                        </b>
+                        Lifting the ban alone puts <span class="num">5'800 to 9'500 jobs</span> in the Swiss PV and
+                        construction sector at risk within 5 years and up to <span class="num">10'600</span> within 10
+                        years; with the planning or the construction of a plant <span class="num">10'000 to 16'000
+                        jobs</span> . A new plant creates no comparable employment, because know-how and technology are
+                        bought abroad (study commissioned by the Swiss Energy Foundation SES). <span class="ref">[8]</span>
+                    </li>
                     </ul>
                 </details>
             </section>
@@ -573,6 +584,20 @@
                         </div>
                         <span class="hint">
                                     Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-res">
+                            Reserve cost of the new plant
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-res" min="0" max="40" step="1">
+                            <input type="number" id="n-res" value="12.4" min="0" max="40" step="0.1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 - 1'400 MW for 2035 even with all existing plants [9]; the reserve plants cost about 215 CHF/kW per year, so the 700 MW span of 2035 over the 12.1 TWh of one EPR is 12.4 CHF/MWh [10]
                                 </span>
                     </div>
                 </div>
@@ -847,7 +872,7 @@
                             <td>
                                 Levelised cost of electricity
                                 <span class="sub" id="res-lcoe-sub">
-                                                capital + operation
+                                                capital + operation + reserve
                                             </span>
                             </td>
                             <td class="n" id="res-lcoe"></td>
@@ -1071,9 +1096,16 @@
                                     cost difference formula
                                 </b>
                                 the annual cost of the scenario with the new plant minus the scenario without: the
-                                production times the levelised cost, minus the production times the alternative cost,
-                                minus the value of the shifted trade, minus the security value; a negative difference
-                                means the new plant is cheaper
+                                production times the cost of the new plant, minus the production times the alternative
+                                cost, minus the value of the shifted trade, minus the security value; a negative
+                                difference means the new plant is cheaper
+                            </p>
+                            <p>
+                                <b>
+                                    new NPP cost formula
+                                </b>
+                                the levelised cost of the new plant plus the cost of the reserve that the grid keeps for
+                                it per MWh, like the alternative cost adds the system cost to the renewable levelised cost
                             </p>
                             <p>
                                 <b>
@@ -1096,7 +1128,8 @@
                                 </b>
                                 the overnight cost at which the cost difference is zero: the levelised cost that makes
                                 both options equal (the alternative cost plus the trade and security value per nuclear
-                                MWh) minus the operating cost, divided by the capital cost per MWh of one CHF per kW
+                                MWh) minus the operating cost and the reserve cost, divided by the capital cost per MWh of
+                                one CHF per kW
                             </p>
                             <p>
                                 <b>
@@ -1151,6 +1184,26 @@
                                         ElCom tariffs 2026 media release
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf">
+                                        BFE electricity balance 2025
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content">
+                                        ZHAW jobs study 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf">
+                                        ElCom winter production capacity 2025
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf">
+                                        Federal Council reserve plants dispatch 2026
+                                    </a>
+                                </li>
                             </ol>
                         </div>
                     </div>
@@ -1198,6 +1251,12 @@
                             "sec": {
                                 "unit": "CHF/MWh",
                                 "default": 0,
+                                "quality": "assumed",
+                                "confidence": 0.3
+                            },
+                            "res": {
+                                "unit": "CHF/MWh",
+                                "default": 12.4,
                                 "quality": "assumed",
                                 "confidence": 0.3
                             },
@@ -1378,13 +1437,15 @@
                             r.annuity = annuity_factor(rate, inp.life);
                             r.capital_per_mwh = capital_cost_per_mwh(inp.occ, rate, inp.build, inp.idc, cf, inp.life);
                             r.lcoe = r.capital_per_mwh + inp.opex;
+                            // the reserve is not paid to the plant, so the subsidy need keeps the levelised cost
+                            r.npp_cost = r.lcoe + inp.res;
                             r.subsidy = r.production * Math.max(0, r.lcoe - inp.mkt);
                             r.alt_cost = inp.alt + inp.sys;
                             r.shifted = r.production * (inp.wsn - inp.wsa);
                             r.trade = r.shifted * inp.pimp - r.shifted * inp.pexp;
                             r.security = r.shifted * inp.sec;
                             r.wimp_with = inp.wimp - r.shifted;
-                            r.cost_with = r.production * r.lcoe;
+                            r.cost_with = r.production * r.npp_cost;
                             r.cost_without = r.production * r.alt_cost + r.trade + r.security;
                             r.cost_diff = r.cost_with - r.cost_without;
                             r.avg_diff_rp = r.cost_diff / inp.demand / 10;
@@ -1396,7 +1457,7 @@
                             r.bill_with = r.price_with * 4500 / 100;
                             var lcoe_even = r.alt_cost + (inp.wsn - inp.wsa) * (inp.pimp - inp.pexp + inp.sec);
                             var capital_per_mwh_per_chf = capital_cost_per_mwh(1, rate, inp.build, inp.idc, cf, inp.life);
-                            r.breakeven_occ = (lcoe_even - inp.opex) / capital_per_mwh_per_chf;
+                            r.breakeven_occ = (lcoe_even - inp.opex - inp.res) / capital_per_mwh_per_chf;
                             if (r.avg_diff_rp < -inp.thr) {
                                 r.verdict = "yes";
                             } else if (r.avg_diff_rp > inp.thr) {
@@ -1446,10 +1507,10 @@
                             set_text("res-production", fmt_unit(r.production, 2, "TWh"));
                             set_text("res-production-diff", fmt_unit(r.production, 2, "TWh"));
                             set_text("res-capex", fmt_unit(r.capex, 1, "billion CHF"));
-                            set_text("res-lcoe", fmt_unit(r.lcoe, 1, "CHF/MWh"));
-                            set_text("res-lcoe-sub", fmt(r.capital_per_mwh, 1) + " capital + " + fmt(inp.opex, 1) + " operation");
+                            set_text("res-lcoe", fmt_unit(r.npp_cost, 1, "CHF/MWh"));
+                            set_text("res-lcoe-sub", fmt(r.capital_per_mwh, 1) + " capital + " + fmt(inp.opex, 1) + " operation + " + fmt(inp.res, 1) + " reserve");
                             set_text("res-alt-lcoe", fmt_unit(r.alt_cost, 1, "CHF/MWh"));
-                            set_text("res-lcoe-diff", fmt_signed(r.lcoe - r.alt_cost, 1, "CHF/MWh"));
+                            set_text("res-lcoe-diff", fmt_signed(r.npp_cost - r.alt_cost, 1, "CHF/MWh"));
                             set_text("res-subsidy", fmt_unit(r.subsidy, 0, "million CHF/a"));
                             set_text("res-wimp-with", fmt_unit(r.wimp_with, 1, "TWh"));
                             set_text("res-wimp-without", fmt_unit(inp.wimp, 1, "TWh"));
@@ -1481,10 +1542,10 @@
                             var bill = fmt(Math.abs(r.bill_with - r.bill_without), 0);
                             if (r.verdict === "yes") {
                                 headline = "Yes - under your assumptions a new plant lowers the cost";
-                                text = "The electricity of the new plant costs " + fmt(r.lcoe, 0) + " CHF/MWh; the renewable alternative with its system cost and the shifted winter trade cost more. The average electricity cost falls by " + diff + " Rp/kWh, an H4 household saves about " + bill + " CHF per year.";
+                                text = "The electricity of the new plant costs " + fmt(r.npp_cost, 0) + " CHF/MWh with its reserve; the renewable alternative with its system cost and the shifted winter trade cost more. The average electricity cost falls by " + diff + " Rp/kWh, an H4 household saves about " + bill + " CHF per year.";
                             } else if (r.verdict === "no") {
                                 headline = "No - under your assumptions a new plant raises the cost";
-                                text = "The electricity of the new plant costs " + fmt(r.lcoe, 0) + " CHF/MWh; the renewable alternative with its system cost and the shifted winter trade cost less. The average electricity cost rises by " + diff + " Rp/kWh, an H4 household pays about " + bill + " CHF more per year.";
+                                text = "The electricity of the new plant costs " + fmt(r.npp_cost, 0) + " CHF/MWh with its reserve; the renewable alternative with its system cost and the shifted winter trade cost less. The average electricity cost rises by " + diff + " Rp/kWh, an H4 household pays about " + bill + " CHF more per year.";
                             } else {
                                 headline = "Undecided on cost - decide on the other arguments";
                                 text = "The difference of " + fmt(r.avg_diff_rp, 2) + " Rp/kWh is within your threshold of " + fmt(inp.thr, 2) + " Rp/kWh: the cost argument does not settle the vote; weigh supply security, risk, waste, land and timing instead. The break-even construction cost is " + fmt(r.breakeven_occ, 0) + " CHF/kW.";

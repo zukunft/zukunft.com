@@ -114,8 +114,8 @@ class system_views_read_tests
 
     // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost and the verdict number of the
     // construction cost and the cost of capital of the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
-    const string NPP_SENSITIVITY_INPUT_CELL = '114 (-0.01)';
-    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.77)';
+    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.19)';
+    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.58)';
     // the element of use_case_cases.js with the result of a case as json and its two fields
     const string CASE_RESULT_ID = 'caseResult';
     const string CASE_MISSING = 'missing';
@@ -732,7 +732,7 @@ class system_views_read_tests
         $brw = new headless_browser();
         if ($brw->start() != '') {
             $sample_copy = $brw->page_copy($sample_html, $cases_script, test_files::USE_CASE_CASES);
-            $result = $this->pv_case($brw, $sample_copy, self::CASE_UNCHANGED)[self::CASE_PAGE];
+            $result = $this->page_case($brw, $sample_copy, self::CASE_UNCHANGED)[self::CASE_PAGE];
             unlink($sample_copy);
         }
         $brw->stop();
@@ -796,10 +796,11 @@ class system_views_read_tests
         $num_end_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2 TWh</span>%s.</li></ul></main>';
         $no_space_num = $hpd->page_items(sprintf($num_end_html, ''));
         $t->assert($test_name, $hpd->page_items(sprintf($num_end_html, ' ')), $no_space_num);
-        // negative: another punctuation mark stays a difference
-        $test_name = '... but another punctuation mark is a difference';
-        $other_end = $hpd->page_items(str_replace('%s.', ',', $num_end_html));
-        $t->assert_false($test_name, $no_space_num == $other_end);
+        // negative: only the space before a punctuation mark is ignored, the space before a word stays
+        $test_name = '... but a space before a word is a difference';
+        $unit_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2%sTWh</span></li></ul></main>';
+        $unit_space = $hpd->page_items(sprintf($unit_html, ' '));
+        $t->assert_false($test_name, $hpd->page_items(sprintf($unit_html, '')) == $unit_space);
 
         $test_name = 'the sample ' . $sample_file . ' has items to compare';
         $t->assert_true($test_name, count($sample) > 0);
@@ -848,7 +849,7 @@ class system_views_read_tests
             }
             // negative: a field of a case that the page does not have is reported, not skipped
             $test_name = 'a case with a field that the page does not have is reported';
-            $case_res = $this->pv_case($brw, $page, test_files::PV_CASE_MISSING_FIELD);
+            $case_res = $this->page_case($brw, $page, test_files::PV_CASE_MISSING_FIELD);
             $missing = $case_res[self::CASE_MISSING];
             $t->assert($test_name, $missing, [self::CASE_UNKNOWN_FIELD]);
             unlink($sample);
@@ -885,8 +886,8 @@ class system_views_read_tests
     {
         $hpd = new html_page_diff();
         $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
-        $sample_res = $this->pv_case($brw, $sample, $case);
-        $page_res = $this->pv_case($brw, $page, $case);
+        $sample_res = $this->page_case($brw, $sample, $case);
+        $page_res = $this->page_case($brw, $page, $case);
         $sample_missing = $sample_res[self::CASE_MISSING];
         $page_missing = $page_res[self::CASE_MISSING];
         $not_found = '';
@@ -934,7 +935,7 @@ class system_views_read_tests
      * @return array the labels of the case that the page does not have and the html of the page after the case,
      *               which for a case that has not ended are CASE_NOT_ENDED and an empty page
      */
-    private function pv_case(headless_browser $brw, string $page, string $case): array
+    private function page_case(headless_browser $brw, string $page, string $case): array
     {
         $result = [self::CASE_MISSING => [self::CASE_NOT_ENDED], self::CASE_PAGE => ''];
         $json = $brw->text('file://' . $page . '#' . $case, self::CASE_RESULT_ID);
@@ -1429,7 +1430,7 @@ class system_views_read_tests
                 $page_rows[$case] = $this->row_items($page_items);
             }
             $test_name = 'the generated NPP vote page shows its rows without a preset';
-            $unchanged_html = $this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE];
+            $unchanged_html = $this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE];
             $unchanged = $this->row_items($hpd->page_items($unchanged_html));
             $t->assert_true($test_name, $unchanged != []);
             $test_name = '... and the optimistic preset changes a row of them';
@@ -1662,8 +1663,8 @@ class system_views_read_tests
                 $t->assert_true($test_name, $changed != []);
             }
             // negative: the standard case types the numbers that the sample shows, so none of its rows changes
-            $unchanged = $this->row_items($hpd->page_items($this->pv_case($brw, $sample, self::CASE_UNCHANGED)[self::CASE_PAGE]));
-            $standard = $this->row_items($hpd->page_items($this->pv_case($brw, $sample, test_files::SHARE_CASE_STANDARD)[self::CASE_PAGE]));
+            $unchanged = $this->row_items($hpd->page_items($this->page_case($brw, $sample, self::CASE_UNCHANGED)[self::CASE_PAGE]));
+            $standard = $this->row_items($hpd->page_items($this->page_case($brw, $sample, test_files::SHARE_CASE_STANDARD)[self::CASE_PAGE]));
             $test_name = 'the ABB share sample shows its rows after its script has run';
             $t->assert_true($test_name, $unchanged != []);
             $test_name = '... and the standard case changes none of them';
@@ -1695,7 +1696,7 @@ class system_views_read_tests
      */
     private function assert_calculator_save_vars(test_cleanup $t, headless_browser $brw, string $page): void
     {
-        $added_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_ADD_CHILD)[self::CASE_PAGE];
+        $added_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_ADD_CHILD)[self::CASE_PAGE];
         $added_to = $this->hidden_vars($added_html, url_var::PHRASE_TO);
         $test_name = 'the added child sends the repeated phrase for its is a triple';
         $t->assert($test_name, count($added_to), 1);
@@ -1707,7 +1708,7 @@ class system_views_read_tests
         $test_name = '... and its number by the phrase ids of its value, which include the added child';
         $added_ids = explode(',', $this->hidden_vars($added_html, url_var::PHRASE_LIST)[$added_key] ?? '');
         $t->assert_contains($test_name, $added_ids, $added_key);
-        $removed_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
+        $removed_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
         $removed_trp = $this->hidden_vars($removed_html, url_var::TRIPLE);
         $test_name = 'a removed child of the database sends the id of its is a triple';
         $t->assert($test_name, count($removed_trp), 1);
@@ -1717,7 +1718,7 @@ class system_views_read_tests
         $is_trp_id = filter_var($trp_id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false;
         $t->assert($test_name, $is_trp_id, true);
         // negative: a child that is added and removed again is in the database neither before nor after the save
-        $readded_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
+        $readded_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
         $test_name = 'a child that is added and removed again sends no triple to delete';
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::TRIPLE), []);
         $test_name = '... and none to add';
@@ -1744,8 +1745,8 @@ class system_views_read_tests
             fn(array $res) => !in_array(triple_names::PORTFOLIO_SECOND_CHILD, $res[json_fields::WORDS] ?? [])));
         $part = $brw->page_copy($t->with_page_seed($page_html, $part_seed),
             test_files::PORTFOLIO_SPLIT_CALCULATOR_CASES, test_files::USE_CASE_CASES);
-        $full_items = $hpd->page_items($this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
-        $part_items = $hpd->page_items($this->pv_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $full_items = $hpd->page_items($this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $part_items = $hpd->page_items($this->page_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE]);
         unlink($part);
         $test_name = 'the seed of the test has fewer results than the page';
         $t->assert($test_name, count($part_seed[json_fields::RESULTS]) < count($seed[json_fields::RESULTS] ?? []), true);

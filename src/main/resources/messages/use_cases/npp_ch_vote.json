@@ -6,7 +6,7 @@
   "selection": [
     "new NPP vote 2027"
   ],
-  "description": "Use case: the Swiss vote of 28 February 2027 on lifting the ban on new nuclear power plants (amendment of the Nuclear Energy Act, indirect counter-proposal to the initiative 'Jederzeit Strom für alle (Blackout stoppen)', referendum filed with 131793 signatures). The file holds the numbers of the main studies of both sides (ETH/PSI white paper of June 2026, BAK Economics for economiesuisse of July 2026, Swiss Academies of August 2026, SES, Fraunhofer ISE, operator cost, ElCom tariffs), the pro and contra claims as supports and limits triples on the phrase 'lifting the NPP ban', and the formulas of a decision calculator: from the overnight construction cost, the cost of capital, the construction time and the capacity the levelised cost of the new plant, against the cost of the renewable alternative plus the shifted winter trade and an optional security value; the annual cost difference spread over the demand of 2050 is the average cost difference in Rp per kWh, and its ratio to a threshold gives the verdict yes, no or undecided. The BAK base case is reproduced in the calc-validation chain (12.137 TWh, 17264 million CHF, 114.4 CHF per MWh, 612 million CHF subsidy, average cost difference -0.009 Rp per kWh: undecided). The html prototype npp_ch_vote_sample.html renders this use case stand-alone. The sliders, presets, tags, arguments, verdict, difference column, cells and sensitivity table of the page are the proposed elements of docs/json_structure.md. Values without a source are the calculator defaults and are tagged assumed with their own confidence; the measured values carry their study as source. Not in the file: the Academies report pdf itself (numbers via sda), the Axpo Energy Report 2026 and Schwarz et al. 2023 (both only via BAK), the VSE demand projection of 90 TWh, a CO2 price, risk costs and the grid expansion difference between central and decentral supply.",
+  "description": "Use case: the Swiss vote of 28 February 2027 on lifting the ban on new nuclear power plants (amendment of the Nuclear Energy Act, indirect counter-proposal to the initiative 'Jederzeit Strom für alle (Blackout stoppen)', referendum filed with 131793 signatures). The file holds the numbers of the main studies of both sides (ETH/PSI white paper of June 2026, BAK Economics for economiesuisse of July 2026, Swiss Academies of August 2026, SES, Fraunhofer ISE, operator cost, ElCom tariffs), the pro and contra claims as supports and limits triples on the phrase 'lifting the NPP ban', and the formulas of a decision calculator: from the overnight construction cost, the cost of capital, the construction time and the capacity the levelised cost of the new plant, against the cost of the renewable alternative plus the shifted winter trade and an optional security value; the annual cost difference spread over the demand of 2050 is the average cost difference in Rp per kWh, and its ratio to a threshold gives the verdict yes, no or undecided. The BAK base case is reproduced in the calc-validation chain (12.137 TWh, 17264 million CHF, 114.4 CHF per MWh, 612 million CHF subsidy, average cost difference -0.009 Rp per kWh: undecided); the page adds the reserve cost of the new plant of 12.4 CHF per MWh (ElCom, Federal Council), which the BAK study does not count, so its default average cost difference is +0.19 Rp per kWh, still undecided. The html prototype npp_ch_vote_sample.html renders this use case stand-alone. The sliders, presets, tags, arguments, verdict, difference column, cells and sensitivity table of the page are the proposed elements of docs/json_structure.md. Values without a source are the calculator defaults and are tagged assumed with their own confidence; the measured values carry their study as source. Not in the file: the Academies report pdf itself (numbers via sda), the Axpo Energy Report 2026 and Schwarz et al. 2023 (both only via BAK), the VSE demand projection of 90 TWh, a CO2 price, risk costs and the grid expansion difference between central and decentral supply.",
   "words": [
     {
       "name": "CHF"
@@ -569,7 +569,8 @@
     {"name": "8000"},
     {"name": "8826"},
     {"name": "12000"},
-    {"name": "16000"}
+    {"name": "16000"},
+    {"name": "reserve"}
   ],
   "triples": [
     {"name": "process catch", "from": "catch", "verb": "kind of", "to": "process"},
@@ -1161,7 +1162,7 @@
     },
     {
       "name": "supply gap supports lifting the NPP ban",
-      "description": "The four existing plants deliver {num:36 %} of Swiss electricity and almost half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about {num:76 TWh} by 2050. Without new plants the winter net import grows to {num:7.5 TWh} in 2050; one EPR cuts it to {num:3.2 TWh}. {source:BAK economiesuisse study 2026}",
+      "description": "The four existing plants deliver {num:27 %} of the Swiss electricity production 2025 ({num:28 %} in 2024) and {num:36 %} of the winter production 2024/25 {source:BFE electricity balance 2025}; the last one (Leibstadt) is expected to stop around 2044, while demand rises to about {num:76 TWh} by 2050. Without new plants the winter net import grows to {num:7.5 TWh} in 2050; one EPR cuts it to {num:3.2 TWh}. {source:BAK economiesuisse study 2026}",
       "from": "supply gap",
       "verb": "supports",
       "to": "lifting the NPP ban"
@@ -1945,11 +1946,11 @@
     {"name": "new NPP verdict threshold order", "from": "new NPP verdict threshold", "verb": "is follower of", "to": "new NPP verdict result"},
     {"name": "new NPP verdict yes", "from": "new NPP verdict", "verb": "has a", "to": "yes"},
     {"name": "new NPP verdict yes label", "description": "Yes - under your assumptions a new plant lowers the cost", "from": "new NPP verdict yes", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP verdict yes hint", "description": "The electricity of the new plant costs {result:levelised cost:0} CHF/MWh; the renewable alternative with its system cost and the shifted winter trade cost more. The average electricity cost falls by {result:average cost change:2} Rp/kWh, an H4 household saves about {result:household bill change:0} CHF per year.", "from": "new NPP verdict yes", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP verdict yes hint", "description": "The electricity of the new plant costs {result:new NPP cost:0} CHF/MWh with its reserve; the renewable alternative with its system cost and the shifted winter trade cost more. The average electricity cost falls by {result:average cost change:2} Rp/kWh, an H4 household saves about {result:household bill change:0} CHF per year.", "from": "new NPP verdict yes", "verb": "has a", "to": "calculator hint"},
     {"name": "new NPP verdict no", "from": "new NPP verdict", "verb": "has a", "to": "no"},
     {"name": "new NPP verdict no order", "from": "new NPP verdict no", "verb": "is follower of", "to": "new NPP verdict yes"},
     {"name": "new NPP verdict no label", "description": "No - under your assumptions a new plant raises the cost", "from": "new NPP verdict no", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP verdict no hint", "description": "The electricity of the new plant costs {result:levelised cost:0} CHF/MWh; the renewable alternative with its system cost and the shifted winter trade cost less. The average electricity cost rises by {result:average cost change:2} Rp/kWh, an H4 household pays about {result:household bill change:0} CHF more per year.", "from": "new NPP verdict no", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP verdict no hint", "description": "The electricity of the new plant costs {result:new NPP cost:0} CHF/MWh with its reserve; the renewable alternative with its system cost and the shifted winter trade cost less. The average electricity cost rises by {result:average cost change:2} Rp/kWh, an H4 household pays about {result:household bill change:0} CHF more per year.", "from": "new NPP verdict no", "verb": "has a", "to": "calculator hint"},
     {"name": "new NPP verdict undecided", "from": "new NPP verdict", "verb": "has a", "to": "undecided"},
     {"name": "new NPP verdict undecided order", "from": "new NPP verdict undecided", "verb": "is follower of", "to": "new NPP verdict no"},
     {"name": "new NPP verdict undecided label", "description": "Undecided on cost - decide on the other arguments", "from": "new NPP verdict undecided", "verb": "has a", "to": "calculator label"},
@@ -1988,7 +1989,7 @@
     {"name": "new NPP row levelised cost", "from": "new NPP rows plant", "verb": "has a", "to": "levelised cost"},
     {"name": "new NPP row levelised cost order", "from": "new NPP row levelised cost", "verb": "is follower of", "to": "new NPP row investment"},
     {"name": "new NPP row levelised cost label", "description": "Levelised cost of electricity", "from": "new NPP row levelised cost", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP row levelised cost hint", "description": "{result:capital cost:1} capital + {result:operating cost:1} operation", "from": "new NPP row levelised cost", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP row levelised cost hint", "description": "{result:capital cost:1} capital + {result:operating cost:1} operation + {result:reserve cost:1} reserve", "from": "new NPP row levelised cost", "verb": "has a", "to": "calculator hint"},
     {"name": "new NPP row levelised cost highlight", "from": "new NPP row levelised cost", "verb": "has a", "to": "calculator highlight"},
     {"name": "new NPP row levelised cost cells", "from": "new NPP row levelised cost", "verb": "has a", "to": "calculator cell"},
     {"name": "new NPP row levelised cost cell without", "from": "new NPP row levelised cost cells", "verb": "has a", "to": "alternative cost"},
@@ -2081,7 +2082,25 @@
     {"name": "new NPP detail tables label", "description": "Formulas and sources", "from": "new NPP detail tables", "verb": "has a", "to": "calculator label"},
     {"name": "new NPP notes", "from": "new NPP", "verb": "has a", "to": "calculator note"},
     {"name": "new NPP note model limits", "description": "annual balance in prices of 2024 for one year of operation around 2050, no hourly dispatch, no learning or escalation of costs over time, no construction delay beyond the construction time set, no risk cost, no CO₂ price, no grid expansion difference between central and decentral supply; the ETH/PSI models and the BAK balance model are the places to look for these effects", "from": "new NPP notes", "verb": "has a", "to": "model limits"},
-    {"name": "new NPP sources", "description": "{source:ETH PSI white paper 2026}{source:BAK economiesuisse study 2026}{source:Swiss Academies NPP cost report 2026}{source:Fraunhofer ISE LCOE 2024 via Faktenfackel}{source:Nuklearforum production cost}{source:ElCom tariffs 2026 media release}", "from": "new NPP", "verb": "has a", "to": "calculator sources"}
+    {"name": "new NPP sources", "description": "{source:ETH PSI white paper 2026}{source:BAK economiesuisse study 2026}{source:Swiss Academies NPP cost report 2026}{source:Fraunhofer ISE LCOE 2024 via Faktenfackel}{source:Nuklearforum production cost}{source:ElCom tariffs 2026 media release}{source:BFE electricity balance 2025}{source:ZHAW jobs study 2026}{source:ElCom winter production capacity 2025}{source:Federal Council reserve plants dispatch 2026}", "from": "new NPP", "verb": "has a", "to": "calculator sources"},
+
+    {"name": "jobs at risk", "description": "the jobs in the Swiss PV and construction sector that the lifting of the ban puts at risk", "from": "jobs", "verb": "with", "to": "risk"},
+    {"description": "Lifting the ban alone puts {num:5'800 to 9'500 jobs} in the Swiss PV and construction sector at risk within 5 years and up to {num:10'600} within 10 years; with the planning or the construction of a plant {num:10'000 to 16'000 jobs}. A new plant creates no comparable employment, because know-how and technology are bought abroad (study commissioned by the Swiss Energy Foundation SES). {source:ZHAW jobs study 2026}", "from": "jobs at risk", "verb": "limits", "to": "lifting the NPP ban"},
+    {"name": "jobs at risk argument label", "description": "Jobs at risk in PV and construction", "from": "jobs at risk limits lifting the NPP ban", "verb": "has a", "to": "calculator label"},
+    {"name": "new NPP argument jobs at risk", "from": "new NPP arguments", "verb": "has a", "to": "jobs at risk limits lifting the NPP ban"},
+    {"name": "new NPP argument jobs at risk order", "from": "new NPP argument jobs at risk", "verb": "is follower of", "to": "new NPP argument cluster risk"},
+
+    {"name": "reserve cost", "description": "the cost per MWh of the new plant for the reserve capacity that the grid keeps for the outage of a large single unit and for an unfavourable winter", "from": "cost", "verb": "of", "to": "reserve"},
+    {"name": "new NPP cost", "description": "the levelised cost of the new plant plus its reserve cost, like the alternative cost is the levelised cost of the renewable alternative plus its system cost", "from": "cost", "verb": "of", "to": "new NPP"},
+    {"name": "new NPP input reserve cost", "from": "new NPP assumptions", "verb": "has a", "to": "reserve cost"},
+    {"name": "new NPP input reserve cost label", "description": "Reserve cost of the new plant", "from": "new NPP input reserve cost", "verb": "has a", "to": "calculator label"},
+    {"name": "new NPP input reserve cost hint", "description": "Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 - 1'400 MW for 2035 even with all existing plants {source:ElCom winter production capacity 2025}; the reserve plants cost about 215 CHF/kW per year, so the 700 MW span of 2035 over the 12.1 TWh of one EPR is 12.4 CHF/MWh {source:Federal Council reserve plants dispatch 2026}", "from": "new NPP input reserve cost", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP input reserve cost slider", "from": "new NPP input reserve cost", "verb": "has a", "to": "calculator slider"},
+    {"name": "new NPP input reserve cost order", "from": "new NPP input reserve cost", "verb": "is follower of", "to": "new NPP input security value"},
+    {"name": "new NPP input reserve cost tag", "description": "assumed 0.3", "from": "new NPP input reserve cost", "verb": "has a", "to": "calculator tag"},
+    {"name": "field reserve cost", "from": "reserve cost", "verb": "can be", "to": "number with limits"},
+    {"name": "new NPP row levelised cost cell with", "from": "new NPP row levelised cost cells", "verb": "has a", "to": "new NPP cost"},
+    {"name": "new NPP row levelised cost cell with column", "from": "new NPP row levelised cost cell with", "verb": "with", "to": "with new NPP"}
   ],
   "formulas": [
     {
@@ -2199,13 +2218,13 @@
     },
     {
       "name": "cost difference formula",
-      "expression": "\"cost difference\" = \"annual production\" * \"levelised cost\" - \"annual production\" * \"alternative cost\" - \"trade value\" - \"annual security value\"",
-      "latex": "\\Delta C = E \\cdot LCOE - E \\cdot c_{alt} - V_{trade} - V_{sec}",
+      "expression": "\"cost difference\" = \"annual production\" * \"new NPP cost\" - \"annual production\" * \"alternative cost\" - \"trade value\" - \"annual security value\"",
+      "latex": "\\Delta C = E \\cdot c_{NPP} - E \\cdot c_{alt} - V_{trade} - V_{sec}",
       "assigned": [
-        "levelised cost",
+        "new NPP cost",
         "alternative cost"
       ],
-      "description": "the annual cost with the new NPP minus the annual cost without it in million CHF; negative means the new NPP is cheaper"
+      "description": "the annual cost with the new NPP including its reserve minus the annual cost without it in million CHF; negative means the new NPP is cheaper"
     },
     {
       "name": "average cost formula",
@@ -2236,12 +2255,12 @@
     },
     {
       "name": "break-even construction cost formula",
-      "expression": "\"break-even construction cost\" = (\"alternative cost\" + (\"winter share\" - \"renewable winter share\") * (\"import price\" - \"export price\" + \"security value\") - \"operating cost\") / (\"annuity factor\" * (1 + \"WACC\" * \"construction time\" * \"interest-during-construction factor\") / (\"capacity factor\" * 8760) * 1000)",
-      "latex": "OCC^{*} = \\frac{c_{alt} + (ws_{NPP} - ws_{ren})(p_{imp} - p_{exp} + v_{sec}) - c_{op}}{a (1 + r T_{build} f_{IDC}) \\cdot 1000 / (CF \\cdot 8760)}",
+      "expression": "\"break-even construction cost\" = (\"alternative cost\" + (\"winter share\" - \"renewable winter share\") * (\"import price\" - \"export price\" + \"security value\") - \"operating cost\" - \"reserve cost\") / (\"annuity factor\" * (1 + \"WACC\" * \"construction time\" * \"interest-during-construction factor\") / (\"capacity factor\" * 8760) * 1000)",
+      "latex": "OCC^{*} = \\frac{c_{alt} + (ws_{NPP} - ws_{ren})(p_{imp} - p_{exp} + v_{sec}) - c_{op} - c_{res}}{a (1 + r T_{build} f_{IDC}) \\cdot 1000 / (CF \\cdot 8760)}",
       "assigned": [
         "alternative cost"
       ],
-      "description": "the overnight construction cost at which both options cost the same: the levelised cost that makes the cost difference zero minus the operating cost, divided by the capital cost per MWh of one CHF per kW"
+      "description": "the overnight construction cost at which both options cost the same: the cost of the new plant that makes the cost difference zero minus the operating cost and the reserve cost, divided by the capital cost per MWh of one CHF per kW"
     },
     {
       "name": "verdict formula",
@@ -2253,13 +2272,14 @@
       "description": "a ratio below -1 is yes (new NPP cheaper by more than the threshold), above +1 is no, in between undecided; the verdict of the page compares the average cost with the threshold"
     },
     {"name": "investment in billion formula", "expression": "\"investment in billion\" = \"investment\" / 1000", "assigned": ["investment"], "description": "the investment of the result table in billion CHF"},
-    {"name": "annual cost with new NPP formula", "expression": "\"annual cost with new NPP\" = \"annual production\" * \"levelised cost\"", "assigned": ["levelised cost"], "description": "the annual cost of the compared kilowatt-hours with the new plant"},
+    {"name": "annual cost with new NPP formula", "expression": "\"annual cost with new NPP\" = \"annual production\" * \"new NPP cost\"", "assigned": ["new NPP cost"], "description": "the annual cost of the compared kilowatt-hours with the new plant and its reserve"},
     {"name": "annual cost without new NPP formula", "expression": "\"annual cost without new NPP\" = \"annual production\" * \"alternative cost\" + \"trade value\" + \"annual security value\"", "assigned": ["alternative cost"], "description": "the annual cost of the same kilowatt-hours from the renewable alternative plus the value of the shifted trade and the secured supply"},
     {"name": "energy cost with new NPP formula", "expression": "\"energy cost with new NPP\" = \"energy tariff\" + \"average cost\"", "assigned": ["energy tariff"], "description": "the energy tariff with the new plant is the tariff without it plus the average cost difference"},
     {"name": "household price without new NPP formula", "expression": "\"household price without new NPP\" = \"energy tariff\" + \"levies\"", "assigned": ["energy tariff"], "description": "the energy tariff plus grid, metering and levies without the new plant"},
     {"name": "household bill without new NPP formula", "expression": "\"household bill without new NPP\" = \"household price without new NPP\" * 4500 / 100", "assigned": ["household price without new NPP"], "description": "the price times 4'500 kWh without the new plant"},
     {"name": "average cost change formula", "expression": "\"average cost change\" = abs( \"average cost\" )", "assigned": ["average cost"], "description": "the size of the average cost difference for the text of the verdict"},
-    {"name": "household bill change formula", "expression": "\"household bill change\" = abs( \"household bill\" - \"household bill without new NPP\" )", "assigned": ["household bill"], "description": "the size of the difference of the household bill for the text of the verdict"}
+    {"name": "household bill change formula", "expression": "\"household bill change\" = abs( \"household bill\" - \"household bill without new NPP\" )", "assigned": ["household bill"], "description": "the size of the difference of the household bill for the text of the verdict"},
+    {"name": "new NPP cost formula", "expression": "\"new NPP cost\" = \"levelised cost\" + \"reserve cost\"", "latex": "c_{NPP} = LCOE + c_{res}", "assigned": ["levelised cost", "reserve cost"], "description": "the levelised cost of the new plant plus the cost of the reserve that the grid keeps for it per MWh, like the alternative cost adds the system cost to the renewable levelised cost"}
   ],
   "sources": [
     {
@@ -2309,7 +2329,11 @@
       "url": "https://www.srf.ch/news/schweiz/axpo-studie-zur-energiepolitik-axpo-chef-ein-neues-kernkraftwerk-ist-im-bau-sehr-teuer"
     },
     {"name": "SRF Blackout initiative 2026", "description": "SRF, June 2026: \"Blackout stoppen\" initiative conditionally withdrawn, vote on the counter-proposal expected on 28 February 2027", "url": "https://www.srf.ch/news/schweiz/diskurs-um-akw-neubauten-initiative-blackout-stoppen-ist-vorerst-vom-tisch"},
-    {"name": "SSES position paper 2025", "description": "SSES position paper on nuclear power, March 2025", "url": "https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf"}
+    {"name": "SSES position paper 2025", "description": "SSES position paper on nuclear power, March 2025", "url": "https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf"},
+    {"name": "BFE electricity balance 2025", "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizitätsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"},
+    {"name": "ZHAW jobs study 2026", "description": "Müller D, Perot A, Stalder N, Rohrer J (8 May 2026). «Technologieoffenheit» und Arbeitsplätze: Auswirkungen einer Aufhebung des AKW-Neubauverbots auf die Beschäftigung in der Schweiz. ZHAW Institut für Umwelt und Natürliche Ressourcen, commissioned by the Schweizerische Energie-Stiftung SES, which campaigns for a no; pages 31 and 32: the lower bound is the PV sector, the upper bound PV plus construction, whose jobs the scenarios lose by the end of the building programme in 2030.", "doi": "10.21256/zhaw-2583", "url": "https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content"},
+    {"name": "ElCom winter production capacity 2025", "description": "Swiss Federal Electricity Commission ElCom (8 May 2025). Update Winterproduktionsfähigkeit - Einschätzung der ElCom zur Stromversorgungssicherheit Schweiz bis 2035: reserves of at least 500 MW for 2030 and 700 to 1'400 MW for 2035 also with all existing nuclear plants (pp. 4 and 17); 5 TWh of winter import equal 1'141 MW, the capacity of one plant like Gösgen or Leibstadt (p. 8); table 3 (p. 15) covers the existing plants only; no cost figure.", "url": "https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf"},
+    {"name": "Federal Council reserve plants dispatch 2026", "description": "Swiss Federal Council (12 June 2026). Botschaft zum Bundesbeschluss über die Finanzierung der Reservekraftwerke, provisional version: the reserve plants of 583 MW cost 1.880 billion CHF for their provision and 15 years of availability (p. 19), about 215 CHF per kW and year; the estimate of 2024 was 180 million CHF per year for 1'000 MW (p. 16); the reserve tariff 2027 to 2044 is on average 0.22 Rp per kWh (p. 26).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf"}
   ],
   "values": [
     {
@@ -3565,7 +3589,16 @@
     {"words": ["energy cost with new NPP", "calculator decimals"], "number": "2"},
     {"words": ["household price", "calculator decimals"], "number": "2"},
     {"words": ["household bill", "calculator decimals"], "number": "0"},
-    {"words": ["break-even construction cost", "calculator decimals"], "number": "0"}
+    {"words": ["break-even construction cost", "calculator decimals"], "number": "0"},
+
+    {"words": ["new NPP vote 2027", "reserve cost", "assumed", "CHF per MWh"], "number": "12.4", "description": "the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CHF per kW and year of the reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because neither source attributes a reserve to a new plant"},
+    {"words": ["new NPP vote 2027", "reserve cost", "assumed", "confidence", "percent"], "number": "0.3"},
+    {"words": ["new NPP", "EPR", "reserve cost", "assumed", "CHF per MWh"], "number": "0", "description": "the BAK study counts no reserve for the new plant, so the BAK base case of the calc-validation chain keeps its numbers"},
+    {"words": ["reserve cost", "field limit down"], "number": "0"},
+    {"words": ["reserve cost", "field limit up"], "number": "40"},
+    {"words": ["reserve cost", "field step"], "number": "0.1"},
+    {"words": ["new NPP input reserve cost slider", "field step"], "number": "1"},
+    {"words": ["new NPP cost", "calculator decimals"], "number": "1"}
   ],
   "calc-validation": [
     {
@@ -3832,8 +3865,29 @@
       "context": [
         "new NPP",
         "EPR",
-        "annual production",
         "levelised cost",
+        "calculated",
+        "CHF per MWh",
+        "reserve cost",
+        "assumed"
+      ],
+      "formula": "new NPP cost formula",
+      "words": [
+        "new NPP",
+        "EPR",
+        "new NPP cost",
+        "calculated",
+        "CHF per MWh"
+      ],
+      "number": "114.4426",
+      "note": "the BAK study counts no reserve, so the cost of the new plant is its levelised cost"
+    },
+    {
+      "context": [
+        "new NPP",
+        "EPR",
+        "annual production",
+        "new NPP cost",
         "calculated",
         "TWh",
         "CHF per MWh",
@@ -3915,18 +3969,19 @@
     {"context": ["new NPP vote 2027", "shifted energy", "TWh", "import price", "export price", "assumed", "CHF per MWh"], "formula": "trade value formula", "words": ["new NPP vote 2027", "trade value", "million", "CHF"], "number": "182.0547"},
     {"context": ["new NPP vote 2027", "shifted energy", "winter net import", "TWh"], "formula": "winter net import formula", "words": ["new NPP vote 2027", "winter net import with new NPP", "TWh"], "number": "4.4658"},
     {"context": ["new NPP vote 2027", "shifted energy", "TWh", "security value", "assumed", "CHF per MWh"], "formula": "security value formula", "words": ["new NPP vote 2027", "annual security value", "million", "CHF"], "number": "0.0000"},
-    {"context": ["new NPP vote 2027", "annual production", "TWh", "levelised cost", "CHF per MWh"], "formula": "annual cost with new NPP formula", "words": ["new NPP vote 2027", "annual cost with new NPP", "million", "CHF"], "number": "1388.9898"},
+    {"context": ["new NPP vote 2027", "levelised cost", "reserve cost", "assumed", "CHF per MWh"], "formula": "new NPP cost formula", "words": ["new NPP vote 2027", "new NPP cost", "CHF per MWh"], "number": "126.8426"},
+    {"context": ["new NPP vote 2027", "annual production", "TWh", "new NPP cost", "CHF per MWh"], "formula": "annual cost with new NPP formula", "words": ["new NPP vote 2027", "annual cost with new NPP", "million", "CHF"], "number": "1539.4886"},
     {"context": ["new NPP vote 2027", "annual production", "TWh", "alternative cost", "CHF per MWh", "trade value", "annual security value", "million", "CHF"], "formula": "annual cost without new NPP formula", "words": ["new NPP vote 2027", "annual cost without new NPP", "million", "CHF"], "number": "1395.7547"},
-    {"context": ["new NPP vote 2027", "annual production", "TWh", "levelised cost", "alternative cost", "CHF per MWh", "trade value", "annual security value", "million", "CHF"], "formula": "cost difference formula", "words": ["new NPP vote 2027", "cost difference", "million", "CHF"], "number": "-6.7649"},
-    {"context": ["new NPP vote 2027", "cost difference", "million", "CHF", "electricity demand", "TWh"], "formula": "average cost formula", "words": ["new NPP vote 2027", "average cost", "Rp per kWh"], "number": "-0.0089"},
-    {"context": ["new NPP vote 2027", "energy tariff", "assumed", "average cost", "Rp per kWh"], "formula": "energy cost with new NPP formula", "words": ["new NPP vote 2027", "energy cost with new NPP", "Rp per kWh"], "number": "12.0911"},
-    {"context": ["new NPP vote 2027", "energy tariff", "assumed", "average cost", "levies", "Rp per kWh"], "formula": "household price formula", "words": ["new NPP vote 2027", "household price", "Rp per kWh"], "number": "27.6911"},
-    {"context": ["new NPP vote 2027", "household price", "Rp per kWh"], "formula": "household bill formula", "words": ["new NPP vote 2027", "household bill", "CHF"], "number": "1246.0995"},
+    {"context": ["new NPP vote 2027", "annual production", "TWh", "new NPP cost", "alternative cost", "CHF per MWh", "trade value", "annual security value", "million", "CHF"], "formula": "cost difference formula", "words": ["new NPP vote 2027", "cost difference", "million", "CHF"], "number": "143.7339"},
+    {"context": ["new NPP vote 2027", "cost difference", "million", "CHF", "electricity demand", "TWh"], "formula": "average cost formula", "words": ["new NPP vote 2027", "average cost", "Rp per kWh"], "number": "0.1891"},
+    {"context": ["new NPP vote 2027", "energy tariff", "assumed", "average cost", "Rp per kWh"], "formula": "energy cost with new NPP formula", "words": ["new NPP vote 2027", "energy cost with new NPP", "Rp per kWh"], "number": "12.2891"},
+    {"context": ["new NPP vote 2027", "energy tariff", "assumed", "average cost", "levies", "Rp per kWh"], "formula": "household price formula", "words": ["new NPP vote 2027", "household price", "Rp per kWh"], "number": "27.8891"},
+    {"context": ["new NPP vote 2027", "household price", "Rp per kWh"], "formula": "household bill formula", "words": ["new NPP vote 2027", "household bill", "CHF"], "number": "1255.0095"},
     {"context": ["new NPP vote 2027", "energy tariff", "assumed", "levies", "Rp per kWh"], "formula": "household price without new NPP formula", "words": ["new NPP vote 2027", "household price without new NPP", "Rp per kWh"], "number": "27.7000"},
     {"context": ["new NPP vote 2027", "household price without new NPP", "Rp per kWh"], "formula": "household bill without new NPP formula", "words": ["new NPP vote 2027", "household bill without new NPP", "CHF"], "number": "1246.5000"},
-    {"context": ["new NPP vote 2027", "average cost", "Rp per kWh"], "formula": "average cost change formula", "words": ["new NPP vote 2027", "average cost change", "Rp per kWh"], "number": "0.0089"},
-    {"context": ["new NPP vote 2027", "household bill", "household bill without new NPP", "CHF"], "formula": "household bill change formula", "words": ["new NPP vote 2027", "household bill change", "CHF"], "number": "0.4005"},
-    {"context": ["new NPP vote 2027", "alternative cost", "operating cost", "CHF per MWh", "winter share", "renewable winter share", "annuity factor", "WACC", "capacity factor", "percent", "assumed", "import price", "export price", "security value", "construction time", "year", "interest-during-construction factor"], "formula": "break-even construction cost formula", "words": ["new NPP vote 2027", "break-even construction cost", "CHF per kW"], "number": "8891.4685"},
-    {"context": ["new NPP vote 2027", "average cost", "Rp per kWh", "threshold", "assumed"], "formula": "verdict formula", "words": ["new NPP vote 2027", "verdict", "percent"], "number": "-0.0356"}
+    {"context": ["new NPP vote 2027", "average cost", "Rp per kWh"], "formula": "average cost change formula", "words": ["new NPP vote 2027", "average cost change", "Rp per kWh"], "number": "0.1891"},
+    {"context": ["new NPP vote 2027", "household bill", "household bill without new NPP", "CHF"], "formula": "household bill change formula", "words": ["new NPP vote 2027", "household bill change", "CHF"], "number": "8.5095"},
+    {"context": ["new NPP vote 2027", "alternative cost", "operating cost", "reserve cost", "CHF per MWh", "winter share", "renewable winter share", "annuity factor", "WACC", "capacity factor", "percent", "assumed", "import price", "export price", "security value", "construction time", "year", "interest-during-construction factor"], "formula": "break-even construction cost formula", "words": ["new NPP vote 2027", "break-even construction cost", "CHF per kW"], "number": "7435.0061"},
+    {"context": ["new NPP vote 2027", "average cost", "Rp per kWh", "threshold", "assumed"], "formula": "verdict formula", "words": ["new NPP vote 2027", "verdict", "percent"], "number": "0.7564"}
   ]
 }

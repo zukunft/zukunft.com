@@ -10,6 +10,13 @@ words, triples, a formula, sources and values are added). Log: a new section 3 i
 **Decisions of the developer (2026-11-30):** check the sources (done, see below), change the sample too, and model
 the reserve of the new plant (option B), not only a hint.
 
+**Status (2026-11-30):** done, waiting for the run (reset_db, re_pin, test_part); see section 3 of
+`docs/llm/log/2026-11-30_npp_ch_vote_cases.md`. Differences to the plan below: the default reserve cost is 12.4
+CHF/MWh (700 MW at 215 CHF/kW/a of the Federal Council dispatch of 12 June 2026, a fourth new source); the reserve
+input follows the security value input and the levelised cost row shows the new plant cost by a cell of the column
+"with new NPP", because no triple of the file may name a triple defined later; the EPR chain gets a reserve cost of 0,
+so the BAK reproduction keeps its numbers. Remove this section after a green run.
+
 ### The three sources, read on 2026-11-30
 
 1. BFE, "Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz", Elektrizitätsbilanz (definitiv) 2025,
@@ -111,6 +118,23 @@ verdict and every report stay as they are, the user can set it) or a number from
    `run_npp_sensitivity`; the reports `npp_ch_vote_diff*.md` should not grow, the arguments and the sources of
    both pages stay the same
 3. the four preset cases: a preset without a reserve cost keeps the field as it is
+
+## NPP vote: the open findings of the preset cases (2026-11-30)
+
+**Prompt:** fix the two findings of the preset cases that the log `docs/llm/log/2026-11-30_npp_ch_vote_cases.md`
+(section 1, "Unexpected changes") left open; log them as a new section of that log before the first edit.
+
+1. the preset link "Optimistic (5'000 CHF/kW)" of the server page (`ui_list::calculator_presets`) leaves out the
+   construction cost of 5'000 CHF/kW, which the javascript preset (`applyPreset`) finds, so the server page keeps the
+   levelised cost of the base case; check why `calculator_general_value([preset, phrase])` finds no value for the
+   construction cost (e.g. a unit or a scale phrase in the value group, or the field flagged as read only)
+2. the preset "Recent projects (12'000 CHF/kW)" in `src/main/resources/messages/use_cases/npp_ch_vote.json` sets the
+   capacity to 0 and has no construction cost of 12'000 CHF/kW, so `npp_ch_vote_diff_recent.md` shows an annual
+   production of 0 TWh and no verdict; add the construction cost and keep the capacity of the base case (new values
+   go at the end of their block, so that fewer ids move)
+
+Test: `test/test_part.php` with `run_npp_ch_vote_cases`; the server preset link shows "n-<construction cost id>=5000"
+and `npp_ch_vote_diff_recent.md` gets the counts of the other three cases.
 
 ## review findings of 2026-11-28
 
