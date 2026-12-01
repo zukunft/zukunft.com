@@ -505,7 +505,7 @@
                     <div class="field">
                         <label for="n-wacc">
                             Cost of capital (WACC, real)
-                            <span class="tag m">measured 5-8 %</span>
+                            <span class="tag m">measured 5-9 %</span>
                         </label>
                         <div class="row">
                             <input type="range" id="r-wacc" min="1" max="12" step="0.5">
@@ -513,7 +513,7 @@
                             <span class="unit">%</span>
                         </div>
                         <span class="hint">
-                                    8 % market rate for nuclear, 5 % if the state bears part of the risk [1]
+                                    9 % without state guarantees, 5 % with them [16]; ETH: 8 % market rate for nuclear, 5 % if the state bears part of the risk [1]
                                 </span>
                     </div>
                     <div class="field">
@@ -1002,7 +1002,7 @@
                                 WACC 5 %
                             </th>
                             <th class="n">
-                                WACC 8 %
+                                WACC 9 %
                             </th>
                         </tr>
                         </thead>
@@ -1231,6 +1231,9 @@
                                     <a href="https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf">
                                         SSES position paper 2025
                                     </a>
+                                </li>
+                                <li>
+                                    energy expert feedback 2026
                                 </li>
                             </ol>
                         </div>
@@ -1590,7 +1593,7 @@
 
                         function render_sensitivity(inp) {
                             var occ_levels = [5000, 8000, 8826, 12000, 16000];
-                            var wacc_levels = [3, 5, 8];
+                            var wacc_levels = [3, 5, 9];
                             var html = "";
                             var i;
                             var j;

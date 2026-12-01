@@ -564,7 +564,7 @@
     {"name": "limits"},
     {"name": "3"},
     {"name": "5"},
-    {"name": "8"},
+    {"name": "9"},
     {"name": "5000"},
     {"name": "8000"},
     {"name": "8826"},
@@ -585,7 +585,7 @@
     {"name": "model limits", "from": "limits", "verb": "of", "to": "model"},
     {"name": "WACC 3 percent", "from": "WACC", "verb": "of", "to": "3"},
     {"name": "WACC 5 percent", "from": "WACC", "verb": "of", "to": "5"},
-    {"name": "WACC 8 percent", "from": "WACC", "verb": "of", "to": "8"},
+    {"name": "WACC 9 percent", "from": "WACC", "verb": "of", "to": "9"},
     {
       "from": "CHF",
       "verb": "per",
@@ -1400,7 +1400,7 @@
     },
     {
       "name": "new NPP input WACC hint",
-      "description": "8 % market rate for nuclear, 5 % if the state bears part of the risk {source:ETH PSI white paper 2026}",
+      "description": "9 % without state guarantees, 5 % with them {source:energy expert feedback 2026}; ETH: 8 % market rate for nuclear, 5 % if the state bears part of the risk {source:ETH PSI white paper 2026}",
       "from": "new NPP input WACC",
       "verb": "has a",
       "to": "calculator hint"
@@ -1876,7 +1876,7 @@
     {"name": "new NPP preset Academies hint", "description": "Swiss Academies: 43 billion CHF for one EPR incl. financing, 17 years construction as in Olkiluoto", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator hint"},
 
     {"name": "new NPP input overnight construction cost tag", "description": "measured range 5'000-12'000", "from": "new NPP input overnight construction cost", "verb": "has a", "to": "calculator tag"},
-    {"name": "new NPP input WACC tag", "description": "measured 5-8 %", "from": "new NPP input WACC", "verb": "has a", "to": "calculator tag"},
+    {"name": "new NPP input WACC tag", "description": "measured 5-9 %", "from": "new NPP input WACC", "verb": "has a", "to": "calculator tag"},
     {"name": "new NPP input construction time tag", "description": "measured 10-18 a", "from": "new NPP input construction time", "verb": "has a", "to": "calculator tag"},
     {"name": "new NPP input capacity tag", "description": "measured 1.157-2.314 GW", "from": "new NPP input capacity", "verb": "has a", "to": "calculator tag"},
     {"name": "new NPP input alternative cost tag", "description": "measured 60-130", "from": "new NPP input alternative cost", "verb": "has a", "to": "calculator tag"},
@@ -2063,9 +2063,9 @@
     {"name": "new NPP sensitivity column 5", "from": "new NPP sensitivity columns", "verb": "has a", "to": "WACC 5 percent"},
     {"name": "new NPP sensitivity column 5 label", "description": "WACC 5 %", "from": "new NPP sensitivity column 5", "verb": "has a", "to": "calculator label"},
     {"name": "new NPP sensitivity column 5 order", "from": "new NPP sensitivity column 5", "verb": "is follower of", "to": "new NPP sensitivity column 3"},
-    {"name": "new NPP sensitivity column 8", "from": "new NPP sensitivity columns", "verb": "has a", "to": "WACC 8 percent"},
-    {"name": "new NPP sensitivity column 8 label", "description": "WACC 8 %", "from": "new NPP sensitivity column 8", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP sensitivity column 8 order", "from": "new NPP sensitivity column 8", "verb": "is follower of", "to": "new NPP sensitivity column 5"},
+    {"name": "new NPP sensitivity column 9", "from": "new NPP sensitivity columns", "verb": "has a", "to": "WACC 9 percent"},
+    {"name": "new NPP sensitivity column 9 label", "description": "WACC 9 %", "from": "new NPP sensitivity column 9", "verb": "has a", "to": "calculator label"},
+    {"name": "new NPP sensitivity column 9 order", "from": "new NPP sensitivity column 9", "verb": "is follower of", "to": "new NPP sensitivity column 5"},
     {"name": "new NPP sensitivity row 5000", "from": "new NPP sensitivity rows", "verb": "has a", "to": "construction cost 5000"},
     {"name": "new NPP sensitivity row 5000 label", "description": "5'000 CHF/kW", "from": "new NPP sensitivity row 5000", "verb": "has a", "to": "calculator label"},
     {"name": "new NPP sensitivity row 8000", "from": "new NPP sensitivity rows", "verb": "has a", "to": "construction cost 8000"},
@@ -2349,7 +2349,8 @@
     {"name": "BFE electricity balance 2025", "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizitätsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"},
     {"name": "ZHAW jobs study 2026", "description": "Müller D, Perot A, Stalder N, Rohrer J (8 May 2026). «Technologieoffenheit» und Arbeitsplätze: Auswirkungen einer Aufhebung des AKW-Neubauverbots auf die Beschäftigung in der Schweiz. ZHAW Institut für Umwelt und Natürliche Ressourcen, commissioned by the Schweizerische Energie-Stiftung SES, which campaigns for a no; pages 31 and 32: the lower bound is the PV sector, the upper bound PV plus construction, whose jobs the scenarios lose by the end of the building programme in 2030.", "doi": "10.21256/zhaw-2583", "url": "https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content"},
     {"name": "ElCom winter production capacity 2025", "description": "Swiss Federal Electricity Commission ElCom (8 May 2025). Update Winterproduktionsfähigkeit - Einschätzung der ElCom zur Stromversorgungssicherheit Schweiz bis 2035: reserves of at least 500 MW for 2030 and 700 to 1'400 MW for 2035 also with all existing nuclear plants (pp. 4 and 17); 5 TWh of winter import equal 1'141 MW, the capacity of one plant like Gösgen or Leibstadt (p. 8); table 3 (p. 15) covers the existing plants only; no cost figure.", "url": "https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf"},
-    {"name": "Federal Council reserve plants dispatch 2026", "description": "Swiss Federal Council (12 June 2026). Botschaft zum Bundesbeschluss über die Finanzierung der Reservekraftwerke, provisional version: the reserve plants of 583 MW cost 1.880 billion CHF for their provision and 15 years of availability (p. 19), about 215 CHF per kW and year; the estimate of 2024 was 180 million CHF per year for 1'000 MW (p. 16); the reserve tariff 2027 to 2044 is on average 0.22 Rp per kWh (p. 26).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf"}
+    {"name": "Federal Council reserve plants dispatch 2026", "description": "Swiss Federal Council (12 June 2026). Botschaft zum Bundesbeschluss über die Finanzierung der Reservekraftwerke, provisional version: the reserve plants of 583 MW cost 1.880 billion CHF for their provision and 15 years of availability (p. 19), about 215 CHF per kW and year; the estimate of 2024 was 180 million CHF per year for 1'000 MW (p. 16); the reserve tariff 2027 to 2044 is on average 0.22 Rp per kWh (p. 26).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf"},
+    {"name": "energy expert feedback 2026", "description": "Feedback of an energy expert on this page (1 December 2026): a WACC of 9 percent for a new plant without state guarantees and 5 percent with them, taken as real rates like the 8 percent market rate of the ETH PSI white paper. Personal communication, not published; reliability medium."}
   ],
   "values": [
     {
@@ -3589,7 +3590,7 @@
 
     {"words": ["new NPP sensitivity", "WACC 3 percent", "percent", "assumed"], "number": "0.03"},
     {"words": ["new NPP sensitivity", "WACC 5 percent", "percent", "assumed"], "number": "0.05"},
-    {"words": ["new NPP sensitivity", "WACC 8 percent", "percent", "assumed"], "number": "0.08"},
+    {"words": ["new NPP sensitivity", "WACC 9 percent", "percent", "assumed"], "number": "0.09"},
     {"words": ["new NPP sensitivity", "construction cost 5000", "CHF per kW", "assumed"], "number": "5000"},
     {"words": ["new NPP sensitivity", "construction cost 8000", "CHF per kW", "assumed"], "number": "8000"},
     {"words": ["new NPP sensitivity", "construction cost 8826", "CHF per kW", "assumed"], "number": "8826"},
