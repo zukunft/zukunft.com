@@ -183,6 +183,7 @@ class all_unit_write_tests extends all_unit_read_tests
                 //new result_write_tests()->run_list($t);
                 new job_write_tests()->run($t);
                 new job_write_tests()->run_list($t);
+                new job_write_tests()->run_value_chain($t);
                 new view_write_tests()->run($t);
                 new view_relation_write_tests()->run($this);
                 new view_link_write_tests()->run($this);

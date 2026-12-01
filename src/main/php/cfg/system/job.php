@@ -102,6 +102,8 @@ include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
+// included in value_of_row, because value_base includes job
+//include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'job_statuum.php';
@@ -134,6 +136,7 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\source_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -265,7 +268,9 @@ class job extends db_object_seq_id_user
             }
             $this->parameter = $db_row[job_db::FLD_PARAMETER];
             $this->change_field = $db_row[job_db::FLD_CHANGE_FIELD];
-            $this->row_id = $db_row[job_db::FLD_ROW];
+            // the text field gives also a prime group id as text, which selects another table than its int
+            $row_id = $db_row[job_db::FLD_ROW];
+            $this->row_id = is_numeric($row_id) ? (int)$row_id : $row_id;
             if (array_key_exists(source_fields::FLD_ID, $db_row)) {
                 $this->set_source_id($db_row[source_fields::FLD_ID]);
             }
@@ -646,6 +651,9 @@ class job extends db_object_seq_id_user
      */
     function exe_val_upd(user_message $msg): bool
     {
+        if (!isset($this->obj)) {
+            $this->obj = $this->value_of_row($msg);
+        }
         if (isset($this->obj)) {
             $this->obj->update_depending($msg);
         }
@@ -658,12 +666,46 @@ class job extends db_object_seq_id_user
     }
 
     /**
+     * the value of a job that the runner has loaded, as the user who has requested the job, so that e.g. a user value
+     * is the start of the chain
+     *
+     * @param user_message $msg to report that the value is not found
+     * @return value|null the changed value or null if it is not found
+     */
+    private function value_of_row(user_message $msg): ?value
+    {
+        // included here (not at the top) to avoid a circular include with job, as for the handlers of exe
+        include_once paths::MODEL_VALUE . 'value.php';
+        $result = null;
+        if ($this->has_row_id()) {
+            $val = new value($this->owner ?? $this->get_user());
+            $val->load_by_id($this->row_id, $msg);
+            if ($val->is_id_set()) {
+                $result = $val;
+            }
+        }
+        if ($result === null) {
+            $msg->add(msg_id::JOB_VALUE_MISSING, [msg_id::VAR_ID => (string)$this->row_id]);
+        }
+        return $result;
+    }
+
+    /**
+     * @return bool true if the job names the row of its object e.g. the int or text group id of a value
+     */
+    function has_row_id(): bool
+    {
+        return ($this->row_id !== null and $this->row_id !== '' and $this->row_id !== 0);
+    }
+
+    /**
      * execute this job by dispatching it to the handler of its job type
      * @return user_message the result of the execution so the caller (job_runner) can mark the job done or failed
      */
     function exe(): user_message
     {
-        $msg = new user_message(); // one message per job, because a job is its own request (bin/job_runner.php)
+        // one message per job, because a job is its own request (bin/job_runner.php) of the user who has requested it
+        $msg = new user_message($this->owner ?? $this->get_user());
 
         $this->start_time = new DateTime();
         $this->save($msg);
@@ -889,9 +931,9 @@ class job extends db_object_seq_id_user
             }
             $lst->add_field(
                 job_db::FLD_ROW,
-                $this->row_id,
-                sql_field_type::INT,
-                $obj->row_id
+                $this->row_id === null ? null : (string)$this->row_id,
+                sql_field_type::TEXT,
+                $obj->row_id === null ? null : (string)$obj->row_id
             );
         }
         if ($obj->get_source_id() !== $this->get_source_id()) {
@@ -963,7 +1005,7 @@ class job extends db_object_seq_id_user
                 msg_id::VAR_NAME => $this->dsp_id()
             ]);
         } elseif ($this->type_code_id() != job_types::BASE_IMPORT) {
-            if ($this->row_id <= 0) {
+            if (!$this->has_row_id()) {
                 $msg->add_err(msg_id::JOB_ROW_MISSING, [
                     msg_id::VAR_NAME => $this->dsp_id()
                 ]);
@@ -984,7 +1026,7 @@ class job extends db_object_seq_id_user
     {
         $result = $this->type_code_id();
 
-        if ($this->row_id > 0) {
+        if ($this->has_row_id()) {
             $result .= ' for id ' . $this->row_id;
         }
         if (isset($this->frm)) {

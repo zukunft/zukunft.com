@@ -47,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_FORMULA . 'figure.php';
 include_once paths::MODEL_FORMULA . 'figure_list.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_FORMULA . 'formula_type.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
@@ -71,6 +72,7 @@ include_once paths::SHARED . 'library.php';
 use Zukunft\ZukunftCom\main\php\cfg\formula\figure;
 use Zukunft\ZukunftCom\main\php\cfg\formula\figure_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
@@ -100,6 +102,8 @@ class element_group extends list_db_write
     // source group of a recalculated result, because the numbers of a walk row are not all of the row (best_figure);
     // null for the exact selection only; not $limit, which is the page size of a list (list_db_read)
     public ?phrase_list $limit_lst = null;
+    // the candidates of an operand read once per value update job, null to read them for this group alone
+    public ?formula_cache $frm_cac = null;
     public ?user $usr = null;            // the results can differ for each user; this is the user who wants to see the result
 
     public ?string $symbol = null; // the formula reference text for this element group; used to fill in the numbers into the formula
@@ -440,17 +444,38 @@ class element_group extends list_db_write
     {
         $result = null;
         if ($limit_names !== null and $opr_lst !== null and !$opr_lst->is_empty()) {
-            $val_lst = new value_list($this->usr);
-            $val_lst->load_by_phr_lst($opr_lst, $msg);
-            $val_lst->load_phrases($msg);
-            $res_lst = new result_list($this->usr);
-            $res_lst->load_by_phrase_list($opr_lst, $msg);
-            $res_lst->load_phrases($msg);
-            $numbers = [...$val_lst->lst(), ...$res_lst->lst()];
+            $frm_cac = $this->frm_cac;
+            if ($frm_cac === null) {
+                $frm_cac = new formula_cache($this->usr);
+            }
+            $numbers = $frm_cac->operand_numbers($opr_lst, $msg);
             $sel_names = $val_phr_lst->names();
             $allowed_names = [...$limit_names, ...$sel_names];
             $best = self::best_of($numbers, $opr_lst->names(), $allowed_names, $sel_names);
-            $result = $best?->figure();
+            if ($best !== null) {
+                $result = $this->figure_of($best, $frm_cac, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param value|result $num the best candidate of an operand (best_figure)
+     * @param formula_cache $frm_cac the candidates of the value update job and the results that it has calculated
+     * @param user_message $msg to report a problem of the load
+     * @return figure|null the figure of the candidate, read again if the job has calculated it after the candidates
+     *                     have been read, null if the result is not found anymore
+     */
+    private function figure_of(value|result $num, formula_cache $frm_cac, user_message $msg): ?figure
+    {
+        $result = null;
+        if ($frm_cac->is_calculated($num)) {
+            $res = new result($this->usr);
+            if ($res->load_by_grp($num->grp(), $msg)) {
+                $result = $res->figure();
+            }
+        } else {
+            $result = $num->figure();
         }
         return $result;
     }

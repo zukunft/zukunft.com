@@ -34,6 +34,29 @@ A recalculation without a number keeps the stored result and reports it, but the
 is that a failed calculation overwrites the stored result with nothing: `numeric_value` is `NOT NULL`, so this needs
 the delete of the derived result row with its guards (`docs/llm/delete.md`).
 
+The save of a value does not request the job yet: `value_base::save_field_trigger_update` has no caller, so a job of
+`bin/job_runner.php` is only added by a test (`job_write_tests::run_value_chain`, section 48).
+
+The results of a user (section 48) are read by `result_list` and `result::load_by_grp`, but not yet by
+`result::load_by_id` and the api of one result; `formula::calc` of a result with several figures splits off a
+standard result that still gets the number of the user ("get the standard value").
+
+The mysql setup indexes the text field `jobs.row_id` without a key length, as it does `ip_ranges.ip_range_key`,
+which mysql refuses for a `text` field.
+
+The value update job reads the formulas, their results, terms and result phrases and the candidates of an operand
+once per job (`formula_cache`), but still per result of the chain: the "is follower of" triples of its row
+(`result::follower_rows`, `element_group::prior_names`), each phrase of a prior operand by its name
+(`element_group::prior_phrases`), the exact value and result of an operand before its best candidate
+(`element_group::add_figure`, also if the job has found no exact number for the same group before), the row of the
+result (`result::calc_row`) and the numbers of a list operand (`formula::fill_list_element_group`) (section 48).
+
+The value update job saves a result again only if it differs by one unit of the fifth decimal or more
+(`result::differs_from_stored`), so a smaller real change of a small number, e.g. a probability from 0.000003 to
+0.000004, is not saved; that needs the number of decimals of each stored number. The job calculates the standard
+results only for a change of the owner (`value_base::update_depending`), so the job of a `value::save_as_default`
+of an admin who is not the owner would leave the standard results; no such job is requested yet.
+
 ### result update
 
 ... suggest a recalc job similar to the value update job

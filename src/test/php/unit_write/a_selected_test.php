@@ -361,7 +361,8 @@ class a_selected_test extends all_unit_tests
         //new sql_tests()->run($this);
         //new sys_log_tests()->run($this);
         //new change_log_tests()->run($this);
-        //new job_tests()->run($this);
+        // the row_id of a job as text
+        new job_tests()->run($this);
         //new pod_tests()->run($this);
         //new user_tests()->run($this);
         //new user_list_tests()->run($this);
@@ -397,10 +398,12 @@ class a_selected_test extends all_unit_tests
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);
-        //new result_tests()->run($this);
+        // the row of a user result with its number
+        new result_tests()->run($this);
         // the order of the chain of a value update job
         new result_list_tests()->run($this);
-        //new figure_tests()->run($this);
+        // a figure of a user value is not standard
+        new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
         //new view_tests()->run($this);
         //new view_list_tests()->run($this);
@@ -832,6 +835,8 @@ class a_selected_test extends all_unit_tests
             //new result_write_tests()->run_list($this);
             //new job_write_tests()->run($this);
             //new job_write_tests()->run_list($this);
+            // the value update job of a user value as the job runner executes it, with the user results
+            new job_write_tests()->run_value_chain($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);

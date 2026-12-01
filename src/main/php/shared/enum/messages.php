@@ -3115,6 +3115,8 @@ enum messages: string
     case JOB_ALREADY_CLOSED = 'job_already_closed';
     case JOB_ACTION_UNKNOWN = 'job_action_unknown';
     case JOB_LIST_ALL_ONLY_ADMIN = 'job_list_all_only_admin';
+    // the value of a value update job e.g. deleted after the request (job::value_of_row)
+    case JOB_VALUE_MISSING = 'job_value_missing';
     case SYS_LOG_LIST_ONLY_ADMIN = 'sys_log_list_only_admin';
     case SYSTEM_TIME_LIST_ONLY_ADMIN = 'system_time_list_only_admin';
     case USER_LOG_SUM_LIST_ONLY_ADMIN = 'user_log_sum_list_only_admin';

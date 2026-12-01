@@ -4,21 +4,12 @@
 
 ### portfolio split page compared with its sample
 
-#### Questions to the developer
-
-Task 1 (findings in sections 45 and 46 of `docs/llm/log/2026-11-25_csv_child_shares.md`):
-1. the job of `bin/job_runner.php` never sets `job::$obj`, so `exe_val_upd` does nothing there, and the value
-   cannot be loaded from `jobs.row_id`, because a `bigint` cannot hold the text key of a value: a new field e.g.
-   `jobs.group_id text` (setup sql and `db_upgrade_0_0_4`), or another way? -> convert the row_id to string so that it can also contain a group id. The sql needs to be changes but no upgrade because 0.0.3 is still not live
-2. the write test changes the stock price of LISP, which the read tests of the seed also read: a portfolio of its
-   own for the test (e.g. two holdings and one child in a test import file), or a change by `$t->usr2` only, whose
-   user value and user results the cleanup removes? -> use user values
-
 #### can be deleted after next full test.php
 
 - the paragraph "The sample: `addChild()` …", if the run shows the case reports
   `portfolio_split_calculator_diff_add_child.md` and `_diff_remove_child.md` at 0 differences (the others are at 0
   since the run of 2026-11-30 10:07)
+- task 1, if `job_write_tests::run_value_chain` and the unit tests of the job, the result and the figure pass
 
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
@@ -39,17 +30,14 @@ exception confirmed by the developer (section 44 of `docs/llm/log/2026-11-25_csv
 
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-#### 1. the calculation job of a walk result (step 9, part 1)
+#### 1. the calculation job of a walk result (step 9, part 1) (done, sections 46 and 48)
 
-Decisions of the developer (2026-11-30), done in section 46 of `docs/llm/log/2026-11-25_csv_child_shares.md`: the
-results whose source group has all phrases of a changed value or result, repeated for every changed result, also in
-the follower rows of a formula with `prior`; `result::update` saves only its own number; one job per chain (the split
-of the jobs by config.yaml is in `pending_prio_2.md`).
-
-Still open (questions 1 and 2 above):
-- the value of the job in `bin/job_runner.php`
-- a write test that runs a value update job for the stock price of LISP and finds the updated deviations of LISP and
-  LISN
+Decisions of the developer (2026-11-30), done in sections 46 and 48 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`: the results whose source group has all phrases of a changed value or
+result, repeated for every changed result, also in the follower rows of a formula with `prior`; `result::update` saves
+only its own number; one job per chain (the split of the jobs by config.yaml is in `pending_prio_2.md`);
+`jobs.row_id` as text; the results of a user value as rows of the user; the standard results only for a change of
+the standard value, and every result only for a real difference (section 48).
 
 #### 2. the number fields of the holdings (step 5 (6), step 9 part 5)
 

@@ -53,6 +53,8 @@ include_once paths::MODEL_GROUP . 'group_list.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 // after data_object, which formula_list includes too, so that the include does not start a new chain of includes
 include_once paths::MODEL_FORMULA . 'formula_list.php';
+// after formula_list, which it includes, for the same reason
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
@@ -86,6 +88,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_map;
@@ -187,25 +190,21 @@ class result_list extends sandbox_value_list
      * @param phrase_list $phr_lst the phrases of the changed value or result, with their words and triples loaded
      * @param bool $prior true for the results of the follower row, whose formula reads a phrase in the row before,
      *                    false for those that read it in their own row (formula::operand_names)
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
      * @param user_message $msg to report a problem of the load
      * @return bool true if at least one result has been added
      */
-    function load_depending(phrase_list $phr_lst, bool $prior, user_message $msg): bool
+    function load_depending(phrase_list $phr_lst, bool $prior, formula_cache $frm_cac, user_message $msg): bool
     {
         $added = false;
         // with a negative id for a triple, as group_id::get_array decodes the source group
         $phr_ids = $phr_lst->id_lst();
-        foreach ($this->formulas_using($phr_lst, $prior, $msg) as $frm) {
-            $frm_res_lst = new result_list($this->get_user());
-            $frm_res_lst->load_by_frm($frm, $msg);
-            foreach ($frm_res_lst->lst() as $res) {
+        foreach ($frm_cac->formulas_using($phr_lst, $prior, $msg) as $frm) {
+            foreach ($frm_cac->results_of_formula($frm, $msg) as $res) {
                 if ($res->has_source_phrases($phr_ids) and $this->add($res)) {
                     $added = true;
                 }
             }
-        }
-        if ($added) {
-            $this->load_phrases($msg);
         }
         return $added;
     }
@@ -217,12 +216,13 @@ class result_list extends sandbox_value_list
      * "is follower of" chain have no order, so they are reported and left out (job::exe_val_upd)
      *
      * @param value_base|result $num the changed value or result
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
      * @param user_message $msg to report a loop and a problem of the load
      * @return void
      */
-    function load_chain(value_base|result $num, user_message $msg): void
+    function load_chain(value_base|result $num, formula_cache $frm_cac, user_message $msg): void
     {
-        [$by_key, $uses] = $this->dependency_graph($num, $msg);
+        [$by_key, $uses] = $this->dependency_graph($num, $frm_cac, $msg);
         $order = self::dependency_order($uses);
         $lst = [];
         foreach ($order as $key) {
@@ -782,45 +782,19 @@ class result_list extends sandbox_value_list
     }
 
     /**
-     * @param phrase_list $phr_lst the phrases of a changed value or result (load_depending)
-     * @param bool $prior true for the formulas that read one of the phrases in the row before, false in the own row
-     * @param user_message $msg to report a problem of the load
-     * @return array the formulas that read one of the phrases by their id, each once
-     */
-    private function formulas_using(phrase_list $phr_lst, bool $prior, user_message $msg): array
-    {
-        $named = [];
-        foreach ($phr_lst->lst() as $phr) {
-            $frm_lst = new formula_list($this->get_user());
-            $frm_lst->load_by_phrase_ref($phr, $msg);
-            foreach ($frm_lst->lst() as $frm) {
-                $named[$frm->id()] = $frm;
-            }
-        }
-        $phr_names = $phr_lst->names();
-        $result = [];
-        foreach ($named as $id => $frm) {
-            $reads = array_intersect($frm->operand_names($prior, $msg), $phr_names);
-            if ($reads != []) {
-                $result[$id] = $frm;
-            }
-        }
-        return $result;
-    }
-
-    /**
      * the results that depend on the number directly or by other results, each read once
      *
      * @param value_base|result $num the changed value or result (load_chain)
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
      * @param user_message $msg to report a problem of the load
      * @return array the results by their key and per result key the keys of the results of the chain that it uses as
      *               the keys of a set (dependency_order)
      */
-    private function dependency_graph(value_base|result $num, user_message $msg): array
+    private function dependency_graph(value_base|result $num, formula_cache $frm_cac, user_message $msg): array
     {
         $by_key = [];
         $uses = [];
-        $queue = $num->res_lst_depending($msg)->lst();
+        $queue = $num->res_lst_depending($frm_cac, $msg)->lst();
         foreach ($queue as $res) {
             $by_key[(string)$res->id()] = $res;
             $uses[(string)$res->id()] = [];
@@ -828,7 +802,7 @@ class result_list extends sandbox_value_list
         while ($queue != []) {
             $res = array_shift($queue);
             $key = (string)$res->id();
-            foreach ($res->res_lst_depending($msg)->lst() as $dep) {
+            foreach ($res->res_lst_depending($frm_cac, $msg)->lst() as $dep) {
                 $dep_key = (string)$dep->id();
                 if (!array_key_exists($dep_key, $by_key)) {
                     $by_key[$dep_key] = $dep;

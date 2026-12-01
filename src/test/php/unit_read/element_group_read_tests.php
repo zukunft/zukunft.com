@@ -40,6 +40,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_ELEMENT . 'element_group.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
@@ -54,6 +55,7 @@ include_once test_paths::CREATE . 'test_db_load.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\element\element_group;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
@@ -263,6 +265,8 @@ class element_group_read_tests
         // a value update recalculates the results whose source group has all phrases of the changed number, and for
         // a formula that reads the row before also those of the follower row (LISN is follower of LISP)
         $t->subheader($ts . 'results depending on a number');
+        // the formulas and their results of the chain are read once, as in the value update job
+        $dep_cac = new formula_cache($t->usr1);
 
         $test_name = 'the walk deviation reads the cumulative deviation of the row before';
         $prior_names = $frm->operand_names(true, $msg);
@@ -278,7 +282,7 @@ class element_group_read_tests
         $test_name = 'the stock price of LISP is used by the holding value of LISP';
         $price = new value($t->usr1);
         $price->load_by_grp($t_db->load_phrase_group([word_names::LISP, triple_names::STOCK_PRICE, words::CHF]), $msg);
-        $price_deps = $this->depending_names($price->res_lst_depending($msg));
+        $price_deps = $this->depending_names($price->res_lst_depending($dep_cac, $msg));
         $lisp_holding = $this->names_key([word_names::LISP, triple_names::HOLDING_VALUE, words::CHF]);
         $t->assert_contains($test_name, $price_deps, [$lisp_holding]);
         $msg->reset();
@@ -290,7 +294,7 @@ class element_group_read_tests
         $lisp_dev_names = [word_names::LISP, triple_names::CUMULATIVE_DEVIATION, triple_names::FIRST_CHILD_PORTFOLIO, words::CHF];
         $lisp_dev = $this->stored_result($t_db, $lisp_dev_names, $frm, $msg);
         $test_name = 'the deviation of LISP is read by the deviation of the follower row LISN';
-        $dev_deps = $this->depending_names($lisp_dev->res_lst_depending($msg));
+        $dev_deps = $this->depending_names($lisp_dev->res_lst_depending($dep_cac, $msg));
         $lisn_dev = $this->names_key([word_names::LISN, triple_names::CUMULATIVE_DEVIATION, triple_names::FIRST_CHILD_PORTFOLIO, words::CHF]);
         $t->assert_contains($test_name, $dev_deps, [$lisn_dev]);
         $msg->reset();
@@ -311,7 +315,7 @@ class element_group_read_tests
         $hold_frm = $t_db->load_formula(formula_names::STOCK_HOLDING_VALUE);
         $lisp_hold = $this->stored_result($t_db, [word_names::LISP, triple_names::HOLDING_VALUE, words::CHF], $hold_frm, $msg);
         $test_name = 'the holding value of LISP is used by the unit value of LISP';
-        $hold_deps = $this->depending_names($lisp_hold->res_lst_depending($msg));
+        $hold_deps = $this->depending_names($lisp_hold->res_lst_depending($dep_cac, $msg));
         $lisp_unit = $this->names_key([word_names::LISP, triple_names::UNIT_VALUE, words::CHF]);
         $t->assert_contains($test_name, $hold_deps, [$lisp_unit]);
         $msg->reset();
@@ -322,7 +326,7 @@ class element_group_read_tests
         // the value update job calculates each result of the chain once, after the results that it uses
         $test_name = 'the chain of the stock price of LISP has each result after the results that it uses';
         $chain = new result_list($t->usr1);
-        $chain->load_chain($price, $msg);
+        $chain->load_chain($price, $dep_cac, $msg);
         $chain_names = $this->depending_names($chain);
         $lisp_dev_key = $this->names_key($lisp_dev_names);
         $wanted = [$lisp_holding, $lisp_unit, $lisp_dev_key, $lisn_dev];
@@ -334,6 +338,67 @@ class element_group_read_tests
         $unique_count = count(array_unique($chain_names));
         $chain_count = count($chain_names);
         $t->assert($test_name, $chain_count, $unique_count);
+
+        // the job reads what it does not change once (formula_cache)
+        $t->subheader($ts . 'cache of a job');
+        $frm_cac = new formula_cache($t->usr1);
+        $test_name = 'the walk deviation reads the deviation of the row before';
+        $using = $frm_cac->formulas_using($t_db->load_phrase_list($lisp_dev_names), true, $msg);
+        $using_ids = array_keys($using);
+        $t->assert_contains($test_name, $using_ids, [$frm->id()]);
+        $msg->reset();
+        // negative: the holding value reads no deviation
+        $test_name = '... but not the holding value';
+        $t->assert_contains_not($test_name, $using_ids, [$hold_frm->id()]);
+        $test_name = 'the results of the walk deviation are those of the formula';
+        $frm_res_names = $this->number_names($frm_cac->results_of_formula($frm, $msg));
+        $t->assert_contains($test_name, $frm_res_names, [$lisp_dev_key]);
+        $msg->reset();
+        // negative: the holding value has its own formula
+        $test_name = '... and not the holding value of LISP';
+        $t->assert_contains_not($test_name, $frm_res_names, [$lisp_holding]);
+        $test_name = 'the formula of a result is loaded once for all results of the job';
+        $frm_once = $frm_cac->formula($frm->id(), $msg);
+        $frm_again = $frm_cac->formula($frm->id(), $msg);
+        $is_same_frm = ($frm_once === $frm_again);
+        $t->assert_true($test_name, $is_same_frm);
+        $msg->reset();
+        $test_name = '... with its expression';
+        $t->assert($test_name, $frm_once->ref_text, $frm->ref_text);
+        $test_name = 'the result phrase of the walk deviation is the cumulative deviation';
+        $res_phr_names = $frm_cac->result_phrases($frm, $msg)->names();
+        $t->assert($test_name, $res_phr_names, [triple_names::CUMULATIVE_DEVIATION]);
+        $msg->reset();
+        $test_name = 'the terms of the walk deviation are its operands';
+        $calc_trm_names = $frm_cac->calc_data($frm, $msg)->term_list()->names();
+        $t->assert_contains($test_name, $calc_trm_names, [triple_names::SPLIT_COUNT, triple_names::UNIT_VALUE]);
+        $msg->reset();
+        // negative: the row comes from the result and not from the formula
+        $test_name = '... without a phrase of a row';
+        $t->assert_contains_not($test_name, $calc_trm_names, [word_names::LISP]);
+        $test_name = 'the candidates of the operand "unit value" have the unit value of LISP';
+        $unit_opr_lst = $t_db->load_phrase_list([triple_names::UNIT_VALUE]);
+        $unit_names = $this->number_names($frm_cac->operand_numbers($unit_opr_lst, $msg));
+        $t->assert_contains($test_name, $unit_names, [$lisp_unit]);
+        $msg->reset();
+        // negative: a candidate has all phrases of the operand
+        $test_name = '... but not the holding value of LISP';
+        $t->assert_contains_not($test_name, $unit_names, [$lisp_holding]);
+        $test_name = 'a result that the job has calculated again is read again';
+        $frm_cac->set_calculated($lisp_dev);
+        $t->assert_true($test_name, $frm_cac->is_calculated($lisp_dev));
+        // negative: a result of the chain that is not yet calculated keeps its candidate number
+        $test_name = '... but not a result that the job has not yet calculated';
+        $t->assert_false($test_name, $frm_cac->is_calculated($lisp_hold));
+        $test_name = 'the walk deviation calculated with the cache of a job is the stored result';
+        $cac_numbers = $this->calculated($frm, $dev_row, $dev_limit, $msg, $frm_cac);
+        $t->assert($test_name, $cac_numbers, [self::WALK_DEVIATION_LISN]);
+        $msg->reset();
+        // negative: the cache does not widen the selection
+        $test_name = '... but without the stored context it has no number also with the cache';
+        $cac_exact = $this->calculated($frm, $dev_row, null, $msg, $frm_cac);
+        $t->assert($test_name, $cac_exact, []);
+        $msg->reset();
     }
 
     /**
@@ -342,9 +407,18 @@ class element_group_read_tests
      */
     private function depending_names(result_list $res_lst): array
     {
+        return $this->number_names($res_lst->lst());
+    }
+
+    /**
+     * @param array $numbers values and results e.g. the candidates of an operand (formula_cache::operand_numbers)
+     * @return array per number the key of its phrase names (names_key)
+     */
+    private function number_names(array $numbers): array
+    {
         $result = [];
-        foreach ($res_lst->lst() as $res) {
-            $result[] = $this->names_key($res->phr_lst()->names());
+        foreach ($numbers as $num) {
+            $result[] = $this->names_key($num->phr_names());
         }
         return $result;
     }
@@ -383,13 +457,14 @@ class element_group_read_tests
      * @param phrase_list $row the context of the calculation
      * @param phrase_list|null $limit the phrases that the number of an operand may also have, null for the exact selection
      * @param user_message $msg to report a problem of the calculation
+     * @param formula_cache|null $frm_cac the cache of a value update job, null to calculate without
      * @return array the numbers of the results that have all their numbers, rounded to the decimals of the import check
      */
-    private function calculated(formula $frm, phrase_list $row, ?phrase_list $limit, user_message $msg): array
+    private function calculated(formula $frm, phrase_list $row, ?phrase_list $limit, user_message $msg, ?formula_cache $frm_cac = null): array
     {
         $res_add_phr_lst = null;
         $has_result_phrases = false;
-        $res_lst = $frm->build_result_list($row, $msg, $res_add_phr_lst, $has_result_phrases, $limit);
+        $res_lst = $frm->build_result_list($row, $msg, $res_add_phr_lst, $has_result_phrases, $limit, $frm_cac);
         $result = [];
         foreach ($res_lst->lst() as $res) {
             if (!$res->val_missing and $res->number() !== null) {

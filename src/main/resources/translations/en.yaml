@@ -170,6 +170,7 @@ messages:
   job_already_closed: "the job is already completed, so it cannot be changed anymore"
   job_action_unknown: "the requested job change is not known"
   job_list_all_only_admin: "only an admin can see the jobs of all users"
+  job_value_missing: "the results of the value z$VarObjId$z have not been updated, because the value has not been found, e.g. because it has been deleted after the request of the job"
   sys_log_list_only_admin: "only an admin can see the system log"
   system_time_list_only_admin: "only an admin can see the slow requests"
   user_log_sum_list_only_admin: "only an admin can see the server time of the users"

@@ -2838,3 +2838,287 @@ Decision of the developer (2026-11-30), asked before the change: "Triples everyw
 | the use case snapshots of ahv vat and the ABB share | — | unchanged if the import has mapped the words to the triples before | the phrases of the values are the same names |
 
 ### Unexpected changes
+
+## 48. the value update job in the job runner and the results of a user
+
+### Request
+
+"see /docs/llm/coding.md and finish task 1 in pending.md"
+
+Decisions of the developer (2026-11-30):
+- `jobs.row_id` becomes a text field, so that it can also hold a group id; the setup sql changes, without an upgrade
+  script, because 0.0.3 is not live
+- the write test changes the stock price of LISP as a user value; asked again, because a result has no row of a user
+  yet: "save is only allowed if a user is logged in so it should be possible to use the logged in user", i.e. build
+  the results of the user
+
+#### Follow-up request of 2026-11-30
+
+"it is a must that a pure test/test.php without previous test/rest_db.php produces consistant and error free results.
+Would it help, if standard result is only written when the difference is real ?" and, after the answer that both a
+tolerance and a scope rule are needed, "see /docs/llm/coding.md and implement both":
+- scope: a value update job calculates the standard results again only if the change has been saved in the
+  standard row of the value; the job of a user value writes only the rows of its user and removes those that the
+  standard numbers give again
+- tolerance: a result is saved again only if the calculated number differs from the stored one by more than the
+  decimals of a stored number or the noise of a float
+- the changes are rows of "Unexpected changes"
+
+#### Follow-up request of 2026-12-01
+
+"see /docs/llm/coding.md and try to make '... the job of the stock price of LISP of the user runs without a message
+section db_read: 220.4464 sec, not_specified: 126.8378 sec, db_map: 53.8325 sec, sql_create: 9.0717 sec, db_write:
+1.6655 sec ... took 413.0816 seconds' faster because it takes too long. take into account the previous delayed job
+that also should be made faster." (the second job is the one of the standard price)
+- a cache per job (`formula_cache`) for what the job does not change: the formulas that read a phrase, their operand
+  names, their stored results, their terms and result phrases and the candidates of an operand; a candidate that
+  the job has calculated again is read again, so that no number is stale
+- the changes are rows of "Unexpected changes"
+
+### Findings
+
+- `bin/job_runner.php` loads a job by its row, so `job::$obj` is never set: `exe_val_upd` now loads the value of
+  `row_id` as the owner of the job (`job::value_of_row`), so that a user value is the start of the chain; the text
+  field gives also a prime id as text, which the row mapper turns back into an int, because an int and a text id
+  select another table
+- `result::save` writes only the standard row ("TODO Prio 2 check if user-specific result needs to be added"), so the
+  job of a user value would change the results of all users
+- `figure::is_std` was false for every value and for every result, and the single figure path of the calculation
+  never set `result::is_std`, so no result knew that it uses a number of the user; now a figure is standard if its
+  value or result has no row of its user (`has_usr_cfg`), and a result with such a figure is not standard
+- `result_list::load_by_frm` and `load_by_phrase_list` already read the row of the user (`change_user_id`), but
+  `result::load_by_grp`, which reads the exact operand of a formula (`element_group::add_figure`), read only the
+  standard row; it now applies the row of the user (`load_user_row`, the existing `load_sql_user_changes` with the
+  number as an additional field)
+- `result::save` of a result that is not standard writes the row of the user (insert or update by the existing user
+  sql), and the save of a standard result removes an existing row of the user; `result::update` saves if the number
+  differs or if the row of the user is not needed anymore, so a number that the user values do not change gets no
+  row of the user
+- review: `result::row_mapper_multi` did not map `change_user_id`, so a result of a list never knew its row of the
+  user (a deviation of LISP calculated of user results would have been saved as the standard result, and a second
+  change would have inserted the user row again); it maps it now
+- review: a row of the user is only written next to a standard row, because the lists join the row of the user to
+  the standard row; without one, the result of the user is the first and so the standard result
+- review: the delete of the row of the user is the named builder `result::sql_delete_user_no_log`, covered by the
+  fixture `result_delete_user.sql` and listed in the exceptions of `docs/llm/architecture.md`
+- the walk: LISP is the first row, so its walk target is 3.5 shares for every price and its deviation 0.5 times the
+  price; with 120000 instead of 117000 the deviation of LISP is 60000 and the one of LISN, which keeps its 9 shares,
+  5000; the chain also calculates again all the follower rows down to JPY cash and the second child
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/php/cfg/system/job_db.php`, `zukunft_structure.sql` (postgres and mysql) | `row_id bigint` | `row_id text` | decision 1 |
+| `src/main/php/cfg/system/job.php` | — | `value_of_row`, `has_row_id`, the text row id in the row mapper and the changed fields | the value of the job runner |
+| `messages.php`, `en.yaml`, `de.yaml` | — | `JOB_VALUE_MISSING` | a value deleted after the request |
+| `src/main/php/cfg/formula/figure.php`, `formula.php` (single figure) | `is_std` always false | a figure without a row of the user is standard; a result with a figure of the user is not | the results of a user |
+| `src/main/php/cfg/result/result.php` | — | `save_user_row`, `del_user_row`, `load_user_row`, `all_sandbox_fields` with the number, `update` by `calculated` | decision 2 |
+| `src/test/php/unit_write/job_write_tests.php` (`run_value_chain`), `all_unit_write_tests.php` | — | the job of the user price, the standard results of the other users and the removed user results | the write test of task 1 |
+| `src/test/php/unit/figure_tests.php` | a commented test | a figure of a user value is not standard | `figure::is_std` |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/db/job/job_create*.sql`, `job_update_1055111111551*.sql` | `row_id bigint`, the parameter `bigint` | `text` | the field type |
+| `src/test/resources/db/result/result_prime_p1_by_usr_cfg*.sql` | — | `numeric_value` in the field list | the number of the row of the user |
+| write tests that change a value as `usr2` and calculate | a standard result with the number of `usr2` | a row of `usr2` | the results of a user |
+| the time of the write tests | — | longer: the job runs the whole walk twice | one job per chain |
+
+### Unexpected changes
+
+- `coding_rule_tests::php_include_tests`: "includes missing in Zukunft\ZukunftCom\main\php\cfg\value\value in
+  src/main/php/cfg//system/job.php"
+  - cause: `job::value_of_row` includes `value.php` inside the function, because `value_base.php` includes `job.php`
+    and an include at the top would be circular; `library::php_code_include` reads only the lines that start with
+    `include_once` or `//include_once`, so the indented include does not count for the `use` of `value`
+  - fix: the deactivated `//include_once paths::MODEL_VALUE . 'value.php';` at the top of `job.php` with a comment
+    why, as for the circular includes of `change.php`; the include in the function stays, because it loads the class
+    at runtime
+- `result_tests`: "is SQL name result_delete_user unique" failed
+  - cause: the new `assert_qp` of `result::sql_delete_user_no_log` checks the same prepared statement as
+    `assert_sql_delete($sc, $res, [sql_type::USER])` just above, and `assert_qp` asserts per Postgres statement that
+    its name has not been tested before
+  - fix: the named builder is compared with `sql_delete` of `sql_type::USER` for Postgres and MySQL (name and sql), so
+    the fixture `result_delete_user*.sql` is checked once and the named builder is still covered by it
+- `job_write_tests::run_value_chain`: "user missing while changing of job", the job message `user in "value_update for
+  id 11278620529008 (3) for user 4 (zukunft.com system test partner)" missing`, and the deviations of `usr2` stay at
+  the standard numbers 58500 and 3500 instead of 60000 and 5000
+  - cause: `job::exe` created its message without a user (`new user_message()`), so already the first `save` of the
+    job (the start time) failed the check `db_object_seq_id::user_can_change`; this was there before task 1, but no
+    test had executed a saved job until now, and with the error on the message the results of the user were not
+    written
+  - fix: the message of `job::exe` carries the user who has requested the job (`owner`, otherwise the user of the
+    job), because the job is the request of that user; the other numbers of the test follow from the same cause
+- `job_write_tests::run_value_chain`: the numbers of `usr2` are right now, but both jobs end with the warnings `type
+  for triple "price" "of" "stock" (…) for user 4 … is missing` for every triple of the walk
+  - cause: `triple::is_time` asked `type_code_id($msg)`, which adds the warning `TRIPLE_TYPE_MISSING` for a triple
+    without a type; the calculation asks `is_time` for every phrase (`phrase_list::has_time`, `time_list`), and the
+    triples of the portfolio split have no type, which is the default; before, no test asserted the message of a
+    calculation, so the warnings were never seen
+  - fix: `triple::is_time` is `is_type(phrase_type_shared::TIME)` like `word::is_time`: a triple without a type is no
+    time and no warning; `phrase::is_time($msg)` still passes the message, which neither `word::is_time` nor
+    `triple::is_time` uses
+  - open: each job took about 400 seconds, because the chain calculates the whole walk of the sample; the test runs
+    two jobs, so it adds about 13 minutes to the write tests
+- `test_db_load::csv_leftover_check`: "the write tests have not left the results as they were", three standard rows
+  of formula 262 "walk deviation of a child" (cumulative deviation = prior + split count * unit value - target share
+  * holding value) of the first child portfolio in CHF
+  - the rows, decoded offline from the group ids (`group_id::alpha_num2int`) and `unit/word/list.csv`: SCHP (`dB`)
+    -115 became 115, SIKA (`dC`) 105 became -105, KNIN (`dD`) 105 became -105; the rows before (LISP to SOON) and
+    after (UHR and later) are unchanged, and only `run_value_chain` changes a number of the walk
+  - only the rows of formula 262 are changed, so the split count, the unit value, the target share and the holding
+    value of these rows are the standard numbers; a cumulative deviation changes by 230 or 210 if the prior is read
+    with another number or if one of the other operands of the row is read from another row or user
+  - a standard row is written by `result::update` only if the calculation is standard (`figure::is_std` of every
+    figure) and its number differs, so either a figure of `usr2` is not detected as one of the user (e.g. through
+    `element_group::best_figure`, which reads the value and result lists), or the calculation of these rows with the
+    standard numbers gives another number than the import calculation of the seed; the second would also happen in
+    a job of `usr1` and was not visible before, because no test calculated the whole walk again
+  - not fixed: the cause is not found without a run, and a fix by guessing could hide it
+  - test: `run_value_chain` asserts after each job that `usr1` keeps the standard deviation -115 of SCHP
+    (`word_names::SCHP`, `job_write_tests::SCHP_DEVIATION_STD`), so the next run shows whether the job of the user
+    price (a figure of the user not detected) or the job of the standard price (the standard calculation differs
+    from the seed) writes the standard row
+  - the database keeps the changed rows until the next `test/reset_db.php`
+- the next run: the standard deviation of SCHP is still -115 after the job of the user price, but 115 after the job
+  of the standard price
+  - the numbers: the contributions of the rows (split count * unit value - target share * holding value) in the seed
+    are 0 for SCHP, +220 for SIKA, 0 for KNIN and -180 for UHR; the leftover rows are the prior of the seed with the
+    contributions of `usr2`: -115 + 230 = 115, 115 - 220 = -105, -105 + 0 = -105, and UHR gets -105 + 30 = -75 again,
+    which is why UHR and the rows after it are unchanged and no split count is left behind
+  - cause: `formula::fill_list_element_group`, which fills a list operand e.g. `sum("child portfolio")` of formula
+    273 "walk count of the children", reads the value and result lists with the rows of the user, but never sets
+    `result::is_std` to false, as `fill_results_with_one_figure` does for one figure; so in the job of the user
+    price a sum of the split counts of `usr2` is saved as the standard result, the split counts of a child (formula
+    261, which uses that sum as "child") follow it, and the job of the standard price restores them only after it
+    has calculated SCHP, SIKA and KNIN of formula 262 with the split counts of `usr2` as the standard
+  - fix: `fill_list_element_group` sets `is_std` to false if a number of the list has a row of the user
+    (`has_usr_cfg`); values are mapped with `change_user_id` (`sandbox_multi::row_mapper_sandbox_multi`), results
+    with `result::row_mapper_multi`
+  - open: a result that is calculated in a job before an operand of it may read a row of the user that the same job
+    removes later; with the fix this row is detected, so it gives a row of the user and not a standard row, but it
+    can stay stale; the next run shows it, if the leftover check or the SCHP asserts still fail
+- why the job takes about 450 seconds (db_read 240 s, php 145 s, db_map 60 s)
+  - `result_list::dependency_graph` asks every result of the chain for its depending results
+    (`result::res_lst_depending`), and each answer loads, per formula that uses the phrases, all results of the
+    formula (`load_depending`: `load_by_frm` and then the filter by the source group in php) plus the phrases of the
+    list, again for each follower row; the results of one formula are so read once per result of the chain, i.e.
+    the chain reads about chain size * formulas * results per formula rows
+  - `result::update` of every result loads its phrases, its formula and the expression three times (`calc_row`,
+    `build_result_list`, `to_num_new`), and per operand `element_group::add_figure` tries the value, the result in
+    its own and in the moved tables and the row of the user, then `best_figure` reads the value and the result list
+    of all rows with the operand e.g. every "target share" of the sample and maps their phrases
+    (`load_phrases`, `load_triple_sides`); a prior operand loads the "is follower of" triples and each prior phrase
+    by name; a list operand reads up to `sql_db::ROW_MAX` values and results with their phrases
+  - nothing is cached between the results of one job, although the formulas, the "is follower of" triples, the
+    phrases and the candidate numbers of an operand are the same for all rows of the walk
+  - not changed: a cache per job (the results of a formula read once, the candidates of an operand read once and
+    the formulas, expressions and follower triples kept) would be the largest gain; it is a task of its own
+  - decision of the developer: `run_value_chain` is switched off in `all_unit_write_tests.php` with a TODO Prio 1
+    until the job caches per job, not in `pending.md`; `a_selected_test.php` still runs it on request
+- the run with the fix of `fill_list_element_group` (still with `run_value_chain`, the run took about 3640 seconds):
+  the leftover check reports many more standard rows than before
+  - formula 261 (split count of a child) e.g. SCHP 421 instead of 420, the row `dR` 2449 instead of 2451 and the cash
+    rows e.g. 350000.01 instead of 349999.99; formula 262 (cumulative deviation) from SCHP to the last row `dT` and of
+    the cash rows; formula 259 of the cash rows; so the standard rows now carry the walk of the price of `usr2` from
+    the split count of SCHP on, while LISP, LISN and the rows up to SOON are unchanged
+  - so the fix has moved the problem but not solved it: in the job of the user price the sums of the children are
+    now rows of `usr2` instead of standard rows, and a later write of a standard row with the numbers of `usr2`
+    remains; the rows after the first wrong one follow from it, because they read only standard numbers
+  - checked and correct: the update of a row of the user goes to `user_results*` (`sql_update` with
+    `sql_type::USER`, fixtures `result_*_update_*_user.sql`), `result_list::load_by_frm` and `load_by_phrase_list`
+    join the row of the user and map `change_user_id`, `result::load_by_grp` applies it, a figure is standard only
+    without a row of its user, and a list operand now too
+  - open, as candidates for the first wrong standard write: the chain has no edge from the split counts of the
+    children to their sum and back (`result_list::load_depending` needs all phrases of the used result in the source
+    group of the using result), so the order of `dependency_order` does not guarantee that a result is calculated after its
+    list operands; and the user join of the prime tables matches only the phrase ids and not the formula
+    (`result_list_by_phr_lst_p3.sql`); the next step is a run of `run_value_chain` that asserts the split count of
+    SCHP after each job, to see which job writes it
+  - not fixed in this run: the test is switched off, so `test/test.php` no longer changes the walk;
+    `test/reset_db.php` removes the changed rows
+- the next run failed in the read tests "system read db-> view Calculator" (both pages, with and without javascript):
+  the page shows 3'423'987 where the snapshot has 3'424'013 (formula 266, realised value of a beneficiary, seed
+  3424013 in `result/list.csv`) and "number":8.6818181818182 where the snapshot has 8.681818 (formula 259, walk target
+  of the cash rows `/6T-` and `/6U-`, seed 8.681818); the diff of `library::str_diff_msg` shows the expected text as
+  "-" and the actual as "+"
+  - cause: the read tests run before any database reset (`all_tests::run_all_tests`, to see leftovers), so they read
+    the result rows that `run_value_chain` of the run before has changed; the snapshots are right and stay unchanged,
+    `test/reset_db.php` restores the rows, and with the test switched off the next `test/test.php` no longer changes them
+  - finding on the leftover itself, which revises the candidates of the entry before: `result::update` writes a
+    standard result again whenever the calculated number is not exactly the stored one
+    (`$calc->number() != $this->number()`); the seeds of `result/list.csv` are rounded to six decimals, so a standard
+    row that the job calculates again gets the full number (8.6818181818182 instead of 8.681818) although nothing has
+    changed for it; and the stored targets of SCHP, STMN, ABBN and the CHF cash are just below the tie (point 18 of
+    the description of `portfolio_split_calculator.json`), so a target calculated again from the stored operands can
+    reach the tie, which gives SCHP the split count 421 instead of 420 and the deviation +115 instead of -115 (the
+    unit value of SCHP is 230), and every later row follows; this matches the leftover of SCHP, the rows after it,
+    the cash rows and formula 259, and it needs no number of `usr2` in a standard row: the job of the standard price
+    (job 2), in which every operand is standard again, calculates every standard result of the chain again
+  - not changed, because the test is switched off and the fix is a decision of the developer: the job writes a
+    standard result only if it differs from the stored number by more than the precision of the stored numbers, or
+    a job of a user writes only the rows of its user and removes them when they equal the standard, but never
+    writes a standard row; the second follows the rule that a user change never changes the standard of the others
+- the same kind of failure in the read tests of `element_group_read_tests.php` (subheader "recalculation of a stored
+  result"): "... which reads the rounded count of the child by the exact group of the row", "... also without a
+  limit" and "the best number of an operand is the one with the fewest phrases outside the selection" give 70011.5
+  instead of 69988.5 (`ROUNDED_COUNT_GBP_CASH_CHILD`)
+  - the number is the stored result of formula 260 (walk rounded count of a child) of GBP cash and the first child;
+    its seed in `result/list.csv` is 69988.5, the same as the constant, and GBP cash is one of the cash rows after
+    SCHP whose walk the job of the run before has calculated again (see the entry before), so the read test reads a
+    leftover and not a wrong selection: the best of the candidates fails only because both candidates are the changed
+    stored rows, and the tests of the same section that read the source group, the row and the sum of the children
+    select the right row and pass
+  - not changed: the constant and the code are right; `test/reset_db.php` restores the rows, and the read tests that
+    follow the reset in a run of `test/test.php` without `run_value_chain` read the seed again
+- follow-up request of 2026-11-30 (a pure `test/test.php` must be consistent): the cause of the leftover is also the
+  save of an obsolete row of the user: `result::save` compares with the number loaded for the user, which is the
+  number of the user row, so it writes the standard row with the calculated number before it removes the user row;
+  this is the standard write of job 2
+  - `src/main/php/cfg/value/value_base.php` (`update_depending`): the chain is calculated with `$std_changed` =
+    `can_change()`, because only the change of the owner is saved in the standard row (`sandbox_multi::save_changes`)
+  - `src/main/php/cfg/result/result.php` (`update` with the new parameter `$std_changed`, new `save_calculated`,
+    new `differs_from_stored`, new `UPDATE_DECIMALS` and `UPDATE_SIGNIFICANT_DIGITS`): a calculated standard result
+    without a change of the standard value only removes an obsolete row of the user and never saves the standard
+    row; a result is saved only if it differs from the stored number by one unit of the fifth decimal or more, or
+    by twelve significant digits for a big number, compared by the difference like the import validation, so that
+    a seed cut at the sixth decimal (SCHP 420.499999 for 420.5, 8.681818) is no change
+  - `src/test/php/unit/result_tests.php` (subheader "difference to the stored number"): the cut tie target and the
+    float noise of the biggest stored result (25304725793026) are no difference, a change in the fifth decimal and
+    a missing stored number are
+  - `docs/llm/pending.md` (task 1) and `docs/llm/pending_prio_2.md` (a change below the fifth decimal of a small
+    number, the job of `save_as_default`): the decision and the two gaps
+  - not changed: `run_value_chain` stays switched off (TODO Prio 1, the time of the job); `result::save` still
+    compares the standard row with the number loaded for the user, but `update` no longer calls it for an obsolete
+    user row without a change of the standard value; the rows already changed in the database need one
+    `test/reset_db.php`, because no test restores a changed standard result
+- follow-up request of 2026-12-01 (the job of the user price took 413 seconds: db_read 220 s, php 127 s, db_map 54 s;
+  the job of the standard price runs the same chain): reasoned from the code, because no test script and no
+  database access is allowed for an llm; per result of the chain of about 600 results the graph read, per phrase,
+  the formulas that name it and parsed each of them, then all stored results of each formula that reads the phrase
+  (84 to 126 rows of the walk formulas, with their phrases), again for each follower row; the update loaded the
+  formula, its terms and its result phrases again, and per operand without an exact number all values and results
+  of the operand with their phrases (`element_group::best_figure`)
+  - `src/main/php/cfg/formula/formula_cache.php` (new): one object per job with the formulas by phrase, the one
+    formula object per id, the operand names per formula, the stored results per formula, the terms
+    (`calc_data`) and the result phrases per formula and the candidates per operand; the ids of the results that
+    the job has calculated again (`set_calculated`, `is_calculated`), because only the numbers change during a job
+  - `src/main/php/cfg/result/result_list.php` (`load_depending`, `load_chain`, `dependency_graph` with the cache;
+    `formulas_using` moved to the cache), `result.php` (`res_lst_depending`, `update`, `calculated` with the cache,
+    `load_formula` replaced by `formula_cache::formula`), `value_base.php` (`res_lst_depending`,
+    `update_depending` creates the cache and marks each result after its update)
+  - `src/main/php/cfg/formula/formula.php` (`build_result_list`, `calc_num`, `to_num_new`, `fill_element_group`
+    with an optional cache, null for a calculation outside a job) and `src/main/php/cfg/element/element_group.php`
+    (`frm_cac`, `best_figure` with the candidates of the cache, new `figure_of`): a best candidate that the job has
+    calculated again is read again by its group, so no number is stale; the selection by the phrase names stays
+    the same, because a job adds or removes no stored result
+  - `formula_cache.php` includes `value.php` and `value_list.php` deactivated, like `data_object.php`, because
+    `value_base.php` includes the cache and `value` extends `value_base`
+  - `src/test/php/unit_read/element_group_read_tests.php`: the calls with the cache, a subheader "cache of a job"
+    with each function of the cache and the walk deviation calculated with the cache, the helper `number_names`
+  - `docs/llm/pending_prio_2.md`: what the job still reads per result
+  - expected: the graph reads each formula and its results once instead of once per result; the time of both jobs
+    shows the gain in the next run of `test/test_part.php` (`a_selected_test` runs `element_group_read_tests` and
+    `run_value_chain`); `run_value_chain` stays switched off in `all_unit_write_tests.php` until the time is known

@@ -353,6 +353,9 @@
             sult.php
     \-- update - section for function update not yet defined that it should be calculate this stored result again and sa
             ve only its own number, so that e.g. a check result of the import in /result/result.php
+    \-- differs_from_stored - section for function differs_from_stored not yet defined that it should be calculate this 
+            stored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
     \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be calculate this stor
             ed result again and save only its own number,
              so that e.g. a check result of the import in /result/result.php
@@ -363,6 +366,9 @@
             d save only its own number, so that e.g. a check result of the import in /result/result.php
     \-- save_if_updated - section for function save_if_updated is expected to be save in /result/result.php
     \-- save - section for function save is expected to be save in /result/result.php
+    \-- sql_delete_user_no_log - section for function sql_delete_user_no_log not yet defined that it should be calculate
+             this stored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
     \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be calculate this st
             ored result again and save only its own number,
              so that e.g. a check result of the import in /result/result.php
@@ -1992,6 +1998,16 @@
             a/figure_list.php
     \-- get_first_id - section for function get_first_id is expected to be set and get in /formula/figure_list.php
     \-- ids_txt - section for function ids_txt not yet defined that it should be debug in /formula/figure_list.php
+\-- formula_cache
+    \-- __construct - section for function __construct is expected to be construct and map in /formula/formula_cache.php
+    \-- formulas_using - section for function formulas_using missing in /formula/formula_cache.php
+    \-- results_of_formula - section for function results_of_formula missing in /formula/formula_cache.php
+    \-- formula - section for function formula missing in /formula/formula_cache.php
+    \-- calc_data - section for function calc_data missing in /formula/formula_cache.php
+    \-- result_phrases - section for function result_phrases missing in /formula/formula_cache.php
+    \-- operand_numbers - section for function operand_numbers missing in /formula/formula_cache.php
+    \-- set_calculated - section for function set_calculated is expected to be set and get in /formula/formula_cache.php
+    \-- is_calculated - section for function is_calculated is expected to be info in /formula/formula_cache.php
 \-- formula_link_list
     \-- load_sql - section for function load_sql is expected to be load sql in /formula/formula_link_list.php
     \-- load_sql_by_frm_id - section for function load_sql_by_frm_id is expected to be load sql in /formula/formula_link
@@ -3970,6 +3986,7 @@
     \-- change_by_user - section for function change_by_user not yet defined that it should be modify in /system/job.php
     \-- apply_change - section for function apply_change not yet defined that it should be modify in /system/job.php
     \-- exe_val_upd - section for function exe_val_upd not yet defined that it should be modify in /system/job.php
+    \-- has_row_id - section for function has_row_id not yet defined that it should be modify in /system/job.php
     \-- exe - section for function exe not yet defined that it should be modify in /system/job.php
     \-- del - section for function del is expected to be del in /system/job.php
     \-- order error - order of section set and get has difference at set_type should be before type_id
@@ -4605,6 +4622,7 @@
         \-- sql_type_list - @param array $lst with the initial sql create parameter
         \-- sql_where - 
         \-- export_type_list - @param array $lst with the initial sql create parameter
+        \-- formula_cache - @param user $usr the user of the job, for whom the formulas and the numbers are read
         \-- group_link - 
         \-- import - 
         \-- import_file - 
@@ -4640,6 +4658,26 @@
         \-- element_group - create an array for the api json message
     \-- export_by_phrase_list
         \-- xml - create a xml for export based on a given phrase list
+    \-- formulas_using
+        \-- formula_cache - @param phrase_list $phr_lst the phrases of a changed value or result (result_list::load_depe
+                nding)
+    \-- results_of_formula
+        \-- formula_cache - @param formula $frm a formula that reads a changed phrase (formulas_using)
+    \-- formula
+        \-- formula_cache - @param int $id the id of the formula of a result of the chain
+    \-- calc_data
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::calc_num)
+    \-- result_phrases
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::build_result_
+                list)
+    \-- operand_numbers
+        \-- formula_cache - the candidates of an operand without a number of the exact phrases (element_group::best_figu
+                re)
+    \-- set_calculated
+        \-- formula_cache - @param result $res a result of the chain after its calculation (value_base::update_depending
+                )
+    \-- is_calculated
+        \-- formula_cache - @param value|result $num a candidate of an operand (operand_numbers)
     \-- table_ext_list
         \-- group_id_list - list of the table extension / types where the value or result rows might be found
     \-- row_mapper

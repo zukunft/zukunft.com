@@ -252,6 +252,8 @@ class word_names
     const string LISP = 'LISP';
     // the row of the split walk after LISP, so that its previous row is LISP
     const string LISN = 'LISN';
+    // a later row of the split walk, whose standard deviation the job of a user price must keep
+    const string SCHP = 'SCHP';
     // the word of the sums of all children of a row of the split walk e.g. the split count of all children
     const string CHILD = 'child';
     const string ORIGINAL = 'original';

@@ -63,6 +63,7 @@ include_once paths::MODEL_FORMULA . 'formula_map.php';
 include_once paths::MODEL_ELEMENT . 'element_group.php';
 include_once paths::MODEL_FORMULA . 'figure.php';
 include_once paths::MODEL_FORMULA . 'figure_list.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
@@ -1078,17 +1079,24 @@ class formula extends formula_map
      * @param user_message $msg to report to the user why the formula cannot be calculated
      * @param phrase_list|null $pre_phr_lst list of preloaded / cached terms
      * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the terms and the candidates of an operand read once per value update job,
+     *                                    null to read them for this calculation alone
      * @return result_list all results of the formula for the given phrase list
      */
     function calc_num(
-        phrase_list  $phr_lst,
-        user_message $msg,
-        ?phrase_list $pre_phr_lst = null,
-        ?phrase_list $limit = null
+        phrase_list    $phr_lst,
+        user_message   $msg,
+        ?phrase_list   $pre_phr_lst = null,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): result_list
     {
-        $dto = $this->load_data_for_calc($phr_lst, $msg, $pre_phr_lst);
-        return $this->to_num_new($phr_lst, $msg, $dto, $limit);
+        if ($frm_cac === null) {
+            $dto = $this->load_data_for_calc($phr_lst, $msg, $pre_phr_lst);
+        } else {
+            $dto = $frm_cac->calc_data($this, $msg);
+        }
+        return $this->to_num_new($phr_lst, $msg, $dto, $limit, $frm_cac);
     }
 
     /**
@@ -1100,13 +1108,16 @@ class formula extends formula_map
      * @param user_message $msg to collect the problems and solution for the user to pick
      * @param data_object $dto the cache filled by load_data_for_calc with the terms for the calculation
      * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the candidates of an operand read once per value update job, null to read
+     *                                    them for this calculation alone
      * @return result_list all results of the formula for the given phrase list
      */
     function to_num_new(
-        phrase_list  $phr_lst,
-        user_message $msg,
-        data_object  $dto,
-        ?phrase_list $limit = null
+        phrase_list    $phr_lst,
+        user_message   $msg,
+        data_object    $dto,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): result_list
     {
         log_debug('get numbers for ' . $this->dsp_id() . ' and ' . $phr_lst->dsp_id());
@@ -1139,7 +1150,7 @@ class formula extends formula_map
                 // count of all children of a row by the row and split count, which the row of a result has not
                 $filled = $this->fill_list_element_group($res_lst, $elm_grp, $limit ?? $phr_lst, $res_init, $msg);
             } else {
-                $filled = $this->fill_element_group($res_lst, $elm_grp, $trm_lst, $phr_lst, $res_init, $msg, $limit);
+                $filled = $this->fill_element_group($res_lst, $elm_grp, $trm_lst, $phr_lst, $res_init, $msg, $limit, $frm_cac);
             }
             if (!$filled) {
                 $all_elm_grp_filled = false;
@@ -1221,10 +1232,15 @@ class formula extends formula_map
         }
         $nums = [];
         $updates = [];
+        $has_usr_num = false;
         $wanted = array_map('strval', $phr_lst->ids());
         foreach ($this->list_numbers($val_lst, $opr_res_lst, $knd, $wanted) as $num) {
             $nums[] = $num->number();
             $updates[] = $num->last_update();
+            // e.g. the split count of a child of the user in the sum of all children (fill_results_with_one_figure)
+            if ($num->has_usr_cfg()) {
+                $has_usr_num = true;
+            }
         }
         $is_cut = (count($val_lst->lst()) >= sql_db::ROW_MAX or count($opr_res_lst->lst()) >= sql_db::ROW_MAX);
         if ($is_cut) {
@@ -1239,6 +1255,9 @@ class formula extends formula_map
                 $res_lst->add_obj($res_init);
             }
             foreach ($res_lst->lst() as $res) {
+                if ($has_usr_num) {
+                    $res->is_std = false;
+                }
                 $res->num_text = str_replace($elm_grp->symbol, implode(chars::FUNC_ARG_SEPARATOR, $nums), $res->num_text);
                 foreach ($updates as $update) {
                     if ($res->last_val_update < $update) {
@@ -1353,16 +1372,19 @@ class formula extends formula_map
      * @param phrase_list $phr_lst the calculation context used to select the values e.g. "ABB"
      * @param result $res_init the master result used as a placeholder when the result list is still empty
      * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the candidates of an operand read once per value update job, null to read
+     *                                    them for this element group alone
      * @return bool false if no figure was found for the element group (so a needed value is missing)
      */
     function fill_element_group(
-        result_list   $res_lst,
-        element_group $elm_grp,
-        term_list     $trm_lst,
-        phrase_list   $phr_lst,
-        result        $res_init,
-        user_message  $msg,
-        ?phrase_list  $limit = null
+        result_list    $res_lst,
+        element_group  $elm_grp,
+        term_list      $trm_lst,
+        phrase_list    $phr_lst,
+        result         $res_init,
+        user_message   $msg,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): bool
     {
         $lib = new library();
@@ -1371,6 +1393,7 @@ class formula extends formula_map
         // get the figures for the element group (a figure is a user value or a calculated result)
         $elm_grp->phr_lst = clone $phr_lst;
         $elm_grp->limit_lst = $limit;
+        $elm_grp->frm_cac = $frm_cac;
         $elm_grp->build_symbol();
         $fig_lst = $elm_grp->figures($msg, $trm_lst);
         log_debug('figures ' . $fig_lst->dsp_id() . ' (' . $lib->dsp_count($fig_lst->lst()) . ') for ' . $elm_grp->dsp_id());
@@ -1413,6 +1436,10 @@ class formula extends formula_map
                     $res->val_missing = True;
                 } else {
                     $fig = $fig_lst->lst()[0];
+                    // a user value or user result makes the result user-specific (result::save)
+                    if (!$fig->is_std()) {
+                        $res->is_std = false;
+                    }
                     $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
                     if ($res->last_val_update < $fig->last_update()) {
                         $res->last_val_update = $fig->last_update();
@@ -1735,14 +1762,17 @@ class formula extends formula_map
      * @param phrase_list|null $res_add_phr_lst set to the phrases left of the equation sign added to the result
      * @param bool $has_result_phrases set to true if the formula defines phrases to add to the result
      * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the terms and the candidates of an operand read once per value update job,
+     *                                    null to read them for this calculation alone
      * @return result_list the numeric results to be saved
      */
     function build_result_list(
-        phrase_list  $phr_lst,
-        user_message $msg,
-        ?phrase_list &$res_add_phr_lst,
-        bool         &$has_result_phrases,
-        ?phrase_list $limit = null
+        phrase_list    $phr_lst,
+        user_message   $msg,
+        ?phrase_list   &$res_add_phr_lst,
+        bool           &$has_result_phrases,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): result_list
     {
         $lib = new library();
@@ -1755,7 +1785,11 @@ class formula extends formula_map
         $has_result_phrases = false;
         $res_lst = new result_list($this->get_user());
         if ($exp->is_valid($msg)) {
-            $res_add_phr_lst = $exp->load_result_phrases($msg);
+            if ($frm_cac === null) {
+                $res_add_phr_lst = $exp->load_result_phrases($msg);
+            } else {
+                $res_add_phr_lst = $frm_cac->result_phrases($this, $msg);
+            }
             if (isset($res_add_phr_lst)) {
                 log_debug('use words ' . $res_add_phr_lst->dsp_id() . ' for the result');
                 $has_result_phrases = true;
@@ -1765,7 +1799,7 @@ class formula extends formula_map
             log_debug('->calc got result words of ' . $this->ref_text_r);
 
             // get the list of the numeric results saved in the database
-            $res_lst = $this->calc_num($phr_lst, $msg, null, $limit);
+            $res_lst = $this->calc_num($phr_lst, $msg, null, $limit, $frm_cac);
             if (isset($res_add_phr_lst)) {
                 log_debug($lib->dsp_count($res_lst->lst()) . ' formula results to save');
             }
