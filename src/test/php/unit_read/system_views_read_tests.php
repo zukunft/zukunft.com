@@ -112,10 +112,13 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 class system_views_read_tests
 {
 
-    // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost and the verdict number of the
-    // construction cost and the cost of capital of the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
+    // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost without the reserve and the change
+    // of the average electricity cost in Rp/kWh incl. the reserve, of the construction cost and the cost of capital of
+    // the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
     const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.19)';
     const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.58)';
+    // the break-even construction cost of the inputs in the text of the verdict of the Swiss NPP vote
+    const string NPP_BREAK_EVEN_TEXT = "The break-even construction cost is 7'435 CHF/kW.";
     // the element of use_case_cases.js with the result of a case as json and its two fields
     const string CASE_RESULT_ID = 'caseResult';
     const string CASE_MISSING = 'missing';
@@ -801,6 +804,15 @@ class system_views_read_tests
         $unit_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2%sTWh</span></li></ul></main>';
         $unit_space = $hpd->page_items(sprintf($unit_html, ' '));
         $t->assert_false($test_name, $hpd->page_items(sprintf($unit_html, '')) == $unit_space);
+        // the snapshot puts a number behind an opening bracket on its own line, which the sample writes without space
+        $test_name = 'the compare reads a number after an opening bracket the same with and without white space';
+        $bracket_html = '<main><ul><li>27 %% (%s<span class="num">28 %%</span> in 2024)</li></ul></main>';
+        $no_space_bracket = $hpd->page_items(sprintf($bracket_html, ''));
+        $t->assert($test_name, $hpd->page_items(sprintf($bracket_html, "\n    ")), $no_space_bracket);
+        // negative: the space after a word before the bracket stays
+        $test_name = '... but a missing space before the bracket is a difference';
+        $word_bracket = $hpd->page_items(str_replace(' (', '(', sprintf($bracket_html, '')));
+        $t->assert_false($test_name, $no_space_bracket == $word_bracket);
 
         $test_name = 'the sample ' . $sample_file . ' has items to compare';
         $t->assert_true($test_name, count($sample) > 0);
@@ -1543,6 +1555,16 @@ class system_views_read_tests
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_INPUT_CELL, $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... and a cell of other numbers by calculating the page again';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_OTHER_CELL);
+        // the verdict names a result that the cells calculate again, so it must have its number before and after them
+        $test_name = 'the verdict of the page names the break-even construction cost';
+        $t->assert_text_contains($test_name, $plain_before, self::NPP_BREAK_EVEN_TEXT);
+        $test_name = '... also after the cells have been calculated';
+        $t->assert_text_contains($test_name, $filled, self::NPP_BREAK_EVEN_TEXT);
+        // a placeholder is empty if two numbers fit it equally, which the page reports as a warning
+        $test_name = 'the page of the phrase data walk finds one number per cell and placeholder';
+        $t->assert_false($test_name, $msg->has_msg_id(msg_id::CALCULATOR_CELL_AMBIGUOUS));
+        $test_name = '... and reports no other problem';
+        $t->assert($test_name, $msg->text(), '');
         // negative: without the request the cells are left to a script, because each cell calculates the page again
         $test_name = '... but without the request the cells are empty';
         $t->assert_text_not_contains($test_name, $plain_before, self::NPP_SENSITIVITY_INPUT_CELL);

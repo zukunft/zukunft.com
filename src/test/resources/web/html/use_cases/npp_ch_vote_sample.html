@@ -294,7 +294,7 @@
                 The Swiss electorate decides whether the ban on building new nuclear power plants (NPP), in force since
                 2018, is lifted again. Parliament passed the amendment of the Nuclear Energy Act as the indirect
                 counter-proposal to the "Blackout stoppen" initiative; the referendum against it was filed with about
-                132'000 signatures in October 2026. A yes only allows new plants; the build decision would follow
+                132'000 signatures in October 2026 [11] [12]. A yes only allows new plants; the build decision would follow
                 in the 2030s and a plant would run from about 2050 [1] [2]. Below are the arguments of both sides with
                 their numbers, then a calculator: set your own assumptions with the sliders and see whether a new plant,
                 under these assumptions, lowers or raises the average electricity cost in 2050 - and what that suggests
@@ -423,7 +423,7 @@
                         </b>
                         About <span class="num">23 years</span> from the vote to commercial operation (2050); the
                         existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten
-                        years of debate with nothing built. <span class="ref">[2]</span>
+                        years of debate with nothing built. <span class="ref">[2]</span><span class="ref">[13]</span>
                     </li>
                     <li>
                         <b>
@@ -438,7 +438,7 @@
                             No cheaper electricity bill
                         </b>
                         The models do not show a lower energy part of the tariff with new plants than with renewables;
-                        subsidies paid through the grid surcharge raise the bill.
+                        subsidies paid through the grid surcharge raise the bill. <span class="ref">[14]</span>
                     </li>
                     <li>
                         <b>
@@ -446,7 +446,7 @@
                         </b>
                         A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be
                         covered - the pro study leaves the risk side out; an insurance study prices the risk below
-                        0.0001 Rp/kWh, the opponents call it uninsurable. <span class="ref">[2]</span>
+                        0.0001 Rp/kWh, the opponents call it uninsurable. <span class="ref">[2]</span><span class="ref">[15]</span>
                     </li>
                     <li>
                         <b>
@@ -632,6 +632,9 @@
                             <input type="number" id="n-life" value="60" min="30" max="80" step="5">
                             <span class="unit">a</span>
                         </div>
+                        <span class="hint">
+                                    [2]
+                                </span>
                     </div>
                     <div class="field">
                         <label for="n-opex">
@@ -653,9 +656,9 @@
                             <span class="tag a">assumed 0.6</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-idc" min="0.2" max="0.6" step="0.05">
-                            <input type="number" id="n-idc" value="0.4" min="0.2" max="0.6" step="0.05">
-                            <span class="unit">share</span>
+                            <input type="range" id="r-idc" min="20" max="60" step="5">
+                            <input type="number" id="n-idc" value="40" min="20" max="60" step="5">
+                            <span class="unit">%</span>
                         </div>
                         <span class="hint">
                                     Share of the construction time over which the full capital is on average financed (S-curve); 0.4 reproduces BAK's 2'868 million CHF of interest [2]
@@ -681,9 +684,9 @@
                             <span class="tag m">measured</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-wsn" min="0.4" max="0.7" step="0.01">
-                            <input type="number" id="n-wsn" value="0.55" min="0.4" max="0.7" step="0.01">
-                            <span class="unit">share</span>
+                            <input type="range" id="r-wsn" min="40" max="70" step="1">
+                            <input type="number" id="n-wsn" value="55" min="40" max="70" step="1">
+                            <span class="unit">%</span>
                         </div>
                         <span class="hint">
                                     Revisions fall into summer, so 55 % of the output is winter output (October to March) [2]
@@ -695,9 +698,9 @@
                             <span class="tag a">assumed 0.6</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-wsa" min="0.2" max="0.6" step="0.01">
-                            <input type="number" id="n-wsa" value="0.3" min="0.2" max="0.6" step="0.01">
-                            <span class="unit">share</span>
+                            <input type="range" id="r-wsa" min="20" max="60" step="1">
+                            <input type="number" id="n-wsa" value="30" min="20" max="60" step="1">
+                            <span class="unit">%</span>
                         </div>
                         <span class="hint">
                                     Rooftop PV on the Swiss plateau yields about 30 % in the winter half-year; alpine PV and wind raise the share
@@ -784,7 +787,7 @@
                             <span class="unit">Rp/kWh</span>
                         </div>
                         <span class="hint">
-                                    Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference
+                                    Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference [6]
                                 </span>
                     </div>
                     <div class="field">
@@ -870,7 +873,7 @@
                         </tr>
                         <tr class="key">
                             <td>
-                                Levelised cost of electricity
+                                Cost of the new plant incl. reserve
                                 <span class="sub" id="res-lcoe-sub">
                                                 capital + operation + reserve
                                             </span>
@@ -1204,6 +1207,31 @@
                                         Federal Council reserve plants dispatch 2026
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="https://www.srf.ch/news/schweiz/diskurs-um-akw-neubauten-initiative-blackout-stoppen-ist-vorerst-vom-tisch">
+                                        SRF Blackout initiative 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.20min.ch/story/132-000-unterschriften-schweiz-stimmt-im-februar-ueber-akw-neubauverbot-ab-103645222">
+                                        20 Minuten referendum filed 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.srf.ch/news/schweiz/axpo-studie-zur-energiepolitik-axpo-chef-ein-neues-kernkraftwerk-ist-im-bau-sehr-teuer">
+                                        SRF Axpo energy report 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://energiestiftung.ch/files/energiestiftung/Medienmitteilungen/Beilagen/20260629_Fact-Sheet_ETH-Studie_AKW-Kosten.pdf">
+                                        SES fact sheet ETH study 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf">
+                                        SSES position paper 2025
+                                    </a>
+                                </li>
                             </ol>
                         </div>
                     </div>
@@ -1279,8 +1307,8 @@
                                 "source": 5
                             },
                             "idc": {
-                                "unit": "share",
-                                "default": 0.4,
+                                "unit": "%",
+                                "default": 40,
                                 "quality": "assumed",
                                 "confidence": 0.6
                             },
@@ -1291,14 +1319,14 @@
                                 "source": 5
                             },
                             "wsn": {
-                                "unit": "share",
-                                "default": 0.55,
+                                "unit": "%",
+                                "default": 55,
                                 "quality": "measured",
                                 "source": 5
                             },
                             "wsa": {
-                                "unit": "share",
-                                "default": 0.3,
+                                "unit": "%",
+                                "default": 30,
                                 "quality": "assumed",
                                 "confidence": 0.6
                             },
@@ -1431,17 +1459,19 @@
                             var r = {};
                             var rate = inp.wacc / 100;
                             var cf = inp.cf / 100;
+                            var idc = inp.idc / 100;
+                            var winter_shift = (inp.wsn - inp.wsa) / 100;
                             r.production = inp.cap * cf * 8760 / 1000;
-                            r.idc_factor = 1 + rate * inp.build * inp.idc;
+                            r.idc_factor = 1 + rate * inp.build * idc;
                             r.capex = inp.occ * inp.cap * 1000000 * r.idc_factor / 1000000000;
                             r.annuity = annuity_factor(rate, inp.life);
-                            r.capital_per_mwh = capital_cost_per_mwh(inp.occ, rate, inp.build, inp.idc, cf, inp.life);
+                            r.capital_per_mwh = capital_cost_per_mwh(inp.occ, rate, inp.build, idc, cf, inp.life);
                             r.lcoe = r.capital_per_mwh + inp.opex;
                             // the reserve is not paid to the plant, so the subsidy need keeps the levelised cost
                             r.npp_cost = r.lcoe + inp.res;
                             r.subsidy = r.production * Math.max(0, r.lcoe - inp.mkt);
                             r.alt_cost = inp.alt + inp.sys;
-                            r.shifted = r.production * (inp.wsn - inp.wsa);
+                            r.shifted = r.production * winter_shift;
                             r.trade = r.shifted * inp.pimp - r.shifted * inp.pexp;
                             r.security = r.shifted * inp.sec;
                             r.wimp_with = inp.wimp - r.shifted;
@@ -1455,8 +1485,8 @@
                             r.price_with = r.energy_with + inp.grid;
                             r.bill_without = r.price_without * 4500 / 100;
                             r.bill_with = r.price_with * 4500 / 100;
-                            var lcoe_even = r.alt_cost + (inp.wsn - inp.wsa) * (inp.pimp - inp.pexp + inp.sec);
-                            var capital_per_mwh_per_chf = capital_cost_per_mwh(1, rate, inp.build, inp.idc, cf, inp.life);
+                            var lcoe_even = r.alt_cost + winter_shift * (inp.pimp - inp.pexp + inp.sec);
+                            var capital_per_mwh_per_chf = capital_cost_per_mwh(1, rate, inp.build, idc, cf, inp.life);
                             r.breakeven_occ = (lcoe_even - inp.opex - inp.res) / capital_per_mwh_per_chf;
                             if (r.avg_diff_rp < -inp.thr) {
                                 r.verdict = "yes";

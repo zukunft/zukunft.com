@@ -1,124 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## NPP vote: the review of the numbers by a reader (2026-11-30)
-
-**Prompt:** apply the review of the Swiss NPP vote page to `src/main/resources/messages/use_cases/npp_ch_vote.json`
-and, as an exception allowed by the developer, to the hand made `npp_ch_vote_sample.html` (size M; re-pin, because
-words, triples, a formula, sources and values are added). Log: a new section 3 in
-`docs/llm/log/2026-11-30_npp_ch_vote_cases.md` before the first edit.
-
-**Decisions of the developer (2026-11-30):** check the sources (done, see below), change the sample too, and model
-the reserve of the new plant (option B), not only a hint.
-
-**Status (2026-11-30):** done, waiting for the run (reset_db, re_pin, test_part); see section 3 of
-`docs/llm/log/2026-11-30_npp_ch_vote_cases.md`. Differences to the plan below: the default reserve cost is 12.4
-CHF/MWh (700 MW at 215 CHF/kW/a of the Federal Council dispatch of 12 June 2026, a fourth new source); the reserve
-input follows the security value input and the levelised cost row shows the new plant cost by a cell of the column
-"with new NPP", because no triple of the file may name a triple defined later; the EPR chain gets a reserve cost of 0,
-so the BAK reproduction keeps its numbers. Remove this section after a green run.
-
-### The three sources, read on 2026-11-30
-
-1. BFE, "Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz", Elektrizitätsbilanz (definitiv) 2025,
-   18 June 2026, one table (`https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf`):
-   - calendar year 2025: production 67'522 GWh, of which nuclear 18'379 GWh = **27.2 %**; 2024: 22'983 of
-     81'054 GWh = **28.4 %**
-   - winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh = **36.2 %**; winter 2023/24: 12'966 of
-     36'935 GWh = 35.1 %; net import winter 2024/25 +729 GWh
-   - the review is confirmed: "36 % of Swiss electricity" of the BAK study is the winter share, and "almost half of
-     the winter electricity" is not backed by the statistics
-2. ZHAW, Institut für Umwelt und Natürliche Ressourcen (D. Müller, A. Perot, N. Stalder, J. Rohrer), "«Technologie-
-   offenheit» und Arbeitsplätze: Auswirkungen einer Aufhebung des AKW-Neubauverbots auf die Beschäftigung in der
-   Schweiz", 8 May 2026, commissioned by the Schweizerische Energie-Stiftung (SES), doi 10.21256/zhaw-2583
-   (`https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content`), the
-   key statements on pages 31 and 32, word for word as in the review:
-   - lifting the ban alone puts 5'800 to 9'500 jobs in the Swiss PV and construction sector at risk within 5 years,
-     up to 10'600 within 10 years; with the planning or the construction of a plant 10'000 to 16'000 within 10 years
-   - a new plant creates no comparable employment in Switzerland, because know-how and technology are bought abroad
-   - method (p. 31): the lower bound is the PV sector alone, the upper bound PV plus construction; the PV jobs are
-     jobs that the reference scenario would create and the uncertainty prevents; the construction jobs are existing
-     jobs that the scenarios lose by the end of the building programme (Gebäudeprogramm) in 2030 with a windfall
-     effect of 40 % (Abbildung 13); the jobs of the plant project are subtracted
-3. ElCom, "Update Winterproduktionsfähigkeit - Einschätzung der ElCom zur Stromversorgungssicherheit Schweiz bis
-   2035", Bern, 8 May 2025 (`https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf`):
-   - Tabelle 3 (p. 15) is "Tage Selbstversorgungsdauer" up to 2035 with the **existing** plants (all, without
-     Beznau I/II, without Beznau I/II and Gösgen); it has **no scenario with a new plant**, so the review's "ElCom also
-     expects reserve plants with new NPPs" is not in this table; what it shows: even with all existing plants, a high
-     demand and a reduced renewable expansion need a reserve of about 200 MW in 2030 (p. 15)
-   - recommendation (pp. 4 and 17): reserves of at least 500 MW for 2030 and 700 - 1'400 MW for 2035, as an insurance
-     against an unfavourable development, also with nuclear power in the system
-   - p. 8: the target of 5 TWh winter import equals 1'141 MW over the 4'380 winter hours, "the capacity of one nuclear
-     plant like Gösgen or Leibstadt"
-   - the document has **no cost figure** of a reserve (CHF/kW/a, CHF/MWh or CHF per year)
-
-### Changes of `npp_ch_vote.json`
-
-Every new object goes at the end of its block (words, triples, formulas, sources, values), so that the ids of the
-NPP page stay and only the ids of the files imported later move (portfolio split, AHV vote, ABB, table editor).
-
-1. the argument "Winter supply gap" (`supply gap supports lifting the NPP ban`): "The four existing plants deliver
-   {num:27 %} of the Swiss electricity production 2025 ({num:28 %} in 2024) and {num:36 %} of the winter production
-   2024/25 {source:BFE electricity balance 2025}; the last one (Leibstadt) ... one EPR cuts it to {num:3.2 TWh}.
-   {source:BAK economiesuisse study 2026}"; "almost half of the winter electricity" goes
-2. the source `BFE electricity balance 2025`: the description with the numbers of source 1 above and the url
-3. a new contra argument, built like `cluster risk limits lifting the NPP ban`:
-   - the word `jobs at risk` (name to be checked against the existing phrases) with a description
-   - the triple `jobs at risk limits lifting the NPP ban`: "Lifting the ban alone puts {num:5'800 to 9'500 jobs} in
-     the Swiss PV and construction sector at risk within 5 years and up to {num:10'600} within 10 years; with the
-     planning or the construction of a plant {num:10'000 to 16'000 jobs}. A new plant creates no comparable
-     employment, because know-how and technology are bought abroad (study commissioned by the Swiss Energy
-     Foundation SES). {source:ZHAW jobs study 2026}"
-   - the label triple "Jobs at risk in PV and construction", the triple `new NPP argument jobs at risk` of
-     `new NPP arguments` and its order triple behind `new NPP argument cluster risk`, so it is the last contra argument
-   - the pro argument "Value added and jobs" (BAK, 2'900 jobs) stays as the claim of the other side
-4. the source `ZHAW jobs study 2026`: title, authors, date, commissioning party, doi, pages 31 and 32, the url
-5. option B, the reserve of the new plant, symmetric to the system cost of the renewable alternative:
-   - the word `reserve cost` (description: the cost per MWh of the new plant for the reserve capacity that the grid
-     keeps for the outage of a large single unit and for an unfavourable winter, ElCom)
-   - the formula `new NPP cost formula`: `"new NPP cost" = "levelised cost" + "reserve cost"` with the word
-     `new NPP cost`, like `alternative cost` = `renewable levelised cost` + `system cost`
-   - `cost difference`, `annual cost with new NPP` and `break-even construction cost` use `new NPP cost` resp. subtract
-     `reserve cost` next to `operating cost`; `levelised cost` itself and `subsidy need` stay, because the levelised
-     cost reproduces the BAK base case and the reserve is not paid to the plant
-   - the input `new NPP input reserve cost` behind `new NPP input system cost` with label "Reserve cost of the new
-     plant", hint, slider, tag and order; the order triple of `new NPP input security value` then follows the reserve
-     cost instead of the system cost
-   - the hint: "Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and
-     700 - 1'400 MW for 2035 even with all existing plants; one plant of 1.6 GW is the largest single unit
-     {source:ElCom winter production capacity 2025}"
-   - the values: the default `[new NPP vote 2027, reserve cost, assumed, CHF per MWh]`, its confidence, the field
-     limits and the step, like `system cost` (0 to 80, step 5)
-   - the result row "Levelised cost of electricity": the column "with new plant" shows `new NPP cost` and the sub text
-     "capital + operation + reserve", so that it compares with the alternative cost including its system cost
-   - the verdict texts name "with its reserve" next to "with its system cost"
-   - the calc-validation chain: the BAK base case stays reproduced as long as the default is 0
-6. the source `ElCom winter production capacity 2025` with title, date, the pages 4, 8, 15 and 17 and the url
-7. the sources text `new NPP sources` (section 2 of the log): the three new sources behind the six of the sample, in
-   the order of the sample's new source list
-
-**Open decision before the edit:** the default of the reserve cost. ElCom gives no cost, so either 0 (assumed, the
-verdict and every report stay as they are, the user can set it) or a number from a cost source of the reserve plants
-(e.g. the contracts of Birr, Monthey and Cornaux), which has to be found and read first.
-
-### Changes of the sample `npp_ch_vote_sample.html`
-
-1. the argument "Winter supply gap" (line ~316) with the same text and the source numbers
-2. a new last `<li>` in the contra list (line ~399) "Jobs at risk in PV and construction" with the same text
-3. the source list (line ~1123): the BFE statistics, the ZHAW study and the ElCom update as [7] to [9]
-4. a new field `n-res` "Reserve cost of the new plant" behind `n-sys` (line ~557) with its slider, hint, tag and
-   limits, and its entry in `calc_data.inputs` (line ~1192)
-5. `calculate` (line ~1371): `r.npp_cost = r.lcoe + inp.res`; `r.cost_with`, the break-even (`lcoe_even - inp.opex -
-   inp.res`), the levelised cost row (line ~1449 to 1452) and the verdict texts (line ~1484, 1487) like the data;
-   the sensitivity cells (line ~1519) keep the levelised cost and calculate the average cost with the reserve
-
-### Tests and follow-up
-
-1. `test/reset_db.php` and `test/test_re_pin.php`, because the new objects move the ids of the later files
-2. `test/test_part.php` with `run_npp_ch_vote`, `run_npp_ch_vote_cases`, `run_npp_ch_vote_editor` and
-   `run_npp_sensitivity`; the reports `npp_ch_vote_diff*.md` should not grow, the arguments and the sources of
-   both pages stay the same
-3. the four preset cases: a preset without a reserve cost keeps the field as it is
-
 ## NPP vote: the open findings of the preset cases (2026-11-30)
 
 **Prompt:** fix the two findings of the preset cases that the log `docs/llm/log/2026-11-30_npp_ch_vote_cases.md`
@@ -168,6 +49,14 @@ From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.m
    `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
    sees an empty table without a hint; either calculate the cells in `calculator.js` like `calculator_json.js`
    (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
+
+### calculator editor pdf
+
+create a test that writes the the calculation editor pdf as a test resource so that changes in the pdf are tracked directly bei git
+
+include the full extended scenario html pages for all scenarios to the pdf
+
+include all used number with the source to the pdf
 
 ## Calculator editor
 

@@ -55,6 +55,8 @@ class html_page_diff
     const string SOURCE_NUMBER_SPACE = '/(\[\d+\]) (?=\[\d+\])/u';
     // the white space before a punctuation mark e.g. behind a source number or a number of a sample "3.2 TWh ."
     const string PUNCTUATION_SPACE = '/ (?=[;,.:)])/u';
+    // the white space after an opening bracket e.g. before a number of a snapshot "( 28 % in 2024)"
+    const string BRACKET_SPACE = '/(?<=\() /u';
     const string CLASS_FIELD = 'field';
     const string CLASS_BUTTON = 'btn';
     const string CLASS_CHECK = 'check';
@@ -363,13 +365,15 @@ class html_page_diff
     /**
      * @param DOMNode $node any node of the page
      * @return string the text of the node as the reader sees it, with single spaces and without a space between two
-     *                source numbers or before a punctuation mark e.g. "[1][3];" or "3.2 TWh.", because the snapshot
-     *                puts each number on its own line (library::format_html) and a sample may write a space there
+     *                source numbers, before a punctuation mark or after an opening bracket e.g. "[1][3];", "3.2 TWh."
+     *                or "(28 %", because the snapshot puts each number on its own line (library::format_html) and a
+     *                sample may write a space there
      */
     private function text(DOMNode $node): string
     {
         $txt = trim(preg_replace('/\s+/u', ' ', $node->textContent));
         $txt = preg_replace(self::SOURCE_NUMBER_SPACE, '$1', $txt);
+        $txt = preg_replace(self::BRACKET_SPACE, '', $txt);
         return preg_replace(self::PUNCTUATION_SPACE, '', $txt);
     }
 

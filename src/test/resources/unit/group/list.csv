@@ -165,13 +165,13 @@ group_id,user_id,group_name,description
 1a-1Q-1b+3M+4N+,1,,"the share by which the Delphi method reduces the decisions taken on biased information; the word decisions keeps this value out of the probability range of the ranking cells, which name the Delphi method and biased information as well"
 1a+2d+3k+4N+,1,,"the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
 1a+2d+3p+3r+3t+,1,,"the world GDP of solution_prio.json in billion EUR (see the value in trillion EUR above), the divisor of the annual damage share from the reasons of global warming, which are stated in billion EUR too"
-1a+2Y+3t+6f+9n+9u+e.+,1,,the profit of the AHV over the two years 2024 and 2025 the VPOD names
-1a+2Y+4N+6f+e.+eJ+eQ+,1,,the AHV expenditure of 2035 at prices of 2025
-1a+2Y+6f+9u+e.+eQ+,1,,about 53 billion CHF: the income of gut 55 billion minus the pay-as-you-go surplus of 1.8 billion
-1a+4D+6f+9u+e.+,1,,"the income of the AHV in 2025, gut 55 Milliarden Franken"
+1a+2Y+3t+6f+9n+9u+e2+,1,,the profit of the AHV over the two years 2024 and 2025 the VPOD names
+1a+2Y+4N+6f+e2+eN+eU+,1,,the AHV expenditure of 2035 at prices of 2025
+1a+2Y+6f+9u+e2+eU+,1,,about 53 billion CHF: the income of gut 55 billion minus the pay-as-you-go surplus of 1.8 billion
+1a+4D+6f+9u+e2+,1,,"the income of the AHV in 2025, gut 55 Milliarden Franken"
 1a+6R+8s+H4+Z1+,1,,the 13 to 14 billion USD of debt the CFO sees if the leverage rises toward 2 times EBITA; the middle of the range
 1b-1O-1b+4N+JS+,1,,"the share of the demand lost by the wealth concentration that the basic income restores; no source states it, so the share is an own assumption with low confidence"
-1b+2Y+2w+Fk+e.+,1,,"nine of ten people get more out of the AHV than they pay in, according to Samira Marti"
+1b+2Y+2w+Fk+e2+,1,,"nine of ten people get more out of the AHV than they pay in, according to Samira Marti"
 1b+39+3q+3r+4N+,1,,"the share of the world GDP that populism costs per year: the measured -1.04 percent GDP per year over 15 years compounds to about -14 percent in level, applied to the roughly one quarter of the world GDP governed by populist leaders; tuned so that the calculated loss matches the number that the start page has used until now"
 1b+3P+3q+3r+4N+,1,,"about 5 percent of the world GDP: lost labour input and avoidable treatment cost, scaled from the production function effect of Bloom, Canning & Sevilla (2004); tuned so that the calculated loss matches the number that the start page has used until now"
 1b+3q+3r+3u+4N+,1,,"the share of the world GDP that disinformation costs per year: the assumed 20 percent of the public discourse, valued through its effect on the quality of political decisions; tuned so that the calculated loss matches the number that the start page has used until now"
@@ -229,7 +229,7 @@ group_id,user_id,group_name,description
 2M-2J-1b+3M+4N+,1,,"the share by which public AI reduces the wrong decisions taken on black-box AI output; the word decisions keeps this value out of the probability range of the ranking cells, which name public AI and black-box AI as well"
 2N-1P-1b+4N+Ja+,1,,"the share of the deadweight loss of the markups that the market share tax removes; no source states it, so the share is an own assumption with low confidence"
 2Y+3p+3r+9v+,1,,884940e6 USD at the ECB 2023 average of 1.0813 USD per EUR
-2Y+Dp+bn+e7+,1,,the votes of the VPOD base for the no
+2Y+Dp+bn+eB+,1,,the votes of the VPOD base for the no
 3G-1b+4N+4Q+,1,,"the default confidence of a randomized controlled trial where neither the participants nor the researchers know the groups; lower it for a small trial, which can deserve less confidence than a large observational cohort"
 3p+3r+5N+9v+,1,,4456081e6 USD at the ECB 2023 average of 1.0813 USD per EUR
 3p+3r+6P+Fs+,1,,25744.1e9 USD at the ECB 2022 average of 1.0530 USD per EUR
@@ -239,30 +239,33 @@ group_id,user_id,group_name,description
 3p+9v+Fs+Fu+,1,,4945.1e9 USD at the ECB 2023 average of 1.0813 USD per EUR
 3p+9v+Fs+Fv+,1,,3051.1e9 USD at the ECB 2023 average of 1.0813 USD per EUR
 5h-46-4N+9u+,1,,"rounded average rate of 2025; the social cost of carbon is in 2020 dollars, so the conversion ignores five years of inflation on purpose and errs low"
-5l-46-1u+9t+eI+fW+,1,,"0.827 on 15 October 2026, rounded; converts the USD figures of the company into the CHF of the share"
-/63-/3x-2v+d0+,1,,"LISP share, parent portfolio"
-/63-/3x-2v+d1+,1,,"LISN share, parent portfolio"
-/6h-/63-2v+d0+,1,,"LISP share, first child portfolio"
-/6h-/63-2v+d1+,1,,"LISN share, first child portfolio"
-/6i-/63-2v+d0+,1,,"LISP share, second child portfolio"
-/6i-/63-2v+d1+,1,,"LISN share, second child portfolio"
-/6j-/41-2v+6f+cQ+,1,,Portfolio value original
-/6j-/42-1b+cQ+,1,,the whole portfolio is split
+5l-46-1u+9t+eM+fa+,1,,"0.827 on 15 October 2026, rounded; converts the USD figures of the company into the CHF of the share"
+/68-/40-2v+d4+,1,,"LISP share, parent portfolio"
+/68-/40-2v+d5+,1,,"LISN share, parent portfolio"
+/6m-/68-2v+d4+,1,,"LISP share, first child portfolio"
+/6m-/68-2v+d5+,1,,"LISN share, first child portfolio"
+/6n-/68-2v+d4+,1,,"LISP share, second child portfolio"
+/6n-/68-2v+d5+,1,,"LISN share, second child portfolio"
+/6o-/46-2v+6f+cU+,1,,Portfolio value original
+/6o-/47-1b+cU+,1,,the whole portfolio is split
 a2-1T-1J-3l+3p+4N+5H+,1,,"the potential loss of the GDP mismeasurement is the steering error of the understated GDP that a revision of the national accounts corrects (problem_gdp_mismeasurement.json), so this reason causes the whole loss: 0.22718 percent of the world GDP of 110.047 trillion EUR"
 A6-1Z+5R+6f+8u+90+,1,,"the sales of the category prepared dishes and cooking aids (note 3.2); the former 6512 was only the frozen and chilled part of it (Nestlé Annual Review 2016, page 48)"
-/Aa-1a+2Y+6f+9p+e.+,1,,the reference scenario without extra financing at prices of 2025
-/Ab-1b+4N+4Q+N0+,1,,"the ESTV gives the total income, the wage part is a guess"
-/Ab-/AR-4N+N0+,1,,the second input of the page: the gross wages of all earners of the household; the ESTV average household has 9'900 CHF of income including pensions
-/Ac-/AR-2Y+4D+e3+,1,,the income of the ESTV average household
-/Ac-/AS-/AN-2Y+4O+eH+,1,,"the cost per household and year the FDP cites from the BAK study, including the direct VAT"
-/Ae-/Aa-1a+2Y+6f+9p+e.+e2+,1,,"the BSV figure with 0.4 points of VAT from 2028, the check of the deficit yes formula"
-/Ae-/Aa-1a+2Y+6f+e.+e2+eJ+,1,,about 3 instead of 5 billion CHF with the VAT increase
-/Ae-/AZ-1b+2Y+e2+eJ+,1,,"the fund at the end of 2035 with the VAT increase, just under 70 percent"
-/Af-/AZ-1b+2Y+e2+eJ+,1,,"the fund at the end of 2035 without extra financing as a share of a year's expenditure, about 50 percent"
-/Ai-/Ab-/AR-e3+,1,,the ESTV estimate for the average household
+/Aa-1b+4F+9u+e2+,1,,the share of the contributions of the insured and the employers in the AHV income of 2025
+/Aa-/W+1b+e2+,1,,"the AHV contribution rate on wages, 8.7 percent shared by employee and employer"
+/Ab-1b+2Y+e2+,1,,the share of the AHV expenditure the Confederation pays by law; the proposed cut to 19.5 percent was rejected
+/Ac-1a+2Y+6f+9t+,1,,the Confederation's expenditure the FDP says must suffice
+/Ad-1a+2Y+6f+9u+,1,,"the AHV's share of the compenswiss assets at the end of 2025, including the 10.3 billion owed by the IV"
+/Ad-1a+2Y+6f+eB+,1,,the record fortune the VPOD names
+/Ae-1a+2Y+6f+9p+e2+,1,,the reference scenario without extra financing at prices of 2025
+/Af-1b+4N+4Q+N0+,1,,"the ESTV gives the total income, the wage part is a guess"
+/Af-/AW-4N+N0+,1,,the second input of the page: the gross wages of all earners of the household; the ESTV average household has 9'900 CHF of income including pensions
+/Ag-/AS-zV-2Y+4O+eL+,1,,"the cost per household and year the FDP cites from the BAK study, including the direct VAT"
+/Ag-/AW-2Y+4D+e7+,1,,the income of the ESTV average household
+/Ai-/Ad-1b+2Y+e6+eN+,1,,"the fund at the end of 2035 with the VAT increase, just under 70 percent"
 aI-aD-a5-1b+2d+,1,,"the change of the value of the global marine fish stocks; attributed by the source to the poor management and the overfishing, not to the GDP mismeasurement"
-/Aj-/Ab-1b+4N+4Q+,1,,the BAK study for the FDP sees about 90 CHF per household and year of lost output after ten years
-/Aj-/Ab-/AS-4N+,1,,the indirect economic cost per household and year; 0 counts only the direct VAT
+/Ai-/Ae-1a+2Y+6f+9p+e2+e6+,1,,"the BSV figure with 0.4 points of VAT from 2028, the check of the deficit yes formula"
+/Ai-/Ae-1a+2Y+6f+e2+e6+eN+,1,,about 3 instead of 5 billion CHF with the VAT increase
+/Aj-/Ad-1b+2Y+e6+eN+,1,,"the fund at the end of 2035 without extra financing as a share of a year's expenditure, about 50 percent"
 aJ-aF-aD-1b+EL+,1,,"the change of the forest wealth per capita of the low- and middle-income countries; attributed by the source to the deforestation, not to the GDP mismeasurement"
 aK-a0-1a+3p+5R+LM+,1,,1.24 trillion GBP of unpaid household service work at the ECB 2023 average of 0.86979 GBP per EUR
 aK-a0-1a+3p+5S+Fs+,1,,"4516.1 billion USD, the difference of the GDP with and without the household production, at the ECB 2023 average of 1.0813 USD per EUR"
@@ -272,57 +275,56 @@ aK-a0-1b+3r+Fs+Rs+,1,,the increase of the nominal GDP if the household productio
 aK-a/-1b+2b+2d+,1,,the share of the women in the total hours of the unpaid care work
 aK-a/-1b+2d+3r+,1,,the unpaid care work valued at an hourly minimum wage
 aK-a/-2d+3l+3p+,1,,"11 trillion USD at the purchasing power parity of 2011, at the ECB 2023 average of 1.0813 USD per EUR"
-/AL-1Z+2Y+9t+Dp+Fk+,1,,the people who receive an AHV pension
 aL-aC-1b+2d+3r+,1,,the average size of the shadow economy of 158 countries
 aL-aC-1b+2Y+3r+,1,,the smallest shadow economy of the 158 countries
 aL-aC-1b+3r+Ro+,1,,the largest shadow economy of the 158 countries
 aM-1b+3r+5O+K7+,1,,the nominal GDP of 2013 (forecast) rises from 42.4 to 80.2 trillion naira by the rebasing from 1990 to 2010
 aM-1b+3r+NZ+Rn+,1,,some 60 percent by the rebasing of November 2010; the NBS presentation of Nigeria lists 62.8 percent for Ghana
+/Am-/Af-/AW-e7+,1,,the ESTV estimate for the average household
 aN-1a+3p+Eh+Fs+,1,,32 billion USD of gross external damages at the ECB 2023 average of 1.0813 USD per EUR
-/AN-1b+1u+2Y+9t+eG+ea+eb+,1,,60 percent against in the Leewas survey cited by cash.ch
+/An-/Af-1b+4N+4Q+,1,,the BAK study for the FDP sees about 90 CHF per household and year of lost output after ten years
+/An-/Af-zV-4N+,1,,the indirect economic cost per household and year; 0 counts only the direct VAT
 aN-aG-Zy-0n-1b+Fs+,1,,the gross external damages are 5.6 times the value added under the high assumptions of the social cost of carbon and the health impacts
 aN-aG-Zy-0o-1b+Fs+,1,,the gross external damages are 0.8 times the value added under the low assumptions of the social cost of carbon and the health impacts
-/AN-VI-2Y+3t+,1,,the increase the Federal Council proposed in its message of 16 October 2024
 aN-Zy-1b+Eh+Fs+,1,,the ratio of the gross external damages to the value added
-/AO-1b+2Y+9r+e/+,1,,the normal VAT rate from 2028 if the decree is accepted
-/AO-1b+2Y+9t+e/+,1,,the normal VAT rate since 2024
 aO-a9-J7-3p+3q+,1,,"the median compensation of 3'648 USD to go without digital maps for a year, at the ECB 2023 average of 1.0813 USD per EUR"
 aO-J7-3p+3q+C/+,1,,"the median compensation of 8'414 USD to lose access to email for a year, at the ECB 2023 average of 1.0813 USD per EUR"
 aO-J7-Iy-3p+3q+,1,,"the median compensation of 17'530 USD to forgo search engines for a year, at the ECB 2023 average of 1.0813 USD per EUR"
 Ap-0f-I+2e+AW+Ar+As+,1,,initial delay in seconds for the first connection retry
-/AP-1b+2Y+e/+,1,,unchanged by the decree
 aP-aB-CD-2d+3p+CI+,1,,"the GDP per capita of around 7000 USD beyond which the GPI per capita does not increase, at the ECB 2023 average of 1.0813 USD per EUR; the global GPI per capita peaked in 1978"
 Aq-0f-I+2e+Aj+As+,1,,an open job that has waited longer than this number of seconds is shown as critical on the admin dashboard
 Aq-0f-I+2e+AW+Ar+As+,1,,the give up time for database connection retries
-/Aq-/Ad-1b+2Y+4N+,1,,the share of the normal-rate consumption of Switzerland that pensioner households make
-/Aq-/Ad-1b+2Y+4N+4Q+,1,,"the ESTV gives the burden per pensioner household, not the share of all consumption"
-/Au-/AN-2Y+Dp+bm+e1+,1,,the final vote of 19 June 2026
+/AQ-1Z+2Y+9t+Dp+Fk+,1,,the people who receive an AHV pension
+/AS-1b+1u+2Y+9t+eK+ee+ef+,1,,60 percent against in the Leewas survey cited by cash.ch
+/AS-VI-2Y+3t+,1,,the increase the Federal Council proposed in its message of 16 October 2024
+/AT-1b+2Y+9r+e3+,1,,the normal VAT rate from 2028 if the decree is accepted
+/AT-1b+2Y+9t+e3+,1,,the normal VAT rate since 2024
+/AU-1b+2Y+e3+,1,,unchanged by the decree
+/Au-/Ah-1b+2Y+4N+,1,,the share of the normal-rate consumption of Switzerland that pensioner households make
+/Au-/Ah-1b+2Y+4N+4Q+,1,,"the ESTV gives the burden per pensioner household, not the share of all consumption"
 Av-0f-I+2V+2e+AM+B.+B9+C3+,1,,if false no session is written to the user log for a user without login (an ip user)
 Av-Ao-0f-I+2V+2e+AM+C.+,1,,if false a user without login (an ip user) cannot change any data in the database; if true an ip user can change data up to the max change daily limit of the ip user
-/AV-/AT-1a+2Y+,1,,the revenue of one point of the normal rate for the AHV: 1.4 billion CHF for 0.4 points from 2029
 Av-Au-0f-2e+2g+6.+AO+B.+,1,,maximal number of changes that an user without login can do per day
-/AW-1b+4F+9u+e.+,1,,the share of the contributions of the insured and the employers in the AHV income of 2025
-/AW-/W+1b+e.+,1,,"the AHV contribution rate on wages, 8.7 percent shared by employee and employer"
-/AX-1b+2Y+e.+,1,,the share of the AHV expenditure the Confederation pays by law; the proposed cut to 19.5 percent was rejected
 Ax-Aw-0f-I+M+2e+AR+,1,,the average time in milliseconds to update the results of one formula use to estimate how many formulas can be combined on one calculation block
-/Ax-/AZ-1b+2Y+e8+,1,,the fund level below which the FDP's mechanism raises the VAT by 0.5 points and the reference age by six months
-/AY-1a+2Y+6f+9t+,1,,the Confederation's expenditure the FDP says must suffice
-/Ay-/AN-1a+2Y+6f+eH+,1,,the loss of output after ten years according to the BAK Economics study for the FDP
-/AZ-1a+2Y+6f+9u+,1,,"the AHV's share of the compenswiss assets at the end of 2025, including the 10.3 billion owed by the IV"
-/AZ-1a+2Y+6f+e7+,1,,the record fortune the VPOD names
-/Az-/AS-1a+2Y+,1,,more than 10 billion CHF a year
+/Ay-/AS-2Y+Dp+bm+e5+,1,,the final vote of 19 June 2026
+/AZ-/AX-1a+2Y+,1,,the revenue of one point of the normal rate for the AHV: 1.4 billion CHF for 0.4 points from 2029
 B0-0f-/X+2e+2g+Ad+B.+,1,,"maximum number of same time type word to display in a table e.g. if more the 10 years exist, by default show only the last 10 years"
+/B0-/AS-1a+2Y+6f+eL+,1,,the loss of output after ten years according to the BAK Economics study for the FDP
 B.-0f-I+/d+2e+,1,,the number of futures years automatically created by the system
 B/-0f-/X+2e+2g+Ad+B.+,1,,minimum number of same time type word to display in a table e.g. if at least 3 years exist use a table to display
 B1-0f-/X+2e+2g+Ad+B.+,1,,the default number of future outlook e.g. if there are 10 years of hist and 3 years of outlook display 8 years of hist and 2 years outlook
+/B1-zV-1a+2Y+,1,,more than 10 billion CHF a year
+/B2-/Am-/AW-2Y+2n+e7+,1,,households with an income up to 4'600 CHF
+/B2-/Am-/AW-2Y+2o+e7+,1,,households with an income above 13'400 CHF
+/B2-/Am-/AW-2Y+e7+er+,1,,"the middle class, 6'700 to 9'400 CHF"
 B2-At-As-0f-I+2e+AW+,1,,maximal number of phrases that can be included in the table name for a separate value table e.g. if the system detects that a separate table for the inhabitants at the end of the year of a city will increase speed and reduce time the table name can be inhabitants-city-year and each row has the city name and the columns have the year names
-/B3-/AN-1b+2Y+eF+ea+,1,,the share that finds the VAT fair because all generations contribute
 B5-0f-I+2e+AM+AQ+AT+AW+,1,,if false the frontend part of the user configuration is not cached in the database (db_cache type user_ui_config)
 b6-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the data collection and the staff of about 190 statistical offices for the asset accounts
 b6-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: the biggest share, because the depletion of the natural capital is the largest item that the GDP counts as income instead of as a loss of wealth"
 B7-0f-I+2e+AQ+AW+Am+B7+BB+,1,,if the total size of the cached html pages reaches this limit the oldest pages are removed
 B7-0f-I+2e+AW+B7+B8+B9+BB+,1,,if this storage size limit is reached a warning message to the admin user is created to remove the old log
 b7-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the mapping of the ecosystems, mostly with existing earth observation data"
+/B7-/AS-1b+2Y+eJ+ee+,1,,the share that finds the VAT fair because all generations contribute
 b7-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because the services of the ecosystems such as pollination and flood protection are free and so missing in the GDP"
 Ba-0f-2e+2g+5o+Ad+B.+Db+,1,,seconds after the user should see a screen update e.g. during long calculations every 2 sec the user should seen the screen updated
 Ba-0f-2e+2g+9o+Ad+B.+Db+,1,,the maximal time in seconds after the last screen update to indicate that the program is still running
@@ -332,13 +334,14 @@ Ba-0f-2e+2g+Ad+B.+By+Db+,1,,"if the creation of an api message takes more second
 Ba-0f-2e+2g+Ad+B.+Db+Dc+,1,,if a user response takes more seconds a log of the single execution steps is written to the system time log
 Ba-0f-I+/a+2V+2e+4M+CD+CM+,1,,the admin dashboard shows the slow requests of the system times of this number of last days
 bA-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the regular choice experiments with a large sample of users in every country
+/Ba-1Z+2Y+9p+,1,,"the private households of Switzerland around 2030, between the 4.0 million of 2025 and the 4.5 million of 2035"
+/B/-/Ad-1b+2Y+eC+,1,,the fund level below which the FDP's mechanism raises the VAT by 0.5 points and the reference age by six months
 bA-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because one single free service alone adds 0.05 to 0.11 percentage points of growth per year (Brynjolfsson et al. 2019)"
-/B.-/Ai-/AR-2Y+2n+e3+,1,,households with an income up to 4'600 CHF
-/B.-/Ai-/AR-2Y+2o+e3+,1,,households with an income above 13'400 CHF
-/B.-/Ai-/AR-2Y+e3+en+,1,,"the middle class, 6'700 to 9'400 CHF"
 Bb-0f-08+2e+2g+B.+CX+CY+,1,,wrong prediction are scaled with this factor e.g. 2 to force users to make only few but good predictions
 Bb-0f-08+2e+2g+B.+CZ+Ca+,1,,wrong values or formulas are scaled with this factor e.g. 2 to force users to make only few but good contributions
 bB-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: small, because online surveys are cheap"
+/Bb-/Af-1b+4N+4Q+,1,,a cut of subsidies or a higher federal tax hits households very differently
+/Bb-/BM-/Af-4N+,1,,"an equal split of one billion CHF of federal savings over 4.1 million households, rounded"
 bB-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because the median user would give up a search engine only for thousands of USD per year (Brynjolfsson, Collis & Eggers 2019)"
 Bc-0f-2e+2g+Ad+B.+,1,,"if true the html frontend may add javascript to a page; false for pure html pages, which work in every browser and are tested by their html snapshot"
 bc-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: small, because the account mainly combines existing time use data and wage statistics"
@@ -348,6 +351,8 @@ BC-B3-0f-I+2e+AW+Ag+BE+,1,,the estimated MB per second for decoding the import j
 BC-B4-B3-0f-I+2e+AW+Ag+,1,,the estimated MB per second for pure reading the import file
 BC-BA-B3-0f-I+2e+AW+Ag+,1,,the estimated MB per second for the object creation
 BC-BB-B3-0f-I+2e+AW+Ag+,1,,the estimated MB per second for storing the objects in the database
+/Bc-/BK-zV-2Y+4i+,1,,"the maximum 13th pension of a single pensioner, one monthly maximum pension"
+/Bc-/BK-zV-2Y+eV+,1,,"the maximum 13th pension of a couple, one monthly maximum couple pension"
 bc-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a large share, because the household production is a large share of the measured GDP of the US (Kanal & Kornegay 2019) and is ignored by the policy"
 bC-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because the shadow economy averaged about 32 % of the GDP in 158 countries (Medina & Schneider 2018) and is captured only in part"
 bd-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the field work of a representative survey in every country
@@ -404,22 +409,11 @@ Bf-0f-2e+2g+5o+Ad+B.+Ch+,1,,list of items that is show if the user presses e.g. 
 bf-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: very small, because it is calculated from existing data"
 bf-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because it shows when a growth eats the wealth, but it is only one number"
 Bg-0f-2e+2g+5o+Ad+B.+Ch+,1,,if a user is offline for these number of days the number of selection items is decrease by one step to make the reentry easier
-/BG-1a+2Y+4O+6f+9p+,1,,the cost in the model year 2030
-/BG-1a+2Y+4O+6f+9t+,1,,the cost of the first payment in December 2026
-/BG-1b+2Y+3t+Jd+PY+,1,,the share of yes votes for the initiative for a 13th AHV pension on 3 March 2024
 bg-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the wealth accounts build on the natural capital accounts and add the human capital, as the World Bank already does for 146 countries (World Bank 2021)"
-/BG-2E+2Y+3t+Dp+Jd+,1,,"the cantons that accepted the initiative, of 26"
 BG-BF-B2-0f-I+2e+AW+,1,,the minimal number of values before considering a separate table where the table name includes the source id so that the table can be a pure key value tables
 bg-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a large share, because it is the measure of sustainability that the Dasgupta Review recommends instead of the GDP (Dasgupta 2021)"
 Bh-0f-2e+2g+Ad+B.+B5+B7+,1,,number of object names that should at least be shown
-/BH-1b+4N+4Q+eS+,1,,"the 2024 increase was passed on almost fully, retailers under price pressure may absorb part"
-/BH-1b+4N+eS+,1,,the seventh input of the page: the ESTV assumes that firms pass the increase on in full
 bh-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: small, because it combines existing statistics"
-/BH-/Af-wF-4N+AX+,1,,the years after 2028 without a replacement financing if the decree is rejected
-/BH-/Al-1b+4N+,1,,the share of a payroll contribution that the employee bears in the end
-/BH-/Al-1b+4N+4Q+,1,,"formally half, the shifting of the employer's half to wages is a matter of years"
-/BH-/Ao-4d+eW+,1,,"1 if the replacement financing of the no path is in force in 2030, 0 if not: with the start year 2028 plus a delay of 4 years the replacement starts in 2032, so 0; the comparison needs a condition that the formulas do not have, so the flag is stored as a modelled value"
-/BH-/As-/AS-4N+,1,,below this cost difference the cost argument is called undecided
 BH-BF-B2-0f-I+2e+AW+,1,,the maximal number of value source tables with one database
 bh-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because it shows that the welfare stopped rising around 1978 while the GDP grew on (Kubiszewski et al. 2013)"
 Bi-0f-2e+2g+Ad+B.+B5+B7+,1,,number of object ids that should at least be shown
@@ -431,34 +425,38 @@ bI-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution a
 Bj-0f-2e+2g+Ad+B.+B5+B7+,1,,number of initial entries to show in a list names
 bj-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the data of the supply chains of many products
 bJ-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: small, because most indicators already exist in the SDG data"
-/BJ-/BH-/AT-1a+4N+,1,,"the revenue of one point of payroll contributions as the page uses it, rounded from the 2025 figures"
 bj-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because it brings the missing costs into the decisions of the companies and the buyers"
 bJ-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because a dashboard gives the media and the voters other headline numbers, but has no single number that can compete with the GDP"
 Bk-0f-2e+2g+Ad+B.+B5+B7+,1,,number of initial entries to show in a list of links e.g. the triples that use a verb shown on the verb page
+/BK-1a+2Y+4O+6f+9p+,1,,the cost in the model year 2030
+/BK-1a+2Y+4O+6f+9t+,1,,the cost of the first payment in December 2026
+/BK-1b+2Y+3t+Jd+PY+,1,,the share of yes votes for the initiative for a 13th AHV pension on 3 March 2024
 bk-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the reporting systems of tens of thousands of companies
-/BK-/AS-1a+2Y+9q+,1,,"from 2029, the figure of the BSV"
-/BK-/AS-1a+2Y+9r+,1,,the first year of the increase
+/BK-2E+2Y+3t+Dp+Jd+,1,,"the cantons that accepted the initiative, of 26"
 bk-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it gives data for the accounts but does not change the GDP"
 Bl-0f-2e+2g+Ad+Ao+B.+B5+,1,,number of the phrases used most often that are offered in a phrase selector e.g. to select the phrases of a new value; the phrases that match the chars typed by the user are added on top of these phrases
 Bl-0f-2e+2g+Ad+B.+B5+B7+,1,,number of phrases to show at once e.g. the phrases assigned to a formula; if more phrases are assigned the list ends with '... and n more'
+/BL-1b+4N+4Q+eW+,1,,"the 2024 increase was passed on almost fully, retailers under price pressure may absorb part"
+/BL-1b+4N+eW+,1,,the seventh input of the page: the ESTV assumes that firms pass the increase on in full
 bl-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the linking of the tax, survey and national accounts data"
 bL-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the mapping of the existing emission inventories to the industries
-/BL-/BH-1b+4N+,1,,the fourth input of the page: the share of the extra VAT revenue that payroll contributions replace on the no path
-/BL-/BH-1b+4N+4Q+,1,,"the Council of States wanted a mix, the National Council none; the shape of a no is open"
+/BL-/Aj-wF-4N+AX+,1,,the years after 2028 without a replacement financing if the decree is rejected
+/BL-/Ap-1b+4N+,1,,the share of a payroll contribution that the employee bears in the end
+/BL-/Ap-1b+4N+4Q+,1,,"formally half, the shifting of the employer's half to wages is a matter of years"
+/BL-/As-4d+ea+,1,,"1 if the replacement financing of the no path is in force in 2030, 0 if not: with the start year 2028 plus a delay of 4 years the replacement starts in 2032, so 0; the comparison needs a condition that the formulas do not have, so the flag is stored as a modelled value"
+/BL-/Aw-zV-4N+,1,,below this cost difference the cost argument is called undecided
 bl-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because the Stiglitz-Sen-Fitoussi Commission recommends to look at the distribution of income (Stiglitz, Sen & Fitoussi 2009) and an average growth can hide a falling median"
 bL-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because the physical numbers show the pressure but do not deduct a value"
 Bm-0f-2e+2g+Ad+B.+B5+B7+,1,,number of formulas to show at once e.g. the formulas assigned to a phrase; if more formulas are assigned the list ends with '... and n more'
 BM-0f-I+2e+Br+,1,,the general formatting style of the test results e.g. 0 for pure text or 1 for html code
 bm-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: a few questions added to the existing household surveys
 bM-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: it needs the natural capital and the damage accounts first
-/BM-/BH-1b+4N+,1,,the fifth input of the page: the share of the extra VAT revenue that federal savings replace on the no path
 bm-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it measures the outcome directly but cannot say which cause to change"
 bM-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a large share, because it corrects the headline number itself instead of adding a side table"
 Bn-0f-2e+2g+Ad+B.+B5+B7+,1,,number of values to show at once e.g. on a word page; if a phrase has more values the list ends with '... and n more' which links to the view that shows all values of the phrase
 bn-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the access to the scanner and web price data and the models
 bN-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: very small, because it is already in the national accounts"
-/BN-/BH-1b+4N+,1,,"the sixth input of the page: a franc missing in the fund counts in full, because the next reform has to raise it"
-/BN-/BH-1b+4N+4Q+,1,,whether and when the gap is closed depends on the reform AHV 2030
+/BN-/BL-/AX-1a+4N+,1,,"the revenue of one point of payroll contributions as the page uses it, rounded from the 2025 figures"
 bn-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it fixes the understated real growth of the improving goods but not of the free goods"
 bN-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it only deducts the wear of the machines and buildings, not of nature"
 Bo-0f-2e+2g+Ad+B.+B5+B7+,1,,number of the most relevant open system errors to show to the user
@@ -467,20 +465,25 @@ bO-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: small, the models
 BO-BN-0f-I+2V+2e+Bx+,1,,for a fast selection of the prime responding pod the number of pods should start low but mainly the number of levels should be low
 bo-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because without capable offices none of the new accounts can be compiled in the poor countries"
 bO-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because it corrects the steering of the public decisions for the largest missing damage"
+/BO-zV-1a+2Y+9q+,1,,"from 2029, the figure of the BSV"
+/BO-zV-1a+2Y+9r+,1,,the first year of the increase
 Bp-0f-2e+2g+Ad+B.+B5+B7+Co+,1,,"maximal number of related phrases shown inline per verb in a page title (e.g. for Zurich with limit 2 the title 'Zurich (city, canton, ...)' shows the first two and a '...' link to the full list); also bounds the load on the backend so the response stays compact"
 bp-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the law and the own budget of the offices
+/BP-/BL-1b+4N+,1,,the fourth input of the page: the share of the extra VAT revenue that payroll contributions replace on the no path
+/BP-/BL-1b+4N+4Q+,1,,"the Council of States wanted a mix, the National Council none; the shape of a no is open"
 bp-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a medium share, because a government that controls the statistics can hide a bad result and avoid a lower headline number"
 Bq-0f-2e+2g+9o+Ad+B.+Ct+,1,,the screen width in pixel from which the full set of 'side or below' columns (up to four) is shown side by side; on smaller screens the columns wrap onto fewer rows and finally stack
 Bq-0f-2e+2g+Ad+Ak+B.+Ct+,1,,the minimal screen width in pixel to show a 'side or below' component beside the previous component; on smaller screens the component is shown below
 bq-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: a regular survey in every country
+/BQ-/BL-1b+4N+,1,,the fifth input of the page: the share of the extra VAT revenue that federal savings replace on the no path
 bq-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it shifts the policy goal, but its many domains are hard to compare between countries"
 br-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: a small office with staff in every country
-/BR-/Av-VI-2Y+9u+,1,,the payroll contribution increase the Council of States wanted next to 0.4 points of VAT
+/BR-/BL-1b+4N+,1,,"the sixth input of the page: a franc missing in the fund counts in full, because the next reform has to raise it"
+/BR-/BL-1b+4N+4Q+,1,,whether and when the gap is closed depends on the reform AHV 2030
 br-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it gives the long term losses a voice, but has little power over the budget"
 Bs-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the background of a part that other pages share in the dark mode
 Bs-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,the background of a part that other pages share
 bS-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: very small, because it uses existing household surveys"
-/BS-/Ab-/AR-4N+,1,,"the first input of the page: the spending of the ESTV average household at the normal rate, derived from its 15 CHF a month of extra VAT: 15 times 108.1 divided by 0.4 divided by 12 equals about 4'050"
 BS-BR-0f-f-I+2V+2e+C3+,1,,the max number of login creation from one ip per day
 bS-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it corrects the view on the households but not on nature or the unpaid work"
 Bt-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the background of a remove or an error in the dark mode
@@ -490,21 +493,18 @@ Bu-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the background of a live or a saved part in th
 Bu-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,the background of a live or a saved part
 Bv-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the text of the live page in the dark mode
 Bv-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,"the text of the live page of the calculator editor, which looks like the page in the light mode"
+/BV-/Az-VI-2Y+9u+,1,,the payroll contribution increase the Council of States wanted next to 0.4 points of VAT
 Bw-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the label e.g. of a field of the live page in the dark mode
 Bw-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,the label e.g. of a field or a link of the live page
-/BW-1Z+2Y+9p+,1,,"the private households of Switzerland around 2030, between the 4.0 million of 2025 and the 4.5 million of 2035"
+/BW-/Af-/AW-4N+,1,,"the first input of the page: the spending of the ESTV average household at the normal rate, derived from its 15 CHF a month of extra VAT: 15 times 108.1 divided by 0.4 divided by 12 equals about 4'050"
 Bx-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the grey text of the live page in the dark mode
 Bx-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,the grey text e.g. of a header or a hint of the live page
 BX-0f-I+2V+2e+B.+C3+,1,,the max number of years that a personal user account is expected to be active
 bX-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the models and the training, because the images are already available"
-/BX-/Ab-1b+4N+4Q+,1,,a cut of subsidies or a higher federal tax hits households very differently
-/BX-/BI-/Ab-4N+,1,,"an equal split of one billion CHF of federal savings over 4.1 million households, rounded"
 bX-Gq-1b+4N+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a small share, because it fills the data gaps of the informal production and the forests, but only roughly"
 By-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the background of a panel of the live page in the dark mode
 By-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,the background of a panel of the live page
 BY-0f-I+/c+2V+2e+Bv+C3+,1,,the number of month that the admin user has time to confirm an api account
-/BY-/BG-/AS-2Y+4i+,1,,"the maximum 13th pension of a single pensioner, one monthly maximum pension"
-/BY-/BG-/AS-2Y+eR+,1,,"the maximum 13th pension of a couple, one monthly maximum couple pension"
 Bz-0f-2e+2g+Ad+B.+Ct+D1+DJ+DK+,1,,the lines of a panel of the live page in the dark mode
 Bz-0f-2e+2g+Ad+B.+Ct+D1+DK+,1,,the lines e.g. of a panel of the live page
 BZ-BY-0f-I+/c+2V+2e+C3+,1,,the number of month after that an api user should to be confirmed by an admin user
@@ -555,47 +555,47 @@ cD-c4-05+1b+2d+,1,,share of the global population
 cD-Fr-05+1Z+2T+2d+,1,,"people living in extreme poverty who faced impoverishing out-of-pocket health spending, almost half of the people living in extreme poverty"
 cE-1a+2d+9w+,1,,"all causes, 95 percent uncertainty interval 2.64 to 3.15 billion"
 cE-c/-1a+2d+9w+,1,,95 percent uncertainty interval 1.54 to 1.94 billion
-/CG-1a+2Y+6f+9p+e1+,1,,over 900 million CHF the Confederation pays of the 13th pension in 2030
-/CH-/BH-/AR-4N+aB+,1,,the normal-rate spending of this row of the grid
-/CI-/BH-/AR-4N+aB+,1,,the normal-rate spending of this row of the grid
-/CJ-/BH-/AR-4N+aB+,1,,the normal-rate spending of this row of the grid
-/CK-/BH-/AR-4N+aB+,1,,the normal-rate spending of this row of the grid
-/CL-/BH-/AR-4N+aB+,1,,the normal-rate spending of this row of the grid
-/CM-/BH-1b+4N+aB+,1,,the payroll share of this column of the grid
-/CM-/CH-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CM-/CH-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CM-/CI-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CM-/CI-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CM-/CJ-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CM-/CJ-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CM-/CK-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CM-/CK-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CM-/CL-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CM-/CL-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
-/CN-/BH-1b+4N+aB+,1,,the payroll share of this column of the grid
-/CN-/CH-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CN-/CH-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CN-/CI-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CN-/CI-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CN-/CJ-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CN-/CJ-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CN-/CK-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CN-/CK-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
-/CN-/CL-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CN-/CL-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
-/CO-/BH-1b+4N+aB+,1,,the payroll share of this column of the grid
-/CO-/CH-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CO-/CH-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CO-/CI-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CO-/CI-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
-/CO-/CJ-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CO-/CJ-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
-/CO-/CK-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CO-/CK-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
-/CO-/CL-/BH-/Ai-/AS-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
-/CO-/CL-/BH-/AS-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
-/CU-/Ab-/AS-4N+,1,,the household of the page is a working household without a 13th pension
+/CK-1a+2Y+6f+9p+e5+,1,,over 900 million CHF the Confederation pays of the 13th pension in 2030
+/CL-/BL-/AW-4N+aB+,1,,the normal-rate spending of this row of the grid
+/CM-/BL-/AW-4N+aB+,1,,the normal-rate spending of this row of the grid
+/CN-/BL-/AW-4N+aB+,1,,the normal-rate spending of this row of the grid
+/CO-/BL-/AW-4N+aB+,1,,the normal-rate spending of this row of the grid
+/CP-/BL-/AW-4N+aB+,1,,the normal-rate spending of this row of the grid
+/CQ-/BL-1b+4N+aB+,1,,the payroll share of this column of the grid
+/CQ-/CL-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CQ-/CL-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CQ-/CM-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CQ-/CM-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CQ-/CN-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CQ-/CN-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CQ-/CO-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CQ-/CO-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CQ-/CP-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CQ-/CP-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
+/CR-/BL-1b+4N+aB+,1,,the payroll share of this column of the grid
+/CR-/CL-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CR-/CL-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CR-/CM-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CR-/CM-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CR-/CN-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CR-/CN-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CR-/CO-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CR-/CO-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
+/CR-/CP-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CR-/CP-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
+/CS-/BL-1b+4N+aB+,1,,the payroll share of this column of the grid
+/CS-/CL-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CS-/CL-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CS-/CM-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CS-/CM-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+/CS-/CN-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CS-/CN-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
+/CS-/CO-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CS-/CO-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
+/CS-/CP-/BL-/Am-zV-4d+aB+,1,,the extra VAT of the cell by the extra VAT formula with the spending of the row
+/CS-/CP-/BL-zV-z7-4d+aB+,1,,"the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
 cy-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the cost of the tax stamps, the tracking of the packs and the customs against smuggling"
+/CY-/Af-zV-4N+,1,,the household of the page is a working household without a 13th pension
 cy-Gq-1b+4N+,1,,"the share of the loss of health that the solution avoids if it is fully in place: a medium share, because smoking is the biggest single avoidable cause of early death and tripling the tax cuts consumption by about a third (Jha and Peto 2014)"
 cz-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the cost of the legislation, the signs and the inspections"
 cz-Gq-1b+4N+,1,,"the share of the loss of health that the solution avoids if it is fully in place: a small share, because it protects the non-smokers and fewer heart attacks follow soon after the ban, but the smokers mostly keep smoking"
@@ -945,12 +945,7 @@ gU-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution
 Gv-1j-1h-4N+,1,,"oil and gas leak repair, coal mine methane, landfill gas and manure management; the fastest lever on near-term warming"
 gw-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of converting the templates and adapting the document workflows
 gw-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution avoids if it is fully in place: a small share, because it frees the office documents, but not the other applications"
-/Gx-1b+1u+9t+fV+gG+,1,,the discount of the price to the fair value of the discounted cash flow model of Simply Wall St
-/Gx-1e+9u+fz+,1,,the price-earnings ratio on the 2025 earnings as shown by finanzen.ch
 gx-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the German fund started with 3.5 million EUR per year and grew to 17 million EUR (Open Source Observatory 2025), so a few hundred million for the funds of all countries"
-/Gx-1u+5w+6f+9t+fZ+,1,,"the closing price on SIX of 28 October 2026, the first input of the page"
-/Gx-3t+6f+IL+,1,,the dividend per share paid for 2024
-/Gx-6f+9u+IL+,1,,the dividend per share paid for 2025
 gx-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution avoids if it is fully in place: a small share, because it makes the open alternatives reliable with a return of the open-source investment above four to one (Blind et al. 2021), but does not replace a single licence on its own"
 gy-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of a small team in each national and regional government
 gY-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the cost of catalogues, documentation and adapting the shared software to local needs"
@@ -960,71 +955,77 @@ gz-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of hostin
 gZ-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of central purchasing bodies and their coordination
 gz-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution avoids if it is fully in place: a small share, because it makes the custom code verifiable and reusable, but custom code is a small part of the licence spending"
 gZ-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution avoids if it is fully in place: a medium-small share, because a single big buyer can resist the price increases that a small one must accept"
-/H0-6R+8s+9u+fa+,1,,basic earnings per share of the full year 2025
-/H1-6R+8s+9t+fa+,1,,basic earnings per share of the first nine months of 2026
-/H1-6R+8s+9u+fa+,1,,basic earnings per share of the first nine months of 2025
+/H/-1b+1u+9t+fZ+gK+,1,,the discount of the price to the fair value of the discounted cash flow model of Simply Wall St
+/H/-1e+9u+g1+,1,,the price-earnings ratio on the 2025 earnings as shown by finanzen.ch
 h.-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the trustees and the contract clauses
 h/-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of building audit teams and secure inspection labs
-/H2-1a+31+6R+8s+9t+g5+,1,,the non-cash unrealised loss of the deal-contingent FX hedge for the Rotork acquisition
-/H2-1a+6R+8s+9t+g1+,1,,"record orders of Q3 2026, up 40 %"
-/H2-1a+6R+8s+9t+JW+,1,,"revenues of Q3 2026, up 14 %"
-/H2-1e+8s+9t+g4+,1,,orders divided by revenues in Q3 2026
-/H2-6R+8s+9t+fa+,1,,"basic EPS of Q3 2026, down 2 %"
-/H3-1a+6R+8s+9t+fs+,1,,"the free cash flow the CFO expects for 2026, 'near 5 billion', the fourth input of the page"
-/H3-/H1-1a+6R+8s+9t+,1,,up 22 %
+/H/-1u+5w+6f+9t+fd+,1,,"the closing price on SIX of 28 October 2026, the first input of the page"
+/H/-3t+6f+IL+,1,,the dividend per share paid for 2024
+/H4-6R+8s+9u+fe+,1,,basic earnings per share of the full year 2025
+/H5-6R+8s+9t+fe+,1,,basic earnings per share of the first nine months of 2026
+/H5-6R+8s+9u+fe+,1,,basic earnings per share of the first nine months of 2025
+/H6-1a+31+6R+8s+9t+g9+,1,,the non-cash unrealised loss of the deal-contingent FX hedge for the Rotork acquisition
+/H6-1a+6R+8s+9t+g5+,1,,"record orders of Q3 2026, up 40 %"
+/H6-1a+6R+8s+9t+JW+,1,,"revenues of Q3 2026, up 14 %"
+/H6-1e+8s+9t+g8+,1,,orders divided by revenues in Q3 2026
+/H6-6R+8s+9t+fe+,1,,"basic EPS of Q3 2026, down 2 %"
+/H/-6f+9u+IL+,1,,the dividend per share paid for 2025
+/H7-1a+6R+8s+9t+fw+,1,,"the free cash flow the CFO expects for 2026, 'near 5 billion', the fourth input of the page"
 H7-1j-1h-4N+,1,,cap-and-trade; the potential is a share of the IMF full price reform effect and competes with the carbon tax
+/H7-/H5-1a+6R+8s+9t+,1,,up 22 %
 ha-1b+2d+3q+,1,,"0.5 percentage points less growth per year, from 5 to 4.5 percent, for an increase of the net Gini from 37 to 42 in the cross-country panel"
 ha-1b+3r+KX+PX+,1,,"the cumulated loss of the GDP after 25 years of 0.35 percentage point less growth per year caused by a rise of the income inequality by 3 Gini points, the average increase in the OECD over the past two decades"
 ha-hO-CD-0n-1b+Fs+,1,,between 6 and 7 percentage points of the cumulative growth of the GDP per capita lost by the rise of the income inequality 1985-2005
 ha-hO-CD-0o-1b+Fs+,1,,between 6 and 7 percentage points of the cumulative growth of the GDP per capita lost by the rise of the income inequality 1985-2005
 ha-hO-CD-0o-1b+UW+,1,,more than 10 percentage points of the cumulative growth of the GDP per capita lost by the rise of the income inequality 1985-2005
 ha-hO-CD-1b+LM+,1,,nearly 9 percentage points of the cumulative growth of the GDP per capita lost by the rise of the income inequality 1985-2005
-/HB-1a+1t+6R+8s+9t+,1,,"the net debt at 30 September 2026, excluding net pension assets of 619 million USD"
 hB-1b+2d+3q+UO+,1,,"the average annual growth of the wealth of the global billionaires since 1995 net of inflation; context, not attributed as a cost by the source"
 hB-2d+3l+3p+3t+UO+,1,,"2 trillion USD at the ECB 2023 average of 1.0813 USD per EUR, to 15 trillion USD; an advocacy source, the amount as reported by Al Jazeera; context, not attributed as a cost by the source"
 hb-hW-0n-1b+2d+UO+,1,,"the personal taxes of the global billionaires as share of their wealth, between 0 and 0.5 percent"
 hb-hW-0o-1b+2d+UO+,1,,"the personal taxes of the global billionaires as share of their wealth, between 0 and 0.5 percent"
 hb-hW-1b+Fs+UO+,1,,"the personal taxes of the billionaires as share of their wealth, closer to 0.5 percent in the United States"
-/HC-1a+1t+8s+9t+,1,,"1'808 million shares outstanding at 30 September 2026, 1'823'154'373 issued including treasury shares"
+/Hc-1a+1t+6R+8s+9t+,1,,"up 35 %, 37 % comparable"
 hC-1O-1J-3l+3p+4N+5H+,1,,"the potential loss of the wealth concentration is the capital misallocation and the lost demand, the growth that is lost (problem_wealth_concentration.json), so this reason causes the whole loss: 1.2722 percent of the world GDP of 110.047 trillion EUR"
 hc-hI-FK+Fs+,1,,"the logit coefficient of the preferences of the economic elites on the policy change in the multivariate model of 1'779 policy issues, as reprinted by Bashir (2015)"
-/Hd-1a+6R+8s+9t+,1,,the programme launched on 9 February 2026 running until 27 January 2027
-/Hd-/H2-1a+6R+8s+9t+,1,,5'726'505 shares repurchased in Q3 2026
+/Hd-/H6-1b+8s+9t+,1,,down 0.6 points from 41.2 %
 hd-hZ-2W+PX+,1,,"the lower numeracy of the individuals with a low parental education background for a 6 points higher income inequality, the US-Canada difference in 2010; nearly 40 percent of the gap to the medium background"
-/He-1a+3t+6R+JW+,1,,about 7 % of the group revenue
-/HE-1a+4N+6R+8s+9t+,1,,6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025
-/HE-1b+4N+4Q+8s+9t+,1,,"three quarters are reported, only the fourth is an estimate"
-/He-/HD-1a+6R+fI+,1,,the price of the Robotics division
+/HF-1a+1t+6R+8s+9t+,1,,"the net debt at 30 September 2026, excluding net pension assets of 619 million USD"
 Hf-Gq-4N+Ig+,1,,"the largest reduction of all climate solutions, because a publicly calculated tariff extends the carbon price to the emissions of all imports and exports and thereby also to the countries without a carbon price of their own"
-/Hf-/He-1a+6R+9t+,1,,"expected in Q4 2026, excluded from the guidance"
+/HG-1a+1t+8s+9t+,1,,"1'808 million shares outstanding at 30 September 2026, 1'823'154'373 issued including treasury shares"
 h.-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution avoids if it is fully in place: a very small share, because it only helps in the rare case that the vendor drops the product"
 h/-Gq-1b+4N+,1,,"the share of the loss of proprietary software that the solution avoids if it is fully in place: a small share, because it addresses the missing verifiability and the security failures that only the vendor can see (CSRB 2024)"
-/Hk-/H2-4Y+6R+8s+9t+,1,,the consensus the adjusted EPS missed by 12.6 %
-/Hk-/H2-6R+8s+9t+,1,,the adjusted EPS reported against the consensus
-/HL-/Gx-4Y+6f+9s+,1,,the one-year target estimate shown by Yahoo Finance
-/HL-/Gx-6f+9t+fM+,1,,"Neutral, 13 October 2026"
-/HL-/Gx-6f+9t+fN+,1,,"Sector Perform, 9 October 2026"
-/HL-/Gx-6f+9t+fO+,1,,"Hold, 22 October 2026"
-/HL-/Gx-6f+9t+fP+,1,,"Market-Perform, 21 October 2026"
-/HL-/Gx-6f+9t+fQ+,1,,"Neutral, 9 July 2026"
-/HL-/Gx-6f+9t+fR+,1,,"Hold, 21 October 2026"
-/HL-/Gx-6f+9t+fS+,1,,"Equal Weight, 29 June 2026"
-/HL-/Gx-6f+9t+fT+,1,,"Neutral, 8 July 2026"
-/HL-/Gx-6f+9t+fU+,1,,"Hold, 7 May 2026"
-/Hl-/HP-/HL-4N+6f+,1,,the UBS target
+/Hh-1a+6R+8s+9t+,1,,the programme launched on 9 February 2026 running until 27 January 2027
+/Hh-/H6-1a+6R+8s+9t+,1,,5'726'505 shares repurchased in Q3 2026
+/Hi-1a+3t+6R+JW+,1,,about 7 % of the group revenue
+/HI-1a+4N+6R+8s+9t+,1,,6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025
+/HI-1b+4N+4Q+8s+9t+,1,,"three quarters are reported, only the fourth is an estimate"
+/Hi-/HH-1a+6R+fM+,1,,the price of the Robotics division
+/Hj-/Hi-1a+6R+9t+,1,,"expected in Q4 2026, excluded from the guidance"
 hm-ha-1b+2d+,1,,"the expected length of a growth spell is about 7 percent shorter per Gini point of more inequality, i.e. a 6 percentage point higher risk that the spell ends the next year"
-/Hm-/HP-/HL-4N+6f+,1,,the Jefferies target
+/Ho-/H6-4Y+6R+8s+9t+,1,,the consensus the adjusted EPS missed by 12.6 %
+/Ho-/H6-6R+8s+9t+,1,,the adjusted EPS reported against the consensus
+/HP-/H/-4Y+6f+9s+,1,,the one-year target estimate shown by Yahoo Finance
+/HP-/H/-6f+9t+fQ+,1,,"Neutral, 13 October 2026"
+/HP-/H/-6f+9t+fR+,1,,"Sector Perform, 9 October 2026"
+/HP-/H/-6f+9t+fS+,1,,"Hold, 22 October 2026"
+/HP-/H/-6f+9t+fT+,1,,"Market-Perform, 21 October 2026"
+/HP-/H/-6f+9t+fU+,1,,"Neutral, 9 July 2026"
+/HP-/H/-6f+9t+fV+,1,,"Hold, 21 October 2026"
+/HP-/H/-6f+9t+fW+,1,,"Equal Weight, 29 June 2026"
+/HP-/H/-6f+9t+fX+,1,,"Neutral, 8 July 2026"
+/HP-/H/-6f+9t+fY+,1,,"Hold, 7 May 2026"
 hP-hG-1b+2d+,1,,"the share of the global financial wealth of the households held in tax havens, three-quarters of it unrecorded"
 hP-hG-1b+2d+3r+6P+,1,,the offshore financial wealth of the households as share of the world GDP
 hP-hG-2d+3l+3p+6P+,1,,"12 trillion USD at the ECB 2023 average of 1.0813 USD per EUR; financial assets only, reported and unreported"
-/HP-/HL-/Gx-1u+6f+9t+,1,,"the average of the nine analyst targets, the eighth input of the page; the median is 80 CHF"
+/Hp-/HT-/HP-4N+6f+,1,,the UBS target
 hQ-0o-1Z+2T+Mb+PX+UU+,1,,"upwards of 1.5 million deaths in 30 OECD countries that could be averted by levelling the Gini coefficient of the income below 0.3, if the relation is causal"
 hQ-1b+Mb+PX+UU+,1,,"the share of the adult mortality in 30 OECD countries that could be averted by levelling the Gini coefficient of the income below 0.3, if the relation is causal"
+/Hq-/HT-/HP-4N+6f+,1,,the Jefferies target
 HR-1J-14-3l+3p+5H+,1,,"the monetised value of the heat-related deaths of people over 65 in 2023 in the world, the 222 billion EUR of problem_global_warming.json in trillion EUR; 240 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
 hS-Fx-1b+2d+,1,,"the share of all wealth owned by the richest 10 percent of the global population; the concentration itself, so no due to triple"
 HT-1J-3T+3l+3p+4N+5H+,1,,"the potential loss of the lack of education is the lifetime earnings lost by the learning poor (problem_education.json), so this reason causes the whole loss: 0.4998 percent of the world GDP of 110.047 trillion EUR"
 hT-Fx-1b+2d+,1,,"the share of all wealth owned by the poorest half of the global population; the concentration itself, so no due to triple"
-/HT-/Gx-1a+1u+6f+9t+,1,,the market capitalisation shown by finanzen.ch on 28 October 2026; 72.88 CHF times 1.808 billion shares gives 131.8
+/HT-/HP-/H/-1u+6f+9t+,1,,"the average of the nine analyst targets, the eighth input of the page; the median is 80 CHF"
 HU-1J-14-3l+3p+5H+,1,,"the annual cost 2000-2019 of the extreme weather attributable to climate change in the world, the 132.2 billion EUR of problem_global_warming.json in trillion EUR; 143 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
 hU-hP-1b+UV+,1,,"the share of their taxes that the 0.01 percent richest households of Norway, Sweden and Denmark evade, compared to less than 5 percent detected in random tax audits throughout the distribution"
 HW-Go-0n-39+,1,,"the loss is stated as a negative share, so the smaller share is the numerically higher bound"
@@ -1053,9 +1054,9 @@ HW-Go-1U-0n-,1,,"the loss is stated as a negative share, so the smaller share is
 HW-Go-1U-0o-,1,,"the loss is stated as a negative share, so the bigger share is the numerically lower bound"
 HW-Go-2J-0n-,1,,"the loss is stated as a negative share, so the smaller share is the numerically higher bound"
 HW-Go-2J-0o-,1,,"the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+/HX-/H/-1a+1u+6f+9t+,1,,the market capitalisation shown by finanzen.ch on 28 October 2026; 72.88 CHF times 1.808 billion shares gives 131.8
 hX-hP-1b+2d+,1,,"the share of the global offshore financial wealth that still evades taxation in the central scenario of the report of October 2023, down by a factor of about three in less than 10 years"
 HY-14-1e+4N+,1,,"how much bigger the loss in happy time points is than the loss in GDP, because htp counts the healthy life years that a warming costs and the GDP does not (concept paper: htp extends the lower two levels of Maslow by the DALY index); tuned so that the calculated share matches the number that the start page has used until now"
-/HY-1a+1t+6R+8s+9t+,1,,"up 35 %, 37 % comparable"
 HY-1e+39+4N+,1,,how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now
 HY-1e+3P+4N+,1,,how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now
 HY-1e+3R+4N+,1,,"how much bigger the loss in happy time points is than the loss in GDP, because poverty costs the basic needs that the GDP counts only by the small income of the poor; tuned so that the calculated share matches the number that the start page has used until now"
@@ -1077,27 +1078,25 @@ HZ-Go-14-0o-1a+3k+,1,,"the centre divided by 1.5, the range factor of a structur
 HZ-Go-14-0o-1b+,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 HZ-Go-1j-14-0n-,1,,the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 HZ-Go-1j-14-0o-,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
-/HZ-/H2-1b+8s+9t+,1,,down 0.6 points from 41.2 %
-/I7-/H4-wF-4N+,1,,the years of explicit cash flow growth before the terminal value
-/I7-/H5-4N+gT+,1,,"the perpetual growth after the explicit stage, the long-run nominal growth of the world economy"
-/I7-/H6-4N+gT+,1,,the perpetual growth of the dividend in the Gordon model; 0.82 to 0.94 CHF from 2021 to 2025 is about 3.5 % a year
-/I7-/H7-1b+4N+4Q+,1,,"the risk-free rate of the Swiss franc is low, the equity premium of 5 to 6 % is a convention"
-/I7-/H7-4N+gT+,1,,"the cost of equity, the sixth input of the page"
-/I7-/H9-wF-4N+,1,,the years over which the price is expected to reach the target; only used for the expected annual return
-/I7-/HH-1b+4N+4Q+,1,,a quality industrial with 10 % growth trades between 18 and 26 times; the middle is a judgement
-/I7-/HH-1e+4N+,1,,"the price-earnings ratio the reader considers fair on the 2027 earnings, the third input of the page"
-/I7-/HM-1b+4N+J1+,1,,the weight of the earnings multiple in the weighted target price
-/I7-/HN-1b+4N+J1+,1,,the weight of the discounted cash flow in the weighted target price
-/I7-/HO-1b+4N+J1+,1,,the weight of the dividend discount in the weighted target price
-/I7-/HQ-1b+4N+,1,,"the ninth input of the page: buy only above, sell only below this difference between target and price"
 ia-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the payment system
 ia-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because the dividend is small next to the concentration"
 ib-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the agencies and the cases
 ib-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the largest fortunes come from monopoly rents; a model for OECD countries finds that market power raises the wealth of the richest 10 percent and lowers the income of the poorest 20 percent (Ennis et al. 2019)"
+/IB-/H8-wF-4N+,1,,the years of explicit cash flow growth before the terminal value
+/IB-/H9-4N+gX+,1,,"the perpetual growth after the explicit stage, the long-run nominal growth of the world economy"
+/IB-/HA-4N+gX+,1,,the perpetual growth of the dividend in the Gordon model; 0.82 to 0.94 CHF from 2021 to 2025 is about 3.5 % a year
+/IB-/HB-1b+4N+4Q+,1,,"the risk-free rate of the Swiss franc is low, the equity premium of 5 to 6 % is a convention"
+/IB-/HB-4N+gX+,1,,"the cost of equity, the sixth input of the page"
+/IB-/HD-wF-4N+,1,,the years over which the price is expected to reach the target; only used for the expected annual return
+/IB-/HL-1b+4N+4Q+,1,,a quality industrial with 10 % growth trades between 18 and 26 times; the middle is a judgement
+/IB-/HL-1e+4N+,1,,"the price-earnings ratio the reader considers fair on the 2027 earnings, the third input of the page"
+/IB-/HQ-1b+4N+J1+,1,,the weight of the earnings multiple in the weighted target price
+/IB-/HR-1b+4N+J1+,1,,the weight of the discounted cash flow in the weighted target price
+/IB-/HS-1b+4N+J1+,1,,the weight of the dividend discount in the weighted target price
+/IB-/HU-1b+4N+,1,,"the ninth input of the page: buy only above, sell only below this difference between target and price"
+/Ib-/IB-1b+4N+,1,,the weight of the analyst consensus in the weighted target price
 ic-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the legal work
 ic-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because patents are one rent among several"
-/IC-/I7-/H4-1b+4N+4Q+,1,,"the backlog and the guidance support a high growth in the near years, the ten-year average is a guess"
-/IC-/I7-/H4-4N+gT+,1,,"the annual growth of the free cash flow per share over the explicit stage, the fifth input of the page"
 ie-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the valuation and collection
 ie-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a bigger share, because it is the only tax that reaches the stock, not the flow"
 If-1a+3p+4O+9v+K2+,1,,"1.45 percent of the GDP of China, in 2020 USD; 229.8 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
@@ -1119,8 +1118,8 @@ Ig-Go-0o-1b+39+,1,,the centre divided by 2.5 for the 80 percent probability rang
 Ig-Go-1j-0n-39+,1,,the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 Ig-Go-1j-0o-39+,1,,the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent
 ig-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because it is temporary and rare"
-/IG-/I7-1b+4N+4Q+,1,,between the 11 times ABB paid for the Mitsubishi business and the 19 times the market pays for ABB
-/IG-/I7-1e+4N+,1,,"the multiple the reader considers fair for the whole business, the seventh input of the page"
+/IG-/IB-/H8-1b+4N+4Q+,1,,"the backlog and the guidance support a high growth in the near years, the ten-year average is a guess"
+/IG-/IB-/H8-4N+gX+,1,,"the annual growth of the free cash flow per share over the explicit stage, the fifth input of the page"
 Ih-1d-1U-1e+4N+,1,,"the share of the world htp that the proprietary software gain uses, because the world htp is tuned to global warming and would give 11.9 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
 Ih-1e-1S-1e+4N+,1,,"the share of the world htp that the citizen participation gain uses, because the world htp is tuned to global warming and would give 23.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
 Ih-1e+39+4N+,1,,"the share of the world htp that the populism gain uses, because the world htp is tuned to global warming and would give 333 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
@@ -1140,21 +1139,19 @@ Ih-1Z-1e+3u+4N+,1,,"the share of the world htp that the disinformation gain uses
 Ih-2J-1e+4N+,1,,"the share of the world htp that the black-box AI gain uses, because the world htp is tuned to global warming and would give 23.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
 Ih-2N-1P-1e+4N+,1,,"the share of the world htp that the market power gain uses, because the world htp is tuned to global warming and would give 17.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
 Ih-2O-1T-1e+4N+,1,,"the share of the world htp that the GDP mismeasurement gain uses, because the world htp is tuned to global warming and would give 35.7 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
-/IH-/I7-1b+4N+J1+,1,,the weight of the enterprise value multiple in the weighted target price
-/II-/I7-1b+J1+,1,,"the weights are normalised, so the weighted target price has the weight of all methods together"
 ij-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of public funding and enforcement
 ij-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because it protects the other measures from being undone; in 1779 US policy issues the economic elites and the business groups had a strong influence on the decisions, the average citizens almost none (Gilens and Page 2014)"
 ik-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of independent agencies and courts in many countries
 ik-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because corruption is one channel of concentration; across countries more corruption goes together with clearly more income inequality, a rise of one standard deviation raises the Gini by about 11 points (Gupta et al. 2002)"
-/IK-/H2-1b+8s+9t+,1,,"a record Q3 margin, up 1.6 points"
-/IK-/H2-1b+8s+9t+gH+,1,,"the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
+/IK-/IB-1b+4N+4Q+,1,,between the 11 times ABB paid for the Mitsubishi business and the 19 times the market pays for ABB
+/IK-/IB-1e+4N+,1,,"the multiple the reader considers fair for the whole business, the seventh input of the page"
 iL-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of valuation and collection
 iL-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a bigger share, because inherited wealth is the most durable form of concentration; the OECD finds that inheritance taxes can be an important tool against wealth inequality, but today 24 OECD countries levy them and raise very little (OECD 2021)"
+/IL-/IB-1b+4N+J1+,1,,the weight of the enterprise value multiple in the weighted target price
+/IM-/IB-1b+J1+,1,,"the weights are normalised, so the weighted target price has the weight of all methods together"
 in-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the negotiations and the joint administration
 in-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the untaxed capital abroad is a main driver of concentration; households hold about 12 trillion USD offshore, about 12 percent of the world GDP, and billionaires pay an effective tax of only 0 to 0.5 percent of their wealth (EU Tax Observatory 2023)"
-/IN-/H2-1a+6R+8s+9t+,1,,including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork
 IO-14-1e+4N+,1,,"the person years needed to set up a solution per trillion EUR of annual damage, because a bigger problem needs a bigger first step; tuned so that the calculated effort matches the number that the start page has used until now"
-/IO-1a+6R+9u+JW+,1,,about 102 billion JPY in fiscal 2025
 IO-1e+39+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
 IO-1e+3P+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
 IO-1e+3R+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
@@ -1169,7 +1166,8 @@ IO-1T-1e+4N+,1,,the person years needed to set up a solution per trillion EUR of
 IO-1U-1e+4N+,1,,the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now
 IO-2J-1e+4N+,1,,"the person years needed to set up a solution per trillion EUR of annual damage, high because a public AI has to be built before it reduces any loss; tuned so that the calculated effort matches the number that the start page has used until now"
 io-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because it ends bank secrecy but not the legal avoidance; after the start of the exchange the deposits in tax havens fell by about 11.5 percent, but part of the money moved to the United States, which does not exchange (Casi et al. 2020)"
-/IP-1e+1t+8s+9t+,1,,the leverage the CFO named at the end of Q3
+/IO-/H6-1b+8s+9t+,1,,"a record Q3 margin, up 1.6 points"
+/IO-/H6-1b+8s+9t+gL+,1,,"the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
 IP-1e+39+4N+,1,,"the person years needed to set up a solution per billion USD of its cost, the 3 person years per 55 billion USD of the carbon border tariff of problem_global_warming.json, so that the effort of a populism solution is comparable to the effort of a climate solution"
 IP-1e+3P+4N+,1,,"the person years needed to set up a solution per billion USD of its cost, the 3 person years per 55 billion USD of the carbon border tariff of problem_global_warming.json, so that the effort of a health solution is comparable to the effort of a climate solution"
 IP-1e+3R+4N+,1,,"the person years needed to set up a solution per billion USD of its cost, the 3 person years per 55 billion USD of the carbon border tariff of problem_global_warming.json, so that the effort of a poverty solution is comparable to the effort of a climate solution"
@@ -1191,9 +1189,12 @@ IQ-1J-14-3l+3p+5H+,1,,"the potential income loss of 2023 from the heat-related l
 iq-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium-small share, because the hidden owner is the main tool of evasion; after the UK made the owners of property held by foreign companies public, new purchases through tax haven companies fell, but tens of billions of GBP of property are still held through havens that do not report (Collin et al. 2025)"
 ir-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the legal work and the enforcement
 ir-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the loopholes are where the effective rate of the rich is lost; the 400 richest US families paid on average only 8.2 percent of their income including the untaxed gains in federal income tax in 2010 to 2018 (Leiserson and Yagan 2021)"
+/IR-/H6-1a+6R+8s+9t+,1,,including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork
 IS-1a+2d+3p+4O+9v+,1,,the monetised value of the heat-related deaths of people over 65 in 2023; 240 billion USD at the ECB 2023 average of 1.0813 USD per EUR
+/IS-1a+6R+9u+JW+,1,,about 102 billion JPY in fiscal 2025
 is-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the rule change
 is-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a small share, because it closes one loophole of one country group"
+/IT-1e+1t+8s+9t+,1,,the leverage the CFO named at the end of Q3
 it-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the rule change
 iT-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of public and subsidised building in the expensive cities
 it-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because the lower rate on gains is the main reason the rich pay less; in the US a capital gains rate of 38 to 47 percent would still raise the most revenue, so gains can be taxed at income tax rates (Agersnap and Zidar 2021)"
@@ -1232,7 +1233,6 @@ ix-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of extend
 iX-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the tax support
 ix-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because education is the main way up that concentration blocks; countries with more inequality have less mobility between the generations, in the Nordic countries less than a fifth of the advantage of a father passes to his son, in the US about half (Corak 2013)"
 iX-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because it spreads the capital income that concentrates"
-/IX-/I7-1b+4N+,1,,the weight of the analyst consensus in the weighted target price
 iy-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the grants
 iy-Gq-1b+4N+,1,,"the share of the loss of wealth concentration that the solution avoids if it is fully in place: a medium share, because it gives the bottom half a capital stock; a simulation of baby bonds for every newborn in the US cuts the median wealth gap between young white and black adults from a factor of 16 to 1.4 and raises the wealth of all young adults (Zewde 2020)"
 iz-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the seed capital and the management
@@ -1281,14 +1281,6 @@ jm-jj-9t+SU+,1,,1.1 c€ per kWh excluding VAT for the surplus of an installatio
 jm-jj-9t+W.+,1,,54.57 EUR per MWh without VAT for a rooftop installation up to 30 kWp from 1 July 2026
 Jo-0n-1a+2d+3p+3q+9p+,1,,4 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 Jo-0o-1a+2d+3p+3q+9p+,1,,2 billion USD at the ECB 2023 average of 1.0813 USD per EUR
-/JO-/IS-1e+4N+,1,,the fair P/E of this row of the grid
-/JO-/IT-1e+4N+,1,,the fair P/E of this row of the grid
-/JO-/IU-1e+4N+,1,,the fair P/E of this row of the grid
-/JO-/IV-1e+4N+,1,,the fair P/E of this row of the grid
-/JO-/IW-1e+4N+,1,,the fair P/E of this row of the grid
-/JO-/J4-4N+6R+,1,,the EPS 2027 of this column of the grid
-/JO-/J5-4N+6R+,1,,the EPS 2027 of this column of the grid
-/JO-/J6-4N+6R+,1,,the EPS 2027 of this column of the grid
 JQ-HU-1a+2d+3p+4O+,1,,2000 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 JQ-HU-1a+3p+4O+5N+,1,,65.4 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 JQ-HU-1a+3p+4O+Fs+,1,,934.7 billion USD at the ECB 2023 average of 1.0813 USD per EUR
@@ -1297,6 +1289,14 @@ JQ-HU-1a+3p+4O+K3+,1,,112.2 billion USD at the ECB 2023 average of 1.0813 USD pe
 JQ-HU-1a+3p+4O+K4+,1,,90.8 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 JQ-HU-1a+3p+4O+K5+,1,,24.8 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 JQ-HU-1a+3p+4O+KA+,1,,33.7 billion USD at the ECB 2023 average of 1.0813 USD per EUR
+/JS-/Ia-1e+4N+,1,,the fair P/E of this row of the grid
+/JS-/IW-1e+4N+,1,,the fair P/E of this row of the grid
+/JS-/IX-1e+4N+,1,,the fair P/E of this row of the grid
+/JS-/IY-1e+4N+,1,,the fair P/E of this row of the grid
+/JS-/IZ-1e+4N+,1,,the fair P/E of this row of the grid
+/JS-/J8-4N+6R+,1,,the EPS 2027 of this column of the grid
+/JS-/J9-4N+6R+,1,,the EPS 2027 of this column of the grid
+/JS-/JA-4N+6R+,1,,the EPS 2027 of this column of the grid
 jt-jj-4N+VP+,1,,a round price to check the formulas
 jt-jq-jj-5N+,1,,"the national average price of the consumption band DC including all taxes and levies, Eurostat geo code DE"
 jt-jq-jj-LN+,1,,"the national average price of the consumption band DC including all taxes and levies, Eurostat geo code HU"
@@ -1979,8 +1979,6 @@ TY-TC-0o-1b+Fu+Gl+,1,,the compliance cost amounts to up to 4-5 percent of the in
 TY-TC-0o-1Z+3p+9u+Gl+,1,,the total aggregate cost of compliance by 2025; the source states no centre value
 TY-TI-TC-0n-1b+Fu+Gl+,1,,the verification costs could amount to another 2-5 percent of the investment in high-risk AI
 TY-TI-TC-0o-1b+Fu+Gl+,1,,the verification costs could amount to another 2-5 percent of the investment in high-risk AI
-/.T-zB-0L+2Y+KK+,1,,with one EPR
-//U-2T+Jj+bf+,1,,filed on 6 October 2026; 50000 were needed
 Ua-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the marking systems
 Ua-Gq-1b+4N+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a small share, because the mark shows the maker, not the error; a hidden mark in the word choice lets a detector find model made text from a short span without access to the model, but says nothing about whether the text is right (Kirchenbauer et al. 2023)"
 Ub-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the audit firms
@@ -2047,12 +2045,10 @@ Uy-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of writin
 UY-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the retrieval systems
 Uy-Gq-1b+4N+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a medium-small share, because a documented limit is a known limit"
 UY-Gq-1b+4N+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a medium share, because a cited claim can be checked; but in four search based assistants only 51.5 percent of the sentences are fully backed by their citations and 74.5 percent of the citations support their sentence (Liu, Zhang and Liang 2023)"
-//U-yX-4N+CI+,1,,below this difference of the average cost the cost argument is called undecided; about 11 CHF per year for an H4 household
 Uz-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the programmes
 UZ-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the signing infrastructure
 Uz-Gq-1b+4N+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a small share, because job loss is a different harm than the wrong answer"
 UZ-Gq-1b+4N+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a small share, because it marks the origin, not the truth; an independent security analysis finds that the current C2PA standard does not yet reach its own security goals and should not yet be relied on for high stakes uses (Golaszewski et al. 2026)"
-/.u-zW-0L+4N+,1,,without the new plant it produces nothing
 V.-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the negotiations
 v7-1b+4N+4Q+aK+,1,,"the published figures span a factor of five, so the middle is a guess"
 V7-1b+9v+Pj+,1,,the share with high or moderately high trust in the national government; not attributed to the lack of citizen participation by the source
@@ -2247,7 +2243,7 @@ Y5-Gq-1b+4N+,1,,"the share of the loss of disinformation that the solution avoid
 Y6-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the software and the first data
 Y6-Gq-1b+4N+,1,,"the share of the loss of disinformation that the solution avoids if it is fully in place: a small share, because a sourced fact is easy to find, but people must look for it"
 yb-1b+2Y+4F+Ew+,1,,share of the Swiss electricity production today
-yf-ya-/d+b8+,1,,2040 to 2050 after 13 years of political process and licensing
+yf-ya-wF-b8+,1,,2040 to 2050 after 13 years of political process and licensing
 YP-YK-1b+9v+Gl+,1,,"persons aged 25 to 64 with a tertiary education, the comparison to the unemployment rate of the persons with at most a lower secondary education"
 YQ-1Z+2T+2d+9v+,1,,"the children, adolescents and youth of primary and secondary school age who are not in school; the size of the lack of education and not a cost that the source attributes to it, so no due to lack of education triple"
 ys-ya-yU-b8+,1,,"personnel, maintenance, retrofits, fuel, decommissioning and waste"
@@ -2293,6 +2289,7 @@ yY-N/+RW+b5+,1,,"54 times rooftop PV, 679 times onshore wind"
 YY-YS-YN-1b+2d+,1,,"the average reduction of the all-cause adult mortality risk per additional year of education, 95 percent uncertainty interval 1.8 to 2.0 percent"
 YY-YS-YO-1b+2d+,1,,"adults with 12 years of education compared to adults with no schooling, 95 percent uncertainty interval 23.0 to 26.1 percent"
 yz-1b+2Y+4N+4Q+KK+bG+,1,,depends on the decarbonisation and the price spreads of the neighbours
+/.Y-zB-0L+2Y+KK+,1,,with one EPR
 YZ-YT-YN-1b+2d+Mk+,1,,"the average reduction of the under-5 mortality per additional year of schooling of the mother, 95 percent CI 2.82 to 3.23 percent"
 YZ-YT-YN-1b+2d+Qv+,1,,"the average reduction of the under-5 mortality per additional year of schooling of the father, 95 percent CI 1.35 to 1.72 percent"
 YZ-YT-YO-1b+2d+Mk+,1,,"children of mothers with 12 years of education compared to mothers with no education, 95 percent CI 29.0 to 32.6 percent"
@@ -2301,6 +2298,7 @@ yz-yU-2Y+4N+KK+bG+,1,,between the annual average of about 90 and the winter peak
 z0-ya-1b+4N+4Q+,1,,"a value judgement of the reader, not a measurement"
 z0-ya-yU-4N+,1,,default of the calculator: only the cost counts; the BAK value of 520 million CHF per year for about 4.3 TWh of avoided winter import is about 120 CHF per MWh
 z1-0L+2Y+KK+,1,,"Energy Perspectives 2050+, scenario ZERO basis"
+//Z-2T+Jj+bf+,1,,filed on 6 October 2026; 50000 were needed
 z3-yX-2Y+9t+VT+,1,,median
 z8-ya-0f+H4+Ig+,1,,built by the models with state support and a WACC of 5 percent
 z9-ya-0f+H4+,1,,in two of the four models; the other two build none
@@ -2309,11 +2307,9 @@ Za-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if 
 zA-ya-0f+H4+,1,,in three of the four models even with support
 Zb-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the books and the shelves
 Zb-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because children who practise reading read better, but books alone rarely change teaching"
-zB-ya-Zy-1Z+6f+b8+,1,,per year incl. the state support of 625 million; 938 million net of it
 zB-yg-ya-1Z+6f+b8+,1,,S-curve of the capital outflow 2040 to 2050
 zB-yq-ya-b8+be+,1,,per year over 60 years of operation incl. the annualised construction
 zB-yt-ya-yU-b9+,1,,the low variant of the study: one unit
-zB-yv-ya-1Z+6f+b8+,1,,per year; the market pays 55 percent of the levelised cost
 Zc-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the training of the committees and the school grants
 Zc-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because it improves the attendance and the use of the money more than the learning itself"
 Zd-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the classrooms that end the double shifts
@@ -2333,30 +2329,30 @@ Zg-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the cost of the b
 ZG-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of training the home visitors and the health workers
 Zg-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because children with disabilities are a large part of the out-of-school children"
 ZG-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because early stimulation of stunted toddlers raised their adult earnings by a quarter (Gertler et al. 2014)"
-zg-ya-yV-b8+,1,,Olkiluoto 3 inflated to prices of 2024 plus a Swiss surcharge of 11.3 percent
-zg-ya-yV-b9+,1,,MIT estimate for the next AP1000 plus 15 percent risk buffer
-zg-zA-ya-yV-,1,,the level of recent projects in Europe and the US
 Zh-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the extra classrooms and teachers in the host countries
 ZH-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of selecting and training the coaches
 Zh-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because displaced children are a small but fast growing group that often loses years of school"
 ZH-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because coaching raises achievement by about a fifth of a standard deviation, although less in big programmes (Kraft et al. 2018)"
-zh-ya-1b+4N+,1,,S-curve: the full investment is on average financed over 40 percent of the construction time; reproduces the 2868 million CHF of interest of the BAK base case within 1 percent
-zh-ya-1b+4N+4Q+,1,,calibrated on one study
+zh-ya-yV-b8+,1,,Olkiluoto 3 inflated to prices of 2024 plus a Swiss surcharge of 11.3 percent
+zh-ya-yV-b9+,1,,MIT estimate for the next AP1000 plus 15 percent risk buffer
+zh-zA-ya-yV-,1,,the level of recent projects in Europe and the US
 ZI-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of reforming the curricula of the teacher colleges
 ZI-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because general workshops change little unless they are linked to classroom practice"
-zi-yw-yU-KK+,1,,default of the calculator: a level between the Swiss ranges of large rooftop PV (50 to 120) and small rooftop PV (60 to 130) and the German PV cost (41 to 50)
+zi-ya-1b+4N+,1,,S-curve: the full investment is on average financed over 40 percent of the construction time; reproduces the 2868 million CHF of interest of the BAK base case within 1 percent
+zi-ya-1b+4N+4Q+,1,,calibrated on one study
+zj-yw-yU-KK+,1,,default of the calculator: a level between the Swiss ranges of large rooftop PV (50 to 120) and small rooftop PV (60 to 130) and the German PV cost (41 to 50)
 ZK-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the reading materials and a short training
 ZK-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because decoding is the first step to reading a simple text"
 Zl-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of writing and printing books in many languages
 ZL-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the cost of the kitchens, the supply chains and the first year of meals"
 Zl-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because many children are taught in a language they do not understand"
 ZL-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because a fed child comes to school and can concentrate"
-zl-zB-ya-1Z+6f+b8+,1,,"per year: avoided hedging cost 50, avoided outage damage 50, avoided shortage damage 420 million CHF, conservative"
-zm-1b+4N+4Q+,1,,"the share of PV in the alternative mix is the uncertainty, not the PV profile"
 Zm-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the independent tests and the payroll systems
 ZM-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of training the teachers to hand out the pills
 Zm-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because a small bonus raised maths scores by more than a quarter standard deviation (Muralidharan & Sundararaman 2011)"
 ZM-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because it cut the absence from school by a quarter but did not raise the test scores (Miguel & Kremer 2004)"
+zm-zV-zB-ya-1Z+b8+,1,,"per year: avoided hedging cost 50, avoided outage damage 50, avoided shortage damage 420 million CHF, conservative"
+zn-1b+4N+4Q+,1,,"the share of PV in the alternative mix is the uncertainty, not the PV profile"
 Zn-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the devices and the reporting systems
 ZN-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the screening and the first glasses
 Zn-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because daily checks cut teacher absence by a fifth and raised the test scores (Duflo et al. 2012)"
@@ -2367,30 +2363,34 @@ Zo-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if 
 ZO-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because the transfers raise enrolment and attendance but the test scores only a little (Baird et al. 2014)"
 ZP-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of replacing the fees in the first year and of the extra places
 ZP-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because a free place added more than a year of secondary school and higher test scores (Duflo et al. 2021)"
-zp-z3-yX-2Y+4N+KK+VT+,1,,"today's median energy tariff kept in real terms; shifts only the level of the household price, not the difference"
-zp-zk-0L+2Y+Id+KK+,1,,the highest of the four models
-zp-zk-0L+2Y+Ig+KK+,1,,the lowest of the four models
-zp-zk-0L+2Y+KK+,1,,balance model; peak 8.1 TWh in 2045
 ZQ-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the classrooms missing in Sub-Saharan Africa and South Asia
 ZQ-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because a large building programme raised schooling and wages (Duflo 2001), but most children already have a primary school nearby"
-zq-yi-ya-1b+4N+CB+,1,,r / (1 - (1 + r)^-n) with r = 0.08 and n = 60 years; assumed like the factor for the de-risked WACC
+zq-z3-yX-2Y+4N+KK+VT+,1,,"today's median energy tariff kept in real terms; shifts only the level of the household price, not the difference"
+zq-zl-0L+2Y+Id+KK+,1,,the highest of the four models
+zq-zl-0L+2Y+Ig+KK+,1,,the lowest of the four models
+zq-zl-0L+2Y+KK+,1,,balance model; peak 8.1 TWh in 2045
 ZR-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the earnings surveys and the materials
 ZR-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because students who learned the real returns stayed a quarter year longer in school (Jensen 2010)"
-zt-/K-2Y+Ag+bG+,1,,"winter import mix 2022/23 from France, Germany, Austria and Italy"
+zr-yi-ya-1b+4N+CB+,1,,r / (1 - (1 + r)^-n) with r = 0.08 and n = 60 years; assumed like the factor for the de-risked WACC
 ZU-1h-1a+4N+6R+,1,,"the cost to set up the solution worldwide: the cost of the devices, the power and the software in local languages"
 ZU-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because adaptive software raised maths scores by a third of a standard deviation in a few months (Muralidharan et al. 2019)"
+zu-/K-2Y+Ag+bG+,1,,"winter import mix 2022/23 from France, Germany, Austria and Italy"
 zU-ya-yU-4N+b8+,1,,"the BAK study counts no reserve for the new plant, so the BAK base case of the calc-validation chain keeps its numbers"
-zu-zB-ya-yU-b8+,1,,"7 to 9 CHF per MWh against the scenario without new NPP, derived from Schwarz et al. 2023"
 ZV-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the call centres and the training of the tutors
 ZV-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because calls with text messages raised learning by a tenth of a standard deviation at very low cost (Angrist et al. 2022)"
-zv-zp-yU-2Y+KK+,1,,130 to 135 CHF per MWh in the most expensive winter month
+zv-zB-ya-yU-b8+,1,,"7 to 9 CHF per MWh against the scenario without new NPP, derived from Schwarz et al. 2023"
+zV-zB-ya-Zy-1Z+b8+,1,,per year incl. the state support of 625 million; 938 million net of it
+zV-zB-yv-ya-1Z+b8+,1,,per year; the market pays 55 percent of the levelised cost
 ZW-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of recruiting and training the tutors
 ZW-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because it helps the children with the biggest gap to the curriculum"
-zW-zU-yU-4N+,1,,"the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CHF per kW and year of the reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because neither source attributes a reserve to a new plant"
+zw-zq-yU-2Y+KK+,1,,130 to 135 CHF per MWh in the most expensive winter month
 ZX-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the bicycles for one cohort
 ZX-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because it raised the secondary enrolment of girls by a third, but only where school is far (Muralidharan & Prakash 2017)"
+zX-zU-yU-4N+,1,,"the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CHF per kW and year of the reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because neither source attributes a reserve to a new plant"
 ZY-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of the test design and the statistics units
 ZY-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because a system that does not measure learning cannot target it"
 z.-yU-2Y+4N+KK+bH+,1,,low because all neighbours export PV at noon
+//Z-yX-4N+CI+,1,,below this difference of the average cost the cost argument is called undecided; about 11 CHF per year for an H4 household
 ZZ-1h-1a+4N+6R+,1,,the cost to set up the solution worldwide: the cost of training the millions of missing teachers
 ZZ-Gq-1b+4N+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because the first grades in many poor countries have classes of eighty and more"
+/.z-zX-0L+4N+,1,,without the new plant it produces nothing

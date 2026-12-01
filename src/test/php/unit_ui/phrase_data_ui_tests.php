@@ -194,6 +194,14 @@ class phrase_data_ui_tests
     const string SORT_RES_A = '4';
     const string SORT_RES_B = '5';
     const string SORT_RES_NONE = '6';
+    // the ids of a page cache: a value with a number as id, a value with a compact key as its group id, a result with
+    // the next number, the id that a value without id gets, which is above the ids of the values and of the results,
+    // and the id that a result without id gets, which is above the new value
+    const int CACHE_VALUE_ID = 1;
+    const string CACHE_GROUP_KEY = 'f0-eu-ee-2j+3G+';
+    const int CACHE_RESULT_ID = 2;
+    const int CACHE_NEW_VALUE_ID = 3;
+    const int CACHE_NEW_RESULT_ID = 4;
     // the json fields of the objects of the answer without the results
     const array OBJECT_FIELDS = [
         json_fields::WORDS,
@@ -627,6 +635,34 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $no_calc_pdf, $this->pdf_string(msg_id::CALCULATOR_DEFINITION_SETUP->text()));
         $test_name = '... and no editor field';
         $t->assert_text_not_contains($test_name, $no_calc_pdf, $this->pdf_string($field_name));
+
+        // a value and a result of the same phrases have the same group id, so a new id that repeats the id of a
+        // result would show the value instead of the result, e.g. the empty break-even of the NPP vote
+        $test_name = 'the page cache keeps the group id of a value that is a compact key';
+        $cache_doc = [json_fields::SELECTION => [self::SORT_PAGE], json_fields::VALUES => [
+            [json_fields::ID => self::CACHE_VALUE_ID, json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_NUM_A],
+            [json_fields::ID => self::CACHE_GROUP_KEY, json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_NUM_B],
+            [json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_NUM_NONE]
+        ], json_fields::RESULTS => [
+            [json_fields::ID => self::CACHE_RESULT_ID, json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_RES_A]
+        ]];
+        $cache_dto = new calculator_definition_report()->page_cache($cache_doc, $msg);
+        $cache_values = $cache_dto->page_data[json_fields::VALUES];
+        $key_id = $cache_values[1][json_fields::ID];
+        $t->assert($test_name, $key_id, self::CACHE_GROUP_KEY);
+        $test_name = '... and gives a value without id the next id above the ids of the values and of the results';
+        $new_id = $cache_values[2][json_fields::ID];
+        $t->assert($test_name, $new_id, self::CACHE_NEW_VALUE_ID);
+        // negative: an id that is a number is not replaced either
+        $test_name = '... but keeps the id of a value that has a number as id';
+        $int_id = $cache_values[0][json_fields::ID];
+        $t->assert($test_name, $int_id, self::CACHE_VALUE_ID);
+        $test_name = '... and a result without id the next id above the new value';
+        $res_doc = $cache_doc;
+        $res_doc[json_fields::RESULTS][] = [json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_RES_B];
+        $res_dto = new calculator_definition_report()->page_cache($res_doc, $msg);
+        $new_res_id = $res_dto->page_data[json_fields::RESULTS][1][json_fields::ID];
+        $t->assert($test_name, $new_res_id, self::CACHE_NEW_RESULT_ID);
 
         // a child that the save has added has no stored results, so the page copies those of the first child; the
         // seed of the current snapshot without the results of the second child must give the numbers of the full one

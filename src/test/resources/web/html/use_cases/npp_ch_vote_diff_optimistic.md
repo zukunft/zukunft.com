@@ -2,57 +2,13 @@
 
 Change the generated page npp_ch_vote_js.html#optimistic so that it shows what the hand made sample npp_ch_vote_sample.html#optimistic shows: add what is missing, correct what differs and remove what only the generated page has, unless the sample lacks it by mistake. A number can differ for a good reason, because the sample calculates its numbers with its own script, so check the value or the formula before changing it. Fix a finding in the use case json or in the calculator renderer, never in the sample or in the generated snapshot.
 
-## Missing in the generated page (3)
+## Missing in the generated page (0)
 
-- list item: Too late for the gap it is meant to close About 23 years from the vote to commercial operation (2050); the existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten years of debate with nothing built. [2]
-- list item: No cheaper electricity bill The models do not show a lower energy part of the tariff with new plants than with renewables; subsidies paid through the grid surcharge raise the bill.
-- list item: Accident, waste and cluster risk A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be covered - the pro study leaves the risk side out; an insurance study prices the risk below 0.0001 Rp/kWh, the opponents call it uninsurable. [2]
+## Different (1)
 
-## Different (32)
-
-- field: Construction cost (overnight), unit: the sample shows "CHF/kW" and the generated page "CHF per kW"
-- field: Construction time, unit: the sample shows "a" and the generated page ""
-- field: Cost of the renewable alternative, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: System cost of intermittent supply, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Value of secured winter supply, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Reserve cost of the new plant, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Economic lifetime, unit: the sample shows "a" and the generated page ""
-- field: Economic lifetime, hint: the sample shows "" and the generated page "[2]"
-- field: Operating cost incl. fuel, decommissioning, waste, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Interest-during-construction factor, unit: the sample shows "share" and the generated page "%"
-- field: Interest-during-construction factor, value: the sample shows "0.4" and the generated page "40"
-- field: Winter share of nuclear output, unit: the sample shows "share" and the generated page "%"
-- field: Winter share of nuclear output, value: the sample shows "0.55" and the generated page "55"
-- field: Winter share of the renewable alternative, unit: the sample shows "share" and the generated page "%"
-- field: Winter share of the renewable alternative, value: the sample shows "0.3" and the generated page "30"
-- field: Winter import price 2050, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Summer export price 2050, unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Market price 2050 (real), unit: the sample shows "CHF/MWh" and the generated page "CHF per MWh"
-- field: Grid, metering and levies per kWh, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
-- field: Energy tariff 2050 without new plants, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
-- field: Energy tariff 2050 without new plants, hint: the sample shows "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference" and the generated page "Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference [6]"
-- field: Decision threshold, unit: the sample shows "Rp/kWh" and the generated page "Rp per kWh"
 - row: New nuclear plant / Annual production, cells: the sample shows "12.14 TWh | 0 TWh | 12.14 TWh" and the generated page "12.14 TWh | 0.00 TWh | +12.14 TWh"
-- row: New nuclear plant / Levelised cost of electricity, cells: the sample shows "92.9 CHF/MWh | 100.0 CHF/MWh | -7.1 CHF/MWh" and the generated page "92.9 CHF per MWh | 100.0 CHF per MWh | -7.1 CHF per MWh"
-- row: New nuclear plant / Subsidy need above the market price, cells: the sample shows "200 million CHF/a |  | " and the generated page "200 million CHF |  | "
-- row: Winter balance / Net value of the shifted trade, cells: the sample shows "182 million CHF/a |  | " and the generated page "182 million CHF |  | "
-- row: Winter balance / Value of secured winter supply, cells: the sample shows "0 million CHF/a |  | " and the generated page "0 million CHF |  | "
-- row: Cost for the consumers / Annual cost of the compared kilowatt-hours, cells: the sample shows "1'127 million CHF/a | 1'396 million CHF/a | -269 million CHF/a" and the generated page "1'127 million CHF | 1'396 million CHF | -269 million CHF"
-- row: Cost for the consumers / Average electricity cost, cells: the sample shows "11.75 Rp/kWh | 12.10 Rp/kWh | -0.35 Rp/kWh" and the generated page "11.75 Rp per kWh | 12.10 Rp per kWh | -0.35 Rp per kWh"
-- row: Cost for the consumers / Household price, cells: the sample shows "27.35 Rp/kWh | 27.70 Rp/kWh | -0.35 Rp/kWh" and the generated page "27.35 Rp per kWh | 27.70 Rp per kWh | -0.35 Rp per kWh"
-- row: Cost for the consumers / Household bill at 4'500 kWh, cells: the sample shows "1'231 CHF/a | 1'247 CHF/a | -16 CHF/a" and the generated page "1'231 CHF | 1'247 CHF | -16 CHF"
-- row: Cost for the consumers / Break-even construction cost, cells: the sample shows "7'691 CHF/kW |  | " and the generated page "7'691 CHF per kW |  | "
 
-## Only in the generated page (8)
-
-- list item: Too late for the gap it is meant to close About 23 years from the vote to commercial operation (2050); the existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten years of debate with nothing built. [2][13]
-- list item: No cheaper electricity bill The models do not show a lower energy part of the tariff with new plants than with renewables; subsidies paid through the grid surcharge raise the bill. [14]
-- list item: Accident, waste and cluster risk A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be covered - the pro study leaves the risk side out; an insurance study prices the risk below 0.0001 Rp/kWh, the opponents call it uninsurable. [2][15]
-- list item: SRF Blackout initiative 2026
-- list item: 20 Minuten referendum filed 2026
-- list item: SRF Axpo energy report 2026
-- list item: SES fact sheet ETH study 2026
-- list item: SSES position paper 2025
+## Only in the generated page (0)
 
 ## Different order (1)
 

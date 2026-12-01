@@ -88,6 +88,11 @@ class calculator_definition_report
         json_fields::VALUES,
         json_fields::RESULTS
     ];
+    // the lists whose objects have the id of their phrase group, so that a value and a result of the same phrases have the same id
+    const array GROUP_ID_LISTS = [
+        json_fields::VALUES,
+        json_fields::RESULTS
+    ];
 
     /**
      * @param array $doc the data of the page as the calculator editor exports it (the format of the phraseData api)
@@ -353,21 +358,40 @@ class calculator_definition_report
     /**
      * @param array $doc the data of the page as the editor exports it
      * @return array the data in which an object that the editor has added and that has no id yet has an id
-     *               above the ids of its list, so that the page can show it like a saved object
+     *               above the ids of its list, so that the page can show it like a saved object; a group id that
+     *               is a compact key is kept, and a new value or result gets an id above both lists
      */
     private function with_ids(array $doc): array
     {
         foreach (self::OBJECT_LISTS as $fld) {
             $objects = $doc[$fld] ?? [];
-            $next = $this->max_id($objects) + 1;
+            $next = $this->max_id($this->objects_of_same_ids($doc, $fld)) + 1;
             foreach ($objects as $pos => $obj) {
-                if (is_array($obj) and !is_int($obj[json_fields::ID] ?? null)) {
+                if (is_array($obj) and !isset($obj[json_fields::ID])) {
                     $doc[$fld][$pos][json_fields::ID] = $next;
                     $next++;
                 }
             }
         }
         return $doc;
+    }
+
+    /**
+     * @param array $doc the data of the page
+     * @param string $fld the list that gets the new ids e.g. json_fields::VALUES
+     * @return array the objects whose ids a new id of the list must not repeat e.g. the values and the results for a new value
+     */
+    private function objects_of_same_ids(array $doc, string $fld): array
+    {
+        $lists = [$fld];
+        if (in_array($fld, self::GROUP_ID_LISTS)) {
+            $lists = self::GROUP_ID_LISTS;
+        }
+        $result = [];
+        foreach ($lists as $lst_fld) {
+            $result = array_merge($result, $doc[$lst_fld] ?? []);
+        }
+        return $result;
     }
 
     /**

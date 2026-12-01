@@ -139,6 +139,33 @@ Planned in `npp_ch_vote.json` (every new object at the end of its block) and `np
   break-even with the reserve, the levelised cost row and the verdict texts with the cost of the new plant
 - the sources BFE, ZHAW, ElCom and the Federal Council dispatch, added to `new NPP sources` as [7] to [10]
 
+#### Follow-up request of 2026-11-30
+
+"fix the points 1, 3, 4 and 5" of the review after the run:
+1. "Winter supply gap" is missing and only in the generated page at once, because the snapshot puts the number behind
+   "(" on its own line, so the compare reads "( 28 % in 2024)"; the compare ignores the space after an opening bracket
+3. the verdict of the page that `run_npp_sensitivity` builds from the phraseData walk reads "The break-even
+   construction cost is  CHF/kW" while the server page shows 7'435; no test checks it and the code does not show
+   whether only the filled page loses it (the number set back after the cells) or also the plain page (the walk), so
+   the test checks the text of both pages, which the next run shows
+4. the status of the review section in `pending.md` named the run as still to come
+5. the comment of the two sensitivity cell consts named the second number the verdict number
+(point 2, the levelised cost row with the reserve against the sensitivity cell without it, waits for a decision)
+
+Decision on point 2: "rename the row to Cost of the new plant incl. reserve"; the sensitivity cells keep the
+levelised cost without the reserve.
+
+"do the next tasks of 'NPP vote: the review of the numbers by a reader (2026-11-30)' and remove the tasks done": the
+only open task is the empty break-even of point 3; its check has not run yet, and the seed of
+`npp_ch_vote_editor.html` shows that the walk sends the result (7435.0061), so the review section of `pending.md` is
+replaced by a section with that task and what is known; no code change.
+
+"try to fix '- list item: Too late for the gap ... - list item: No cheaper electricity bill ... - list item: Accident,
+waste and cluster risk ...' in '# Differences of npp_ch_vote.html to npp_ch_vote_sample.html ...'": the three
+arguments differ only by the sources that the generated page cites and the sample lacks (section 2 left it to the
+developer); answer: "Add them to the sample", so the sample gets the five sources of the data as [11] to [15] and
+their citations.
+
 ### Expected changes
 
 | file | old lines | new lines | target / reason |
@@ -160,3 +187,67 @@ Planned in `npp_ch_vote.json` (every new object at the end of its block) and `np
 | file | old | new | reason |
 |---|---|---|---|
 | `src/test/php/unit_read/system_views_read_tests.php` (`NPP_SENSITIVITY_INPUT_CELL`, `NPP_SENSITIVITY_OTHER_CELL`) | `114 (-0.01)`, `66 (-0.77)` | `114 (+0.19)`, `66 (-0.58)` | the reserve raises the average cost of every cell by 0.20 Rp/kWh; the levelised cost of the cell stays without the reserve; the plan missed these two consts, so `run_npp_ch_vote_editor` and `run_npp_sensitivity` failed (values from the `calculate` of the sample with node) |
+| `src/test/php/utils/html_page_diff.php` (`text`, new const `BRACKET_SPACE`) and `system_views_read_tests.php` (compare tests) | the space before a punctuation mark ignored | also the space after an opening bracket ignored, with a test and a negative test (a space after a word stays) | follow-up point 1: `npp_ch_vote_diff*.md` lose "Winter supply gap" from "Missing" and "Only in the generated page" (4 → 3, 9 → 8) |
+| `system_views_read_tests.php` (`run_npp_sensitivity`, new const `NPP_BREAK_EVEN_TEXT`) | no check of the verdict text | the plain and the filled page name the break-even construction cost of 7'435 CHF/kW | follow-up point 3: the next run shows which of the two loses the number; the cause is not fixed yet |
+| `docs/llm/pending.md` (status of the review section); the comment of `NPP_SENSITIVITY_*_CELL` | "waiting for the run"; "the verdict number" | the run done with the open points 2 and 3; "the change of the average electricity cost incl. the reserve" | follow-up points 4 and 5 |
+| `npp_ch_vote.json` (`new NPP row levelised cost label`) and `npp_ch_vote_sample.html` (as an exception) | "Levelised cost of electricity" | "Cost of the new plant incl. reserve" | decision on point 2: the row shows the levelised cost plus the reserve; the NPP snapshots, the editor fixtures and the row names in `npp_ch_vote_diff*.md` change with it |
+| `npp_ch_vote_diff*.md` (run of 2026-12-01 00:05, without a new import) | "Winter supply gap" missing and only in the generated page; the row "Levelised cost of electricity" different | "Winter supply gap" gone (point 1 works); the row "Cost of the new plant incl. reserve" missing and "Levelised cost of electricity" only in the generated page (Missing 4, Different 31, Only 9) | the database still has the label of before the rename, because a changed description of `npp_ch_vote.json` reaches the page only by a new import (`npp_ch_vote.html` unchanged since 2026-11-30 21:12); the same for the four preset reports `npp_ch_vote_diff_*.md`, which press the presets on `npp_ch_vote_js.html` of the same old import (e.g. `#optimistic`: Missing 3 → 4, Different 32 → 31); no code change: after `test/reset_db.php` (or the import of the file) the row is the same on both pages and the counts are Missing 3, Different 32, Only 8 |
+| `system_views_read_tests.php` (`run_npp_sensitivity`) | the break-even checks fail on the plain and on the filled page ("is  CHF/kW") | two more checks: the page of the walk reports no ambiguous number (`CALCULATOR_CELL_AMBIGUOUS`) and no other warning, whose text the failure shows | both checks fail, so the numbers set back after the cells are not the cause, but the offline page itself; the walk sends the one result (seed of `npp_ch_vote_editor.html`, 7435.0061, no phrase named twice) and the name lookup, `is_same` and `has_phrase` show no cause, so the only code path left for an empty placeholder is `calculator_result` with two equal candidates of different numbers or a missing phrase of the cache, which `$msg` names; the cause is not fixed yet |
+| `npp_ch_vote_sample.html` (as an exception: more text, three contra arguments, source list) | 10 sources; "Too late ..." [2], "No cheaper electricity bill" without a source, "Accident ..." [2] | the sources SRF Blackout, 20 Minuten, SRF Axpo, SES fact sheet and SSES as [11] to [15] in the order of the generated page; [11] [12] in the more text, [2] [13], [14] and [2] [15] at the three arguments | the decision of the developer: the sample lacked the sources of the data by mistake; `npp_ch_vote_diff*.md` lose the three arguments from "Missing" and "Only in the generated page" and the 5 sources from "Only in the generated page" (after the new import: Missing 0, Only 0) |
+| `src/main/php/web/component/execute/calculator_definition_report.php` (`with_ids`, new `objects_of_same_ids` and const `GROUP_ID_LISTS`) and `src/test/php/unit_ui/phrase_data_ui_tests.php` (three page cache tests with four consts) | an object whose id is not an int gets the next id of its list | only an object without id gets one, and a new value or result an id above both lists | the run of 2026-12-01 named the cause: `with_ids` replaced the compact group id `/.M-zf-yV-4N+` of the value 12000 of `construction cost 12000` by the next int id, which was the id of the break-even result, so `value_list::add_results` kept the value, warned `RESULT_DIFFERS_FROM_VALUE` and the placeholder stayed empty; a simulation on the data of `npp_ch_vote.html` gives 257 unique ids; the offline page and the editor pdf now show the compact group ids of 112 values instead of the made-up ids (e.g. the cell `val-157924066562039` of the annual production without the new plant) |
+| `docs/code_test_coverage.md` (generated) and `phrase_data_ui_tests.php` (a fourth page cache test, const `CACHE_NEW_RESULT_ID`) | `page_cache` with 0 unit test calls under "no test at all" (889) | after the run: `page_cache` with 1 call under "incomplete tests" (888 / 564); with the second call it leaves both lists (888 / 563) | the coverage check failed, because the test of the row above moved `page_cache` from "no test" to "incomplete"; the second call tests that a result without id gets an id above the new value, the result side of `GROUP_ID_LISTS` that the first call did not reach; the docs file is regenerated by the run, not by hand |
+
+## 4. the units of the NPP page like the sample
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '## Different (31) - field: Construction cost (overnight), unit: the sample
+shows "CHF/kW" and the generated page "CHF per kW" ...'" (the "Different" list of `npp_ch_vote_diff.md`).
+
+Answers before the first edit:
+- the years: "Use year (duration unit)", like the PV, AHV and ABB pages, so the two fields show "a"
+- the shares: "Percent on both": the json keeps 40 %, 55 % and 30 %, the sample shows them in percent too
+- the hint sources: "Add them to the sample": [2] at "Economic lifetime" and [6] at "Energy tariff 2050 without new
+  plants"
+- the annual amounts: "Per-year unit in the data": a unit "CHF per year" with the symbol "CHF/a"
+
+Checked before the first edit:
+- a unit is shown by its symbol if a triple "<symbol> is symbol for <unit>" exists (PV: "kWh/a", "g/kWh"); the units
+  `CHF per MWh`, `CHF per kW` and `Rp per kWh` are triples of this file only, so their symbols change no other page
+- `CHF per year` is defined in `ahv_vat_vote.json` (imported later) without a symbol, and the AHV sample shows
+  "CHF/a", so the symbol of this file also shows "CHF/a" on the AHV page
+- `year (duration unit)`, `duration unit`, `duration`, `unit` and `a` exist from `pv_lifetime_balance.json` (imported
+  before), so the file re-declares them like `ahv_vat_vote.json` and they get no new id
+- the calc-validation picks an operand only if all phrases of its number are in the context
+  (`data_object::number_by_names`), so each context that names a changed number changes with it
+- the annual results are subsidy need, trade value, annual security value, annual cost with and without new NPP,
+  cost difference, household bill with and without new NPP and household bill change; the BAK values subsidy need,
+  value added and annual security value are "per year" in their description; the investment and the interest during
+  construction stay in CHF, because they are paid once
+- the sample presets set no share, so only the three fields, their `calc_data` entries and `calculate` change
+- not asked and left: the row "Annual production" ("0 TWh | 12.14 TWh" against "0.00 TWh | +12.14 TWh") and the
+  order of the fields
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/main/resources/messages/use_cases/npp_ch_vote.json` (words, triples, values, calc-validation) | "CHF per kW", "CHF per MWh", "Rp per kWh"; the construction time and the lifetime in `year` | the symbols "CHF/kW", "CHF/MWh", "Rp/kWh"; the durations in `year (duration unit)` with the symbol "a" | the units of the fields and rows like the sample |
+| `npp_ch_vote.json` (triples, values, calc-validation) | the annual results and the three annual BAK values in `CHF` | in `CHF per year` with the symbol "CHF/a", the contexts that name them too | the annual rows like the sample ("million CHF/a", "CHF/a") |
+| `src/test/resources/web/html/use_cases/npp_ch_vote_sample.html` (as an exception) | the three shares as 0.4, 0.55, 0.3 "share"; two hints without a source | 40, 55, 30 "%" (fields, `calc_data`, `calculate` divides by 100); the hints with [2] and [6] | the decisions of the developer |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `npp_ch_vote.html`, `npp_ch_vote_js.html`, `npp_ch_vote_editor.html`, the editor fixtures, `npp_ch_vote_diff*.md` | the units "CHF per kW", "million CHF" ... | the symbols; "Different" of `npp_ch_vote_diff.md` from 31 to 1 (the row "Annual production") | the units of the data |
+| the ids of the files imported after `npp_ch_vote.json`, their snapshots, the pinned `*_ID` consts, `list.csv` | the ids before | 4 word ids and 5 triple ids further (the symbols and `CHF per year`) | `test/reset_db.php` and `test/test_re_pin.php` before the next run |
+| `ahv_vat_vote.html`, `ahv_vat_vote_single.html` and the AHV report | "CHF per year" | "CHF/a" | the symbol of `CHF per year` is defined by this file; the AHV sample already shows "CHF/a" |
+
+### Unexpected changes
+
+| file | old | new | reason |
+|---|---|---|---|
+| `src/test/php/unit_write/update_put_write_tests.php` `NPP_PRESET_CLEARED_PHRASES` and the class-`use` of `words` | `[words::YEAR, 'construction time', 'Academies pessimistic scenario']` | `['year (duration unit)', ...]`; the `use` of `words` removed, because this was its last use | the value of the Academies construction time now has `year (duration unit)`, so the load by `year` found no value: "put the removed value" could not find the group id, "... but another user still sees it" got no number and the undo sent an empty number |
+
+Lesson: a unit change of a value moves every test that selects the value by its phrases; a grep of the tests for the changed phrases belongs to the check before the run.
