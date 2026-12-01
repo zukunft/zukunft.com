@@ -3444,11 +3444,12 @@ class ui_list extends ui_base
         $html = new html_base();
         $result = '';
         if ($changes != []) {
-            $result = $this->calculated_with($changes, $lst, $dto, function () use ($calc, $dbo, $dto, $lst, $html, $msg): string {
+            $show = function () use ($calc, $dbo, $dto, $lst, $html, $msg): string {
                 $text = $this->sensitivity_text($calc, $dbo, $lst, $msg);
                 $state = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
                 return $html->span($html->esc($text), $this->verdict_style($state));
-            }, $msg);
+            };
+            $result = $this->calculated_with($changes, $lst, $dto, $show, $msg);
         }
         return $result;
     }

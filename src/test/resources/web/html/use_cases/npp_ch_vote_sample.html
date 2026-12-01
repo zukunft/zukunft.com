@@ -530,76 +530,6 @@
                                     Olkiluoto 3 took 18 years, Flamanville 3 about 17; BAK assumes 10 [3] [2]
                                 </span>
                     </div>
-                    <div class="field">
-                        <label for="n-cap">
-                            New nuclear capacity
-                            <span class="tag m">measured 1.157-2.314 GW</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-cap" min="0.5" max="5" step="0.1">
-                            <input type="number" id="n-cap" value="1.63" min="0.5" max="5" step="0.01">
-                            <span class="unit">GW</span>
-                        </div>
-                        <span class="hint">
-                                    One EPR 1.63 GW, one AP1000 1.157 GW, two AP1000 2.314 GW [2]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-alt">
-                            Cost of the renewable alternative
-                            <span class="tag m">measured 60-130</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-alt" min="30" max="200" step="5">
-                            <input type="number" id="n-alt" value="80" min="30" max="200" step="5">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Levelised cost 2050 of the PV and wind that would replace the nuclear kilowatt-hours: rooftop PV 50-130, wind 60-100 CHF/MWh [2]; Fraunhofer: PV 41-50, wind 43-92 EUR/MWh in Germany [4]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-sys">
-                            System cost of intermittent supply
-                            <span class="tag a">assumed 0.4</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-sys" min="0" max="80" step="5">
-                            <input type="number" id="n-sys" value="20" min="0" max="80" step="5">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-sec">
-                            Value of secured winter supply
-                            <span class="tag a">assumed 0.3</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-sec" min="0" max="200" step="10">
-                            <input type="number" id="n-sec" value="0" min="0" max="200" step="10">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [2]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-res">
-                            Reserve cost of the new plant
-                            <span class="tag a">assumed 0.3</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-res" min="0" max="40" step="1">
-                            <input type="number" id="n-res" value="12.4" min="0" max="40" step="0.1">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 - 1'400 MW for 2035 even with all existing plants [9]; the reserve plants cost about 215 CHF/kW per year, so the 700 MW span of 2035 over the 12.1 TWh of one EPR is 12.4 CHF/MWh [10]
-                                </span>
-                    </div>
                 </div>
                 <button class="btn btn-outline-primary" type="button">
                     Save
@@ -804,6 +734,76 @@
                                     Below this difference the cost argument is called undecided and the vote should rest on the other arguments
                                 </span>
                     </div>
+                    <div class="field">
+                        <label for="n-cap">
+                            New nuclear capacity
+                            <span class="tag m">measured 1.157-2.314 GW</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-cap" min="0.5" max="5" step="0.1">
+                            <input type="number" id="n-cap" value="1.63" min="0.5" max="5" step="0.01">
+                            <span class="unit">GW</span>
+                        </div>
+                        <span class="hint">
+                                    One EPR 1.63 GW, one AP1000 1.157 GW, two AP1000 2.314 GW [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-alt">
+                            Cost of the renewable alternative
+                            <span class="tag m">measured 60-130</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-alt" min="30" max="200" step="5">
+                            <input type="number" id="n-alt" value="80" min="30" max="200" step="5">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Levelised cost 2050 of the PV and wind that would replace the nuclear kilowatt-hours: rooftop PV 50-130, wind 60-100 CHF/MWh [2]; Fraunhofer: PV 41-50, wind 43-92 EUR/MWh in Germany [4]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sys">
+                            System cost of intermittent supply
+                            <span class="tag a">assumed 0.4</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sys" min="0" max="80" step="5">
+                            <input type="number" id="n-sys" value="20" min="0" max="80" step="5">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sec">
+                            Value of secured winter supply
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sec" min="0" max="200" step="10">
+                            <input type="number" id="n-sec" value="0" min="0" max="200" step="10">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-res">
+                            Reserve cost of the new plant
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-res" min="0" max="40" step="1">
+                            <input type="number" id="n-res" value="12.4" min="0" max="40" step="0.1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 - 1'400 MW for 2035 even with all existing plants [9]; the reserve plants cost about 215 CHF/kW per year, so the 700 MW span of 2035 over the 12.1 TWh of one EPR is 12.4 CHF/MWh [10]
+                                </span>
+                    </div>
                 </details>
             </aside>
 
@@ -860,7 +860,7 @@
                                 Annual production
                             </td>
                             <td class="n" id="res-production"></td>
-                            <td class="n">0 TWh</td>
+                            <td class="n">0.00 TWh</td>
                             <td class="n" id="res-production-diff"></td>
                         </tr>
                         <tr>
@@ -1535,7 +1535,7 @@
 
                         function render(inp, r) {
                             set_text("res-production", fmt_unit(r.production, 2, "TWh"));
-                            set_text("res-production-diff", fmt_unit(r.production, 2, "TWh"));
+                            set_text("res-production-diff", fmt_signed(r.production, 2, "TWh"));
                             set_text("res-capex", fmt_unit(r.capex, 1, "billion CHF"));
                             set_text("res-lcoe", fmt_unit(r.npp_cost, 1, "CHF/MWh"));
                             set_text("res-lcoe-sub", fmt(r.capital_per_mwh, 1) + " capital + " + fmt(inp.opex, 1) + " operation + " + fmt(inp.res, 1) + " reserve");

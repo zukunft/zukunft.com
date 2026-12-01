@@ -161,7 +161,7 @@ class calculator_definition_report
     {
         $list = new ui_list();
         $page = new system_page();
-        $show = fn(): string => $page->calculator_input($dbo, $msg, $dto, '', '', [])
+        $show = fn(): string => $page->calculator_input($dbo, $msg, $dto, '', '', [], false)
             . $page->calculation_result($dbo, $msg, $dto, true);
         foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
             $html = $list->calculator_scenario($calc, $item, $dbo, $dto, $show, $msg);

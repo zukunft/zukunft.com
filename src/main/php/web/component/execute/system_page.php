@@ -1680,6 +1680,8 @@ class system_page extends component
      * @param string $form_name the name of the save form that the fields join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param array $url_arr the url parameters of the page with the entered numbers
+     * @param bool $with_presets false for the page of a preset e.g. a scenario of the editor pdf,
+     *                           which needs no link to the others
      * @return string the html code of the inputs or an empty string if the calculator has no input and no assumption
      */
     function calculator_input(
@@ -1688,7 +1690,8 @@ class system_page extends component
         ?data_object                                          $cfg,
         string                                                $form_name,
         string|int                                            $msk_key,
-        array                                                 $url_arr
+        array                                                 $url_arr,
+        bool                                                  $with_presets = true
     ): string
     {
         global $mtr;
@@ -1703,7 +1706,7 @@ class system_page extends component
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_INPUT))
                     ?: $mtr->txt(msg_id::CALCULATOR_INPUTS);
                 $result = $html->div($html->block(html_base::H2, $html->esc($heading))
-                    . $list->calculator_presets($calc, $dbo, $cfg, $msg)
+                    . ($with_presets ? $list->calculator_presets($calc, $dbo, $cfg, $msg) : '')
                     . $list->calculator_fields($calc, $inputs, $dbo, $msg, $cfg, $form_name, $url_arr)
                     . $list->calculator_warnings($calc, $dbo, $cfg, $msg)
                     . $list->calculator_case_field($calc)

@@ -2206,6 +2206,10 @@ class use_case_ui_tests
         // a preset of the server page is a link that fills the number fields by the url, like the bull case of the ABB page
         $test_name = '... and the preset as a link like a button';
         $t->assert_text_contains($test_name, $input_html, 'class="' . styles::CALC_PRESET . '">' . triple_names::CALC_PRESET_LABEL . '</a>');
+        // negative: the page of a preset e.g. a scenario of the editor pdf has no link to the other presets
+        $test_name = '... but not on the page of a preset';
+        $no_pre_html = $page->calculator_input($zh_city, $msg, $dto, views::CALCULATOR, views::CALCULATOR, [], false);
+        $t->assert_text_not_contains($test_name, $no_pre_html, 'class="' . styles::CALC_PRESET . '"');
         $test_name = 'a preset link sends the number of the preset for each number field';
         $dto_pre = clone $dto;
         $dto_pre->val_lst = $t_val->value_list_calculator_preset_ui();
