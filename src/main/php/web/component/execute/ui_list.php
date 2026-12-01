@@ -4873,9 +4873,18 @@ class ui_list extends ui_base
      * @param value_list $lst the values and the results of the page (calculator_numbers)
      * @param user_message $msg to report a problem of the phrase types
      * @param bool $sections true for the tables with a collapsed section of their own, false for the other tables
+     * @param string $form_name the save form that the number fields of an editable column join, '' for a page without
+     *                          a save e.g. the pdf report, which shows the numbers
      * @return string the html code of the tables or an empty string if the calculator has none
      */
-    function calculation_detail_tables(calculator $calc, word|triple $dbo, value_list $lst, user_message $msg, bool $sections = false): string
+    function calculation_detail_tables(
+        calculator   $calc,
+        word|triple  $dbo,
+        value_list   $lst,
+        user_message $msg,
+        bool         $sections = false,
+        string       $form_name = ''
+    ): string
     {
         $html = new html_base();
         $result = '';
@@ -4887,7 +4896,7 @@ class ui_list extends ui_base
                 if ($calc->has_flag($tbl, triples::CALCULATOR_COPY)) {
                     $csv = $this->calculation_detail_csv($calc, $dbo, $tbl, $tbl_phr, $lst, $msg);
                 }
-                $table = $this->calculation_detail_table($calc, $dbo, $tbl, $tbl_phr, $lst, $msg)
+                $table = $this->calculation_detail_table($calc, $dbo, $tbl, $tbl_phr, $lst, $msg, $form_name)
                     . $this->calculator_table_hint($calc, $tbl)
                     . $this->calculator_buttons($calc, $tbl, '', $csv);
                 $label = $html->esc($calc->label($tbl));
@@ -4916,6 +4925,7 @@ class ui_list extends ui_base
      * @param phrase $tbl_phr the phrase of the table e.g. split walk
      * @param value_list $lst the values and the results of the page (calculator_numbers)
      * @param user_message $msg to report a problem of the phrase types
+     * @param string $form_name the save form of the number fields of an editable column, '' to show the numbers
      * @return string the html code of the table
      */
     private function calculation_detail_table(
@@ -4924,7 +4934,8 @@ class ui_list extends ui_base
         phrase       $tbl,
         phrase       $tbl_phr,
         value_list   $lst,
-        user_message $msg
+        user_message $msg,
+        string       $form_name = ''
     ): string
     {
         $html = new html_base();
@@ -4953,10 +4964,89 @@ class ui_list extends ui_base
                 $units[$c] = $this->calculator_column_unit($vals[$i][$c], $row[1][1], $col, $msg);
             }
             $sub = ($numbered and $row[1][1] != null) ? $calc->phrase_hint($row[1][1]) : '';
+            $inputs = $this->calculator_detail_inputs($row[0], $vals[$i], $cols, $fmts, $col_decimals, $form_name, $msg);
             $body .= $this->calculator_detail_row($row[0], $vals[$i], $fmts, $row[2], $msg, $texts, $number, $col_decimals,
-                array_column($cols, 6), $units, $sub, array_column($cols, 3));
+                array_column($cols, 6), $units, $sub, array_column($cols, 3), $inputs);
         }
         return $this->calculator_table($head, $body);
+    }
+
+    /**
+     * @param string $row_label the label of the row e.g. LISP
+     * @param array $vals per column the number of the cell of the row or null
+     * @param array $cols the columns of the detail table (calculator::columns)
+     * @param array $fmts per column and unit name the format of the cells (see calculator_formats)
+     * @param array $col_decimals per column the decimals that its phrase sets, null for the decimals of the column
+     * @param string $form_name the save form of the page, '' for a page without a save, which shows the numbers
+     * @param user_message $msg to report a problem of the phrase types
+     * @return array per editable column of the row the html code of its number field (calculator_detail_input)
+     */
+    private function calculator_detail_inputs(
+        string       $row_label,
+        array        $vals,
+        array        $cols,
+        array        $fmts,
+        array        $col_decimals,
+        string       $form_name,
+        user_message $msg
+    ): array
+    {
+        $result = [];
+        foreach ($cols as $c => $col) {
+            $val = $vals[$c];
+            if ($form_name != '' and $this->is_editable_cell($col, $val)) {
+                $decimals = $col_decimals[$c] ?? $fmts[$c][$this->unit_name($val, $msg)]->decimals;
+                $result[$c] = $this->calculator_detail_input($val, $row_label . ' ' . $col[0], $decimals, $form_name, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $col a column of a detail table (calculator::columns)
+     * @param sandbox_value|null $val the number of the cell or null
+     * @return bool true if the column is editable and the cell is a stored value with a number, because only a value
+     *              is saved and a result is calculated of it
+     */
+    private function is_editable_cell(array $col, ?sandbox_value $val): bool
+    {
+        return ($col[8] and $val instanceof value and $val->number() !== null);
+    }
+
+    /**
+     * the number field of a cell of an editable column with the save vars of its value (calculator_json.js inputCell)
+     *
+     * @param sandbox_value $val the stored value of the cell e.g. the price of LISP
+     * @param string $label the row and the column label e.g. "LISP Price", which also the save names
+     * @param int|null $decimals the decimals of the cell, which the field shows at least and never fewer of the number
+     * @param string $form_name the save form of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the field, of its unit if it shows percent and of its save vars
+     */
+    private function calculator_detail_input(
+        sandbox_value $val,
+        string        $label,
+        ?int          $decimals,
+        string        $form_name,
+        user_message  $msg
+    ): string
+    {
+        $html = new html_base();
+        $field = (string)$val->id();
+        $unit = $this->field_unit($val, $msg);
+        $is_percent = ($unit == sandbox_value::UNIT_PERCENT);
+        // the decimals of the column are those of the stored ratio and not of the percent e.g. a bond price of 98.5 %
+        $min_decimals = $decimals;
+        if ($is_percent) {
+            $min_decimals = null;
+        }
+        $shown = $html->number_value($this->field_shown($val->number(), $val, $msg), $min_decimals);
+        $result = $html->input_number_cell(url_var::NUMERIC_VALUE . $field, $shown, $label, $form_name);
+        // the header names the unit of the column, but not that the field shows a share in percent
+        if ($is_percent) {
+            $result .= $html->span($unit, styles::INPUT_UNIT);
+        }
+        return $result . $this->calculator_save_vars($field, $val, $label, $unit, $form_name);
     }
 
     /**
@@ -6529,6 +6619,7 @@ class ui_list extends ui_base
      * @param array $units per column the unit that a cell shows as sub text, '' for none
      * @param string $sub the sub text of the label e.g. the full name of a ticker
      * @param array $colours per column its colour style, '' for none
+     * @param array $inputs per editable column the html code of its number field instead of the number (calculator_detail_inputs)
      * @return string the html code of the row of a detail table
      */
     private function calculator_detail_row(
@@ -6543,15 +6634,20 @@ class ui_list extends ui_base
         array        $plus = [],
         array        $units = [],
         string       $sub = '',
-        array        $colours = []
+        array        $colours = [],
+        array        $inputs = []
     ): string
     {
         $html = new html_base();
         $cells = '';
         foreach ($vals as $c => $val) {
-            $cells .= array_key_exists($c, $texts)
-                ? $html->block(html_base::TD, $html->esc($texts[$c]))
-                : $this->calculator_cell($val, $fmts[$c] ?? [], false, false, $msg, $col_decimals[$c] ?? null, $plus[$c] ?? false, $units[$c] ?? '', $colours[$c] ?? '');
+            if (array_key_exists($c, $inputs)) {
+                $cells .= $html->block(html_base::TD, $inputs[$c], trim(styles::CALC_NUMBER . ' ' . ($colours[$c] ?? '')));
+            } elseif (array_key_exists($c, $texts)) {
+                $cells .= $html->block(html_base::TD, $html->esc($texts[$c]));
+            } else {
+                $cells .= $this->calculator_cell($val, $fmts[$c] ?? [], false, false, $msg, $col_decimals[$c] ?? null, $plus[$c] ?? false, $units[$c] ?? '', $colours[$c] ?? '');
+            }
         }
         $first = $html->esc($label) . ($sub == '' ? '' : $html->span($html->esc($sub), styles::CALC_SUB));
         if ($number != '') {

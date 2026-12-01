@@ -102,8 +102,8 @@ include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
-// included in value_of_row, because value_base includes job
-//include_once paths::MODEL_VALUE . 'value.php';
+// after formula.php, which includes it already, so that value_base is declared before value extends it
+include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'job_statuum.php';
@@ -270,7 +270,10 @@ class job extends db_object_seq_id_user
             $this->change_field = $db_row[job_db::FLD_CHANGE_FIELD];
             // the text field gives also a prime group id as text, which selects another table than its int
             $row_id = $db_row[job_db::FLD_ROW];
-            $this->row_id = is_numeric($row_id) ? (int)$row_id : $row_id;
+            if (is_numeric($row_id)) {
+                $row_id = (int)$row_id;
+            }
+            $this->row_id = $row_id;
             if (array_key_exists(source_fields::FLD_ID, $db_row)) {
                 $this->set_source_id($db_row[source_fields::FLD_ID]);
             }
@@ -674,8 +677,6 @@ class job extends db_object_seq_id_user
      */
     private function value_of_row(user_message $msg): ?value
     {
-        // included here (not at the top) to avoid a circular include with job, as for the handlers of exe
-        include_once paths::MODEL_VALUE . 'value.php';
         $result = null;
         if ($this->has_row_id()) {
             $val = new value($this->owner ?? $this->get_user());
@@ -699,13 +700,25 @@ class job extends db_object_seq_id_user
     }
 
     /**
+     * @return string|null the row id as it is saved in the text field, e.g. a prime group id as text, null if not set
+     */
+    private function row_id_text(): ?string
+    {
+        $result = null;
+        if ($this->row_id !== null) {
+            $result = (string)$this->row_id;
+        }
+        return $result;
+    }
+
+    /**
      * execute this job by dispatching it to the handler of its job type
      * @return user_message the result of the execution so the caller (job_runner) can mark the job done or failed
      */
     function exe(): user_message
     {
-        // one message per job, because a job is its own request (bin/job_runner.php) of the user who has requested it
-        $msg = new user_message($this->owner ?? $this->get_user());
+        $usr_req = $this->owner ?? $this->get_user();
+        $msg = new user_message($usr_req); // one message per job, because a job is its own request (bin/job_runner.php)
 
         $this->start_time = new DateTime();
         $this->save($msg);
@@ -931,9 +944,9 @@ class job extends db_object_seq_id_user
             }
             $lst->add_field(
                 job_db::FLD_ROW,
-                $this->row_id === null ? null : (string)$this->row_id,
+                $this->row_id_text(),
                 sql_field_type::TEXT,
-                $obj->row_id === null ? null : (string)$obj->row_id
+                $obj->row_id_text()
             );
         }
         if ($obj->get_source_id() !== $this->get_source_id()) {

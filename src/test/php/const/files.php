@@ -167,6 +167,10 @@ class files
     CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD = 'save_case_after_add';
     CONST string PORTFOLIO_CASE_SAVE_CASE = 'save_case';
     CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE = 'save_case_after_remove';
+    // a new and the stored price of a holding in its number field of the holdings table, only for the walk calculated
+    // again, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_HOLDING_PRICE = 'holding_price';
+    CONST string PORTFOLIO_CASE_HOLDING_PRICE_SAME = 'holding_price_same';
     CONST array PORTFOLIO_CASES = [self::PORTFOLIO_CASE_STANDARD, self::PORTFOLIO_CASE_HIGH, self::PORTFOLIO_CASE_LOW,
         self::PORTFOLIO_CASE_OVER, self::PORTFOLIO_CASE_DIFFER, self::PORTFOLIO_CASE_ADD_CHILD,
         self::PORTFOLIO_CASE_REMOVE_CHILD];

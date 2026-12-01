@@ -2745,7 +2745,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     return sub.to === to;
                 }) : undefined;
                 const text = repeated ? (short === undefined ? capital(phraseLabel(to)) : label(short)) : label(c);
-                result.push({name: c.name, to: to, text: text, colour: hasColour ? columnColour(repeated, pos) : '', repeated: repeated, isPhrase: isPhrase, plus: hasFlag(c, KW.signed), hasUnit: hasFlag(c, KW.column_unit), difference: hasFlag(c, KW.difference)});
+                result.push({name: c.name, to: to, text: text, colour: hasColour ? columnColour(repeated, pos) : '', repeated: repeated, isPhrase: isPhrase, plus: hasFlag(c, KW.signed), hasUnit: hasFlag(c, KW.column_unit), difference: hasFlag(c, KW.difference), editable: hasFlag(c, KW.editable)});
             });
         });
         return result;
@@ -3245,9 +3245,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             });
             const body = rows.map(function (r, j) {
                 const tds = cells[j].map(function (e, i) {
-                    return cols[i].isPhrase
-                        ? block('td', esc(phraseCell(r[1][1], cols[i])))
-                        : cellHtml(e, formats[i], false, false, cellDecimals(r[1][1], cols[i]), cols[i].plus, columnUnit(e, r[1][1], cols[i]), cols[i].colour);
+                    const decimals = cellDecimals(r[1][1], cols[i]);
+                    let td;
+                    if (cols[i].isPhrase) {
+                        td = block('td', esc(phraseCell(r[1][1], cols[i])));
+                    } else if (isEditableCell(cols[i], e)) {
+                        const fmtDecimals = decimals === null ? formats[i].get(unitOf(e)).decimals : decimals;
+                        td = inputCell(e, r[0] + ' ' + cols[i].text, fmtDecimals, cols[i].colour);
+                    } else {
+                        td = cellHtml(e, formats[i], false, false, decimals, cols[i].plus, columnUnit(e, r[1][1], cols[i]), cols[i].colour);
+                    }
+                    return td;
                 }).join('');
                 const number = numbered ? block('td', String(j + 1), STYLE.number) : '';
                 // a numbered table shows the hint of the row phrase e.g. the full name of a ticker (calculator::phrase_hint)
@@ -3260,6 +3268,44 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 ? block('details', block('summary', esc(label(tbl))) + tableHtml, '', tbl.name)
                 : block('h2', esc(label(tbl)), '', tbl.name) + tableHtml;
         });
+        return result;
+    }
+
+    /* true if the column is editable and the cell is a stored value with a number, because only a value is saved and a
+       result is calculated of it (ui_list::is_editable_cell) */
+    function isEditableCell(col, entry) {
+        return col.editable === true && entry !== null && !entry.result && entry.number !== null;
+    }
+
+    /* the number field of a cell of an editable column with the save vars of its value, which is calculated again when
+       the field is left (refreshResults); lbl: the row and the column label e.g. "LISP Price", which also the save
+       names (ui_list::calculator_detail_input) */
+    function inputCell(entry, lbl, decimals, colour) {
+        const field = NUMBER_VAR + entry.id;
+        const unit = fieldUnit(entry);
+        const isPercent = unit === UNIT_PERCENT;
+        // the decimals of the column are those of the stored ratio and not of the percent e.g. a bond price of 98.5 %
+        const minDecimals = isPercent ? null : decimals;
+        inputEntries.set(field, entry);
+        let input = '<input type="number" name="' + esc(field) + '" id="' + esc(field) + '" value="'
+            + esc(inputNumber(Number(fieldShown(entry.number, entry)), minDecimals)) + '" step="any" aria-label="'
+            + esc(lbl) + '" form="' + esc(FORM) + '">';
+        // the header names the unit of the column, but not that the field shows a share in percent
+        if (isPercent) {
+            input += block('span', esc(unit), STYLE.unit);
+        }
+        return block('td', input + saveVars(entry.id, entry, lbl, unit, FORM), (STYLE.number + ' ' + (colour || '')).trim());
+    }
+
+    /* the number as a number field shows it: with at least the decimals of its cell, but never rounded e.g. 350000.00
+       for the cash (html_base::number_value) */
+    function inputNumber(num, decimals) {
+        let result = String(parseFloat(num.toFixed(12)));
+        const point = result.indexOf('.');
+        const own = point < 0 ? 0 : result.length - point - 1;
+        if (decimals !== null && own < decimals) {
+            result = num.toFixed(decimals);
+        }
         return result;
     }
 
@@ -3387,7 +3433,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     function refreshResults(event) {
-        if (applyInput(event.target)) {
+        // a field of a detail table is drawn again with the result panel, so it is calculated when the user leaves it
+        // and not while the user types
+        const inPanel = event.target.closest('section.' + STYLE.panel) !== null;
+        const typing = event.type === 'input' && inPanel;
+        if (!typing && applyInput(event.target)) {
             redrawResults();
         }
     }

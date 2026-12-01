@@ -1579,6 +1579,7 @@ class system_views_read_tests
             $this->assert_rates_download($t, $brw, $page);
             $this->assert_value_instances($t, $brw, $page_html, $page);
             $this->assert_instance_results($t, $brw, $page_html, $page);
+            $this->assert_holding_input($t, $brw, $page);
             unlink($sample);
             unlink($page);
         }
@@ -1887,6 +1888,33 @@ class system_views_read_tests
         $t->assert($test_name, count($part_seed[json_fields::RESULTS]) < count($seed[json_fields::RESULTS] ?? []), true);
         $test_name = 'the javascript page shows the results of a child without stored results like the stored ones';
         $t->assert($test_name, $this->differing_items($full_items, $part_items), []);
+    }
+
+    /**
+     * the number field of a holding in the holdings table, which the page calculates again like an input field
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_holding_input(test_cleanup $t, headless_browser $brw, string $page): void
+    {
+        $hpd = new html_page_diff();
+        $test_name = 'the price of a holding is a number field of its table';
+        $price_case = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE);
+        $price_missing = $price_case[self::CASE_MISSING] ?? [];
+        $t->assert($test_name, $price_missing, []);
+        $test_name = '... whose change calculates the walk again';
+        $unchanged_items = $hpd->page_items($this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $price_items = $hpd->page_items($price_case[self::CASE_PAGE]);
+        // more than the row of the holding itself
+        $changed_count = count($this->differing_items($unchanged_items, $price_items));
+        $t->assert_greater($test_name, 1, $changed_count);
+        // negative: the stored price typed again changes nothing
+        $test_name = '... but the stored price changes nothing';
+        $same_items = $hpd->page_items($this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE_SAME)[self::CASE_PAGE]);
+        $t->assert($test_name, $this->differing_items($unchanged_items, $same_items), []);
     }
 
     /**

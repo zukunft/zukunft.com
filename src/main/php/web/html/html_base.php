@@ -210,6 +210,8 @@ class html_base
     const string FOR = 'for';
     const string VALUE = 'value';
     const string ID = 'id';
+    const string STEP = 'step';
+    const string STEP_ANY = 'any'; // a number field without a fixed step e.g. a price with decimals
     const string READONLY = 'readonly'; // a field that the user sees but cannot change
     // a group of fields that the browser shows greyed out and never posts e.g. the component preview
     const string FIELDSET = 'fieldset';
@@ -3424,6 +3426,24 @@ class html_base
         if ($form_name != '') {
             $attr .= ' ' . self::FORM . '="' . $form_name . '"';
         }
+        return '<' . self::INPUT . $attr . '>';
+    }
+
+    /**
+     * a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
+     *
+     * @param string $name the url var of the number e.g. "n-2757"
+     * @param string $value the number as the field shows it e.g. "350000.00" (number_value)
+     * @param string $label the accessible name of the field e.g. "LISP Price"
+     * @param string $form_name the save form that the field joins
+     * @return string the html code of the number input without a fixed step, so that e.g. a price with decimals is valid
+     */
+    function input_number_cell(string $name, string $value, string $label, string $form_name): string
+    {
+        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $attr .= ' ' . self::VALUE . '="' . $value . '" ' . self::STEP . '="' . self::STEP_ANY . '"';
+        $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
+        $attr .= ' ' . self::FORM . '="' . $form_name . '"';
         return '<' . self::INPUT . $attr . '>';
     }
 

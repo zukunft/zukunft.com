@@ -38,6 +38,8 @@ enum sql_field_type: string
     // the max number of chars of a name field, so that a caller can shorten a name before the
     // write instead of letting the insert fail (see library::php_function_from_exception)
     const int NAME_MAX_LEN = 255;
+    // the first chars of a text that a mysql index reads, because mysql refuses an index of a text without a length
+    const int MYSQL_TEXT_INDEX_LEN = 255;
 
     // prime table index fields
     case KEY_INT = 'intKey'; // a 64-bit integer prime index with auto increase by 1
@@ -157,6 +159,17 @@ enum sql_field_type: string
     {
         return match($this) {
             self::NAME_UNIQUE => true,
+            default => false,
+        };
+    }
+
+    /**
+     * @return bool true if mysql can index the field only by its first chars (sql_creator::mysql_index_field)
+     */
+    public function is_mysql_index_by_prefix(): bool
+    {
+        return match($this) {
+            self::TEXT => true,
             default => false,
         };
     }

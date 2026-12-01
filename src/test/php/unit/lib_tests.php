@@ -431,6 +431,14 @@ class lib_tests
         $test_name = 'sql_format aligns the same insert once the columns and values match';
         $t->assert_text_contains($test_name, $lib->sql_format(str_replace(',,', ',', $body)),
             'INSERT INTO changes ( user_id, new_value, row_id)');
+        // a table without an index leaves its header directly before the header of the next
+        // table (e.g. results_standard before results in result_index_mysql.sql); the statement
+        // after the second header must start its own line and not be folded into a comment
+        $body = '-- -- indexes for table results_standard -- -- -- indexes for table results -- '
+            . 'ALTER TABLE results ADD KEY results_formula_idx (formula_id), ADD KEY results_user_idx (user_id);';
+        $test_name = 'sql_format keeps the statement after two headers out of the comment';
+        $t->assert_text_contains($test_name, $lib->sql_format($body),
+            "--\n-- indexes for table results\n--\n\nALTER TABLE results\n    ADD KEY results_formula_idx (formula_id),");
 
         // json_compact_format recreates the compact layout of the import files (e.g.
         // travel_scoring_value_list.json) from the standard php json pretty print

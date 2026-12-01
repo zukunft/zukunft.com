@@ -85,12 +85,20 @@ function press(label) {
     return btn !== null;
 }
 
-/* the field of the page whose label starts with the text, because the tag of an assumption follows the text */
+/* the field of the page whose label starts with the text, because the tag of an assumption follows the text, else
+   the field of a table cell with the text as its aria label e.g. "LISP Price" */
 function fieldOf(label) {
     const lab = Array.from(document.querySelectorAll("main label")).find(function (l) {
         return l.firstChild !== null && l.firstChild.textContent.trim() === label;
     });
-    return lab === undefined ? null : document.getElementById(lab.htmlFor);
+    const cell = Array.from(document.querySelectorAll("main td input")).find(function (i) {
+        return i.getAttribute("aria-label") === label;
+    });
+    let result = cell === undefined ? null : cell;
+    if (lab !== undefined) {
+        result = document.getElementById(lab.htmlFor);
+    }
+    return result;
 }
 
 /* select the option with the value or the text, because the value of an option without a number is page specific,

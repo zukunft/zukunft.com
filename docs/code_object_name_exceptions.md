@@ -198,7 +198,7 @@ ref_type: $ref_typ, $type_obj
 ref_type_list: $lst, $ref_type_list
 rest_call: $api, $ctrl, $rest
 result_id: $res_id
-result_list: $chain, $lst, $old_lst, $once_lst, $opr_res_lst, $res_all_lst, $res_cell_lst, $res_del_lst, $res_inh_lst, $res_lst, $res_lst_a, $res_lst_b, $res_lst_c, $res_lst_ui, $res_to_validate, $res_two_lst, $ro_res_lst, $row_res_lst
+result_list: $chain, $lst, $old_lst, $once_lst, $opr_res_lst, $res_all_lst, $res_cell_lst, $res_del_lst, $res_inh_lst, $res_lst, $res_lst_a, $res_lst_b, $res_lst_c, $res_lst_next, $res_lst_std, $res_lst_ui, $res_to_validate, $res_two_lst, $ro_res_lst, $row_res_lst
 sandbox_related: $rel
 share_type: $shr_typ
 share_type_list: $lst

@@ -1131,10 +1131,9 @@
     \-- fill_results_with_figures
         \-- formula - replicate the results and fill each with one of the multiple figures
     \-- fill_first_figure
-        \-- formula - fill the first figure into the result, splitting off a standard result if needed
+        \-- formula - fill the first figure into the result
     \-- fill_next_figure
-        \-- formula - clone the master result and fill it with a following figure,
-                 splitting off a standard result if needed
+        \-- formula - clone the master result and fill it with a following figure
     \-- switch_off_incomplete_results
         \-- formula - switch off the results where a needed value is missing
     \-- calc_results
@@ -8047,6 +8046,8 @@
             ents used in zukunft.com in /html/html_base.php
     \-- input_number - section for function input_number not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
+    \-- input_number_cell - section for function input_number_cell not yet defined that it should be base elements - fun
+            ctions for all html elements used in zukunft.com in /html/html_base.php
     \-- number_value - section for function number_value not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
     \-- div_form - section for function div_form not yet defined that it should be base elements - functions for all htm
@@ -11716,6 +11717,8 @@
         \-- html_base - create the HTML code for an input field
     \-- input_number
         \-- html_base - a number input with the limits and the step that the browser enforces, e.g. an input field
+    \-- input_number_cell
+        \-- html_base - a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
     \-- number_value
         \-- html_base - the number as an html attribute needs it; the decimals are a minimum, so that a field or an
     \-- div_form

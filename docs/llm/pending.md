@@ -9,7 +9,8 @@
 - the paragraph "The sample: `addChild()` …", if the run shows the case reports
   `portfolio_split_calculator_diff_add_child.md` and `_diff_remove_child.md` at 0 differences (the others are at 0
   since the run of 2026-11-30 10:07)
-- task 1, if `job_write_tests::run_value_chain` and the unit tests of the job, the result and the figure pass
+- task 2, if `phrase_data_ui_tests` (subheader "number fields of a table") and
+  `system_views_read_tests::assert_holding_input` pass and the case reports of the portfolio split stay at 0 differences
 
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
@@ -30,20 +31,12 @@ exception confirmed by the developer (section 44 of `docs/llm/log/2026-11-25_csv
 
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-#### 1. the calculation job of a walk result (step 9, part 1) (done, sections 46 and 48)
+#### 2. the number fields of the holdings (step 5 (6), step 9 part 5) (done, section 49)
 
-Decisions of the developer (2026-11-30), done in sections 46 and 48 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`: the results whose source group has all phrases of a changed value or
-result, repeated for every changed result, also in the follower rows of a formula with `prior`; `result::update` saves
-only its own number; one job per chain (the split of the jobs by config.yaml is in `pending_prio_2.md`);
-`jobs.row_id` as text; the results of a user value as rows of the user; the standard results only for a change of
-the standard value, and every result only for a real difference (section 48).
-
-#### 2. the number fields of the holdings (step 5 (6), step 9 part 5)
-
-`calculator editable` has no renderer code yet: the quantity, the price and the lot size of a holding as number
-fields that join the save form, and the walk calculated again in the browser after a change (the realised rows are
-done, `docs/llm/log/2026-11-24_sum_over_results.md`).
+The quantity, the price and the lot size of a holding are number fields that join the save form, with and without
+javascript, and the javascript page calculates the walk again when such a field is left (section 49 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). The save of a holding does not request the value update job yet
+(`pending_prio_2.md`), so the stored walk follows only after a job.
 
 #### 3. the buttons (step 7 (13))
 

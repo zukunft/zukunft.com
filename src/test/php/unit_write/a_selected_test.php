@@ -391,7 +391,8 @@ class a_selected_test extends all_unit_tests
         //new wikipedia_tests()->run($this);
         //new value_tests()->run($this);
         //new value_list_tests()->run($this);
-        //new formula_tests()->run($this);
+        // a result of several figures is one of the user only for a figure of the user
+        new formula_tests()->run($this);
         //new formula_calc_tests()->run($this);
         //new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
@@ -412,7 +413,8 @@ class a_selected_test extends all_unit_tests
         //new component_list_tests()->run($this);
         //new component_link_tests()->run($this);
         //new component_link_list_tests()->run($this);
-        //new import_tests()->run($this);
+        // the code id of the keyword calculator editable
+        new import_tests()->run($this);
         //new wikidata_tests()->run($this);
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);

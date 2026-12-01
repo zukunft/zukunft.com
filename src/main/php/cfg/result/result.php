@@ -314,8 +314,10 @@ class result extends sandbox_value
             $this->set_number($db_row[sandbox_multi::FLD_VALUE]);
             $this->set_owner_id($db_row[user_db::FLD_ID]);
             // a list joins the row of the user, whose number is then the number above (save_user_row)
-            $change_usr_id = $db_row[sandbox::FLD_CHANGE_USER] ?? null;
-            $this->usr_cfg_id = $change_usr_id === null ? null : (int)$change_usr_id;
+            $this->usr_cfg_id = null;
+            if (isset($db_row[sandbox::FLD_CHANGE_USER])) {
+                $this->usr_cfg_id = (int)$db_row[sandbox::FLD_CHANGE_USER];
+            }
             $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]));
             $this->last_val_update = $lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]);
             // the groups of the row may differ from a previous load of this object

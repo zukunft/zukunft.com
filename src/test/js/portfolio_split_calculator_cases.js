@@ -84,5 +84,14 @@ const CASES = {
         "press": ["Remove the second child"],
         "Case name": "test case",
         "submit": ["Save"]
+    },
+    /* a new price of the first holding, whose walk the page calculates again; only for the generated page
+       (system_views_read_tests::assert_holding_input), without a report */
+    holding_price: {
+        "LISP Price": "120000"
+    },
+    /* the stored price of the first holding typed again, which changes nothing */
+    holding_price_same: {
+        "LISP Price": "117000"
     }
 };

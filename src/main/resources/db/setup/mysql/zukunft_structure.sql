@@ -4824,7 +4824,7 @@ ALTER TABLE jobs
     ADD KEY jobs_end_time_idx (end_time),
     ADD KEY jobs_parameter_idx (parameter),
     ADD KEY jobs_change_field_idx (change_field_id),
-    ADD KEY jobs_row_idx (row_id),
+    ADD KEY jobs_row_idx (row_id(255)),
     ADD KEY jobs_source_idx (source_id),
     ADD KEY jobs_ref_idx (ref_id);
 
@@ -4884,7 +4884,7 @@ ALTER TABLE users
 --
 
 ALTER TABLE ip_ranges
-    ADD KEY ip_ranges_ip_range_key_idx (ip_range_key),
+    ADD KEY ip_ranges_ip_range_key_idx (ip_range_key(255)),
     ADD KEY ip_ranges_ip_from_idx (ip_from),
     ADD KEY ip_ranges_ip_to_idx (ip_to);
 
@@ -5896,7 +5896,7 @@ ALTER TABLE user_results_main
 -- indexes for table results_big
 --
 ALTER TABLE results_big
-    ADD KEY results_big_source_group_idx (source_group_id),
+    ADD KEY results_big_source_group_idx (source_group_id(255)),
     ADD KEY results_big_formula_idx (formula_id),
     ADD KEY results_big_user_idx (user_id);
 
@@ -5904,7 +5904,7 @@ ALTER TABLE results_big
 -- indexes for table user_results_big
 --
 ALTER TABLE user_results_big
-    ADD KEY user_results_big_source_group_idx (source_group_id),
+    ADD KEY user_results_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_big_user_idx (user_id),
     ADD KEY user_results_big_formula_idx (formula_id);
 
@@ -6012,7 +6012,7 @@ ALTER TABLE user_results_text_main
 -- indexes for table results_text_big
 --
 ALTER TABLE results_text_big
-    ADD KEY results_text_big_source_group_idx (source_group_id),
+    ADD KEY results_text_big_source_group_idx (source_group_id(255)),
     ADD KEY results_text_big_formula_idx (formula_id),
     ADD KEY results_text_big_user_idx (user_id);
 
@@ -6020,7 +6020,7 @@ ALTER TABLE results_text_big
 -- indexes for table user_results_text_big
 --
 ALTER TABLE user_results_text_big
-    ADD KEY user_results_text_big_source_group_idx (source_group_id),
+    ADD KEY user_results_text_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_text_big_user_idx (user_id),
     ADD KEY user_results_text_big_formula_idx (formula_id);
 
@@ -6128,7 +6128,7 @@ ALTER TABLE user_results_time_main
 -- indexes for table results_time_big
 --
 ALTER TABLE results_time_big
-    ADD KEY results_time_big_source_group_idx (source_group_id),
+    ADD KEY results_time_big_source_group_idx (source_group_id(255)),
     ADD KEY results_time_big_formula_idx (formula_id),
     ADD KEY results_time_big_user_idx (user_id);
 
@@ -6136,7 +6136,7 @@ ALTER TABLE results_time_big
 -- indexes for table user_results_time_big
 --
 ALTER TABLE user_results_time_big
-    ADD KEY user_results_time_big_source_group_idx (source_group_id),
+    ADD KEY user_results_time_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_time_big_user_idx (user_id),
     ADD KEY user_results_time_big_formula_idx (formula_id);
 
@@ -6244,7 +6244,7 @@ ALTER TABLE user_results_geo_main
 -- indexes for table results_geo_big
 --
 ALTER TABLE results_geo_big
-    ADD KEY results_geo_big_source_group_idx (source_group_id),
+    ADD KEY results_geo_big_source_group_idx (source_group_id(255)),
     ADD KEY results_geo_big_formula_idx (formula_id),
     ADD KEY results_geo_big_user_idx (user_id);
 
@@ -6252,7 +6252,7 @@ ALTER TABLE results_geo_big
 -- indexes for table user_results_geo_big
 --
 ALTER TABLE user_results_geo_big
-    ADD KEY user_results_geo_big_source_group_idx (source_group_id),
+    ADD KEY user_results_geo_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_geo_big_user_idx (user_id),
     ADD KEY user_results_geo_big_formula_idx (formula_id);
 
@@ -6306,7 +6306,7 @@ ALTER TABLE user_results_time_series_prime
 -- indexes for table results_time_series_big
 --
 ALTER TABLE results_time_series_big
-    ADD KEY results_time_series_big_source_group_idx (source_group_id),
+    ADD KEY results_time_series_big_source_group_idx (source_group_id(255)),
     ADD KEY results_time_series_big_result_time_series_idx (result_time_series_id),
     ADD KEY results_time_series_big_formula_idx (formula_id),
     ADD KEY results_time_series_big_user_idx (user_id);
@@ -6315,7 +6315,7 @@ ALTER TABLE results_time_series_big
 -- indexes for table user_results_time_series_big
 --
 ALTER TABLE user_results_time_series_big
-    ADD KEY user_results_time_series_big_source_group_idx (source_group_id),
+    ADD KEY user_results_time_series_big_source_group_idx (source_group_id(255)),
     ADD KEY user_results_time_series_big_user_idx (user_id),
     ADD KEY user_results_time_series_big_result_time_series_idx (result_time_series_id),
     ADD KEY user_results_time_series_big_formula_idx (formula_id);

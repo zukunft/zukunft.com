@@ -38,11 +38,7 @@ The save of a value does not request the job yet: `value_base::save_field_trigge
 `bin/job_runner.php` is only added by a test (`job_write_tests::run_value_chain`, section 48).
 
 The results of a user (section 48) are read by `result_list` and `result::load_by_grp`, but not yet by
-`result::load_by_id` and the api of one result; `formula::calc` of a result with several figures splits off a
-standard result that still gets the number of the user ("get the standard value").
-
-The mysql setup indexes the text field `jobs.row_id` without a key length, as it does `ip_ranges.ip_range_key`,
-which mysql refuses for a `text` field.
+`result::load_by_id` and the api of one result.
 
 The value update job reads the formulas, their results, terms and result phrases and the candidates of an operand
 once per job (`formula_cache`), but still per result of the chain: the "is follower of" triples of its row

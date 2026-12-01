@@ -272,11 +272,18 @@ class figure extends combine_object
 
     /**
      * @return bool true if the user of the number has no row of its own for it, so that a result calculated of it is
-     *              the standard result of all users (result::save)
+     *              the standard result of all users (result::save); false for a figure without its value or result
      */
     function is_std(): bool
     {
-        return !$this->obj()->has_usr_cfg();
+        $obj = $this->obj();
+        $result = false;
+        if ($obj === null) {
+            log_err('the figure ' . $this->dsp_id() . ' has no value or result, so it is not taken as standard');
+        } else {
+            $result = !$obj->has_usr_cfg();
+        }
+        return $result;
     }
 
 

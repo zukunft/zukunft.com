@@ -1472,7 +1472,7 @@ class formula extends formula_map
                         $res->val_missing = True;
                     } else {
                         if ($fig_nbr == 1) {
-                            $this->fill_first_figure($res_lst, $res, $fig);
+                            $this->fill_first_figure($res, $fig);
                         } else {
                             $this->fill_next_figure($res_lst, $res, $res_master, $fig);
                         }
@@ -1485,32 +1485,17 @@ class formula extends formula_map
     }
 
     /**
-     * fill the first figure into the result, splitting off a standard result if needed
-     * @param result_list $res_lst the list of results; a standard result is added to it when the result is split
-     * @param result $res the result that is updated in place with the figure number (and may lose its standard flag)
+     * fill the first figure into the result
+     * @param result $res the result that is updated in place with the figure number and that is not standard anymore
+     *                    if the figure is a number of the user (result::save)
      * @param figure $fig the figure (user value or calculated result) whose number replaces the element symbol
      */
-    function fill_first_figure(result_list $res_lst, result $res, figure $fig): void
+    function fill_first_figure(result $res, figure $fig): void
     {
-        // if the result has been the standard result utils now
-        if ($res->is_std()) {
-            // ... and the value is user-specific
-            if (!$fig->is_std()) {
-                // split the result into a standard
-                // get the standard value
-                // $fig_std = ...;
-                $res_std = clone $res;
-                $res_std->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_std->num_text);
-                if ($res_std->last_val_update < $fig->last_update()) {
-                    $res_std->last_val_update = $fig->last_update();
-                }
-                log_debug('one figure "' . $fig->number() . '" for "' . $fig->get_symbol() . '" in "' . $res->num_text . '"');
-                $res_lst->add_obj($res_std);
-                // ... and split into a user-specific part
-                $res->is_std = false;
-            }
+        // the standard result of the other users stays as it is, as for one figure (fill_results_with_one_figure)
+        if (!$fig->is_std()) {
+            $res->is_std = false;
         }
-
         $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
@@ -1519,35 +1504,20 @@ class formula extends formula_map
     }
 
     /**
-     * clone the master result and fill it with a following figure, splitting off a standard result if needed
-     * @param result_list $res_lst the list of results that the new (and any split standard) result is added to
+     * clone the master result and fill it with a following figure
+     * @param result_list $res_lst the list of results that the new result is added to
      * @param result $res the previous result whose last value update timestamp is kept in sync with the figure
-     * @param result $res_master the template result that is cloned for the new figure (and may lose its standard flag)
+     * @param result $res_master the template result that is cloned for the new figure and stays unchanged
      * @param figure $fig the figure (user value or calculated result) whose number replaces the element symbol
      */
     function fill_next_figure(result_list $res_lst, result $res, result $res_master, figure $fig): void
     {
-        // if the result has been the standard result utils now
-        if ($res_master->is_std()) {
-            // ... and the value is user-specific
-            if (!$fig->is_std()) {
-                // split the result into a standard
-                // get the standard value
-                // $fig_std = ...;
-                $res_std = clone $res_master;
-                $res_std->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_std->num_text);
-                if ($res_std->last_val_update < $fig->last_update()) {
-                    $res_std->last_val_update = $fig->last_update();
-                }
-                log_debug('one figure "' . $fig->number() . '" for "' . $fig->get_symbol() . '" in "' . $res->num_text . '"');
-                $res_lst->add_obj($res_std);
-                // ... and split into a user-specific part
-                $res_master->is_std = false;
-            }
-        }
-
         // for all following result reuse the first result and fill with the next number
         $res_new = clone $res_master;
+        // only the result of this figure is one of the user, the standard result of the other users stays as it is
+        if (!$fig->is_std()) {
+            $res_new->is_std = false;
+        }
         $res_new->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_new->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();

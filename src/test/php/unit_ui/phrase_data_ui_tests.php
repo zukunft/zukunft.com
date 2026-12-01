@@ -180,6 +180,9 @@ class phrase_data_ui_tests
     // the head line of the csv of the splitting walk and the start of its first row, as the snapshot of the page shows them
     const string CSV_WALK_HEAD = '#;Position;Original;Lot value CHF;Target first;First;Second;Parent;Cum. dev. first CHF';
     const string CSV_WALK_FIRST_ROW = '1;LISP;10;117000;';
+    // the number field of the price of LISP in the holdings table and its label var, both in the save form of the page
+    const string HOLDING_PRICE_FIELD = 'value="117000" step="any" aria-label="LISP Price" form="' . views::CALCULATOR . '"';
+    const string HOLDING_PRICE_NAME_VAR = 'value="LISP Price" form="' . views::CALCULATOR . '"';
     // a kind of stock of bank_position_csv.json that no holding of the portfolio split page is, so a class without numbers
     const string CLASS_WITHOUT_NUMBERS = 'alternative investment';
     // the format of a page of a pdf with the content that follows it and the number of pages
@@ -838,6 +841,17 @@ class phrase_data_ui_tests
         // negative: no other table has copy buttons, so no other line of them
         $test_name = '... which no other table has';
         $t->assert($test_name, substr_count($csv_html, styles::CALC_COPY_ACTIONS), 1);
+
+        // the quantity, the price and the lot size of a holding as number fields that the save of the page sends
+        $t->subheader($ts . 'number fields of a table');
+        $test_name = 'the price of a holding is a number field of the save form';
+        $form_html = new ui_list()->calculation_detail_tables($row_calc, $row_trp, $full_lst, $row_msg, true, views::CALCULATOR);
+        $t->assert_text_contains($test_name, $form_html, self::HOLDING_PRICE_FIELD);
+        $test_name = '... with the save vars that name the holding and the column';
+        $t->assert_text_contains($test_name, $form_html, self::HOLDING_PRICE_NAME_VAR);
+        // negative: a page without a save form e.g. the pdf report shows the number
+        $test_name = '... but without a save form the price is a number';
+        $t->assert_text_not_contains($test_name, $csv_html, self::HOLDING_PRICE_FIELD);
 
         $t->subheader($ts . 'calculator report');
         $msg = new user_message();
