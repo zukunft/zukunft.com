@@ -622,6 +622,10 @@ class triple_names
     // the beneficiary whose allocation the use case portfolio_split_calculator.json models
     const string FIRST_CHILD_PORTFOLIO = 'first child portfolio';
     const string FIRST_CHILD_PORTFOLIO_INSTANCE = 'first child portfolio instance';
+    // the child that "Add child" adds as an instance of the repeated phrase child portfolio
+    const string PORTFOLIO_THIRD_CHILD = 'third child portfolio';
+    const string PORTFOLIO_THIRD_CHILD_INSTANCE = 'third child portfolio instance';
+    const string CHILD_PORTFOLIO = 'child portfolio';
     // a result phrase of the rows of the split walk, which names no page
     const string UNIT_VALUE = 'unit value';
     // the results of the rows of the split walk that the next row reads with prior and the count of a child per row

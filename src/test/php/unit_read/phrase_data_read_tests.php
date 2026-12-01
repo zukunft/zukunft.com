@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -65,6 +66,7 @@ use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -218,6 +220,18 @@ class phrase_data_read_tests
         $test_name = '... but a page without such a table does not';
         $other_row_vals = $this->values_by_phrase($vars[json_fields::VALUES] ?? [], word_names::LISP, true);
         $t->assert($test_name, $this->value_keys($other_row_vals), []);
+
+        // the csv of the rates states a rate per 1 or 100 units of the foreign currency (fx_rate_convention.json)
+        $t->subheader($ts . 'from walk of a page with exchange rates');
+        $test_name = 'the phrase data of a page with a rate in CHF per DKK contains the quotation unit of DKK';
+        $qu_vals = $this->values_by_phrase($split_vals, triples::QUOTATION_UNIT, true);
+        $dkk_qu_vals = $this->values_by_phrase($qu_vals, word_names::DKK, true);
+        $dkk_numbers = array_map(fn(array $val) => (string)($val[json_fields::NUMBER] ?? ''), $dkk_qu_vals);
+        $t->assert($test_name, $dkk_numbers, ['100']);
+        // negative: a page without an exchange rate has no quotation unit
+        $test_name = '... but a page without a rate does not';
+        $other_qu_vals = $this->values_by_phrase($vars[json_fields::VALUES] ?? [], triples::QUOTATION_UNIT, true);
+        $t->assert($test_name, $this->value_keys($other_qu_vals), []);
 
         // the import file is the expected minimum of the walk of a phrase with own columns: the
         // definition of its table, its rows with their abbreviations, parents, values and sources

@@ -3214,3 +3214,153 @@ next one; task 1 is removed as done.
     the two positive asserts tell whether the field works
   - lesson: a new keyword of the page settings reaches a browser case only through the regenerated snapshot, so the
     table of the expected side effects names every javascript calculator snapshot for a new keyword
+
+## 50. copy the walk as zukunft.com json
+
+### Request
+
+"see /docs/llm/coding.md and do the next issues in pending.md 'portfolio split page compared with its sample' and
+remove the tasks already done": task 3 "the buttons"; task 2 is removed as done (section 49). Decisions of the
+developer (2026-12-01): of the buttons, first "Copy as zukunft.com JSON", built from the cells of the table and not
+like `buildJson` of the sample.
+
+### Findings
+
+- the sample has no function for "Import", "Download", "Import FX" and "Report" ("placement test only"); only
+  "Copy as zukunft.com JSON" (`buildJson`) and "Copy as CSV" work there
+- the generated page has the json button as a plain button without a function, but the csv button as a collapsed box
+  with the csv in a read only text area (`ui_list::calculator_copy_box`), which works without javascript and which
+  `calculator_json.js` copies to the clipboard when it is opened (`toggleCopy`)
+- the import reads a value as `{"words": [<phrase names>], "number": "<number>", "source": "<source name>"}` and
+  reports a source that is not in the file or the database (`SOURCE_MISSING_IMPORT`), so the file lists its source
+- a stored value of a cell e.g. the original quantity of LISP is already in the database with its own source; the
+  same words with the page as source would change the source of that value on an import, so only the results of the
+  table become values, like the counts of `buildJson`
+- the frontend has the version of the json format as `SYSTEM_MINOR_VERSION`, the script as `seed.version`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `ui_list.php` (`calculation_detail_tables`, `calculator_buttons`, new `calculation_detail_json`, `is_json_cell`) | a plain json button | a box with the results of the table as import json: the version, the page title as source and one value per result | the copy as json without javascript |
+| `calculator_json.js` (`detailTables`, `buttons`, new `detailJson`, `isJsonCell`, `pageLabel`) | a plain json button | the same box with the numbers that the page has calculated | the copy as json with javascript |
+| `phrase_data_ui_tests.php` (subheader "copy as json", "copy as csv") | one text area, the json button first in the copy line | the json of the walk with a result and without a stored value, two text areas | the test of the box |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/portfolio_split_calculator_no_js.html` | `<button …>Copy as zukunft.com JSON</button>` | a `details` box with the json | the snapshot of the page without javascript |
+| the case reports `portfolio_split_calculator_diff*.md` | 0 differences | the box instead of the button of the sample, if the report compares the buttons | the sample has a button |
+
+The pdf reports use the same detail tables, but skip every box with the class `copy`
+(`calculator_report::SKIPPED_CLASSES`), so they stay unchanged.
+
+## 51. the pdf report of three children compared with a stored pdf
+
+### Request
+
+"create a test that compares the portfolio split report as pdf for three children with a pdf report stored in the
+resources folder"
+
+### Findings
+
+- `calculator_report::pdf` creates the report from the phrase of the page and its request cache; the test of the
+  report (`phrase_data_ui_tests`, subheader "calculator report") checks only parts of it and stores no pdf
+- `pdf_writer` is the own writer of the project: no creation date, no id and no compression, and the time of the
+  footer is a parameter, so the same data gives the same bytes; the fonts and the logo are streams of their own, the
+  pages are the streams after a `/MediaBox` (`PDF_PAGE_PATTERN`)
+- the seed of the snapshot `portfolio_split_calculator_js.html` has the triples of a third child (`third child
+  portfolio`, its label and its walk column) but not its is a triple and its weight; "Add child" adds exactly these
+  two (`calculator_json.js addInstance`) and gives each child 23 % (`system_views_read_tests::SPLIT_CHILD_WEIGHT`)
+- a child without stored results gets the results of the first child, calculated with the numbers of the page
+  (`ui_list::add_instance_results`), and then all results of the page are calculated again, so the report shows the
+  walk of three children
+- an llm never runs a test script, so the stored pdf is written by the first run of the developer with
+  `AUTO_UPDATE_TEST_FILES`, which also shows the missing file as a failed test
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `phrase_data_ui_tests.php` (subheader "report of three children", new `three_children_seed`, `assert_pdf_file`, `pdf_pages`) | — | the report of the seed with a third child compared page by page and as bytes with the stored pdf, its third portfolio, and the report of two children without it | the test |
+| `test_paths.php` (`PDF`), `files.php` (`PDF`, `PORTFOLIO_SPLIT_REPORT_THREE_CHILDREN`), `triple_names.php` | — | the path and the name of the stored pdf, the names of the third child | the constants of the test |
+| `src/test/resources/web/pdf/portfolio_split_report_three_children.pdf` | — | the report, written by the run of the developer | the stored pdf |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the time of `phrase_data_ui_tests` | — | longer by the time of one report | a report takes long to create |
+| the stored pdf | — | to be written again after every change of the report, the walk or the seed of the snapshot | the pdf is compared as bytes |
+
+## 52. the FX csv with the currencies, the pip, the time and the source
+
+### Request
+
+"see /docs/llm/coding.md and do" task 6 "FX CSV" of `pending.md`: "Download FX" writes
+`from_ccy,to_ccy,pip,number,timestamp,source` instead of `unit,number`, e.g. `DKK,CHF,100,13.04,…` for the rate
+0.1304 CHF per DKK. Decisions of the developer (2026-12-01): the pip comes from the quotation units of
+`fx_rate_convention.json`, which the walk of the page data adds for the currencies of the "per" units of its values;
+the timestamp is the time of the page data.
+
+### Findings
+
+- "Download FX" exists only in the script (`calculator_json.js unitCsv`); a rate value has its unit triple e.g.
+  `CHF per DKK` (from CHF, verb per, to DKK) and its source name, but no time of its own
+- the pip of the file is the quotation unit of the SNB, `["quotation unit", "SNB", "DKK"]` = 100, the number of
+  units of the foreign currency that the rate is stated for; the file number is the rate times the pip
+- the page data (`cfg/export/phrase_data.php`) has only the values of the walked phrases, so not the quotation
+  units; the time of the page data is the header `time` of the seed (`seed.time`)
+- the browser cases read the stored snapshot `portfolio_split_calculator_js.html`, so the csv of the case shows the
+  pip only after the snapshot has been written again with the quotation units and the new keyword name
+- the expected file `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` is an existing test resource
+  and a baseline that the run writes, so the new format gets a file of its own, which the run of the developer
+  writes, and the old file stays as it is until the developer removes it
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `cfg/export/phrase_data.php` (new `add_quotation_units`, `per_unit_currency_ids`), `shared/const/triples.php` (`QUOTATION_UNIT`) | — | the quotation units of the currencies of the "per" units of the values of the page | the pip of the page |
+| `calculator_json.js` (`unitCsv`, new `quotationUnit`, `fxTime`), `system_page.php` (keyword name `quotation_unit`) | `unit,number` | `from_ccy,to_ccy,pip,number,timestamp,source`, the number times the pip, the time of the page data with the offset of the browser, the source only for an unchanged rate | the new format |
+| `system_views_read_tests.php`, `files.php` (`PORTFOLIO_FX_RATES_PIP_CSV`) | the old file and `EUR,0.99` | the new file and `EUR,CHF,1,0.99,` | the test of the download |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/api/phrase_data/phrase_data_portfolio_split.json` and the other api fixtures of a page with exchange rates | — | the quotation unit values, the word SNB, the triple quotation unit and the source of the SNB | the walk rule |
+| the snapshots of the javascript calculator pages and of the editor | — | `"quotation_unit":"quotation unit"` in the settings, the quotation units in the seed of a page with exchange rates | the keyword name and the walk rule |
+| `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv` (new) | — | the file of the run e.g. `DKK,CHF,100,13.04,2022-12-26T18:23:45+01:00,bank reporting bank leu client xy` | written by the run with `AUTO_UPDATE_TEST_FILES` |
+| `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` | — | — | stale, no test reads it any more |
+
+## 53. the negative json assert of a stored value
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '1654.4132 ERROR ... but not the stored quantity of the holding (result of
+test ... but not the stored quantity of the holding has been null): diff: Both are null'" and add the findings here.
+
+### Findings
+
+- the error is in the test, not in the json of the walk: `json_value_number` gives null for
+  `[LISP, original, shares]`, which is the expected result, because the json has only the results of the walk
+  (section 50)
+- `test_base::assert` turns a null result into `''` and `library::diff_msg('', null)` reports `Both are null` as a
+  difference, because `'' == null`; so `assert(..., null)` can never pass
+- `test_base::assert_null` is the assert for an expected null
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/unit_ui/phrase_data_ui_tests.php` ("... but not the stored quantity of the holding") | `$t->assert(..., null)` | `$t->assert_null(...)` | the negative passes for a missing value |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | only the assert of one test changes |
+
+### Unexpected changes

@@ -166,8 +166,9 @@ class system_views_read_tests
     // the files that a case has recorded instead of the download, each with its name and text (use_case_cases.js CASE_DOWNLOADS)
     const string CASE_DOWNLOADS = 'downloads';
     const string DOWNLOAD_TEXT = 'text';
-    // the row of the euro in the csv of the rates after the case download_fx_changed has typed 0.99
-    const string EUR_CHANGED_ROW = 'EUR,0.99';
+    // the start of the row of the euro in the csv of the rates after the case download_fx_changed has typed 0.99: the
+    // euro, the franc, the pip 1 and the rate
+    const string EUR_CHANGED_ROW = 'EUR,CHF,1,0.99,';
     // the case triple of the case name "test case" of portfolio_split_calculator_cases.js, from the base phrase
     // portfolio split of the page, and the instance that "Add child" adds with its repeated phrase
     const string TEST_CASE_TRIPLE = 'test case portfolio split';
@@ -1742,7 +1743,7 @@ class system_views_read_tests
         $t->assert($test_name, $file_count, 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the rates of the use case';
         $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
-        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_CSV);
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_PIP_CSV);
         $test_name = '... without a save and without a request';
         $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
         $t->assert($test_name, $sent_and_fetched, [[], []]);
@@ -1751,6 +1752,11 @@ class system_views_read_tests
         $changed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED);
         $changed_text = (string)(($changed[self::CASE_DOWNLOADS] ?? [])[0][self::DOWNLOAD_TEXT] ?? '');
         $t->assert_text_contains($test_name, $changed_text, self::EUR_CHANGED_ROW, $t::TIMEOUT_LIMIT_LONG);
+        // negative: the changed rate is one of the user, so not of the source of the stored rate
+        $test_name = '... but without the source of the stored rate';
+        $eur_rows = array_filter(explode("\n", $changed_text), fn(string $row) => str_starts_with($row, self::EUR_CHANGED_ROW));
+        $eur_row = (string)(array_values($eur_rows)[0] ?? '');
+        $t->assert($test_name, str_ends_with($eur_row, ','), true);
         // negative: another button gives no file
         $test_name = '... but "Save FX rates" gives none';
         $saved = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);

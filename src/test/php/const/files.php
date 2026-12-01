@@ -60,6 +60,7 @@ class files
     CONST string MD = '.md';
     CONST string PHP = '.php';
     CONST string CSV = '.csv';
+    CONST string PDF = '.pdf';
     CONST string ZIP = '.zip';
     CONST string XML = '.xml';
 
@@ -135,6 +136,8 @@ class files
     // the same page that the browser builds with javascript from the database
     CONST string PORTFOLIO_SPLIT_CALCULATOR_JS = 'portfolio_split_calculator_js';
     CONST string PORTFOLIO_SPLIT_CALCULATOR_SAMPLE = 'portfolio_split_calculator_sample';
+    // the pdf report of the same page with a third child, as the developer has checked it
+    CONST string PORTFOLIO_SPLIT_REPORT_THREE_CHILDREN = 'portfolio_split_report_three_children';
     // the differences of the page without javascript to the sample as a markdown prompt for an llm
     CONST string PORTFOLIO_SPLIT_CALCULATOR_DIFF = 'portfolio_split_calculator_diff';
     // the input cases of the page that the browser builds, reported in PORTFOLIO_CASE_DIFF_PREFIX + case name
@@ -160,8 +163,9 @@ class files
     // "Download FX" without and after a changed rate, only for the csv of the rates, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_DOWNLOAD_FX = 'download_fx';
     CONST string PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED = 'download_fx_changed';
-    // the csv of the rates of the portfolio split page as "Download FX" builds it from the page
-    CONST string PORTFOLIO_FX_RATES_CSV = test_paths::EXPORT . test_paths::USE_CASES . 'portfolio_split_fx_rates' . self::CSV;
+    // the csv of the rates of the portfolio split page as "Download FX" builds it from the page, with the currencies,
+    // the pip, the time and the source of each rate
+    CONST string PORTFOLIO_FX_RATES_PIP_CSV = test_paths::EXPORT . test_paths::USE_CASES . 'portfolio_split_fx_rates_pip' . self::CSV;
     // a new case name with and without "Add child" and after the remove of the second child, only for the updatePut
     // message of the case, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD = 'save_case_after_add';

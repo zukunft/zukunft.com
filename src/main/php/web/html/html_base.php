@@ -3440,10 +3440,11 @@ class html_base
      */
     function input_number_cell(string $name, string $value, string $label, string $form_name): string
     {
-        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
-        $attr .= ' ' . self::VALUE . '="' . $value . '" ' . self::STEP . '="' . self::STEP_ANY . '"';
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
+        $attr .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::STEP . '="' . self::STEP_ANY . '"';
         $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
-        $attr .= ' ' . self::FORM . '="' . $form_name . '"';
+        $attr .= ' ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         return '<' . self::INPUT . $attr . '>';
     }
 

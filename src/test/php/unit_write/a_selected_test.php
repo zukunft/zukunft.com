@@ -140,6 +140,7 @@ use Zukunft\ZukunftCom\test\php\unit\horizontal_tests;
 use Zukunft\ZukunftCom\test\php\unit\import_tests;
 use Zukunft\ZukunftCom\test\php\unit\ip_range_tests;
 use Zukunft\ZukunftCom\test\php\unit\job_tests;
+use Zukunft\ZukunftCom\test\php\unit\lib_tests;
 use Zukunft\ZukunftCom\test\php\unit\math_tests;
 use Zukunft\ZukunftCom\test\php\unit\phrase_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\phrase_tests;
@@ -229,6 +230,7 @@ use Zukunft\ZukunftCom\test\php\unit_write_workflow\triple_write_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_write_workflow\value_write_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_write_workflow\verb_write_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_write_workflow\word_write_url_tests;
+use Zukunft\ZukunftCom\test\php\utils\all_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_lib;
 
 class a_selected_test extends all_unit_tests
@@ -349,9 +351,8 @@ class a_selected_test extends all_unit_tests
         // the frontend with the dummy type cache that all_tests::run_all_tests hands over e.g. to word_tests
         $ui_unit = new frontend('unit tests');
         $ui_unit->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
-        // only the time of the result check of the start page table is checked (see the db read and the url part
-        // below), so no unit test is selected
-        //new lib_tests()->run(new all_tests());
+        // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
+        new lib_tests()->run(new all_tests());
         //new math_tests()->run($this);
         //new system_tests()->run($this);
         //new config_tests()->run($this);

@@ -1,0 +1,7 @@
+from_ccy,to_ccy,pip,number,timestamp,source
+DKK,CHF,100,13.04,2022-12-26T18:23:45+00:00,bank reporting bank leu client xy
+EUR,CHF,1,0.98,2022-12-26T18:23:45+00:00,bank reporting bank leu client xy
+GBP,CHF,1,1.13,2022-12-26T18:23:45+00:00,bank reporting bank leu client xy
+JPY,CHF,100,0.6,2022-12-26T18:23:45+00:00,bank reporting bank leu client xy
+SEK,CHF,100,8.75,2022-12-26T18:23:45+00:00,bank reporting bank leu client xy
+USD,CHF,1,0.9,2022-12-26T18:23:45+00:00,bank reporting bank leu client xy

@@ -184,6 +184,7 @@ class phrase_data
         // the value walk has only the values that name the phrase, so no field value of another phrase of these values
         $val_ids = $walk == phrase_data_walks::FROM ? $this->value_phrase_ids($val_lst, $msg) : [];
         $this->add_field_values($val_lst, $phr_lst, $val_ids, $kwd_ids, $msg);
+        $this->add_quotation_units($val_lst, $msg);
         $this->debug_step('values loaded for ' . $val_phr_lst->count() . ' phrases', $val_lst->count());
         // the results before the phrases are completed, because the data must also name the
         // phrases of a result and of its context; only the results of the requested phrase,
@@ -780,6 +781,55 @@ class phrase_data
             }
         }
         $this->debug_step('field values checked', $fld_val_lst->count());
+    }
+
+    /**
+     * add the quotation units of the currencies of the exchange rates e.g. (quotation unit, SNB, DKK) = 100 for the
+     * rate in CHF per DKK, because a csv of the rates states a rate per 1 or 100 units of the foreign currency
+     * (fx_rate_convention.json); the currency of a rate is the to side of its "per" unit
+     *
+     * @param value_list $val_lst the values of the data, extended by the quotation units
+     * @param user_message $msg with the requesting user
+     * @return void
+     */
+    private function add_quotation_units(value_list $val_lst, user_message $msg): void
+    {
+        $ccy_ids = $this->per_unit_currency_ids($val_lst, $msg);
+        $qu_phr = new phrase($msg->usr);
+        // without a rate or without the convention in the database there is no quotation unit
+        if ($ccy_ids != [] and $qu_phr->load_by_name(triples::QUOTATION_UNIT, $msg) != 0) {
+            $qu_phr_lst = new phrase_list($msg->usr);
+            $qu_phr_lst->add($qu_phr, false, $msg);
+            $qu_val_lst = new value_list($msg->usr);
+            $qu_val_lst->load_by_phr_lst($qu_phr_lst, $msg);
+            $qu_val_lst->filter_readable_by($msg->usr);
+            foreach ($qu_val_lst->lst() as $val) {
+                $val->load_phrases($msg);
+                if (array_intersect($val->phrase_list()->id_lst(), $ccy_ids) != []) {
+                    $val_lst->add($val);
+                }
+            }
+            $this->debug_step('quotation units checked', $qu_val_lst->count());
+        }
+    }
+
+    /**
+     * @param value_list $val_lst the values of the data
+     * @param user_message $msg with the requesting user
+     * @return array the phrase ids of the to side of the "per" units of the values e.g. DKK of CHF per DKK
+     */
+    private function per_unit_currency_ids(value_list $val_lst, user_message $msg): array
+    {
+        global $sys;
+        $result = [];
+        $per_id = $sys->verb(verbs::PER)?->id();
+        $unit_lst = $this->phrases_by_ids(array_values(array_unique($this->value_phrase_ids($val_lst, $msg))), $msg);
+        foreach ($this->full_triples($unit_lst, $msg)->lst() as $trp) {
+            if ($per_id != null and $trp->get_verb_id() == $per_id and $trp->to_id() != 0) {
+                $result[] = $trp->to_id();
+            }
+        }
+        return array_values(array_unique($result));
     }
 
     /**

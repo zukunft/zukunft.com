@@ -681,6 +681,10 @@ class triples
     const string CALCULATOR_CELL_CODE_ID = 'system_calculator_cell';
     const string CALCULATOR_SENSITIVITY = 'calculator sensitivity';
     const string CALCULATOR_SENSITIVITY_CODE_ID = 'system_calculator_sensitivity';
+    // the number of units of a foreign currency that an exchange rate is stated for, 1 or 100, e.g. 100 for CHF per
+    // 100 DKK (fx_rate_convention.json); the page data adds it for the currencies of its units (phrase_data) and
+    // "Download FX" writes it as the pip of the csv
+    const string QUOTATION_UNIT = 'quotation unit';
     // the elements of a calculator page for a decision e.g. a vote by their code id
     const array CALCULATOR_PROPOSED = [
         self::CALCULATOR_SLIDER => self::CALCULATOR_SLIDER_CODE_ID,

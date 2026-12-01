@@ -65,8 +65,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const CSV_QUOTE = /[;"\r\n]/;
     const CSV_DECIMALS = 12;
     // the header, the separator and the chars that put a cell in quotes of the csv of the numbers of a unit box
-    // e.g. the exchange rates of "Download FX" (unitCsv)
-    const UNIT_CSV_HEAD = ['unit', 'number'];
+    // e.g. the exchange rates of "Download FX" (unitCsv): the foreign and the own currency, the pip as the 1 or 100
+    // units of the foreign currency that the number is stated for, the time and the source of the rate
+    const UNIT_CSV_HEAD = ['from_ccy', 'to_ccy', 'pip', 'number', 'timestamp', 'source'];
+    // the time of the page data as the backend writes it e.g. 2022-12-26 18:23:45 (phrase_data::TIME_FORMAT)
+    const DATA_TIME_FORMAT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
     const UNIT_CSV_SEPARATOR = ',';
     const UNIT_CSV_QUOTE = /[,"\r\n]/;
     // the text lines of the csv box, the same as html_base TEXTAREA_ROWS
@@ -1564,10 +1567,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* ------------------------------------------------------------------ */
 
     function title() {
-        const pageLabel = ownText(page.name, KW.label) || ownText(base, KW.label) || capital(page.name);
         const lead = ownText(page.name, KW.hint) || ownText(base, KW.hint) || '';
-        const result = block('header', block('h4', esc(pageLabel)) + (lead === '' ? '' : block('p', esc(lead))) + argumentsHtml(), '', page.name);
+        const result = block('header', block('h4', esc(pageLabel())) + (lead === '' ? '' : block('p', esc(lead))) + argumentsHtml(), '', page.name);
         return result;
+    }
+
+    /* the title of the page: the label of the page phrase, else of the phrase it is built from, else its name
+       (calculator::title) */
+    function pageLabel() {
+        return ownText(page.name, KW.label) || ownText(base, KW.label) || capital(page.name);
     }
 
     /* the collapsed lead text and the arguments of both sides (ui_list::calculator_arguments) */
@@ -2959,23 +2967,20 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the buttons of a list or a detail table at their place: the report is a link to the pdf, the copy as csv a box with the table as csv and the others have no function so far; save: the html of the save button of the input list between the import and the download, which then shows two buttons per line; csv: the table as csv for the box (ui_list::calculator_buttons) */
-    function buttons(item, save, csv) {
+    /* the buttons of a list or a detail table at their place: the report is a link to the pdf, the copy as json and as csv a box with the results as json and the table as csv and the others have no function so far; save: the html of the save button of the input list between the import and the download, which then shows two buttons per line; csv: the table as csv for the box; json: the results of the table as import json for the box (ui_list::calculator_buttons) */
+    function buttons(item, save, csv, json) {
         let report = null;
-        let copy = [];
-        let box = '';
+        let copyHtml = '';
         if (item !== null && item !== undefined) {
             report = buttonLabel(item, KW.report);
             if (hasFlag(item, KW.copy)) {
-                copy = [TEXTS[TXT.copy_json]];
-                box = copyBox(TEXTS[TXT.copy_csv], csv || '');
+                copyHtml = copyBox(TEXTS[TXT.copy_json], json || '') + copyBox(TEXTS[TXT.copy_csv], csv || '');
             }
         }
         const title = report ? titleAttr(buttonHint(item, KW.report)) : '';
         const link = report ? '<a href="' + esc(settings.report) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
         const frame = report ? '<iframe name="' + STYLE.reportFrame + '" class="' + STYLE.reportFrame + '" title="' + esc(report) + '"></iframe>' : '';
         // the copy buttons in one line on the right (ui_list::calculator_buttons)
-        const copyHtml = plainButtons(copy) + box;
         const copyRow = copyHtml === '' ? '' : block('div', copyHtml, STYLE.copyActions);
         const result = keywordButton(item, KW.file_import, ICON.fileImport) + (save || '') + keywordButton(item, KW.download, ICON.download) + link + copyRow + frame;
         return save ? block('div', result, STYLE.actions) : result;
@@ -3003,8 +3008,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }
     }
 
-    /* the numbers of the unit boxes of the items of the list as they are in the inputs, with the header "unit,number"
-       and a row per unit in alphabetic order e.g. "EUR,0.98"; '' if the list has no unit box */
+    /* the numbers of the unit boxes of the items of the list as they are in the inputs, with the header UNIT_CSV_HEAD
+       and a row per unit in alphabetic order e.g. "DKK,CHF,100,13.04,2022-12-26T18:23:45+01:00,bank reporting" for
+       the rate 0.1304 CHF per DKK; '' if the list has no unit box */
     function unitCsv(grp) {
         const rows = [];
         [KW.input, KW.assumption].filter(function (kw) {
@@ -3013,7 +3019,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             items(kw).forEach(function (item) {
                 unitEntries(item.to).forEach(function (e) {
                     const input = host.querySelector('[name="' + NUMBER_VAR + e.id + '"]');
-                    rows.push([unitBoxLabel(e), input === null ? String(e.number) : input.value]);
+                    rows.push(fxRow(e, input === null ? String(e.number) : input.value));
                 });
             });
         });
@@ -3024,6 +3030,45 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             return csvLine(r, UNIT_CSV_SEPARATOR, UNIT_CSV_QUOTE);
         });
         const result = rows.length === 0 ? '' : lines.join('\n') + '\n';
+        return result;
+    }
+
+    /* a row of the csv of the rates: the foreign currency is the to side of the unit e.g. DKK of CHF per DKK, the own
+       currency the from side, the number the rate of the input times the pip; the source only for the stored rate,
+       because a changed rate is one of the user; shown: the rate as the input shows it */
+    function fxRow(entry, shown) {
+        const unit = phrases.get(entry.words.find(isMeasure)) || {};
+        const from = unit.to === undefined ? unitBoxLabel(entry) : unit.to;
+        const pip = quotationUnit(from);
+        const changed = Number(shown) !== Number(entry.stored);
+        const result = [from, unit.from || '', String(pip), csvNumber({number: Number(shown) * pip}), dataTime(),
+            changed ? '' : entry.source || ''];
+        return result;
+    }
+
+    /* the number of units of the currency that a rate is stated for e.g. 100 for DKK, which the page data has from
+       the convention of the quotation (phrase_data::add_quotation_units), 1 without it */
+    function quotationUnit(ccy) {
+        const qu = pool.find(function (e) {
+            return !e.result && e.words.indexOf(KW.quotation_unit) >= 0 && e.words.indexOf(ccy) >= 0;
+        });
+        const result = qu === undefined ? 1 : Number(qu.number);
+        return result;
+    }
+
+    /* the time of the page data with the offset of the browser e.g. 2022-12-26T18:23:45+01:00, the time as it is in
+       another format and '' without a time */
+    function dataTime() {
+        const text = String(seed.time || '');
+        let result = text;
+        if (DATA_TIME_FORMAT.test(text)) {
+            const local = text.replace(' ', 'T');
+            const offset = -new Date(local).getTimezoneOffset();
+            const abs = Math.abs(offset);
+            const hours = String(Math.floor(abs / 60)).padStart(2, '0');
+            const minutes = String(abs % 60).padStart(2, '0');
+            result = local + (offset < 0 ? '-' : '+') + hours + ':' + minutes;
+        }
         return result;
     }
 
@@ -3042,14 +3087,6 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function buttonLabel(item, keyword) {
         const prop = property(item.name, keyword);
         return prop === null ? null : ownText(prop.name, KW.label);
-    }
-
-    function plainButtons(labels) {
-        return labels.filter(function (text) {
-            return text;
-        }).map(function (text) {
-            return '<button type="button" class="' + STYLE.button + '">' + esc(text) + '</button>';
-        }).join('');
     }
 
     /* the button without a function so far with the icon of its kind, '' without a text (ui_list::calculator_icon_button) */
@@ -3262,8 +3299,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 const sub = numbered ? ownText(r[1][1], KW.hint) : '';
                 return block('tr', number + block('td', esc(r[0]) + (sub ? block('span', esc(sub), STYLE.sub) : '')) + tds, r[2] ? STYLE.key : '', r[3]);
             }).join('');
-            const csv = hasFlag(tbl, KW.copy) ? detailCsv(tbl, rows, cells, cols, numbered) : '';
-            const tableHtml = table(head, body) + tableHint(tbl.name) + buttons(tbl, '', csv);
+            const copyable = hasFlag(tbl, KW.copy);
+            const csv = copyable ? detailCsv(tbl, rows, cells, cols, numbered) : '';
+            const json = copyable ? detailJson(cells, cols) : '';
+            const tableHtml = table(head, body) + tableHint(tbl.name) + buttons(tbl, '', csv, json);
             result += sections
                 ? block('details', block('summary', esc(label(tbl))) + tableHtml, '', tbl.name)
                 : block('h2', esc(label(tbl)), '', tbl.name) + tableHtml;
@@ -3324,6 +3363,30 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         });
         const result = lines.join('\n');
         return result;
+    }
+
+    /* the results of a detail table as zukunft.com import json: one value per result with the names of its phrases and
+       the title of the page as source, with the numbers that the page has calculated; a stored value is not part of
+       it, because it is already saved with its own source, which the import would change (ui_list::calculation_detail_json) */
+    function detailJson(cells, cols) {
+        const source = pageLabel();
+        const values = [];
+        cells.forEach(function (row) {
+            row.forEach(function (e, i) {
+                if (isJsonCell(cols[i], e)) {
+                    values.push({words: e.words, number: csvNumber(e), source: source});
+                }
+            });
+        });
+        const result = JSON.stringify({version: seed.version, sources: [{name: source}], values: values}, null, 4);
+        return result;
+    }
+
+    /* true if the cell is a result with a number of a number column, because only a result is not saved yet
+       (ui_list::is_json_cell) */
+    function isJsonCell(col, entry) {
+        return !col.isPhrase && entry !== null && entry !== undefined && entry.result === true
+            && entry.number !== null && entry.number !== undefined;
     }
 
     /* the cells separated by ";", a cell with ";", '"' or a line break in quotes with each '"' doubled, so that it stays

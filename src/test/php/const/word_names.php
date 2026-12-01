@@ -257,6 +257,8 @@ class word_names
     // the word of the sums of all children of a row of the split walk e.g. the split count of all children
     const string CHILD = 'child';
     const string ORIGINAL = 'original';
+    // the unit of the original quantity of a holding of the split walk e.g. LISP original shares
+    const string SHARES = 'shares';
     // the word of solution_prio.json whose values of populism have a variance range
     const string FIFTEEN_YEAR = '15-year';
     const int FIFTEEN_YEAR_ID = 341;
@@ -402,6 +404,8 @@ class word_names
     const int PRIOR_ID = 267;
     const string EUR = 'EUR';
     const int EUR_ID = 373;
+    // a currency of the portfolio split page whose rate is stated per 100 units (fx_rate_convention.json)
+    const string DKK = 'DKK';
     // what is measured, typed "measure non unit", so that it heads no row of a value table
     const string GDP = 'GDP';
     const int GDP_ID = 375;

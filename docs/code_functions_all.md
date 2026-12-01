@@ -7348,6 +7348,7 @@
             hp
     \-- calculation_detail_tables - section for function calculation_detail_tables missing in /component/execute/ui_list
             .php
+    \-- calculation_detail_json - section for function calculation_detail_json missing in /component/execute/ui_list.php
     \-- calculator_csv_line - section for function calculator_csv_line missing in /component/execute/ui_list.php
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
@@ -10353,11 +10354,14 @@
         \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- calculation_detail_tables
         \-- ui_list - the detail tables of a calculation result: per table its label as the heading, the table
+    \-- calculation_detail_json
+        \-- ui_list - the results of a detail table as zukunft.com import json (calculator_json.js detailJson): one valu
+                e per result
     \-- calculator_csv_line
         \-- ui_list - @param array $cells the texts of the cells of a csv line
     \-- calculator_buttons
         \-- ui_list - the buttons of a list or a detail table at their place: the report is a link to the pdf and the co
-                py as csv a
+                py as json and
     \-- calculator_case_field
         \-- ui_list - the field of the name of a case of the page of the server, which only shows the name, because
     \-- calculator_report_url

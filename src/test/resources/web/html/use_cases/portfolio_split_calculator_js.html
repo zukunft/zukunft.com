@@ -2475,6 +2475,18 @@
                             "id": 3131,
                             "name": "instrument",
                             "type_code_id": "default"
+                        },
+                        {
+                            "id": 3345,
+                            "name": "quotation",
+                            "description": "the statement of a price, e.g. of an exchange rate as the amount of one currency for one or for a fixed number of units of another currency",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 3346,
+                            "name": "SNB",
+                            "description": "the Swiss National Bank, the central bank of Switzerland, which is responsible for the monetary policy of the Swiss franc and publishes the official exchange rates of the franc",
+                            "type_code_id": "default"
                         }
                     ],
                     "triples": [
@@ -8120,6 +8132,14 @@
                             "to": "quote"
                         },
                         {
+                            "id": 8766,
+                            "name": "quotation unit",
+                            "description": "the number of units of the foreign currency that an exchange rate is stated for, 1 or 100, e.g. the SNB states the Swiss franc price of 100 Japanese yen so that the rate has enough significant digits; not to be confused with the pip, which is the smallest price step of the rate",
+                            "from": "unit",
+                            "verb": "of",
+                            "to": "quotation"
+                        },
+                        {
                             "id": 8781,
                             "name": "base currency priority",
                             "description": "the market convention that decides which currency of a pair is the base currency: of two currencies the one with the higher priority, i.e. the lower rank number, is the base currency, e.g. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF and CHF/JPY; no standards-setting body defines the order, so it is a convention of the market",
@@ -8759,6 +8779,12 @@
                             "name": "Wikipedia: Currency pair",
                             "description": "Wikipedia article Currency pair: base and quote currency, the list of the major currencies and the established priority ranking of the base currency",
                             "url": "https://en.wikipedia.org/wiki/Currency_pair"
+                        },
+                        {
+                            "id": 530,
+                            "name": "SNB data portal: exchange rates devkum",
+                            "description": "Swiss National Bank data portal, cube devkum (foreign exchange rates, monthly): the dimension list states the number of foreign currency units that each Swiss franc rate is quoted for, e.g. JPY 100, SEK 100, DKK 100, EUR 1; retrieved 2026-11-30",
+                            "url": "https://data.snb.ch/api/cube/devkum/dimensions/en"
                         },
                         {
                             "id": 531,
@@ -11155,6 +11181,66 @@
                             ],
                             "source": "bank reporting bank leu client xy",
                             "number": 1000
+                        },
+                        {
+                            "id": 14370985058878,
+                            "words": [
+                                "EUR",
+                                "SNB",
+                                "quotation unit"
+                            ],
+                            "source": "SNB data portal: exchange rates devkum",
+                            "number": 1
+                        },
+                        {
+                            "id": 14370996068926,
+                            "words": [
+                                "SNB",
+                                "USD",
+                                "quotation unit"
+                            ],
+                            "source": "SNB data portal: exchange rates devkum",
+                            "number": 1
+                        },
+                        {
+                            "id": 14370996396606,
+                            "words": [
+                                "JPY",
+                                "SNB",
+                                "quotation unit"
+                            ],
+                            "source": "SNB data portal: exchange rates devkum",
+                            "number": 100
+                        },
+                        {
+                            "id": 14370996527678,
+                            "words": [
+                                "GBP",
+                                "SNB",
+                                "quotation unit"
+                            ],
+                            "source": "SNB data portal: exchange rates devkum",
+                            "number": 1
+                        },
+                        {
+                            "id": 14370997314110,
+                            "words": [
+                                "SEK",
+                                "SNB",
+                                "quotation unit"
+                            ],
+                            "source": "SNB data portal: exchange rates devkum",
+                            "number": 100
+                        },
+                        {
+                            "id": 14370998362686,
+                            "words": [
+                                "DKK",
+                                "SNB",
+                                "quotation unit"
+                            ],
+                            "source": "SNB data portal: exchange rates devkum",
+                            "number": 100
                         },
                         {
                             "id": 142423835517492,
@@ -26958,6 +27044,7 @@
                         "step": "field step",
                         "value_phrases": "field value phrases",
                         "confidence": "confidence",
+                        "quotation_unit": "quotation unit",
                         "slider": "calculator slider",
                         "preset": "calculator preset",
                         "tag": "calculator tag",

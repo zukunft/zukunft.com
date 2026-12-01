@@ -88,6 +88,7 @@ include_once html_paths::SHARED_TYPES . 'api_types.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED_CONST . 'words.php';
+include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
@@ -139,6 +140,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
@@ -4891,14 +4893,16 @@ class ui_list extends ui_base
         foreach ($calc->items(triples::CALCULATOR_DETAIL_TABLE) as $tbl) {
             $tbl_phr = $calc->item_phrase($tbl);
             if ($tbl_phr != null and $calc->has_flag($tbl, triples::CALCULATOR_SECTION) == $sections) {
-                // the csv only for a table that the user can copy, because it reads every cell again
+                // the csv and the json only for a table that the user can copy, because they read every cell again
                 $csv = '';
+                $json = '';
                 if ($calc->has_flag($tbl, triples::CALCULATOR_COPY)) {
                     $csv = $this->calculation_detail_csv($calc, $dbo, $tbl, $tbl_phr, $lst, $msg);
+                    $json = $this->calculation_detail_json($calc, $dbo, $tbl, $tbl_phr, $lst, $msg);
                 }
                 $table = $this->calculation_detail_table($calc, $dbo, $tbl, $tbl_phr, $lst, $msg, $form_name)
                     . $this->calculator_table_hint($calc, $tbl)
-                    . $this->calculator_buttons($calc, $tbl, '', $csv);
+                    . $this->calculator_buttons($calc, $tbl, '', $csv, $json);
                 $label = $html->esc($calc->label($tbl));
                 $result .= $sections ? $html->details($label, $table) : $html->block(html_base::H2, $label) . $table;
             }
@@ -5117,6 +5121,64 @@ class ui_list extends ui_base
     }
 
     /**
+     * the results of a detail table as zukunft.com import json (calculator_json.js detailJson): one value per result
+     * with the names of its phrases and the title of the page as source, so that an import saves the numbers of the
+     * table e.g. the counts of the walk; a stored value of the table is not part of it, because it is already saved
+     * with its own source, which the import would change
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param phrase $tbl the item of the table
+     * @param phrase $tbl_phr the phrase of the table e.g. split walk
+     * @param value_list $lst the values and the results of the page (calculator_numbers)
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the import json of the results of the table
+     */
+    function calculation_detail_json(
+        calculator   $calc,
+        word|triple  $dbo,
+        phrase       $tbl,
+        phrase       $tbl_phr,
+        value_list   $lst,
+        user_message $msg
+    ): string
+    {
+        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS_ID));
+        $page_independent = $calc->has_flag($tbl, triples::CALCULATOR_PAGE_INDEPENDENT);
+        $source = $calc->title();
+        $values = [];
+        foreach ($this->calculator_detail_rows($calc, $dbo, $tbl, $tbl_phr, $lst, $msg) as $row) {
+            $vals = $this->calculator_detail_values($calc, $row[1], $cols, $lst, $msg, $page_independent);
+            foreach ($vals as $c => $val) {
+                if ($this->is_json_cell($cols[$c], $val)) {
+                    $values[] = [
+                        json_fields::WORDS => $val->phr_lst()->names(),
+                        json_fields::NUMBER => $this->calculator_csv_number($val),
+                        json_fields::SOURCE_NAME => $source
+                    ];
+                }
+            }
+        }
+        $doc = [
+            json_fields::VERSION => SYSTEM_MINOR_VERSION,
+            json_fields::SOURCES => [[json_fields::NAME => $source]],
+            json_fields::VALUES => $values
+        ];
+        return json_encode($doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * @param array $col a column of a detail table (calculator::columns)
+     * @param sandbox_value|null $val the number of the cell or null
+     * @return bool true if the cell is a result with a number of a number column, because only a result is not saved
+     *              yet (calculator_json.js isJsonCell)
+     */
+    private function is_json_cell(array $col, ?sandbox_value $val): bool
+    {
+        return (!$col[5] and $val instanceof result and $val->number() !== null);
+    }
+
+    /**
      * @param array $cells the texts of the cells of a csv line
      * @return string the cells separated by ";", a cell with ";", '"' or a line break in quotes with each '"' doubled,
      *                so that it stays one cell (calculator_json.js csvLine)
@@ -5144,41 +5206,48 @@ class ui_list extends ui_base
     }
 
     /**
-     * the button of a table as csv: a collapsed box with the text to select and copy, which works without javascript
-     * and which calculator_json.js copies to the clipboard when it is opened
+     * the button of a table as csv or as json: a collapsed box with the text to select and copy, which works without
+     * javascript and which calculator_json.js copies to the clipboard when it is opened
      *
      * @param string $label the text of the button e.g. "Copy as CSV"
-     * @param string $csv the table as csv (calculation_detail_csv)
+     * @param string $text the table as csv or its results as json (calculation_detail_csv, calculation_detail_json)
      * @return string the html code of the box
      */
-    private function calculator_copy_box(string $label, string $csv): string
+    private function calculator_copy_box(string $label, string $text): string
     {
         $html = new html_base();
-        $area = $html->text_area_read_only($csv, $label, styles::FULL_WIDTH);
+        $area = $html->text_area_read_only($text, $label, styles::FULL_WIDTH);
         // the toggle in the style of the buttons next to it, because it is the button to copy for the reader
         return $html->details($html->esc($label), $area, styles::CALC_COPY, '', '', styles::CALC_BUTTON_LINK);
     }
 
     /**
-     * the buttons of a list or a detail table at their place: the report is a link to the pdf and the copy as csv a
-     * box with the table as csv, which both also work without javascript, and the others have no function so far
-     * (docs/llm/pending.md)
+     * the buttons of a list or a detail table at their place: the report is a link to the pdf and the copy as json and
+     * as csv a box with the results as json and the table as csv, which all also work without javascript, and the
+     * others have no function so far (docs/llm/pending.md)
      *
      * @param calculator $calc the calculator reader of the page
      * @param phrase|null $item the list or the detail table e.g. portfolio split inputs
      * @param string $save the html code of the save button of the input list between the import and the download, which then shows two buttons per line, '' for a list without it
      * @param string $csv the table as csv for the box of the copy as csv button (calculation_detail_csv)
+     * @param string $json the results of the table as import json for the box of the copy as json button
+     *                     (calculation_detail_json)
      * @return string the html code of the buttons or an empty string if the item has none
      */
-    function calculator_buttons(calculator $calc, ?phrase $item, string $save = '', string $csv = ''): string
+    function calculator_buttons(
+        calculator $calc,
+        ?phrase    $item,
+        string     $save = '',
+        string     $csv = '',
+        string     $json = ''
+    ): string
     {
         global $mtr;
         $html = new html_base();
-        $copy = [];
-        $copy_box = '';
+        $copy_html = '';
         if ($item != null and $calc->has_flag($item, triples::CALCULATOR_COPY)) {
-            $copy = [$mtr->txt(msg_id::CALCULATOR_COPY_JSON)];
-            $copy_box = $this->calculator_copy_box($mtr->txt(msg_id::CALCULATOR_COPY_CSV), $csv);
+            $copy_html = $this->calculator_copy_box($mtr->txt(msg_id::CALCULATOR_COPY_JSON), $json)
+                . $this->calculator_copy_box($mtr->txt(msg_id::CALCULATOR_COPY_CSV), $csv);
         }
         $result = $this->calculator_keyword_button($calc, $item, triples::CALCULATOR_FILE_IMPORT, icons::CALC_IMPORT)
             . $save
@@ -5189,26 +5258,11 @@ class ui_list extends ui_base
             $title = $calc->button_hint($item, triples::CALCULATOR_REPORT);
             $result .= $html->ref_to_frame($url, $report, styles::CALC_REPORT_FRAME, styles::CALC_BUTTON_LINK, icons::CALC_REPORT, $title);
         }
-        $copy_html = $this->calculator_plain_buttons($copy) . $copy_box;
         $result .= $copy_html == '' ? '' : $html->div($copy_html, styles::CALC_COPY_ACTIONS);
         if ($report != '') {
             $result .= $html->frame(styles::CALC_REPORT_FRAME, $report);
         }
         return $save == '' ? $result : $html->div($result, styles::CALC_ACTIONS);
-    }
-
-    /**
-     * @param array $labels the texts of the buttons, of which an empty one has no button
-     * @return string the html code of the buttons without a function so far
-     */
-    private function calculator_plain_buttons(array $labels): string
-    {
-        $html = new html_base();
-        $result = '';
-        foreach (array_filter($labels) as $label) {
-            $result .= $html->button($html->esc($label), html_base::BUTTON, styles::CALC_BUTTON);
-        }
-        return $result;
     }
 
     /**
