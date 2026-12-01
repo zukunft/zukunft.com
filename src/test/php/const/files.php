@@ -58,6 +58,7 @@ class files
     CONST string SQL = '.sql';
     CONST string TXT = '.txt';
     CONST string MD = '.md';
+    CONST string PDF = '.pdf';
     CONST string PHP = '.php';
     CONST string CSV = '.csv';
     CONST string ZIP = '.zip';

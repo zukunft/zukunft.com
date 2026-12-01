@@ -56,6 +56,7 @@ include_once test_paths::UTILS . 'headless_browser.php';
 include_once test_paths::UTILS . 'csv_table_diff.php';
 include_once test_paths::UTILS . 'html_page_diff.php';
 
+use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
@@ -119,6 +120,8 @@ class system_views_read_tests
     const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.58)';
     // the break-even construction cost of the inputs in the text of the verdict of the Swiss NPP vote
     const string NPP_BREAK_EVEN_TEXT = "The break-even construction cost is 7'435 CHF/kW.";
+    // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
+    const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
     const string CASE_RESULT_ID = 'caseResult';
     const string CASE_MISSING = 'missing';
@@ -181,6 +184,7 @@ class system_views_read_tests
         $this->run_npp_ch_vote_cases($t);
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
+        $this->run_npp_ch_vote_pdf($t);
         $this->run_global_warming_solutions_csv($t);
         $this->run_populism_solutions_table($t);
         $this->run_context_values_per_phrase($t);
@@ -1560,16 +1564,35 @@ class system_views_read_tests
         $t->assert_text_contains($test_name, $plain_before, self::NPP_BREAK_EVEN_TEXT);
         $test_name = '... also after the cells have been calculated';
         $t->assert_text_contains($test_name, $filled, self::NPP_BREAK_EVEN_TEXT);
-        // a placeholder is empty if two numbers fit it equally, which the page reports as a warning
-        $test_name = 'the page of the phrase data walk finds one number per cell and placeholder';
-        $t->assert_false($test_name, $msg->has_msg_id(msg_id::CALCULATOR_CELL_AMBIGUOUS));
-        $test_name = '... and reports no other problem';
+        // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
+        $test_name = 'the page of the phrase data walk reports no problem';
         $t->assert($test_name, $msg->text(), '');
         // negative: without the request the cells are left to a script, because each cell calculates the page again
         $test_name = '... but without the request the cells are empty';
         $t->assert_text_not_contains($test_name, $plain_before, self::NPP_SENSITIVITY_INPUT_CELL);
         $test_name = '... and each number of the page is set back after the cells';
         $t->assert($test_name, $plain_after, $plain_before);
+    }
+
+    /**
+     * the pdf of the calculator editor of the Swiss NPP vote as a test resource, so that git shows each change of it:
+     * the page, each preset as a scenario page and the technical setup with the values by their source
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_pdf(test_cleanup $t): void
+    {
+        $msg = new user_message();
+        $trp = new triple_ui();
+        $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
+        $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
+        $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR . test_files::PDF;
+        $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
+        $pdf = new calculator_definition_report()->pdf($json, new DateTime(self::NPP_PDF_TIME), $msg);
+        $t->assert_file($test_name, $pdf, $file, '', '', $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and reports no problem';
+        $t->assert($test_name, $msg->text(), '');
     }
 
     /**

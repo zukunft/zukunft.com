@@ -1,22 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## NPP vote: the open findings of the preset cases (2026-11-30)
-
-**Prompt:** fix the two findings of the preset cases that the log `docs/llm/log/2026-11-30_npp_ch_vote_cases.md`
-(section 1, "Unexpected changes") left open; log them as a new section of that log before the first edit.
-
-1. the preset link "Optimistic (5'000 CHF/kW)" of the server page (`ui_list::calculator_presets`) leaves out the
-   construction cost of 5'000 CHF/kW, which the javascript preset (`applyPreset`) finds, so the server page keeps the
-   levelised cost of the base case; check why `calculator_general_value([preset, phrase])` finds no value for the
-   construction cost (e.g. a unit or a scale phrase in the value group, or the field flagged as read only)
-2. the preset "Recent projects (12'000 CHF/kW)" in `src/main/resources/messages/use_cases/npp_ch_vote.json` sets the
-   capacity to 0 and has no construction cost of 12'000 CHF/kW, so `npp_ch_vote_diff_recent.md` shows an annual
-   production of 0 TWh and no verdict; add the construction cost and keep the capacity of the base case (new values
-   go at the end of their block, so that fewer ids move)
-
-Test: `test/test_part.php` with `run_npp_ch_vote_cases`; the server preset link shows "n-<construction cost id>=5000"
-and `npp_ch_vote_diff_recent.md` gets the counts of the other three cases.
-
 ## review findings of 2026-11-28
 
 The review of the uncommitted changes of #247 (no re-pin, no import file changes):
@@ -49,14 +32,6 @@ From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.m
    `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
    sees an empty table without a hint; either calculate the cells in `calculator.js` like `calculator_json.js`
    (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
-
-### calculator editor pdf
-
-create a test that writes the the calculation editor pdf as a test resource so that changes in the pdf are tracked directly bei git
-
-include the full extended scenario html pages for all scenarios to the pdf
-
-include all used number with the source to the pdf
 
 ## Calculator editor
 

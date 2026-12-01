@@ -202,6 +202,9 @@ class phrase_data_ui_tests
     const int CACHE_RESULT_ID = 2;
     const int CACHE_NEW_VALUE_ID = 3;
     const int CACHE_NEW_RESULT_ID = 4;
+    // an id that is a number as text, which a new id must not repeat either, and the id above it
+    const string CACHE_NUMBER_TEXT_ID = '5';
+    const int CACHE_ABOVE_NUMBER_TEXT_ID = 6;
     // the json fields of the objects of the answer without the results
     const array OBJECT_FIELDS = [
         json_fields::WORDS,
@@ -663,6 +666,19 @@ class phrase_data_ui_tests
         $res_dto = new calculator_definition_report()->page_cache($res_doc, $msg);
         $new_res_id = $res_dto->page_data[json_fields::RESULTS][1][json_fields::ID];
         $t->assert($test_name, $new_res_id, self::CACHE_NEW_RESULT_ID);
+        $test_name = '... and a value with an empty id the next id above an id that is a number as text';
+        $text_doc = [json_fields::SELECTION => [self::SORT_PAGE], json_fields::VALUES => [
+            [json_fields::ID => self::CACHE_NUMBER_TEXT_ID, json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_NUM_A],
+            [json_fields::ID => '', json_fields::WORDS => [self::SORT_PAGE], json_fields::NUMBER => self::SORT_NUM_B]
+        ]];
+        $text_dto = new calculator_definition_report()->page_cache($text_doc, $msg);
+        $text_values = $text_dto->page_data[json_fields::VALUES];
+        $empty_id = $text_values[1][json_fields::ID];
+        $t->assert($test_name, $empty_id, self::CACHE_ABOVE_NUMBER_TEXT_ID);
+        // negative: the id that is a number as text is kept as it is
+        $test_name = '... but keeps the id that is a number as text';
+        $text_id = $text_values[0][json_fields::ID];
+        $t->assert($test_name, $text_id, self::CACHE_NUMBER_TEXT_ID);
 
         // a child that the save has added has no stored results, so the page copies those of the first child; the
         // seed of the current snapshot without the results of the second child must give the numbers of the full one

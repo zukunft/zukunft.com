@@ -3444,14 +3444,33 @@ class ui_list extends ui_base
         $html = new html_base();
         $result = '';
         if ($changes != []) {
-            $before = $this->numbers_before($lst, $changes);
-            $this->set_numbers($changes);
-            $this->recalculate($lst, $dto, $msg);
-            $text = $this->sensitivity_text($calc, $dbo, $lst, $msg);
-            $state = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
-            $this->set_numbers($before);
-            $result = $html->span($html->esc($text), $this->verdict_style($state));
+            $result = $this->calculated_with($changes, $lst, $dto, function () use ($calc, $dbo, $dto, $lst, $html, $msg): string {
+                $text = $this->sensitivity_text($calc, $dbo, $lst, $msg);
+                $state = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
+                return $html->span($html->esc($text), $this->verdict_style($state));
+            }, $msg);
         }
+        return $result;
+    }
+
+    /**
+     * the page calculated with other numbers of its fields, e.g. of a cell of the sensitivity table or of a preset:
+     * the results are calculated again with the numbers, shown, and then each number is set back
+     *
+     * @param array $changes per field the value and the number that the calculation uses for it
+     * @param value_list $lst the values and results of the page, which have their numbers again afterward
+     * @param data_object $dto the request cache of the page with the formulas
+     * @param Closure $show gives the html code while the values and results have the calculated numbers
+     * @param user_message $msg to report a problem of the calculation
+     * @return string the html code that $show gives
+     */
+    private function calculated_with(array $changes, value_list $lst, data_object $dto, Closure $show, user_message $msg): string
+    {
+        $before = $this->numbers_before($lst, $changes);
+        $this->set_numbers($changes);
+        $this->recalculate($lst, $dto, $msg);
+        $result = $show();
+        $this->set_numbers($before);
         return $result;
     }
 
@@ -5010,13 +5029,12 @@ class ui_list extends ui_base
     {
         $html = new html_base();
         $links = '';
-        $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
         // the page url keeps only the page vars, so the numbers of each preset are added behind it
         $page_vars = [url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()];
         $page_url = $html->page_url($page_vars);
         foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
             $preset = $calc->item_phrase($item);
-            $query = $this->calculator_preset_query($calc, $preset, $fields, $dto, $html, $msg);
+            $query = $this->calculator_preset_query($calc, $preset, $dto, $html, $msg);
             $url = $page_url . $query;
             $links .= $html->ref($url, $calc->label($item), $calc->hint($item), styles::CALC_PRESET);
         }
@@ -5024,9 +5042,46 @@ class ui_list extends ui_base
     }
 
     /**
+     * a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of its fields,
+     * e.g. each preset of the Swiss NPP vote in the editor pdf; afterward each number has its number before again
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $item the preset item of the page e.g. the optimistic case
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page, whose numbers are the same again afterward
+     * @param Closure $show gives the html code of the page while it has the numbers of the preset
+     * @param user_message $msg to report a problem of the calculation
+     * @return string the html code that $show gives, empty if the preset sets no field of the page
+     */
+    function calculator_scenario(
+        calculator   $calc,
+        phrase       $item,
+        word|triple  $dbo,
+        data_object  $dto,
+        Closure      $show,
+        user_message $msg
+    ): string
+    {
+        $result = '';
+        $preset = $calc->item_phrase($item);
+        $changes = [];
+        if ($preset != null) {
+            foreach ($this->preset_values($calc, $preset, $dto, $msg) as [$phr, $val]) {
+                $field = $this->calculator_value($phr, $dbo, $dto, $msg);
+                if ($field != null) {
+                    $changes[] = [$field, $val->number()];
+                }
+            }
+        }
+        if ($changes != []) {
+            $result = $this->calculated_with($changes, $this->values_and_results($dto, $msg), $dto, $show, $msg);
+        }
+        return $result;
+    }
+
+    /**
      * @param calculator $calc the calculator reader of the page
      * @param phrase|null $preset the phrase of the preset e.g. bull case, null if the preset item has none
-     * @param array $fields the inputs and the assumptions of the page
      * @param data_object $dto the request cache with the values of the preset
      * @param html_base $html the html builder of the page that formats the numbers
      * @param user_message $msg to report a problem of the phrase types
@@ -5035,7 +5090,6 @@ class ui_list extends ui_base
     private function calculator_preset_query(
         calculator   $calc,
         ?phrase      $preset,
-        array        $fields,
         data_object  $dto,
         html_base    $html,
         user_message $msg
@@ -5046,18 +5100,37 @@ class ui_list extends ui_base
         }
         $result = '';
         $numbers = [];
-        foreach ($fields as $field) {
-            $phr = $this->preset_field_phrase($calc, $field, $dto, $msg);
-            if ($phr != null) {
-                $val = $this->calculator_general_value([$preset, $phr], $dto->val_lst, $msg);
-                if ($val != null) {
-                    $shown = $this->field_shown($val->number(), $val, $msg);
-                    $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($shown);
-                }
-            }
+        foreach ($this->preset_values($calc, $preset, $dto, $msg) as [$phr, $val]) {
+            $shown = $this->field_shown($val->number(), $val, $msg);
+            $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($shown);
         }
         if ($numbers != []) {
             $result = url_var::ADD . http_build_query($numbers);
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $preset the phrase of the preset e.g. bull case
+     * @param data_object $dto the request cache with the values of the preset
+     * @param user_message $msg to report a problem of the phrase types or an ambiguous number of the preset
+     * @return array per number field of the inputs and the assumptions that the preset sets its phrase and the value
+     *               of the preset, e.g. the construction cost and the 5'000 CHF/kW of the ETH low scenario
+     */
+    private function preset_values(calculator $calc, phrase $preset, data_object $dto, user_message $msg): array
+    {
+        $result = [];
+        $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
+        foreach ($fields as $field) {
+            $phr = $this->preset_field_phrase($calc, $field, $dto, $msg);
+            if ($phr != null) {
+                // the fewest phrases like the browser (calculator_json.js cellEntry), because a source may repeat the number
+                $val = $this->calculator_result([$preset, $phr], $dto->val_lst, $msg);
+                if ($val != null) {
+                    $result[] = [$phr, $val];
+                }
+            }
         }
         return $result;
     }

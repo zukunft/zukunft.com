@@ -7302,6 +7302,7 @@
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
     \-- calculator_presets - section for function calculator_presets missing in /component/execute/ui_list.php
+    \-- calculator_scenario - section for function calculator_scenario missing in /component/execute/ui_list.php
     \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
     \-- calculator_check - section for function calculator_check missing in /component/execute/ui_list.php
     \-- calculator_check_same - section for function calculator_check_same missing in /component/execute/ui_list.php
@@ -10327,6 +10328,9 @@
     \-- calculator_presets
         \-- ui_list - the presets of the page of the server as links like buttons: the server page has no script,
                  so a preset sends
+    \-- calculator_scenario
+        \-- ui_list - a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of 
+                its fields,
     \-- calculator_report_url
         \-- ui_list - @param int $phr_id the phrase id of the page, which is negative for a triple
     \-- calculator_check

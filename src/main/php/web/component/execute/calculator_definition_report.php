@@ -53,9 +53,11 @@ include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
+include_once html_paths::SHARED_CONST . 'triples.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 
 use DateTime;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -129,11 +131,51 @@ class calculator_definition_report
             $rpt->add_html($pdf, $list->calculator_arguments($calc, $dbo, $dto, $msg, false));
             $rpt->add_html($pdf, $page->calculator_input($dbo, $msg, $dto, '', '', [])
                 . $page->calculation_result($dbo, $msg, $dto, true), true);
+            $this->add_scenarios($pdf, $rpt, $calc, $dbo, $dto, $msg);
         } else {
             $pdf->text($this->txt(msg_id::CALCULATOR_DEFINITION_NO_CALCULATOR, [msg_id::VAR_NAME => $name]));
         }
         $this->add_setup($pdf, $doc);
         return $pdf->output();
+    }
+
+    /**
+     * each preset of the page as a scenario on a new page: its label, its hint, the inputs with the numbers of the
+     * preset and the results calculated with them, e.g. the four cases of the Swiss NPP vote
+     *
+     * @param pdf_writer $pdf the report
+     * @param calculator_report $rpt the converter of the html of the page
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page, whose numbers are the same again afterward
+     * @param user_message $msg to report a problem of the calculation
+     */
+    private function add_scenarios(
+        pdf_writer        $pdf,
+        calculator_report $rpt,
+        calculator        $calc,
+        word|triple       $dbo,
+        data_object       $dto,
+        user_message      $msg
+    ): void
+    {
+        $list = new ui_list();
+        $page = new system_page();
+        $show = fn(): string => $page->calculator_input($dbo, $msg, $dto, '', '', [])
+            . $page->calculation_result($dbo, $msg, $dto, true);
+        foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
+            $html = $list->calculator_scenario($calc, $item, $dbo, $dto, $show, $msg);
+            if ($html != '') {
+                // the scenario starts on a new page and flows on, so that its title is never alone on a page
+                $pdf->page_break();
+                $pdf->title($calc->label($item));
+                $hint = $calc->hint($item);
+                if ($hint != '') {
+                    $pdf->text($hint);
+                }
+                $rpt->add_html($pdf, $html);
+            }
+        }
     }
 
     /**
@@ -367,7 +409,7 @@ class calculator_definition_report
             $objects = $doc[$fld] ?? [];
             $next = $this->max_id($this->objects_of_same_ids($doc, $fld)) + 1;
             foreach ($objects as $pos => $obj) {
-                if (is_array($obj) and !isset($obj[json_fields::ID])) {
+                if (is_array($obj) and $this->has_no_id($obj)) {
                     $doc[$fld][$pos][json_fields::ID] = $next;
                     $next++;
                 }
@@ -395,16 +437,29 @@ class calculator_definition_report
     }
 
     /**
+     * @param array $obj an object of a list of the data e.g. a value
+     * @return bool true if the object has no id yet, also if its id is an empty text
+     */
+    private function has_no_id(array $obj): bool
+    {
+        $id = $obj[json_fields::ID] ?? '';
+        $result = ($id === '');
+        return $result;
+    }
+
+    /**
      * @param array $objects the objects of a list of the data e.g. the words
-     * @return int the highest id of the objects, zero if none has an id
+     * @return int the highest id of the objects that is a number, also as text e.g. "157", zero if none has one;
+     *             a compact group key e.g. "/.M-zf-yV-4N+" is no number and can therefore not be repeated by a new id
      */
     private function max_id(array $objects): int
     {
         $result = 0;
         foreach ($objects as $obj) {
             $id = is_array($obj) ? ($obj[json_fields::ID] ?? null) : null;
-            if (is_int($id)) {
-                $result = max($result, $id);
+            $num = filter_var($id, FILTER_VALIDATE_INT);
+            if ($num !== false) {
+                $result = max($result, $num);
             }
         }
         return $result;

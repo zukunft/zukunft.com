@@ -620,6 +620,8 @@ class a_selected_test extends all_unit_tests
             $msk_tests->run_npp_ch_vote_cases($this);
             //$msk_tests->run_npp_ch_vote_editor($this);
             //$msk_tests->run_npp_sensitivity($this);
+            // the editor pdf of the NPP vote with a page per preset as a test resource
+            $msk_tests->run_npp_ch_vote_pdf($this);
             //$msk_tests->run_calculator_editor($this);
 
             // the view snapshots above show only the seed data, so the test entries are created after them

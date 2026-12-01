@@ -3584,6 +3584,8 @@
     {"words": ["Academies pessimistic scenario", "WACC", "percent", "assumed"], "number": "0.05"},
     {"words": ["Academies pessimistic scenario", "construction time", "year (duration unit)"], "number": "17", "source": "Swiss Academies NPP cost report 2026"},
     {"words": ["Academies pessimistic scenario", "capacity", "GW"], "number": "1.63", "source": "Swiss Academies NPP cost report 2026"},
+    {"words": ["ETH low scenario", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026", "description": "the EPR of the base case, which the preset keeps; not the capacity that the ETH models build at this cost (2.6 to 4.9 GW)"},
+    {"words": ["ETH high scenario", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026", "description": "the EPR of the base case, which the preset keeps; not the capacity that the ETH models build at this cost (none)"},
 
     {"words": ["new NPP sensitivity", "WACC 3 percent", "percent", "assumed"], "number": "0.03"},
     {"words": ["new NPP sensitivity", "WACC 5 percent", "percent", "assumed"], "number": "0.05"},

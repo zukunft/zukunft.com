@@ -2216,6 +2216,35 @@ class use_case_ui_tests
         $test_name = '... but no number without a value of the preset';
         $dto_pre->val_lst = new value_list_ui();
         $t->assert_text_not_contains($test_name, $list->calculator_presets($calc, $zh_city, $dto_pre, $msg), url_var::NUMERIC_VALUE . $inh_id . '=');
+        // like the construction cost of the ETH low preset of the NPP vote, which the value of its source repeats
+        $test_name = '... and the number with the fewest phrases like the page of the browser';
+        $dto_pre->val_lst = $t_val->value_list_calculator_preset_two_ui();
+        $two_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
+        $t->assert_text_contains($test_name, $two_html, url_var::NUMERIC_VALUE . $inh_id . '=' . values::SAMPLE_INT);
+        // negative: two different numbers with the fewest phrases leave the field as it is
+        $test_name = '... but no number if two numbers have the fewest phrases';
+        $dto_pre->val_lst = $t_val->value_list_calculator_preset_two_ui(true);
+        $tie_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
+        $t->assert_text_not_contains($test_name, $tie_html, url_var::NUMERIC_VALUE . $inh_id . '=');
+        $test_name = '... which is reported';
+        $t->assert_true($test_name, $msg->has_msg_id(msg_id::CALCULATOR_CELL_AMBIGUOUS));
+        $msg->reset();
+        // a scenario is the page calculated with the numbers of a preset, like each preset of the NPP vote in the editor pdf
+        $test_name = 'a scenario shows the page with the number of the preset';
+        $dto_scn = clone $dto;
+        $dto_scn->val_lst = $t_val->value_list_calculator_scenario_ui();
+        $preset = $calc->items(triples::CALCULATOR_PRESET)[0];
+        $show = fn(): string => $page->calculator_input($zh_city, $msg, $dto_scn, views::CALCULATOR, views::CALCULATOR, []);
+        $scn_html = $list->calculator_scenario($calc, $preset, $zh_city, $dto_scn, $show, $msg);
+        $t->assert_text_contains($test_name, $scn_html, 'value="' . values::SAMPLE_INT . '"');
+        // afterward the page shows the own number of the field again and not the number of the preset
+        $test_name = '... and sets the number of the field back afterward';
+        $after_html = $show();
+        $t->assert_text_contains($test_name, $after_html, 'value="' . values::CITY_ZH_INHABITANTS_2019 . '"');
+        // negative: a preset without a number of a field of the page is no scenario
+        $test_name = '... but nothing for a preset that sets no field';
+        $no_scn_html = $list->calculator_scenario($calc, $preset, $zh_city, $dto, $show, $msg);
+        $t->assert($test_name, $no_scn_html, '');
         // negative: a page without presets has none
         $test_name = '... and a page without presets has no link';
         $t->assert($test_name, $list->calculator_presets($calc_no, $zh_city, $dto_no, $msg), '');

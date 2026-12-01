@@ -1961,6 +1961,44 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the values of the calculator tests with the inhabitants of the preset 2019, so that a scenario
+     *                       shows the page with the number of the preset, like each preset of the NPP vote in the editor pdf,
+     *                       and the own number of the field with its field value phrase 2019 and the page phrase Zurich,
+     *                       which differs from the number of the preset
+     */
+    function value_list_calculator_scenario_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $y2019 = $t_wrd->word_2019()->phrase();
+        $inhab = $t_wrd->word_inhabitant()->phrase();
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([$t_wrd->word_zh()->phrase(), $inhab, $y2019], values::CITY_ZH_INHABITANTS_2019));
+        $lst->add($this->value_for_phrases([$y2019, $inhab], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param bool $tie true if both values have one phrase more than the preset and the field, so that none has the fewest
+     * @return value_list_ui the inhabitants of the preset 2019 and another number of them for the canton, like the
+     *                       construction cost of the ETH low scenario of the NPP vote next to the value of its source
+     */
+    function value_list_calculator_preset_two_ui(bool $tie = false): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $preset = [$t_wrd->word_2019()->phrase(), $t_wrd->word_inhabitant()->phrase()];
+        $first = $preset;
+        if ($tie) {
+            $first[] = $t_wrd->word_percent()->phrase();
+        }
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases($first, values::SAMPLE_INT));
+        $lst->add($this->value_for_phrases([...$preset, $t_wrd->word_canton()->phrase()], 70));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * @param float $share the share e.g. 0.004 for a change that rounds to zero percent
      * @return value_list_ui the share of the inhabitants of the page in percent, which a text and a sensitivity cell
      *                       show in percent, like the upside of the ABB share decision
