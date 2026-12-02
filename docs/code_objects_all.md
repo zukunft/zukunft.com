@@ -34,6 +34,7 @@ the object structure is:
 ├── phrase_data - $phd - all data of one phrase in the import format with the database ids
 ├── xml_serializer - turning an array or object into XML using PHP
 ├── fig_ids - helper class for figure id lists
+├── formula_cache - $frm_cac - what a value update job reads of the formulas once for all results of its chain
 ├── formula_db - the database const for formula tables
 ├── group_db - the database const for group tables
 ├── group_id_list - functions for a list of group ids

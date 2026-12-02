@@ -72,6 +72,7 @@ use DateTime;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_const;
+use Zukunft\ZukunftCom\test\php\create\test_figures;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_results;
@@ -406,6 +407,40 @@ class formula_tests
         $test_name = '... but only by an is a link';
         $nums_no_kind = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted_city));
         $t->assert($test_name, $nums_no_kind, []);
+
+        // a number of the user makes the result one of the user, without a standard result of the same number
+        $t->subheader($ts . 'several figures');
+        $test_name = 'the first figure of a user value makes the result one of the user';
+        $t_fig = new test_figures($t);
+        $fig_usr = $t_fig->figure_value($msg);
+        $fig_usr->obj()->set_symbol(formula_names::SCALE_TO_SEC_MINUTE_SYMBOL);
+        $fig_usr->obj()->usr_cfg_id = $t->usr1->id();
+        $res_first = $t_res->result_simple();
+        $res_first->num_text = formula_names::SCALE_TO_SEC_EXP_REF_R;
+        $frm_sum->fill_first_figure($res_first, $fig_usr);
+        $t->assert_false($test_name, $res_first->is_std());
+        $test_name = '... but a standard value keeps it standard';
+        $fig_std = $t_fig->figure_value($msg);
+        $fig_std->obj()->set_symbol(formula_names::SCALE_TO_SEC_MINUTE_SYMBOL);
+        $res_first_std = $t_res->result_simple();
+        $res_first_std->num_text = formula_names::SCALE_TO_SEC_EXP_REF_R;
+        $frm_sum->fill_first_figure($res_first_std, $fig_std);
+        $t->assert_true($test_name, $res_first_std->is_std());
+        $test_name = 'a next figure of a user value adds only the result of the user';
+        $res_lst_next = new result_list($t->usr1);
+        $res_master = $t_res->result_simple();
+        $res_master->num_text = formula_names::SCALE_TO_SEC_EXP_REF_R;
+        $frm_sum->fill_next_figure($res_lst_next, clone $res_master, $res_master, $fig_usr);
+        $next_count = count($res_lst_next->lst());
+        $t->assert($test_name, $next_count, 1);
+        $test_name = '... which is not standard';
+        $res_next = $res_lst_next->lst()[0];
+        $t->assert_false($test_name, $res_next->is_std());
+        $test_name = '... and the next result of a standard value is standard';
+        $res_lst_std = new result_list($t->usr1);
+        $frm_sum->fill_next_figure($res_lst_std, clone $res_master, $res_master, $fig_std);
+        $res_next_std = $res_lst_std->lst()[0];
+        $t->assert_true($test_name, $res_next_std->is_std());
 
         $t->subheader($ts . 'stored expression check');
         // both texts of a formula are stored, so a reference text that the expression does not give any more is reported

@@ -89,6 +89,13 @@ class result_tests
 
     // the fixture file extension of a statement for a result that its source group has moved
     const string SQL_EXT_MOVED = '_moved';
+    // the walk target of SCHP as stored, cut just below the tie, its calculated number and a real change of it
+    const float TIE_TARGET_STORED = 420.499999;
+    const float TIE_TARGET = 420.5;
+    const float TIE_TARGET_CHANGED = 420.49998;
+    // the biggest stored result of the test data and the same number with the noise of a float calculation
+    const float BIG_NUMBER = 25304725793026;
+    const float BIG_NUMBER_NOISE = 25304725793026.004;
 
     function run(test_cleanup $t): void
     {
@@ -218,10 +225,39 @@ class result_tests
         // is covered already by the horizontal tests
         //$t->assert_sql_delete($sc, $res);
         $t->assert_sql_delete($sc, $res, [sql_type::USER]);
+        // the named delete without change log of a row of a user is the user delete above (docs/llm/architecture.md),
+        // so it is compared with that statement and not with its fixture again, which would repeat the unique sql name
+        $test_name = 'the delete of a row of a user without change log is the user delete';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            $sc->reset($db_type);
+            $usr_del_qp = $res->sql_delete_user_no_log($sc, $msg);
+            $sc->reset($db_type);
+            $usr_del_qp_expected = $res->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+            $t->assert($test_name . ' (' . $db_type . ')',
+                $usr_del_qp->name . ' ' . $usr_del_qp->sql,
+                $usr_del_qp_expected->name . ' ' . $usr_del_qp_expected->sql);
+        }
+        $sc->reset(sql_db::POSTGRES);
 
         $t->subheader($ts . 'result base object handling');
         $res = $t_res->result_main_filled();
         $t->assert_reset($res);
+
+        // the job saves a result again only for a real difference, so that it keeps e.g. a stored tie target
+        $t->subheader($ts . 'difference to the stored number');
+        $test_name = 'a number cut at the sixth decimal is no difference';
+        $res = new result($t->usr1);
+        $res->set_number(self::TIE_TARGET_STORED);
+        $t->assert_false($test_name, $res->differs_from_stored(self::TIE_TARGET));
+        $test_name = '... nor the float noise of a big number';
+        $res->set_number(self::BIG_NUMBER);
+        $t->assert_false($test_name, $res->differs_from_stored(self::BIG_NUMBER_NOISE));
+        $test_name = 'but a change in the fifth decimal is';
+        $res->set_number(self::TIE_TARGET_STORED);
+        $t->assert_true($test_name, $res->differs_from_stored(self::TIE_TARGET_CHANGED));
+        $test_name = '... and a number without a stored one';
+        $res->set_number(null);
+        $t->assert_true($test_name, $res->differs_from_stored(self::TIE_TARGET));
 
         $t->subheader($ts . 'api mapper');
         $test_name = 'the number of the api json is the number of the result';

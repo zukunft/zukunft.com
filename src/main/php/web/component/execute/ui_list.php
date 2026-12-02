@@ -88,6 +88,7 @@ include_once html_paths::SHARED_TYPES . 'api_types.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED_CONST . 'words.php';
+include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
@@ -139,6 +140,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
@@ -150,6 +152,9 @@ use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 
 class ui_list extends ui_base
 {
+
+    // the names of the config text value with the explanation of the start view (start_intro)
+    const array START_INTRO_NAMES = [triples::PINNED_VIEWS, triples::PINNED_START_VIEW, words::DESCRIPTION];
 
     // the steps of a table with related columns, each booked with its own time next to the component type in the
     // url to html time of the time report (see data_object::html_step), so that a slow table shows its slow part
@@ -1659,6 +1664,8 @@ class ui_list extends ui_base
      * @param array $col_names the own column phrase names of the table, e.g. lifetime and annual
      *                         of a use case page; empty for the system column tiers
      * @param api_type_list $typ_lst with api_types::LOAD_PER_PHRASE the missing operands are loaded with a call per phrase instead of one paged call
+     * @param string $intro_html the html code of an explanation below the header and above the table or the charts
+     *                           e.g. of the global problems of the start view (start_intro), '' for none
      * @return string the html code of the value table or '' if the phrase has no values
      */
     function table_with_related_columns(
@@ -1674,7 +1681,8 @@ class ui_list extends ui_base
         bool                                   $value_rows_only = false,
         ?phrase_list                           $add_lst = null,
         array                                  $col_names = [],
-        api_type_list                          $typ_lst = new api_type_list()
+        api_type_list                          $typ_lst = new api_type_list(),
+        string                                 $intro_html = ''
     ): string
     {
         $result = '';
@@ -1752,7 +1760,7 @@ class ui_list extends ui_base
                     $result = $this->html_step(self::STEP_TABLE_HTML, fn() => $tbl_lst->table_by_related_columns(
                         $msg, $phr_lst, $col_order, $with_header, $with_border, $rel_lst,
                         null, $url_array, $col_values_only, $col_tiers, $with_variance,
-                        $value_rows_only));
+                        $value_rows_only, $intro_html));
                     log_debug('table of ' . $tbl_lst->count() . ' numbers created', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
                 } else {
                     // without the table its header says what the charts are about, centred above
@@ -1763,7 +1771,8 @@ class ui_list extends ui_base
                         $head = $tbl_lst->table_header_by_related_columns($msg, $phr_lst, $col_order,
                             $dto?->phr_lst, null, $url_array, $col_values_only, $value_rows_only);
                     }
-                    $result = $html->div($head, styles::CHART_HEAD);
+                    // the explanation below the header and above the charts
+                    $result = $html->div($head, styles::CHART_HEAD) . $intro_html;
                 }
                 if ($form->with_chart()) {
                     if ($dto != null) {
@@ -4873,23 +4882,34 @@ class ui_list extends ui_base
      * @param value_list $lst the values and the results of the page (calculator_numbers)
      * @param user_message $msg to report a problem of the phrase types
      * @param bool $sections true for the tables with a collapsed section of their own, false for the other tables
+     * @param string $form_name the save form that the number fields of an editable column join, '' for a page without
+     *                          a save e.g. the pdf report, which shows the numbers
      * @return string the html code of the tables or an empty string if the calculator has none
      */
-    function calculation_detail_tables(calculator $calc, word|triple $dbo, value_list $lst, user_message $msg, bool $sections = false): string
+    function calculation_detail_tables(
+        calculator   $calc,
+        word|triple  $dbo,
+        value_list   $lst,
+        user_message $msg,
+        bool         $sections = false,
+        string       $form_name = ''
+    ): string
     {
         $html = new html_base();
         $result = '';
         foreach ($calc->items(triples::CALCULATOR_DETAIL_TABLE) as $tbl) {
             $tbl_phr = $calc->item_phrase($tbl);
             if ($tbl_phr != null and $calc->has_flag($tbl, triples::CALCULATOR_SECTION) == $sections) {
-                // the csv only for a table that the user can copy, because it reads every cell again
+                // the csv and the json only for a table that the user can copy, because they read every cell again
                 $csv = '';
+                $json = '';
                 if ($calc->has_flag($tbl, triples::CALCULATOR_COPY)) {
                     $csv = $this->calculation_detail_csv($calc, $dbo, $tbl, $tbl_phr, $lst, $msg);
+                    $json = $this->calculation_detail_json($calc, $dbo, $tbl, $tbl_phr, $lst, $msg);
                 }
-                $table = $this->calculation_detail_table($calc, $dbo, $tbl, $tbl_phr, $lst, $msg)
+                $table = $this->calculation_detail_table($calc, $dbo, $tbl, $tbl_phr, $lst, $msg, $form_name)
                     . $this->calculator_table_hint($calc, $tbl)
-                    . $this->calculator_buttons($calc, $tbl, '', $csv);
+                    . $this->calculator_buttons($calc, $tbl, '', $csv, $json);
                 $label = $html->esc($calc->label($tbl));
                 $result .= $sections ? $html->details($label, $table) : $html->block(html_base::H2, $label) . $table;
             }
@@ -4916,6 +4936,7 @@ class ui_list extends ui_base
      * @param phrase $tbl_phr the phrase of the table e.g. split walk
      * @param value_list $lst the values and the results of the page (calculator_numbers)
      * @param user_message $msg to report a problem of the phrase types
+     * @param string $form_name the save form of the number fields of an editable column, '' to show the numbers
      * @return string the html code of the table
      */
     private function calculation_detail_table(
@@ -4924,7 +4945,8 @@ class ui_list extends ui_base
         phrase       $tbl,
         phrase       $tbl_phr,
         value_list   $lst,
-        user_message $msg
+        user_message $msg,
+        string       $form_name = ''
     ): string
     {
         $html = new html_base();
@@ -4953,10 +4975,89 @@ class ui_list extends ui_base
                 $units[$c] = $this->calculator_column_unit($vals[$i][$c], $row[1][1], $col, $msg);
             }
             $sub = ($numbered and $row[1][1] != null) ? $calc->phrase_hint($row[1][1]) : '';
+            $inputs = $this->calculator_detail_inputs($row[0], $vals[$i], $cols, $fmts, $col_decimals, $form_name, $msg);
             $body .= $this->calculator_detail_row($row[0], $vals[$i], $fmts, $row[2], $msg, $texts, $number, $col_decimals,
-                array_column($cols, 6), $units, $sub, array_column($cols, 3));
+                array_column($cols, 6), $units, $sub, array_column($cols, 3), $inputs);
         }
         return $this->calculator_table($head, $body);
+    }
+
+    /**
+     * @param string $row_label the label of the row e.g. LISP
+     * @param array $vals per column the number of the cell of the row or null
+     * @param array $cols the columns of the detail table (calculator::columns)
+     * @param array $fmts per column and unit name the format of the cells (see calculator_formats)
+     * @param array $col_decimals per column the decimals that its phrase sets, null for the decimals of the column
+     * @param string $form_name the save form of the page, '' for a page without a save, which shows the numbers
+     * @param user_message $msg to report a problem of the phrase types
+     * @return array per editable column of the row the html code of its number field (calculator_detail_input)
+     */
+    private function calculator_detail_inputs(
+        string       $row_label,
+        array        $vals,
+        array        $cols,
+        array        $fmts,
+        array        $col_decimals,
+        string       $form_name,
+        user_message $msg
+    ): array
+    {
+        $result = [];
+        foreach ($cols as $c => $col) {
+            $val = $vals[$c];
+            if ($form_name != '' and $this->is_editable_cell($col, $val)) {
+                $decimals = $col_decimals[$c] ?? $fmts[$c][$this->unit_name($val, $msg)]->decimals;
+                $result[$c] = $this->calculator_detail_input($val, $row_label . ' ' . $col[0], $decimals, $form_name, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $col a column of a detail table (calculator::columns)
+     * @param sandbox_value|null $val the number of the cell or null
+     * @return bool true if the column is editable and the cell is a stored value with a number, because only a value
+     *              is saved and a result is calculated of it
+     */
+    private function is_editable_cell(array $col, ?sandbox_value $val): bool
+    {
+        return ($col[8] and $val instanceof value and $val->number() !== null);
+    }
+
+    /**
+     * the number field of a cell of an editable column with the save vars of its value (calculator_json.js inputCell)
+     *
+     * @param sandbox_value $val the stored value of the cell e.g. the price of LISP
+     * @param string $label the row and the column label e.g. "LISP Price", which also the save names
+     * @param int|null $decimals the decimals of the cell, which the field shows at least and never fewer of the number
+     * @param string $form_name the save form of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the field, of its unit if it shows percent and of its save vars
+     */
+    private function calculator_detail_input(
+        sandbox_value $val,
+        string        $label,
+        ?int          $decimals,
+        string        $form_name,
+        user_message  $msg
+    ): string
+    {
+        $html = new html_base();
+        $field = (string)$val->id();
+        $unit = $this->field_unit($val, $msg);
+        $is_percent = ($unit == sandbox_value::UNIT_PERCENT);
+        // the decimals of the column are those of the stored ratio and not of the percent e.g. a bond price of 98.5 %
+        $min_decimals = $decimals;
+        if ($is_percent) {
+            $min_decimals = null;
+        }
+        $shown = $html->number_value($this->field_shown($val->number(), $val, $msg), $min_decimals);
+        $result = $html->input_number_cell(url_var::NUMERIC_VALUE . $field, $shown, $label, $form_name);
+        // the header names the unit of the column, but not that the field shows a share in percent
+        if ($is_percent) {
+            $result .= $html->span($unit, styles::INPUT_UNIT);
+        }
+        return $result . $this->calculator_save_vars($field, $val, $label, $unit, $form_name);
     }
 
     /**
@@ -5027,6 +5128,64 @@ class ui_list extends ui_base
     }
 
     /**
+     * the results of a detail table as zukunft.com import json (calculator_json.js detailJson): one value per result
+     * with the names of its phrases and the title of the page as source, so that an import saves the numbers of the
+     * table e.g. the counts of the walk; a stored value of the table is not part of it, because it is already saved
+     * with its own source, which the import would change
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param phrase $tbl the item of the table
+     * @param phrase $tbl_phr the phrase of the table e.g. split walk
+     * @param value_list $lst the values and the results of the page (calculator_numbers)
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the import json of the results of the table
+     */
+    function calculation_detail_json(
+        calculator   $calc,
+        word|triple  $dbo,
+        phrase       $tbl,
+        phrase       $tbl_phr,
+        value_list   $lst,
+        user_message $msg
+    ): string
+    {
+        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS_ID));
+        $page_independent = $calc->has_flag($tbl, triples::CALCULATOR_PAGE_INDEPENDENT);
+        $source = $calc->title();
+        $values = [];
+        foreach ($this->calculator_detail_rows($calc, $dbo, $tbl, $tbl_phr, $lst, $msg) as $row) {
+            $vals = $this->calculator_detail_values($calc, $row[1], $cols, $lst, $msg, $page_independent);
+            foreach ($vals as $c => $val) {
+                if ($this->is_json_cell($cols[$c], $val)) {
+                    $values[] = [
+                        json_fields::WORDS => $val->phr_lst()->names(),
+                        json_fields::NUMBER => $this->calculator_csv_number($val),
+                        json_fields::SOURCE_NAME => $source
+                    ];
+                }
+            }
+        }
+        $doc = [
+            json_fields::VERSION => SYSTEM_MINOR_VERSION,
+            json_fields::SOURCES => [[json_fields::NAME => $source]],
+            json_fields::VALUES => $values
+        ];
+        return json_encode($doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
+     * @param array $col a column of a detail table (calculator::columns)
+     * @param sandbox_value|null $val the number of the cell or null
+     * @return bool true if the cell is a result with a number of a number column, because only a result is not saved
+     *              yet (calculator_json.js isJsonCell)
+     */
+    private function is_json_cell(array $col, ?sandbox_value $val): bool
+    {
+        return (!$col[5] and $val instanceof result and $val->number() !== null);
+    }
+
+    /**
      * @param array $cells the texts of the cells of a csv line
      * @return string the cells separated by ";", a cell with ";", '"' or a line break in quotes with each '"' doubled,
      *                so that it stays one cell (calculator_json.js csvLine)
@@ -5054,41 +5213,48 @@ class ui_list extends ui_base
     }
 
     /**
-     * the button of a table as csv: a collapsed box with the text to select and copy, which works without javascript
-     * and which calculator_json.js copies to the clipboard when it is opened
+     * the button of a table as csv or as json: a collapsed box with the text to select and copy, which works without
+     * javascript and which calculator_json.js copies to the clipboard when it is opened
      *
      * @param string $label the text of the button e.g. "Copy as CSV"
-     * @param string $csv the table as csv (calculation_detail_csv)
+     * @param string $text the table as csv or its results as json (calculation_detail_csv, calculation_detail_json)
      * @return string the html code of the box
      */
-    private function calculator_copy_box(string $label, string $csv): string
+    private function calculator_copy_box(string $label, string $text): string
     {
         $html = new html_base();
-        $area = $html->text_area_read_only($csv, $label, styles::FULL_WIDTH);
+        $area = $html->text_area_read_only($text, $label, styles::FULL_WIDTH);
         // the toggle in the style of the buttons next to it, because it is the button to copy for the reader
         return $html->details($html->esc($label), $area, styles::CALC_COPY, '', '', styles::CALC_BUTTON_LINK);
     }
 
     /**
-     * the buttons of a list or a detail table at their place: the report is a link to the pdf and the copy as csv a
-     * box with the table as csv, which both also work without javascript, and the others have no function so far
-     * (docs/llm/pending.md)
+     * the buttons of a list or a detail table at their place: the report is a link to the pdf and the copy as json and
+     * as csv a box with the results as json and the table as csv, which all also work without javascript, and the
+     * others have no function so far (docs/llm/pending.md)
      *
      * @param calculator $calc the calculator reader of the page
      * @param phrase|null $item the list or the detail table e.g. portfolio split inputs
      * @param string $save the html code of the save button of the input list between the import and the download, which then shows two buttons per line, '' for a list without it
      * @param string $csv the table as csv for the box of the copy as csv button (calculation_detail_csv)
+     * @param string $json the results of the table as import json for the box of the copy as json button
+     *                     (calculation_detail_json)
      * @return string the html code of the buttons or an empty string if the item has none
      */
-    function calculator_buttons(calculator $calc, ?phrase $item, string $save = '', string $csv = ''): string
+    function calculator_buttons(
+        calculator $calc,
+        ?phrase    $item,
+        string     $save = '',
+        string     $csv = '',
+        string     $json = ''
+    ): string
     {
         global $mtr;
         $html = new html_base();
-        $copy = [];
-        $copy_box = '';
+        $copy_html = '';
         if ($item != null and $calc->has_flag($item, triples::CALCULATOR_COPY)) {
-            $copy = [$mtr->txt(msg_id::CALCULATOR_COPY_JSON)];
-            $copy_box = $this->calculator_copy_box($mtr->txt(msg_id::CALCULATOR_COPY_CSV), $csv);
+            $copy_html = $this->calculator_copy_box($mtr->txt(msg_id::CALCULATOR_COPY_JSON), $json)
+                . $this->calculator_copy_box($mtr->txt(msg_id::CALCULATOR_COPY_CSV), $csv);
         }
         $result = $this->calculator_keyword_button($calc, $item, triples::CALCULATOR_FILE_IMPORT, icons::CALC_IMPORT)
             . $save
@@ -5099,26 +5265,11 @@ class ui_list extends ui_base
             $title = $calc->button_hint($item, triples::CALCULATOR_REPORT);
             $result .= $html->ref_to_frame($url, $report, styles::CALC_REPORT_FRAME, styles::CALC_BUTTON_LINK, icons::CALC_REPORT, $title);
         }
-        $copy_html = $this->calculator_plain_buttons($copy) . $copy_box;
         $result .= $copy_html == '' ? '' : $html->div($copy_html, styles::CALC_COPY_ACTIONS);
         if ($report != '') {
             $result .= $html->frame(styles::CALC_REPORT_FRAME, $report);
         }
         return $save == '' ? $result : $html->div($result, styles::CALC_ACTIONS);
-    }
-
-    /**
-     * @param array $labels the texts of the buttons, of which an empty one has no button
-     * @return string the html code of the buttons without a function so far
-     */
-    private function calculator_plain_buttons(array $labels): string
-    {
-        $html = new html_base();
-        $result = '';
-        foreach (array_filter($labels) as $label) {
-            $result .= $html->button($html->esc($label), html_base::BUTTON, styles::CALC_BUTTON);
-        }
-        return $result;
     }
 
     /**
@@ -6529,6 +6680,7 @@ class ui_list extends ui_base
      * @param array $units per column the unit that a cell shows as sub text, '' for none
      * @param string $sub the sub text of the label e.g. the full name of a ticker
      * @param array $colours per column its colour style, '' for none
+     * @param array $inputs per editable column the html code of its number field instead of the number (calculator_detail_inputs)
      * @return string the html code of the row of a detail table
      */
     private function calculator_detail_row(
@@ -6543,15 +6695,20 @@ class ui_list extends ui_base
         array        $plus = [],
         array        $units = [],
         string       $sub = '',
-        array        $colours = []
+        array        $colours = [],
+        array        $inputs = []
     ): string
     {
         $html = new html_base();
         $cells = '';
         foreach ($vals as $c => $val) {
-            $cells .= array_key_exists($c, $texts)
-                ? $html->block(html_base::TD, $html->esc($texts[$c]))
-                : $this->calculator_cell($val, $fmts[$c] ?? [], false, false, $msg, $col_decimals[$c] ?? null, $plus[$c] ?? false, $units[$c] ?? '', $colours[$c] ?? '');
+            if (array_key_exists($c, $inputs)) {
+                $cells .= $html->block(html_base::TD, $inputs[$c], trim(styles::CALC_NUMBER . ' ' . ($colours[$c] ?? '')));
+            } elseif (array_key_exists($c, $texts)) {
+                $cells .= $html->block(html_base::TD, $html->esc($texts[$c]));
+            } else {
+                $cells .= $this->calculator_cell($val, $fmts[$c] ?? [], false, false, $msg, $col_decimals[$c] ?? null, $plus[$c] ?? false, $units[$c] ?? '', $colours[$c] ?? '');
+            }
         }
         $first = $html->esc($label) . ($sub == '' ? '' : $html->span($html->esc($sub), styles::CALC_SUB));
         if ($number != '') {
@@ -7382,12 +7539,15 @@ class ui_list extends ui_base
      * @param user_message $msg to collect the load warnings for the user
      * @param array $url_array the url parameters of the start page, which name the list size
      *                         that a "... more" click has raised
+     * @param string $intro_html the explanation of the start view below the title of the table (start_intro), ''
+     *                           for none
      * @return string the html code for the start view as a table
      */
     function start_list(
         data_object  $dto,
         user_message $msg,
-        array        $url_array = []
+        array        $url_array = [],
+        string       $intro_html = ''
     ): string
     {
         // the data is loaded already by the page cache step (see view_exe::add_page_cache), so
@@ -7403,7 +7563,21 @@ class ui_list extends ui_base
         // all in a column left out is no part of the ranking either, e.g. the reward ratio row
         // of a problem, so the ranking shows the rows with a number only
         return $this->table_with_related_columns($phr->obj(), $msg, $dto, true, false, $url_array,
-            true, value_list::COLUMN_TIERS_EX_MAIN, false, true, $child_lst);
+            true, value_list::COLUMN_TIERS_EX_MAIN, false, true, $child_lst, intro_html: $intro_html);
+    }
+
+    /**
+     * the explanation of the start view below the title of its table e.g. how to adjust the assumptions of the global
+     * problems (start_list)
+     *
+     * @param string|null $text the description of the pinned view of the start view (config.yaml startup > pinned
+     *                          views > problems) of the config, which an admin can change (START_INTRO_NAMES)
+     * @return string the html code of the explanation as a paragraph, '' without a text
+     */
+    function start_intro(?string $text): string
+    {
+        $html = new html_base();
+        return ($text ?? '') == '' ? '' : $html->p($html->esc($text));
     }
 
     /**

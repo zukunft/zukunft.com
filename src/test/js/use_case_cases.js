@@ -17,6 +17,12 @@ const CASE_PAGE = "page";
 const CASE_PRESS = "press";
 /* the key of a case with the buttons that the case presses after it has typed, e.g. "Save" after the case name */
 const CASE_SUBMIT = "submit";
+/* the key of a case with the files that the case imports by the label of their import button after the presses and
+   before it types, each with its name and text e.g. {"Import": {"name": "bank.csv", "text": "..."}}; the case sends the
+   event with the file that the button sends after the file dialog (calculator_json.js IMPORT_EVENT), because the file
+   dialog needs a user and reading a file is asynchronous */
+const CASE_IMPORT = "import";
+const IMPORT_EVENT = "calculator-import";
 /* the bodies of the posts of the page e.g. the updatePut message of a new case, which the case keeps from the api */
 const CASE_FETCHED = "fetched";
 const caseFetched = [];
@@ -85,12 +91,29 @@ function press(label) {
     return btn !== null;
 }
 
-/* the field of the page whose label starts with the text, because the tag of an assumption follows the text */
+/* the field of the page whose label starts with the text, because the tag of an assumption follows the text, else
+   the field of a table cell with the text as its aria label e.g. "LISP Price" */
 function fieldOf(label) {
     const lab = Array.from(document.querySelectorAll("main label")).find(function (l) {
         return l.firstChild !== null && l.firstChild.textContent.trim() === label;
     });
-    return lab === undefined ? null : document.getElementById(lab.htmlFor);
+    const cell = Array.from(document.querySelectorAll("main td input")).find(function (i) {
+        return i.getAttribute("aria-label") === label;
+    });
+    let result = cell === undefined ? null : cell;
+    if (lab !== undefined) {
+        result = document.getElementById(lab.htmlFor);
+    }
+    return result;
+}
+
+/* import the file by the button like the file dialog of the button; false if the page has no such button */
+function importCaseFile(label, file) {
+    const btn = buttonOf(label);
+    if (btn !== null) {
+        btn.dispatchEvent(new CustomEvent(IMPORT_EVENT, {bubbles: true, detail: {name: file.name, text: file.text}}));
+    }
+    return btn !== null;
 }
 
 /* select the option with the value or the text, because the value of an option without a number is page specific,
@@ -132,8 +155,12 @@ window.addEventListener("load", function () {
     const pressMissing = (values[CASE_PRESS] || []).filter(function (label) {
         return !press(label);
     });
+    const imports = values[CASE_IMPORT] || {};
+    const importMissing = Object.keys(imports).filter(function (label) {
+        return !importCaseFile(label, imports[label]);
+    });
     const typeMissing = Object.keys(values).filter(function (label) {
-        return label !== CASE_PRESS && label !== CASE_SUBMIT;
+        return label !== CASE_PRESS && label !== CASE_SUBMIT && label !== CASE_IMPORT;
     }).filter(function (label) {
         const field = fieldOf(label);
         return field === null || !typeNumber(field, values[label]);
@@ -142,7 +169,7 @@ window.addEventListener("load", function () {
         return !press(label);
     });
     const caseResult = {};
-    caseResult[CASE_MISSING] = pressMissing.concat(typeMissing, submitMissing);
+    caseResult[CASE_MISSING] = pressMissing.concat(importMissing, typeMissing, submitMissing);
     caseResult[CASE_FETCHED] = caseFetched;
     caseResult[CASE_DOWNLOADS] = caseDownloads;
     caseResult[CASE_DIALOGS] = caseDialogs;

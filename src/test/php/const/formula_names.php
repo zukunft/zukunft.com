@@ -102,6 +102,8 @@ class formula_names
     const string WALK_COUNT_CHILD = 'walk count of a child';
     // the formula of portfolio_split_calculator.json that sums the split counts of all children of a row
     const string WALK_COUNT_CHILDREN = 'walk count of the children';
+    // the formula of portfolio_split_calculator.json that reads no row before: the shares times the stock price
+    const string STOCK_HOLDING_VALUE = 'stock holding value';
     const string PERCENT = 'percent';
     const string INCREASE = shared_formulas::INCREASE;
     const int INCREASE_ID = shared_formulas::INCREASE_ID;

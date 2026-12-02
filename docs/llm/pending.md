@@ -4,31 +4,6 @@
 
 ### portfolio split page compared with its sample
 
-#### Questions to the developer
-
-1. shall the llm change `addChild()` and `removeChild()` of `portfolio_split_calculator_sample.html` (as the labels in
-   section 42 of `docs/llm/log/2026-11-25_csv_child_shares.md`), or does the developer? The reports
-   `_diff_add_child.md` (61) and `_diff_remove_child.md` (55) are the only ones not at 0 after the run of 2026-11-30
-   10:07.
-2. shall the sample show the hint "Added on this page only until the save." of an added child, as the generated page
-   does (`_diff_add_child.md`)?
-3. "Import FX" of task 5 reads `unit,number`, but task 6 changes the file to
-   `from_ccy,to_ccy,pip,number,timestamp,source`: is task 6 done first, so that the import reads only the new format,
-   and does "Download FX" write the new format too?
-4. task 6: is the database value the rate per unit (`0.1304` for DKK) and `pip` only the scale of the file
-   (`13.04` per 100), and do `timestamp` and `source` become the time and the source of the value (with a new source
-   `zukunft.com test data`)?
-5. task 5: the save without a reload needs an answer that the script can read, because today the save answers with
-   the whole page and its messages (`frontend::action_calculator_save`): is it the answer of the save as json for a
-   request of the script, with the messages and the ids of the new values, so that the page keeps its state and a
-   second save updates the same values?
-
-#### can be deleted after next full test.php
-
-- the paragraph "For the developer: `addChild()` …", if the two changes of `portfolio_split_calculator_sample.html`
-  are done and the run shows the case reports `portfolio_split_calculator_diff_add_child.md` and
-  `_diff_remove_child.md` at 0 differences (the others are at 0 since the run of 2026-11-30 10:07)
-
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
 src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
@@ -41,36 +16,31 @@ src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the
 4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
    a negative number; the sample is not followed in this point
 
-For the developer: in `portfolio_split_calculator_sample.html` `addChild()` with the equal split rounded down to
-`number format > high round`, `removeChild()` with the weights from before the add of the removed child or else the
-equal split of the sum of all children over the others (section 29 of `docs/llm/log/2026-11-25_csv_child_shares.md`),
-so that the case reports are at 0 differences again.
-
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-#### 1. the calculation job of a walk result (step 9, part 1)
+#### 3. the rows of the import of a bank report (step 7 (13))
 
-`result::update` calculates a stored result with its row and its stored source group as the limit of the selection
-(section 28 of `docs/llm/log/2026-11-25_csv_child_shares.md`), but the job that calls it does not run yet:
-- `job::exe_val_upd` calls `res_lst_depending()` and `result::update()` without the required message
-- `value_base::res_lst_depending` finds only the results whose source group is the group of the changed value, which
-  a walk result never has, e.g. a change of the unit value of LISP finds no result
-- `formula::save_calc_result` adds the name word of the formula to the result, which a stored check result of the
-  import has not, so a recalculated walk result is saved under another group instead of updating the stored one
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
 
-Then a write test that runs a value update job for the unit value of LISP and finds the updated deviations of LISP
-and LISN.
-
-#### 2. the number fields of the holdings (step 5 (6), step 9 part 5)
-
-`calculator editable` has no renderer code yet: the quantity, the price and the lot size of a holding as number
-fields that join the save form, and the walk calculated again in the browser after a change (the realised rows are
-done, `docs/llm/log/2026-11-24_sum_over_results.md`).
-
-#### 3. the buttons (step 7 (13))
-
-The buttons "Download", "Import", "Import FX" and "Copy as zukunft.com JSON" have no function: each function is
-a task of its own, and an import is a write that needs the usual permission and log rules.
+Next: the developer runs the import of section 67 (`/var/www/html` synced, the cases `import_bank_csv` and
+`import_bank_json` of `system_views_read_tests::assert_holdings_import`), then the open steps, each with its own log
+section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
 
 #### 4. the source option of a repeated input in the calculator editor
 
@@ -79,44 +49,28 @@ A number of an added instance gets the source of the first instance only if the 
 options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
 use case has it yet.
 
-#### 5. save FX rates without a reload and import FX rates
+#### 5. save FX rates to the database without a full reload and import FX rates
 
-Decisions of the developer (2026-11-29):
-- "Save FX rates" keeps its save, but without a reload of the page; "Download FX" gives the csv of the page
-  (done, section 31)
-- "Import FX" reads a csv file in the format of `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv`
-  (`unit,number`) on the page and sets the rate fields: a new currency gets a field, a missing one is removed and a
-  changed rate is changed; nothing is written until "Save FX rates"
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
+  "Download FX" gives the csv of the page without a save
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
 - the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
   the database does not know: the save form gets a new kind of var for a new word and triple
 
-Open before the code (the answer of the save: question 5 of this section):
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
 - the remove of a rate by the import uses the exclude of `gx` of the save form
 - a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
   adds one currency, removes another and changes the rate of a third compared to the export file
-
-#### 6. FX CSV
-
-The FX csv file e.g. src/test/resources/export/use_cases/portfolio_split_fx_rates.csv should contain additopnal the source currency, the pip (https://en.wikipedia.org/wiki/Percentage_in_point) as 1 or 100, the timestamp and the source of the fx rate. So instead of 
-
-unit,number
-DKK,0.1304
-EUR,0.98
-GBP,1.13
-JPY,0.006
-SEK,0.0875
-USD,0.9
-
-the file should be 
-
-from_ccy,to_ccy,pip,number,timestamp,source
-DKK,CHF,100,13.04,2026-11-30T00:00:00+01:00,zukunft.com test data
-EUR,CHF,1,0.98,2026-11-30T00:00:00+01:00,zukunft.com test data
-GBP,CHF,1,1.13,2026-11-30T00:00:00+01:00,zukunft.com test data
-JPY,CHF,100,0.6,2026-11-30T00:00:00+01:00,zukunft.com test data
-SEK,CHF,100,8.75,2026-11-30T00:00:00+01:00,zukunft.com test data
-USD,CHF,1,0.9,2026-11-30T00:00:00+01:00,zukunft.com test data
-
 
 ### Swiss NPP
 

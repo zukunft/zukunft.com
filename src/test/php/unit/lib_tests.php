@@ -81,7 +81,7 @@ use Zukunft\ZukunftCom\main\php\web\ref\ref as ref_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
 use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\create\test_const;
-use Zukunft\ZukunftCom\test\php\utils\all_tests;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\utils\test_api;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
@@ -89,7 +89,7 @@ global $db_con;
 
 class lib_tests
 {
-    function run(all_tests $t): void
+    function run(test_cleanup $t): void
     {
         global $debug;
         global $sys;
@@ -431,6 +431,14 @@ class lib_tests
         $test_name = 'sql_format aligns the same insert once the columns and values match';
         $t->assert_text_contains($test_name, $lib->sql_format(str_replace(',,', ',', $body)),
             'INSERT INTO changes ( user_id, new_value, row_id)');
+        // a table without an index leaves its header directly before the header of the next
+        // table (e.g. results_standard before results in result_index_mysql.sql); the statement
+        // after the second header must start its own line and not be folded into a comment
+        $body = '-- -- indexes for table results_standard -- -- -- indexes for table results -- '
+            . 'ALTER TABLE results ADD KEY results_formula_idx (formula_id), ADD KEY results_user_idx (user_id);';
+        $test_name = 'sql_format keeps the statement after two headers out of the comment';
+        $t->assert_text_contains($test_name, $lib->sql_format($body),
+            "--\n-- indexes for table results\n--\n\nALTER TABLE results\n    ADD KEY results_formula_idx (formula_id),");
 
         // json_compact_format recreates the compact layout of the import files (e.g.
         // travel_scoring_value_list.json) from the standard php json pretty print
@@ -2367,7 +2375,7 @@ class lib_tests
         $t->assert_false($test_name, $result);
     }
 
-    private function assert_sql_format(string $test_name, string $file_name, all_tests $t): void
+    private function assert_sql_format(string $test_name, string $file_name, test_cleanup $t): void
     {
         $lib = new library();
         $target = $t->file($file_name);
@@ -2383,10 +2391,10 @@ class lib_tests
      *
      * @param string $test_name the description of the test
      * @param string $file_name the resource file with the expected compact format
-     * @param all_tests $t the test environment
+     * @param test_cleanup $t the test environment
      * @return void
      */
-    private function assert_json_compact_format(string $test_name, string $file_name, all_tests $t): void
+    private function assert_json_compact_format(string $test_name, string $file_name, test_cleanup $t): void
     {
         $lib = new library();
         $target = $t->file($file_name);

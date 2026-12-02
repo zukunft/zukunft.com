@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>zukunft.com - calc with words</title>
+    <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
     <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
     <!-- font and colours: written by the test run from config.yaml --><style>
 :root { --font-page: sans-serif; }
@@ -14,11 +15,17 @@
 <body>
 
 <main class="main-container">
-    <div class="logo-section">
+    <div class="logo-section logo-small">
         <a href="/http/view.php">
             <img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="brand-logo">
         </a>
     </div>
+
+    <!-- welcome text: written by the test run from config.yaml --><div class="welcome-section"><p>Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. <a href="/http/docs.php?doc=idea_and_intro">Read why numbers need words and how zukunft.com calculates with them.</a> This early version 0.0.3 already contains some samples:</p></div><!-- welcome text end -->
+
+    <!-- pinned views: written by the test run from config.yaml --><div class="pinned-section"><p><a href="/http/view.php?m=1&amp;dla=table_chart" title="the global issues that are expected to cause the damage with the suggested solution to solve the problem">Global problems</a><br>the global issues that are expected to cause the damage with the suggested solution to solve the problem</p><p><a href="/http/view.php?m=16&amp;id=-3817" title="calculate the effects of a local photovoltaic installation on the climate gas emissions">PV and climate</a><br>calculate the effects of a local photovoltaic installation on the climate gas emissions</p><p><a href="/http/view.php?m=16&amp;id=-4070" title="calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com.">new CH npp</a><br>calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com.</p><p><a href="/http/view.php?m=16&amp;id=-4645" title="step by step process to calculate the splitting of an investment portfolio taking the round lots into account">Portfolio split</a><br>step by step process to calculate the splitting of an investment portfolio taking the round lots into account</p></div><!-- pinned views end -->
+
+    <!-- search text: written by the test run from config.yaml --><div class="search-text-section"><p>Use the field below for some more keyword pages, but do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in.</p></div><!-- search text end -->
 
     <div class="search-section">
         <form action="/http/view.php" method="get" class="search-form">
@@ -45,10 +52,10 @@
         </form>
     </div>
 
-    <!-- pinned views: written by the test run from config.yaml --><div class="pinned-section"><a href="/http/view.php?m=1&amp;dla=table_chart" title="the global issues that are expected to cause the damage with the suggested solution to solve the problem">Global problems</a><a href="/http/view.php?m=16&amp;id=-3813" title="calculate the effects of a local photovoltaic installation on the climate gas emissions">PV and climate</a><a href="/http/view.php?m=16&amp;id=-4066" title="calculate if Switzerland should allow to build new nuclear power plant or not">new CH npp</a><a href="/http/view.php?m=16&amp;id=-4641" title="step by step process to calculate the splitting of an investment portfolio taking the round lots into account">Portfolio split</a></div><div class="pinned-descriptions"><p>Global problems: this is a priority list of the biggest global issues to solve. You can adjust the underlying assumptions if you think, this list is not correct by digging into the calculations and change the numbers. At the moment you first need to login so that your assumption can be saved without direct influencing the list for other users. if you think, the list is fine, the suggestion is to help solving the issues with the suggested solutions.</p></div><!-- pinned views end -->
+    <!-- pinned links: written by the test run from config.yaml --><!-- pinned links end -->
 
     <div class="cta-section">
-        <p>To be able to change data in this version 0.0.3, please</p>
+        <!-- login text: written by the test run from config.yaml --><p>To be able to change data in this version 0.0.3, please</p><!-- login text end -->
         <div class="auth-links">
             <a href="/http/view.php?m=signup&amp;9ix=1" class="btn">signup</a>
             <span>or</span>
@@ -59,6 +66,7 @@
 </main>
 
 <footer class="site-footer">
+    <!-- languages: written by the test run from the database --><div class="language-links"><i class="fas fa-globe"></i> <a href="/http/view.php?q=en">English</a> &middot; <a href="/http/view.php?q=de">Deutsch</a> &middot; <a href="/http/view.php?q=it">Italiano</a> &middot; <a href="/http/view.php?q=fr">Français</a> &middot; <a href="/http/view.php?q=es">Español</a> &middot; <a href="/http/view.php?q=zh">漢語</a> &middot; <a href="/http/view.php?q=ar">العربية</a></div><!-- languages end -->
     <nav>
         <a href="/http/about.php" title="About">About</a> &middot;
         <a href="/http/privacy_policy.html" title="Privacy Policy">Privacy Policy</a>

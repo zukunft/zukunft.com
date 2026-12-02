@@ -1674,7 +1674,7 @@ class phrase extends combine_named
 
     function is_time(user_message $msg): bool
     {
-        return $this->obj()->is_time($msg);
+        return $this->obj()->is_time();
     }
 
     /**

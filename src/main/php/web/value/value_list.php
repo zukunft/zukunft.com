@@ -748,6 +748,8 @@ class value_list extends ListBase
      * @param bool $value_rows_only true to leave out the rows without a number in a shown column,
      *                              so that the table has no empty row e.g. the ranking of the
      *                              start page; false to show such a row with its phrases
+     * @param string $intro_html the html code of an explanation below the header and above the table e.g. of the
+     *                           global problems of the start view, '' for none
      * @return string the html code of the value table or '' if this list is empty
      */
     function table_by_related_columns(
@@ -762,7 +764,8 @@ class value_list extends ListBase
         bool         $col_values_only = false,
         int          $col_tiers = self::COLUMN_TIERS_ALL,
         bool         $with_variance = true,
-        bool         $value_rows_only = false
+        bool         $value_rows_only = false,
+        string       $intro_html = ''
     ): string
     {
         $result = '';
@@ -777,7 +780,7 @@ class value_list extends ListBase
             if (url_var::is_csv_export($url_array)) {
                 $this->table_csv = $this->table_to_csv($model);
             }
-            $result = $this->table_html($model, $msg, $context_phr_lst, $rel_lst,
+            $result = $intro_html . $this->table_html($model, $msg, $context_phr_lst, $rel_lst,
                 $url_array, $with_variance, $with_border);
             if ($with_header) {
                 $result = $this->table_header($model, $context_phr_lst) . $result;

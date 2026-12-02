@@ -364,10 +364,11 @@
     },
     {
       "name": "calculator editable",
-      "description": "PROPOSED NEW ELEMENT: flag: the cells of a detail table column with a triple to this keyword are number fields that join the save form e.g. the quantity, the price and the lot size of the holdings; needs input cells in calculation_detail_tables",
+      "description": "flag: the cells of a detail table column with a triple to this keyword are number fields that join the save form e.g. the quantity, the price and the lot size of the holdings",
       "from": "calculator (system)",
       "verb": "has a",
-      "to": "editable"
+      "to": "editable",
+      "code_id": "system_calculator_editable"
     },
     {
       "name": "calculator phrase column",

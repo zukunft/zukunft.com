@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
 include_once html_paths::EXECUTE . 'system_page.php';
+include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::SYSTEM . 'sys_log_list.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -136,6 +137,11 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views as view_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
+use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
@@ -1186,6 +1192,13 @@ class system_view_ui_tests
         $dto_smp = clone $ui->dto;
         $dto_smp->phr_lst = clone $ui->dto->phr_lst;
         $dto_smp->add_phrases(new phrase_list_ui($smp_lst->api_json()), $msg);
+        // the start view explains the global problems below its title by the description of its pinned view in the
+        // config (ui_list::START_INTRO_NAMES); the unit test cache has an empty config for stable snapshots, so only
+        // the renders of the start view get a config with the description of config.yaml
+        global $ui_sys;
+        $cfg_keep = $ui_sys->cfg;
+        $start_cfg = new config_ui($t_val->value_list_config_start_intro(
+            $t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '')->api_json([api_types::INCL_PHRASES]));
         // TODO Prio 3 review and use random?
         for ($msk_typ = 1; $msk_typ < 2; $msk_typ++) {
             for ($id = views::MIN_TEST_ID; $id <= views::MAX_TEST_ID; $id++) {
@@ -1221,7 +1234,9 @@ class system_view_ui_tests
                     $dto = clone $ui->dto;
                     $dto->snap_time = new DateTime(test_admin_dashboard::SNAP_TIME);
                 }
+                $ui_sys->cfg = $id == views::START_ID ? $start_cfg : $cfg_keep;
                 $html = $ui->url_to_html($url_array, $msg, $dto, true);
+                $ui_sys->cfg = $cfg_keep;
                 [$folder, $dbo_name, $test_name] = $this->view_id_to_file_info($id, $dbo::class, $action, $url_array, $lib);
                 $file_path = test_paths::VIEWS_BY_ID . $folder . $dbo_name;
                 $updated_files[] = test_paths::RESOURCE . $file_path . test_files::HTML;
@@ -1241,8 +1256,14 @@ class system_view_ui_tests
         $test_name = 'the more list of the start page reports no missing id';
         $msg->usr = null;
         $more_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST];
+        $ui_sys->cfg = $start_cfg;
         $more_html = $ui->url_to_html($more_url, $msg, $dto_start, true);
+        $ui_sys->cfg = $cfg_keep;
         $t->assert_msg($test_name, $msg);
+        // the explanation of the start view between its title and its table
+        $test_name = '... and explains the global problems below the title';
+        $t->assert_text_contains($test_name, $more_html,
+            new ui_list()->start_intro($t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? ''));
         $msg->reset();
 
         $test_name = '... and matches the snapshot of the more list';

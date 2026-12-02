@@ -269,6 +269,7 @@ class system_page extends component
         'diagram' => triples::CALCULATOR_DIAGRAM,
         'section' => triples::CALCULATOR_SECTION,
         'page_independent' => triples::CALCULATOR_PAGE_INDEPENDENT,
+        'editable' => triples::CALCULATOR_EDITABLE,
         'alternative_order' => triples::CALCULATOR_ALTERNATIVE_ORDER,
         'row_number' => triples::CALCULATOR_ROW_NUMBER,
         'phrase_column' => triples::CALCULATOR_PHRASE_COLUMN,
@@ -284,6 +285,7 @@ class system_page extends component
         'step' => triples::FIELD_STEP,
         'value_phrases' => triples::FIELD_VALUE_PHRASES,
         'confidence' => words::CONFIDENCE,
+        'quotation_unit' => triples::QUOTATION_UNIT,
         'slider' => triples::CALCULATOR_SLIDER,
         'preset' => triples::CALCULATOR_PRESET,
         'tag' => triples::CALCULATOR_TAG,
@@ -330,6 +332,8 @@ class system_page extends component
         msg_id::CALCULATOR_ADDED_NO_NUMBER,
         msg_id::CALCULATOR_REMOVED_NOT_SAVED,
         msg_id::CALCULATOR_UNSAVED_LOST,
+        msg_id::CALCULATOR_IMPORT_NEW,
+        msg_id::CALCULATOR_IMPORT_MISSING,
         msg_id::CALCULATOR_CHECK_VALUE,
         msg_id::CALCULATOR_CHECK_EXPECTED,
         msg_id::CALCULATOR_CHECK_CALCULATED,
@@ -2052,13 +2056,16 @@ class system_page extends component
      * @param user_message $msg to report a problem of the load or a stored result that differs
      * @param data_object|null $cfg the request cache with the calculator triples, the values and the results of the page
      * @param bool $filled true to calculate the cells of the sensitivity table e.g. for a pdf, which has no script to fill them
+     * @param string $form_name the save form that the number fields of an editable detail column join, '' e.g. for a
+     *                          pdf, which shows the numbers
      * @return string the html code of the results or an empty string if the calculator has no result
      */
     function calculation_result(
         db_object|type_object|combine_named|sandbox_list|null $dbo,
         user_message                                          $msg,
         ?data_object                                          $cfg,
-        bool                                                  $filled = false
+        bool                                                  $filled = false,
+        string                                                $form_name = ''
     ): string
     {
         global $mtr;
@@ -2086,11 +2093,11 @@ class system_page extends component
             $result = $list->calculator_verdict($calc, $dbo, $cfg, $lst, $msg) . $result . $sensitivity;
             $result .= $list->calculator_check($calc, $lst, $cfg, $msg)
                 . $list->calculator_diagrams($calc, $lst, $msg)
-                . $list->calculation_detail_tables($calc, $dbo, $lst, $msg, true)
+                . $list->calculation_detail_tables($calc, $dbo, $lst, $msg, true, $form_name)
                 . $list->calculator_notes($calc)
                 . $list->calculator_imports($calc);
             $notes = $list->formula_notes($dbo, $msg, $cfg) . $list->calculator_notes($calc, true);
-            $more = $list->calculation_detail_tables($calc, $dbo, $lst, $msg)
+            $more = $list->calculation_detail_tables($calc, $dbo, $lst, $msg, false, $form_name)
                 . ($notes == '' ? '' : $html->div($notes, styles::CALC_NOTES))
                 . $list->calculator_sources($calc, $dbo, $msg, $cfg);
             if ($more != '') {

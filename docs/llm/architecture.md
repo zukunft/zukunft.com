@@ -427,7 +427,9 @@ the same time**, so that a single oversight can never open a plain delete:
    the statement, so the exception is visible in the resources and reviewed.
 
 The exceptions that exist today: cache rows (`db_cache`, `db_cache_page`),
-formula elements (`element_list`, recreated from the expression) and the
+formula elements (`element_list`, recreated from the expression), the row of a
+user of a result (`result::sql_delete_user_no_log`, recalculated by the value
+update job, `user_result*`) and the
 change log rows of deleted **test** rows, which the `test_base`
 `cleanup_change_log*` helpers remove so that no change log entry points to a
 row that only ever existed for a test. Anything else that needs a plain

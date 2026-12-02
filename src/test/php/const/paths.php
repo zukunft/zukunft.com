@@ -125,6 +125,8 @@ class paths
 
     // resource paths
     const string HTML = self::WEB . 'html' . DIRECTORY_SEPARATOR;
+    // the pdf reports as the developer has checked them e.g. of the portfolio split with three children
+    const string PDF = self::WEB . 'pdf' . DIRECTORY_SEPARATOR;
     // for the snapshots of the url based user workflow tests
     const string WORKFLOW = self::HTML . 'workflow' . DIRECTORY_SEPARATOR;
     // for the snapshots of the url based user workflow write tests (do_it true, change persisted)

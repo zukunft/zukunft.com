@@ -159,6 +159,21 @@ class result_list_tests
         $t->assert($test_name, $none_count, 0);
 
 
+        // the results of a value update job by the keys of the results that each uses, e.g. a deviation that uses the
+        // unit value and the split count, which uses the unit value too
+        $t->subheader($ts . 'order of a chain');
+
+        $test_name = 'a result comes after every result that it uses';
+        $uses = ['dev' => ['unit' => 'unit', 'split' => 'split'], 'split' => ['unit' => 'unit'], 'unit' => []];
+        $order = result_list::dependency_order($uses);
+        $t->assert($test_name, $order, ['unit', 'split', 'dev']);
+        // negative: two results that use each other have no order, so they are left out
+        $test_name = '... but results that use each other are left out';
+        $uses = ['lisn' => ['lisp' => 'lisp'], 'lisp' => ['lisn' => 'lisn'], 'unit' => []];
+        $order = result_list::dependency_order($uses);
+        $t->assert($test_name, $order, ['unit']);
+
+
         $t->subheader($ts . 'im- and export');
 
         $json_file = 'unit/result/result_list_import_part.json';

@@ -83,6 +83,8 @@ class start_page_ui_tests
 
     // the snapshot name of the default start page, followed by the url vars of a selection
     const string FILE_NAME = 'start_page';
+    // an explanation of the start view like the description of the pinned view of config.yaml
+    const string INTRO_TEXT = 'This is a priority list of the biggest global issues to solve.';
 
     function run(test_cleanup $t): void
     {
@@ -134,6 +136,35 @@ class start_page_ui_tests
             }
         }
         $this->delete_unused_snapshots($t, $files);
+
+        // the explanation of the start view from the config is below the title of the table and above the table
+        $test_name = 'the explanation of the start view is below the title of the table';
+        $intro_html = $list->start_intro(self::INTRO_TEXT);
+        $table_url = $this->selection_url(null, null, null, null);
+        $intro_page = $list->start_list($dto_ui, $msg, $table_url, $intro_html);
+        $title_class = 'class="' . html_base::CLASS_CONTAINER . ' ' . styles::TEXT_CENTER . '"';
+        $positions = [strpos($intro_page, $title_class), strpos($intro_page, $intro_html), strpos($intro_page, '<table')];
+        $t->assert($test_name, $this->in_order($positions), true);
+        // the charts without the table have the explanation below the title and above the charts too
+        $test_name = '... and above the charts without the table';
+        $chart_url = $this->selection_url(null, null, null, table_forms::CHART);
+        $chart_page = $list->start_list($dto_ui, $msg, $chart_url, $intro_html);
+        $chart_pos = [strpos($chart_page, $title_class), strpos($chart_page, $intro_html), strpos($chart_page, '<svg')];
+        $t->assert($test_name, $this->in_order($chart_pos), true);
+        // negative: without an explanation the page has none, so the snapshots of the selections stay without it
+        $test_name = '... but without an explanation none';
+        $t->assert_text_not_contains($test_name, $list->start_list($dto_ui, $msg, $table_url), self::INTRO_TEXT);
+    }
+
+    /**
+     * @param array $positions the positions of the parts of a page in the expected order, false for a missing part
+     * @return bool true if every part is found and each after the one before
+     */
+    private function in_order(array $positions): bool
+    {
+        $sorted = $positions;
+        sort($sorted);
+        return !in_array(false, $positions, true) and $positions === $sorted;
     }
 
     /**

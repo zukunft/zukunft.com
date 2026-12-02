@@ -51,6 +51,7 @@ include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VIEW . 'view.php';
 include_once html_paths::SHARED_CONST . 'files.php';
 include_once html_paths::SHARED_CONST . 'views.php';
+include_once html_paths::SHARED_CONST . 'words.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'api_types.php';
 include_once html_paths::SHARED_TYPES . 'phrase_types.php';
@@ -80,10 +81,12 @@ use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
 use Zukunft\ZukunftCom\main\php\web\result\result as result_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
+use Zukunft\ZukunftCom\main\php\web\word\triple as triple_ui;
 use Zukunft\ZukunftCom\main\php\web\view\view;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -142,6 +145,12 @@ class phrase_data_ui_tests
     // the headings of two positions tables of the portfolio split report
     const string REPORT_FIRST_PORTFOLIO = 'First child portfolio';
     const string REPORT_SECOND_PORTFOLIO = 'Second child portfolio';
+    const string REPORT_THIRD_PORTFOLIO = 'Third child portfolio';
+    // the is a triple and the weight of the child that "Add child" adds, with ids that no object of the seed has, and
+    // the weight of each of the three children after "Add child" (system_views_read_tests::SPLIT_CHILD_SHARE)
+    const int THIRD_CHILD_LINK_ID = 99001;
+    const string THIRD_CHILD_SHARE_ID = 'system_test_share_of_the_third_child';
+    const float THREE_CHILDREN_SHARE = 0.23;
     // the ids of the limit values that the test of the field limits adds to the seed, which no value of the seed has
     const string LIMIT_PHRASE_ID = 'system_test_limit_of_the_phrase';
     const string LIMIT_ITEM_ID = 'system_test_limit_of_the_item';
@@ -180,6 +189,13 @@ class phrase_data_ui_tests
     // the head line of the csv of the splitting walk and the start of its first row, as the snapshot of the page shows them
     const string CSV_WALK_HEAD = '#;Position;Original;Lot value CHF;Target first;First;Second;Parent;Cum. dev. first CHF';
     const string CSV_WALK_FIRST_ROW = '1;LISP;10;117000;';
+    // the count of the first child of LISP, a result of the walk, and the stored original quantity of LISP in the walk
+    const array JSON_WALK_COUNT_WORDS = [word_names::LISP, triple_names::FIRST_CHILD_PORTFOLIO, triple_names::SPLIT_COUNT];
+    const string JSON_WALK_COUNT = '4';
+    const array JSON_STORED_WORDS = [word_names::LISP, word_names::ORIGINAL, word_names::SHARES];
+    // the number field of the price of LISP in the holdings table and its label var, both in the save form of the page
+    const string HOLDING_PRICE_FIELD = 'value="117000" step="any" aria-label="LISP Price" form="' . views::CALCULATOR . '"';
+    const string HOLDING_PRICE_NAME_VAR = 'value="LISP Price" form="' . views::CALCULATOR . '"';
     // a kind of stock of bank_position_csv.json that no holding of the portfolio split page is, so a class without numbers
     const string CLASS_WITHOUT_NUMBERS = 'alternative investment';
     // the format of a page of a pdf with the content that follows it and the number of pages
@@ -827,17 +843,40 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $csv_html, self::CSV_WALK_HEAD);
         $test_name = '... with the numbers without format';
         $t->assert_text_contains($test_name, $csv_html, self::CSV_WALK_FIRST_ROW);
-        // negative: e.g. the holdings have no triple to calculator copy
+        // negative: e.g. the holdings have no triple to calculator copy, so only the json and the csv box of the walk
         $test_name = '... but no other table has one';
         $box_count = substr_count($csv_html, '<' . html_base::TEXTAREA);
-        $t->assert($test_name, $box_count, 1);
-        // the two copy buttons of the walk in one line on the right
+        $t->assert($test_name, $box_count, 2);
+        // the two copy buttons of the walk in one line on the right, both a box with the text to copy
         $test_name = 'the copy buttons of the walk are in one line';
-        $copy_row = '<div class="' . styles::CALC_COPY_ACTIONS . '"><button';
+        $copy_row = '<div class="' . styles::CALC_COPY_ACTIONS . '"><' . html_base::DETAILS;
         $t->assert_text_contains($test_name, $csv_html, $copy_row);
         // negative: no other table has copy buttons, so no other line of them
         $test_name = '... which no other table has';
         $t->assert($test_name, substr_count($csv_html, styles::CALC_COPY_ACTIONS), 1);
+
+        // the results of the walk as zukunft.com import json, so that an import saves e.g. the counts of the children
+        $t->subheader($ts . 'copy as json');
+        $test_name = 'the json of the walk has the count of the first child of a holding';
+        $walk_json = $this->walk_json($row_calc, $row_trp, $full_lst, $row_msg);
+        $walk_doc = json_decode($walk_json, true);
+        $t->assert($test_name, $this->json_value_number($walk_doc, self::JSON_WALK_COUNT_WORDS), self::JSON_WALK_COUNT);
+        $test_name = '... with the page as its source';
+        $t->assert($test_name, $walk_doc[json_fields::SOURCES][0][json_fields::NAME] ?? '', $row_calc->title());
+        // negative: a stored value of the walk is already saved with its own source
+        $test_name = '... but not the stored quantity of the holding';
+        $t->assert_null($test_name, $this->json_value_number($walk_doc, self::JSON_STORED_WORDS));
+
+        // the quantity, the price and the lot size of a holding as number fields that the save of the page sends
+        $t->subheader($ts . 'number fields of a table');
+        $test_name = 'the price of a holding is a number field of the save form';
+        $form_html = new ui_list()->calculation_detail_tables($row_calc, $row_trp, $full_lst, $row_msg, true, views::CALCULATOR);
+        $t->assert_text_contains($test_name, $form_html, self::HOLDING_PRICE_FIELD);
+        $test_name = '... with the save vars that name the holding and the column';
+        $t->assert_text_contains($test_name, $form_html, self::HOLDING_PRICE_NAME_VAR);
+        // negative: a page without a save form e.g. the pdf report shows the number
+        $test_name = '... but without a save form the price is a number';
+        $t->assert_text_not_contains($test_name, $csv_html, self::HOLDING_PRICE_FIELD);
 
         $t->subheader($ts . 'calculator report');
         $msg = new user_message();
@@ -909,6 +948,24 @@ class phrase_data_ui_tests
         $test_name = '... but the sources before them on a portrait page';
         [$src_box] = $this->pdf_page_with($report, $this->pdf_string(msg_id::CALCULATOR_SOURCES->text()));
         $t->assert($test_name, $src_box, self::PDF_PORTRAIT_BOX);
+        // the report after "Add child" with three children of 23 % each, compared with the pdf that the developer has
+        // checked, so that every change of the report shows up; the seed of the snapshot has the triples of the third
+        // child, the test adds its is a triple and its weight like the save of "Add child"
+        $t->subheader($ts . 'report of three children');
+        $test_name = 'the report of three children is the stored pdf';
+        $three_msg = new user_message();
+        $three_dto = $this->complete_page_cache($this->three_children_seed($seed), $three_msg);
+        $three_trp = $three_dto->phr_lst->get_by_name(triple_names::EXAMPLE_PORTFOLIO_SPLIT, $three_msg)?->obj();
+        $three_report = new calculator_report()->pdf($three_trp, $three_msg, $three_dto, new DateTime(self::PDF_TIME));
+        $three_path = test_paths::RESOURCE . test_paths::PDF . test_files::PORTFOLIO_SPLIT_REPORT_THREE_CHILDREN
+            . test_files::PDF;
+        $this->assert_pdf_file($t, $test_name, $three_report, $three_path);
+        $test_name = '... with a positions table of the third child';
+        $t->assert_text_contains($test_name, $three_report, $this->pdf_string(self::REPORT_THIRD_PORTFOLIO));
+        // negative: the stored page has two children, so its report has no third one
+        $test_name = '... which the report of two children has not';
+        $t->assert_text_not_contains($test_name, $report, $this->pdf_string(self::REPORT_THIRD_PORTFOLIO));
+
         // negative: a phrase without calculator triples has no report, so the page is shown
         $test_name = 'a phrase without calculator triples has no report';
         $no_calc_dto = $this->complete_page_cache([
@@ -1154,6 +1211,112 @@ class phrase_data_ui_tests
             sort($val_words);
             if ($val_words == $words) {
                 $result = (string)($val[json_fields::ID] ?? '');
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the seed of the portfolio split page after "Add child" and its save: the is a triple of the third child and its
+     * weight, and each of the three children with the same weight (calculator_json.js addInstance)
+     *
+     * @param array $seed the data of the portfolio split page with two children e.g. of the javascript snapshot
+     * @return array the same data with three children
+     */
+    private function three_children_seed(array $seed): array
+    {
+        $result = $seed;
+        $result[json_fields::TRIPLES][] = [
+            json_fields::ID => self::THIRD_CHILD_LINK_ID,
+            json_fields::NAME => triple_names::PORTFOLIO_THIRD_CHILD_INSTANCE,
+            json_fields::EX_FROM => triple_names::PORTFOLIO_THIRD_CHILD,
+            json_fields::EX_VERB => verbs::IS_NAME,
+            json_fields::EX_TO => triple_names::CHILD_PORTFOLIO
+        ];
+        $share_words = [words::PERCENT, triple_names::EXAMPLE_PORTFOLIO_SPLIT, triple_names::TARGET_SHARE];
+        foreach ($result[json_fields::VALUES] as $pos => $val) {
+            $words = $val[json_fields::WORDS] ?? [];
+            $is_child = (in_array(triple_names::FIRST_CHILD_PORTFOLIO, $words)
+                or in_array(triple_names::PORTFOLIO_SECOND_CHILD, $words));
+            if ($is_child and array_diff($share_words, $words) == []) {
+                $result[json_fields::VALUES][$pos][json_fields::NUMBER] = self::THREE_CHILDREN_SHARE;
+            }
+        }
+        $result[json_fields::VALUES][] = [
+            json_fields::ID => self::THIRD_CHILD_SHARE_ID,
+            json_fields::WORDS => [...$share_words, triple_names::PORTFOLIO_THIRD_CHILD],
+            json_fields::NUMBER => self::THREE_CHILDREN_SHARE
+        ];
+        return $result;
+    }
+
+    /**
+     * compare a pdf with the stored one: page by page, so that a failure shows the first page that differs as text,
+     * and as bytes for the fonts and the logo; a missing or differing file is written again with
+     * test_files::AUTO_UPDATE_TEST_FILES, so that the developer checks the new pdf
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $test_name the description of the test
+     * @param string $pdf the created pdf
+     * @param string $file_path the full path of the stored pdf
+     * @return void
+     */
+    private function assert_pdf_file(test_cleanup $t, string $test_name, string $pdf, string $file_path): void
+    {
+        $expected = file_exists($file_path) ? file_get_contents($file_path) : '';
+        $t->assert($test_name, $this->pdf_pages($pdf), $this->pdf_pages($expected));
+        $test_name = '... with the same fonts and logo';
+        $same_bytes = ($pdf === $expected);
+        $t->assert($test_name, $same_bytes, true);
+        if (!$same_bytes and test_files::AUTO_UPDATE_TEST_FILES) {
+            $t->update_path_file($file_path, $pdf);
+        }
+    }
+
+    /**
+     * @param string $pdf a pdf of pdf_writer
+     * @return string the size and the content of each page, a page per line block, '' for an empty file
+     */
+    private function pdf_pages(string $pdf): string
+    {
+        preg_match_all(self::PDF_PAGE_PATTERN, $pdf, $matches, PREG_SET_ORDER);
+        $pages = array_map(fn(array $match) => $match[1] . "\n" . $match[2], $matches);
+        return implode("\n\n", $pages);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the portfolio split page
+     * @param triple_ui $trp the phrase of the page e.g. example portfolio split
+     * @param value_list_ui $lst the values and the results of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the import json of the detail table that the user can copy e.g. the split walk, empty if none
+     */
+    private function walk_json(calculator $calc, triple_ui $trp, value_list_ui $lst, user_message $msg): string
+    {
+        $result = '';
+        foreach ($calc->items(triples::CALCULATOR_DETAIL_TABLE) as $tbl) {
+            $tbl_phr = $calc->item_phrase($tbl);
+            if ($tbl_phr != null and $calc->has_flag($tbl, triples::CALCULATOR_COPY)) {
+                $result = new ui_list()->calculation_detail_json($calc, $trp, $tbl, $tbl_phr, $lst, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array|null $doc the decoded import json e.g. of the split walk
+     * @param array $words the phrase names of the value in any order
+     * @return string|null the number of the value of the json with exactly these phrases, null if it has none
+     */
+    private function json_value_number(?array $doc, array $words): ?string
+    {
+        sort($words);
+        $result = null;
+        foreach ($doc[json_fields::VALUES] ?? [] as $val) {
+            $val_words = $val[json_fields::WORDS] ?? [];
+            sort($val_words);
+            if ($val_words == $words) {
+                $result = $val[json_fields::NUMBER] ?? null;
             }
         }
         return $result;

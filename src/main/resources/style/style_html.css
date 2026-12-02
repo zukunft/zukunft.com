@@ -257,6 +257,20 @@ body {
     margin-bottom: 3rem; /* Adds a large gap (approx. 48px) below the logo section */
 }
 
+/* the smaller logo of the start page, so that the welcome text below it is seen at once */
+.logo-section.logo-small {
+    width: 25%;
+    max-width: 500px;
+    margin-bottom: 1rem; /* Adds a gap (approx. 16px) between the logo and the welcome text */
+}
+
+/* the welcome text below the logo of the start page */
+.welcome-section {
+    width: 60%; /* As wide as the search section below */
+    text-align: center;
+    margin: 0 0 1rem 0;
+}
+
 /* search section */
 .search-section {
     width: 60%; /* Sets the container for the logo to 60% of the screen width */
@@ -274,8 +288,18 @@ body {
     width: 100%;
 }
 
-/* the links to the pinned views below the search field of the start page */
+/* the links to the pinned views below the welcome text of the start page, one line per link with its tooltip */
 .pinned-section {
+    width: 60%; /* As wide as the search section below */
+    margin: 0 0 1rem 0;
+}
+
+.pinned-section p {
+    margin: 0 0 0.5rem 0;
+}
+
+/* the links to the pinned views in one row below the search field of a start page without texts */
+.pinned-links {
     width: 60%; /* As wide as the search section above */
     display: flex;
     flex-wrap: wrap; /* Moves a link to the next line if the screen is too narrow */
@@ -284,10 +308,10 @@ body {
     margin: 1rem 0;
 }
 
-/* the descriptions of the pinned views below their links */
-.pinned-descriptions {
-    width: 60%; /* As wide as the links above */
-    margin: 0 0 1rem 0;
+/* the text above the search field of the start page */
+.search-text-section {
+    width: 60%; /* As wide as the search section below */
+    margin: 0;
 }
 
 /* signup and login section */
@@ -552,6 +576,11 @@ a:hover {
     margin-top: auto; /* Pushes the footer to the bottom when content is short */
     padding: 20px; /* Adds space inside the footer */
     font-size: 0.8rem; /* Makes the footer text slightly smaller than main text */
+}
+
+/* the line of the links to the major languages above About and Privacy Policy in the footer of the start page */
+.language-links {
+    margin-bottom: 0.5rem;
 }
 
 /* formula fraction: render a latex \frac as the numerator over the denominator */

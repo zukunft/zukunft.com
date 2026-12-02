@@ -2043,6 +2043,26 @@ class test_values extends test_objects
     }
 
     /**
+     * the config of a pod with the explanation of the start view below its title
+     * (config.yaml startup > pinned views > problems > description, see ui_list::START_INTRO_NAMES)
+     *
+     * @param string $text the description of the pinned start view e.g. "This is a priority list ..."
+     * @return value_list the config value, which the frontend config reads from its api message
+     */
+    function value_list_config_start_intro(string $text): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::STARTUP, triples::PINNED_VIEWS, triples::PINNED_START_VIEW, words::DESCRIPTION];
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_text, because add() skips a value without a group name
+        $lst->set_lst([
+            new value_text($this->env->usr1, $text, $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
+        return $lst;
+    }
+
+    /**
      * the config of a pod that sets one number e.g. the dark or light mode of the pages
      * (config.yaml user > default > frontend > layout > colour mode)
      *
