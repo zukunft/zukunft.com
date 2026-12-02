@@ -957,6 +957,28 @@ class test_base
     }
 
     /**
+     * check that the result is not null e.g. that a search has found an object
+     *
+     * @param string $msg (unique) description of the test
+     * @param mixed $result the result of the previously called test
+     * @param string $searched what the test has searched e.g. the name of the object, shown if the result is null
+     * @return bool true is the result is fine
+     */
+    function assert_not_null(
+        string $msg,
+        mixed  $result,
+        string $searched,
+        float  $exe_max_time = self::TIMEOUT_LIMIT
+    ): bool
+    {
+        $ok = true;
+        if ($result === null) {
+            $ok = $this->assert_dsp($msg, false, $searched, 'null', '', $exe_max_time);
+        }
+        return $ok;
+    }
+
+    /**
      * check if the user message does not contain any error messages
      *
      * @param string $msg (unique) description of the test
@@ -2154,11 +2176,50 @@ class test_base
      */
     private function pinned_views_all(): array
     {
-        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
-        $pin_lst = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW]
-        [words::STARTUP][triples::PINNED_VIEWS] ?? [];
+        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
         unset($pin_lst[words::TOOLTIP_COMMENT]);
         return $pin_lst;
+    }
+
+    /**
+     * @return array the texts of the start page of config.yaml by their key of triples::START_TEXTS e.g. the welcome
+     *               text below the logo, '' for a text that config.yaml does not have
+     */
+    function start_texts(): array
+    {
+        $startup = $this->startup_config();
+        $result = [];
+        foreach (triples::START_TEXTS as $key) {
+            $result[$key] = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
+        }
+        return $result;
+    }
+
+    /**
+     * the major languages for the footer of the start page: every language of the database but a regional variant,
+     * whose code id has a "_" e.g. en_us for US English, in the order of the database
+     *
+     * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     */
+    function start_languages(): array
+    {
+        global $sys;
+        $result = [];
+        foreach ($sys->typ_lst->lan->lst() as $lan) {
+            if ($lan->code_id != null and !str_contains($lan->code_id, '_')) {
+                $result[$lan->code_id] = $lan->local_name ?? $lan->name();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the config.yaml part of the start page with e.g. the pinned views and the welcome text
+     */
+    private function startup_config(): array
+    {
+        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
+        return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
     }
 
     /**

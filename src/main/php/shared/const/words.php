@@ -166,6 +166,7 @@ class words
     const string DELAY = 'delay';
     const string DELETE = 'delete';
     // the key of the description of e.g. a pinned view in config.yaml
+    // the text of a pinned view of the start page that explains the view (config.yaml startup > pinned views)
     const string DESCRIPTION = 'description';
     const string DETAIL = 'detail';
     // config key: the number of digits shown of a number (config.yaml number format > digits)
@@ -333,7 +334,7 @@ class words
     const string VALUE = 'value';
     const string VALUES = 'values';
     const string VERBS = 'verbs';
-    const int VERBS_ID = 908;
+    const int VERBS_ID = 913;
     const string VERSION = 'version';
     const string VERY = 'very';
     const string VIEW = 'view';

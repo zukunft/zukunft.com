@@ -1,38 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## review findings of 2026-11-28
-
-The review of the uncommitted changes of #247 (no re-pin, no import file changes):
-1. `src/main/php/cfg/export/phrase_data.php` (`phrase_vars`, the docblock of `parent_triple_ids`): the comments say
-   that an `is a` link "has no name and is so no phrase of a value", but named links e.g. "alternative investment
-   stock" or "SK-811 01 (postal code)" are added too; the reason is that no value names the link
-2. `phrase_data::parent_triple_ids`: `in_array($trp->to_id(), $data_ids)` and `in_array($trp->phrase()->id(),
-   $data_ids)` search the whole id list per link; one `array_flip` of the ids with `isset` makes each check constant,
-   e.g. for the 60 postal code links of the PV page
-3. `src/test/php/unit_read/phrase_data_read_tests.php` (the conversion with the exported definition): only the values
-   are compared, so a missing triple of the conversion e.g. the "is part of" of each position is found only by the
-   triple test of the export; also compare the triples of the two conversions
-4. `phrase_data::keyword_ids`: the docblock line "@return array the phrase ids of ... and of csv context by their
-   code id e.g." is about 128 chars, longer than the other lines of the file
-5. "the description of a pinned view": done together with the re-pin of the ABB share page structure
-   (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md`), whose re-pin run has moved the word ids by one
-   (`words::VERBS_ID` 907 to 908)
-
-## calculator page without javascript
-
-From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
-1. the preset buttons (`calculator preset`, e.g. Consensus, Bull: supercycle of the ABB page and the four presets of
-   the NPP page) are shown only by `calculator_json.js`; the page of the server calculates its results from the
-   stored values only (`ui_list::calculator_numbers` ignores the url) and its only form is the post of the save, so a
-   preset as a get form would change the fields but not the results; first let the page of the server calculate with
-   the numbers of the url (like `ui_list::calculator_sensitivity_filled` per cell), then add a get form per preset
-2. the calculator editor keeps the `calculator sources` triple of a page unchanged but cannot edit it, and a renamed
-   source does not change its `{source:name}` placeholders; add it to the page settings like `calculator more`
-3. the page of the server fills the cells of the sensitivity table with the stored numbers, but its script
-   `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
-   sees an empty table without a hint; either calculate the cells in `calculator.js` like `calculator_json.js`
-   (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
-
 ## Calculator editor
 
 ### portfolio split page compared with its sample
@@ -42,109 +9,71 @@ From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.m
 src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
 
 **Decisions of the developer (2026-11-25)**, no open question:
-1. the rounding of a tie (part 3 of step 9): the sample rounds LISP 3.5 up but SCHP 420.5, STMN 874.5, ABBN 1925.5
-   and the cent of `CHF cash` down, only because its carried deviation has floating point noise. Decision: keep the
-   stored numbers, which are just below the tie (e.g. 420.499999), and avoid the rounding noise in the calculation,
-   so that a tie is a tie in all five evaluators; the noise limit is 12 decimals and not 8, because the sample
-   reaches SCHP, STMN and ABBN about 7e-13 below the tie and rounds them down (done, the run of 2026-11-25 keeps
-   all case reports at 0, `docs/llm/log/2026-11-25_noise_cell_timing.md`)
+1. the rounding of a tie: keep the stored numbers, which are just below the tie (e.g. 420.499999), and avoid the
+   rounding noise in the calculation (12 decimals), so that a tie is a tie in all five evaluators
 2. the position of the "Import" button: keep it below Save, as the generated page has it; the sample is not followed
 3. the font of the diagram scale: a monospace font, as in the sample
 4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
    a negative number; the sample is not followed in this point
 
-Status of 2026-11-26: all case reports list 0 differences (plain, differ, low, high, standard and over), also with
-the walk counts by the instances (change 3 of step 3, section 4 of `docs/llm/log/2026-11-25_csv_child_shares.md`);
-`_add_child.md` too after the run of 14:49 with the button "Add child" (change 4 of step 3), and `_remove_child.md`
-after the run of the follow-up of change 5 (the children keep their place, section 7 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`).
+The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-The remaining tasks in the suggested order:
-1. phase 1, in parallel:
-   - part 1 of step 9: the open check of the context of a walk formula with a calculation job (needs a run of the
-     developer)
-   - "import": the csv of a bank statement converted by the phrases of its format (the task "csv import defined by
-     phrases", change 3 of 3 done, waiting for `test/reset_db.php` and `test/test_part.php`)
-   - stop for a run: `/test/test_part.php` with the tests that are likely to break by these changes, and before
-     the commit an error free full `/test/test.php`
-2. phase 2, in parallel: part 5 of step 9 with the number fields of the holdings (step 5 (6)) and step 3 (add child
-   and remove, the results of a new instance, which also closes the instances of part 3)
-3. after step 9: the functions of the buttons of step 7, each a task of its own
+#### 3. the rows of the import of a bank report (step 7 (13))
 
-
-#### report with three and more children
-
-if there are more than two children the pdf report should also contain all children. At the moment it seems that the PDF shows only two.
-
-The report takes every child of the database already; a child added in the browser is missing, because the save
-did not keep it (decisions of 2026-11-27, section 8 of `docs/llm/log/2026-11-25_csv_child_shares.md`):
-- 6a, the logged save of an added child and the delete of the `is a` triple of a removed child (done; the run of
-  2026-11-27 stopped before the write workflow tests, so its save waits for a `/test/test_part.php` run)
-- 6b, the results of an instance without stored results, copied from the first instance and calculated again on the
-  javascript page, the page without javascript and in the pdf report (done, waiting for a `/test/test_part.php`
-  run, section 9 of `docs/llm/log/2026-11-25_csv_child_shares.md`)
-
-#### first page of PDF report
-
-Done, waiting for a `/test/test_part.php` run: the first portfolio follows the title on the first page
-(section 10 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
-
-#### range of FX rates
-
-remove the limits on FX rates so that all FX rates could be save and add a separate button to save FX rates.
-
-Three changes by the decisions of 2026-11-27 (sections 11 to 13 of `docs/llm/log/2026-11-25_csv_child_shares.md`),
-each with a run before the next:
-1. the limits of the input item before the limits of the phrase, and the ABB use case moves its exchange rate limits
-   to its item (done; the run after `test/reset_db.php` of 2026-11-28 draws the rate of the portfolio split page
-   without limits)
-2. next: one field per exchange rate, named by its unit e.g. "CHF per EUR", like the box of the sample
-3. a button "Save FX rates" below the rates that saves only the rates, and the main "Save" without them
-
-#### the description of a pinned view
-
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
 Done on 2026-11-28 with the re-pin of the ABB share page structure: the key `description` of the pinned view
 "problems" in `config.yaml` and `words::DESCRIPTION`. Open, a task of its own: the start page uses only the url, the
 view name, the name and the tooltip of a pinned view (`html_base::start_page`), so the description is not shown yet.
 
-#### step 9: calculate the split again in the browser (18)
+Next: the developer runs the import of section 67 (`/var/www/html` synced, the cases `import_bank_csv` and
+`import_bank_json` of `system_views_read_tests::assert_holdings_import`), then the open steps, each with its own log
+section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
 
-The rows of the walk are stored results of the formulas, and the browser calculates them again after an input change with the values of the rows from the phrase data. An operand with `prior` next to another phrase reads the row before in the `is follower of` chain (`prior_operand`) in `formula_calc`, `calculator.js`, `calculator_json.js`, `formula_editor.js` and the calc-validation, and on the javascript page the `is alternative follower of` chain while an option with `calculator alternative order` is chosen (`docs/llm/log/2026-11-24_alternative_order.md`). Each part with a positive and a negative test and a run before the next part; the open points:
+#### 4. the source option of a repeated input in the calculator editor
 
-- part 1, the previous row in the backend (`docs/llm/log/2026-11-24_operand_groups.md`): a figure selects its number by the exact phrase group of the context and the operand, so check with a calculation job that the context of a walk formula is the phrases of the row, e.g. `LISN` and `first child portfolio`, and not the context of the calc-validation, which has more phrases
-- part 3, the formulas in `portfolio_split_calculator.json`: every formula is by the instances now (change 1 to 3 of
-  step 3), the page calculates the results of a new instance (change 4 of step 3), and the save keeps a new instance
-  whose results every page calculates (change 6 of step 3, waiting for the run)
-- part 5, the number fields of the holdings and the add child task (the realised rows of this part are done, `docs/llm/log/2026-11-24_sum_over_results.md`)
+A number of an added instance gets the source of the first instance only if the input item has the keyword
+`calculator source` (section 30 of `docs/llm/log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
+use case has it yet.
 
-#### step 5: the detail tables (5), (6), (7), (8), (14), (15), (16)
+#### 5. save FX rates to the database without a full reload and import FX rates
 
-- the number fields of the holdings (6): `calculator editable` has no renderer code yet, and the fields wait for step 9, because the page must show the walk of the saved quantity or price
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
+  "Download FX" gives the csv of the page without a save
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
+- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
+  the database does not know: the save form gets a new kind of var for a new word and triple
 
-#### step 3: the input fields (1), (2), (3), (4)
-
-Decision of the developer (2026-11-25): the full step 3, so that the reports `_add_child.md` and `_remove_child.md`
-reach 0 differences ("Missing in the generated page": the field of the third child, the warning "Weights differ", the
-result table and the walk with a third child column and a remove button per child). The changes, each with its own
-log and a run before the next one (change 1 to 3, every formula and warning by the instances of `child portfolio`,
-change 4, the button "Add child", and change 5, the button "Remove the ..." in the browser, are done,
-`docs/llm/log/2026-11-25_csv_child_shares.md`, with the follow-up of 2026-11-26: the children keep their place like
-in the sample, so a remove moves the numbers behind it up by one and takes the last child from the page):
-6. the logged save of the changed instances, split by the decision of 2026-11-27 (see "report with three and more
-   children" above): 6a, the save of an added child with its `is a child portfolio` triple and its numbers and the
-   logged delete of the `is a` triple of a removed child, and 6b, the results of a saved new instance, are done and
-   wait for the run. Still open:
-   - a number of the database that a remove has taken from a field (`calculator_moved_not_saved`): the save does
-     not exclude the value yet
-   - a new case leaves out an added child
-   - the values of a removed child stay in the database without an instance
-   - a removed child of the database can be added again only by a reload of the page, because the add button adds
-     only the declared instances
-
-#### step 7: the buttons (13)
-
-- the buttons "Download", "Import", "Import FX rates", "Copy as zukunft.com JSON" and "Copy as CSV" have no function: each function is a task of its own, and an import is a write that needs the usual permission and log rules
-
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
+- the remove of a rate by the import uses the exclude of `gx` of the save form
+- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
+  adds one currency, removes another and changes the rate of a third compared to the export file
 
 ### Swiss NPP
 
@@ -157,13 +86,17 @@ because the ahv vat use case gets new data). One phase, four agents in parallel:
 - agent pure html: "pure HTML and JavaScript views", the url parameter with its `*_HUMAN` twin and the JavaScript
   version of the formula editor
 
-### add scenario test files
+#### add scenario test files
 
 add in src/test/resources/web/html/use_cases compare test case filed that report the difference between the results of the generated npp_ch_vote calculator and src/test/resources/web/html/use_cases/npp_ch_vote_sample.html for the four scenarios 'Optimistic ..', 'BAK base case', 'Recent projects ... ', 'Academies pessimistic'.
 
 If possible add a tooltip for the four scenario buttons with an explaining text and a source
 
-### add costs of CO2-eq reduction to the npp
+#### add costs of CO2-eq reduction to the npp
+
+#### scenario 'Recent Project'
+
+in the scenario 'Recent Project' and 'Optimistic' the 'new Annual production' is sometimes 0 instead of e.g. 12.14 TWh, which seems to be wrong
 
 ### add to the calculator a 'Share assumptions and vote' button
 
@@ -236,30 +169,11 @@ and finally show the translated page if the url has something link =de
 
 ## csv import defined by phrases
 
-**Prompt:** replace `src/main/php/cfg/import/convert_portfolio_csv.php` by a general
-`src/main/php/cfg/import/convert_csv.php` whose parameters are all words, triples and values, so that a new csv
-format e.g. of another bank is a definition json and no code change (size L; the TODO of the developer "should be
-based on phrases without specific code" in `convert_portfolio_csv.php`; no re-pin, if the definition json is a test
-import file, else re-pin for its new words and triples). Three changes, each with its own log and a run before the
-next one:
-
-1. the keywords and the definition json (done, with its follow-up, the keyword `csv name` instead of the name prefix
-   rule, `docs/llm/log/2026-11-26_csv_format_phrases.md`): `csv_keywords.json` with the code ids in `triples::CSV_KEYWORDS`, the definition
-   json `src/test/resources/import/portfolio_csv/bank_position_csv.json` and the rules in `docs/json_structure.md`
-   *csv format*; decisions of the developer (2026-11-26): the keywords are a system file with code ids, the
-   definition is a test resource until change 3, a cell text is the description of a triple, and a written triple
-   gets its name only by `csv name`
-2. `convert_csv` (done, the run of 2026-11-27 has written both reports as planned, section 2 of
-   `docs/llm/log/2026-11-26_csv_format_phrases.md`): reads the decoded definition json and the name of the format
-   phrase; the reports `bank_positions_sample_diff.md` and `bank_positions_portfolio_split_diff.md` list its
-   differences to `convert_portfolio_csv`, which are the decisions of 2026-11-26: no walk, the bond fund as a bond
-3. `convert_portfolio_csv.php` and its tests removed, and the definition json a use case file at the end of the
-   setup, from which a db read test converts the sample csv by the export of the format phrase (done, waiting for
-   `test/reset_db.php` and `test/test_part.php`, section 3 of `docs/llm/log/2026-11-26_csv_format_phrases.md`); the
-   next run writes the fixtures `bank_positions_sample.json` and `bank_positions_portfolio_split.json` as the json of
-   `convert_csv` with the auto update. Still open: the message `import_csv_unknown_kind` names the asset class of
-   the bank csv, which a second format needs in general words, and a page or an api that converts an uploaded csv
-   (the "Import" button of step 7).
+A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
+(`docs/llm/log/2026-11-26_csv_format_phrases.md`). Still open:
+- the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
+  general words
+- a page or an api that converts an uploaded csv (the "Import" button of step 7)
 
 What the phrases cannot define, because it is a calculation and not a fact of the csv, each a task of its own by
 the decisions of 2026-11-26:
@@ -2115,6 +2029,19 @@ fields impact and inactive as display-only info in the edit view next to the exi
 **next prompt**
 
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+**Prompt:** the word splitter (size S). One agent: "later", the word splitter in `convert_wikipedia_table.php` with a
+positive and a negative test.
+
+## later
+
+add the word splitter to convert_wikipedia_table.php
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run: /test/test.php**
 
 **Prompt:** the error limit for independent import entries (size M; re-pin, because the new `config.yaml` key
 becomes a seed word and shifts the ids after it). One agent: "error limit", see `docs/llm/dependent-errors.md` and

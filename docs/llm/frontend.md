@@ -464,7 +464,30 @@ in *Using a config.yaml setting in a script* in `docs/llm/architecture.md`.
 `/index.html` and the short urls in the docroot (`/pv`, `/nnp`, …) are static
 files, so no request reads the config for them. The pinned views of
 `config.yaml` (`system` → `view` → `startup` → `pinned views`) are keyed by
-their url name, and each has a `url`, a `name` and a `tooltip`. A pinned view
+their url name, and each has a `url`, a `name`, a `tooltip` and optionally a
+`description`, which the start page does not show: the description of the
+pinned view `problems` (`triples::PINNED_START_VIEW`) is the explanation that
+the start view shows above its table (`ui_list::start_intro`), read from the
+config of the database (`ui_list::START_INTRO_NAMES`), so that an admin can
+change it. The start page shows from the top the smaller logo, the
+`welcome text` of `startup`, one paragraph per pinned view with its link and
+its `tooltip` in the line below (e.g. "Global problems" above "the global
+issues …"), the
+`search text` of `startup`, the search field and the `login text` of `startup`
+above the signup and the login button. Without the `welcome text`, the
+`intro link` and the `search text` (`html_base::START_PINNED_LINE_TEXTS`) the
+pinned views are linked in one row below the search field with the `tooltip`
+only as the title of the link. In these texts `{version}`
+(`html_base::VERSION_PLACEHOLDER`) is the version of `version.txt`
+(`SYSTEM_MINOR_VERSION`), so neither `config.yaml` nor `index.html` names a
+version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
+`docs/idea_and_intro.md` (`markdown::DOC_INTRO`) with the `intro link` of
+`startup` as its text. The footer has above About and Privacy Policy the icon
+of the language menu and a link per major language by its local name e.g.
+"العربية", which opens the main script with the language; the major languages
+are those of the database without a regional variant e.g. US English
+(`test_base::start_languages`), and the page loads the icon font for the icon.
+A pinned view
 with an empty `url`, which the import does not save as a value, and with a
 `view name` opens that view, with its `phrase name` if it has one,
 e.g. the view `Calculator` with the triple `example PV installation`,
@@ -476,7 +499,14 @@ and writes the pages with `AUTO_UPDATE_TEST_FILES`; `base_ui_tests` writes the
 other static pages like the forward pages of `api::FORWARD_VIEWS`:
 
 - `html_base::start_page` writes the links between the
-  `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html` and the font and the
+  `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html` or, without texts,
+  between the `PINNED_LINKS_BEGIN` / `_END` comments below the search field,
+  the welcome text
+  between its `WELCOME_BEGIN` / `_END` comments, the search text between its
+  `SEARCH_TEXT_BEGIN` / `_END` comments, the login text between its
+  `LOGIN_TEXT_BEGIN` / `_END` comments (`html_base::START_TEXT_BLOCKS`), the
+  languages between its `LANGUAGES_BEGIN` / `_END` comments and the
+  font and the
   colours of `html_base::theme_style` between its `THEME_BEGIN` / `_END`
   comments; the rest of the page stays hand-written.
 - `html_base::static_page` writes the font and the colours between the same

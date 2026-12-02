@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -65,6 +66,7 @@ use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -219,6 +221,18 @@ class phrase_data_read_tests
         $other_row_vals = $this->values_by_phrase($vars[json_fields::VALUES] ?? [], word_names::LISP, true);
         $t->assert($test_name, $this->value_keys($other_row_vals), []);
 
+        // the csv of the rates states a rate per 1 or 100 units of the foreign currency (fx_rate_convention.json)
+        $t->subheader($ts . 'from walk of a page with exchange rates');
+        $test_name = 'the phrase data of a page with a rate in CHF per DKK contains the quotation unit of DKK';
+        $qu_vals = $this->values_by_phrase($split_vals, triples::QUOTATION_UNIT, true);
+        $dkk_qu_vals = $this->values_by_phrase($qu_vals, word_names::DKK, true);
+        $dkk_numbers = array_map(fn(array $val) => (string)($val[json_fields::NUMBER] ?? ''), $dkk_qu_vals);
+        $t->assert($test_name, $dkk_numbers, ['100']);
+        // negative: a page without an exchange rate has no quotation unit
+        $test_name = '... but a page without a rate does not';
+        $other_qu_vals = $this->values_by_phrase($vars[json_fields::VALUES] ?? [], triples::QUOTATION_UNIT, true);
+        $t->assert($test_name, $this->value_keys($other_qu_vals), []);
+
         // the import file is the expected minimum of the walk of a phrase with own columns: the
         // definition of its table, its rows with their abbreviations, parents, values and sources
         $t->subheader($ts . 'from walk of a phrase with own columns');
@@ -310,11 +324,20 @@ class phrase_data_read_tests
         $t->assert_contains($test_name, $fmt_val_keys, $this->value_keys($fmt_file[json_fields::VALUES]));
         $test_name = 'convert_csv converts the sample csv with the exported definition to the values of the import file';
         $csv_txt = file_get_contents(test_files::IMPORT_PORTFOLIO_CSV_SAMPLE);
-        $db_csv_vals = $this->csv_values($fmt_vars, $fmt_name, $csv_txt, $msg);
-        $file_csv_vals = $this->csv_values($fmt_file, $fmt_name, $csv_txt, $msg);
+        $db_csv_json = $this->csv_json($fmt_vars, $fmt_name, $csv_txt, $msg);
+        $file_csv_json = $this->csv_json($fmt_file, $fmt_name, $csv_txt, $msg);
+        $db_csv_vals = $this->csv_values($db_csv_json);
+        $file_csv_vals = $this->csv_values($file_csv_json);
         $t->assert($test_name, $db_csv_vals, $file_csv_vals, $t::TIMEOUT_LIMIT_FILE);
         $t->assert_msg($test_name, $msg);
         $msg->reset();
+        // the triples too, because e.g. a missing "is part of" of each position changes no value; at least those of the
+        // file, because the exported definition has also the is a links of other pages between its phrases e.g. stock
+        // price is a price, which the conversion writes as a declared triple between two used phrases
+        $test_name = '... and to at least the triples of the import file';
+        $db_csv_trp_keys = $this->triple_keys($db_csv_json[json_fields::TRIPLES] ?? []);
+        $file_csv_trp_keys = $this->triple_keys($file_csv_json[json_fields::TRIPLES] ?? []);
+        $t->assert_contains($test_name, $db_csv_trp_keys, $file_csv_trp_keys);
         // negative: the export of a page that is no csv format has no triple to the keywords of a format
         $test_name = '... but the export of a page is no csv format';
         $no_fmt_ok = new convert_csv()->set_format($split_vars, triple_names::EXAMPLE_PORTFOLIO_SPLIT, $msg);
@@ -560,20 +583,28 @@ class phrase_data_read_tests
     }
 
     /**
-     * the values of the import json that convert_csv writes from a csv by a definition, compared as text, because the
-     * definition exported from the database has the database id of each declaration, which the json copies
-     *
      * @param array $fmt the definition of the csv format e.g. the import file or its export from the database
      * @param string $format the name of the phrase of the format e.g. bank position csv
      * @param string $csv the text of the csv
      * @param user_message $msg to collect the messages of the conversion
-     * @return array per value its sorted phrase names and its number, sorted
+     * @return array the import json that convert_csv writes from the csv by the definition
      */
-    private function csv_values(array $fmt, string $format, string $csv, user_message $msg): array
+    private function csv_json(array $fmt, string $format, string $csv, user_message $msg): array
     {
         $conv = new convert_csv();
         $conv->set_format($fmt, $format, $msg);
-        $json = json_decode($conv->convert($csv, [self::CSV_CONTEXT], self::CSV_SOURCE, $msg), true);
+        return json_decode($conv->convert($csv, [self::CSV_CONTEXT], self::CSV_SOURCE, $msg), true) ?? [];
+    }
+
+    /**
+     * the values of a converted csv compared as text, because the definition exported from the database has the
+     * database id of each declaration, which the json copies
+     *
+     * @param array $json the import json that convert_csv has written (csv_json)
+     * @return array per value its sorted phrase names and its number, sorted
+     */
+    private function csv_values(array $json): array
+    {
         $result = [];
         foreach ($json[json_fields::VALUES] ?? [] as $val) {
             $phr_names = $val[json_fields::WORDS] ?? [];

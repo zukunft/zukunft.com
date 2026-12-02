@@ -70,6 +70,8 @@ class triples
     const string FUTURE_PERCENT = 'future percent';
     // the start page lists the children of this triple, so the frontend needs its name
     const string GLOBAL_PROBLEM = 'global problem';
+    // config key: the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const string HIGH_ROUND = 'high round';
     const string INCREASE_LIST = 'increase list';
     const string IP_USER = 'ip user';
     const string LINK_LIST = 'link list';
@@ -126,6 +128,18 @@ class triples
     const string PREVIEW_NEGATIVE = 'preview negative';
     // the views linked on the start page (config.yaml system view startup)
     const string PINNED_VIEWS = 'pinned views';
+    // the url name of the pinned view of the start view, whose description the start view shows above its table
+    const string PINNED_START_VIEW = 'problems';
+    // the text below the logo of the start page (config.yaml system view startup)
+    const string WELCOME_TEXT = 'welcome text';
+    // the text above the search field of the start page (config.yaml system view startup)
+    const string SEARCH_TEXT = 'search text';
+    // the text above the signup and the login button of the start page (config.yaml system view startup)
+    const string LOGIN_TEXT = 'login text';
+    // the text of the link to the idea and introduction in the welcome text (config.yaml system view startup)
+    const string INTRO_LINK = 'intro link';
+    // the texts of the start page in the order of the page (html_base::start_page)
+    const array START_TEXTS = [self::WELCOME_TEXT, self::INTRO_LINK, self::SEARCH_TEXT, self::LOGIN_TEXT];
     // the config.yaml keys whose sub keys are names of the data e.g. the url name of a pinned view,
     // which therefore need no word const (see coding_rule_tests::config_yaml_word_triple_tests)
     const array CONFIG_DATA_KEYS = [self::PINNED_VIEWS];
@@ -598,6 +612,9 @@ class triples
     const string CALCULATOR_SIGNED_CODE_ID = 'system_calculator_signed';
     const string CALCULATOR_NUMBER_NOTE = 'calculator number note';
     const string CALCULATOR_NUMBER_NOTE_CODE_ID = 'system_calculator_number_note';
+    // flag: an added instance of a repeated input gets the source of the first instance
+    const string CALCULATOR_SOURCE = 'calculator source';
+    const string CALCULATOR_SOURCE_CODE_ID = 'system_calculator_source';
     const string CALCULATOR_SECTION = 'calculator section';
     const string CALCULATOR_SECTION_CODE_ID = 'system_calculator_section';
     const string CALCULATOR_ROW_NUMBER = 'calculator row number';
@@ -608,9 +625,13 @@ class triples
     const string CALCULATOR_COLUMN_UNIT_CODE_ID = 'system_calculator_column_unit';
     const string CALCULATOR_PAGE_INDEPENDENT = 'calculator page independent';
     const string CALCULATOR_PAGE_INDEPENDENT_CODE_ID = 'system_calculator_page_independent';
+    // flag: the cells of a detail table column are number fields of the save form e.g. the price of a holding
+    const string CALCULATOR_EDITABLE = 'calculator editable';
+    const string CALCULATOR_EDITABLE_CODE_ID = 'system_calculator_editable';
     // the flags of a detail table and of its columns by their code id
     const array CALCULATOR_DETAIL_FLAGS = [
         self::CALCULATOR_PAGE_INDEPENDENT => self::CALCULATOR_PAGE_INDEPENDENT_CODE_ID,
+        self::CALCULATOR_EDITABLE => self::CALCULATOR_EDITABLE_CODE_ID,
         self::CALCULATOR_SECTION => self::CALCULATOR_SECTION_CODE_ID,
         self::CALCULATOR_ROW_NUMBER => self::CALCULATOR_ROW_NUMBER_CODE_ID,
         self::CALCULATOR_PHRASE_COLUMN => self::CALCULATOR_PHRASE_COLUMN_CODE_ID,
@@ -624,6 +645,9 @@ class triples
     const string CALCULATOR_REPORT_CODE_ID = 'system_calculator_printable_report';
     const string CALCULATOR_COPY = 'calculator copy';
     const string CALCULATOR_COPY_CODE_ID = 'system_calculator_copy';
+    // the own save button of a list, whose fields join a form of their own e.g. "Save FX rates"
+    const string CALCULATOR_SAVE = 'calculator save';
+    const string CALCULATOR_SAVE_CODE_ID = 'system_calculator_save';
     const string CALCULATOR_CASE = 'calculator case';
     const string CALCULATOR_CASE_CODE_ID = 'system_calculator_case';
     // a selector option that walks the "is alternative follower of" order e.g. the bank report order of the holdings
@@ -635,6 +659,7 @@ class triples
         self::CALCULATOR_DOWNLOAD => self::CALCULATOR_DOWNLOAD_CODE_ID,
         self::CALCULATOR_REPORT => self::CALCULATOR_REPORT_CODE_ID,
         self::CALCULATOR_COPY => self::CALCULATOR_COPY_CODE_ID,
+        self::CALCULATOR_SAVE => self::CALCULATOR_SAVE_CODE_ID,
     ];
     const string CALCULATOR_NOTE = 'calculator note';
     const string CALCULATOR_NOTE_CODE_ID = 'system_calculator_note';
@@ -671,6 +696,10 @@ class triples
     const string CALCULATOR_CELL_CODE_ID = 'system_calculator_cell';
     const string CALCULATOR_SENSITIVITY = 'calculator sensitivity';
     const string CALCULATOR_SENSITIVITY_CODE_ID = 'system_calculator_sensitivity';
+    // the number of units of a foreign currency that an exchange rate is stated for, 1 or 100, e.g. 100 for CHF per
+    // 100 DKK (fx_rate_convention.json); the page data adds it for the currencies of its units (phrase_data) and
+    // "Download FX" writes it as the pip of the csv
+    const string QUOTATION_UNIT = 'quotation unit';
     // the elements of a calculator page for a decision e.g. a vote by their code id
     const array CALCULATOR_PROPOSED = [
         self::CALCULATOR_SLIDER => self::CALCULATOR_SLIDER_CODE_ID,
@@ -718,6 +747,7 @@ class triples
         self::CALCULATOR_HIGHLIGHT => self::CALCULATOR_HIGHLIGHT_CODE_ID,
         self::CALCULATOR_SIGNED => self::CALCULATOR_SIGNED_CODE_ID,
         self::CALCULATOR_NUMBER_NOTE => self::CALCULATOR_NUMBER_NOTE_CODE_ID,
+        self::CALCULATOR_SOURCE => self::CALCULATOR_SOURCE_CODE_ID,
         self::CALCULATOR_WARNING => self::CALCULATOR_WARNING_CODE_ID,
     ];
     // the keywords of the calculator and of the input fields by their code id, which the data of a

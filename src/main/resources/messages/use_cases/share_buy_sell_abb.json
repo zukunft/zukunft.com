@@ -106,10 +106,16 @@
       "name": "CHF"
     },
     {
-      "name": "US dollar"
+      "name": "dollar"
     },
     {
-      "name": "Swiss franc"
+      "name": "US"
+    },
+    {
+      "name": "franc"
+    },
+    {
+      "name": "Swiss"
     },
     {
       "name": "percent"

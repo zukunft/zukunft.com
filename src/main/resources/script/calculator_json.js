@@ -59,6 +59,21 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const OPTION_PHRASE = 'phrase';
     // the header of the row number of a detail table, the same as ui_list CALC_ROW_NUMBER_HEAD
     const ROW_NUMBER_HEAD = '#';
+    // the separator of the cells of a table as csv and the chars that put a cell in quotes, the same as ui_list
+    // CSV_SEPARATOR and CSV_QUOTE_CHARS, and the decimals of a number of the csv, the same as html_base::number_value
+    const CSV_SEPARATOR = ';';
+    const CSV_QUOTE = /[;"\r\n]/;
+    const CSV_DECIMALS = 12;
+    // the header, the separator and the chars that put a cell in quotes of the csv of the numbers of a unit box
+    // e.g. the exchange rates of "Download FX" (unitCsv): the foreign and the own currency, the pip as the 1 or 100
+    // units of the foreign currency that the number is stated for, the time and the source of the rate
+    const UNIT_CSV_HEAD = ['from_ccy', 'to_ccy', 'pip', 'number', 'timestamp', 'source'];
+    // the time of the page data as the backend writes it e.g. 2022-12-26 18:23:45 (phrase_data::TIME_FORMAT)
+    const DATA_TIME_FORMAT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
+    const UNIT_CSV_SEPARATOR = ',';
+    const UNIT_CSV_QUOTE = /[,"\r\n]/;
+    // the text lines of the csv box, the same as html_base TEXTAREA_ROWS
+    const TEXTAREA_ROWS = 8;
     // the icon of the button to remove an instance and the instances that a field keeps, the same as ui_list CALC_REMOVE_ICON and CALC_MIN_INSTANCES
     const REMOVE_ICON = 'fas fa-times';
     const MIN_INSTANCES = 1;
@@ -78,21 +93,22 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const PRE_VAR = '8';
     const NAME_VAR = 'k';
     const UNIT_VAR = 'p';
-    // the save of a number without a database row by its phrase ids, of the is a triple of an added instance by its
-    // repeated phrase and the delete of the is a triple of a removed instance, the same as url_var PHRASE_LIST,
-    // PHRASE_TO and TRIPLE (frontend::action_calculator_save)
+    // the save of a number without a database row by its phrase ids and of the is a triple of an added instance by its
+    // repeated phrase, the same as url_var PHRASE_LIST and PHRASE_TO (frontend::action_calculator_save)
     const PHRASE_LIST_VAR = 'pl';
     const PHRASE_TO_VAR = 'pt';
-    const TRIPLE_VAR = 't';
+    // the exclude of the numbers of the page of a removed instance, the same as url_var GROUP_EXCLUDE
+    const GROUP_EXCLUDE_VAR = 'gx';
     // the styles of the calculator page of the server (web/html/styles.php, view_styles::USE_CASE)
     const STYLE = {
         grid: 'grid', panel: 'panel', inputs: 'inputs', field: 'field',
         row: 'row', unit: 'unit', hint: 'hint', tag: 'tag', tagMeasured: 'tag m', tagAssumed: 'tag a',
-        scroll: 'scroll', section: 'sec', key: 'key', sub: 'sub', number: 'n', more: 'more',
+        scroll: 'scroll', resultTable: 'result', section: 'sec', key: 'key', sub: 'sub', number: 'n', more: 'more',
         arguments: 'arguments', argumentList: 'argument-list', num: 'num', ref: 'ref', presets: 'presets', headline: 'headline', scale: 'scale', sensitivity: 'sensitivity',
         notes: 'notes', sources: 'src', select: 'form-control', check: 'check', readOnly: 'ro',
         addButton: 'btn btn-outline-primary btn-sm', removeButton: 'btn btn-outline-secondary btn-sm', imports: 'imports',
         warnings: 'warnings', warning: 'warn', actions: 'input-actions', reportFrame: 'report-frame',
+        copy: 'copy', copyActions: 'copy-actions', fullWidth: 'w-100', rateBox: 'fx',
         button: 'btn btn-outline-primary', chart: 'chart', legend: 'legend', statusOk: 'pill ok', statusFail: 'pill fail',
         // the colours of the flagged columns, the first for a single column, the others cycling for the instances (styles::CALC_COLUMN_COLOURS)
         colours: ['col-first', 'col-1', 'col-2', 'col-3', 'col-4']
@@ -122,8 +138,20 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const ADD_ATTR = 'data-add';
     // the attribute of the remove button of an instance of a repeated input with the name of the instance
     const REMOVE_ATTR = 'data-remove';
-    // the shares of the instances of a repeated input together, which a new instance never exceeds (100 %)
-    const WHOLE_SHARE = 1;
+    // the attribute of the download button of a list with the name of the list (downloadNumbers)
+    const DOWNLOAD_ATTR = 'data-download';
+    // the attribute of the import button of a list without a unit box with the name of the list, the event with the
+    // name and the text of the file that the page imports, the same as use_case_cases.js IMPORT_EVENT, the files that
+    // the import reads (a bank report as csv or as zukunft.com json) and the separators of the cells of a csv, of which
+    // the one that splits the line into the most cells is used (importFile)
+    const IMPORT_ATTR = 'data-import';
+    const IMPORT_EVENT = 'calculator-import';
+    const IMPORT_ACCEPT = '.csv,.json';
+    const IMPORT_CSV_SEPARATORS = [',', ';'];
+    // a share times this is its percent e.g. 23 for 0.23, to round a share to the decimals of a percent
+    const PERCENT = 100;
+    // the decimals of a percent of a split of shares for settings without them, the same as shared_config DEFAULT_HIGH_ROUND
+    const DEFAULT_HIGH_ROUND = 0;
     // in front of the phrase names of a number that the page adds for a new instance, which has no database id yet
     const NEW_ID_PREFIX = 'new: ';
     // the translated texts by their message id (system_page::CALC_PAGE_TEXT_IDS)
@@ -132,7 +160,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         details: 'calculator_details', sources: 'calculator_sources', more: '... more',
         copy_json: 'calculator_copy_json', copy_csv: 'calculator_copy_csv', remove: 'calculator_remove',
         added_not_saved: 'calculator_added_not_saved', added_no_number: 'calculator_added_no_number',
-        removed_not_saved: 'calculator_removed_not_saved', moved_not_saved: 'calculator_moved_not_saved',
+        removed_not_saved: 'calculator_removed_not_saved',
+        unsaved_lost: 'calculator_unsaved_lost',
+        import_new: 'calculator_import_new', import_missing: 'calculator_import_missing',
         diagram_final: 'calculator_diagram_final',
         case_name: 'calculator_case_name', case_failed: 'calculator_case_failed',
         check_value: 'calculator_check_value', check_expected: 'calculator_check_expected',
@@ -155,6 +185,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const FMT = settings.format || {};
     const TEXTS = settings.texts || {};
     const FORM = settings.form || '';
+    // the form of the assumption fields, an own one if the assumptions have their own save (system_page::calculator_assumption_form)
+    const ASSUMPTION_FORM = settings.assumption_form || FORM;
 
     /* ------------------------------------------------------------------ */
     /* the data of the seed                                                 */
@@ -212,15 +244,22 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     let pageSources = [];
     // per name of a number field its phrase, which a preset sets
     const inputPhrases = new Map();
-    // the names of the instances that the add button of a repeated input has added, which the save adds with their is a triple
+    // the names of the instances that the add button of a repeated input has added, which the save adds with their
+    // numbers and, if the phrase is no instance of the repeated phrase yet, with their is a triple
     const addedInstances = new Set();
-    // per instance of the database that the remove button has taken from the page the repeated phrase and the phrase ids
-    // of its is a triples, which the save deletes
+    // per instance of the database that the remove button has taken from the page the repeated phrase and its numbers
+    // of the page, which the save excludes (removedHint) and an add gives back (addInstance)
     const removedInstances = new Map();
-    // the instances of the database whose number of the database a remove has taken from the field, which the save does not exclude yet
-    const movedInstances = new Set();
+    // per instance that the add button has added with a split of the shares, the shares of the instances before the
+    // add and the split share, which a remove of the instance gives back (restoreShares)
+    const addSplits = new Map();
+    // the phrases that an input item repeats e.g. child portfolio, read once, because kinds asks for each call (isRepeated)
+    let repeatedNames = null;
     // the sensitivity table calculates the page once per cell, so only while the user has it open
     let sensitivityOpen = false;
+    // the positions of the last import that are only in the file or only on the page, each as the message id of its
+    // text and the names, which the warnings show until the next import (importFile)
+    let importNotes = [];
     // the values and results that the results of the page use (see operandValues)
     let pageOperands = new Set();
     // the results of the page phrase, whose operands are the assumptions and whose formulas are the notes of the page
@@ -416,8 +455,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the phrases that are a kind of the phrase e.g. the months of a detail table */
+    /* the phrases that are a kind of the phrase e.g. the months of a detail table; of a repeated phrase only the
+       instances of the page, so that each case has its own e.g. children (calculator::kinds) */
     function kinds(name) {
+        const result = allKinds(name);
+        return isRepeated(name) ? result.filter(function (instance) {
+            return isInstance(name, instance);
+        }) : result;
+    }
+
+    /* the phrases that are a kind of the phrase by their is a triple, also those that are no instance of the page */
+    function allKinds(name) {
         const result = [];
         phrases.forEach(function (p) {
             if (p.verb === VERB.is && p.to === name) {
@@ -425,6 +473,24 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }
         });
         return sorted(result, false);
+    }
+
+    /* true if the page has a number of the instance and of the value phrase of the repeat if it has one e.g. the target
+       share of the first child, or if the add button has added it, because the is a triple only says that the phrase
+       can be an instance (calculator::is_instance) */
+    function isInstance(name, instance) {
+        const valuePhrase = repeatValuePhrase(name);
+        const wanted = valuePhrase === name ? [page.name, instance] : [page.name, instance, valuePhrase];
+        return addedInstances.has(instance) || pool.some(function (e) {
+            return !e.result && hasAll(e, wanted);
+        });
+    }
+
+    /* the is a triple of an added instance that the save adds, undefined for a phrase that is an instance already */
+    function newKindLink(instance, name) {
+        return triplesFrom(instance).find(function (t) {
+            return t.verb === VERB.is && t.to === name && !t.id;
+        });
     }
 
     /* the option that the page phrase uses */
@@ -598,6 +664,27 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
        before a part of the page triple, then with the fewest other phrases (ui_list::calculator_value);
        onlyOneNumber true for no value if the values that rank the same have different numbers, else the first in the preferred order */
     function fieldEntry(name, onlyOneNumber) {
+        const sorted = bestEntries(name);
+        const result = onlyOneNumber ? onlyOne(sorted, name) : (sorted[0] || null);
+        return result;
+    }
+
+    /* the values of a field that differ only by their unit e.g. the six exchange rates, each with an input in the box;
+       none for a single value and for values that differ also by another phrase (ui_list::calculator_unit_values) */
+    function unitEntries(name) {
+        const best = bestEntries(name);
+        const keys = new Set(best.map(function (e) {
+            // the names without the unit as json, because a phrase name may contain any separator (ui_list::names_without_unit)
+            return JSON.stringify(e.words.filter(function (w) {
+                return !isMeasure(w) && !isRatioUnit(w) && !isPercent(w);
+            }).sort());
+        }));
+        const result = best.length > 1 && keys.size === 1 ? best : [];
+        return result;
+    }
+
+    /* the values of fieldEntry that rank the same, in the preferred order (ui_list::calculator_best_values) */
+    function bestEntries(name) {
         const props = FIELD_PROPERTIES;
         const parts = [page.from, page.to].filter(function (p) {
             return p;
@@ -627,9 +714,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 }
             }
         });
-        // e.g. the six exchange rates of the same rank, of which the page without javascript shows CHF per DKK
-        const sorted = sortedEntries(best);
-        const result = onlyOneNumber ? onlyOne(sorted, name) : (sorted[0] || null);
+        // e.g. the six exchange rates of the same rank, each with an input in the box (unitEntries)
+        const result = sortedEntries(best);
         return result;
     }
 
@@ -813,12 +899,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         let fieldValues = [];
         items(KW.input).concat(items(KW.assumption)).forEach(function (item) {
             if (fieldType(item.to) === KW.selector) {
+                const withoutOwn = !optionsAreKinds(item.to);
                 fieldValues = fieldValues.concat(options(item.to).map(function (o) {
-                    return optionEntry(item.to, o[0]);
+                    return optionEntry(item.to, o[0], withoutOwn);
                 }).filter(hasUnit));
             } else {
                 const entry = fieldEntry(item.to);
-                fieldValues = fieldValues.concat([entry], basisEntries(item.to, entry));
+                fieldValues = fieldValues.concat([entry], unitEntries(item.to), basisEntries(item.to, entry));
             }
         });
         const result = textSources();
@@ -1513,10 +1600,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* ------------------------------------------------------------------ */
 
     function title() {
-        const pageLabel = ownText(page.name, KW.label) || ownText(base, KW.label) || capital(page.name);
         const lead = ownText(page.name, KW.hint) || ownText(base, KW.hint) || '';
-        const result = block('header', block('h4', esc(pageLabel)) + (lead === '' ? '' : block('p', esc(lead))) + argumentsHtml(), '', page.name);
+        const result = block('header', block('h4', esc(pageLabel())) + (lead === '' ? '' : block('p', esc(lead))) + argumentsHtml(), '', page.name);
         return result;
+    }
+
+    /* the title of the page: the label of the page phrase, else of the phrase it is built from, else its name
+       (calculator::title) */
+    function pageLabel() {
+        return ownText(page.name, KW.label) || ownText(base, KW.label) || capital(page.name);
     }
 
     /* the collapsed lead text and the arguments of both sides (ui_list::calculator_arguments) */
@@ -1708,8 +1800,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    function hidden(name, value) {
-        const result = '<input type="hidden" name="' + esc(name) + '" value="' + esc(value) + '" form="' + esc(FORM) + '">';
+    /* form: the save form that sends the var e.g. the one of the assumptions (formOf) */
+    function hidden(name, value, form) {
+        const result = '<input type="hidden" name="' + esc(name) + '" value="' + esc(value) + '" form="' + esc(form) + '">';
+        return result;
+    }
+
+    /* the save form that the inputs of an item join: the one of the assumptions for an assumption item, so that only
+       their own save sends them if they have one e.g. "Save FX rates" (system_page::calculator_assumption_form) */
+    function formOf(item) {
+        const grp = group(KW.assumption);
+        const result = grp !== null && item.from === grp.name ? ASSUMPTION_FORM : FORM;
         return result;
     }
 
@@ -1779,23 +1880,67 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the hidden vars that the save needs for a number field, with the stored number as the shown one (ui_list::calculator_save_vars) */
-    function saveVars(key, entry, lbl, unit) {
-        let result = hidden(GROUP_VAR + key, entry.id) + hidden(PRE_VAR + NUMBER_VAR + key, unit === UNIT_PERCENT ? fieldShown(entry.stored, entry) : entry.stored) + hidden(NAME_VAR + key, lbl);
+    /* the hidden vars that the save needs for a number field, with the stored number as the shown one, in the save form
+       of the field (ui_list::calculator_save_vars) */
+    function saveVars(key, entry, lbl, unit, form) {
+        const shown = unit === UNIT_PERCENT ? fieldShown(entry.stored, entry) : entry.stored;
+        let result = hidden(GROUP_VAR + key, entry.id, form) + hidden(PRE_VAR + NUMBER_VAR + key, shown, form) + hidden(NAME_VAR + key, lbl, form);
         if (unit !== '') {
-            result += hidden(UNIT_VAR + key, unit);
+            result += hidden(UNIT_VAR + key, unit, form);
         }
         return result;
     }
 
     /* the hidden vars that the save needs for a number without a database row: its phrase ids instead of a group id and
        a shown number, so that the save adds the value (frontend::calculator_new_values) */
-    function newSaveVars(key, entry, lbl, unit) {
+    function newSaveVars(key, entry, lbl, unit, form) {
         const ids = entry.words.map(idOf);
-        let result = hidden(PHRASE_LIST_VAR + key, ids.join(',')) + hidden(NAME_VAR + key, lbl);
+        let result = hidden(PHRASE_LIST_VAR + key, ids.join(','), form) + hidden(NAME_VAR + key, lbl, form);
         if (unit !== '') {
-            result += hidden(UNIT_VAR + key, unit);
+            result += hidden(UNIT_VAR + key, unit, form);
         }
+        return result;
+    }
+
+    /* the number field of an item, or for values that differ only by their unit one box with an input per value e.g. per
+       exchange rate (ui_list::calculator_number_fields) */
+    function numberFields(item, name, assumption) {
+        const units = unitEntries(name);
+        const result = units.length === 0 ? numberField(item, name, assumption) : unitBox(item, name, units);
+        return result;
+    }
+
+    /* the values that differ only by their unit as one box with a label and an input per value e.g. EUR 0.98, keyed by
+       the value id, because the field phrase is the same (ui_list::calculator_unit_box) */
+    function unitBox(item, name, units) {
+        const form = formOf(item);
+        const cells = units.map(function (e) {
+            const field = NUMBER_VAR + e.id;
+            inputEntries.set(field, e);
+            const input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(e.number, e)) + '"'
+                + limitAttrs(item, name, e) + ' form="' + esc(form) + '">';
+            return '<label for="' + field + '">' + esc(unitBoxLabel(e)) + '</label>' + input + saveVars(e.id, e, label(item), fieldUnit(e), form);
+        }).join('');
+        const result = block('div', cells, STYLE.rateBox, item.name) + hintHtml(hint(item), '');
+        return result;
+    }
+
+    /* the phrase that tells a value of the box apart: the to of its unit triple e.g. EUR of CHF per EUR, else the unit
+       (ui_list::calculator_unit_box_label) */
+    function unitBoxLabel(entry) {
+        const unit = entry.words.find(isMeasure);
+        const to = unit === undefined ? undefined : (phrases.get(unit) || {}).to;
+        const result = to === undefined ? fieldUnit(entry) : phraseLabel(to);
+        return result;
+    }
+
+    /* the limits and the step of the input of an item, else of its phrase, in the unit that the field shows (ui_list::calculator_number_input) */
+    function limitAttrs(item, name, entry) {
+        const result = [['min', KW.limit_down], ['max', KW.limit_up], ['step', KW.step]].map(function (l) {
+            const num = itemProperty(item, name, l[1]);
+            const limit = num === null || entry === null ? num : fieldShown(num, entry);
+            return num === null ? '' : ' ' + l[0] + '="' + esc(limit) + '"';
+        }).join('');
         return result;
     }
 
@@ -1812,13 +1957,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             text += ' ' + block('span', esc(tagOwn || tagText(entry)), entry.source ? STYLE.tagMeasured : STYLE.tagAssumed);
             hintText = hintText || entry.description;
         }
-        const limits = [['min', KW.limit_down], ['max', KW.limit_up], ['step', KW.step]].map(function (l) {
-            const num = itemProperty(item, name, l[1]);
-            const limit = num === null || entry === null ? num : fieldShown(num, entry);
-            return num === null ? '' : ' ' + l[0] + '="' + esc(limit) + '"';
-        }).join('');
+        const limits = limitAttrs(item, name, entry);
         const shown = entry === null ? '' : fieldShown(entry.number, entry);
-        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(shown) + '"' + limits + ' form="' + esc(FORM) + '">';
+        const form = formOf(item);
+        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(shown) + '"' + limits + ' form="' + esc(form) + '">';
         if (hasFlag(item, KW.slider)) {
             const slider = property(item.name, KW.slider);
             const ownStep = slider === null ? null : fieldProperty(slider.name, KW.step);
@@ -1832,15 +1974,16 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const unit = entry === null ? '' : fieldUnit(entry);
         // a number without a database row is saved by its phrases, and an added instance with its is a triple
         if (entry !== null && entry.added) {
-            input += newSaveVars(key, entry, lbl, unit);
+            input += newSaveVars(key, entry, lbl, unit, form);
         } else if (entry !== null) {
-            input += saveVars(key, entry, lbl, unit);
+            input += saveVars(key, entry, lbl, unit, form);
         }
-        // the label also without a number, because the save confirms the added instance with it
-        if (addedInstances.has(instance)) {
-            input += hidden(PHRASE_TO_VAR + key, idOf(name));
+        // the is a triple only of a phrase that is no instance yet, and the label also without a number, because the
+        // save confirms the added instance with it
+        if (addedInstances.has(instance) && newKindLink(instance, name) !== undefined) {
+            input += hidden(PHRASE_TO_VAR + key, idOf(name), form);
             if (entry === null) {
-                input += hidden(NAME_VAR + key, lbl);
+                input += hidden(NAME_VAR + key, lbl, form);
             }
         }
         if (entry !== null) {
@@ -1856,16 +1999,12 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the hint of an instance that the add button has added until the save, with the reason first if it has no number;
-       or of an instance whose number of the database a remove has taken from the field, which the save does not
-       exclude yet */
+    /* the hint of an instance that the add button has added until the save, with the reason first if it has no number */
     function addedHint(instance, entry) {
         let text = '';
         if (addedInstances.has(instance)) {
             const noNumber = entry === null ? TEXTS[TXT.added_no_number] + ' ' : '';
             text = noNumber + TEXTS[TXT.added_not_saved];
-        } else if (movedInstances.has(instance)) {
-            text = TEXTS[TXT.moved_not_saved];
         }
         return text === '' ? '' : block('span', esc(text), STYLE.hint);
     }
@@ -1897,8 +2036,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const field = NUMBER_VAR + entry.id;
         const unit = fieldUnit(entry);
         const text = esc(lbl) + ' ' + block('span', esc(tagText(entry)), STYLE.tag);
-        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(entry.number, entry)) + '" form="' + esc(FORM) + '">'
-            + saveVars(entry.id, entry, lbl, unit);
+        // an operand field is one of the assumptions (inputPanel)
+        let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(entry.number, entry)) + '" form="' + esc(ASSUMPTION_FORM) + '">'
+            + saveVars(entry.id, entry, lbl, unit, ASSUMPTION_FORM);
         const unitText = fieldUnitText(entry);
         if (unitText !== '') {
             input += block('span', esc(unitText), STYLE.unit);
@@ -1909,9 +2049,16 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* several numbers of the option phrase are numbers of other phrases e.g. the lot value per holding, so none is the
-       number of the option (ui_list::calculator_option_value) */
-    function optionEntry(name, option) {
-        return cellEntry([name, option]) || fieldEntry(option, true);
+       number of the option; withoutOwn true for an option of a has a list e.g. JPY of the portfolio currency, whose own
+       value e.g. the cash in JPY is no number of the option (ui_list::calculator_option_value) */
+    function optionEntry(name, option, withoutOwn) {
+        return cellEntry([name, option]) || (withoutOwn ? null : fieldEntry(option, true));
+    }
+
+    /* true if the options are the phrases that are a field phrase e.g. residual mix is a replacement mix, so that an
+       option is a number of the field itself (calculator::options_are_kinds) */
+    function optionsAreKinds(name) {
+        return subItems(name, VERB.has).length === 0;
     }
 
     /* true for a number with a unit, which a selector option names with its source (ui_list::calculator_option_text) */
@@ -1953,8 +2100,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             return o[0];
         }));
         addOrderSelector(field, name, opts, usedOpt);
+        const withoutOwn = !optionsAreKinds(name);
         const html = opts.map(function (o) {
-            const entry = optionEntry(name, o[0]);
+            const entry = optionEntry(name, o[0], withoutOwn);
             const sel = o[0] === usedOpt ? ' selected' : '';
             // the selector sets the number of the option that the page uses, which the results read
             if (entry !== null && o[0] === usedOpt) {
@@ -1967,14 +2115,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }).join('');
         // a used option without a number: the first option with a number takes the number of the selected option (ui_list::calculator_field_value)
         const first = opts.map(function (o) {
-            return optionEntry(name, o[0]);
+            return optionEntry(name, o[0], withoutOwn);
         }).find(function (e) {
             return e !== null;
         });
         if (usedOpt && !inputEntries.has(field) && first !== undefined) {
             inputEntries.set(field, first);
         }
-        const select = '<select class="' + STYLE.select + '" name="' + field + '" form="' + esc(FORM) + '" id="' + domId + '">' + html + '</select>';
+        const select = '<select class="' + STYLE.select + '" name="' + field + '" form="' + esc(formOf(item)) + '" id="' + domId + '">' + html + '</select>';
         const result = block('div', '<label for="' + domId + '">' + esc(label(item)) + '</label>' + select
             + hintHtml(hint(item), ''), STYLE.field, item.name);
         return result;
@@ -2026,8 +2174,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const field = NUMBER_VAR + key;
         const lbl = label(item);
         const checked = entry !== null && Number(entry.number) === 1 ? ' checked' : '';
-        const input = hidden(field, 0) + '<input type="checkbox" name="' + field + '" id="' + field + '" value="1" form="' + esc(FORM) + '"' + checked + '>';
-        const vars = entry === null ? '' : saveVars(key, entry, lbl, '');
+        const form = formOf(item);
+        const input = hidden(field, 0, form) + '<input type="checkbox" name="' + field + '" id="' + field + '" value="1" form="' + esc(form) + '"' + checked + '>';
+        const vars = entry === null ? '' : saveVars(key, entry, lbl, '', form);
         if (entry !== null) {
             inputEntries.set(field, entry);
         }
@@ -2059,16 +2208,19 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the hint below the fields of a repeated input with the instances of the database that the remove button has taken
-       from the page until the save, with the save vars that delete their is a triples (frontend::calculator_removed_links) */
+       from the page until the save, with the save vars that exclude their numbers of the page, so that they are no
+       instances of the page any more; their is a triples stay for the other pages (frontend::calculator_excluded_values) */
     function removedHint(item) {
         const names = [];
         let vars = '';
+        const form = formOf(item);
         removedInstances.forEach(function (removed, instance) {
             if (removed.name === item.to) {
                 names.push(phraseLabel(instance));
-                vars += removed.links.map(function (link) {
-                    return hidden(TRIPLE_VAR + idOf(instance), link.replace(/^-/, '')) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance));
-                }).join('');
+                const ids = removed.entries.map(function (e) {
+                    return e.id;
+                }).join(',');
+                vars += hidden(GROUP_EXCLUDE_VAR + idOf(instance), ids, form) + hidden(NAME_VAR + idOf(instance), phraseLabel(instance), form);
             }
         });
         const text = TEXTS[TXT.removed_not_saved] + ' ' + names.join(', ');
@@ -2082,14 +2234,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return has === undefined ? name : has.to;
     }
 
-    /* the instances that the add button of a repeated input adds, in their order: what its repeat triple has, but is no instance yet */
+    /* the instances that the add button of a repeated input adds, in their order: the phrases that are an instance of
+       the repeated phrase, but not of the page e.g. a child that a remove has taken, then what its repeat triple has */
     function nextInstances(item) {
         const repeat = property(item.name, KW.repeat);
         const known = kinds(item.to);
-        const declared = repeat === null ? [] : subItems(repeat.name, VERB.has);
-        return declared.map(function (t) {
+        const declared = repeat === null ? [] : subItems(repeat.name, VERB.has).map(function (t) {
             return t.to;
-        }).filter(function (name) {
+        });
+        return Array.from(new Set(allKinds(item.to).concat(declared))).filter(function (name) {
             return known.indexOf(name) < 0;
         });
     }
@@ -2102,16 +2255,25 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const instance = item === undefined ? undefined : nextInstances(item)[0];
         if (instance !== undefined) {
             const template = kinds(item.to)[0];
-            const entry = newInstanceEntry(item.to, template, instance);
+            // an instance of the database that a remove has taken from the page gets its numbers back with the new
+            // number, so that the save updates them instead of excluding them and adding new ones
+            const removed = removedInstances.get(instance);
+            const stored = removed === undefined ? undefined : removed.entries;
+            const entry = newInstanceEntry(item.to, template, instance, stored, hasFlag(item, KW.source));
             if (entry === null) {
                 console.warn('the first instance ' + template + ' has no number of ' + repeatValuePhrase(item.to) + ', so ' + instance + ' has none');
             }
-            // the triple has no database id until the save adds it (numberField), except the one of an instance of the
-            // database that a remove has taken from the page, which gets it back, so that the save neither adds nor deletes it
-            const removed = removedInstances.get(instance);
-            const linkId = removed === undefined ? '' : (removed.links[0] || '');
-            const link = {from: instance, verb: VERB.is, to: item.to};
-            addTriple(Object.assign({name: generatedName(link), id: linkId, type: '', description: '', impact: 0}, link));
+            (stored || []).filter(function (e) {
+                return e !== entry;
+            }).forEach(function (e) {
+                pool.push(e);
+            });
+            // a phrase that is no instance of the repeated phrase yet gets its is a triple, which has no database id
+            // until the save adds it (numberField)
+            if (allKinds(item.to).indexOf(instance) < 0) {
+                const link = {from: instance, verb: VERB.is, to: item.to};
+                addTriple(Object.assign({name: generatedName(link), id: '', type: '', description: '', impact: 0}, link));
+            }
             if (removed === undefined) {
                 addedInstances.add(instance);
             } else {
@@ -2125,9 +2287,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the remove button of a repeated input keeps the instances at their place, because e.g. the children are named by
        their position like in the sample: each field from the removed one on takes the number of the field behind it,
-       and the last instance is taken from the page with its is a triple, so that it is no instance and no column any
-       more, and with its numbers and results, so that no sum takes them; the save deletes the is a triple of an
-       instance of the database (removedHint), an added one can be added again */
+       and the last instance is taken from the page with its numbers and results, so that it is no instance and no
+       column of the page any more and no sum takes them; its share goes to the other instances (restoreShares); the
+       save excludes the numbers of the page of an instance of the database (removedHint), and the add button can add
+       it again */
     function removeInstance(event) {
         const button = event.target.closest('[' + REMOVE_ATTR + ']');
         const field = button === null ? null : button.closest('[' + PART_ATTR + ']');
@@ -2137,17 +2300,26 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const pos = list.indexOf(instance);
         if (pos >= 0 && list.length > MIN_INSTANCES) {
             const valuePhrase = repeatValuePhrase(item.to);
+            // the sum before the move, which the removed share is still part of
+            const first = optionEntry(valuePhrase, list[0]);
+            const isShare = first !== null && isPercentEntry(first);
+            const sum = instancesSum(item.to, valuePhrase);
             for (let i = pos; i < list.length - 1; i++) {
                 moveNumber(list[i + 1], list[i], valuePhrase);
             }
             const last = list[list.length - 1];
-            const links = removeKindLink(last, item.to);
+            const stored = pool.filter(function (e) {
+                return !e.result && !e.added && hasAll(e, [page.name, last]);
+            });
             removeEntries(last);
-            movedInstances.delete(last);
             if (addedInstances.has(last)) {
                 addedInstances.delete(last);
             } else {
-                removedInstances.set(last, {name: item.to, links: links});
+                removedInstances.set(last, {name: item.to, entries: stored});
+            }
+            // the share of the removed instance goes to the others, not to the parent
+            if (isShare) {
+                restoreShares(item.to, valuePhrase, last, sum);
             }
             redrawRepeatFields(item);
             redrawResults();
@@ -2155,69 +2327,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     /* the number of the instance behind for the instance in front, like an input of the user: an entry of the database
-       keeps its id, so the save writes the new number, and a field in front without a number gets an added one like a
-       new instance (newInstanceEntry), which the save adds; without a number behind the field in front has none either,
-       and as the save does not exclude a number of the database yet, the field says so (addedHint) */
+       keeps its id, so the save writes the new number; each instance has a number, because its numbers make it an
+       instance of the page (isInstance), except an added one whose first instance has none */
     function moveNumber(from, to, valuePhrase) {
         const source = optionEntry(valuePhrase, from);
         const target = optionEntry(valuePhrase, to);
-        if (!addedInstances.has(to) && takesStored(source, target)) {
-            movedInstances.add(to);
-        } else if (source !== null) {
-            movedInstances.delete(to);
-        }
-        if (source === null) {
-            removeEntry(target);
-        } else if (target === null) {
-            const words = replacedPhrase(source.words, from, to);
-            pool.push({
-                id: newId(words),
-                words: words,
-                number: source.number,
-                source: source.source,
-                description: source.description,
-                added: true
-            });
-        } else {
+        if (source !== null && target !== null) {
             target.number = source.number;
         }
-    }
-
-    /* true if the move takes the number of the database from the field, which the save keeps until it can exclude it */
-    function takesStored(source, target) {
-        return source === null && target !== null && !target.added;
-    }
-
-    /* the entry taken from the numbers and the inputs of the page, nothing for null */
-    function removeEntry(entry) {
-        const i = pool.indexOf(entry);
-        if (i >= 0) {
-            pool.splice(i, 1);
-        }
-        inputEntries.forEach(function (e, field) {
-            if (e === entry) {
-                inputEntries.delete(field);
-            }
-        });
-    }
-
-    /* the instance is no kind of the phrase any more on the page, the opposite of addTriple for its is a triple */
-    function removeKindLink(instance, name) {
-        const isLink = function (t) {
-            return t.verb === VERB.is && t.to === name;
-        };
-        const list = triplesFrom(instance);
-        const links = list.filter(isLink);
-        links.forEach(function (t) {
-            phrases.delete(t.name);
-        });
-        children.set(instance, list.filter(function (t) {
-            return !isLink(t);
-        }));
-        // the phrase ids of the triples of the database, which the save deletes; an added triple has none
-        return links.map(function (t) {
-            return t.id;
-        }).filter(Boolean);
     }
 
     /* the numbers and results that name the phrase in their phrases or their context, taken from the page */
@@ -2240,30 +2357,99 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return entry.words.indexOf(name) >= 0 || (entry.context || []).indexOf(name) >= 0;
     }
 
-    /* the number of a new instance: the number of the first instance with the new instance, a share at most what the
-       other instances leave of 100 %, like the weight of a new child in the sample; null if the first instance has none */
-    function newInstanceEntry(name, template, instance) {
+    /* the number of a new instance: the number of the first instance with the new instance, or for a share the split
+       of the shares of the instances, which every instance gets (splitShare); null if the first instance has none */
+    function newInstanceEntry(name, template, instance, stored, withSource) {
         const valuePhrase = repeatValuePhrase(name);
         const first = optionEntry(valuePhrase, template);
         let result = null;
         if (first !== null) {
             let number = Number(first.number);
             if (isPercentEntry(first)) {
-                const rest = WITHOUT_NOISE(WHOLE_SHARE - instancesSum(name, valuePhrase));
-                number = Math.max(0, Math.min(number, rest));
+                number = splitShare(name, valuePhrase);
+                // the shares before the split, which a remove of the instance gives back (restoreShares)
+                const before = new Map();
+                kinds(name).forEach(function (kind) {
+                    const entry = optionEntry(valuePhrase, kind);
+                    if (entry !== null) {
+                        before.set(kind, entry.number);
+                    }
+                });
+                addSplits.set(instance, {before: before, share: number});
+                setShares(name, valuePhrase, number);
             }
             const words = replacedPhrase(first.words, template, instance);
-            result = {
+            // the number of the database of an instance that a remove has taken from the page, which the save updates
+            const own = stored === undefined ? undefined : stored.find(function (e) {
+                return hasAll(e, words);
+            });
+            result = own || {
                 id: newId(words),
                 words: words,
-                number: number,
-                source: first.source,
+                // mostly a direct input of the user, so the source of the first instance only with the keyword
+                source: withSource ? first.source : '',
                 description: first.description,
                 added: true
             };
+            result.number = number;
             pool.push(result);
         }
         return result;
+    }
+
+    /* the share of each instance after a new one is added: the sum of the shares of the instances divided by their new
+       count, rounded down to the high round decimals of a percent, so that the rest of the rounding stays with the
+       parent, e.g. 0.23 for three children of 70 % and 0.31 for the parent (ui_list::calculator_number_format) */
+    function splitShare(name, valuePhrase) {
+        const result = roundedShare(instancesSum(name, valuePhrase), kinds(name).length + 1);
+        return result;
+    }
+
+    /* the sum of shares divided by the count, rounded down to the high round decimals of a percent, e.g. 0.23 for 0.7
+       and three instances (splitShare) and 0.34 for 0.69 and two (restoreShares) */
+    function roundedShare(sum, count) {
+        // e.g. a page of the cache that is older than the setting
+        const decimals = Number.isInteger(FMT.high_round) ? FMT.high_round : DEFAULT_HIGH_ROUND;
+        const scale = PERCENT * Math.pow(10, decimals);
+        // without the noise first, so that e.g. 69 % for three children is 23 % and not 22 %
+        const scaled = WITHOUT_NOISE(sum / count * scale);
+        const result = WITHOUT_NOISE(Math.floor(scaled) / scale);
+        return result;
+    }
+
+    /* the shares of the instances that remain after a remove: if the removed instance has been added on this page and
+       the others still have the share of its split, the shares from before its add e.g. 35 % and 35 % again after
+       23 % each, else the sum of the shares of all instances, the removed one included, split equally over the others,
+       so that the share of the parent stays about the same (removeInstance) */
+    function restoreShares(name, valuePhrase, removed, sum) {
+        const split = addSplits.get(removed);
+        const rest = kinds(name);
+        const isSplit = split !== undefined && rest.every(function (instance) {
+            const entry = optionEntry(valuePhrase, instance);
+            return entry === null || Number(entry.number) === split.share;
+        });
+        if (isSplit) {
+            rest.forEach(function (instance) {
+                const entry = optionEntry(valuePhrase, instance);
+                if (entry !== null && split.before.has(instance)) {
+                    entry.number = split.before.get(instance);
+                }
+            });
+        } else if (rest.length > 0) {
+            setShares(name, valuePhrase, roundedShare(sum, rest.length));
+        }
+        addSplits.delete(removed);
+    }
+
+    /* the share for every instance with a number, like an input of the user, so that the save writes the changed
+       number of an instance of the database (saveVars) */
+    function setShares(name, valuePhrase, share) {
+        kinds(name).forEach(function (instance) {
+            const entry = optionEntry(valuePhrase, instance);
+            if (entry !== null) {
+                entry.number = share;
+            }
+        });
     }
 
     /* the sum of the numbers of the instances of a repeated input e.g. 0.7 for two children of 35 % */
@@ -2371,7 +2557,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             } else if (fieldType(item.to) === KW.selector) {
                 html = selectorField(item, item.to);
             } else {
-                html = numberField(item, item.to, assumption);
+                html = numberFields(item, item.to, assumption);
             }
             return html;
         }).join('');
@@ -2391,6 +2577,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         });
         const result = Array.from(new Set(texts)).sort().map(function (text) {
             return block('div', esc(text), STYLE.warning);
+        }).join('') + importNotes.map(function (note) {
+            return block('div', esc((TEXTS[note.text] || '') + ' ' + note.names.join(', ')), STYLE.warning);
         }).join('');
         return result;
     }
@@ -2410,7 +2598,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }).concat(assumptions).map(function (item) {
                 return item.to;
             });
-            const assumed = fields(assumptions, true) + operandFields(listed) + buttons(group(KW.assumption));
+            const assumed = fields(assumptions, true) + operandFields(listed) + buttons(group(KW.assumption), settings.assumption_save || '');
             if (assumed !== '') {
                 const summary = ownText((group(KW.assumption) || {}).name, KW.label) || TEXTS[TXT.assumptions];
                 result += block('details', block('summary', esc(summary)) + assumed);
@@ -2440,9 +2628,19 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }).map(function (t) {
             return {name: t.name.replace(page.name, caseTriple), from: caseTriple, verb: t.verb, to: t.to};
         });
-        // without the number of a new instance, whose instance triple the case cannot save yet (step 3, change 6)
+        // the is a triple of an added instance by its from, verb and to, as the save of the page adds it (numberField)
+        const instanceTriples = [];
+        addedInstances.forEach(function (instance) {
+            triplesFrom(instance).filter(function (t) {
+                return t.verb === VERB.is && !t.id;
+            }).forEach(function (t) {
+                instanceTriples.push({from: t.from, verb: t.verb, to: t.to});
+            });
+        });
+        // also the numbers of an added instance (added), and without those of a removed one, so that the case has the
+        // instances of the page (isInstance)
         const values = pool.filter(function (e) {
-            return !e.result && !e.added && e.words.indexOf(page.name) >= 0;
+            return !e.result && e.words.indexOf(page.name) >= 0;
         }).map(function (e) {
             const json = {
                 words: e.words.map(function (w) {
@@ -2465,7 +2663,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             timestamp: new Date().toISOString(),
             body: {
                 words: [{name: name}],
-                triples: [{name: caseTriple, from: base, verb: VERB.of, to: name}].concat(pageTriples),
+                triples: [{name: caseTriple, from: base, verb: VERB.of, to: name}].concat(pageTriples, instanceTriples),
                 values: values
             }
         };
@@ -2479,7 +2677,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* a new case name first creates the case by the updatePut api and then opens its page, which loads the new database ids, so that the next save updates the values by the normal form */
     function saveCase(event) {
         const name = document.getElementById(CASE_FIELD_ID)?.value.trim() || '';
-        if (event.target.id === FORM && name !== '' && name !== caseName()) {
+        // the attribute, because the property id of a form is its hidden input named id
+        if (event.target.getAttribute('id') === FORM && name !== '' && name !== caseName()) {
             event.preventDefault();
             const token = event.target.querySelector('input[name="token"]').value;
             fetch(CASE_ROUTE, {
@@ -2505,14 +2704,70 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }
     }
 
+    /* each save reloads the page, so a save of one form loses the changes of the other e.g. an added child after
+       "Save FX rates": the user confirms the loss or keeps the page (system_page::calculator_assumption_form) */
+    function confirmUnsaved(event) {
+        // the attribute, because the property id of a form is its hidden input named id
+        const form = event.target.getAttribute('id');
+        const other = form === FORM ? ASSUMPTION_FORM : (form === ASSUMPTION_FORM ? FORM : form);
+        const lost = other === form ? [] : unsavedLabels(other);
+        if (lost.length > 0 && !window.confirm(TEXTS[TXT.unsaved_lost] + ' ' + lost.join(', '))) {
+            event.preventDefault();
+            // also without the save of a case (saveCase)
+            event.stopImmediatePropagation();
+        }
+    }
+
+    /* the labels of the changes that the save of the form would write, by the rule of the save: a number that differs
+       from its shown number, a new number, an added and a removed instance (frontend::action_calculator_save); per
+       label var of a field, whose other vars are found by their full name, so that no var whose name only starts like
+       a save var counts e.g. a var that starts with the g of GROUP_EXCLUDE_VAR */
+    function unsavedLabels(form) {
+        const vars = new Map();
+        host.querySelectorAll('[form="' + form + '"]').forEach(function (el) {
+            vars.set(el.name, el);
+        });
+        const labels = new Set();
+        vars.forEach(function (el, name) {
+            const key = name.startsWith(NAME_VAR) ? name.slice(NAME_VAR.length) : null;
+            if (key !== null && el.value !== '' && isUnsaved(vars, key)) {
+                // e.g. the six exchange rates, which have the same label
+                labels.add(el.value);
+            }
+        });
+        const result = Array.from(labels);
+        return result;
+    }
+
+    /* true if the save vars of the field key would write a change (unsavedLabels) */
+    function isUnsaved(vars, key) {
+        const number = sentNumber(vars.get(NUMBER_VAR + key));
+        const shown = vars.get(PRE_VAR + NUMBER_VAR + key);
+        const changed = shown !== undefined && number !== '' && !isNaN(Number(number)) && Number(number) !== Number(shown.value);
+        const added = vars.has(PHRASE_LIST_VAR + key) && number !== '';
+        const result = changed || added || vars.has(PHRASE_TO_VAR + key) || vars.has(GROUP_EXCLUDE_VAR + key);
+        return result;
+    }
+
+    /* the number that the save gets of a field, '' without a field */
+    function sentNumber(field) {
+        let result = '';
+        if (field !== undefined) {
+            result = field.type === 'checkbox' ? (field.checked ? field.value : '0') : field.value;
+        }
+        return result;
+    }
+
     /* the own hint of a table item below the table (ui_list::calculator_table_hint) */
     function tableHint(name) {
         const hint = ownText(name, KW.hint);
         return hint ? block('p', esc(hint), STYLE.hint) : '';
     }
 
-    function table(head, rows) {
-        const result = block('div', block('table', block('thead', block('tr', head)) + block('tbody', rows)), STYLE.scroll);
+    /* the table in the frame that scrolls a wide table on a phone; style the class of the table e.g. STYLE.resultTable
+       (ui_list::calculator_table) */
+    function table(head, rows, style) {
+        const result = block('div', block('table', block('thead', block('tr', head)) + block('tbody', rows), style || ''), STYLE.scroll);
         return result;
     }
 
@@ -2573,7 +2828,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     return sub.to === to;
                 }) : undefined;
                 const text = repeated ? (short === undefined ? capital(phraseLabel(to)) : label(short)) : label(c);
-                result.push({name: c.name, to: to, text: text, colour: hasColour ? columnColour(repeated, pos) : '', repeated: repeated, isPhrase: isPhrase, plus: hasFlag(c, KW.signed), hasUnit: hasFlag(c, KW.column_unit), difference: hasFlag(c, KW.difference)});
+                result.push({name: c.name, to: to, text: text, colour: hasColour ? columnColour(repeated, pos) : '', repeated: repeated, isPhrase: isPhrase, plus: hasFlag(c, KW.signed), hasUnit: hasFlag(c, KW.column_unit), difference: hasFlag(c, KW.difference), editable: hasFlag(c, KW.editable)});
             });
         });
         return result;
@@ -2581,9 +2836,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the colour style of a column: the first colour once, then the others cycling (calculator::column_colour) */
     function isRepeated(name) {
-        return items(KW.input).some(function (i) {
-            return i.to === name && hasFlag(i, KW.repeat);
-        });
+        if (repeatedNames === null) {
+            repeatedNames = new Set(items(KW.input).filter(function (i) {
+                return hasFlag(i, KW.repeat);
+            }).map(function (i) {
+                return i.to;
+            }));
+        }
+        return repeatedNames.has(name);
     }
 
     function columnColour(repeated, pos) {
@@ -2687,7 +2947,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     body += block('tr', block('td', first) + cells, hasFlag(r.row, KW.highlight) ? STYLE.key : '', r.row.name);
                 });
             });
-            result = table(head, body);
+            // the number columns of the same width e.g. each beneficiary and the total
+            result = table(head, body, STYLE.resultTable);
         }
         return result;
     }
@@ -2794,27 +3055,331 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
-    /* the buttons of a list or a detail table at their place: the report is a link to the pdf and the others have no function so far; save: the html of the save button of the input list between the import and the download, which then shows two buttons per line (ui_list::calculator_buttons) */
-    function buttons(item, save) {
+    /* the buttons of a list or a detail table at their place: the report is a link to the pdf, the copy as json and as csv a box with the results as json and the table as csv and the others have no function so far; save: the html of the save button of the input list between the import and the download, which then shows two buttons per line; csv: the table as csv for the box; json: the results of the table as import json for the box (ui_list::calculator_buttons) */
+    function buttons(item, save, csv, json) {
         let report = null;
-        let copy = [];
+        let copyHtml = '';
         if (item !== null && item !== undefined) {
             report = buttonLabel(item, KW.report);
             if (hasFlag(item, KW.copy)) {
-                copy = [TEXTS[TXT.copy_json], TEXTS[TXT.copy_csv]];
+                copyHtml = copyBox(TEXTS[TXT.copy_json], json || '') + copyBox(TEXTS[TXT.copy_csv], csv || '');
             }
         }
         const title = report ? titleAttr(buttonHint(item, KW.report)) : '';
         const link = report ? '<a href="' + esc(settings.report) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
         const frame = report ? '<iframe name="' + STYLE.reportFrame + '" class="' + STYLE.reportFrame + '" title="' + esc(report) + '"></iframe>' : '';
-        const result = keywordButton(item, KW.file_import, ICON.fileImport) + (save || '') + keywordButton(item, KW.download, ICON.download) + link + plainButtons(copy) + frame;
+        // the copy buttons in one line on the right (ui_list::calculator_buttons)
+        const copyRow = copyHtml === '' ? '' : block('div', copyHtml, STYLE.copyActions);
+        const result = keywordButton(item, KW.file_import, ICON.fileImport) + (save || '') + keywordButton(item, KW.download, ICON.download) + link + copyRow + frame;
         return save ? block('div', result, STYLE.actions) : result;
     }
 
     /* the button of the keyword with its label, its icon and its hint as tooltip, '' if the item has no such button (ui_list::calculator_keyword_button) */
     function keywordButton(item, keyword, icon) {
         const hasItem = item !== null && item !== undefined;
-        return hasItem ? iconButton(buttonLabel(item, keyword), icon, buttonHint(item, keyword)) : '';
+        let attrs = '';
+        if (hasItem && keyword === KW.download) {
+            // the download builds the file of its list from the page (downloadNumbers)
+            attrs = ' ' + DOWNLOAD_ATTR + '="' + esc(item.name) + '"';
+        } else if (hasItem && keyword === KW.file_import && !hasUnitBox(item)) {
+            // the import reads a file into the number fields of the page (importFile); the import of the numbers of a
+            // unit box e.g. "Import FX" has no function yet
+            attrs = ' ' + IMPORT_ATTR + '="' + esc(item.name) + '"';
+        }
+        return hasItem ? iconButton(buttonLabel(item, keyword), icon, buttonHint(item, keyword), attrs) : '';
+    }
+
+    /* true if an item of the list has a unit box e.g. the exchange rates (unitEntries) */
+    function hasUnitBox(grp) {
+        return [KW.input, KW.assumption].some(function (kw) {
+            return group(kw)?.name === grp.name && items(kw).some(function (item) {
+                return unitEntries(item.to).length > 0;
+            });
+        });
+    }
+
+    /* the import button opens the file dialog of the browser and sends the name and the text of the chosen file with
+       IMPORT_EVENT from the button, because reading a file is asynchronous (importFile) */
+    function chooseImportFile(event) {
+        const button = event.target.closest('[' + IMPORT_ATTR + ']');
+        if (button !== null) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = IMPORT_ACCEPT;
+            input.addEventListener('change', function () {
+                const file = input.files[0];
+                if (file !== undefined) {
+                    file.text().then(function (text) {
+                        button.dispatchEvent(new CustomEvent(IMPORT_EVENT, {bubbles: true, detail: {name: file.name, text: text}}));
+                    });
+                }
+            });
+            input.click();
+        }
+    }
+
+    /* the numbers of a bank report in the number fields of the detail tables e.g. of the holdings, like typed by the
+       user, so the walk is calculated again and nothing is saved until the save; the event has the name and the text
+       of the file, a csv of the bank or a zukunft.com json; the positions that are only in the file or only on the page
+       are named below the inputs (importNotes), because their rows are not added or removed yet */
+    function importFile(event) {
+        const file = event.detail || {};
+        const text = String(file.text || '');
+        const rows = importRows();
+        const isJson = /\.json$/i.test(String(file.name || '')) || text.trim().startsWith('{');
+        const found = isJson ? importJson(text, rows) : importCsv(text, rows);
+        found.numbers.forEach(function (n) {
+            const input = host.querySelector('[name="' + NUMBER_VAR + n.entry.id + '"]');
+            if (input !== null) {
+                input.value = n.shown;
+                applyInput(input);
+            }
+        });
+        const missing = Array.from(rows.keys()).filter(function (row) {
+            return !found.seen.has(row);
+        }).map(phraseLabel);
+        importNotes = [{text: TXT.import_new, names: Array.from(found.unknown)}, {text: TXT.import_missing, names: missing}].filter(function (note) {
+            return note.names.length > 0;
+        });
+        redrawResults();
+    }
+
+    /* per row phrase of a detail table with a number field e.g. LISP the number fields of the row, each with its column
+       and the entry of its cell, in the order of the page; an extra row e.g. a total is not a position (importFile) */
+    function importRows() {
+        const result = new Map();
+        detailItems(true).concat(detailItems(false)).forEach(function (tbl) {
+            const d = detailData(tbl);
+            d.rows.forEach(function (r, j) {
+                const fields = d.cols.map(function (c, i) {
+                    return {col: c, entry: d.cells[j][i]};
+                }).filter(function (f) {
+                    return isEditableCell(f.col, f.entry);
+                });
+                if (r[3] === tbl.name && fields.length > 0) {
+                    result.set(r[1][1], (result.get(r[1][1]) || []).concat(fields));
+                }
+            });
+        });
+        return result;
+    }
+
+    /* the numbers of a csv e.g. of a bank: the head is the first line with the label of a number field e.g. "Quantity",
+       the position is in the column of the row phrases e.g. "Instrument" with LISP, and a number is as the field shows
+       it e.g. a bond price in percent; the rows end with an empty line, so the next table of a "Download" is not read */
+    function importCsv(text, rows) {
+        const result = {numbers: [], seen: new Set(), unknown: new Set()};
+        const labels = new Set();
+        const rowNames = new Map();
+        rows.forEach(function (fields, row) {
+            rowNames.set(row, row);
+            rowNames.set(phraseLabel(row), row);
+            fields.forEach(function (f) {
+                labels.add(f.col.text.toLowerCase());
+            });
+        });
+        let head = null;
+        let separator = IMPORT_CSV_SEPARATORS[0];
+        const lines = [];
+        text.split(/\r?\n/).some(function (line) {
+            if (head === null) {
+                separator = IMPORT_CSV_SEPARATORS.reduce(function (best, sep) {
+                    return csvCells(line, sep).length > csvCells(line, best).length ? sep : best;
+                });
+                const cells = csvCells(line, separator).map(function (c) {
+                    return c.trim().toLowerCase();
+                });
+                head = cells.some(function (c) {
+                    return labels.has(c);
+                }) ? cells : null;
+            } else {
+                const cells = csvCells(line, separator).map(function (c) {
+                    return c.trim();
+                });
+                if (cells.every(function (c) {
+                    return c === '';
+                })) {
+                    return lines.length > 0;
+                }
+                lines.push(cells);
+            }
+            return false;
+        });
+        // the column of the positions is the first one with a row phrase of the page
+        const keyCol = head === null ? -1 : head.findIndex(function (h, i) {
+            return lines.some(function (cells) {
+                return rowNames.has(cells[i]);
+            });
+        });
+        lines.forEach(function (cells) {
+            const key = keyCol < 0 ? '' : cells[keyCol] || '';
+            const row = rowNames.get(key);
+            if (row === undefined) {
+                if (key !== '') {
+                    result.unknown.add(key);
+                }
+            } else {
+                result.seen.add(row);
+                rows.get(row).forEach(function (f) {
+                    const cell = cells[head.indexOf(f.col.text.toLowerCase())];
+                    if (cell !== undefined && cell !== '' && isFinite(Number(cell))) {
+                        result.numbers.push({entry: f.entry, shown: String(Number(cell))});
+                    }
+                });
+            }
+        });
+        return result;
+    }
+
+    /* the numbers of a zukunft.com json e.g. of convert_portfolio_csv: a value is a number of a row, if it has the row
+       phrase and the phrase of a number column or one of its kinds, as the cell has it (detailCell); a value with the
+       phrase of a number column but without a row of the page names a new position by its phrases that the page does
+       not know */
+    function importJson(text, rows) {
+        const result = {numbers: [], seen: new Set(), unknown: new Set()};
+        const colPhrases = new Set();
+        rows.forEach(function (fields) {
+            fields.forEach(function (f) {
+                [f.col.to].concat(kinds(f.col.to)).forEach(function (p) {
+                    colPhrases.add(p);
+                });
+            });
+        });
+        let values = [];
+        try {
+            values = JSON.parse(text).values || [];
+        } catch (e) {
+            values = [];
+        }
+        values.forEach(function (v) {
+            const words = v.words || [];
+            const row = words.find(function (w) {
+                return rows.has(w);
+            });
+            const hasNumber = v.number !== null && v.number !== undefined && v.number !== '' && isFinite(Number(v.number));
+            if (row !== undefined) {
+                result.seen.add(row);
+                rows.get(row).forEach(function (f) {
+                    const isCell = [f.col.to].concat(kinds(f.col.to)).some(function (p) {
+                        return words.indexOf(p) >= 0 && f.entry.words.indexOf(p) >= 0;
+                    });
+                    if (isCell && hasNumber) {
+                        result.numbers.push({entry: f.entry, shown: fieldShown(Number(v.number), f.entry)});
+                    }
+                });
+            } else if (words.some(function (w) {
+                return colPhrases.has(w);
+            })) {
+                words.filter(function (w) {
+                    return !phrases.has(w);
+                }).forEach(function (w) {
+                    result.unknown.add(w);
+                });
+            }
+        });
+        return result;
+    }
+
+    /* the cells of a line of a csv, a cell in quotes with a doubled quote as one quote, the reverse of csvLine */
+    function csvCells(line, separator) {
+        const result = [];
+        let cell = '';
+        let quoted = false;
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (quoted && ch === '"' && line[i + 1] === '"') {
+                cell += '"';
+                i++;
+            } else if (ch === '"') {
+                quoted = !quoted;
+            } else if (!quoted && ch === separator) {
+                result.push(cell);
+                cell = '';
+            } else {
+                cell += ch;
+            }
+        }
+        result.push(cell);
+        return result;
+    }
+
+    /* the download button of a list as a csv file of the page as it is, without a save and without a reload: the
+       numbers of the unit boxes of the list e.g. "Download FX", else the detail tables of the page e.g. "Download" */
+    function downloadNumbers(event) {
+        const button = event.target.closest('[' + DOWNLOAD_ATTR + ']');
+        const grp = button === null ? undefined : phrases.get(button.getAttribute(DOWNLOAD_ATTR));
+        const rates = grp === undefined ? '' : unitCsv(grp);
+        const csv = grp === undefined || rates !== '' ? rates : tablesCsv();
+        if (csv !== '') {
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = (rates !== '' ? grp.name : pageLabel()) + '.csv';
+            link.click();
+        }
+    }
+
+    /* the numbers of the unit boxes of the items of the list as they are in the inputs, with the header UNIT_CSV_HEAD
+       and a row per unit in alphabetic order e.g. "DKK,CHF,100,13.04,2022-12-26T18:23:45+01:00,bank reporting" for
+       the rate 0.1304 CHF per DKK; '' if the list has no unit box */
+    function unitCsv(grp) {
+        const rows = [];
+        [KW.input, KW.assumption].filter(function (kw) {
+            return group(kw)?.name === grp.name;
+        }).forEach(function (kw) {
+            items(kw).forEach(function (item) {
+                unitEntries(item.to).forEach(function (e) {
+                    const input = host.querySelector('[name="' + NUMBER_VAR + e.id + '"]');
+                    rows.push(fxRow(e, input === null ? String(e.number) : input.value));
+                });
+            });
+        });
+        rows.sort(function (a, b) {
+            return textCompare(a[0], b[0]);
+        });
+        const lines = [UNIT_CSV_HEAD].concat(rows).map(function (r) {
+            return csvLine(r, UNIT_CSV_SEPARATOR, UNIT_CSV_QUOTE);
+        });
+        const result = rows.length === 0 ? '' : lines.join('\n') + '\n';
+        return result;
+    }
+
+    /* a row of the csv of the rates: the foreign currency is the to side of the unit e.g. DKK of CHF per DKK, the own
+       currency the from side, the number the rate of the input times the pip; the source only for the stored rate,
+       because a changed rate is one of the user; shown: the rate as the input shows it */
+    function fxRow(entry, shown) {
+        const unit = phrases.get(entry.words.find(isMeasure)) || {};
+        const from = unit.to === undefined ? unitBoxLabel(entry) : unit.to;
+        const pip = quotationUnit(from);
+        const changed = Number(shown) !== Number(entry.stored);
+        const result = [from, unit.from || '', String(pip), csvNumber({number: Number(shown) * pip}), dataTime(),
+            changed ? '' : entry.source || ''];
+        return result;
+    }
+
+    /* the number of units of the currency that a rate is stated for e.g. 100 for DKK, which the page data has from
+       the convention of the quotation (phrase_data::add_quotation_units), 1 without it */
+    function quotationUnit(ccy) {
+        const qu = pool.find(function (e) {
+            return !e.result && e.words.indexOf(KW.quotation_unit) >= 0 && e.words.indexOf(ccy) >= 0;
+        });
+        const result = qu === undefined ? 1 : Number(qu.number);
+        return result;
+    }
+
+    /* the time of the page data with the offset of the browser e.g. 2022-12-26T18:23:45+01:00, the time as it is in
+       another format and '' without a time */
+    function dataTime() {
+        const text = String(seed.time || '');
+        let result = text;
+        if (DATA_TIME_FORMAT.test(text)) {
+            const local = text.replace(' ', 'T');
+            const offset = -new Date(local).getTimezoneOffset();
+            const abs = Math.abs(offset);
+            const hours = String(Math.floor(abs / 60)).padStart(2, '0');
+            const minutes = String(abs % 60).padStart(2, '0');
+            result = local + (offset < 0 ? '-' : '+') + hours + ':' + minutes;
+        }
+        return result;
     }
 
     /* the hint of the triple from the item to the button keyword, which is the tooltip of the button, '' if none (calculator::button_hint) */
@@ -2834,17 +3399,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return prop === null ? null : ownText(prop.name, KW.label);
     }
 
-    function plainButtons(labels) {
-        return labels.filter(function (text) {
-            return text;
-        }).map(function (text) {
-            return '<button type="button" class="' + STYLE.button + '">' + esc(text) + '</button>';
-        }).join('');
-    }
-
     /* the button without a function so far with the icon of its kind, '' without a text (ui_list::calculator_icon_button) */
-    function iconButton(text, icon, title) {
-        return text ? '<button type="button" class="' + STYLE.button + '"' + titleAttr(title) + '>' + iconText(icon, text) + '</button>' : '';
+    function iconButton(text, icon, title, attrs) {
+        return text ? '<button type="button" class="' + STYLE.button + '"' + titleAttr(title) + (attrs || '') + '>' + iconText(icon, text) + '</button>' : '';
     }
 
     /* the icon and the escaped text of a button or a link, like the sample pages (html_base::icon_and_text) */
@@ -3007,26 +3564,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* sections: true for the tables with a collapsed section of their own, false for the other tables */
     function detailTables(sections) {
         let result = '';
-        items(KW.detail).filter(function (tbl) {
-            return hasFlag(tbl, KW.section) === sections;
-        }).forEach(function (tbl) {
-            const cols = columns(subItems(tbl.name, VERB.has));
-            const numbered = hasFlag(tbl, KW.row_number);
-            const head = (numbered ? block('th', ROW_NUMBER_HEAD, STYLE.number) : '') + block('th', esc(phraseLabel(tbl.to)), '', tbl.name) + cols.map(function (c) {
+        detailItems(sections).forEach(function (tbl) {
+            const {cols, numbered, rows, cells} = detailData(tbl);
+            const head =(numbered ? block('th', ROW_NUMBER_HEAD, STYLE.number) : '') + block('th', esc(phraseLabel(tbl.to)), '', tbl.name) + cols.map(function (c) {
                 return block('th', esc(c.text), (STYLE.number + ' ' + c.colour).trim(), c.name);
             }).join('');
-            // the last part of a row is the name of the triple that defines it: a row of the table phrase has no own
-            // triple, so it names the table, and an extra row names its own triple
-            const rows = rankedRows(tbl).map(function (k) {
-                return [phraseLabel(k), [page.name, k], false, tbl.name];
-            }).concat(subItems(tbl.name, VERB.with).map(function (x) {
-                return [label(x), [page.name, x.to], hasFlag(x, KW.highlight), x.name];
-            }));
-            const cells = rows.map(function (r) {
-                return cols.map(function (c) {
-                    return detailCell(r[1], c, cols, hasFlag(tbl, KW.page_independent));
-                });
-            });
             // the header names the unit, so a column of a detail table shares only the decimals, and a detail shows rough numbers
             const formats = cols.map(function (c, i) {
                 return columnFormats(cells.map(function (row) {
@@ -3035,20 +3577,175 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             });
             const body = rows.map(function (r, j) {
                 const tds = cells[j].map(function (e, i) {
-                    return cols[i].isPhrase
-                        ? block('td', esc(phraseCell(r[1][1], cols[i])))
-                        : cellHtml(e, formats[i], false, false, cellDecimals(r[1][1], cols[i]), cols[i].plus, columnUnit(e, r[1][1], cols[i]), cols[i].colour);
+                    const decimals = cellDecimals(r[1][1], cols[i]);
+                    let td;
+                    if (cols[i].isPhrase) {
+                        td = block('td', esc(phraseCell(r[1][1], cols[i])));
+                    } else if (isEditableCell(cols[i], e)) {
+                        const fmtDecimals = decimals === null ? formats[i].get(unitOf(e)).decimals : decimals;
+                        td = inputCell(e, r[0] + ' ' + cols[i].text, fmtDecimals, cols[i].colour);
+                    } else {
+                        td = cellHtml(e, formats[i], false, false, decimals, cols[i].plus, columnUnit(e, r[1][1], cols[i]), cols[i].colour);
+                    }
+                    return td;
                 }).join('');
                 const number = numbered ? block('td', String(j + 1), STYLE.number) : '';
                 // a numbered table shows the hint of the row phrase e.g. the full name of a ticker (calculator::phrase_hint)
                 const sub = numbered ? ownText(r[1][1], KW.hint) : '';
                 return block('tr', number + block('td', esc(r[0]) + (sub ? block('span', esc(sub), STYLE.sub) : '')) + tds, r[2] ? STYLE.key : '', r[3]);
             }).join('');
-            const tableHtml = table(head, body) + tableHint(tbl.name) + buttons(tbl);
+            const copyable = hasFlag(tbl, KW.copy);
+            const csv = copyable ? detailCsv(tbl, rows, cells, cols, numbered) : '';
+            const json = copyable ? detailJson(cells, cols) : '';
+            const tableHtml = table(head, body) + tableHint(tbl.name) + buttons(tbl, '', csv, json);
             result += sections
                 ? block('details', block('summary', esc(label(tbl))) + tableHtml, '', tbl.name)
                 : block('h2', esc(label(tbl)), '', tbl.name) + tableHtml;
         });
+        return result;
+    }
+
+    /* the detail tables of the page that are in a section or not, in the order of the page */
+    function detailItems(sections) {
+        return items(KW.detail).filter(function (tbl) {
+            return hasFlag(tbl, KW.section) === sections;
+        });
+    }
+
+    /* the columns, if the rows are numbered, the rows and per row the entry of each column of a detail table with the
+       numbers of the last calculation (detailTables, tablesCsv) */
+    function detailData(tbl) {
+        const cols = columns(subItems(tbl.name, VERB.has));
+        const numbered = hasFlag(tbl, KW.row_number);
+        // the last part of a row is the name of the triple that defines it: a row of the table phrase has no own
+        // triple, so it names the table, and an extra row names its own triple
+        const rows = rankedRows(tbl).map(function (k) {
+            return [phraseLabel(k), [page.name, k], false, tbl.name];
+        }).concat(subItems(tbl.name, VERB.with).map(function (x) {
+            return [label(x), [page.name, x.to], hasFlag(x, KW.highlight), x.name];
+        }));
+        const cells = rows.map(function (r) {
+            return cols.map(function (c) {
+                return detailCell(r[1], c, cols, hasFlag(tbl, KW.page_independent));
+            });
+        });
+        return {cols: cols, numbered: numbered, rows: rows, cells: cells};
+    }
+
+    /* the detail tables of the page as one csv for a spreadsheet in the order of the page: per table its label, its head
+       and its rows as "Copy as CSV" has them (detailCsv), an empty line between two tables; '' without a detail table */
+    function tablesCsv() {
+        const tables = detailItems(true).concat(detailItems(false)).map(function (tbl) {
+            const d = detailData(tbl);
+            return csvLine([label(tbl)]) + '\n' + detailCsv(tbl, d.rows, d.cells, d.cols, d.numbered);
+        });
+        const result = tables.length === 0 ? '' : tables.join('\n\n') + '\n';
+        return result;
+    }
+
+    /* true if the column is editable and the cell is a stored value with a number, because only a value is saved and a
+       result is calculated of it (ui_list::is_editable_cell) */
+    function isEditableCell(col, entry) {
+        return col.editable === true && entry !== null && !entry.result && entry.number !== null;
+    }
+
+    /* the number field of a cell of an editable column with the save vars of its value, which is calculated again when
+       the field is left (refreshResults); lbl: the row and the column label e.g. "LISP Price", which also the save
+       names (ui_list::calculator_detail_input) */
+    function inputCell(entry, lbl, decimals, colour) {
+        const field = NUMBER_VAR + entry.id;
+        const unit = fieldUnit(entry);
+        const isPercent = unit === UNIT_PERCENT;
+        // the decimals of the column are those of the stored ratio and not of the percent e.g. a bond price of 98.5 %
+        const minDecimals = isPercent ? null : decimals;
+        inputEntries.set(field, entry);
+        let input = '<input type="number" name="' + esc(field) + '" id="' + esc(field) + '" value="'
+            + esc(inputNumber(Number(fieldShown(entry.number, entry)), minDecimals)) + '" step="any" aria-label="'
+            + esc(lbl) + '" form="' + esc(FORM) + '">';
+        // the header names the unit of the column, but not that the field shows a share in percent
+        if (isPercent) {
+            input += block('span', esc(unit), STYLE.unit);
+        }
+        return block('td', input + saveVars(entry.id, entry, lbl, unit, FORM), (STYLE.number + ' ' + (colour || '')).trim());
+    }
+
+    /* the number as a number field shows it: with at least the decimals of its cell, but never rounded e.g. 350000.00
+       for the cash (html_base::number_value) */
+    function inputNumber(num, decimals) {
+        let result = String(parseFloat(num.toFixed(12)));
+        const point = result.indexOf('.');
+        const own = point < 0 ? 0 : result.length - point - 1;
+        if (decimals !== null && own < decimals) {
+            result = num.toFixed(decimals);
+        }
+        return result;
+    }
+
+    /* a detail table as csv for a spreadsheet: the head and the rows as the page shows them, with the numbers without
+       format, so that a spreadsheet reads them as numbers (ui_list::calculation_detail_csv) */
+    function detailCsv(tbl, rows, cells, cols, numbered) {
+        const head = [phraseLabel(tbl.to)].concat(cols.map(function (c) {
+            return c.text;
+        }));
+        const lines = [csvLine(numbered ? [ROW_NUMBER_HEAD].concat(head) : head)];
+        rows.forEach(function (r, j) {
+            const line = [r[0]].concat(cells[j].map(function (e, i) {
+                return cols[i].isPhrase ? phraseCell(r[1][1], cols[i]) : csvNumber(e);
+            }));
+            lines.push(csvLine(numbered ? [String(j + 1)].concat(line) : line));
+        });
+        const result = lines.join('\n');
+        return result;
+    }
+
+    /* the results of a detail table as zukunft.com import json: one value per result with the names of its phrases and
+       the title of the page as source, with the numbers that the page has calculated; a stored value is not part of
+       it, because it is already saved with its own source, which the import would change (ui_list::calculation_detail_json) */
+    function detailJson(cells, cols) {
+        const source = pageLabel();
+        const values = [];
+        cells.forEach(function (row) {
+            row.forEach(function (e, i) {
+                if (isJsonCell(cols[i], e)) {
+                    values.push({words: e.words, number: csvNumber(e), source: source});
+                }
+            });
+        });
+        const result = JSON.stringify({version: seed.version, sources: [{name: source}], values: values}, null, 4);
+        return result;
+    }
+
+    /* true if the cell is a result with a number of a number column, because only a result is not saved yet
+       (ui_list::is_json_cell) */
+    function isJsonCell(col, entry) {
+        return !col.isPhrase && entry !== null && entry !== undefined && entry.result === true
+            && entry.number !== null && entry.number !== undefined;
+    }
+
+    /* the cells separated by ";", a cell with ";", '"' or a line break in quotes with each '"' doubled, so that it stays
+       one cell (ui_list::calculator_csv_line); separator and quote e.g. UNIT_CSV_SEPARATOR and UNIT_CSV_QUOTE for
+       another separator */
+    function csvLine(cells, separator = CSV_SEPARATOR, quote = CSV_QUOTE) {
+        const result = cells.map(function (cell) {
+            const text = String(cell);
+            return quote.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }).join(separator);
+        return result;
+    }
+
+    /* the number of a cell without format and with at most the decimals of the noise limit, without trailing zeros like
+       html_base::number_value, e.g. 8999999.9; '' for an empty cell (ui_list::calculator_csv_number) */
+    function csvNumber(entry) {
+        const hasNumber = entry !== null && entry !== undefined && entry.number !== null && entry.number !== undefined;
+        const result = hasNumber ? Number(entry.number).toFixed(CSV_DECIMALS).replace(/\.?0+$/, '') : '';
+        return result;
+    }
+
+    /* the button of a table as csv: a collapsed box with the text, which toggleCopy copies when it is opened (ui_list::calculator_copy_box) */
+    function copyBox(text, csv) {
+        const area = '<textarea readonly rows="' + TEXTAREA_ROWS + '" aria-label="' + esc(text) + '" class="' + STYLE.fullWidth + '">' + esc(csv) + '</textarea>';
+        // the toggle in the style of the buttons next to it, because it is the button to copy for the reader
+        const result = block('details', block('summary', esc(text), STYLE.button) + area, STYLE.copy);
         return result;
     }
 
@@ -3132,7 +3829,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     }
 
     function refreshResults(event) {
-        if (applyInput(event.target)) {
+        // a field of a detail table is drawn again with the result panel, so it is calculated when the user leaves it
+        // and not while the user types
+        const inPanel = event.target.closest('section.' + STYLE.panel) !== null;
+        const typing = event.type === 'input' && inPanel;
+        if (!typing && applyInput(event.target)) {
             redrawResults();
         }
     }
@@ -3182,6 +3883,22 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }
     }
 
+    /* an opened csv box selects its text and copies it to the clipboard; if the browser blocks the copy, the selected
+       text stays to copy by hand; the toggle event does not bubble */
+    function toggleCopy(event) {
+        const box = event.target;
+        const area = box.classList.contains(STYLE.copy) && box.open ? box.querySelector('textarea') : null;
+        if (area !== null) {
+            area.focus();
+            area.select();
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(area.value).catch(function () {
+                    // the text stays selected for a copy by hand
+                });
+            }
+        }
+    }
+
     // the stored results are checked once, after an input change the page shows the numbers that it calculates
     checkResults();
     // an instance without stored results gets those of the first instance, and then the sums over all instances
@@ -3196,11 +3913,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     host.innerHTML = title() + block('div', inputPanel() + resultPanel(), STYLE.grid);
     host.addEventListener('input', refreshResults);
     host.addEventListener('change', refreshResults);
+    // first, so that a save that the user keeps from losing the changes of the other form sends no case either
+    host.addEventListener('submit', confirmUnsaved);
     host.addEventListener('submit', saveCase);
     host.addEventListener('click', applyPreset);
     host.addEventListener('click', addInstance);
     host.addEventListener('click', removeInstance);
+    host.addEventListener('click', downloadNumbers);
+    host.addEventListener('click', chooseImportFile);
+    host.addEventListener(IMPORT_EVENT, importFile);
     host.addEventListener('toggle', toggleSensitivity, true);
+    host.addEventListener('toggle', toggleCopy, true);
 
 }
 

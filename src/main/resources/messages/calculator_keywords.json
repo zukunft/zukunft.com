@@ -25,6 +25,9 @@
       "description": "whether a number is positive or negative"
     },
     {
+      "name": "source"
+    },
+    {
       "name": "zukunft.com"
     },
     {
@@ -121,6 +124,9 @@
     },
     {
       "name": "copy"
+    },
+    {
+      "name": "save"
     },
     {
       "name": "case"
@@ -262,6 +268,14 @@
       "code_id": "system_calculator_signed"
     },
     {
+      "name": "calculator source",
+      "description": "flag: a number of an instance that the add button of a repeated input with a triple to this keyword adds gets the source of the first instance; without it the number has no source, because a repeated input e.g. the target weight of a child is mostly a direct input of the user",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "source",
+      "code_id": "system_calculator_source"
+    },
+    {
       "name": "number note",
       "from": "note",
       "verb": "of",
@@ -353,10 +367,11 @@
     },
     {
       "name": "calculator editable",
-      "description": "PROPOSED NEW ELEMENT: flag: the cells of a detail table column with a triple to this keyword are number fields that join the save form e.g. the quantity, the price and the lot size of the holdings; needs input cells in calculation_detail_tables",
+      "description": "flag: the cells of a detail table column with a triple to this keyword are number fields that join the save form e.g. the quantity, the price and the lot size of the holdings",
       "from": "calculator (system)",
       "verb": "has a",
-      "to": "editable"
+      "to": "editable",
+      "code_id": "system_calculator_editable"
     },
     {
       "name": "calculator phrase column",
@@ -458,6 +473,14 @@
       "verb": "has a",
       "to": "copy",
       "code_id": "system_calculator_copy"
+    },
+    {
+      "name": "calculator save",
+      "description": "button: a triple from the assumptions list to this keyword shows a save button whose label is the label of the triple, e.g. save the exchange rates; the fields of the list join a form of their own, so that this button saves only them and the save of the inputs does not send them",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "save",
+      "code_id": "system_calculator_save"
     },
     {
       "name": "calculator case",

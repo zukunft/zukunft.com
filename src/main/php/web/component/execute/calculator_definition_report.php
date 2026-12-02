@@ -129,7 +129,7 @@ class calculator_definition_report
         $dbo = $dto->phr_lst->get_by_name($name, $msg)?->obj();
         $calc = null;
         if ($dbo instanceof word or $dbo instanceof triple) {
-            $calc = new calculator($dbo->phrase(), $dto->phr_lst);
+            $calc = new calculator($dbo->phrase(), $dto->phr_lst, $dto->val_lst);
         }
         if ($calc?->is_calculator()) {
             $list = new ui_list();

@@ -44,17 +44,21 @@ namespace Zukunft\ZukunftCom\main\php\cfg\element;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_FORMULA . 'figure.php';
 include_once paths::MODEL_FORMULA . 'figure_list.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_FORMULA . 'formula_type.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::MODEL_RESULT . 'result.php';
+include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_SYSTEM . 'list_db_write.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
+include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
@@ -65,16 +69,20 @@ include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\formula\figure;
 use Zukunft\ZukunftCom\main\php\cfg\formula\figure_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\list_db_write;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -90,6 +98,12 @@ class element_group extends list_db_write
 {
 
     public ?phrase_list $phr_lst = null; // phrase list object with the context to retrieve the element number
+    // the phrases that the number of an operand may also have besides the operand and the context e.g. the stored
+    // source group of a recalculated result, because the numbers of a walk row are not all of the row (best_figure);
+    // null for the exact selection only; not $limit, which is the page size of a list (list_db_read)
+    public ?phrase_list $limit_lst = null;
+    // the candidates of an operand read once per value update job, null to read them for this group alone
+    public ?formula_cache $frm_cac = null;
     public ?user $usr = null;            // the results can differ for each user; this is the user who wants to see the result
 
     public ?string $symbol = null; // the formula reference text for this element group; used to fill in the numbers into the formula
@@ -281,6 +295,8 @@ class element_group extends list_db_write
         // e.g. if "percent" is requested and a measure word is part of the request, the measure words are ignored
         $val_phr_lst = clone $this->phr_lst;
         $val_time_phr = null;
+        // the phrases of the operand alone for the best number within the limit
+        $opr_lst = new phrase_list($this->usr);
 
         // add the phrases of all elements of the group to the selection of its one number
         // e.g. 1: for the formula "this" and the phrases "Switzerland" and "inhabitants" the Swiss inhabitants are requested
@@ -293,6 +309,7 @@ class element_group extends list_db_write
             // get the element word or triple to be able to add it later to the value selection
             if ($this->is_phrase_element($frm_elm)) {
                 $val_phr_lst->add($frm_elm->obj->phrase());
+                $opr_lst->add($frm_elm->obj->phrase());
                 log_debug('include ' . $frm_elm->dsp_id() . ' in value selection');
             }
 
@@ -308,6 +325,7 @@ class element_group extends list_db_write
                 } else {
                     if ($frm_elm->wrd_id > 0) {
                         $val_phr_lst->add($frm_elm->wrd_obj->phrase());
+                        $opr_lst->add($frm_elm->wrd_obj->phrase());
                     }
                     log_debug('include formula word "' . $frm_elm->wrd_obj->name . '" (' . $frm_elm->wrd_id . ')');
                 }
@@ -328,7 +346,7 @@ class element_group extends list_db_write
         usort($val_phr_lst_sort, array(phrase::class, "cmp"));
         $val_phr_lst->set_lst($val_phr_lst_sort);
 
-        $this->add_figure($fig_lst, $val_phr_lst, $this->symbol, $msg);
+        $this->add_figure($fig_lst, $val_phr_lst, $this->symbol, $msg, $opr_lst, $this->limit_lst?->names());
 
         log_debug($lib->dsp_count($fig_lst->lst()) . ' found');
         return $fig_lst;
@@ -346,15 +364,26 @@ class element_group extends list_db_write
     }
 
     /**
-     * add the number of a phrase list to the figures: a value that a user has entered, else a formula result
+     * add the number of a phrase list to the figures: a value that a user has entered, else a formula result, and
+     * if neither has exactly the phrases, the best number within the limit (best_figure)
      *
      * @param figure_list $fig_lst the figures of this element group, marked as incomplete if no number is found
      * @param phrase_list $val_phr_lst the phrases that select the number
      * @param string|null $val_symbol the symbol of the figure of a value
      * @param user_message $msg to report a problem of the load
+     * @param phrase_list|null $opr_lst the phrases of the operand alone, which the best number has
+     * @param array|null $limit_names the names of the phrases that the best number may also have, null for the exact
+     *                                number only (best_figure)
      * @return void
      */
-    private function add_figure(figure_list $fig_lst, phrase_list $val_phr_lst, ?string $val_symbol, user_message $msg): void
+    private function add_figure(
+        figure_list  $fig_lst,
+        phrase_list  $val_phr_lst,
+        ?string      $val_symbol,
+        user_message $msg,
+        ?phrase_list $opr_lst = null,
+        ?array       $limit_names = null
+    ): void
     {
         $val_phr_grp = $val_phr_lst->get_grp_id($msg);
         // try to get a normal value set by the user directly for the phrase list
@@ -383,11 +412,128 @@ class element_group extends list_db_write
                 $fig_lst->add($fig, $msg);
                 log_debug('result for ' . $val_phr_lst->dsp_name() . ' (word group ' . $val_phr_grp->id() . ', user ' . $this->usr->id() . ') = ' . $grp_res->number());
             } else {
-                // if there is also not a formula result at least one number of the formula is not valid
-                $fig_lst->fig_missing = True;
-                log_debug('figure missing');
+                $best = $this->best_figure($opr_lst, $val_phr_lst, $limit_names, $msg);
+                if ($best != null) {
+                    $best->set_symbol($val_symbol);
+                    $fig_lst->add($best, $msg);
+                } else {
+                    // if there is also not a formula result at least one number of the formula is not valid
+                    $fig_lst->fig_missing = True;
+                    log_debug('figure missing');
+                }
             }
         }
+    }
+
+    /**
+     * the most specific number of an operand within the limit, the same rule as the import check
+     * (data_object::number_by_names), because the numbers of a walk row have different phrases e.g. the target share
+     * without the row and the unit value without the child: a value or a result with all phrases of the operand whose
+     * other phrases are all in the limit or the selection, with the fewest phrases outside the selection, so that e.g.
+     * the rounded count of the first child and not the one of all children is taken; a value before a result and
+     * the first on a tie
+     *
+     * @param phrase_list|null $opr_lst the phrases of the operand e.g. rounded count, null or empty for no best number
+     * @param phrase_list $val_phr_lst the phrases of the exact selection: the context, the operand and the time
+     * @param array|null $limit_names the names of the phrases that the number may also have e.g. the stored source
+     *                                group, null for the exact number only
+     * @param user_message $msg to report a problem of the load
+     * @return figure|null the figure of the number or null if no number matches
+     */
+    private function best_figure(?phrase_list $opr_lst, phrase_list $val_phr_lst, ?array $limit_names, user_message $msg): ?figure
+    {
+        $result = null;
+        if ($limit_names !== null and $opr_lst !== null and !$opr_lst->is_empty()) {
+            $frm_cac = $this->frm_cac;
+            if ($frm_cac === null) {
+                $frm_cac = new formula_cache($this->usr);
+            }
+            $numbers = $frm_cac->operand_numbers($opr_lst, $msg);
+            $sel_names = $val_phr_lst->names();
+            $allowed_names = [...$limit_names, ...$sel_names];
+            $best = self::best_of($numbers, $opr_lst->names(), $allowed_names, $sel_names);
+            if ($best !== null) {
+                $result = $this->figure_of($best, $frm_cac, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param value|result $num the best candidate of an operand (best_figure)
+     * @param formula_cache $frm_cac the candidates of the value update job and the results that it has calculated
+     * @param user_message $msg to report a problem of the load
+     * @return figure|null the figure of the candidate, read again if the job has calculated it after the candidates
+     *                     have been read, null if the result is not found anymore
+     */
+    private function figure_of(value|result $num, formula_cache $frm_cac, user_message $msg): ?figure
+    {
+        $result = null;
+        if ($frm_cac->is_calculated($num)) {
+            $res = new result($this->usr);
+            if ($res->load_by_grp($num->grp(), $msg)) {
+                $result = $res->figure();
+            }
+        } else {
+            $result = $num->figure();
+        }
+        return $result;
+    }
+
+    /**
+     * the number with all phrases of the operand and only allowed phrases that has the fewest phrases outside the
+     * selection (best_figure)
+     *
+     * @param array $numbers the values and then the results e.g. the rounded counts of GBP cash
+     * @param array $opr_names the names of the phrases of the operand, which the number has all
+     * @param array $allowed_names the names of the phrases that the number may have: the limit and the selection
+     * @param array $sel_names the names of the phrases of the selection, which are no foreign phrases of the number
+     * @return value|result|null the matching number with the fewest foreign phrases, the first on a tie, or null
+     */
+    static function best_of(array $numbers, array $opr_names, array $allowed_names, array $sel_names): value|result|null
+    {
+        $result = null;
+        $fewest_foreign = PHP_INT_MAX;
+        $opr_set = array_flip($opr_names);
+        $allowed_set = array_flip($allowed_names);
+        $sel_set = array_flip($sel_names);
+        foreach ($numbers as $num) {
+            $names = array_flip($num->phr_names());
+            $foreign = count(array_diff_key($names, $sel_set));
+            if (self::is_within($names, $opr_set, $allowed_set) and $foreign < $fewest_foreign) {
+                $result = $num;
+                $fewest_foreign = $foreign;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $names the phrase names of a number as the keys of a set
+     * @param array $opr_set the phrase names of the operand as the keys of a set
+     * @param array $allowed_set the phrase names that the number may have as the keys of a set
+     * @return bool true if the number has all phrases of the operand and no phrase outside the allowed ones
+     */
+    private static function is_within(array $names, array $opr_set, array $allowed_set): bool
+    {
+        $has_operand = (array_diff_key($opr_set, $names) == []);
+        $only_allowed = (array_diff_key($names, $allowed_set) == []);
+        return ($has_operand and $only_allowed);
+    }
+
+    /**
+     * @return array the names of the words and triples of this operand without a formula e.g. without "prior", so
+     *               "cumulative deviation" for "cumulative deviation","prior"
+     */
+    function phrase_names(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $elm) {
+            if ($this->is_phrase_element($elm)) {
+                $result[] = $elm->obj->name();
+            }
+        }
+        return $result;
     }
 
     /**
@@ -426,9 +572,25 @@ class element_group extends list_db_write
         } elseif ($sel_names == $names) {
             $fig_lst->fig_missing = true;
         } else {
-            $this->add_figure($fig_lst, $this->prior_phrases($sel_names, $sel_ctx, $msg), $this->symbol, $msg);
+            $sel_limit = $this->prior_limit_names($pri, $names);
+            $opr_lst = $this->prior_phrases($sel_names, [], $msg);
+            $this->add_figure($fig_lst, $this->prior_phrases($sel_names, $sel_ctx, $msg), $this->symbol, $msg, $opr_lst, $sel_limit);
         }
         return $fig_lst;
+    }
+
+    /**
+     * @param prior_operand $pri the previous rows of the context
+     * @param array $names the phrase names of the operand with the previous phrase
+     * @return array|null the names of the limit of the row before e.g. with LISP instead of LISN, null without a limit
+     */
+    private function prior_limit_names(prior_operand $pri, array $names): ?array
+    {
+        $result = null;
+        if ($this->limit_lst !== null) {
+            [, $result] = $pri->select($names, $this->limit_lst->names());
+        }
+        return $result;
     }
 
     /**

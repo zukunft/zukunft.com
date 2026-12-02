@@ -26,6 +26,33 @@ if a value is updated a  'value update' job should be started in the backend tha
 depending on this value and if the number of results is bigger than a threshold of e.g. 256 (a config.yaml value)
 create sub-jobs of which each one updates 256 values
 
+For the moment one job updates the whole chain of results (`job::exe_val_upd`, section 46 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Later config.yaml parameters define how the jobs are split; the
+target is a reasonable response time for the user about the progress.
+
+A recalculation without a number keeps the stored result and reports it, but the rule of `docs/json_structure.md`
+is that a failed calculation overwrites the stored result with nothing: `numeric_value` is `NOT NULL`, so this needs
+the delete of the derived result row with its guards (`docs/llm/delete.md`).
+
+The save of a value does not request the job yet: `value_base::save_field_trigger_update` has no caller, so a job of
+`bin/job_runner.php` is only added by a test (`job_write_tests::run_value_chain`, section 48).
+
+The results of a user (section 48) are read by `result_list` and `result::load_by_grp`, but not yet by
+`result::load_by_id` and the api of one result.
+
+The value update job reads the formulas, their results, terms and result phrases and the candidates of an operand
+once per job (`formula_cache`), but still per result of the chain: the "is follower of" triples of its row
+(`result::follower_rows`, `element_group::prior_names`), each phrase of a prior operand by its name
+(`element_group::prior_phrases`), the exact value and result of an operand before its best candidate
+(`element_group::add_figure`, also if the job has found no exact number for the same group before), the row of the
+result (`result::calc_row`) and the numbers of a list operand (`formula::fill_list_element_group`) (section 48).
+
+The value update job saves a result again only if it differs by one unit of the fifth decimal or more
+(`result::differs_from_stored`), so a smaller real change of a small number, e.g. a probability from 0.000003 to
+0.000004, is not saved; that needs the number of decimals of each stored number. The job calculates the standard
+results only for a change of the owner (`value_base::update_depending`), so the job of a `value::save_as_default`
+of an admin who is not the owner would leave the standard results; no such job is requested yet.
+
 ### result update
 
 ... suggest a recalc job similar to the value update job
@@ -125,6 +152,12 @@ received from the database with a second sql call
 check that the json messages are as compact as possible, so one rule is that within one message data should not be repeated
 this implies e.g. that for values that have a group id and where the phrase with name is already included in the message
 the phrase names and also the phrase id should not be repeated in the values because the group id contains already this information
+
+## test log
+
+make sure that the test log is updated more or less within the time period defined in config.yaml. So if the next log entry is much faster probably the throttle is missing in the message drop, but this is only an indication because sometimes a short period to the next log entry is wanted e.g. because a log section changes.
+
+If the time period between two log entries is much longer more log entry calls are needed. there is probably no good reason, why the developer should wait for the next log entry longer, so this should be fixed with priority. 
 
 ## test entries only for the test group that needs them
 
@@ -243,7 +276,8 @@ page, below the same expression with the term names and the hint `result_tooltip
 - the selected option of a selector is not saved, so a case takes the options that the page has stored
 - a name that exists already updates this case, and only the source of a value is sent by its database id, because a value does not keep a source that is named only
 - the page of the server (no javascript) has no case name, because the updatePut api needs javascript
-- `caseMessage` and `saveCase` have only been checked with a stubbed api in a browser, a run against a pod and a page test are missing
+- a case has the instances of the page e.g. the children by their numbers: an added one with its numbers and, if it is no instance of the repeated phrase yet, with its `is a` triple, and a removed one without its numbers
+- the message of `caseMessage` is tested in the browser with a recorded post (`system_views_read_tests::assert_case_message`); a run against a pod is missing
 
 ## pdf report of a calculator page
 
@@ -3494,3 +3528,35 @@ the portfolio split (`docs/llm/pending.md`) says a number that rounds to zero is
 of the sign already follows the rounded number (`ui_list::calculator_cell_shown`), but the text of the cell does not.
 `val_formatted` is used on many pages, so the fix needs its own change: a test with such a share in
 `unit_ui/use_case_ui_tests.php`, positive (`0 %`) and negative (-0.0006 is `-0.1 %`), and a check of the snapshots.
+
+## array_explain_missing never reports a different value at the same key
+
+Added on 2026-11-28: `library::array_explain_missing` (`src/main/php/shared/library.php`) checks a key that both
+arrays have with `if (!$result[$key] == $value)`, which compares `!$result[$key]` (a bool) with the value, because `!`
+binds tighter than `==`; so a value that differs at the same key is never named, and for two lists, which are compared
+by their index, the message names only the indexes beyond the shorter list, e.g. "225//-stock price|is a|price//" for
+a list with 5 more entries, which need not be the extra ones (the run of "... and to the triples of the import file"
+of `phrase_data_read_tests`). No test passes wrongly, because `diff_msg` runs `array_diff_msg` after an empty
+explanation, but the message misleads. The fix `if ($result[$key] != $value)` changes the message of every failing
+array assert, so it needs its own change: a unit test of `diff_msg` with a different value at the same key (positive:
+the key and both values are named) and two equal arrays (negative: empty message), and a check whether a list should
+be explained by its values instead of its index, e.g. by `array_diff` of the values.
+
+## the options of the portfolio currency by their value in the portfolio
+
+Added on 2026-11-28: the sample `portfolio_split_calculator_sample.html` orders the currencies of the selector
+"Portfolio currency" by their value in the portfolio currency, the biggest first (CHF, EUR, USD, GBP, JPY, DKK, SEK),
+and alphabetic for the same value; the generated page shows them alphabetic, because the options without a follower
+chain are sorted by their label (section 15 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The order by value
+needs the sum of the holding values per currency, e.g. a formula with a result per currency, and a rule of the
+selector that orders its options by such a result, in `ui_list` and in `calculator_json.js`, with a positive and a
+negative test; the case reports do not show the difference, because the compare reads only the selected option.
+
+## a number input without a step accepts only the steps of 1 from its value
+
+Added on 2026-11-28: `html_base::input_number` writes no `step` if the step is null, although its docblock says "null
+for any number"; a browser then uses the step 1 counted from the shown value, so a field that shows 0.1304 refuses
+0.13 and the whole form is not sent, e.g. an exchange rate of the portfolio split page since its limits moved to the
+ABB item (section 11 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The fix writes `step="any"` for null in
+`input_number` and in `calculator_json.js limitAttrs`, which changes the snapshots of every page with a number field
+without a step, so it needs its own change with a positive and a negative test.

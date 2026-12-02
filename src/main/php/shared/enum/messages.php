@@ -882,6 +882,10 @@ enum messages: string
         . ' calculated with the values of this page, which is shown instead';
     // a measured value and its formula result of the same phrases, e.g. a GDP and the sum of its expenditure parts
     case RESULT_DIFFERS_FROM_VALUE = 'result_differs_from_value';
+    // the recalculation of a stored result by a value update job (result::update)
+    case RESULT_RECALC_NOT_ONE_NUMBER = 'result_recalc_not_one_number';
+    // results of a value update job that use each other e.g. by a loop of the "is follower of" chain
+    case RESULT_CHAIN_CYCLE = 'result_chain_cycle';
     case XBRL_FACT_VALUE_CONFLICT = 'the XBRL fact "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" for the context "'
@@ -2513,7 +2517,7 @@ enum messages: string
     // the confirmation of one saved number with its label, the new and the old number, or that no number has been changed
     case CALCULATOR_SAVED = 'calculator_saved';
     // the confirmation of a number without a database row, of an added instance without a number and of an instance
-    // whose is a triple the save has deleted
+    // whose numbers of the page the save has excluded
     case CALCULATOR_SAVED_NEW = 'calculator_saved_new';
     case CALCULATOR_ADDED_SAVED = 'calculator_added_saved';
     case CALCULATOR_REMOVED_SAVED = 'calculator_removed_saved';
@@ -2726,8 +2730,12 @@ enum messages: string
     case CALCULATOR_ADDED_NO_NUMBER = 'calculator_added_no_number';
     // in front of the names of the instances that the remove button has taken from the page but not from the database
     case CALCULATOR_REMOVED_NOT_SAVED = 'calculator_removed_not_saved';
-    // the hint of an instance whose number the remove button has moved, but which has no number of the database behind it
-    case CALCULATOR_MOVED_NOT_SAVED = 'calculator_moved_not_saved';
+    // in front of the labels of the changes of the other save form that a save loses, because it reloads the page
+    case CALCULATOR_UNSAVED_LOST = 'calculator_unsaved_lost';
+    // in front of the positions of an imported file that the page has not and of the holdings of the page that the
+    // file has not, because the import changes only the numbers of the rows of the page
+    case CALCULATOR_IMPORT_NEW = 'calculator_import_new';
+    case CALCULATOR_IMPORT_MISSING = 'calculator_import_missing';
     // the header and the status texts of the check table of a calculator page
     case CALCULATOR_CHECK_VALUE = 'calculator_check_value';
     case CALCULATOR_CHECK_EXPECTED = 'calculator_check_expected';
@@ -3114,6 +3122,8 @@ enum messages: string
     case JOB_ALREADY_CLOSED = 'job_already_closed';
     case JOB_ACTION_UNKNOWN = 'job_action_unknown';
     case JOB_LIST_ALL_ONLY_ADMIN = 'job_list_all_only_admin';
+    // the value of a value update job e.g. deleted after the request (job::value_of_row)
+    case JOB_VALUE_MISSING = 'job_value_missing';
     case SYS_LOG_LIST_ONLY_ADMIN = 'sys_log_list_only_admin';
     case SYSTEM_TIME_LIST_ONLY_ADMIN = 'system_time_list_only_admin';
     case USER_LOG_SUM_LIST_ONLY_ADMIN = 'user_log_sum_list_only_admin';

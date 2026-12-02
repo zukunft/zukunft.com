@@ -79,6 +79,7 @@ is the `description` of that triple.
 | `calculator highlight` | shows a row in bold as a key figure             |
 | `calculator signed`    | colours the positive and negative numbers of a row group; a flagged row or column also shows the plus sign and no colour for a number that rounds to zero |
 | `calculator number note` | a short note behind the unit of the number in a row label, e.g. PV-weighted |
+| `calculator source`    | of a repeated input: the number of an added instance gets the source of the first instance; without it the number has no source, because e.g. the target weight of a child is a direct input of the user |
 
 A text of an item is used on this page only. A text of a phrase is used on every
 page that shows the phrase, and the text of the item wins. Without any text, the
@@ -93,11 +94,16 @@ editor shows the name of the phrase.
   - phrases that `is a` heating system, with an optional order
   - an option without a value only selects its phrase and has no number, so the
     results keep their numbers while it is selected
+  - the number of an option is the value of the field phrase and the option; only an option that `is a` field phrase
+    falls back to its own value, e.g. `residual mix`, but not a listed option e.g. JPY of `portfolio currency`, whose
+    own value e.g. the cash in JPY is no number of the option
   - with `can be` · `field phrase selector value based`: the phrases of the values
     of the field, if no option is listed
 - **the selected option**: the page phrase `uses` it, e.g. `sample house` · `uses` · `heat pump`
 - **value phrases**: a field shows only the value that also has these phrases, e.g.
   `heated area` · `has a` · `living space`, and that triple `can be` · `field value phrases`
+- **a box per unit**: values of the field phrase that rank the same and differ only by their unit get one box with an
+  input per value, labelled by the to of its unit e.g. EUR of `exchange rate` · `CHF per EUR`, else by the unit
 
 ### Numbers
 
@@ -140,7 +146,7 @@ repeated input.
 |---|---|---|
 | checkbox | `solar thermal` · `can be` · `calculator checkbox` | a checkbox; checked is the value 1, unchecked 0, so a formula can use it as a factor |
 | read only | `house heating input heat demand per area` · `has a` · `calculator read only` | the input list shows the number of the item phrase instead of a field |
-| repeat | `house heating input occupant` · `has a` · `calculator repeat` | one field per instance with an add and a remove button; the description of the triple is the text of the add button, and a calculator label of an instance is the name behind the label of the field; what the repeat triple `has a` are the instances that the add button adds in the browser, the next one that is no instance yet, with the number of the first instance (a share at most what the others leave of 100 %) and the results of the first instance calculated again; the button is disabled if none is left; the remove button, while there are more than one, keeps the instances at their place, because e.g. the children are named by their position: each field from the removed one on takes the number of the field behind it, and the last instance is taken from the page with its numbers and results; the save adds the `is a` triple and the numbers of an added instance and deletes the `is a` triple of a removed instance of the database, while a number of the database that a remove has taken from a field stays until the save can exclude it; an instance of the database without any stored result, e.g. a saved added one, gets the results of the first instance calculated again on every page and in the report |
+| repeat | `house heating input occupant` · `has a` · `calculator repeat` | one field per instance with an add and a remove button; an instance of a page is a phrase that `is a` the repeated phrase and has a number of the page phrase and, if the repeated phrase `has a` value phrase e.g. `target share`, of the value phrase, so that each case has its own instances e.g. children; the description of the triple is the text of the add button, and a calculator label of an instance is the name behind the label of the field; the add button adds in the browser the next phrase that `is a` the repeated phrase but no instance of the page, then the next of what the repeat triple `has a`, with the number of the first instance (a share: every instance gets the sum of the shares divided by their new count, rounded down to `number format > high round`) and the results of the first instance calculated again; the button is disabled if none is left; the remove button, while there are more than one, keeps the instances at their place, because e.g. the children are named by their position: each field from the removed one on takes the number of the field behind it, and the last instance is taken from the page with its numbers and results; a share of the removed instance goes to the others, not to the parent: if the removed instance has been added on the page and the others still have the share of its split, they get back their shares from before the add, else the sum of the shares of all instances is split equally over the others, rounded down; the save adds the numbers of an added instance and its `is a` triple if it has none yet, and excludes the numbers of the page of a removed instance of the database, whose `is a` triple stays for the other pages; an instance of the database without any stored result, e.g. a saved added one, gets the results of the first instance calculated again on every page and in the report |
 | warning | `heat pump capacity gap` · `has a` · `calculator warning` | the description is shown below the input fields while the result of the page phrase is above zero; the page calculates the result again when an input changes |
 | slider | `house heating input heated area` · `has a` · `calculator slider` | a range slider coupled to the number field, with the field limits and the field step of the phrase; a `field step` value of the triple itself is the step of the slider; without javascript only the number field is shown |
 | preset | `house heating` · `has a` · `calculator preset` | a list with one button per item, with the label and the hint of the item; the button sets each input to the value that has the item phrase and the phrases of the input, e.g. `budget case`, `heat pump efficiency`; without javascript each button is a link that fills the number fields with the numbers of the preset, which the save then calculates |
@@ -228,10 +234,11 @@ The description of a text triple or an argument can contain:
 
 | element | triple in the sample | effect |
 |---|---|---|
-| file import | `house heating detail fuel` · `has a` · `calculator file import` | an import button with the label of the triple; the file fills the values of its phrase; on the page or its base phrase the triple is a list: a collapsed section with its label and an import button per item |
-| download | `house heating inputs` · `has a` · `calculator download` | exports the tables of the page as a spreadsheet |
+| file import | `house heating detail fuel` · `has a` · `calculator file import` | an import button with the label of the triple; the file fills the values of its phrase; on the page or its base phrase the triple is a list: a collapsed section with its label and an import button per item; of a list without a box of values that differ only by their unit, the browser reads a bank report as csv of the bank (the columns named like the number columns of the detail tables, the position by its row phrase e.g. the instrument `LISP`) or as zukunft.com json (a value by its row phrase and the phrase of the column) into the number fields of the detail tables, without a save, and names the positions that are only in the file or only on the page |
+| download | `house heating inputs` · `has a` · `calculator download` | exports the tables of the page as a spreadsheet; of a list with a box of values that differ only by their unit e.g. the exchange rates, the browser gives the numbers of the box as they are on the page as a csv file with the header `unit,number` and a row per unit in alphabetic order, without a save and without a reload |
 | printable report | `house heating inputs` · `has a` · `calculator printable report` | a link to the pdf report of the page: the logo of the user setting `report logo` or of zukunft.com, a table per column filtered by `split count` with the positions of this portfolio, the other tables, notes and sources of the page and the formulas used |
 | copy | `house heating detail fuel` · `has a` · `calculator copy` | copies the rows of the table as zukunft.com json or as csv |
+| save | `portfolio split assumptions` · `has a` · `calculator save` | a save button of the assumptions with the label of the triple e.g. "Save FX rates"; their fields join a form of their own, so that this button saves only them and the save of the inputs does not send them |
 | case | `portfolio split inputs` · `has a` · `calculator case` | the field for the name of a case above the save button of a page that is built from another phrase; a page without this triple has no such field |
 
 ### Calculations

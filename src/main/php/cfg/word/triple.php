@@ -1733,16 +1733,11 @@ class triple extends sandbox_link_named
      */
 
     /**
-     * @param user_message $msg
-     * @return bool
+     * @return bool true if the triple has the type "time"; a triple without a type is no time, as for a word
      */
-    function is_time(user_message $msg): bool
+    function is_time(): bool
     {
-        if ($this->type_code_id($msg) == phrase_type_shared::TIME) {
-            return true;
-        } else {
-            return false;
-        }
+        return $this->is_type(phrase_type_shared::TIME);
     }
 
     /**

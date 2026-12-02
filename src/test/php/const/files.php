@@ -61,6 +61,7 @@ class files
     CONST string PDF = '.pdf';
     CONST string PHP = '.php';
     CONST string CSV = '.csv';
+    CONST string PDF = '.pdf';
     CONST string ZIP = '.zip';
     CONST string XML = '.xml';
 
@@ -145,6 +146,8 @@ class files
     // the same page that the browser builds with javascript from the database
     CONST string PORTFOLIO_SPLIT_CALCULATOR_JS = 'portfolio_split_calculator_js';
     CONST string PORTFOLIO_SPLIT_CALCULATOR_SAMPLE = 'portfolio_split_calculator_sample';
+    // the pdf report of the same page with a third child, as the developer has checked it
+    CONST string PORTFOLIO_SPLIT_REPORT_THREE_CHILDREN = 'portfolio_split_report_three_children';
     // the differences of the page without javascript to the sample as a markdown prompt for an llm
     CONST string PORTFOLIO_SPLIT_CALCULATOR_DIFF = 'portfolio_split_calculator_diff';
     // the input cases of the page that the browser builds, reported in PORTFOLIO_CASE_DIFF_PREFIX + case name
@@ -160,6 +163,37 @@ class files
     CONST string PORTFOLIO_CASE_REMOVE_CHILD = 'remove_child';
     // the second child of the database removed, only for the save vars of the generated page, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_REMOVE_SAVED_CHILD = 'remove_saved_child';
+    // the second child of the database removed and added again, only for the save vars of the generated page, so not in
+    // PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_READD_SAVED_CHILD = 'readd_saved_child';
+    // "Save FX rates" after "Add child" and without a change, only for the dialog of a save that loses the changes of
+    // the other form, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_SAVE_FX_AFTER_ADD = 'save_fx_after_add';
+    CONST string PORTFOLIO_CASE_SAVE_FX_UNCHANGED = 'save_fx_unchanged';
+    // "Download FX" without and after a changed rate, only for the csv of the rates, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_DOWNLOAD_FX = 'download_fx';
+    CONST string PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED = 'download_fx_changed';
+    // the csv of the rates of the portfolio split page as "Download FX" builds it from the page, with the currencies,
+    // the pip, the time and the source of each rate
+    CONST string PORTFOLIO_FX_RATES_PIP_CSV = test_paths::EXPORT . test_paths::USE_CASES . 'portfolio_split_fx_rates_pip' . self::CSV;
+    // "Download" without and after a changed price of a holding, only for the csv of the tables, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_DOWNLOAD_TABLES = 'download_tables';
+    CONST string PORTFOLIO_CASE_DOWNLOAD_TABLES_CHANGED = 'download_tables_changed';
+    // the csv of the detail tables of the portfolio split page as "Download" builds it from the page
+    CONST string PORTFOLIO_TABLES_CSV = test_paths::EXPORT . test_paths::USE_CASES . 'portfolio_split_tables' . self::CSV;
+    // a new case name with and without "Add child" and after the remove of the second child, only for the updatePut
+    // message of the case, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD = 'save_case_after_add';
+    CONST string PORTFOLIO_CASE_SAVE_CASE = 'save_case';
+    CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE = 'save_case_after_remove';
+    // a new and the stored price of a holding in its number field of the holdings table, only for the walk calculated
+    // again, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_HOLDING_PRICE = 'holding_price';
+    CONST string PORTFOLIO_CASE_HOLDING_PRICE_SAME = 'holding_price_same';
+    // a bank report as csv and as zukunft.com json that "Import" reads into the number fields of the holdings table,
+    // only for the generated page, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_IMPORT_BANK_CSV = 'import_bank_csv';
+    CONST string PORTFOLIO_CASE_IMPORT_BANK_JSON = 'import_bank_json';
     CONST array PORTFOLIO_CASES = [self::PORTFOLIO_CASE_STANDARD, self::PORTFOLIO_CASE_HIGH, self::PORTFOLIO_CASE_LOW,
         self::PORTFOLIO_CASE_OVER, self::PORTFOLIO_CASE_DIFFER, self::PORTFOLIO_CASE_ADD_CHILD,
         self::PORTFOLIO_CASE_REMOVE_CHILD];
@@ -527,6 +561,7 @@ class files
     CONST string IMPORT_ANSER_TRUST_VS_FEAR = test_paths::IMPORT . 'anser_trush_vs_fear' . self::JSON;
     CONST string IMPORT_ATTENTION_DISTRIBUTION_WEALTH_POLITICS_COMMENTS = test_paths::IMPORT . 'attention_distribution_wealth_politics_comments' . self::JSON;
     CONST string IMPORT_ATTENTION_SCARCITY_VS_FREEDOM_OF_EXPRESSION = test_paths::IMPORT . 'attention_scarcity_vs_freedom_of_expression' . self::JSON;
+    CONST string IMPORT_BACKFIRE_EFFECT = test_paths::IMPORT . 'backfire_effect' . self::JSON;
     CONST string IMPORT_CAR_COLOR_INTEREST_RATE_CORRELATION = test_paths::IMPORT . 'car_color_interest_rate_correlation' . self::JSON;
     CONST string IMPORT_CARBON_LEAKAGE_EFFECT = test_paths::IMPORT . 'carbon_leakage_effect' . self::JSON;
     CONST string IMPORT_CBAM_ALU = test_paths::IMPORT . 'CBAM_alu' . self::JSON;
@@ -779,6 +814,7 @@ class files
         self::IMPORT_CUMULATIVE_ANTHROPOGENIC_CO2_SINCE_1850,
         self::IMPORT_CH_BANKING_AND_TAX,
         self::IMPORT_CH_NEWS_ADVERB_MARKET,
+        self::IMPORT_BACKFIRE_EFFECT,
     ];
 
 

@@ -189,6 +189,9 @@ class files
     // the format of the csv of a bank statement of the positions as phrases, from which convert_csv writes the import
     // json of the holdings of the portfolio split page (docs/json_structure.md "csv format")
     const string BANK_POSITION_CSV_FILE = self::USE_CASE_PATH . 'bank_position_csv' . self::JSON;
+    // the quotation conventions of the foreign exchange market: the pip, the quotation unit of 1 or 100 and the base
+    // currency priority, the base of the conversion of the FX csv of the portfolio split page
+    const string FX_RATE_CONVENTION_FILE = self::USE_CASE_PATH . 'fx_rate_convention' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -446,6 +449,7 @@ class files
     // phrases get the next free ids and no id of the XBRL fileset moves; a new use case file is added at the end here
     const array USE_CASE_FILES_AFTER_XBRL = [
         self::BANK_POSITION_CSV_FILE,
+        self::FX_RATE_CONVENTION_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config

@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL . 'application.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -107,6 +108,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -140,6 +142,7 @@ use Zukunft\ZukunftCom\test\php\unit\horizontal_tests;
 use Zukunft\ZukunftCom\test\php\unit\import_tests;
 use Zukunft\ZukunftCom\test\php\unit\ip_range_tests;
 use Zukunft\ZukunftCom\test\php\unit\job_tests;
+use Zukunft\ZukunftCom\test\php\unit\lib_tests;
 use Zukunft\ZukunftCom\test\php\unit\math_tests;
 use Zukunft\ZukunftCom\test\php\unit\phrase_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\phrase_tests;
@@ -285,7 +288,7 @@ class a_selected_test extends all_unit_tests
 
     // true to check and rebuild the start page snapshot
     // views_by_id/start_page/1_start_page_details.html, which localhost_ui_tests fetches from the pod
-    const bool SELECTED_START_PAGE = false;
+    const bool SELECTED_START_PAGE = true;
 
     /**
      * the data files of the start page in the import order of the db setup (sql_db):
@@ -349,9 +352,8 @@ class a_selected_test extends all_unit_tests
         // the frontend with the dummy type cache that all_tests::run_all_tests hands over e.g. to word_tests
         $ui_unit = new frontend('unit tests');
         $ui_unit->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
-        // only the time of the result check of the start page table is checked (see the db read and the url part
-        // below), so no unit test is selected
-        //new lib_tests()->run(new all_tests());
+        // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
+        //new lib_tests()->run($this);
         //new math_tests()->run($this);
         //new system_tests()->run($this);
         //new config_tests()->run($this);
@@ -361,6 +363,7 @@ class a_selected_test extends all_unit_tests
         //new sql_tests()->run($this);
         //new sys_log_tests()->run($this);
         //new change_log_tests()->run($this);
+        // the row_id of a job as text
         //new job_tests()->run($this);
         //new pod_tests()->run($this);
         //new user_tests()->run($this);
@@ -390,6 +393,7 @@ class a_selected_test extends all_unit_tests
         //new wikipedia_tests()->run($this);
         //new value_tests()->run($this);
         //new value_list_tests()->run($this);
+        // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         //new formula_calc_tests()->run($this);
         //new formula_list_tests()->run($this);
@@ -397,8 +401,11 @@ class a_selected_test extends all_unit_tests
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);
+        // the row of a user result with its number
         //new result_tests()->run($this);
+        // the order of the chain of a value update job
         //new result_list_tests()->run($this);
+        // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
         //new view_tests()->run($this);
@@ -408,7 +415,8 @@ class a_selected_test extends all_unit_tests
         //new component_list_tests()->run($this);
         //new component_link_tests()->run($this);
         //new component_link_list_tests()->run($this);
-        new import_tests()->run($this);
+        // the code id of the keyword calculator editable
+        //new import_tests()->run($this);
         //new wikidata_tests()->run($this);
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
@@ -504,13 +512,14 @@ class a_selected_test extends all_unit_tests
             // descriptions reach the database without a new setup; the global config is reloaded,
             // because the tests read it e.g. phrase_data_read_tests
             $imf = new import_file();
-            //$test_name = 'the config.yaml is imported again';
-            //$imf->import_config_yaml(user::system(), $sys_msg);
-            //$this->assert_msg($test_name, $sys_msg, $this::TIMEOUT_LIMIT_IMPORT);
-            //$sys_msg->reset();
-            //global $cfg;
-            //$cfg = new config_numbers($usr);
-            //$cfg->load_cfg($sys_msg, null, $usr);
+            // e.g. the description of the pinned view "problems", which the start view shows below its title
+            $test_name = 'the config.yaml is imported again';
+            $imf->import_config_yaml(user::system(), $sys_msg);
+            $this->assert_msg($test_name, $sys_msg, $this::TIMEOUT_LIMIT_IMPORT);
+            $sys_msg->reset();
+            global $cfg;
+            $cfg = new config_numbers($usr);
+            $cfg->load_cfg($sys_msg, null, $usr);
             foreach (self::SELECTED_SYSTEM_IMPORT_FILES as $import_file) {
                 $test_name = 'the selected system file ' . basename($import_file) . ' is imported again';
                 $imp_msg = new user_message_cfg(user::system());
@@ -541,6 +550,9 @@ class a_selected_test extends all_unit_tests
             // phrases imported after it, so the pod reads the types again like after the db setup
             new db_cache(user::system())->del_types($sys_msg);
             $this->step('pod type cache cleared');
+            // the pod renders every page again e.g. the start view with the explanation of the imported config
+            new db_cache_page()->del_all($sys_msg);
+            $this->step('pod page cache cleared');
 
 
             /*
@@ -582,7 +594,12 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run($this);
             // the start page steps up to the results of the initial effort, after which the page stops; the table
             // is created with the debug level of the steps, so the log shows the seconds of each step and api call
-            $msk_tests->run_start_page_steps($this);
+            //$msk_tests->run_start_page_steps($this);
+            // the static start page with the welcome text of config.yaml
+            $msk_tests->run_pinned_views($this);
+            // the start view e.g. /http/view.php?m=1&dla=table_chart with the explanation of the global problems from
+            // the config of the database below its title
+            $msk_tests->run_start($this);
             //$cfg = $msk_tests->context($this);
             //$msk_tests->run_start($this);
             //$msk_tests->run_words($this, $cfg);
@@ -605,8 +622,9 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_pv_lifetime_balance_cases($this);
             // the portfolio split pages without and with javascript next to the hand made
             // portfolio_split_calculator_sample.html, their differences and the input cases standard, high and low
-            $msk_tests->run_portfolio_split_calculator($this);
+            //$msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
+            // the weights of the children after "Add child" (number format > high round)
             //$msk_tests->run_portfolio_split_calculator_cases($this);
             // the ABB share decision pages without and with javascript next to the hand made
             // share_buy_sell_abb_sample.html, their differences and the input cases standard, high and low
@@ -652,7 +670,8 @@ class a_selected_test extends all_unit_tests
             //new formula_list_read_tests()->run($this);
             //new expression_read_tests()->run($this);
             //new element_list_read_tests()->run($this);
-            // the previous row and the operands of the split walk read from the stored rows
+            // the previous row and the operands of the split walk read from the stored rows and the results that a
+            // value update job calculates again
             //new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
             //new view_read_tests()->run($this);
@@ -671,7 +690,7 @@ class a_selected_test extends all_unit_tests
             //new start_ui_read_tests()->run($this, $ui);
             //new export_read_tests()->run($this);
             // the data of a phrase for api/phraseData, checked against the hand made sample
-            new phrase_data_read_tests()->run($this);
+            //new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             //new api_tests()->run($this);
             //new graph_tests()->run($this);
@@ -720,7 +739,8 @@ class a_selected_test extends all_unit_tests
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
-            new use_case_ui_tests()->run($this);
+            //new use_case_ui_tests()->run($this);
+            // the box with an input per unit e.g. per exchange rate of the portfolio split page
             //new phrase_data_ui_tests()->run($this);
             //new language_ui_tests()->run($this);
             //new change_log_ui_tests()->run($this);
@@ -753,7 +773,7 @@ class a_selected_test extends all_unit_tests
             //new verb_url_tests()->run($this);
             //new word_write_url_tests()->run($this);
             // the workflow add_triple_wf4 returns to the start page, whose timeout line shows the result check
-            new triple_write_url_tests()->run($this);
+            //new triple_write_url_tests()->run($this);
             //new formula_write_url_tests()->run($this);
             //new source_write_url_tests()->run($this);
             //new view_write_url_tests()->run($this);
@@ -791,7 +811,7 @@ class a_selected_test extends all_unit_tests
             //new formula_trigger_tests()->run($this);
             // the db write tests in the order of all_unit_write_tests::run_db_write_tests
             //run_system_test($this);
-            // the global tests and lib_tests need an all_tests object with the test users
+            // the global tests need an all_tests object with the test users; lib_tests runs with any test_cleanup
             //$all = new all_tests();
             //$all->set_users();
             //run_user_test($all);
@@ -836,6 +856,8 @@ class a_selected_test extends all_unit_tests
             //new result_write_tests()->run_list($this);
             //new job_write_tests()->run($this);
             //new job_write_tests()->run_list($this);
+            // the value update job of a user value as the job runner executes it, with the user results
+            //new job_write_tests()->run_value_chain($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);
@@ -870,7 +892,7 @@ class a_selected_test extends all_unit_tests
 
             // no test row is left after the write tests, the files with not yet fixed ids and the
             // type list api message are refreshed and the html snapshots are checked like in test.php
-            $t_db->csv_leftover_check($sys_msg);
+            //$t_db->csv_leftover_check($sys_msg);
             //$t_db->update_files_with_not_yet_fixed_db_id($this, $sys_msg);
             //$t_db->type_list_check($this, $sys_msg);
             //new coding_rule_tests()->run_html_snapshots($this);

@@ -903,8 +903,11 @@ class library
                 . 'ALTER TABLE ' . $m[2] . "\n    " . trim($m[3]);
         }
         // the general '-- -- <header> -- <body>' block e.g. 'table structure ...',
-        // 'indexes for table ...' or 'constraints for table ...'
-        if (preg_match('/^-- -- (.+?) -- (.*)$/s', $st, $m)) {
+        // 'indexes for table ...' or 'constraints for table ...';
+        // a table without a statement leaves its header directly before the next one
+        // e.g. 'indexes for table results_standard' before 'indexes for table results',
+        // so each header gets its own block and the statement is not folded into a comment
+        while (preg_match('/^-- -- (.+?) -- (.*)$/s', $st, $m)) {
             $prefix .= "--\n-- " . trim($m[1]) . "\n--\n\n";
             $st = trim($m[2]);
         }
