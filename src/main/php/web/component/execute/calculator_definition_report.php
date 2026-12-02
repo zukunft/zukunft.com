@@ -104,6 +104,17 @@ class calculator_definition_report
      */
     function pdf(array $doc, DateTime $time, user_message $msg): string
     {
+        return $this->writer($doc, $time, $msg)->output();
+    }
+
+    /**
+     * @param array $doc the data of the page as the calculator editor exports it (the format of the phraseData api)
+     * @param DateTime $time when the pdf is created, which each page names
+     * @param user_message $msg to report a name that the data does not contain
+     * @return pdf_writer the report with all its pages, of which output() gives the pdf file and then plain_text() its text
+     */
+    function writer(array $doc, DateTime $time, user_message $msg): pdf_writer
+    {
         $name = $this->page_name($doc);
         $time_txt = $time->format(calculator_report::TIME_FORMAT);
         $title = $this->txt(msg_id::CALCULATOR_DEFINITION_FOOTER, [msg_id::VAR_NAME => $name]);
@@ -136,7 +147,7 @@ class calculator_definition_report
             $pdf->text($this->txt(msg_id::CALCULATOR_DEFINITION_NO_CALCULATOR, [msg_id::VAR_NAME => $name]));
         }
         $this->add_setup($pdf, $doc);
-        return $pdf->output();
+        return $pdf;
     }
 
     /**

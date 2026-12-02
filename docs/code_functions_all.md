@@ -6833,6 +6833,7 @@
             ator.php
 \-- calculator_definition_report
     \-- pdf - section for function pdf missing in /component/execute/calculator_definition_report.php
+    \-- writer - section for function writer missing in /component/execute/calculator_definition_report.php
     \-- page_name - section for function page_name missing in /component/execute/calculator_definition_report.php
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
@@ -8101,6 +8102,7 @@
     \-- space - section for function space not yet defined that it should be add in /html/pdf_writer.php
     \-- table - section for function table not yet defined that it should be add in /html/pdf_writer.php
     \-- output - section for function output not yet defined that it should be output in /html/pdf_writer.php
+    \-- plain_text - section for function plain_text not yet defined that it should be output in /html/pdf_writer.php
     \-- text_width - section for function text_width not yet defined that it should be internal in /html/pdf_writer.php
     \-- text_code - section for function text_code not yet defined that it should be internal in /html/pdf_writer.php
 \-- rest_call
@@ -10005,6 +10007,9 @@
         \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
                 he format of the phraseData api)
         \-- calculator_report - @param word|triple|null $dbo the phrase of the page
+    \-- writer
+        \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
+                he format of the phraseData api)
     \-- page_name
         \-- calculator_definition_report - @param array $doc the data of the page
     \-- page_cache
@@ -11747,6 +11752,9 @@
                  which is the font that a page uses
     \-- output
         \-- pdf_writer - @return string the complete pdf file with at least one page
+    \-- plain_text
+        \-- pdf_writer - the text of the pdf without its layout e.g. for a test resource of which git shows each changed
+                 line;
 \-- add
     \-- image
         \-- pdf_writer - add a jpeg image at the current position, of which a pdf can use the data as it is

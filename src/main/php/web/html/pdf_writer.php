@@ -88,6 +88,8 @@ class pdf_writer
     const int OBJECT_FIRST_FONT = 4;
     const string IMAGE_NAME = 'Im1';
     const string JPEG_START = "\xFF\xD8\xFF";
+    // between the texts of the same line in the plain text of a pdf e.g. the cells of a table row
+    const string TEXT_CELL_SEP = ' | ';
 
     // the size of the current page in points
     private int $width = self::PAGE_LONG;
@@ -97,6 +99,9 @@ class pdf_writer
     private array $sizes = [];
     // the content stream of the current page
     private string $content = '';
+    // the texts of the current page and of each finished page by the height of their line, for the plain text of the pdf
+    private array $lines = [];
+    private array $page_lines = [];
     private float $y;
     // the texts on the left and in the middle of the footer of each page and the function that gives the text
     // on the right of a page from its number and the number of all pages, null for pages without a footer
@@ -348,6 +353,25 @@ class pdf_writer
         return $this->file_of_objects($objects);
     }
 
+    /**
+     * the text of the pdf without its layout e.g. for a test resource of which git shows each changed line;
+     * complete only after output(), which adds the last page and the footers
+     *
+     * @return string per page its lines from the top with the texts of a line from the left separated by TEXT_CELL_SEP,
+     *                and an empty line after each page
+     */
+    function plain_text(): string
+    {
+        $text = '';
+        foreach ($this->page_lines as $lines) {
+            foreach ($lines as $line) {
+                $text .= implode(self::TEXT_CELL_SEP, $line) . "\n";
+            }
+            $text .= "\n";
+        }
+        return $text;
+    }
+
 
     /*
      * internal
@@ -363,10 +387,13 @@ class pdf_writer
             foreach ($this->pages as $pos => $stream) {
                 $right = ($this->footer_page)($pos + 1, $count);
                 $this->content = '';
+                $this->lines = $this->page_lines[$pos];
                 $this->add_footer($right, $this->sizes[$pos][0]);
                 $this->pages[$pos] = $stream . $this->content;
+                $this->page_lines[$pos] = $this->lines;
             }
             $this->content = '';
+            $this->lines = [];
         }
     }
 
@@ -513,7 +540,9 @@ class pdf_writer
     {
         $this->pages[] = $this->content;
         $this->sizes[] = [$this->width, $this->height];
+        $this->page_lines[] = $this->lines;
         $this->content = '';
+        $this->lines = [];
         $this->y = $this->height - self::MARGIN;
     }
 
@@ -545,6 +574,8 @@ class pdf_writer
      */
     private function draw_text(string $text, float $x, float $y, float $size, bool $bold): void
     {
+        // the texts of the same height are one line e.g. the cells of a table row, in the order in which they are drawn
+        $this->lines[$this->num($y)][] = $text;
         $this->content .= 'BT ' . $this->num($x) . ' ' . $this->num($y) . ' Td';
         foreach ($this->runs($text, $bold) as [$font, $codes]) {
             $fnt = $this->fonts[$font];

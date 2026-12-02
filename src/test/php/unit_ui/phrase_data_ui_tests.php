@@ -456,6 +456,26 @@ class phrase_data_ui_tests
         // negative: a pdf without a footer has no footer line
         $test_name = '... but a pdf without a footer has none';
         $t->assert_text_not_contains($test_name, new pdf_writer($msg, true)->output(), self::PDF_FOOTER_POS);
+        // the plain text of a pdf e.g. for a test resource of which git shows each changed line
+        $test_name = 'the plain text of a pdf has the cells of a table row in one line';
+        $pdf = new pdf_writer($msg, true);
+        $pdf->table([self::PDF_HEAD, self::PDF_HEAD], [['1', '2']], [false, true]);
+        $pdf->output();
+        $head_line = self::PDF_HEAD . pdf_writer::TEXT_CELL_SEP . self::PDF_HEAD;
+        $row_line = '1' . pdf_writer::TEXT_CELL_SEP . '2';
+        $t->assert($test_name, $pdf->plain_text(), $head_line . "\n" . $row_line . "\n\n");
+        $test_name = '... and each page its footer and an empty line';
+        $pdf = new pdf_writer($msg, true);
+        $pdf->set_footer(self::PDF_FOOTER_LEFT, self::PDF_FOOTER_TEXT,
+            fn(int $page, int $count): string => self::PDF_FOOTER_PAGE . $page);
+        $pdf->text(self::PDF_HEAD);
+        $pdf->page_break();
+        $pdf->text(self::PDF_HEAD);
+        $pdf->output();
+        $footer_line = self::PDF_FOOTER_LEFT . pdf_writer::TEXT_CELL_SEP . self::PDF_FOOTER_TEXT . pdf_writer::TEXT_CELL_SEP;
+        $first_page = self::PDF_HEAD . "\n" . $footer_line . self::PDF_FOOTER_PAGE . "1\n\n";
+        $second_page = self::PDF_HEAD . "\n" . $footer_line . self::PDF_FOOTER_PAGE . "2\n\n";
+        $t->assert($test_name, $pdf->plain_text(), $first_page . $second_page);
         $test_name = 'a footer text in the middle that does not fit the line is shortened';
         $pdf = new pdf_writer($msg, true);
         $pdf->set_footer(self::PDF_FOOTER_LEFT, str_repeat(self::PDF_FOOTER_TEXT . ' ', self::PDF_FOOTER_LONG_REPEAT),

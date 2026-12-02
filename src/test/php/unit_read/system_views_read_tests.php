@@ -1587,10 +1587,14 @@ class system_views_read_tests
         $trp = new triple_ui();
         $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
         $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
-        $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR . test_files::PDF;
+        $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR;
         $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
-        $pdf = new calculator_definition_report()->pdf($json, new DateTime(self::NPP_PDF_TIME), $msg);
-        $t->assert_file($test_name, $pdf, $file, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
+        $writer = new calculator_definition_report()->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
+        $pdf = $writer->output();
+        $t->assert_file($test_name, $pdf, $file . test_files::PDF, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
+        // the text of the pdf as a file of its own, of which git shows each changed line
+        $test_name = '... and its text';
+        $t->assert_file($test_name, $writer->plain_text(), $file . test_files::TXT);
         $test_name = '... and reports no problem';
         $t->assert($test_name, $msg->text(), '');
     }

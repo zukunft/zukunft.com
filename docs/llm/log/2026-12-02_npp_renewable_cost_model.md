@@ -73,6 +73,18 @@ Found before the first edit:
 |---|---|---|---|
 | `src/test/php/unit_read/system_views_read_tests.php` (`NPP_BREAK_EVEN_TEXT`, `run_npp_sensitivity`) | the check of "The break-even construction cost is 5'674 CHF/kW." in the verdict before and after the cells | `NPP_VERDICT_TEXT` "The average electricity cost rises by 0.43 Rp/kWh" in the verdict before and after the cells | the first test run (2026-12-02, started 08:53) failed both checks: the break-even sentence is only part of the text of the undecided verdict, and the new default verdict is no, whose text fills the average cost change instead |
 | `src/test/php/utils/test_base.php` (`assert_typed`, new `binary_compare_text`) and the call in `system_views_read_tests::run_npp_ch_vote_pdf` | a pdf compared by `assert_file` without a file type, so a mismatch runs the char diff of `library::str_diff` | the pdf passed with `test_files::PDF` and compared as a whole: the same bytes or the sizes and the first differing byte with a short excerpt of both | the same test run hung for more than an hour in the diff of the editor pdf: per char of the expected pdf that the new one lacks, the diff searches the rest of the about 950 KB (in the scratchpad 14 s for one changed cell, 321 s for 100 removed pieces), and the new fields change thousands of chars on all pages; the details of a changed pdf are shown by `git diff` as text |
+| `src/main/resources/messages/use_cases/npp_ch_vote.json` (the `description` of the file) | "... which the BAK study does not count, so its default average cost difference is +0.19 Rp per kWh, still undecided." | the page also calculates the renewable cost from the PSI 2019 cost of small and large rooftop PV and onshore wind with the real BFE WACC and the BFE mix (65.0 instead of the 80 CHF per MWh of the BAK chain), so its default average cost difference is +0.43 Rp per kWh: no | nit 1 of the review after the run: the description of the file still named the default of the input of 80 CHF/MWh; it is not shown on a page or in the pdf, so no snapshot changes |
+| `index.html`, `company_sheet`, `portfolio_split` (the links to the pinned views written by the test run) | the triple ids -4660 (portfolio split) and -5389 (company sheet) | -4747 and -5476 | the 87 triples more of this change (the 94 new ones minus the 7 of the deleted field) moved the ids of all triples of a later import; the second table named the `list.csv` files, the fixtures and the snapshots with a dropdown, but not the pinned links; the links of the PV and the NPP page (-3811, -4067) are before the change and stay |
+
+The re-pin that the second table asked for was not needed again: no pinned const of the test code lies in the moved
+ranges of the triples and of the words (the four new formula words), so the run changed only the generated files
+(commit cdd90efa9).
+
+Lessons (continued):
+3. a moved triple id also shows in the links to the pinned views of `config.yaml` that the test run writes to the root
+   files; the next log with new triples names them in the second table
+4. like in `docs/llm/log/2026-12-01_npp_wacc_options.md`: before asking for a re-pin, check whether a const pins an id
+   of the moved range
 
 Lessons:
 1. a check of a text that a verdict shows must be checked against the verdict state of the new defaults: when a change flips the verdict, the texts of the old state disappear from the page
