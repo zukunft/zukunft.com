@@ -151,7 +151,7 @@ class use_case_ui_tests
     const string CLICK_MORE = 'more';
     const string CLICK_MORE_OPEN = 'moreOpen';
     const string SHOWN_ARGUMENT = 'Argument: Winter supply gap';
-    const string SHOWN_VERDICT = 'Verdict state: Undecided on cost - decide on the other arguments';
+    const string SHOWN_VERDICT = 'Verdict state: No - under your assumptions a new plant raises the cost';
     const string SHOWN_PAGE = 'Page: New nuclear power plants in Switzerland: the vote of 28 February 2027';
 
     /**

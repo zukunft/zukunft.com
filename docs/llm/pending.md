@@ -1,45 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## NPP vote: the feedback of an energy expert (2026-12-01)
-
-The feedback on `npp_ch_vote.json`, three points:
-1. the WACC of the renewable alternative: take a value that fits the mix of the calculation, by the calculatory
-   interest rate of the BFE (https://www.bfe.admin.ch/de/wacc-kalkulatorischer-zinssatz)
-2. the WACC of the new plant: offer the two options 9 % (without state guarantees) and 5 % (with state guarantees)
-3. the cost of the renewables: the PV range spans everything from ground-mounted to the smallest roof, but the larger
-   plants deliver (and will deliver) a bigger share of the production and the small ones get less important, so lower
-   the maximum cost a bit or at least the default
-
-What the page has now (checked 2026-12-01):
-- the renewable alternative is one number, `renewable levelised cost` 80 CHF/MWh (BAK), slider 30-200, tag
-  "measured 60-130"; `alternative cost` = it + `system cost` 20; the renewable side has no WACC, because the 80
-  already contains the cost of capital that BAK assumed, so a WACC of the renewables needs their cost to be calculated
-- the WACC of the plant is one number field of 5 % (real), slider 1-12 %, tag "measured 5-9 %", and the sensitivity
-  columns are 3, 5 and 9 % (point 2, done below); all four presets set 5 %
-- the json has the BAK levelised cost 2050 per size (large rooftop PV 50-120, small rooftop PV 60-130, wind 60-100
-  CHF/MWh) and the ETH production 2050 without new plants (PV 36-43 TWh, wind 0.3-8.6 TWh)
-- the BFE values for 2026 are **nominal** (UVEK decision of 2 March 2026, investment contributions): general PV
-  3.75 %, large PV (Art. 71a EnG) 4.28 %, wind 4.45 %, hydro and biomass 4.28 %, geothermal 4.63 %
-
-Open decisions of the developer:
-1. real or nominal: the page calculates with a real WACC, the BFE values are nominal; suggested: keep real and convert
-   with an inflation assumption of its own (e.g. 1 % gives about 2.7 % real for general PV)
-2. the weights of the mix: the share of large PV in the production of 2050 needs a source (e.g. the statistics of the
-   installed PV by size class); without it only the default and the maximum can be lowered by judgement
-
-Point 2 is done: the plant WACC 5 % or 9 % (real, with the feedback as the source `energy expert feedback 2026`, a
-decision of the developer of 2026-12-01), `docs/llm/log/2026-12-01_npp_wacc_options.md`.
-
-Suggested tasks in this order, each with its own log file and the sample `npp_ch_vote_sample.html` changed the same way:
-1. (size S) the default and the range of the renewable cost: the default as the production weighted mean of the BAK
-   ranges by decision 2, the tag and the slider maximum lowered, and the hint names the weighting; a lower cost of the
-   renewables moves the verdict and the break-even, so `NPP_BREAK_EVEN_TEXT` and the case reports change
-2. (size M to L, only if the sources exist) the renewable cost calculated with the BFE WACC: per technology the
-   investment cost, the full-load hours, the lifetime and the operating cost as assumptions, the renewable WACC as the
-   production weighted BFE mix in real terms, and the formulas of the annuity, the levelised cost per technology and
-   the weighted mix; BAK gives only levelised costs, so the investment costs need another source; new formulas and
-   seed objects likely need a re-pin; this answers point 1 completely, task 1 only partly
-
 ## review findings of 2026-11-28
 
 The review of the uncommitted changes of #247 (no re-pin, no import file changes):

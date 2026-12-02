@@ -39,3 +39,17 @@ Found before the first edit:
 
 | file | old | new | reason |
 |---|---|---|---|
+| the 20 forms with a source dropdown (`workflow_write/*`, `views_by_object/word_add.html`) and the use cases ABB `share_buy_sell_abb_js/no_js.html`, `portfolio_split_calculator_js/no_js.html`, `table_editor.html` and `table_editor_global_warming_solution.html` | the source ids 498-531 | the same sources with the ids 499-532 | the new source got the id 498, so every source of a later import moved by one; the second table named only `list.csv` and the pinned consts |
+| `src/test/resources/unit/value/list.csv` | 2570 value rows with the old source id | the same rows with the source id plus one | the same shift of the source ids |
+| the sensitivity table of `npp_ch_vote.html` and of the pdf (cell 5'000 CHF/kW, column WACC 9 %); the pdf | 111 (+0.13) neutral; 70 pages | 122 (+0.31) red (`neg`); 71 pages | the higher WACC moves the first cell of the column out of the neutral band, and the longer hint and the 16th source need one page more |
+
+The re-pin that the second table asked for was not needed: no pinned source const lies in the moved range 498-532,
+so the run changed only the generated files.
+
+Lessons learned:
+1. a new source object moves the source ids of all later imports, and that shows in every page with a source dropdown
+   or a source list, not only in `list.csv`; the next log with a new source names these snapshots in the second table
+2. before asking for a re-pin, check whether a const pins an id of the moved range; if none does, the normal run is
+   enough
+3. a change of a sensitivity level can move a cell over the border of the neutral band; the second table names the
+   cells whose colour changes

@@ -116,10 +116,10 @@ class system_views_read_tests
     // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost without the reserve and the change
     // of the average electricity cost in Rp/kWh incl. the reserve, of the construction cost and the cost of capital of
     // the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
-    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.19)';
-    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.58)';
-    // the break-even construction cost of the inputs in the text of the verdict of the Swiss NPP vote
-    const string NPP_BREAK_EVEN_TEXT = "The break-even construction cost is 7'435 CHF/kW.";
+    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.43)';
+    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.34)';
+    // the change of the average electricity cost of the inputs in the text of the verdict no of the Swiss NPP vote
+    const string NPP_VERDICT_TEXT = 'The average electricity cost rises by 0.43 Rp/kWh';
     // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
     const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
@@ -1560,10 +1560,10 @@ class system_views_read_tests
         $test_name = '... and a cell of other numbers by calculating the page again';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_OTHER_CELL);
         // the verdict names a result that the cells calculate again, so it must have its number before and after them
-        $test_name = 'the verdict of the page names the break-even construction cost';
-        $t->assert_text_contains($test_name, $plain_before, self::NPP_BREAK_EVEN_TEXT);
+        $test_name = 'the verdict of the page names the change of the average electricity cost';
+        $t->assert_text_contains($test_name, $plain_before, self::NPP_VERDICT_TEXT);
         $test_name = '... also after the cells have been calculated';
-        $t->assert_text_contains($test_name, $filled, self::NPP_BREAK_EVEN_TEXT);
+        $t->assert_text_contains($test_name, $filled, self::NPP_VERDICT_TEXT);
         // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
         $test_name = 'the page of the phrase data walk reports no problem';
         $t->assert($test_name, $msg->text(), '');
@@ -1590,7 +1590,7 @@ class system_views_read_tests
         $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR . test_files::PDF;
         $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
         $pdf = new calculator_definition_report()->pdf($json, new DateTime(self::NPP_PDF_TIME), $msg);
-        $t->assert_file($test_name, $pdf, $file, '', '', $t::TIMEOUT_LIMIT_IMPORT);
+        $t->assert_file($test_name, $pdf, $file, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... and reports no problem';
         $t->assert($test_name, $msg->text(), '');
     }

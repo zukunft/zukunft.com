@@ -749,20 +749,6 @@
                                 </span>
                     </div>
                     <div class="field">
-                        <label for="n-alt">
-                            Cost of the renewable alternative
-                            <span class="tag m">measured 60-130</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-alt" min="30" max="200" step="5">
-                            <input type="number" id="n-alt" value="80" min="30" max="200" step="5">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Levelised cost 2050 of the PV and wind that would replace the nuclear kilowatt-hours: rooftop PV 50-130, wind 60-100 CHF/MWh [2]; Fraunhofer: PV 41-50, wind 43-92 EUR/MWh in Germany [4]
-                                </span>
-                    </div>
-                    <div class="field">
                         <label for="n-sys">
                             System cost of intermittent supply
                             <span class="tag a">assumed 0.4</span>
@@ -802,6 +788,188 @@
                         </div>
                         <span class="hint">
                                     Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 - 1'400 MW for 2035 even with all existing plants [9]; the reserve plants cost about 215 CHF/kW per year, so the 700 MW span of 2035 over the 12.1 TWh of one EPR is 12.4 CHF/MWh [10]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-rwacc">
+                            Cost of capital of the renewables (WACC, real)
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-rwacc" min="1" max="8" step="0.1">
+                            <input type="number" id="n-rwacc" value="2.8" min="1" max="8" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    BFE 2026 nominal: PV 3.75 %, wind 4.45 %; with an inflation of 1 % 2.72 % and 3.42 % real, so 2.8 % for the mix of 90 % PV and 10 % wind [17]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-socc">
+                            Construction cost of small rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-socc" min="500" max="2000" step="10">
+                            <input type="number" id="n-socc" value="940" min="500" max="2000" step="10">
+                            <span class="unit">CHF/kW</span>
+                        </div>
+                        <span class="hint">
+                                    PSI for 2050: 774-1'107 CHF/kW for a roof of 30 kW, 1'034-1'475 for 10 kW [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-locc">
+                            Construction cost of large rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-locc" min="300" max="1500" step="10">
+                            <input type="number" id="n-locc" value="674" min="300" max="1500" step="10">
+                            <span class="unit">CHF/kW</span>
+                        </div>
+                        <span class="hint">
+                                    PSI for 2050: 534-814 CHF/kW for 100 kW, 455-693 for 1'000 kW [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wocc">
+                            Construction cost of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wocc" min="1000" max="3000" step="10">
+                            <input type="number" id="n-wocc" value="1730" min="1000" max="3000" step="10">
+                            <span class="unit">CHF/kW</span>
+                        </div>
+                        <span class="hint">
+                                    Swiss wind parks from 2030: 1'730 CHF/kW, without the planning and permission cost of 4.6-5.6 million CHF per park [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sopex">
+                            Operating cost of small rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sopex" min="0" max="60" step="1">
+                            <input type="number" id="n-sopex" value="30" min="0" max="60" step="1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    3 Rp/kWh up to 100 kW, including the replacement of the inverter [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-lopex">
+                            Operating cost of large rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-lopex" min="0" max="60" step="1">
+                            <input type="number" id="n-lopex" value="20" min="0" max="60" step="1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    2 Rp/kWh above 100 kW, including the replacement of the inverter [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wopex">
+                            Operating cost of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wopex" min="0" max="80" step="1">
+                            <input type="number" id="n-wopex" value="40" min="0" max="80" step="1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    4 Rp/kWh for the Swiss wind parks from 2030 [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-pvcf">
+                            Capacity factor of PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-pvcf" min="8" max="16" step="0.1">
+                            <input type="number" id="n-pvcf" value="11.6" min="8" max="16" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    Swiss average yield 1'013 kWh/kW a year, 850-1'500 by site [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wcf">
+                            Capacity factor of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wcf" min="12" max="35" step="1">
+                            <input type="number" id="n-wcf" value="21" min="12" max="35" step="1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    Swiss turbines 21 %, Germany 22 % [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-pvlife">
+                            Lifetime of PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-pvlife" min="20" max="40" step="1">
+                            <input type="number" id="n-pvlife" value="35" min="20" max="40" step="1">
+                            <span class="unit">a</span>
+                        </div>
+                        <span class="hint">
+                                    PSI: the modules last 30 years today and 35 years from 2035 [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wlife">
+                            Lifetime of onshore wind
+                            <span class="tag a">assumed 0.5</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wlife" min="15" max="30" step="1">
+                            <input type="number" id="n-wlife" value="20" min="15" max="30" step="1">
+                            <span class="unit">a</span>
+                        </div>
+                        <span class="hint">
+                                    Wind turbines usually run 20 to 25 years; the PSI study gives no lifetime for wind
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-lshare">
+                            Share of large rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-lshare" min="0" max="100" step="5">
+                            <input type="number" id="n-lshare" value="50" min="0" max="100" step="5">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    Half of the PV power installed in 2025 is in plants above 100 kW: 672.6 of 1'332.9 MW [19]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wshare">
+                            Share of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wshare" min="0" max="50" step="1">
+                            <input type="number" id="n-wshare" value="10" min="0" max="50" step="1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    ETH 2050 without new plants: PV 36-43 TWh, wind 0.3-8.6 TWh, so about 10 % wind [1]
                                 </span>
                     </div>
                 </details>
@@ -1235,6 +1403,21 @@
                                 <li>
                                     energy expert feedback 2026
                                 </li>
+                                <li>
+                                    <a href="https://www.bfe.admin.ch/de/wacc-kalkulatorischer-zinssatz">
+                                        BFE WACC 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.psi.ch/sites/default/files/2019-10/CH%202050%20Update.pdf">
+                                        PSI electricity generation costs 2019
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://pubdb.bfe.admin.ch/de/publication/download/12679">
+                                        BFE solar statistics 2025
+                                    </a>
+                                </li>
                             </ol>
                         </div>
                     </div>
@@ -1267,12 +1450,6 @@
                                 "quality": "measured",
                                 "source": 5
                             },
-                            "alt": {
-                                "unit": "CHF/MWh",
-                                "default": 80,
-                                "quality": "measured",
-                                "source": 5
-                            },
                             "sys": {
                                 "unit": "CHF/MWh",
                                 "default": 20,
@@ -1290,6 +1467,84 @@
                                 "default": 12.4,
                                 "quality": "assumed",
                                 "confidence": 0.3
+                            },
+                            "rwacc": {
+                                "unit": "%",
+                                "default": 2.8,
+                                "quality": "measured",
+                                "source": 17
+                            },
+                            "socc": {
+                                "unit": "CHF/kW",
+                                "default": 940,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "locc": {
+                                "unit": "CHF/kW",
+                                "default": 674,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wocc": {
+                                "unit": "CHF/kW",
+                                "default": 1730,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "sopex": {
+                                "unit": "CHF/MWh",
+                                "default": 30,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "lopex": {
+                                "unit": "CHF/MWh",
+                                "default": 20,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wopex": {
+                                "unit": "CHF/MWh",
+                                "default": 40,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "pvcf": {
+                                "unit": "%",
+                                "default": 11.6,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wcf": {
+                                "unit": "%",
+                                "default": 21,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "pvlife": {
+                                "unit": "a",
+                                "default": 35,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wlife": {
+                                "unit": "a",
+                                "default": 20,
+                                "quality": "assumed",
+                                "confidence": 0.5
+                            },
+                            "lshare": {
+                                "unit": "%",
+                                "default": 50,
+                                "quality": "measured",
+                                "source": 19
+                            },
+                            "wshare": {
+                                "unit": "%",
+                                "default": 10,
+                                "quality": "measured",
+                                "source": 1
                             },
                             "cf": {
                                 "unit": "percent",
@@ -1458,6 +1713,14 @@
                             return result;
                         }
 
+                        function renewable_cost_per_mwh(occ, rate, life, cf, opex) {
+                            // CHF per MWh of a PV or wind plant: the annual capital per kW over the kWh per kW plus the operating cost
+                            var annual_capital_per_kw = occ * annuity_factor(rate, life);
+                            var annual_kwh_per_kw = cf * 8760;
+                            var result = annual_capital_per_kw / annual_kwh_per_kw * 1000 + opex;
+                            return result;
+                        }
+
                         function calculate(inp) {
                             var r = {};
                             var rate = inp.wacc / 100;
@@ -1473,7 +1736,16 @@
                             // the reserve is not paid to the plant, so the subsidy need keeps the levelised cost
                             r.npp_cost = r.lcoe + inp.res;
                             r.subsidy = r.production * Math.max(0, r.lcoe - inp.mkt);
-                            r.alt_cost = inp.alt + inp.sys;
+                            var ren_rate = inp.rwacc / 100;
+                            var pv_cf = inp.pvcf / 100;
+                            var large_share = inp.lshare / 100;
+                            var wind_share = inp.wshare / 100;
+                            r.small_pv = renewable_cost_per_mwh(inp.socc, ren_rate, inp.pvlife, pv_cf, inp.sopex);
+                            r.large_pv = renewable_cost_per_mwh(inp.locc, ren_rate, inp.pvlife, pv_cf, inp.lopex);
+                            r.wind = renewable_cost_per_mwh(inp.wocc, ren_rate, inp.wlife, inp.wcf / 100, inp.wopex);
+                            var pv_mix = (1 - large_share) * r.small_pv + large_share * r.large_pv;
+                            r.renewable = (1 - wind_share) * pv_mix + wind_share * r.wind;
+                            r.alt_cost = r.renewable + inp.sys;
                             r.shifted = r.production * winter_shift;
                             r.trade = r.shifted * inp.pimp - r.shifted * inp.pexp;
                             r.security = r.shifted * inp.sec;
