@@ -1638,6 +1638,7 @@ class system_views_read_tests
             $this->assert_value_instances($t, $brw, $page_html, $page);
             $this->assert_instance_results($t, $brw, $page_html, $page);
             $this->assert_holding_input($t, $brw, $page);
+            $this->assert_holdings_import($t, $brw, $page);
             unlink($sample);
             unlink($page);
         }
@@ -2012,6 +2013,48 @@ class system_views_read_tests
         $test_name = '... but the stored price changes nothing';
         $same_items = $hpd->page_items($this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE_SAME)[self::CASE_PAGE]);
         $t->assert($test_name, $this->differing_items($unchanged_items, $same_items), []);
+    }
+
+    /**
+     * "Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings, so
+     * the walk is calculated again without a save (calculator_json.js importFile); the case sends the file like the
+     * file dialog of the button and the positions of only the file or only the page are named below the inputs
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_holdings_import(test_cleanup $t, headless_browser $brw, string $page): void
+    {
+        global $mtr;
+
+        $new_text = $mtr->txt(msg_id::CALCULATOR_IMPORT_NEW);
+        $missing_text = $mtr->txt(msg_id::CALCULATOR_IMPORT_MISSING);
+        foreach ([test_files::PORTFOLIO_CASE_IMPORT_BANK_CSV, test_files::PORTFOLIO_CASE_IMPORT_BANK_JSON] as $case) {
+            $res = $this->pv_case($brw, $page, $case);
+            $html = (string)($res[self::CASE_PAGE] ?? '');
+            $test_name = '"Import" of the case ' . $case . ' is a button of the inputs';
+            $t->assert($test_name, $res[self::CASE_MISSING] ?? null, [], $t::TIMEOUT_LIMIT_LONG);
+            // e.g. LISP with 12 instead of 10 shares and a bond price of 101 % instead of 100.5 %
+            $test_name = '... which sets the quantity and the price of a holding of the file';
+            $t->assert($test_name, [
+                preg_match('/value="12" step="any" aria-label="LISP Quantity"/', $html),
+                preg_match('/value="120000(\.0+)?" step="any" aria-label="LISP Price"/', $html),
+                preg_match('/value="101" step="any" aria-label="ConfedBond30 Price"/', $html)], [1, 1, 1]);
+            $test_name = '... and names the position that the page has not';
+            $t->assert_text_contains($test_name, $html, $new_text . ' NEWX');
+            $test_name = '... and the holdings that the file has not e.g. LISN';
+            $t->assert($test_name, preg_match('/' . preg_quote($missing_text, '/') . ' [^<]*\bLISN\b/', $html), 1);
+            // negative: a holding of the file is not named as missing
+            $test_name = '... but not LISP, which the file has';
+            $t->assert($test_name, preg_match('/' . preg_quote($missing_text, '/') . ' [^<]*\bLISP\b/', $html), 0);
+            $test_name = '... without a save and without a request';
+            $t->assert($test_name, [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null], [[], []]);
+            // negative: the import of the rates is task 5 of pending.md, so "Import FX" reads no file yet
+            $test_name = '... but "Import FX" reads no file yet';
+            $t->assert($test_name, substr_count($html, 'data-import="'), 1);
+        }
     }
 
     /**

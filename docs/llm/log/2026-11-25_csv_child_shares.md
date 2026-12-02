@@ -3861,3 +3861,65 @@ diff: 13280//+, $start_cfg//, …' if needed and if yes add the findings to docs
 | `docs/code_object_name_exceptions.md` | `config_numbers: $db_cfg` | — | the deviation is gone; written by the next run |
 
 ### Unexpected changes
+
+## 67. the import of the holdings of a bank report on the portfolio split page
+
+### Request
+
+"see /docs/llm/coding.md and do the next issue in pending.md within '## Calculator editor ### portfolio split page
+compared with its sample' and remove the issues already done from pending.md": the "Import" of task 3. Decisions of
+the developer (2026-12-02):
+- the file is one of the bank report formats: the csv of the bank (e.g.
+  `src/test/resources/import/portfolio_csv/bank_positions_portfolio_split.csv`) or a zukunft.com json (e.g.
+  `bank_positions_portfolio_split.json`, which `convert_portfolio_csv` makes of it)
+- like "Import FX": the script changes the page only, nothing is written until "Save"; without javascript the button
+  has no function
+- a position of the file that the page does not have gets a row, a holding that the file does not have is removed
+- the full test.php has passed `assert_tables_download`, so the note "can be deleted after next full test.php" and the
+  sentence on "Download" are removed from `pending.md`
+
+### Findings
+
+- the holdings are the rows of the detail table "Holdings from the bank report" with the number fields of the
+  columns "Quantity", "Price" and "Round lot" (`calculator editable`, `calculator_json.js inputCell`); a changed field
+  calculates the walk again (`applyInput`, `redrawResults`)
+- the bank csv names the columns like the page ("Quantity", "Price") and the position by the ticker ("Instrument"),
+  which is the name of the row phrase e.g. `LISP`; a bond price is in percent like the field of the page shows it; the
+  csv has no round lot
+- the zukunft.com json has a value per number with the stored number e.g. `["LISP", "shares", "original"]` with 10 and
+  `["ConfedBond30", "bond price", "percent"]` with 1.005, so a value is found by the row phrase and the phrase of the
+  column or one of its kinds, as the page finds the cell (`detailCell`)
+- a new row needs a new holding in the model of the page: a word, its is a and is part of triples, its place in the
+  walk (`is follower of`, ranked by the lot value) and the results of its row, and the save needs a var for a new word
+  and triple, which task 5 needs for a new currency too; so this step changes the numbers of the holdings that the page
+  has and names the positions that differ, and the add and the remove of a row and their save are the next steps of
+  task 3 in `pending.md`
+- reading a file is asynchronous, but `use_case_cases.js` runs a case on load and then writes its result, so the page
+  applies a file by an event with the name and the text of the file; the button reads the file and sends the event,
+  and a case sends the same event with the text of the case
+- "Import FX" is a file import button of the list with the rates (a list with a unit box), which is task 5, so only
+  the import of a list without a unit box reads a file
+- the texts of the page come from the server (`system_page::CALC_PAGE_TEXT_IDS`), so the two new texts of the
+  positions that differ are messages with an english and a german translation
+- a scratch check of the csv part with copies of `csvCells` and the head search: the bank csv has the separator ",",
+  the positions in the column "Instrument" and e.g. `ConfedBond30` with the price 100.5; the csv of "Download" is
+  found too (";", the table "Holdings from the bank report"), but it has the stored ratio 1.005 of a bond price, which
+  the import reads as 1.005 %, so a "Download" file is no bank report yet (open point in `pending.md`)
+- `calculator_editor.js` has a global `importFile`, so the function of the case script is `importCaseFile`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `calculator_json.js`, `use_case_cases.js`, `portfolio_split_calculator_cases.js` | "Import" without a function | the button reads a bank csv or a zukunft.com json, changes the numbers of the holdings and names the positions that differ; a case can import a text | the import of task 3 |
+| `messages.php`, `system_page.php`, `en.yaml`, `de.yaml`, `docs/json_structure.md` | — | the texts of the positions that are only in the file or only on the page | the report of the import |
+| `system_views_read_tests.php`, `files.php`, `docs/llm/pending.md` | — | `assert_holdings_import` with a csv and a json case; the done notes removed and the next steps of the import | a test and the plan |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/web/html/use_cases/*_js.html` and the other pages with the settings of the calculator script | — | the two texts in the settings | `CALC_PAGE_TEXT_IDS` |
+| the case reports `portfolio_split_calculator_diff*.md` | — | — | the import attribute is set by the script and the compare reads no attribute of a button |
+
+### Unexpected changes

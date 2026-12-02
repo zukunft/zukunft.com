@@ -180,6 +180,10 @@ class files
     // again, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_HOLDING_PRICE = 'holding_price';
     CONST string PORTFOLIO_CASE_HOLDING_PRICE_SAME = 'holding_price_same';
+    // a bank report as csv and as zukunft.com json that "Import" reads into the number fields of the holdings table,
+    // only for the generated page, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_IMPORT_BANK_CSV = 'import_bank_csv';
+    CONST string PORTFOLIO_CASE_IMPORT_BANK_JSON = 'import_bank_json';
     CONST array PORTFOLIO_CASES = [self::PORTFOLIO_CASE_STANDARD, self::PORTFOLIO_CASE_HIGH, self::PORTFOLIO_CASE_LOW,
         self::PORTFOLIO_CASE_OVER, self::PORTFOLIO_CASE_DIFFER, self::PORTFOLIO_CASE_ADD_CHILD,
         self::PORTFOLIO_CASE_REMOVE_CHILD];

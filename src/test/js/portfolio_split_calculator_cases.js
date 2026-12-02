@@ -103,5 +103,38 @@ const CASES = {
     /* the stored price of the first holding typed again, which changes nothing */
     holding_price_same: {
         "LISP Price": "117000"
+    },
+    /* a csv of the bank with a new quantity and price of LISP, a new bond price in percent and a position that the page
+       has not; only for the generated page (system_views_read_tests::assert_holdings_import), without a report */
+    import_bank_csv: {
+        "import": {
+            "Import": {
+                "name": "bank_positions.csv",
+                "text": "Portfolio,example portfolio split,Date,24.11.26\n"
+                    + "List of Positions,,,,,,\n"
+                    + ",,,,,,\n"
+                    + "Asset Class,Instrument Name,Instrument,Quantity,Region,Currency,Price\n"
+                    + "Equities and similar positions, Lindt & Sprüngli AG (PS),LISP,12,,CHF,120000\n"
+                    + "Equities and similar positions, New Holding AG,NEWX,5,,CHF,100\n"
+                    + "Bonds and similar positions, Swiss Confederation 1.25% 2030,ConfedBond30,1500000,,CHF,101\n"
+            }
+        }
+    },
+    /* the same as zukunft.com json, as convert_portfolio_csv writes it, with the stored numbers e.g. the bond price as
+       a ratio */
+    import_bank_json: {
+        "import": {
+            "Import": {
+                "name": "bank_positions.json",
+                "text": JSON.stringify({
+                    values: [
+                        {words: ["LISP", "shares", "original"], number: "12"},
+                        {words: ["LISP", "stock price", "CHF"], number: "120000"},
+                        {words: ["NEWX", "shares", "original"], number: "5"},
+                        {words: ["ConfedBond30", "bond price", "percent"], number: "1.01"}
+                    ]
+                })
+            }
+        }
     }
 };

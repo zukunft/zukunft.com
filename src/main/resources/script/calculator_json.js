@@ -137,6 +137,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const REMOVE_ATTR = 'data-remove';
     // the attribute of the download button of a list with the name of the list (downloadNumbers)
     const DOWNLOAD_ATTR = 'data-download';
+    // the attribute of the import button of a list without a unit box with the name of the list, the event with the
+    // name and the text of the file that the page imports, the same as use_case_cases.js IMPORT_EVENT, the files that
+    // the import reads (a bank report as csv or as zukunft.com json) and the separators of the cells of a csv, of which
+    // the one that splits the line into the most cells is used (importFile)
+    const IMPORT_ATTR = 'data-import';
+    const IMPORT_EVENT = 'calculator-import';
+    const IMPORT_ACCEPT = '.csv,.json';
+    const IMPORT_CSV_SEPARATORS = [',', ';'];
     // a share times this is its percent e.g. 23 for 0.23, to round a share to the decimals of a percent
     const PERCENT = 100;
     // the decimals of a percent of a split of shares for settings without them, the same as shared_config DEFAULT_HIGH_ROUND
@@ -151,6 +159,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         added_not_saved: 'calculator_added_not_saved', added_no_number: 'calculator_added_no_number',
         removed_not_saved: 'calculator_removed_not_saved',
         unsaved_lost: 'calculator_unsaved_lost',
+        import_new: 'calculator_import_new', import_missing: 'calculator_import_missing',
         diagram_final: 'calculator_diagram_final',
         case_name: 'calculator_case_name', case_failed: 'calculator_case_failed',
         check_value: 'calculator_check_value', check_expected: 'calculator_check_expected',
@@ -245,6 +254,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     let repeatedNames = null;
     // the sensitivity table calculates the page once per cell, so only while the user has it open
     let sensitivityOpen = false;
+    // the positions of the last import that are only in the file or only on the page, each as the message id of its
+    // text and the names, which the warnings show until the next import (importFile)
+    let importNotes = [];
     // the values and results that the results of the page use (see operandValues)
     let pageOperands = new Set();
     // the results of the page phrase, whose operands are the assumptions and whose formulas are the notes of the page
@@ -2508,6 +2520,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         });
         const result = Array.from(new Set(texts)).sort().map(function (text) {
             return block('div', esc(text), STYLE.warning);
+        }).join('') + importNotes.map(function (note) {
+            return block('div', esc((TEXTS[note.text] || '') + ' ' + note.names.join(', ')), STYLE.warning);
         }).join('');
         return result;
     }
@@ -2989,9 +3003,230 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the button of the keyword with its label, its icon and its hint as tooltip, '' if the item has no such button (ui_list::calculator_keyword_button) */
     function keywordButton(item, keyword, icon) {
         const hasItem = item !== null && item !== undefined;
-        // the download builds the file of its list from the page (downloadNumbers)
-        const attrs = hasItem && keyword === KW.download ? ' ' + DOWNLOAD_ATTR + '="' + esc(item.name) + '"' : '';
+        let attrs = '';
+        if (hasItem && keyword === KW.download) {
+            // the download builds the file of its list from the page (downloadNumbers)
+            attrs = ' ' + DOWNLOAD_ATTR + '="' + esc(item.name) + '"';
+        } else if (hasItem && keyword === KW.file_import && !hasUnitBox(item)) {
+            // the import reads a file into the number fields of the page (importFile); the import of the numbers of a
+            // unit box e.g. "Import FX" has no function yet
+            attrs = ' ' + IMPORT_ATTR + '="' + esc(item.name) + '"';
+        }
         return hasItem ? iconButton(buttonLabel(item, keyword), icon, buttonHint(item, keyword), attrs) : '';
+    }
+
+    /* true if an item of the list has a unit box e.g. the exchange rates (unitEntries) */
+    function hasUnitBox(grp) {
+        return [KW.input, KW.assumption].some(function (kw) {
+            return group(kw)?.name === grp.name && items(kw).some(function (item) {
+                return unitEntries(item.to).length > 0;
+            });
+        });
+    }
+
+    /* the import button opens the file dialog of the browser and sends the name and the text of the chosen file with
+       IMPORT_EVENT from the button, because reading a file is asynchronous (importFile) */
+    function chooseImportFile(event) {
+        const button = event.target.closest('[' + IMPORT_ATTR + ']');
+        if (button !== null) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = IMPORT_ACCEPT;
+            input.addEventListener('change', function () {
+                const file = input.files[0];
+                if (file !== undefined) {
+                    file.text().then(function (text) {
+                        button.dispatchEvent(new CustomEvent(IMPORT_EVENT, {bubbles: true, detail: {name: file.name, text: text}}));
+                    });
+                }
+            });
+            input.click();
+        }
+    }
+
+    /* the numbers of a bank report in the number fields of the detail tables e.g. of the holdings, like typed by the
+       user, so the walk is calculated again and nothing is saved until the save; the event has the name and the text
+       of the file, a csv of the bank or a zukunft.com json; the positions that are only in the file or only on the page
+       are named below the inputs (importNotes), because their rows are not added or removed yet */
+    function importFile(event) {
+        const file = event.detail || {};
+        const text = String(file.text || '');
+        const rows = importRows();
+        const isJson = /\.json$/i.test(String(file.name || '')) || text.trim().startsWith('{');
+        const found = isJson ? importJson(text, rows) : importCsv(text, rows);
+        found.numbers.forEach(function (n) {
+            const input = host.querySelector('[name="' + NUMBER_VAR + n.entry.id + '"]');
+            if (input !== null) {
+                input.value = n.shown;
+                applyInput(input);
+            }
+        });
+        const missing = Array.from(rows.keys()).filter(function (row) {
+            return !found.seen.has(row);
+        }).map(phraseLabel);
+        importNotes = [{text: TXT.import_new, names: Array.from(found.unknown)}, {text: TXT.import_missing, names: missing}].filter(function (note) {
+            return note.names.length > 0;
+        });
+        redrawResults();
+    }
+
+    /* per row phrase of a detail table with a number field e.g. LISP the number fields of the row, each with its column
+       and the entry of its cell, in the order of the page; an extra row e.g. a total is not a position (importFile) */
+    function importRows() {
+        const result = new Map();
+        detailItems(true).concat(detailItems(false)).forEach(function (tbl) {
+            const d = detailData(tbl);
+            d.rows.forEach(function (r, j) {
+                const fields = d.cols.map(function (c, i) {
+                    return {col: c, entry: d.cells[j][i]};
+                }).filter(function (f) {
+                    return isEditableCell(f.col, f.entry);
+                });
+                if (r[3] === tbl.name && fields.length > 0) {
+                    result.set(r[1][1], (result.get(r[1][1]) || []).concat(fields));
+                }
+            });
+        });
+        return result;
+    }
+
+    /* the numbers of a csv e.g. of a bank: the head is the first line with the label of a number field e.g. "Quantity",
+       the position is in the column of the row phrases e.g. "Instrument" with LISP, and a number is as the field shows
+       it e.g. a bond price in percent; the rows end with an empty line, so the next table of a "Download" is not read */
+    function importCsv(text, rows) {
+        const result = {numbers: [], seen: new Set(), unknown: new Set()};
+        const labels = new Set();
+        const rowNames = new Map();
+        rows.forEach(function (fields, row) {
+            rowNames.set(row, row);
+            rowNames.set(phraseLabel(row), row);
+            fields.forEach(function (f) {
+                labels.add(f.col.text.toLowerCase());
+            });
+        });
+        let head = null;
+        let separator = IMPORT_CSV_SEPARATORS[0];
+        const lines = [];
+        text.split(/\r?\n/).some(function (line) {
+            if (head === null) {
+                separator = IMPORT_CSV_SEPARATORS.reduce(function (best, sep) {
+                    return csvCells(line, sep).length > csvCells(line, best).length ? sep : best;
+                });
+                const cells = csvCells(line, separator).map(function (c) {
+                    return c.trim().toLowerCase();
+                });
+                head = cells.some(function (c) {
+                    return labels.has(c);
+                }) ? cells : null;
+            } else {
+                const cells = csvCells(line, separator).map(function (c) {
+                    return c.trim();
+                });
+                if (cells.every(function (c) {
+                    return c === '';
+                })) {
+                    return lines.length > 0;
+                }
+                lines.push(cells);
+            }
+            return false;
+        });
+        // the column of the positions is the first one with a row phrase of the page
+        const keyCol = head === null ? -1 : head.findIndex(function (h, i) {
+            return lines.some(function (cells) {
+                return rowNames.has(cells[i]);
+            });
+        });
+        lines.forEach(function (cells) {
+            const key = keyCol < 0 ? '' : cells[keyCol] || '';
+            const row = rowNames.get(key);
+            if (row === undefined) {
+                if (key !== '') {
+                    result.unknown.add(key);
+                }
+            } else {
+                result.seen.add(row);
+                rows.get(row).forEach(function (f) {
+                    const cell = cells[head.indexOf(f.col.text.toLowerCase())];
+                    if (cell !== undefined && cell !== '' && isFinite(Number(cell))) {
+                        result.numbers.push({entry: f.entry, shown: String(Number(cell))});
+                    }
+                });
+            }
+        });
+        return result;
+    }
+
+    /* the numbers of a zukunft.com json e.g. of convert_portfolio_csv: a value is a number of a row, if it has the row
+       phrase and the phrase of a number column or one of its kinds, as the cell has it (detailCell); a value with the
+       phrase of a number column but without a row of the page names a new position by its phrases that the page does
+       not know */
+    function importJson(text, rows) {
+        const result = {numbers: [], seen: new Set(), unknown: new Set()};
+        const colPhrases = new Set();
+        rows.forEach(function (fields) {
+            fields.forEach(function (f) {
+                [f.col.to].concat(kinds(f.col.to)).forEach(function (p) {
+                    colPhrases.add(p);
+                });
+            });
+        });
+        let values = [];
+        try {
+            values = JSON.parse(text).values || [];
+        } catch (e) {
+            values = [];
+        }
+        values.forEach(function (v) {
+            const words = v.words || [];
+            const row = words.find(function (w) {
+                return rows.has(w);
+            });
+            const hasNumber = v.number !== null && v.number !== undefined && v.number !== '' && isFinite(Number(v.number));
+            if (row !== undefined) {
+                result.seen.add(row);
+                rows.get(row).forEach(function (f) {
+                    const isCell = [f.col.to].concat(kinds(f.col.to)).some(function (p) {
+                        return words.indexOf(p) >= 0 && f.entry.words.indexOf(p) >= 0;
+                    });
+                    if (isCell && hasNumber) {
+                        result.numbers.push({entry: f.entry, shown: fieldShown(Number(v.number), f.entry)});
+                    }
+                });
+            } else if (words.some(function (w) {
+                return colPhrases.has(w);
+            })) {
+                words.filter(function (w) {
+                    return !phrases.has(w);
+                }).forEach(function (w) {
+                    result.unknown.add(w);
+                });
+            }
+        });
+        return result;
+    }
+
+    /* the cells of a line of a csv, a cell in quotes with a doubled quote as one quote, the reverse of csvLine */
+    function csvCells(line, separator) {
+        const result = [];
+        let cell = '';
+        let quoted = false;
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (quoted && ch === '"' && line[i + 1] === '"') {
+                cell += '"';
+                i++;
+            } else if (ch === '"') {
+                quoted = !quoted;
+            } else if (!quoted && ch === separator) {
+                result.push(cell);
+                cell = '';
+            } else {
+                cell += ch;
+            }
+        }
+        result.push(cell);
+        return result;
     }
 
     /* the download button of a list as a csv file of the page as it is, without a save and without a reload: the
@@ -3611,6 +3846,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     host.addEventListener('click', addInstance);
     host.addEventListener('click', removeInstance);
     host.addEventListener('click', downloadNumbers);
+    host.addEventListener('click', chooseImportFile);
+    host.addEventListener(IMPORT_EVENT, importFile);
     host.addEventListener('toggle', toggleSensitivity, true);
     host.addEventListener('toggle', toggleCopy, true);
 

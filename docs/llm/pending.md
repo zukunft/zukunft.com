@@ -4,11 +4,6 @@
 
 ### portfolio split page compared with its sample
 
-#### can be deleted after next full test.php
-
-- the sentence on "Download" in task 3, if `portfolio_split_tables.csv` written by the run has the tables "Splitting
-  walk" and "Holdings from the bank report" and `system_views_read_tests::assert_tables_download` passes
-
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
 src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
@@ -23,11 +18,29 @@ src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the
 
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
-#### 3. the buttons (step 7 (13))
+#### 3. the rows of the import of a bank report (step 7 (13))
 
-The button "Import" has no function: an import is a write that needs the usual permission and log rules; "Import FX"
-is task 5. "Download" gives the detail tables of the page as it is as one csv, built by the script, and has no
-function without javascript (section 54 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
+
+Next: the developer runs the import of section 67 (`/var/www/html` synced, the cases `import_bank_csv` and
+`import_bank_json` of `system_views_read_tests::assert_holdings_import`), then the open steps, each with its own log
+section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
 
 #### 4. the source option of a repeated input in the calculator editor
 

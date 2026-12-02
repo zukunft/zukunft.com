@@ -2729,6 +2729,10 @@ enum messages: string
     case CALCULATOR_REMOVED_NOT_SAVED = 'calculator_removed_not_saved';
     // in front of the labels of the changes of the other save form that a save loses, because it reloads the page
     case CALCULATOR_UNSAVED_LOST = 'calculator_unsaved_lost';
+    // in front of the positions of an imported file that the page has not and of the holdings of the page that the
+    // file has not, because the import changes only the numbers of the rows of the page
+    case CALCULATOR_IMPORT_NEW = 'calculator_import_new';
+    case CALCULATOR_IMPORT_MISSING = 'calculator_import_missing';
     // the header and the status texts of the check table of a calculator page
     case CALCULATOR_CHECK_VALUE = 'calculator_check_value';
     case CALCULATOR_CHECK_EXPECTED = 'calculator_check_expected';
