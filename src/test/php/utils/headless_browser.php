@@ -71,6 +71,9 @@ class headless_browser
     const int DUMP_TIME_BUDGET = 5000;
     // the page that Marionette opens between two pages, so that a page that differs only by the hash is loaded again
     const string BLANK = 'about:blank';
+    // the time zone of every browser, so that a time of a page script e.g. the timestamp of "Download FX" is the same
+    // on each machine and with each browser; LibreWolf reports UTC anyway, because it resists fingerprinting
+    const string TIME_ZONE = 'TZ=UTC';
 
     private string $cmd = '';
     private string $kind = '';
@@ -125,7 +128,7 @@ class headless_browser
                 . ' wait();';
             $result = $this->command('WebDriver:ExecuteAsyncScript', ['script' => $script, 'args' => [$id]]);
         } elseif ($this->kind == self::DUMP_DOM) {
-            $cmd = escapeshellarg($this->cmd) . ' --headless --disable-gpu --allow-file-access-from-files'
+            $cmd = self::TIME_ZONE . ' ' . escapeshellarg($this->cmd) . ' --headless --disable-gpu --allow-file-access-from-files'
                 . ' --virtual-time-budget=' . self::DUMP_TIME_BUDGET
                 . ' --dump-dom ' . escapeshellarg($url) . ' 2>/dev/null';
             $dom = shell_exec($cmd) ?? '';
@@ -212,7 +215,7 @@ class headless_browser
         $this->profile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('headless_browser_');
         mkdir($this->profile);
         file_put_contents($this->profile . DIRECTORY_SEPARATOR . 'user.js', self::MARIONETTE_PREFS);
-        $cmd = escapeshellarg($this->cmd) . ' --headless --marionette --no-remote --profile '
+        $cmd = self::TIME_ZONE . ' ' . escapeshellarg($this->cmd) . ' --headless --marionette --no-remote --profile '
             . escapeshellarg($this->profile) . ' > /dev/null 2>&1 & echo $!';
         $this->pid = (int)shell_exec($cmd);
         $port_file = $this->profile . DIRECTORY_SEPARATOR . self::MARIONETTE_PORT_FILE;

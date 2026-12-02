@@ -67,6 +67,16 @@ const CASES = {
         "EUR": "0.99",
         "submit": ["Download FX"]
     },
+    /* the detail tables of the page as a csv file, which the page builds without a request; only for the generated
+       page (system_views_read_tests::assert_tables_download), without a report */
+    download_tables: {
+        "press": ["Download"]
+    },
+    /* the csv after a changed price of a holding, which has the price of the input and the walk calculated with it */
+    download_tables_changed: {
+        "LISP Price": "120000",
+        "submit": ["Download"]
+    },
     /* a new case after "Add child", whose updatePut message has the added child with its is a triple and its weight;
        only for the generated page (system_views_read_tests::assert_case_message), without a report */
     save_case_after_add: {

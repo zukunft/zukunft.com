@@ -62,6 +62,7 @@ include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VERB . 'verb_list.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'table_orders.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -112,6 +113,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -139,6 +141,8 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 class base_ui_tests
 {
+    // the hand-written link to the About page in the footer of the start page index.html
+    const string START_PAGE_ABOUT = 'title="About"';
     // the German translation of the document overview and a document without a translation, for the docs.csv tests
     const string DOC_CONCEPT_DE = 'konzept_de';
     const string DOC_WITHOUT_TRANSLATION = 'install';
@@ -543,24 +547,144 @@ class base_ui_tests
         $test_name = 'a pinned view is linked by its name with the tooltip';
         $pin = array_slice($pin_lst, 0, 1, true);
         $pin_fields = reset($pin) ?: [];
-        $markers = $html::THEME_BEGIN . $html::THEME_END . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END;
-        $page_one = $html->start_page($markers, $pin, $msg_ui);
+        $markers = $html::THEME_BEGIN . $html::THEME_END . $html::WELCOME_BEGIN . $html::WELCOME_END
+            . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END . $html::SEARCH_TEXT_BEGIN . $html::SEARCH_TEXT_END
+            . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END;
+        $texts = $t->start_texts();
+        $welcome = $texts[triples::WELCOME_TEXT];
+        $search = $texts[triples::SEARCH_TEXT];
+        $login = $texts[triples::LOGIN_TEXT];
+        // without a database e.g. English and Arabic, which is written from right to left
+        $lan_lst = [languages::DEFAULT => languages::DEFAULT_LOCAL_NAME, languages::REVERSE => languages::REVERSE_LOCAL_NAME];
+        $page_one = $html->start_page($markers, $pin, $texts, $lan_lst, $msg_ui);
         $t->assert_text_contains($test_name, $page_one, '>' . ($pin_fields[words::NAME] ?? '') . '<');
         $t->assert_text_contains($test_name, $page_one, 'title="' . ($pin_fields[words::TOOLTIP] ?? '') . '"');
         // negative: the static page is the same for every user, so a link never names the user
         $test_name = '... and without the user';
         $t->assert_text_not_contains($test_name, $page_one, url_var::USER . url_var::EQ);
-        // the description of a pinned view below the links, e.g. of "Global problems"
-        $test_name = 'a pinned view with a description has a paragraph below the links with its name in front';
-        $pin_text = ($pin_fields[words::NAME] ?? '') . ': ' . ($pin_fields[words::DESCRIPTION] ?? '');
-        $t->assert_text_contains($test_name, $page_one, '<p>' . $html->esc($pin_text) . '</p>');
-        // negative: a pinned view without a description e.g. "PV and climate" adds no empty block of descriptions
-        $test_name = '... but a pinned view without a description has none';
-        $pin_plain = array_slice(array_filter($pin_lst, fn(array $p) => ($p[words::DESCRIPTION] ?? '') == ''), 0, 1, true);
-        // else the start page without any pinned view would pass the test
-        $t->assert_greater_zero($test_name, count($pin_plain));
-        $page_plain = $html->start_page($markers, $pin_plain, $msg_ui);
-        $t->assert_text_not_contains($test_name, $page_plain, $html::CLASS_PINNED_DESCRIPTIONS);
+        // e.g. "Global problems" and in the line below "the global issues that …", as a paragraph of its own
+        $test_name = '... and with its tooltip in the line below the link';
+        $pin_line_end = '</a>' . $html->br() . $html->esc($pin_fields[words::TOOLTIP] ?? '') . '</p>';
+        $t->assert_text_contains($test_name, $page_one, $pin_line_end);
+        // negative: no separator between the link and its tooltip
+        $test_name = '... without a separator';
+        $t->assert_text_not_contains($test_name, $page_one, '</a> - ');
+        // negative: a pinned view without a tooltip has no empty line below the link
+        $test_name = '... but without a tooltip only the link';
+        $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
+        $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
+        // the search text of config.yaml above the search field
+        $test_name = 'the start page has the search text of config.yaml';
+        // e.g. a moved yaml key would else check an empty text
+        $t->assert_greater_zero($test_name, strlen($search));
+        $search_html = $html::SEARCH_TEXT_BEGIN
+            . $html->div($html->p($html->esc($search)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
+        $t->assert_text_contains($test_name, $page_one, $search_html);
+        // negative: without a search text no empty block
+        $test_name = '... but without a search text none';
+        $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
+        // the footer links the major languages by their local name behind the icon of the language menu
+        $test_name = 'the footer of the start page has the icon of the language menu';
+        $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
+            . $html::CLASS_LANGUAGE_LINKS . '"><i class="' . icons::GLOBE . '"></i> ');
+        $test_name = '... and a link to each major language by its local name e.g. العربية';
+        $ar_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::REVERSE;
+        $t->assert_text_contains($test_name, $page_one,
+            '<a href="' . htmlspecialchars($ar_url, ENT_QUOTES) . '">' . languages::REVERSE_LOCAL_NAME . '</a>');
+        // negative: without a language no line with the icon alone
+        $test_name = '... but without a language no line';
+        $page_no_lan = $html->start_page($markers, $pin, $texts, [], $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_lan, $html::CLASS_LANGUAGE_LINKS);
+        // the order of the hand-written start page: the welcome text, the pinned views, the search text, the search,
+        // the pinned links of a start page without texts, the login text above the signup and the login button and
+        // in the footer the languages above About
+        $test_name = 'the start page has the welcome text, the pinned views and the search text above the search field';
+        $index_html = file_get_contents(test_files::START_PAGE);
+        $positions = array_map(fn(string $marker) => strpos($index_html, $marker),
+            [$html::WELCOME_BEGIN, $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN,
+                'class="' . $html::CLASS_INPUT_SECTION . '"', $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
+                $html::LANGUAGES_BEGIN, self::START_PAGE_ABOUT]);
+        $sorted = $positions;
+        sort($sorted);
+        // negative: a missing marker has no position, which the sorted list would hide
+        $t->assert($test_name, in_array(false, $positions, true) ? [] : $positions, $sorted);
+        // without the welcome text, the intro link and the search text the start page is shown like the first one:
+        // the pinned views linked in one row below the search field and their tooltip only as the title of the link
+        $test_name = 'a start page without texts links the pinned views in one row below the search field';
+        $no_texts = array_fill_keys($html::START_PINNED_LINE_TEXTS, '') + $texts;
+        $page_no_texts = $html->start_page($markers, $pin, $no_texts, $lan_lst, $msg_ui);
+        $pin_link = $html->ref($pin_fields[words::URL] ?? '', $pin_fields[words::NAME] ?? '',
+            $pin_fields[words::TOOLTIP] ?? '', with_user: false);
+        $t->assert_text_contains($test_name, $page_no_texts, $html::PINNED_LINKS_BEGIN
+            . $html->div($pin_link, $html::CLASS_PINNED_LINKS) . $html::PINNED_LINKS_END);
+        $test_name = '... and none above the search field';
+        $t->assert_text_contains($test_name, $page_no_texts, $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END);
+        // negative: the tooltip is not written below the link
+        $test_name = '... and without the tooltip written';
+        $t->assert_text_not_contains($test_name, $page_no_texts, $pin_line_end);
+        // negative: one text of the three keeps the pinned views with their tooltip above the search field
+        $test_name = '... but with the search text only the pinned views are above it';
+        $page_search_only = $html->start_page($markers, $pin,
+            [triples::WELCOME_TEXT => '', triples::INTRO_LINK => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_contains($test_name, $page_search_only, $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END);
+        $t->assert_text_contains($test_name, $page_search_only, $pin_line_end);
+        // the login text is not one of the three, so it is shown above the signup and the login button as before
+        $test_name = '... and the login text is still shown';
+        $t->assert_text_contains($test_name, $page_no_texts, $html::LOGIN_TEXT_BEGIN . $html->p($html->esc(
+                str_replace($html::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $login))));
+        // the welcome text of config.yaml below the logo, before the links of the pinned views
+        $test_name = 'the start page has the welcome text of config.yaml';
+        // e.g. a moved yaml key would else check an empty text
+        $t->assert_greater_zero($test_name, strlen($welcome));
+        // the start of the welcome text up to the link to the idea, which follows it
+        $welcome_start = strstr($welcome, $html::INTRO_PLACEHOLDER, true);
+        $t->assert_text_contains($test_name, $page_one, $html::WELCOME_BEGIN . '<div class="'
+            . $html::CLASS_WELCOME_SECTION . '"><p>' . $html->esc($welcome_start === false ? $welcome : $welcome_start));
+        // e.g. "… based on structured data. Read why numbers need words …" with the link to docs/idea_and_intro.md
+        $test_name = '... with the link to the idea and introduction of zukunft.com';
+        $intro = $texts[triples::INTRO_LINK];
+        $t->assert_greater_zero($test_name, strlen($intro));
+        $intro_url = new markdown()->doc_url(markdown::DOC_INTRO);
+        $intro_link = '<a href="' . htmlspecialchars($intro_url, ENT_QUOTES) . '">' . $html->esc($intro) . '</a>';
+        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_link);
+        // negative: no placeholder of the link is left on the page
+        $test_name = '... and no placeholder of the link';
+        $t->assert_text_not_contains($test_name, $page_one, $html::INTRO_PLACEHOLDER);
+        // negative: without a text of the link the welcome text has no link and no placeholder
+        $test_name = '... but without the text of the link no link';
+        $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_intro, $intro_url);
+        $t->assert_text_not_contains($test_name, $page_no_intro, $html::INTRO_PLACEHOLDER);
+        // negative: without a welcome text no empty block
+        $test_name = '... but without a welcome text none';
+        $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_welcome, $html::CLASS_WELCOME_SECTION);
+        // the version of version.txt instead of the placeholder, so that a version raise needs no change of a text
+        $test_name = 'the welcome text names the version of version.txt';
+        $t->assert_text_contains($test_name, $page_one, 'version ' . SYSTEM_MINOR_VERSION);
+        $test_name = '... and the login text above the signup and the login button';
+        $login_html = $html::LOGIN_TEXT_BEGIN . $html->p($html->esc(
+                str_replace($html::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $login))) . $html::LOGIN_TEXT_END;
+        $t->assert_text_contains($test_name, $page_one, $login_html);
+        // negative: no placeholder is left on the page
+        $test_name = '... but no placeholder of the version';
+        $t->assert_text_not_contains($test_name, $page_one, $html::VERSION_PLACEHOLDER);
+        // negative: a version written in config.yaml would be outdated by the next version raise
+        $test_name = 'the texts of the start page in config.yaml name the version only by the placeholder';
+        $t->assert_text_not_contains($test_name, implode(' ', $texts), SYSTEM_MINOR_VERSION);
+        // the description of a pinned view e.g. of "Global problems" is shown by its view and not on the start page
+        $test_name = 'the start view shows the description of its pinned view as the explanation above the table';
+        $start_pin = $pin_lst[triples::PINNED_START_VIEW] ?? [];
+        $start_text = $start_pin[words::DESCRIPTION] ?? '';
+        $t->assert($test_name, new ui_list()->start_intro($start_text), '<p>' . $html->esc($start_text) . '</p>');
+        // negative: the start page shows neither the description nor the name in front of it
+        $test_name = '... which the start page does not show';
+        $page_start_pin = $html->start_page($markers, [triples::PINNED_START_VIEW => $start_pin], $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_start_pin, $html->esc($start_text));
+        $test_name = '... and without a text the start view has no paragraph';
+        $t->assert($test_name, new ui_list()->start_intro(null), '');
         // the static start page has no php head, so the test run writes the font of every page into it
         $test_name = 'the start page has the font of every page';
         $t->assert_text_contains($test_name, $page_one, '--font-page: ' . def::FALLBACK_FONT . ';');

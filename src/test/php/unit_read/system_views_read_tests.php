@@ -38,7 +38,9 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::SHARED_CONST . 'components.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_HELPER . 'Config.php';
@@ -67,6 +69,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -81,6 +84,8 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as user_message_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
@@ -169,6 +174,13 @@ class system_views_read_tests
     // the start of the row of the euro in the csv of the rates after the case download_fx_changed has typed 0.99: the
     // euro, the franc, the pip 1 and the rate
     const string EUR_CHANGED_ROW = 'EUR,CHF,1,0.99,';
+    // the code id of US English, a regional variant of English (db_code_links/languages.csv), which the footer of the
+    // start page leaves out
+    const string LANGUAGE_US_ENGLISH = 'en_us';
+    // a cell of the csv of the tables with the price that the case download_tables_changed has typed for LISP
+    const string CHANGED_PRICE_CELL = '/(^|;)120000(;|$)/m';
+    // the header of the csv of the rates, which the csv of the tables does not have
+    const string FX_CSV_HEAD = 'from_ccy,to_ccy,pip';
     // the case triple of the case name "test case" of portfolio_split_calculator_cases.js, from the base phrase
     // portfolio split of the page, and the instance that "Add child" adds with its repeated phrase
     const string TEST_CASE_TRIPLE = 'test case portfolio split';
@@ -264,6 +276,14 @@ class system_views_read_tests
      */
     function run_start(test_cleanup $t): void
     {
+        global $ui_sys;
+
+        // the views below show the explanation of the config of the database, so they are rendered with a frontend
+        // config of only this text, which keeps the other config values out of the snapshots
+        $intro_text = $this->assert_start_intro($t);
+        $cfg_keep = $ui_sys->cfg;
+        $ui_sys->cfg = new config_ui(new test_values($t)->value_list_config_start_intro($intro_text)
+            ->api_json([api_types::INCL_PHRASES]));
         // the variants differ only by the display parameters of the url, so they share one
         // request cache and only the first loads the data of the table
         $cfg = $t->view_context();
@@ -298,6 +318,33 @@ class system_views_read_tests
         $t->assert_view(views::START_CODE, $t->usr1, new triple($t->usr1), triple_names::GLOBAL_PROBLEM_ID,
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
                 url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MARGINAL]);
+        $ui_sys->cfg = $cfg_keep;
+    }
+
+    /**
+     * check that the explanation below the title of the start view is the description of its pinned view in the
+     * config of the database, which an admin can change, and not the text of config.yaml itself; the views of the
+     * tests are created with an empty frontend config for stable snapshots, so the config is loaded here
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return string the explanation of the start view of the config of the database, '' if it is missing
+     */
+    private function assert_start_intro(test_cleanup $t): string
+    {
+        $test_name = 'the start view explains the global problems by the config of the database';
+        $cfg_msg = new user_message_cfg($t->usr1);
+        $cfg = new config_numbers($t->usr1);
+        $cfg->load_cfg($cfg_msg, null, $t->usr1);
+        $intro_text = $cfg->get_by_names(ui_list::START_INTRO_NAMES)?->get_value() ?? '';
+        $yaml_text = $t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '';
+        $t->assert($test_name, $intro_text, $yaml_text);
+        // negative: the names select the description of this pinned view only, so a pinned view without a
+        // description e.g. "PV and climate" has none
+        $test_name = '... but a pinned view without a description has no text';
+        $plain_names = array_keys(array_filter($t->pinned_views(), fn(array $pin) => ($pin[words::DESCRIPTION] ?? '') == ''));
+        $plain_val = $cfg->get_by_names([triples::PINNED_VIEWS, (string)($plain_names[0] ?? ''), words::DESCRIPTION]);
+        $t->assert_null($test_name, $plain_val?->get_value());
+        return (string)$intro_text;
     }
 
     /**
@@ -541,7 +588,7 @@ class system_views_read_tests
     }
 
     /**
-     * write the static start page and the short url page of each pinned view of config.yaml, which
+     * write the static start page with the welcome text and the short url page of each pinned view of config.yaml, which
      * the next run with AUTO_UPDATE_TEST_FILES writes; here, because the url of a pinned view
      * without url is created from the ids of its view name and phrase name, which differ by pod
      *
@@ -564,9 +611,18 @@ class system_views_read_tests
             $test_name = 'the inactive pinned view ' . $url_name . ' has no short url page';
             $t->assert_no_file($test_name, test_files::PINNED_PAGE_PATH . $url_name);
         }
+        // the footer of the start page links the major languages of the database by their local name
+        $test_name = 'the major languages of the database include Arabic by its local name';
+        $lan_lst = $t->start_languages();
+        $t->assert($test_name, $lan_lst[languages::REVERSE] ?? '', languages::REVERSE_LOCAL_NAME);
+        // negative: a regional variant e.g. US English is no major language
+        $test_name = '... but not the regional variant US English';
+        $t->assert_false($test_name, array_key_exists(self::LANGUAGE_US_ENGLISH, $lan_lst));
         $test_name = 'the start page links the pinned views of config.yaml';
         $start_page = file_get_contents(test_files::START_PAGE);
-        $t->assert_file($test_name, $html->start_page($start_page, $pin_lst, new user_message()), test_files::START_PAGE);
+        $t->assert_file($test_name,
+            $html->start_page($start_page, $pin_lst, $t->start_texts(), $lan_lst, new user_message()),
+            test_files::START_PAGE);
         $test_name = 'a pinned view without url opens the view of its view name with its phrase';
         $pin_by_names = [triples::VIEW_NAME => views::CALCULATOR_NAME, triples::PHRASE_NAME => triple_names::EXAMPLE_PV_INSTALLATION];
         $phr = new phrase($t->usr1);
@@ -1578,6 +1634,7 @@ class system_views_read_tests
             $this->assert_unsaved_confirm($t, $brw, $page);
             $this->assert_case_message($t, $brw, $page);
             $this->assert_rates_download($t, $brw, $page);
+            $this->assert_tables_download($t, $brw, $page);
             $this->assert_value_instances($t, $brw, $page_html, $page);
             $this->assert_instance_results($t, $brw, $page_html, $page);
             $this->assert_holding_input($t, $brw, $page);
@@ -1762,6 +1819,40 @@ class system_views_read_tests
         $saved = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
         $saved_files = $saved[self::CASE_DOWNLOADS] ?? null;
         $t->assert($test_name, $saved_files, [], $t::TIMEOUT_LIMIT_LONG);
+    }
+
+    /**
+     * "Download" builds one csv of the detail tables from the page as it is, without a save and without a request
+     * (calculator_json.js tablesCsv); the case records the file instead of the download
+     *
+     * @param test_cleanup $t the test environment
+     * @param headless_browser $brw the started headless browser
+     * @param string $page the path of the copy of the generated page with the case script
+     * @return void
+     */
+    private function assert_tables_download(test_cleanup $t, headless_browser $brw, string $page): void
+    {
+        $test_name = '"Download" gives the detail tables of the page as one csv file';
+        $res = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_TABLES);
+        $files = $res[self::CASE_DOWNLOADS] ?? [];
+        $t->assert($test_name, count($files), 1, $t::TIMEOUT_LIMIT_LONG);
+        $test_name = '... with the walk and the holdings of the use case';
+        $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_TABLES_CSV);
+        $test_name = '... without a save and without a request';
+        $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
+        $t->assert($test_name, $sent_and_fetched, [[], []]);
+        // negative: the rates have a download of their own
+        $test_name = '... but without the rates';
+        $t->assert_text_not_contains($test_name, $file_text, self::FX_CSV_HEAD);
+        // the file has the numbers of the page as it is, not the ones of the database
+        $test_name = '... and with a changed price of a holding as it is on the page';
+        $changed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_TABLES_CHANGED);
+        $changed_text = (string)(($changed[self::CASE_DOWNLOADS] ?? [])[0][self::DOWNLOAD_TEXT] ?? '');
+        $t->assert($test_name, preg_match(self::CHANGED_PRICE_CELL, $changed_text) === 1, true, $t::TIMEOUT_LIMIT_LONG);
+        // negative: the stored file has the price of the database
+        $test_name = '... which the file of the unchanged page has not';
+        $t->assert($test_name, preg_match(self::CHANGED_PRICE_CELL, $file_text) === 1, false);
     }
 
     /**

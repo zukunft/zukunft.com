@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1788 of 6600 public functions have at least 2 unit test calls; the 4603 functions below do not; the 209 functions of the last section are called nowhere
+1791 of 6601 public functions have at least 2 unit test calls; the 4601 functions below do not; the 209 functions of the last section are called nowhere
 
 ## 1823 functions of main backend have no test at all
 
@@ -2098,7 +2098,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 894 functions of frontend have no test at all
+## 893 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2337,7 +2337,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- html_base
     \-- about_page - 0 unit test calls
     \-- add_style - 0 unit test calls
-    \-- br - 0 unit test calls
     \-- br2 - 0 unit test calls
     \-- button_icon - 0 unit test calls
     \-- button_submit - 0 unit test calls
@@ -4537,7 +4536,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 561 functions of frontend have incomplete tests
+## 560 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4781,7 +4780,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- user_id - 1 unit test calls shared by 2 classes
     \-- user_name - 1 unit test calls shared by 2 classes
 \-- markdown
-    \-- doc_url - 1 unit test calls
     \-- title - 6 unit test calls shared by 4 classes
 \-- pdf_writer
     \-- table - 4 unit test calls shared by 5 classes

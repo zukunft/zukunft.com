@@ -6,12 +6,8 @@
 
 #### can be deleted after next full test.php
 
-- the paragraph "The sample: `addChild()` …", if the run shows the case reports
-  `portfolio_split_calculator_diff_add_child.md` and `_diff_remove_child.md` at 0 differences (the others are at 0
-  since the run of 2026-11-30 10:07)
-- the description of the new format in task 6, if `portfolio_split_fx_rates_pip.csv` written by the run has e.g.
-  `DKK,CHF,100,13.04,…` and `phrase_data_read_tests` (subheader "from walk of a page with exchange rates") passes;
-  the decisions stay for task 5
+- the sentence on "Download" in task 3, if `portfolio_split_tables.csv` written by the run has the tables "Splitting
+  walk" and "Holdings from the bank report" and `system_views_read_tests::assert_tables_download` passes
 
 **Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
 `portfolio_split_calculator.json` is added). The remaining steps fix
@@ -25,19 +21,13 @@ src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the
 4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
    a negative number; the sample is not followed in this point
 
-The sample: `addChild()` of `portfolio_split_calculator_sample.html` with the equal split rounded down to
-`number format > high round`, `removeChild()` with the weights from before the add of the removed child or else the
-equal split of the sum of all children over the others, and the hint of an added child, changed by the llm as an
-exception confirmed by the developer (section 44 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
-
 The open tasks in the suggested order, each with its own log section and a run before the next one:
 
 #### 3. the buttons (step 7 (13))
 
-The buttons "Download" and "Import" have no function: each function is a task of its own, and an import is a write
-that needs the usual permission and log rules; "Import FX" is task 5. "Copy as zukunft.com JSON" is a box with the
-results of the table as import json, with and without javascript (section 50 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`).
+The button "Import" has no function: an import is a write that needs the usual permission and log rules; "Import FX"
+is task 5. "Download" gives the detail tables of the page as it is as one csv, built by the script, and has no
+function without javascript (section 54 of `docs/llm/log/2026-11-25_csv_child_shares.md`).
 
 #### 4. the source option of a repeated input in the calculator editor
 
@@ -51,9 +41,13 @@ use case has it yet.
 Decisions of the developer (2026-11-29 and 2026-11-30):
 - "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
   "Download FX" gives the csv of the page without a save
-- "Import FX" reads a csv file in the format of `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv`
-  (`unit,number`) on the page and sets the rate fields: a new currency gets a field, a missing one is removed and a
-  changed rate is changed; nothing is written until "Save FX rates"
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
 - the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
   the database does not know: the save form gets a new kind of var for a new word and triple
 
@@ -64,38 +58,6 @@ Open before the code:
 - the remove of a rate by the import uses the exclude of `gx` of the save form
 - a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
   adds one currency, removes another and changes the rate of a third compared to the export file
-
-#### 6. FX CSV (done for "Download FX", section 52)
-
-"Download FX" writes `from_ccy,to_ccy,pip,number,timestamp,source` with the quotation unit of the convention as the
-pip and the time of the page data (section 52 of `docs/llm/log/2026-11-25_csv_child_shares.md`); "Import FX"
-(task 5) reads the same format.
-
-Decisions of the developer (2026-11-30):
-- "Download FX" writes the new format too, and "Import FX" (task 5) reads it
-- `src/main/resources/messages/use_cases/fx_rate_convention.json` is added to the import (done, section 47) and is
-  the base of the conversion between the file (`pip`, the rate per 1 or 100 units) and the value of the database
-
-The FX csv file e.g. src/test/resources/export/use_cases/portfolio_split_fx_rates.csv should contain additopnal the source currency, the pip (https://en.wikipedia.org/wiki/Percentage_in_point) as 1 or 100, the timestamp and the source of the fx rate. So instead of 
-
-unit,number
-DKK,0.1304
-EUR,0.98
-GBP,1.13
-JPY,0.006
-SEK,0.0875
-USD,0.9
-
-the file should be 
-
-from_ccy,to_ccy,pip,number,timestamp,source
-DKK,CHF,100,13.04,2026-11-30T00:00:00+01:00,zukunft.com test data
-EUR,CHF,1,0.98,2026-11-30T00:00:00+01:00,zukunft.com test data
-GBP,CHF,1,1.13,2026-11-30T00:00:00+01:00,zukunft.com test data
-JPY,CHF,100,0.6,2026-11-30T00:00:00+01:00,zukunft.com test data
-SEK,CHF,100,8.75,2026-11-30T00:00:00+01:00,zukunft.com test data
-USD,CHF,1,0.9,2026-11-30T00:00:00+01:00,zukunft.com test data
-
 
 ### Swiss NPP
 

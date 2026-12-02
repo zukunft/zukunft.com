@@ -158,6 +158,7 @@ class component_exe extends component
     ): string
     {
         global $mtr;
+        global $ui_sys;
 
         if ($dbo == null) {
             // the $dbo check and the message creation has already been done in the view level
@@ -225,9 +226,11 @@ class component_exe extends component
             // start page - components used for the start page
             component_types::PHRASE_NAME => $base->phrase_name($dbo),
             // TODO Prio 2 use a changeable spreadsheet for the start view; until it exists this
-            // component shows the values of the global problems as a table built from the data
+            // component shows the values of the global problems as a table built from the data,
+            // with the explanation of the config below its title
             //component_type::CALC_SHEET => $this->calc_sheet(),
-            component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr),
+            component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr,
+                $list->start_intro($ui_sys?->cfg?->text_by(ui_list::START_INTRO_NAMES))),
 
             // system form - components that can only be used for internal system forms
             // general form fields

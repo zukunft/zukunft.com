@@ -2994,16 +2994,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return hasItem ? iconButton(buttonLabel(item, keyword), icon, buttonHint(item, keyword), attrs) : '';
     }
 
-    /* the download button of a list e.g. "Download FX": the numbers of the unit boxes of the list as a csv file
-       of the page as it is, without a save and without a reload; nothing for a list without a unit box */
+    /* the download button of a list as a csv file of the page as it is, without a save and without a reload: the
+       numbers of the unit boxes of the list e.g. "Download FX", else the detail tables of the page e.g. "Download" */
     function downloadNumbers(event) {
         const button = event.target.closest('[' + DOWNLOAD_ATTR + ']');
         const grp = button === null ? undefined : phrases.get(button.getAttribute(DOWNLOAD_ATTR));
-        const csv = grp === undefined ? '' : unitCsv(grp);
+        const rates = grp === undefined ? '' : unitCsv(grp);
+        const csv = grp === undefined || rates !== '' ? rates : tablesCsv();
         if (csv !== '') {
             const link = document.createElement('a');
             link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-            link.download = grp.name + '.csv';
+            link.download = (rates !== '' ? grp.name : pageLabel()) + '.csv';
             link.click();
         }
     }
@@ -3254,26 +3255,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* sections: true for the tables with a collapsed section of their own, false for the other tables */
     function detailTables(sections) {
         let result = '';
-        items(KW.detail).filter(function (tbl) {
-            return hasFlag(tbl, KW.section) === sections;
-        }).forEach(function (tbl) {
-            const cols = columns(subItems(tbl.name, VERB.has));
-            const numbered = hasFlag(tbl, KW.row_number);
-            const head = (numbered ? block('th', ROW_NUMBER_HEAD, STYLE.number) : '') + block('th', esc(phraseLabel(tbl.to)), '', tbl.name) + cols.map(function (c) {
+        detailItems(sections).forEach(function (tbl) {
+            const {cols, numbered, rows, cells} = detailData(tbl);
+            const head =(numbered ? block('th', ROW_NUMBER_HEAD, STYLE.number) : '') + block('th', esc(phraseLabel(tbl.to)), '', tbl.name) + cols.map(function (c) {
                 return block('th', esc(c.text), (STYLE.number + ' ' + c.colour).trim(), c.name);
             }).join('');
-            // the last part of a row is the name of the triple that defines it: a row of the table phrase has no own
-            // triple, so it names the table, and an extra row names its own triple
-            const rows = rankedRows(tbl).map(function (k) {
-                return [phraseLabel(k), [page.name, k], false, tbl.name];
-            }).concat(subItems(tbl.name, VERB.with).map(function (x) {
-                return [label(x), [page.name, x.to], hasFlag(x, KW.highlight), x.name];
-            }));
-            const cells = rows.map(function (r) {
-                return cols.map(function (c) {
-                    return detailCell(r[1], c, cols, hasFlag(tbl, KW.page_independent));
-                });
-            });
             // the header names the unit, so a column of a detail table shares only the decimals, and a detail shows rough numbers
             const formats = cols.map(function (c, i) {
                 return columnFormats(cells.map(function (row) {
@@ -3307,6 +3293,44 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 ? block('details', block('summary', esc(label(tbl))) + tableHtml, '', tbl.name)
                 : block('h2', esc(label(tbl)), '', tbl.name) + tableHtml;
         });
+        return result;
+    }
+
+    /* the detail tables of the page that are in a section or not, in the order of the page */
+    function detailItems(sections) {
+        return items(KW.detail).filter(function (tbl) {
+            return hasFlag(tbl, KW.section) === sections;
+        });
+    }
+
+    /* the columns, if the rows are numbered, the rows and per row the entry of each column of a detail table with the
+       numbers of the last calculation (detailTables, tablesCsv) */
+    function detailData(tbl) {
+        const cols = columns(subItems(tbl.name, VERB.has));
+        const numbered = hasFlag(tbl, KW.row_number);
+        // the last part of a row is the name of the triple that defines it: a row of the table phrase has no own
+        // triple, so it names the table, and an extra row names its own triple
+        const rows = rankedRows(tbl).map(function (k) {
+            return [phraseLabel(k), [page.name, k], false, tbl.name];
+        }).concat(subItems(tbl.name, VERB.with).map(function (x) {
+            return [label(x), [page.name, x.to], hasFlag(x, KW.highlight), x.name];
+        }));
+        const cells = rows.map(function (r) {
+            return cols.map(function (c) {
+                return detailCell(r[1], c, cols, hasFlag(tbl, KW.page_independent));
+            });
+        });
+        return {cols: cols, numbered: numbered, rows: rows, cells: cells};
+    }
+
+    /* the detail tables of the page as one csv for a spreadsheet in the order of the page: per table its label, its head
+       and its rows as "Copy as CSV" has them (detailCsv), an empty line between two tables; '' without a detail table */
+    function tablesCsv() {
+        const tables = detailItems(true).concat(detailItems(false)).map(function (tbl) {
+            const d = detailData(tbl);
+            return csvLine([label(tbl)]) + '\n' + detailCsv(tbl, d.rows, d.cells, d.cols, d.numbered);
+        });
+        const result = tables.length === 0 ? '' : tables.join('\n\n') + '\n';
         return result;
     }
 

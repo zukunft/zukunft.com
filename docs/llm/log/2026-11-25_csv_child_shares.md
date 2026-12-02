@@ -3256,6 +3256,15 @@ like `buildJson` of the sample.
 The pdf reports use the same detail tables, but skip every box with the class `copy`
 (`calculator_report::SKIPPED_CLASSES`), so they stay unchanged.
 
+### Unexpected changes
+
+- the run wrote the json box into `portfolio_split_calculator_no_js.html` as expected, and the case reports
+  `portfolio_split_calculator_diff*.md` stayed unchanged, so the box instead of the button of the sample gives no
+  difference of a report
+- "... but not the stored quantity of the holding" failed with `Both are null`
+  - cause: the test, not the json; `assert(..., null)` can never pass
+  - fix: `assert_null` (section 53)
+
 ## 51. the pdf report of three children compared with a stored pdf
 
 ### Request
@@ -3293,6 +3302,13 @@ resources folder"
 |---|---|---|---|
 | the time of `phrase_data_ui_tests` | — | longer by the time of one report | a report takes long to create |
 | the stored pdf | — | to be written again after every change of the report, the walk or the seed of the snapshot | the pdf is compared as bytes |
+
+### Unexpected changes
+
+- none seen: the run wrote `src/test/resources/web/pdf/portfolio_split_report_three_children.pdf` (230010 bytes) and
+  changed no other file for it
+- open: the test takes the stored pdf as the truth, so the developer checks once that it shows the walk of three
+  children with 23 % each
 
 ## 52. the FX csv with the currencies, the pip, the time and the source
 
@@ -3335,6 +3351,21 @@ the timestamp is the time of the page data.
 | `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv` (new) | — | the file of the run e.g. `DKK,CHF,100,13.04,2022-12-26T18:23:45+01:00,bank reporting bank leu client xy` | written by the run with `AUTO_UPDATE_TEST_FILES` |
 | `src/test/resources/export/use_cases/portfolio_split_fx_rates.csv` | — | — | stale, no test reads it any more |
 
+### Unexpected changes
+
+- the run wrote `portfolio_split_fx_rates_pip.csv` with the expected currencies, pips, numbers and sources, but
+  every timestamp is `2022-12-26T18:23:45+00:00`, although the machine of the run is in Europe/Zurich (`+01:00`)
+  - cause: the timestamp has the offset of the browser (`calculator_json.js dataTime`), and the first browser found is
+    LibreWolf, which resists fingerprinting and so reports UTC; with Firefox or chromium the same run writes `+01:00`
+    and the file differs on another machine or with another browser
+  - fix: `headless_browser` starts every browser with `TZ=UTC` (`TIME_ZONE`), so each browser reports UTC and the
+    stored file stays valid
+- the api fixture `phrase_data_portfolio_split.json` did not change, although the table above expected the
+  quotation units in it
+  - cause: no test writes it; `phrase_data_ui_tests` only reads it, so the expectation was wrong
+  - not changed: the quotation units reach the browser cases through the javascript snapshot
+    `portfolio_split_calculator_js.html`, which has them now, and `phrase_data_read_tests` checks them in the walk
+
 ## 53. the negative json assert of a stored value
 
 ### Request
@@ -3362,5 +3393,471 @@ test ... but not the stored quantity of the holding has been null): diff: Both a
 | file | old lines | new lines | why a change is expected |
 |---|---|---|---|
 | — | — | — | only the assert of one test changes |
+
+### Unexpected changes
+
+## 54. the download of the tables of the page
+
+### Request
+
+"see /docs/llm/coding.md and do the next issues in pending.md 'portfolio split page compared with its sample' and
+remove the tasks already done": the "Download" of task 3, because "Download" and "Import" are each a task of their
+own. Decisions of the developer (2026-12-01): one csv file with all detail tables of the page, built by the script from
+the page as it is; without javascript the button keeps having no function.
+
+### Findings
+
+- the keyword `calculator download` "exports the tables of the page as a spreadsheet", the sample has the hint
+  "Export the portfolio splitting as a spreadsheet" and no function; the portfolio split page has the button on the
+  inputs list
+- the script already gives "Download FX" as a file of the page (`calculator_json.js downloadNumbers`), but a list
+  without a unit box e.g. the inputs gives nothing
+- the detail tables of the portfolio split page are "Splitting walk" and "Holdings from the bank report", both in a
+  section; `detailCsv` already writes a table as "Copy as CSV" has it, and the cells come from the last calculation,
+  so the file has the numbers of the page as it is, e.g. after a changed price of a holding
+- the case script records a file instead of the download (`use_case_cases.js CASE_DOWNLOADS`) and presses a button by
+  its exact text, so "Download" does not press "Download FX"
+- the case reports `portfolio_split_calculator_diff*.md` are all at 0 differences, so the paragraph of the sample in
+  `pending.md` is removed; task 6 is removed, because the run wrote `portfolio_split_fx_rates_pip.csv` with
+  `DKK,CHF,100,13.04,…`, and its format and decisions move to task 5, which reads the same format
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `calculator_json.js` (`downloadNumbers`, new `detailItems`, `detailData`, `tablesCsv`, from `detailTables`) | a download of a list without a unit box gives nothing | the detail tables of the page in its order as one csv: per table its label, its head and its rows as "Copy as CSV", an empty line between two tables | the download |
+| `portfolio_split_calculator_cases.js` (`download_tables`, `download_tables_changed`), `system_views_read_tests.php` (new `assert_tables_download`), `files.php` | — | the file compared with a stored csv, a changed price of a holding in the file, no rates in it | the test |
+| `pending.md` | task 6, the paragraph of the sample, "Download" in task 3 | removed, the format of task 6 in task 5 | the tasks done |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/export/use_cases/portfolio_split_tables.csv` (new) | — | the two tables of the page, written by the run with `AUTO_UPDATE_TEST_FILES` | the stored file |
+| the time of `system_views_read_tests` | — | longer by two browser cases | a case opens the page again |
+| the snapshots and the case reports | — | — | the page links the script, so no snapshot has its code |
+
+### Unexpected changes
+
+## 55. the welcome text of the start page and the explanation of the global problems
+
+### Request
+
+The start page `index.html` shows "Global problems: this is a priority list of the biggest global issues to solve.
+…". This text moves to the global problems view (`/http/view.php?m=1&dla=table_chart`) without "Global problems: ",
+so starting with "This …", and the start page shows a welcome text instead, e.g. "Welcome to zukunft.com. It could
+help to avoid wrong decisions based on structured data. …". Both texts come from the database so that an admin can
+change them. Decisions of the developer (2026-12-01): the welcome text is a `config.yaml` entry like the pinned
+views and reaches `index.html` by the same process; it is below the logo, and the logo is smaller; the explanation of
+the global problems is the config text value of the description of the pinned view "problems" (`docs/todo.md`: "use
+for that the 'description' text of 'pinned views' … in config.yaml"), on the top of the view.
+
+### Findings
+
+- `index.html` is a static page written by hand; the test run writes only the blocks between its markers from
+  `config.yaml` (`html_base::start_page`, `system_views_read_tests::run_pinned_views`), and `start_page` shows the
+  description of a pinned view below the links with its name in front
+- the config of `config.yaml` is imported as config values of the system user, which an admin changes on the config
+  page; all config values are sent to the frontend (`config_numbers::load_cfg`), so the start view reads the
+  description by `$ui_sys->cfg->text_by` with the names `pinned views`, `problems` and `description`
+- the start view (`entry_view`) has the components "Word" (the headline) and "spreadsheet" (`calc_sheet`), which
+  always shows the table of the global problems (`ui_list::start_list`), so the explanation is put in front of the
+  table there; `start_list` itself stays as it is, because the unit snapshots of the start page selections
+  (`start_page_ui_tests`) render it without a config
+- a version literal is only allowed in `version.txt`, so the welcome text names no version number; the
+  signup and login block of the start page already names the version
+- the keys of `config.yaml` need a const (`coding_rule_tests::config_yaml_word_triple_tests`), and the config import
+  creates the triple `welcome text` like `pinned views`
+- the class `logo-section` is also used by the optional pages e.g. `optional/ip_reject.html`, so only the start page
+  gets the smaller logo by the additional class `logo-small`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `config.yaml` (`welcome text`, the description of "problems" starting with "This"), `triples.php` (`WELCOME_TEXT`, `PINNED_START_VIEW`), `html_base.php` (`start_page`, `WELCOME_BEGIN` / `_END`, `CLASS_WELCOME_SECTION`), `index.html` (the markers below the logo), `style_html.css` | the descriptions of the pinned views below their links, a big logo | the welcome text below a smaller logo, no descriptions | the start page |
+| `ui_list.php` (new `start_intro`, `START_INTRO_NAMES`), `component_exe.php` (`calc_sheet`) | — | the description of the pinned view "problems" as a paragraph above the table | the start view |
+| `base_ui_tests.php`, `system_views_read_tests.php` (`run_pinned_views`, `run_start`), `test_base.php` (`welcome_text`), `docs/llm/frontend.md`, `docs/todo.md` | the paragraph of a description on the start page | the welcome text on the start page, the intro on the start view, the todos done removed | the tests and the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` | the paragraph "Global problems: …" | the welcome text between the new markers, written by the run with `AUTO_UPDATE_TEST_FILES` | the start page |
+| `src/test/resources/web/html/views_by_id/start_page/*.html` | — | the paragraph of the explanation above the table | the start view with the config of the database |
+| `src/test/resources/unit/word/list.csv`, `unit/triple/list.csv` and the api fixtures with config values | — | the word `welcome` and the triple `welcome text`, the ids of the later config phrases shifted | the new config key |
+
+### Unexpected changes
+
+## 56. the lib tests in the selected test without all_tests
+
+### Request
+
+"see /docs/llm/coding.md and try to fix 'PHP Fatal error: Uncaught Error: Class
+"Zukunft\ZukunftCom\test\php\utils\all_tests" not found in …/a_selected_test.php:355'" and add the findings here.
+
+### Findings
+
+- the error comes from section 48: `a_selected_test` runs `new lib_tests()->run(new all_tests())`, which was a
+  commented line before; `all_tests.php` is included only by the entry scripts of the full runs (e.g.
+  `test/test_unit.php`), not by `test/test_part.php`, and the class files keep the include commented, so the class
+  is unknown in the selected run
+- `lib_tests::run` asks for `all_tests`, but uses only methods of `test_cleanup` and its parents (`assert`, `file`,
+  `json_remove_volatile`, …), as e.g. `math_tests::run` does
+- with `new all_tests()` the results of the lib tests would also be counted in another test object than the one of
+  the selected run, so they would be missing in its summary
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/unit/lib_tests.php` (`run`, `assert_sql_format`, `assert_json_compact_format`) | `all_tests $t` | `test_cleanup $t` | the lib tests run with any test environment |
+| `src/test/php/unit_write/a_selected_test.php` | `new lib_tests()->run(new all_tests())`, the use of `all_tests` | `new lib_tests()->run($this)` | the selected run counts the lib tests |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| — | — | — | `all_tests` extends `test_cleanup`, so the calls of the full runs stay valid |
+
+### Unexpected changes
+
+## 57. the pinned links with their text and the search text on the start page
+
+### Request
+
+"in the index page show the pinned links with the explaining text e.g. 'Global problems - <descrition>' below each
+other and below that and above the search field the text from 'search text' from config.yaml". Decision of the
+developer (2026-12-01): the text behind a link is its tooltip, because every pinned view has one and the long
+description of "Global problems" stays on the start view.
+
+### Findings
+
+- the developer has changed the welcome text to end with "some samples:" and added the key `search text` below
+  `startup` in `config.yaml`; a key needs a const (`config_yaml_word_triple_tests`)
+- the pinned links are written between their markers below the search field, side by side in one flex row
+  (`pinned-section`), so the markers move up between the welcome text and the search field, and the links are one
+  line each
+- the search text needs its own place directly above the search form, so `index.html` gets a third pair of markers
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `html_base.php` (`start_page`, `SEARCH_TEXT_BEGIN` / `_END`, `CLASS_SEARCH_TEXT_SECTION`), `triples.php` (`SEARCH_TEXT`), `style_html.css` | the links in one row | one line per link with " - " and its tooltip, the search text | the start page |
+| `index.html` | the pinned views below the search field | the pinned views below the welcome text, the markers of the search text above the search field | the order of the start page |
+| `base_ui_tests.php`, `system_views_read_tests.php` (`run_pinned_views`), `test_base.php` (`search_text`), `docs/llm/frontend.md` | — | the line of a link with its tooltip, the search text | the tests and the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` | the links side by side | the links with their tooltip and the search text, written by the run with `AUTO_UPDATE_TEST_FILES` | the start page |
+| `src/test/resources/unit/word/list.csv`, `unit/triple/list.csv` and the api fixtures with config values | — | the word `search` if new and the triple `search text`, the ids of the later config phrases shifted | the new config key |
+
+### Unexpected changes
+
+## 58. the version of the start page from version.txt
+
+### Request
+
+"is it possible to drop the updated version number to the index page text?" and "yes, including the login line": the
+texts of the start page name the version of `version.txt` instead of a version literal.
+
+### Findings
+
+- the welcome text of `config.yaml` names "version 0.0.3" and the hand-written line above signup and login of
+  `index.html` "in this version 0.0.3"; a version literal outside `version.txt` is against the pre-commit checklist
+  and gets outdated with the next version raise
+- the run that writes the texts of the start page has the version as `SYSTEM_MINOR_VERSION`, e.g. 0.0.3 of
+  `CODE_VERSION=0.0.3.0`, which also the copy as json of a page uses
+- the texts of `config.yaml` are also config values of the database, so the placeholder `{version}` keeps them
+  without a version; the run replaces it when it writes the start page
+- with the login line the start page has three texts of `startup`, so `start_page` gets them as one list by their
+  key instead of one parameter per text
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `config.yaml` (`welcome text` with `{version}`, new `login text`), `triples.php` (`LOGIN_TEXT`), `html_base.php` (`start_page` with the texts by key, `START_TEXTS`, `VERSION_PLACEHOLDER`, `LOGIN_TEXT_BEGIN` / `_END`) | "version 0.0.3" in the texts | `{version}` replaced by `SYSTEM_MINOR_VERSION` | the version of `version.txt` |
+| `index.html` | `<p>To be able to change data in this version 0.0.3, please</p>` | the markers of the login text | the login line from `config.yaml` |
+| `base_ui_tests.php`, `system_views_read_tests.php` (`run_pinned_views`), `test_base.php` (`start_texts` instead of `welcome_text` and `search_text`), `docs/llm/frontend.md` | — | the version in the texts, no placeholder left | the tests and the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` | the line above signup and login without markers | the same line written by the run with `AUTO_UPDATE_TEST_FILES` | the start page |
+| `src/test/resources/unit/word/list.csv`, `unit/triple/list.csv` and the api fixtures with config values | — | the word `login` if new and the triple `login text`, the ids of the later config phrases shifted | the new config key |
+
+### Unexpected changes
+
+## 59. the tooltip of a pinned link in the line below the link
+
+### Request
+
+"show the tooltip of the pinned links a line below the link and remove the '-'"
+
+### Findings
+
+- each pinned view is a paragraph of its own, with " - " and the tooltip behind the link (`html_base::start_page`,
+  `PINNED_TEXT_SEP`); a line break inside the paragraph keeps the link and its tooltip together as one block with the
+  gap of the paragraph to the next link
+- before, the developer saw the links side by side on `http://localhost/`, because the served copy
+  `/var/www/html/index.html` was older than the one of the checkout
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `html_base.php` (`start_page`, `PINNED_TEXT_SEP` removed) | `<a …>Global problems</a> - the global issues …` | `<a …>Global problems</a><br>the global issues …` | the tooltip below the link |
+| `base_ui_tests.php`, `docs/llm/frontend.md` | the separator behind the link | the line break below the link | the test and the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` | the tooltip behind the link | the tooltip below the link, written by the run with `AUTO_UPDATE_TEST_FILES` | the start page |
+
+### Unexpected changes
+
+## 60. the link to the idea and introduction in the welcome text
+
+### Request
+
+"on the index page at '... decisions based on structured data. This early version ...' add a link to
+docs/idea_and_intro.md with some explaining text"
+
+### Findings
+
+- `docs/idea_and_intro.md` is shown by `http/docs.php?doc=idea_and_intro` (`markdown::doc_url`, `markdown::DOC_INTRO`),
+  which `html_base` already includes
+- the welcome text is a config text that `start_text` writes escaped, so a link cannot be part of the text itself;
+  like `{version}`, a placeholder `{intro}` marks the place, and the run replaces it by the link
+- the text of the link is a config text of its own (`intro link`), so that an admin can change it like the other
+  texts of the start page
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `config.yaml` (`{intro}` in `welcome text`, new `intro link`), `triples.php` (`INTRO_LINK` in `START_TEXTS`), `html_base.php` (`start_page`, `start_text`, `INTRO_PLACEHOLDER`) | "… structured data. This early version …" | "… structured data. <a href="/http/docs.php?doc=idea_and_intro">…</a> This early version …" | the link to the idea |
+| `base_ui_tests.php`, `docs/llm/frontend.md` | — | the link in the welcome text, no placeholder left | the test and the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` | the welcome text without a link | with the link, written by the run with `AUTO_UPDATE_TEST_FILES` | the start page |
+| `src/test/resources/unit/word/list.csv`, `unit/triple/list.csv` and the api fixtures with config values | — | the words `intro` and `link` if new and the triple `intro link`, the ids of the later config phrases shifted | the new config key |
+
+### Unexpected changes
+
+## 61. the languages in the footer of the start page
+
+### Request
+
+"on the index page at the footer add a line above 'About · Privacy Policy' with the icon for the language menu and
+behind that links to the mayor languages in local language e.g. العربية"
+
+### Findings
+
+- the language menu of the navbar (`html_base::navbar`) has the icon `fas fa-globe` (`icons::GLOBE`) and per
+  language of the database a link with the url var `q` and the code id, named by the local name (`language_list::
+  select_list_item`), e.g. "العربية" of `ar` (`db_code_links/languages.csv`)
+- the languages of the database are English, US English, Deutsch, Italiano, Français, Español, 漢語 and العربية;
+  US English is a regional variant of English (a code id with "_"), so the major languages are the others
+- `index.html` is static and loads no icon font, so the icon needs the stylesheet `external_lib/fontawesome/css/all.css`
+  that the php pages load; the static page links the main script with the language, because it has no view of its own
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `html_base.php` (`start_page` with the languages, `LANGUAGES_BEGIN` / `_END`, `CLASS_LANGUAGE_LINKS`), `index.html` (the markers in the footer, the icon font), `style_html.css` | the footer with About and Privacy Policy | a line above with the globe and a link per major language by its local name | the languages |
+| `test_base.php` (`start_languages`), `system_views_read_tests.php` (`run_pinned_views`), `base_ui_tests.php`, `docs/llm/frontend.md` | — | the major languages of the database, the line in the footer | the tests and the docs |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `index.html` | — | the line of the languages, written by the run with `AUTO_UPDATE_TEST_FILES` | the start page |
+
+### Unexpected changes
+
+## 62. the explanation of the global problems below their title
+
+### Request
+
+"on http://localhost/http/view.php?m=1&dla=table_chart the text 'This is a priority list of the biggest global
+issues ...' should be below the title 'global problems'"
+
+### Findings
+
+- the served page shows the explanation (section 55) above the title, because the title "global problems" is not
+  the component "Word" of the start view but the header of the table (`value_list::table_header`, centred by
+  `html_base::div_center`), which `start_list` returns together with the table; the explanation was put in front of
+  the whole output of `start_list` (`component_exe`)
+- the header is added in `value_list::table_by_related_columns` and, for the charts without the table, in
+  `ui_list::table_with_related_columns` by `table_header_by_related_columns`, so the explanation is handed down to
+  these two places
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `component_exe.php`, `ui_list.php` (`start_list`, `table_with_related_columns` with `$intro_html`) | the explanation in front of the output of `start_list` | the explanation handed to the table | the place below the title |
+| `value_list.php` (`table_by_related_columns` with `$intro_html`) | header and table | header, explanation and table | the explanation below the title |
+| `start_page_ui_tests.php` | — | the explanation between the title and the table, also with the charts only | the test |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `src/test/resources/web/html/views_by_id/start_page/*.html` | the paragraph above the title | the paragraph below the title | the start view with the config of the database |
+
+### Unexpected changes
+
+## 63. the selected test updates the start view of the pod
+
+### Request
+
+"activate in test_part.php also the parts needed to update e.g. http://localhost/http/view.php?m=1&dla=table_chart"
+
+### Findings
+
+- the start view of the pod reads the explanation from the config of the database, so `config.yaml` must be imported
+  again (`import_file::import_config_yaml`, which also drops the cached config); the block is in `a_selected_test`,
+  but commented
+- the pod keeps the rendered pages in `db_cache_page`, so the start view shows the new explanation only after these
+  pages are removed (`db_cache_page::del_all`, as the clear cache action of the admin does)
+- the views of the tests are rendered with an empty frontend config for stable snapshots (`test_lib::ui_test_cache`,
+  `a_selected_test`), so the check of section 55 in `run_start`, which read the explanation by `$ui_sys->cfg`, can
+  never pass; it reads the config of the database by `config_numbers` instead
+- the snapshots of `run_start` stay without the explanation for the same reason; the page of the pod is checked by
+  `localhost_ui_tests::run_start_page` (`SELECTED_START_PAGE`), which stays off
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `a_selected_test.php` | the import of `config.yaml` and `run_start` commented | the import, the removal of the cached pages and `run_start` active | the start view of the pod |
+| `system_views_read_tests.php` (`run_start`) | the explanation of `$ui_sys->cfg` | the explanation of the config of the database | a check that can pass |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the database of the developer | — | the config values of `config.yaml` e.g. the description starting with "This", no cached page | the import and the cache |
+| `src/test/resources/web/html/views_by_id/start_page/*.html` | — | — | the views of the tests have no config, so no explanation |
+
+### Unexpected changes
+
+## 64. the start view snapshots with the explanation and the start page without texts
+
+### Request
+
+"activate also SELECTED_START_PAGE and fix that the start view snapshots in views_by_id/start_page/ stay without the
+explanation, because the views are rendered without a config. My section 62 expected them to change and if in
+config.yaml the 'welcome text', 'intro link' and 'search text' is empty the start page should be shown as before with
+the pinned links below the search field and without the tooltip written. create a test for this case."
+
+### Findings
+
+- `views_by_id/start_page/` has three snapshots: `1_start_page.html` and `1_start_page_more.html` are rendered by
+  `system_view_ui_tests::assert_views_by_id` without a database, `1_start_page_details.html` is fetched from the pod
+  by `localhost_ui_tests::run_start_page` (`SELECTED_START_PAGE`)
+- the start view reads the explanation from `$ui_sys->cfg`, which is an empty `config_ui` in the unit test
+  (`test_lib::ui_test_cache`); the other unit ui tests set a config of one value for a test the same way
+  (`base_ui_tests` for the font with `test_values::value_list_config_text`), so the two start view renders get a
+  config with only the description of the pinned start view of `config.yaml` and the other views keep the empty one
+- the views of `run_start` are rendered the same way, so they get the description of the database config the check
+  above them has read
+- the pod snapshot shows the explanation once the PHP changes are synced to `/var/www/html`, because the selected
+  test imports `config.yaml` again and removes the cached pages (section 63)
+- the first start page linked the pinned views in one row below the search field with the tooltip only as the
+  title of the link (`git show HEAD:index.html`); without the welcome text, the intro link and the search text the
+  links are written there again, which needs a second pair of markers below the search field in `index.html`
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `html_base.php` (`start_page`), `index.html`, `style_html.css` | the pinned views always above the search field with the tooltip below each link | without the three texts the links in one row below the search field, the tooltip only as the title | the start page as before without texts |
+| `system_view_ui_tests.php`, `system_views_read_tests.php` (`run_start`), `test_values.php` | the start views rendered with an empty config | with a config of the explanation | the start view snapshots with the explanation |
+| `a_selected_test.php`, `base_ui_tests.php` | `SELECTED_START_PAGE` false; no test without texts | true; a test of the start page without texts | the pod snapshot and the new case |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `views_by_id/start_page/1_start_page.html`, `1_start_page_more.html`, `1_start_page_details.html` | the title, then the table | the title, the explanation, then the table | the start view with the explanation (the details only after the sync of `/var/www/html`) |
+| the snapshots of `run_start` (`views_by_object/triple/entry_view_triple_170*.html`) | the same | the same | the same |
+| `index.html` | — | the empty block of the pinned links below the search field | the texts of `config.yaml` are set |
+
+### Unexpected changes
+
+## 65. the backfire effect in the full load
+
+### Request
+
+"add src/test/resources/import/backfire_effect.json to the full load files"
+
+### Findings
+
+- `test/test_full_load.php` (and `test/test_re_pin.php`) import the sample files of
+  `test_files::TEST_DATA_FILES_NOT_REVIEWED` by `all_unit_write_tests::import_test_data`; the consts of these files
+  are in the block "json files with sample data that only the full load … imports" of `src/test/php/const/files.php`
+- a file appended at the end of the list shifts no id that a test pins; the file is valid json
+- `coding_rule_tests` checks that a load list names every json file, so the new file needs this entry anyway
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `src/test/php/const/files.php` | — | `IMPORT_BACKFIRE_EFFECT` and its entry at the end of `TEST_DATA_FILES_NOT_REVIEWED` | the backfire effect in the full load |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| the database after `test_full_load.php` | — | the words, triples and values of `backfire_effect.json` | the import |
+
+### Unexpected changes
+
+## 66. the object name exceptions doc after the start view config
+
+### Request
+
+"see /docs/llm/coding.md and try to fix '006.4323 ERROR check that the object name exceptions doc is updated:
+diff: 13280//+, $start_cfg//, …' if needed and if yes add the findings to docs/llm/log"
+
+### Findings
+
+- `docs/code_object_name_exceptions.md` is generated by `coding_rule_tests::php_class_name_check` from every
+  `$var = new <class>`; the error reports that the generated text differs from the file, which the run has
+  rewritten (`AUTO_UPDATE_TEST_FILES`), so the next run passes without a change
+- two names of sections 63 and 64 changed the doc:
+  - `config_numbers: $db_cfg` (`system_views_read_tests::run_start`): `config_numbers` has the suggested var name
+    `$cfg`, so this is a real deviation; `$cfg` was taken by the view context of `run_start`, so the check of the
+    database config moves into its own function `assert_start_intro`, where the config is `$cfg`
+  - `config: … $start_cfg …` (`system_view_ui_tests::assert_views_by_id`): the frontend `config` has no suggested
+    var name, so every name of it is listed in the second section; this entry is a report and no deviation, so the
+    name stays
+- the doc is not edited by hand; the next run removes the line `config_numbers: $db_cfg` again, so it reports this
+  check once more and then passes
+
+### Expected changes
+
+| file | old lines | new lines | target / reason |
+|---|---|---|---|
+| `system_views_read_tests.php` | the check of the database config in `run_start` with `$db_cfg` | the check in `assert_start_intro` with `$cfg` | the suggested var name of `config_numbers` |
+
+### Changes that the expected changes might cause
+
+| file | old lines | new lines | why a change is expected |
+|---|---|---|---|
+| `docs/code_object_name_exceptions.md` | `config_numbers: $db_cfg` | — | the deviation is gone; written by the next run |
 
 ### Unexpected changes

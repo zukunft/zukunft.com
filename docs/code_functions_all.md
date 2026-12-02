@@ -7388,6 +7388,7 @@
     \-- phrases_related - section for function phrases_related missing in /component/execute/ui_list.php
     \-- list_sort - section for function list_sort missing in /component/execute/ui_list.php
     \-- start_list - section for function start_list missing in /component/execute/ui_list.php
+    \-- start_intro - section for function start_intro missing in /component/execute/ui_list.php
     \-- add_start_page_data - section for function add_start_page_data missing in /component/execute/ui_list.php
     \-- result_changes - section for function result_changes missing in /component/execute/ui_list.php
 \-- ui_log
@@ -10435,6 +10436,9 @@
         \-- list_sort - @param phrase $phr the start phrase to select the rows
     \-- start_list
         \-- ui_list - the table of the start view: the values of the "global problem" phrase with one column per
+    \-- start_intro
+        \-- ui_list - the explanation of the start view below the title of its table e.g. how to adjust the assumptions 
+                of the global
     \-- add_start_page_data
         \-- ui_list - load all data of the start view table into the request cache, so that the creation of the
     \-- result_changes
@@ -10647,7 +10651,8 @@
     \-- forward_url_page
         \-- html_base - @param string $url the complete url that the forward page opens e.g. the url of a pinned view
     \-- start_page
-        \-- html_base - write the font and the colours and the links to the pinned views between the markers of the
+        \-- html_base - write the font and the colours,
+                 the texts of the start page and the links to the pinned views between
     \-- static_page
         \-- html_base - write the font and the colours of config.yaml between the markers in the head of a static
 \-- lists

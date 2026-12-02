@@ -153,6 +153,9 @@ use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 class ui_list extends ui_base
 {
 
+    // the names of the config text value with the explanation of the start view (start_intro)
+    const array START_INTRO_NAMES = [triples::PINNED_VIEWS, triples::PINNED_START_VIEW, words::DESCRIPTION];
+
     // the steps of a table with related columns, each booked with its own time next to the component type in the
     // url to html time of the time report (see data_object::html_step), so that a slow table shows its slow part
     const string STEP_START_PAGE_DATA = 'start page data';
@@ -1661,6 +1664,8 @@ class ui_list extends ui_base
      * @param array $col_names the own column phrase names of the table, e.g. lifetime and annual
      *                         of a use case page; empty for the system column tiers
      * @param api_type_list $typ_lst with api_types::LOAD_PER_PHRASE the missing operands are loaded with a call per phrase instead of one paged call
+     * @param string $intro_html the html code of an explanation below the header and above the table or the charts
+     *                           e.g. of the global problems of the start view (start_intro), '' for none
      * @return string the html code of the value table or '' if the phrase has no values
      */
     function table_with_related_columns(
@@ -1676,7 +1681,8 @@ class ui_list extends ui_base
         bool                                   $value_rows_only = false,
         ?phrase_list                           $add_lst = null,
         array                                  $col_names = [],
-        api_type_list                          $typ_lst = new api_type_list()
+        api_type_list                          $typ_lst = new api_type_list(),
+        string                                 $intro_html = ''
     ): string
     {
         $result = '';
@@ -1754,7 +1760,7 @@ class ui_list extends ui_base
                     $result = $this->html_step(self::STEP_TABLE_HTML, fn() => $tbl_lst->table_by_related_columns(
                         $msg, $phr_lst, $col_order, $with_header, $with_border, $rel_lst,
                         null, $url_array, $col_values_only, $col_tiers, $with_variance,
-                        $value_rows_only));
+                        $value_rows_only, $intro_html));
                     log_debug('table of ' . $tbl_lst->count() . ' numbers created', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
                 } else {
                     // without the table its header says what the charts are about, centred above
@@ -1765,7 +1771,8 @@ class ui_list extends ui_base
                         $head = $tbl_lst->table_header_by_related_columns($msg, $phr_lst, $col_order,
                             $dto?->phr_lst, null, $url_array, $col_values_only, $value_rows_only);
                     }
-                    $result = $html->div($head, styles::CHART_HEAD);
+                    // the explanation below the header and above the charts
+                    $result = $html->div($head, styles::CHART_HEAD) . $intro_html;
                 }
                 if ($form->with_chart()) {
                     if ($dto != null) {
@@ -7532,12 +7539,15 @@ class ui_list extends ui_base
      * @param user_message $msg to collect the load warnings for the user
      * @param array $url_array the url parameters of the start page, which name the list size
      *                         that a "... more" click has raised
+     * @param string $intro_html the explanation of the start view below the title of the table (start_intro), ''
+     *                           for none
      * @return string the html code for the start view as a table
      */
     function start_list(
         data_object  $dto,
         user_message $msg,
-        array        $url_array = []
+        array        $url_array = [],
+        string       $intro_html = ''
     ): string
     {
         // the data is loaded already by the page cache step (see view_exe::add_page_cache), so
@@ -7553,7 +7563,21 @@ class ui_list extends ui_base
         // all in a column left out is no part of the ranking either, e.g. the reward ratio row
         // of a problem, so the ranking shows the rows with a number only
         return $this->table_with_related_columns($phr->obj(), $msg, $dto, true, false, $url_array,
-            true, value_list::COLUMN_TIERS_EX_MAIN, false, true, $child_lst);
+            true, value_list::COLUMN_TIERS_EX_MAIN, false, true, $child_lst, intro_html: $intro_html);
+    }
+
+    /**
+     * the explanation of the start view below the title of its table e.g. how to adjust the assumptions of the global
+     * problems (start_list)
+     *
+     * @param string|null $text the description of the pinned view of the start view (config.yaml startup > pinned
+     *                          views > problems) of the config, which an admin can change (START_INTRO_NAMES)
+     * @return string the html code of the explanation as a paragraph, '' without a text
+     */
+    function start_intro(?string $text): string
+    {
+        $html = new html_base();
+        return ($text ?? '') == '' ? '' : $html->p($html->esc($text));
     }
 
     /**

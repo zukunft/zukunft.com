@@ -128,6 +128,18 @@ class triples
     const string PREVIEW_NEGATIVE = 'preview negative';
     // the views linked on the start page (config.yaml system view startup)
     const string PINNED_VIEWS = 'pinned views';
+    // the url name of the pinned view of the start view, whose description the start view shows above its table
+    const string PINNED_START_VIEW = 'problems';
+    // the text below the logo of the start page (config.yaml system view startup)
+    const string WELCOME_TEXT = 'welcome text';
+    // the text above the search field of the start page (config.yaml system view startup)
+    const string SEARCH_TEXT = 'search text';
+    // the text above the signup and the login button of the start page (config.yaml system view startup)
+    const string LOGIN_TEXT = 'login text';
+    // the text of the link to the idea and introduction in the welcome text (config.yaml system view startup)
+    const string INTRO_LINK = 'intro link';
+    // the texts of the start page in the order of the page (html_base::start_page)
+    const array START_TEXTS = [self::WELCOME_TEXT, self::INTRO_LINK, self::SEARCH_TEXT, self::LOGIN_TEXT];
     // the config.yaml keys whose sub keys are names of the data e.g. the url name of a pinned view,
     // which therefore need no word const (see coding_rule_tests::config_yaml_word_triple_tests)
     const array CONFIG_DATA_KEYS = [self::PINNED_VIEWS];

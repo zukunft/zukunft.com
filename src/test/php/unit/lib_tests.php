@@ -81,7 +81,7 @@ use Zukunft\ZukunftCom\main\php\web\ref\ref as ref_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
 use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\create\test_const;
-use Zukunft\ZukunftCom\test\php\utils\all_tests;
+use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\utils\test_api;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
@@ -89,7 +89,7 @@ global $db_con;
 
 class lib_tests
 {
-    function run(all_tests $t): void
+    function run(test_cleanup $t): void
     {
         global $debug;
         global $sys;
@@ -2375,7 +2375,7 @@ class lib_tests
         $t->assert_false($test_name, $result);
     }
 
-    private function assert_sql_format(string $test_name, string $file_name, all_tests $t): void
+    private function assert_sql_format(string $test_name, string $file_name, test_cleanup $t): void
     {
         $lib = new library();
         $target = $t->file($file_name);
@@ -2391,10 +2391,10 @@ class lib_tests
      *
      * @param string $test_name the description of the test
      * @param string $file_name the resource file with the expected compact format
-     * @param all_tests $t the test environment
+     * @param test_cleanup $t the test environment
      * @return void
      */
-    private function assert_json_compact_format(string $test_name, string $file_name, all_tests $t): void
+    private function assert_json_compact_format(string $test_name, string $file_name, test_cleanup $t): void
     {
         $lib = new library();
         $target = $t->file($file_name);
