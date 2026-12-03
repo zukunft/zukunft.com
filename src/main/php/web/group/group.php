@@ -153,15 +153,6 @@ class group extends sandbox_named
         return $this->lst;
     }
 
-    function set_lst_dsp(array $lst): void
-    {
-        $phr_lst_ui = array();
-        foreach ($lst as $phr) {
-            $phr_lst_ui[] = $phr->dsp_obj();
-        }
-        $this->set_lst($phr_lst_ui);
-    }
-
     /**
      * @returns array with all unique phrase ids og this list
      */

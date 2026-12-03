@@ -405,7 +405,7 @@ shared by `participant count`, `actor count`, `scan count`, `laptop count`,
 etc., each expressed as `{from: "count", verb: "of", to: "<thing>"}`. A
 multi-word word would lock that reuse away.
 
-Three narrow exceptions where a space inside a word name is unavoidable:
+Four narrow exceptions where a space inside a word name is unavoidable:
 
 1. **Parenthetical disambiguation labels** (`second (time)`, `year (unit)`,
    `degree (angle)`) are **triple names**, not word names — they are the
@@ -417,6 +417,18 @@ Three narrow exceptions where a space inside a word name is unavoidable:
 3. **External identifiers** carried verbatim (a Wikipedia slug used in a `refs`
    entry, e.g. `Mental_chronometry`) are not word names and are not subject to
    this rule.
+4. **Percent typed words** (`percent per year`) stay a word, because a percent
+   typed triple is a ratio unit, which is never shown times 100
+   (`phrase::is_ratio_unit`).
+
+A hyphen (`smoke-free`), a number followed by letters (`CO2eq`) or parts by case
+(`CHFPerShare`) join words like a space, so the same rule applies: `smoke-free`
+is the triple `{from: "free", verb: "of", to: "smoke"}` and an adjective compound
+follows the seed pattern `{noun kind of adjective}` e.g. `low-income` =
+`{from: "income", verb: "kind of", to: "low"}`. Such a name stays a word only if
+`src/test/resources/unit/json/word_join_exceptions.txt` lists it: a prefix that is
+no word of its own (`non-`, `self-`), a fixed term that means more than its parts
+(`half-life`, `write-off`), a unit symbol (`kWh`) or an external key.
 
 If you find yourself adding a multi-word `name` to the `words` array, stop and
 decompose first — add the missing single-word atoms (often half are already in

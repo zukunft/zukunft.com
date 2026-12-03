@@ -1037,7 +1037,10 @@
       "name": "dependent"
     },
     {
-      "name": "working-age"
+      "name": "age"
+    },
+    {
+      "name": "working"
     },
     {
       "name": "male"
@@ -2071,6 +2074,12 @@
       "from": "population",
       "verb": "kind of",
       "to": "dependent"
+    },
+    {
+      "name": "working-age",
+      "from": "age",
+      "verb": "kind of",
+      "to": "working"
     },
     {
       "name": "working-age population",

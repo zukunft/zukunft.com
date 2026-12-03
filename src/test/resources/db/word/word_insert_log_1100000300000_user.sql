@@ -31,4 +31,4 @@ SELECT word_insert_log_1100000300000_user
         179::bigint,
         null::text,
         null::bigint,
-        275::bigint);
+        270::bigint);

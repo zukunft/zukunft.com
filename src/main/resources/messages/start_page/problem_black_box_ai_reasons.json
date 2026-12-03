@@ -61,8 +61,7 @@
       "name": "verification"
     },
     {
-      "name": "high-risk",
-      "description": "classified as a high risk for the health, safety or fundamental rights of persons, e.g. under the EU AI Act"
+      "name": "risk"
     },
     {
       "name": "investment"
@@ -298,6 +297,13 @@
       "from": "artificial intelligence",
       "verb": "can be",
       "to": "black-box"
+    },
+    {
+      "name": "high-risk",
+      "from": "risk",
+      "verb": "kind of",
+      "to": "high",
+      "description": "classified as a high risk for the health, safety or fundamental rights of persons, e.g. under the EU AI Act"
     },
     {
       "name": "high-risk AI",

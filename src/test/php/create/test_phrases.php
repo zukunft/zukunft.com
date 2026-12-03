@@ -1422,6 +1422,54 @@ class test_phrases
     }
 
     /**
+     * @param bool $with_calculator false if the phrase that refines global warming has no calculator view
+     * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
+     * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
+     *         only "global warming", so that the cost calculator explains every number of the row of
+     *         global warming that no other calculator explains better
+     */
+    function list_global_warming_calculator_ui(bool $with_calculator = true, bool $with_gain = false): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_warming_cost_calculator($with_calculator)->phrase());
+        if ($with_gain) {
+            $this->add_gain_calculator($lst);
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
+     * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
+     *         "global warming" and "potential loss" like climate_change_costs.json, so that the cost
+     *         calculator explains only the loss of global warming
+     */
+    function list_global_warming_loss_calculator_ui(bool $with_gain = false): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_warming_cost_calculator()->phrase());
+        $lst->add($t_trp->global_warming_cost_calculator_loss()->phrase());
+        if ($with_gain) {
+            $this->add_gain_calculator($lst);
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param phrase_list $lst the list that gets the links of the gain calculator of global warming,
+     *                         which refines "global warming" and "potential gain"
+     * @return void
+     */
+    private function add_gain_calculator(phrase_list $lst): void
+    {
+        $t_trp = new test_triples($this->env);
+        $lst->add($t_trp->cbam_gain_calculator_problem()->phrase());
+        $lst->add($t_trp->cbam_gain_calculator_gain()->phrase());
+    }
+
+    /**
      * @return phrase_list_ui the global problems with "global warming reason" linked only to the
      *         reason that the row of global warming shows already, like proprietary software in
      *         problem_main_reasons.json, which has one reason and no list of its reasons

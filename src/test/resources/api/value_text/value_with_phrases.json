@@ -1,24 +1,24 @@
 {
-    "id": "0f-2V+2Z+2e+",
+    "id": "0l-2Q+2U+2Z+",
     "description": "URL of this zukunft.com pod from the system configuration",
     "phrases": [
         {
-            "id": 298,
+            "id": 293,
             "name": "zukunft.com",
             "class": "word"
         },
         {
-            "id": 171,
+            "id": 177,
             "name": "system configuration",
             "class": "triple"
         },
         {
-            "id": 289,
+            "id": 284,
             "name": "pod",
             "class": "word"
         },
         {
-            "id": 293,
+            "id": 288,
             "name": "url",
             "class": "word"
         }

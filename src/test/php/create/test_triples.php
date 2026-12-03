@@ -2526,6 +2526,93 @@ class test_triples extends test_objects
     }
 
     /**
+     * @param bool $with_calculator false for the same phrase without the calculator view
+     * @return triple "global climate change cost 2026", the page phrase of the cost calculator of climate_change_costs.json
+     */
+    function global_climate_change_cost(bool $with_calculator = true): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID, triple_names::GLOBAL_CLIMATE_CHANGE_COST);
+        if ($with_calculator) {
+            $trp->set_view_id(views::CALCULATOR_ID);
+        }
+        return $trp;
+    }
+
+    /**
+     * @param bool $with_calculator false if the refining phrase has no calculator view
+     * @return triple "global warming cost calculator": "global climate change cost 2026" "refines"
+     *         "global warming", so that the cost calculator explains the numbers of global warming
+     */
+    function global_warming_cost_calculator(bool $with_calculator = true): triple
+    {
+        return $this->calculator_refines($this->global_climate_change_cost($with_calculator),
+            $this->global_warming(), triple_names::GLOBAL_WARMING_COST_CALCULATOR_ID,
+            triple_names::GLOBAL_WARMING_COST_CALCULATOR);
+    }
+
+    /**
+     * @return triple "global warming cost calculator loss": "global climate change cost 2026"
+     *         "refines" "potential loss", so that the cost calculator explains only the loss of global warming
+     */
+    function global_warming_cost_calculator_loss(): triple
+    {
+        return $this->calculator_refines($this->global_climate_change_cost(),
+            $this->potential_loss(), triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS_ID,
+            triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS);
+    }
+
+    /**
+     * @return triple "public CBAM calculation gain for global warming 2026", the page phrase of a
+     *         calculator of the gain of a solution of global warming
+     */
+    function cbam_gain_calculator(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CBAM_GAIN_CALCULATOR_ID, triple_names::CBAM_GAIN_CALCULATOR);
+        $trp->set_view_id(views::CALCULATOR_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple that the gain calculator "refines" "global warming"
+     */
+    function cbam_gain_calculator_problem(): triple
+    {
+        return $this->calculator_refines($this->cbam_gain_calculator(),
+            $this->global_warming(), triple_names::CBAM_GAIN_CALCULATOR_PROBLEM_ID,
+            triple_names::CBAM_GAIN_CALCULATOR_PROBLEM);
+    }
+
+    /**
+     * @return triple that the gain calculator "refines" "potential gain", so that it explains only the gain of global warming
+     */
+    function cbam_gain_calculator_gain(): triple
+    {
+        return $this->calculator_refines($this->cbam_gain_calculator(),
+            $this->potential_gain(), triple_names::CBAM_GAIN_CALCULATOR_GAIN_ID,
+            triple_names::CBAM_GAIN_CALCULATOR_GAIN);
+    }
+
+    /**
+     * @param triple $calc the page phrase with the calculator view e.g. "global climate change cost 2026"
+     * @param triple $refined the phrase whose numbers the calculator explains e.g. "global warming" or "potential loss"
+     * @param int $id the unit test id of the link
+     * @param string $name the name of the link
+     * @return triple that the calculator "refines" the given phrase
+     */
+    private function calculator_refines(triple $calc, triple $refined, int $id, string $name): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set($id, $name);
+        $trp->set_from($calc->phrase());
+        $trp->set_verb($t_vrb->verb_refines());
+        $trp->set_to($refined->phrase());
+        return $trp;
+    }
+
+    /**
      * @return triple "column reason" that defines "reason" as a main table column
      */
     function column_reason(): triple

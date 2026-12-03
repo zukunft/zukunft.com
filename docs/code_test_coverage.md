@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1805 of 6615 public functions have at least 2 unit test calls; the 4601 functions below do not; the 209 functions of the last section are called nowhere
+1807 of 6617 public functions have at least 2 unit test calls; the 4602 functions below do not; the 208 functions of the last section are called nowhere
 
-## 1823 functions of main backend have no test at all
+## 1824 functions of main backend have no test at all
 
 ```
 \-- application
@@ -203,6 +203,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_usr_cfg - 0 unit test calls
     \-- phrase_code_ids - 0 unit test calls
     \-- phrase_ids - 0 unit test calls shared by 3 classes
+\-- convert_csv
+    \-- is_template - 0 unit test calls
 \-- data_object
     \-- add_calc_validation - 0 unit test calls
     \-- add_formula_without_ready_check - 0 unit test calls
@@ -2114,7 +2116,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- btn_add_value - 0 unit test calls shared by 2 classes
     \-- del_value - 0 unit test calls
     \-- edit - 0 unit test calls
-    \-- edit_value - 0 unit test calls
     \-- find - 0 unit test calls
     \-- un_filter - 0 unit test calls
     \-- undo - 0 unit test calls shared by 2 classes
@@ -2504,6 +2505,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_value_quality - 0 unit test calls shared by 3 classes
     \-- main_word - 0 unit test calls shared by 2 classes
     \-- name_link_plural - 0 unit test calls shared by 4 classes
+    \-- name_link_to - 0 unit test calls
     \-- name_link_with_tip - 0 unit test calls
     \-- name_linked - 0 unit test calls shared by 10 classes
     \-- number_symbol - 0 unit test calls
@@ -2523,6 +2525,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- assume_time - 0 unit test calls shared by 4 classes
     \-- btn_add_value - 0 unit test calls shared by 2 classes
     \-- cached_phrase - 0 unit test calls
+    \-- calculator_url - 0 unit test calls
     \-- category_subtitle - 0 unit test calls
     \-- child_links - 0 unit test calls
     \-- children - 0 unit test calls shared by 6 classes
@@ -2595,7 +2598,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_phrases_of_fields - 0 unit test calls shared by 2 classes
 \-- result_list
     \-- display_linked - 0 unit test calls shared by 7 classes
-    \-- frm_links_html - 0 unit test calls
     \-- get_by_formula - 0 unit test calls
     \-- load_by - 0 unit test calls
     \-- load_by_formula - 0 unit test calls shared by 3 classes
@@ -5418,6 +5420,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- btn_unfilter
     \-- btn_yesno
     \-- confirm - maybe called by name
+    \-- edit_value
 \-- component
     \-- style_text
 \-- config
@@ -5436,7 +5439,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- frontend
     \-- start_ui
 \-- group
-    \-- set_lst_dsp
     \-- unset_name_link_dirty
     \-- unset_name_tip_dirty
 \-- hist_log
@@ -5467,14 +5469,11 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_or_can_be
 \-- phrase_list
     \-- result_phrases_most_relevant
-\-- result
-    \-- explain - maybe called by name
 \-- result_list
+    \-- frm_links_html
     \-- load_by_group - maybe called by name
 \-- sys_log
     \-- page_view
-\-- triple_list
-    \-- graph - maybe called by name
 \-- type_lists
     \-- url_key_to_type_list
 \-- ui_list

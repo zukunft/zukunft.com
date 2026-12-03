@@ -22,4 +22,4 @@ SELECT value_text_delete_log
         3,
         350,
         'zukunft.com',
-        '0f-2V+2Z+2e+');
+        '0l-2Q+2U+2Z+');

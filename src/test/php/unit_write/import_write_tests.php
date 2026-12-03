@@ -50,6 +50,12 @@ include_once test_paths::UNIT . 'db_cache_tests.php';
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\api\ui_config;
+use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
@@ -83,6 +89,9 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class import_write_tests
 {
+    // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
+    const string EXPORT_TYPE = 'phraseData';
+
     function run(test_cleanup $t): void
     {
         global $db_con;
@@ -375,7 +384,73 @@ class import_write_tests
 
         $this->assert_config_cache_drop($t, $ts, $imf);
 
+        $this->run_api_json($t);
+
         $db_con->check_sequences();
+    }
+
+    /**
+     * the import of a json file through the json api, like the import button of the calculator editor does it: the
+     * file of the climate change cost calculator, which the db setup has imported, is sent again, which changes no row,
+     * so nothing needs a cleanup; the api imports as the admin of the session, so without the admin login the tests
+     * are skipped with a warning
+     *
+     * @param test_cleanup $t the test environment with the admin session of api_login
+     * @return void
+     */
+    function run_api_json(test_cleanup $t): void
+    {
+        global $mtr;
+        $ts = 'db write import via the json api ';
+        $t->subheader($ts . 'calculator file');
+        // a run of selected tests has no admin session yet, so it is opened and closed here
+        $own_login = false;
+        if ($t->api_session_token() == '') {
+            $own_login = $t->api_login();
+        }
+        if ($t->api_session_token() == '') {
+            // the admin login may time out during a full run (see test_base::login_admin_cookie)
+            $t->dsp_warning('the json api import tests are skipped, because the admin login has not been possible');
+        } else {
+            $msg = new user_message($t->usr1);
+            $lib = new library();
+            $url = new html_base()->url_api(rest_ctrl::JSON);
+            $json = json_decode(file_get_contents(cfg_files::CLIMATE_CHANGE_COSTS_FILE), true) ?? [];
+            $page_name = $json[json_fields::SELECTION][0][json_fields::NAME] ?? '';
+            $val_lst = $json[json_fields::VALUES] ?? [];
+            $val_json = end($val_lst) ?: [];
+
+            $test_name = 'the db setup has imported the page phrase of the calculator file';
+            $page = new triple($t->usr1);
+            $page->load_by_name($page_name, $msg);
+            $page_id = $page->id();
+            $t->assert_greater_zero($test_name, $page_id, test_base::TIMEOUT_LIMIT_DB);
+
+            $test_name = 'the calculator file sent again to the json api is imported without a message';
+            $answer = json_decode($t->api_call_timed(rest_ctrl::PUT, $url, $json), true) ?? [];
+            $t->assert($test_name, $answer[json_fields::MSG] ?? '', '', $t::TIMEOUT_LIMIT_IMPORT);
+
+            $test_name = '... and its page phrase is not added a second time';
+            $page = new triple($t->usr1);
+            $page->load_by_name($page_name, $msg);
+            $t->assert($test_name, $page->id(), $page_id, test_base::TIMEOUT_LIMIT_DB);
+
+            $test_name = '... and the last value of the file keeps its number';
+            $val = new value($t->usr1);
+            $val->load_by_names($val_json[json_fields::WORDS] ?? [], $msg);
+            $t->assert($test_name, $val->number(), $val_json[json_fields::NUMBER] ?? null, test_base::TIMEOUT_LIMIT_DB);
+
+            // negative: a part of the phraseData answer that is no import data e.g. of an export sent without a change
+            $test_name = 'a json with the type of an export is refused by the json api';
+            $export_part = [json_fields::TYPE_NAME => self::EXPORT_TYPE];
+            $answer = json_decode($t->api_call_timed(rest_ctrl::PUT, $url, $export_part), true) ?? [];
+            $unknown_var = [msg_id::VAR_NAME => json_fields::TYPE_NAME];
+            $unknown_txt = $lib->msg_var_text([[msg_id::IMPORT_UNKNOWN_ELEMENT, $unknown_var]], $mtr);
+            $t->assert_text_contains($test_name, $answer[json_fields::MSG] ?? '', $unknown_txt);
+        }
+        if ($own_login) {
+            $t->api_logout();
+        }
     }
 
     /**

@@ -254,7 +254,75 @@ function pressCreatePdf() {
     click('[data-act="createPdf"]');
 }
 
+/* the element with the text of the file that the import scenario chooses, which the test writes into the page
+   (use_case_ui_tests::scenario_page), and its attribute with the name of the file */
+const IMPORT_FILE_TEXT_ID = "importFileText";
+const IMPORT_FILE_NAME_ATTR = "data-name";
+/* the name and the text of a file that is no json */
+const NO_JSON_NAME = "no_json.json";
+const NO_JSON_TEXT = "this is no json";
+/* the time between two checks of the step that an import has reached */
+const WAIT_STEP_MS = 10;
+
+/* the promise that ends when the check is true; a check that never gets true leaves the scenario unended */
+function waitFor(check) {
+    return new Promise(function (resolve) {
+        const step = function () {
+            if (check()) {
+                resolve();
+            } else {
+                setTimeout(step, WAIT_STEP_MS);
+            }
+        };
+        step();
+    });
+}
+
+/* press Import as on a pod and choose the file: the file input gets the file and its change event, like after the
+   file dialog that Import opens; the first fetch, the import, answers ok and the next one never answers, and each
+   fetch writes its method, its route and its body into the calls */
+function pressImport(file) {
+    SOURCE.mode = "api";
+    SOURCE.online = true;
+    const calls = [];
+    window.fetch = function (url, opts) {
+        calls.push({method: opts.method, route: url, body: opts.body === undefined ? "" : opts.body});
+        return calls.length === 1 ? Promise.resolve(new Response("{}", {status: 200})) : new Promise(function () {
+        });
+    };
+    refreshStatus();
+    const shown = !document.getElementById("btnImport").hidden;
+    const chosen = new DataTransfer();
+    chosen.items.add(file);
+    const input = document.getElementById("importFile");
+    input.files = chosen.files;
+    input.dispatchEvent(new Event("change"));
+    return {shown: shown, calls: calls};
+}
+
 const SCENARIOS = {
+    /* the user presses Import and chooses the json file of a page, which the editor sends to the pod and then loads */
+    import_file: function () {
+        const text = document.getElementById(IMPORT_FILE_TEXT_ID);
+        const file = new File([text.textContent], text.getAttribute(IMPORT_FILE_NAME_ATTR), {type: "application/json"});
+        const imp = pressImport(file);
+        return waitFor(function () {
+            return imp.calls.length > 1;
+        }).then(function () {
+            const phrase = document.getElementById("phraseIn").value;
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, phrase: phrase});
+        });
+    },
+    /* the user presses Import and chooses a file that is no json, which the editor names in a notice */
+    import_no_json: function () {
+        const imp = pressImport(new File([NO_JSON_TEXT], NO_JSON_NAME));
+        const host = document.getElementById("noticeHost");
+        return waitFor(function () {
+            return host.textContent.includes(NO_JSON_NAME);
+        }).then(function () {
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, notice: host.textContent});
+        });
+    },
     /* the user changes the expression of the autarky formula and saves it */
     autarky_formula: function () {
         selectFormula(AUTARKY_FORMULA);

@@ -108,6 +108,17 @@ if the job is done the frontend should get a message and if the results of the f
 and the backend calculation does not match a error log message with the diff should be added to the log
 and shown to the user.
 
+### calculator of a table row in every table
+
+a number of a table opens the calculator whose refined phrases are all phrases of the number
+(`phrase_list::calculator_url`) if the related phrases of the table hold every `<calculator phrase> refines <phrase>`
+triple of that calculator; only the start page loads these triples (`ui_list::start_page_children`), and only of
+the calculators that refine a problem of a row, so a calculator that refines e.g. only "potential loss" is not
+found there, and the table of any other phrase opens a calculator only if another component has loaded the
+refining triples; if that component has loaded only some of them, e.g. "refines global warming" without "refines
+potential loss", the calculator is taken for one that refines fewer phrases and opens from more numbers, so every
+table should load the links of the calculators of its related phrases like the start page does.
+
 
 ## test factory inconsistencies
 
@@ -775,8 +786,8 @@ every display function of `src/main/php/web` takes the url parameters of the cal
 - `hist_log::dsp_log_view` calls `word::dsp_hist($msg, 1, 20, '', $url_arr)`, which exists
   nowhere in the frontend word class, so the view change log of a word is dead code until
   `word::dsp_hist` is written like `formula::dsp_hist`
-- the review functions `result::explain` and `formula_list::tbl` are not tested - decide whether
-  the two are rebuilt on the frontend objects or removed
+- the review function `formula_list::tbl` is not tested - decide whether it is rebuilt on the
+  frontend objects or removed
 - `page_url` and the back url builders are tested in `unit_ui/base_ui_tests` only, which the
   coverage report (`docs/code_test_coverage.md`, unit tests only) does not count
 
@@ -1463,7 +1474,7 @@ the legacy controller http_old/word_add.php has been replaced by the word_add vi
 
 allow the user to link the new word to an existing word while adding it, as the old controller did with the url parameters 'add', 'verb' and 'word': add a verb and a target phrase selector to the word_add form, read them in web/word/word.php::url_mapper via url_var::VERB and url_var::WORD and, after the word has been created, save the corresponding triple. Without this the link parameters are silently dropped
 
-fix the "Add similar word" button in src/main/php/web/word/triple_list.php that already calls url_new(views::WORD_ADD_ID, ...) with 'verb=...&word=...&type=...': it uses the human readable keys instead of the url_var codes (url_var::VERB 'b', url_var::WORD 'w', url_var::TYPE 'y' resp. url_var::PHRASE_TYPE 'py'), so even after the mapper is extended the parameters would not be picked up. The preset of the phrase type via the url is part of this
+the "Add similar word" button of the words linked to a word (see "## lists that no frontend function shows") presets the verb, the word and the phrase type of the word_add view with the url_var codes (url_var::VERB 'b', url_var::WORD 'w', url_var::TYPE 'y' resp. url_var::PHRASE_TYPE 'py'), never with human readable keys. The preset of the phrase type via the url is part of this
 
 add the alternative "link an existing word" path of the old controller: a submit without a new name but with an existing word, a verb and a target word must create only the triple and not a new word. Extend web/word/word.php::input_valid with the old combined check "Either enter a name for the new word or select an existing word to link" instead of only the empty name warning of sandbox_named::input_valid
 
@@ -3060,9 +3071,8 @@ are placeholders of `system_page`.
 The result explain view is `views::RESULT_EXPLAIN_ID` (63, snapshot `views_by_id/result/63_result_*.html`), the
 formula test view `views::FORMULA_TEST_ID` (59, snapshot `views_by_id/formula/59_formula_formula_test.html`). Both
 components return their placeholder (`system_page::result_explain` and `formula_test`, `system_page.php:781-790`),
-and no page links to the two views. The frontend `result::explain` (`web/result/result.php:441-538`) cannot be used
-as it is: it calls `api_obj()` and `dsp_obj()`, which exist nowhere, and `element_grp_lst`, which exists only in the
-backend (`cfg/formula/expression.php`), so it would end in a fatal; the backend has the data (`result::$src_grp`,
+and no page links to the two views. The frontend has no explain function, and `element_grp_lst` exists only in the
+backend (`cfg/formula/expression.php`); the backend has the data (`result::$src_grp`,
 `cfg/result/result.php:198`, the formula, its element groups and `phrase_list::assume_time`). The old formula test
 calculated a formula with `formula::calc` (`cfg/formula/formula.php:1573`) for the given phrases or for its whole
 calculation queue in the request, with a debug level per 'more details' link and the frontend response time
@@ -3075,7 +3085,7 @@ own log file:
 - the backend api of a result (`api/result`) answers on request (a new url var, e.g. `url_var::EXPLAIN`) with the
   explanation: the formula with its expression, the source phrases of the result, and per element group of the
   expression its names, the assumed time and the values used, each with its id for a link
-- `result::explain` is rewritten to show this answer: the title with the phrases and the number of the result, the
+- a new frontend `result::explain` shows this answer: the title with the phrases and the number of the result, the
   formula with a link, and per element group the names and the values with a link; the leading and the time phrase
   of the old url sort and limit the explanation, ask the developer whether they are still wanted
 - `system_page::result_explain` gets the result of the view from the url id and shows the explanation, or a
@@ -3270,6 +3280,16 @@ run; the full `test/test.php` before each commit.
 
 Remove the legacy code that only the retired scripts used (e.g. `dsp_edit`, `linked_components`, `btn_yesno`,
 `dsp_go_back`, after a search for every caller), and keep every `include_once` that might still define a class.
+
+## lists that no frontend function shows
+
+Rebuilt only on request, each on the current frontend objects and with a ui test:
+- the words linked to a word: one block per verb with the plural or the reverse name of the verb, per word its
+  edit and unlink button, and per block an "Add similar word" button
+- the values of a word as a table: per row the phrases without the word and without the common phrases, the results
+  that use the value and its edit and delete button; above the table the common phrases and below it an "add value"
+  button with the common phrases
+- the explanation of a result: see "### result explain and formula test view"
 
 ## what is left of the legacy *_old functions
 

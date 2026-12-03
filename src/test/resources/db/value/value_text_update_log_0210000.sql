@@ -30,4 +30,4 @@ SELECT value_text_update_log_0210000
         350::smallint,
         'old db text sample value'::text,
         'zukunft.com'::text,
-        '0f-2V+2Z+2e+'::text);
+        '0l-2Q+2U+2Z+'::text);

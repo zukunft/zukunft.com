@@ -219,7 +219,9 @@ class data_object
     // per phrase id the contexts within which its results are in the result list (see add_results_within)
     private array $res_ctx_by_phr = [];
     // the children of the list triples of the start page table e.g. every reason that "populism
-    // reason" links, kept out of the phrase list, because it also fills e.g. the phrase selectors
+    // reason" links, and the links to its problems e.g. the calculator that refines global
+    // warming with the links of these calculators e.g. that it also refines potential loss,
+    // kept out of the phrase list, because it also fills e.g. the phrase selectors
     // of later pages; null if not yet loaded (see ui_list::add_start_page_data)
     public ?phrase_list $start_lst_children = null;
     // the view of the page, set by view_exe::show, so that a component can show its name

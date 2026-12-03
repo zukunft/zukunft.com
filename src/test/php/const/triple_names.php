@@ -73,7 +73,7 @@ class triple_names
     const string PI_COM = 'ratio of the circumference of a circle to its diameter';
     // the only seeded value with a share and a protection type that are not the default (companies.json)
     const string TARGET_PE_RATIO = 'Target Price Earning Ratio';
-    const int TARGET_PE_RATIO_ID = 799;
+    const int TARGET_PE_RATIO_ID = 805;
 
     // si units
     const string SPEED_OF_LIGHT = 'speed of light';
@@ -83,7 +83,7 @@ class triple_names
     const int M_PER_S_ID = 102;
     const string M_PER_S_COM = 'The metre per second is the unit of both speed (a scalar quantity) and velocity (a vector quantity, which has direction and magnitude) in the International System of Units (SI), equal to the speed of a body covering a distance of one metre in a time of one second.';
     const string TRANSITION_CS = 'hyperfine transition frequency of Cs';
-    const int TRANSITION_CS_ID = 121;
+    const int TRANSITION_CS_ID = 127;
     const string TRANSITION_FREQUENCY = 'hyperfine transition frequency';
     const int TRANSITION_FREQUENCY_ID = 106;
     const string HYPERFINE_TRANSITION = 'hyperfine transition';
@@ -101,27 +101,27 @@ class triple_names
     const string YEAR_2019 = '2019 (year)';
     const int YEAR_2019_ID = 54;
     const string YEAR_2020 = '2020 (year)';
-    const int YEAR_2020_ID = 381;
+    const int YEAR_2020_ID = 387;
     const string YEAR_2021 = '2021 (year)';
-    const int YEAR_2021_ID = 734;
+    const int YEAR_2021_ID = 740;
     const string YEAR_2022 = '2022 (year)';
-    const int YEAR_2022_ID = 733;
+    const int YEAR_2022_ID = 739;
     const string YEAR_2023 = '2023 (year)';
-    const int YEAR_2023_ID = 732;
+    const int YEAR_2023_ID = 738;
     const string YEAR_2024 = '2024 (year)';
-    const int YEAR_2024_ID = 731;
+    const int YEAR_2024_ID = 737;
     const string YEAR_2025 = '2025 (year)';
-    const int YEAR_2025_ID = 730;
+    const int YEAR_2025_ID = 736;
     const string YEAR_2026 = '2026 (year)';
-    const int YEAR_2026_ID = 729;
+    const int YEAR_2026_ID = 735;
     const string YEAR_2027 = '2027 (year)';
-    const int YEAR_2027_ID = 728;
+    const int YEAR_2027_ID = 734;
     const string YEAR_2028 = '2028 (year)';
-    const int YEAR_2028_ID = 727;
+    const int YEAR_2028_ID = 733;
     const string YEAR_2029 = '2029 (year)';
-    const int YEAR_2029_ID = 726;
+    const int YEAR_2029_ID = 732;
     const string YEAR_2030 = '2030 (year)';
-    const int YEAR_2030_ID = 725;
+    const int YEAR_2030_ID = 731;
 
     const string SYSTEM_TEST_ADD = 'System Test Triple';
     const int SYSTEM_TEST_ADD_ID = 998; // fixed snapshot id of the add/del workflow triple (like word_names::TEST_ADD_ID)
@@ -140,131 +140,131 @@ class triple_names
     // triple used in the default start view
     // the frontend needs the name of this triple too, so it is defined in the shared const
     const string GLOBAL_PROBLEM = shared_triples::GLOBAL_PROBLEM;
-    const int GLOBAL_PROBLEM_ID = 170;
+    const int GLOBAL_PROBLEM_ID = 176;
     const string GLOBAL_WARMING = 'global warming';
-    const int GLOBAL_WARMING_ID = 198;
+    const int GLOBAL_WARMING_ID = 204;
     const string GLOBAL_WARMING_COM = "the long-term rise in Earth's average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.";
     const string GWP = 'global warming potential';
-    const int GWP_ID = 199;
+    const int GWP_ID = 205;
     const string TIME_POINTS = 'time points';
-    const int TIME_POINTS_ID = 202;
+    const int TIME_POINTS_ID = 208;
     const string HAPPY_TIME_POINTS = 'happy time points';
-    const int HAPPY_TIME_POINTS_ID = 264;
+    const int HAPPY_TIME_POINTS_ID = 270;
     const string GLOBAL_WARMING_PROBLEM = 'global warming (global problem)';
-    const int GLOBAL_WARMING_PROBLEM_ID = 267;
+    const int GLOBAL_WARMING_PROBLEM_ID = 273;
     const string POPULISM_PROBLEM = 'populism (global problem)';
-    const int POPULISM_PROBLEM_ID = 207;
+    const int POPULISM_PROBLEM_ID = 213;
     const string POTENTIAL_HEALTH_PROBLEM = 'health can be a global problem';
-    const int POTENTIAL_HEALTH_PROBLEM_ID = 208;
+    const int POTENTIAL_HEALTH_PROBLEM_ID = 214;
     const string POVERTY_PROBLEM = 'poverty (global problem)';
-    const int POVERTY_PROBLEM_ID = 210;
+    const int POVERTY_PROBLEM_ID = 216;
     const string POTENTIAL_EDUCATION_PROBLEM = 'education can be global problem';
-    const int POTENTIAL_EDUCATION_PROBLEM_ID = 211;
+    const int POTENTIAL_EDUCATION_PROBLEM_ID = 217;
     // the links of the other problems of solution_prio.json to "global problem"
     const string DISINFORMATION_PROBLEM = 'disinformation (global problem)';
-    const int DISINFORMATION_PROBLEM_ID = 241;
+    const int DISINFORMATION_PROBLEM_ID = 247;
     const string WEALTH_CONCENTRATION_PROBLEM = 'wealth concentration (global problem)';
-    const int WEALTH_CONCENTRATION_PROBLEM_ID = 284;
+    const int WEALTH_CONCENTRATION_PROBLEM_ID = 290;
     const string MARKET_POWER_PROBLEM = 'market power (global problem)';
-    const int MARKET_POWER_PROBLEM_ID = 285;
+    const int MARKET_POWER_PROBLEM_ID = 291;
     const string BIASED_INFORMATION_PROBLEM = 'biased information (global problem)';
-    const int BIASED_INFORMATION_PROBLEM_ID = 286;
+    const int BIASED_INFORMATION_PROBLEM_ID = 292;
     const string CITIZEN_PARTICIPATION_PROBLEM = 'citizen participation (global problem)';
-    const int CITIZEN_PARTICIPATION_PROBLEM_ID = 287;
+    const int CITIZEN_PARTICIPATION_PROBLEM_ID = 293;
     const string GDP_MISMEASUREMENT_PROBLEM = 'GDP mismeasurement (global problem)';
-    const int GDP_MISMEASUREMENT_PROBLEM_ID = 288;
+    const int GDP_MISMEASUREMENT_PROBLEM_ID = 294;
     const string PROPRIETARY_SOFTWARE_PROBLEM = 'proprietary software (global problem)';
-    const int PROPRIETARY_SOFTWARE_PROBLEM_ID = 289;
+    const int PROPRIETARY_SOFTWARE_PROBLEM_ID = 295;
     const string BLACK_BOX_AI_PROBLEM = 'black-box AI (global problem)';
-    const int BLACK_BOX_AI_PROBLEM_ID = 334;
+    const int BLACK_BOX_AI_PROBLEM_ID = 340;
     // the solution triples and the table column definitions of solution_prio.json
     // with the description of the import, which the start page shows as the tooltip
     const string REDUCE_EMISSIONS = 'reduce climate gas emissions';
-    const int REDUCE_EMISSIONS_ID = 327;
+    const int REDUCE_EMISSIONS_ID = 333;
     const string REDUCE_EMISSIONS_COM = 'a transparent, publicly calculated climate tariff that prices the emissions of imports and exports and thereby stops carbon leakage (concept paper section 3)';
     const string AVOID_WRONG_DECISIONS = 'avoid wrong decisions';
-    const int AVOID_WRONG_DECISIONS_ID = 279;
+    const int AVOID_WRONG_DECISIONS_ID = 285;
     const string AVOID_WRONG_DECISIONS_COM = 'decisions based on precise and neutral knowledge instead of the emotional impulse of the group (concept paper section 4)';
     // the triples that link a solution to "solution", so that the table can name the solution
     // of a problem row in a column of its own (like the problem links for the rows)
     const string REDUCE_EMISSIONS_SOLUTION = 'reduce climate gas emissions (solution)';
-    const int REDUCE_EMISSIONS_SOLUTION_ID = 348;
+    const int REDUCE_EMISSIONS_SOLUTION_ID = 354;
     const string AVOID_WRONG_DECISIONS_SOLUTION = 'avoid wrong decisions (solution)';
-    const int AVOID_WRONG_DECISIONS_SOLUTION_ID = 328;
+    const int AVOID_WRONG_DECISIONS_SOLUTION_ID = 334;
     const string RESEARCH_SOLUTION = 'research (solution)';
-    const int RESEARCH_SOLUTION_ID = 226;
+    const int RESEARCH_SOLUTION_ID = 232;
     const string TAXES_SOLUTION = 'taxes (solution)';
-    const int TAXES_SOLUTION_ID = 227;
+    const int TAXES_SOLUTION_ID = 233;
     const string SPENDING_SOLUTION = 'spending (solution)';
-    const int SPENDING_SOLUTION_ID = 228;
+    const int SPENDING_SOLUTION_ID = 234;
     const string BASIC_INCOME_SOLUTION = 'basic income (solution)';
-    const int BASIC_INCOME_SOLUTION_ID = 290;
+    const int BASIC_INCOME_SOLUTION_ID = 296;
     const string PLATFORM_REGULATION_SOLUTION = 'platform regulation (solution)';
-    const int PLATFORM_REGULATION_SOLUTION_ID = 291;
+    const int PLATFORM_REGULATION_SOLUTION_ID = 297;
     const string MARKET_SHARE_TAX_SOLUTION = 'market share tax (solution)';
-    const int MARKET_SHARE_TAX_SOLUTION_ID = 335;
+    const int MARKET_SHARE_TAX_SOLUTION_ID = 341;
     const string DELPHI_METHOD_SOLUTION = 'Delphi method (solution)';
-    const int DELPHI_METHOD_SOLUTION_ID = 292;
+    const int DELPHI_METHOD_SOLUTION_ID = 298;
     const string PUBLIC_AI_SOLUTION = 'public AI (solution)';
-    const int PUBLIC_AI_SOLUTION_ID = 336;
+    const int PUBLIC_AI_SOLUTION_ID = 342;
     const string FLUID_DEMOCRACY_SOLUTION = 'fluid democracy (solution)';
-    const int FLUID_DEMOCRACY_SOLUTION_ID = 293;
+    const int FLUID_DEMOCRACY_SOLUTION_ID = 299;
     const string GROSS_DOMESTIC_USAGE_SOLUTION = 'gross domestic usage (solution)';
-    const int GROSS_DOMESTIC_USAGE_SOLUTION_ID = 337;
+    const int GROSS_DOMESTIC_USAGE_SOLUTION_ID = 343;
     const string FREE_SOFTWARE_SOLUTION = 'free software (solution)';
-    const int FREE_SOFTWARE_SOLUTION_ID = 294;
+    const int FREE_SOFTWARE_SOLUTION_ID = 300;
     // the problems of solution_prio.json that are a triple, ordered like the start page ranking,
     // with the description of the import, which the start page shows as the tooltip
     const string WEALTH_CONCENTRATION = 'wealth concentration';
-    const int WEALTH_CONCENTRATION_ID = 218;
+    const int WEALTH_CONCENTRATION_ID = 224;
     const string WEALTH_CONCENTRATION_COM = 'concentration of money and power that destroys democratic participation (concept paper section 5)';
     const string MARKET_POWER = 'market power';
-    const int MARKET_POWER_ID = 219;
+    const int MARKET_POWER_ID = 225;
     const string MARKET_POWER_COM = 'the ability of a market dominant company to prevent competition, dictate prices and shift profits to low tax jurisdictions (concept paper section 7)';
     const string BIASED_INFORMATION = 'biased information';
-    const int BIASED_INFORMATION_ID = 220;
+    const int BIASED_INFORMATION_ID = 226;
     const string BIASED_INFORMATION_COM = 'incomplete or one sided information used as the basis for political and social decisions (concept paper section 4)';
     const string BLACK_BOX_AI = 'black-box AI';
-    const int BLACK_BOX_AI_ID = 277;
+    const int BLACK_BOX_AI_ID = 283;
     const string BLACK_BOX_AI_COM = 'proprietary AI systems without disclosed training data, open source code or accountability chain, which reproduce a text in its intended reading instead of exposing its weaknesses (concept paper section 6)';
     const string CITIZEN_PARTICIPATION = 'citizen participation';
-    const int CITIZEN_PARTICIPATION_ID = 222;
+    const int CITIZEN_PARTICIPATION_ID = 228;
     const string CITIZEN_PARTICIPATION_COM = 'the missing overview of the solidarity effects of an initiative, which reduces a multifaceted issue to a binary yes or no decision (concept paper section 10)';
     const string GDP_MISMEASUREMENT = 'GDP mismeasurement';
-    const int GDP_MISMEASUREMENT_ID = 223;
+    const int GDP_MISMEASUREMENT_ID = 229;
     const string GDP_MISMEASUREMENT_COM = 'gross domestic product measures the market production and not the benefit, so free goods count as zero and unrepaired damage does not reduce it (concept paper section 11)';
     const string PROPRIETARY_SOFTWARE = 'proprietary software';
-    const int PROPRIETARY_SOFTWARE_ID = 224;
+    const int PROPRIETARY_SOFTWARE_ID = 230;
     const string PROPRIETARY_SOFTWARE_COM = 'closed source software in the public sector that causes opacity, missing verifiability, vendor dependency and risks to national security (concept paper section 9)';
     // the solutions that solution_prio.json assigns to these problems
     const string BASIC_INCOME = 'basic income';
-    const int BASIC_INCOME_ID = 231;
+    const int BASIC_INCOME_ID = 237;
     const string BASIC_INCOME_COM = 'a proto unconditional basic income implemented as a negative income tax, started so low that almost nobody feels an effect and raised as long as the net effect stays positive (concept paper section 5)';
     const string PLATFORM_REGULATION = 'platform regulation';
-    const int PLATFORM_REGULATION_ID = 229;
+    const int PLATFORM_REGULATION_ID = 235;
     const string PLATFORM_REGULATION_COM = 'democratically legitimised, transparent and justiciable rules against disinformation on internet platforms (concept paper section 2)';
     const string MARKET_SHARE_TAX = 'market share tax';
-    const int MARKET_SHARE_TAX_ID = 281;
+    const int MARKET_SHARE_TAX_ID = 287;
     const string MARKET_SHARE_TAX_COM = 'supplementary taxation of corporate profits linked to the market share in the smallest relevant market segment and levied where the economic use occurs (concept paper section 7)';
     const string DELPHI_METHOD = 'Delphi method';
-    const int DELPHI_METHOD_ID = 230;
+    const int DELPHI_METHOD_ID = 236;
     const string DELPHI_METHOD_COM = 'structured, iterative and anonymised consultation of experts, in a real time variant used to let transparent consensus building set the direction instead of the emotional impulse (concept paper section 4)';
     const string PUBLIC_AI = 'public AI';
-    const int PUBLIC_AI_ID = 280;
+    const int PUBLIC_AI_ID = 286;
     const string PUBLIC_AI_COM = 'AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules (concept paper section 6)';
     const string FLUID_DEMOCRACY = 'fluid democracy';
-    const int FLUID_DEMOCRACY_ID = 234;
+    const int FLUID_DEMOCRACY_ID = 240;
     const string FLUID_DEMOCRACY_COM = 'a structured, argument based and iterative process in which every citizen can propose, debate and decide binding rules (concept paper section 10)';
     const string GROSS_DOMESTIC_USAGE = 'gross domestic usage';
-    const int GROSS_DOMESTIC_USAGE_ID = 282;
+    const int GROSS_DOMESTIC_USAGE_ID = 288;
     const string GROSS_DOMESTIC_USAGE_COM = 'a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result (concept paper section 11)';
     const string FREE_SOFTWARE = 'free software';
-    const int FREE_SOFTWARE_ID = 233;
+    const int FREE_SOFTWARE_ID = 239;
     const string FREE_SOFTWARE_COM = 'free, secure and transparent software in the public sector following the principle public money, public code (concept paper section 9)';
     const string SYSTEM_COLUMN = shared_triples::SYSTEM_COLUMN;
-    const int SYSTEM_COLUMN_ID = 215;
+    const int SYSTEM_COLUMN_ID = 221;
     const string SYSTEM_COLUMN_MAYOR = 'mayor column (system)';
-    const int SYSTEM_COLUMN_MAYOR_ID = 270;
+    const int SYSTEM_COLUMN_MAYOR_ID = 276;
     // the building block of the process catch field keyword of process_catch_fields.json, which has no code id
     const string PROCESS_CATCH_FIELD = 'process catch field';
     // the value phrase of the geolocator component of process_catch_views.json, an unnamed "of" triple
@@ -274,43 +274,43 @@ class triple_names
     // a populism solution with only a few results, so that the load of its context values is fast
     const string ONE_CLICK_HIDE_POPULISM = 'one-click hide (populism solution)';
     const int ONE_CLICK_HIDE_POPULISM_ID = 1635;
-    const int POPULISM_SOLUTION_ID = 1652;
+    const int POPULISM_SOLUTION_ID = 1659;
     const string SYSTEM_COLUMN_MAIN = 'main column (system)';
-    const int SYSTEM_COLUMN_MAIN_ID = 271;
+    const int SYSTEM_COLUMN_MAIN_ID = 277;
     // the config.yaml switch of the javascript of the calculator pages
     const string USE_JAVASCRIPT = shared_triples::USE_JAVASCRIPT;
-    const int USE_JAVASCRIPT_ID = 876;
+    const int USE_JAVASCRIPT_ID = 882;
     const string FOR_CALCULATOR = shared_triples::FOR_CALCULATOR;
-    const int FOR_CALCULATOR_ID = 877;
+    const int FOR_CALCULATOR_ID = 883;
     // the chart type tiers of solution_prio.json and the two charts of the start page ranking
     // (see triples::SYSTEM_CHART_TYPE and docs/llm/frontend.md "A table as a chart")
     const string SYSTEM_CHART_TYPE = shared_triples::SYSTEM_CHART_TYPE;
-    const int SYSTEM_CHART_TYPE_ID = 305;
+    const int SYSTEM_CHART_TYPE_ID = 311;
     const string SYSTEM_CHART_TYPE_DEFAULT = shared_triples::SYSTEM_CHART_TYPE_DEFAULT;
-    const int SYSTEM_CHART_TYPE_DEFAULT_ID = 341;
+    const int SYSTEM_CHART_TYPE_DEFAULT_ID = 347;
     const string SYSTEM_CHART_TYPE_ALTERNATIVE = shared_triples::SYSTEM_CHART_TYPE_ALTERNATIVE;
-    const int SYSTEM_CHART_TYPE_ALTERNATIVE_ID = 342;
+    const int SYSTEM_CHART_TYPE_ALTERNATIVE_ID = 348;
     // the chart of the table with the mayor columns only from start_page_charts.json, which the
     // db setup imports last, so the ids follow the highest triple id of the seed data in the
     // order of the import levels; check them in the triple list.csv
     const string SYSTEM_CHART_TYPE_MAYOR = shared_triples::SYSTEM_CHART_TYPE_MAYOR;
-    const int SYSTEM_CHART_TYPE_MAYOR_ID = 3547;
+    const int SYSTEM_CHART_TYPE_MAYOR_ID = 3570;
     const string GAIN_AND_LOSS = 'potential gain and potential loss';
-    const int GAIN_AND_LOSS_ID = 3548;
+    const int GAIN_AND_LOSS_ID = 3571;
     const string LEVERAGE_OF_GAIN_AND_LOSS = 'leverage plot of potential gain and potential loss';
-    const int LEVERAGE_OF_GAIN_AND_LOSS_ID = 3549;
+    const int LEVERAGE_OF_GAIN_AND_LOSS_ID = 3572;
     const string CHART_LEVERAGE_OF_GAIN_AND_LOSS = 'chart leverage plot of potential gain and potential loss';
-    const int CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID = 3550;
+    const int CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID = 3573;
     // the field types and properties of process_catch_fields.json, appended like the chart
     // triples above, so they move with them; check them in the triple list.csv
     const string FIELD_NUMBER_WITH_LIMITS = shared_triples::FIELD_NUMBER_WITH_LIMITS;
-    const int FIELD_NUMBER_WITH_LIMITS_ID = 3681;
+    const int FIELD_NUMBER_WITH_LIMITS_ID = 3704;
     const string FIELD_PHRASE_SELECTOR_TYPE = shared_triples::FIELD_PHRASE_SELECTOR_TYPE;
-    const int FIELD_PHRASE_SELECTOR_TYPE_ID = 3683;
+    const int FIELD_PHRASE_SELECTOR_TYPE_ID = 3706;
     const string FIELD_LIMIT_DOWN = shared_triples::FIELD_LIMIT_DOWN;
-    const int FIELD_LIMIT_DOWN_ID = 3667;
+    const int FIELD_LIMIT_DOWN_ID = 3690;
     const string FIELD_STEP = shared_triples::FIELD_STEP;
-    const int FIELD_STEP_ID = 3668;
+    const int FIELD_STEP_ID = 3691;
     // the fields of the input field test (unit_ui/use_case_ui_tests.php), which exist in no
     // database, so their ids are fixed like SYSTEM_TEST_ADD_ID
     const string FIELD_INHABITANTS = 'field inhabitants';
@@ -431,65 +431,65 @@ class triple_names
     const int CALC_NOTE_FIRST_ID = 939;
     const string CALC_INHABITANTS_NOTE_COM = 'by census';
     const string INITIAL_EFFORT = 'initial effort';
-    const int INITIAL_EFFORT_ID = 237;
+    const int INITIAL_EFFORT_ID = 243;
     // the minor and marginal columns of the ranking and the unit of the initial effort
     const string LOSS_REDUCTION = 'loss reduction';
-    const int LOSS_REDUCTION_ID = 236;
+    const int LOSS_REDUCTION_ID = 242;
     const string REWARD_RATIO = 'reward ratio';
-    const int REWARD_RATIO_ID = 238;
+    const int REWARD_RATIO_ID = 244;
     const string PERSON_YEAR = 'person year';
-    const int PERSON_YEAR_ID = 239;
+    const int PERSON_YEAR_ID = 245;
     // the factor that converts the initial effort in billion USD to person years
     const string PERSON_YEAR_PER_BILLION_USD = 'person year per billion USD';
     const int PERSON_YEAR_PER_BILLION_USD_ID = 1250;
     const string SYSTEM_COLUMN_MARGINAL = shared_triples::SYSTEM_COLUMN_MARGINAL;
-    const int SYSTEM_COLUMN_MARGINAL_ID = 273;
+    const int SYSTEM_COLUMN_MARGINAL_ID = 279;
     const string COLUMN_LOSS_REDUCTION = 'column loss reduction';
-    const int COLUMN_LOSS_REDUCTION_ID = 330;
+    const int COLUMN_LOSS_REDUCTION_ID = 336;
     const string COLUMN_INITIAL_EFFORT = 'column initial effort';
-    const int COLUMN_INITIAL_EFFORT_ID = 331;
+    const int COLUMN_INITIAL_EFFORT_ID = 337;
     const string COLUMN_REWARD_RATIO = 'column reward ratio';
-    const int COLUMN_REWARD_RATIO_ID = 332;
+    const int COLUMN_REWARD_RATIO_ID = 338;
     // the chart types and the sort condition with the code id that the table reads; the ids are set by the re-pin
     const string RANGE_BARS = 'range bars';
-    const int RANGE_BARS_ID = 192;
+    const int RANGE_BARS_ID = 198;
     const string SCATTER_PLOT = 'scatter plot';
-    const int SCATTER_PLOT_ID = 193;
+    const int SCATTER_PLOT_ID = 199;
     const string LEVERAGE_PLOT = 'leverage plot';
-    const int LEVERAGE_PLOT_ID = 3546;
+    const int LEVERAGE_PLOT_ID = 3569;
     const string NUMERIC_DESCENDING = 'numeric descending';
-    const int NUMERIC_DESCENDING_ID = 195;
+    const int NUMERIC_DESCENDING_ID = 201;
     const string RANGE_BARS_OF_LOSS = 'range bars of potential loss';
-    const int RANGE_BARS_OF_LOSS_ID = 306;
+    const int RANGE_BARS_OF_LOSS_ID = 312;
     const string GAIN_AND_EFFORT = 'potential gain and initial effort';
-    const int GAIN_AND_EFFORT_ID = 307;
+    const int GAIN_AND_EFFORT_ID = 313;
     const string SCATTER_OF_GAIN_AND_EFFORT = 'scatter plot of potential gain and initial effort';
-    const int SCATTER_OF_GAIN_AND_EFFORT_ID = 343;
+    const int SCATTER_OF_GAIN_AND_EFFORT_ID = 349;
     const string CHART_RANGE_BARS_OF_LOSS = 'chart range bars of potential loss';
-    const int CHART_RANGE_BARS_OF_LOSS_ID = 362;
+    const int CHART_RANGE_BARS_OF_LOSS_ID = 368;
     const string CHART_SCATTER_OF_GAIN_AND_EFFORT = 'chart scatter plot of potential gain and initial effort';
-    const int CHART_SCATTER_OF_GAIN_AND_EFFORT_ID = 363;
+    const int CHART_SCATTER_OF_GAIN_AND_EFFORT_ID = 369;
     // the default sort order of the start page ranking (see triples::SYSTEM_SORT_ORDER)
     const string SYSTEM_SORT_ORDER = shared_triples::SYSTEM_SORT_ORDER;
-    const int SYSTEM_SORT_ORDER_ID = 308;
+    const int SYSTEM_SORT_ORDER_ID = 314;
     const string SYSTEM_SORT_ORDER_DEFAULT = shared_triples::SYSTEM_SORT_ORDER_DEFAULT;
-    const int SYSTEM_SORT_ORDER_DEFAULT_ID = 344;
+    const int SYSTEM_SORT_ORDER_DEFAULT_ID = 350;
     // the bounds of the variance of a value (see triples::SYSTEM_VARIANCE_HIGH)
     const string SYSTEM_VARIANCE_HIGH = shared_triples::SYSTEM_VARIANCE_HIGH;
-    const int SYSTEM_VARIANCE_HIGH_ID = 179;
+    const int SYSTEM_VARIANCE_HIGH_ID = 185;
     const string SYSTEM_VARIANCE_LOW = shared_triples::SYSTEM_VARIANCE_LOW;
-    const int SYSTEM_VARIANCE_LOW_ID = 180;
+    const int SYSTEM_VARIANCE_LOW_ID = 186;
     const string NUMERIC_DESC_OF_LOSS = 'numeric descending of potential loss';
-    const int NUMERIC_DESC_OF_LOSS_ID = 309;
+    const int NUMERIC_DESC_OF_LOSS_ID = 315;
     const string SORT_NUMERIC_DESC_OF_LOSS = 'sort numeric descending of potential loss';
-    const int SORT_NUMERIC_DESC_OF_LOSS_ID = 364;
+    const int SORT_NUMERIC_DESC_OF_LOSS_ID = 370;
     const string COLUMN_PROBLEM = 'column problem (high prio)';
-    const int COLUMN_PROBLEM_ID = 313;
+    const int COLUMN_PROBLEM_ID = 319;
     const string COLUMN_SOLUTION = 'column solution (high prio)';
-    const int COLUMN_SOLUTION_ID = 315;
+    const int COLUMN_SOLUTION_ID = 321;
     // the main column chain and the explaining columns of solution_prio.json that order a table
     const string COLUMN_SOLUTION_AFTER_REASON = 'column solution (high prio) is next main column after column reason';
-    const int COLUMN_SOLUTION_AFTER_REASON_ID = 367;
+    const int COLUMN_SOLUTION_AFTER_REASON_ID = 373;
     // the chain of a table without the reason column, which no import file contains
     const string COLUMN_SOLUTION_AFTER_PROBLEM = 'column solution (high prio) is next main column after column problem (high prio)';
     const int COLUMN_SOLUTION_AFTER_PROBLEM_ID = 996;
@@ -498,83 +498,98 @@ class triple_names
     const string COLUMN_LOSS_EXPLAINS_PROBLEM = 'column loss is explaining column for column problem (high prio)';
     const int COLUMN_LOSS_EXPLAINS_PROBLEM_ID = 992;
     const string COLUMN_COST_EXPLAINS_PROBLEM = 'column cost is explaining column for column problem (high prio)';
-    const int COLUMN_COST_EXPLAINS_PROBLEM_ID = 354;
+    const int COLUMN_COST_EXPLAINS_PROBLEM_ID = 360;
     const string COLUMN_GAIN_EXPLAINS_SOLUTION = 'column gain is explaining column for column solution (high prio)';
     const int COLUMN_GAIN_EXPLAINS_SOLUTION_ID = 993;
     // a circular main column chain that no import file contains, so that the fallback can be tested
     const string COLUMN_PROBLEM_AFTER_SOLUTION = 'column problem (high prio) is next main column after column solution (high prio)';
     const int COLUMN_PROBLEM_AFTER_SOLUTION_ID = 997;
     const string COLUMN_COST = 'column cost';
-    const int COLUMN_COST_ID = 318;
+    const int COLUMN_COST_ID = 324;
     const string COLUMN_GAIN = 'column gain';
     const int COLUMN_GAIN_ID = 991;
     const string COLUMN_LOSS = 'column loss';
     const int COLUMN_LOSS_ID = 990;
     // the measures of the start page values, their columns and the triples that order them
     const string POTENTIAL_LOSS = 'potential loss';
-    const int POTENTIAL_LOSS_ID = 213;
+    const int POTENTIAL_LOSS_ID = 219;
     const string POTENTIAL_GAIN = 'potential gain';
-    const int POTENTIAL_GAIN_ID = 214;
+    const int POTENTIAL_GAIN_ID = 220;
     const string COLUMN_POTENTIAL_LOSS = 'column potential loss';
-    const int COLUMN_POTENTIAL_LOSS_ID = 314;
+    const int COLUMN_POTENTIAL_LOSS_ID = 320;
     const string COLUMN_POTENTIAL_GAIN = 'column potential gain';
-    const int COLUMN_POTENTIAL_GAIN_ID = 316;
+    const int COLUMN_POTENTIAL_GAIN_ID = 322;
     // the gain columns per unit
     const string POTENTIAL_GAIN_IN_EUR = 'potential gain in EUR';
-    const int POTENTIAL_GAIN_IN_EUR_ID = 274;
+    const int POTENTIAL_GAIN_IN_EUR_ID = 280;
     const string POTENTIAL_GAIN_IN_HTP = 'potential gain in htp';
-    const int POTENTIAL_GAIN_IN_HTP_ID = 275;
+    const int POTENTIAL_GAIN_IN_HTP_ID = 281;
     const string COLUMN_POTENTIAL_GAIN_IN_EUR = 'column potential gain in EUR';
-    const int COLUMN_POTENTIAL_GAIN_IN_EUR_ID = 325;
+    const int COLUMN_POTENTIAL_GAIN_IN_EUR_ID = 331;
     const string COLUMN_POTENTIAL_GAIN_IN_HTP = 'column potential gain in htp';
-    const int COLUMN_POTENTIAL_GAIN_IN_HTP_ID = 329;
+    const int COLUMN_POTENTIAL_GAIN_IN_HTP_ID = 335;
     const string SYSTEM_COLUMN_MINOR = 'minor column (system)';
-    const int SYSTEM_COLUMN_MINOR_ID = 272;
+    const int SYSTEM_COLUMN_MINOR_ID = 278;
     // the reason of a problem and the loss it causes, the two main columns of the ranking
     const string CLIMATE_GAS_EMISSIONS = 'climate gas emissions';
-    const int CLIMATE_GAS_EMISSIONS_ID = 278;
+    const int CLIMATE_GAS_EMISSIONS_ID = 284;
     const string CLIMATE_GAS_EMISSIONS_REASON = 'climate gas emissions (reason)';
-    const int CLIMATE_GAS_EMISSIONS_REASON_ID = 345;
+    const int CLIMATE_GAS_EMISSIONS_REASON_ID = 351;
     const string COLUMN_REASON = 'column reason';
-    const int COLUMN_REASON_ID = 346;
+    const int COLUMN_REASON_ID = 352;
     const string POTENTIAL_LOSS_OF_REASON = 'potential loss of reason';
-    const int POTENTIAL_LOSS_OF_REASON_ID = 310;
+    const int POTENTIAL_LOSS_OF_REASON_ID = 316;
     const string COLUMN_POTENTIAL_LOSS_OF_REASON = 'column potential loss of reason';
-    const int COLUMN_POTENTIAL_LOSS_OF_REASON_ID = 347;
+    const int COLUMN_POTENTIAL_LOSS_OF_REASON_ID = 353;
     const string COLUMN_REASON_AFTER_PROBLEM = 'column reason is next main column after column problem (high prio)';
-    const int COLUMN_REASON_AFTER_PROBLEM_ID = 365;
+    const int COLUMN_REASON_AFTER_PROBLEM_ID = 371;
     const string COLUMN_LOSS_OF_REASON_EXPLAINS_REASON = 'column potential loss of reason is explaining column for column reason';
-    const int COLUMN_LOSS_OF_REASON_EXPLAINS_REASON_ID = 366;
+    const int COLUMN_LOSS_OF_REASON_EXPLAINS_REASON_ID = 372;
     // the reasons of global warming of problem_global_warming_reasons.json, whose table page lists them
     const string GLOBAL_WARMING_REASON = 'global warming reason';
-    const int GLOBAL_WARMING_REASON_ID = 1378;
+    const int GLOBAL_WARMING_REASON_ID = 1385;
     const string HEAT_MORTALITY = 'heat mortality';
-    const int HEAT_MORTALITY_ID = 1250;
+    const int HEAT_MORTALITY_ID = 1257;
     const string HEAT_MORTALITY_REASON = 'heat mortality (reason)';
-    const int HEAT_MORTALITY_REASON_ID = 1380;
+    const int HEAT_MORTALITY_REASON_ID = 1387;
     const string CLIMATE_GAS_EMISSIONS_GLOBAL_WARMING_REASON = 'climate gas emissions (global warming reason)';
-    const int CLIMATE_GAS_EMISSIONS_GLOBAL_WARMING_REASON_ID = 1402;
+    const int CLIMATE_GAS_EMISSIONS_GLOBAL_WARMING_REASON_ID = 1409;
     const string HEAT_MORTALITY_GLOBAL_WARMING_REASON = 'heat mortality (global warming reason)';
-    const int HEAT_MORTALITY_GLOBAL_WARMING_REASON_ID = 1404;
+    const int HEAT_MORTALITY_GLOBAL_WARMING_REASON_ID = 1411;
     // the solutions of global warming of problem_global_warming_reasons.json, whose table page lists them
     const string CLIMATE_ADAPTATION = 'climate adaptation';
-    const int CLIMATE_ADAPTATION_ID = 1382;
+    const int CLIMATE_ADAPTATION_ID = 1389;
     const string CLIMATE_ADAPTATION_SOLUTION = 'climate adaptation (solution)';
-    const int CLIMATE_ADAPTATION_SOLUTION_ID = 1413;
+    const int CLIMATE_ADAPTATION_SOLUTION_ID = 1420;
     const string GLOBAL_WARMING_SOLUTION = 'global warming solution';
-    const int GLOBAL_WARMING_SOLUTION_ID = 1383;
+    const int GLOBAL_WARMING_SOLUTION_ID = 1390;
     // a result that the potential gain of a global warming solution is calculated from
     const string AVOIDED_EMISSION = 'avoided emission';
     // the unit of the social cost of carbon, which the potential gain names as an operand of its own
     const string EUR_PER_TONNE = 'EUR per tonne';
     const string REDUCE_EMISSIONS_GLOBAL_WARMING_SOLUTION = 'reduce climate gas emissions (global warming solution)';
-    const int REDUCE_EMISSIONS_GLOBAL_WARMING_SOLUTION_ID = 1414;
+    const int REDUCE_EMISSIONS_GLOBAL_WARMING_SOLUTION_ID = 1421;
     const string CLIMATE_ADAPTATION_GLOBAL_WARMING_SOLUTION = 'climate adaptation (global warming solution)';
-    const int CLIMATE_ADAPTATION_GLOBAL_WARMING_SOLUTION_ID = 1416;
+    const int CLIMATE_ADAPTATION_GLOBAL_WARMING_SOLUTION_ID = 1423;
+    // the calculator page phrases of the use cases e.g. climate_change_costs.json and their links
+    // to the problem and the measure of the start page numbers that they explain; a use case is
+    // selected by the name only, so the ids are unit fixture ids that no database reaches
+    const string GLOBAL_CLIMATE_CHANGE_COST = 'global climate change cost 2026';
+    const int GLOBAL_CLIMATE_CHANGE_COST_ID = 995;
+    const string GLOBAL_WARMING_COST_CALCULATOR = 'global warming cost calculator';
+    const int GLOBAL_WARMING_COST_CALCULATOR_ID = 994;
+    const string GLOBAL_WARMING_COST_CALCULATOR_LOSS = 'global warming cost calculator loss';
+    const int GLOBAL_WARMING_COST_CALCULATOR_LOSS_ID = 982;
+    const string CBAM_GAIN_CALCULATOR = 'public CBAM calculation gain for global warming 2026';
+    const int CBAM_GAIN_CALCULATOR_ID = 981;
+    const string CBAM_GAIN_CALCULATOR_PROBLEM = 'public CBAM calculation gain for global warming 2026 refines global warming';
+    const int CBAM_GAIN_CALCULATOR_PROBLEM_ID = 980;
+    const string CBAM_GAIN_CALCULATOR_GAIN = 'public CBAM calculation gain for global warming 2026 refines potential gain';
+    const int CBAM_GAIN_CALCULATOR_GAIN_ID = 979;
     const string COLUMN_POTENTIAL_LOSS_EXPLAINS_PROBLEM = 'column potential loss is explaining column for column problem (high prio)';
-    const int COLUMN_POTENTIAL_LOSS_EXPLAINS_PROBLEM_ID = 355;
+    const int COLUMN_POTENTIAL_LOSS_EXPLAINS_PROBLEM_ID = 361;
     const string COLUMN_POTENTIAL_GAIN_EXPLAINS_SOLUTION = 'column potential gain is explaining column for column solution (high prio)';
-    const int COLUMN_POTENTIAL_GAIN_EXPLAINS_SOLUTION_ID = 359;
+    const int COLUMN_POTENTIAL_GAIN_EXPLAINS_SOLUTION_ID = 365;
     // a value quality of solution_prio.json that is a triple, so it is typed "value quality" like the word "assumed"
     const string PEER_REVIEWED = 'peer reviewed by quality journal';
     // a unit triple typed "measure unit", so that a table header puts it behind the "in" like a
@@ -665,11 +680,11 @@ class triple_names
     // an input of the use case share_buy_sell_abb.json that the earnings multiple target depends on
     const string ABB_FAIR_PE = 'fair P/E';
     const string CASH_FLOW = 'cash flow';
-    const int CASH_FLOW_ID = 708;
+    const int CASH_FLOW_ID = 714;
     const string CASH_FLOW_STATEMENT = 'cash flow statement';
-    const int CASH_FLOW_STATEMENT_ID = 711;
+    const int CASH_FLOW_STATEMENT_ID = 717;
     const string INCOME_TAX = 'income taxes';
-    const int INCOME_TAX_ID = 709;
+    const int INCOME_TAX_ID = 715;
     // income statement concepts that the base setup defines as a triple (re-declared on XBRL import)
     const string GROSS_PROFIT = 'gross profit';
     const string COST_OF_REVENUE = 'cost of revenue';
@@ -705,76 +720,76 @@ class triple_names
     const string TN_CUBIC_METER = 'm3';
 
     const string CANTON_ZURICH = 'Zurich (canton)';
-    const int CANTON_ZURICH_ID = 173;
+    const int CANTON_ZURICH_ID = 179;
     const string CITY_ZH = 'Zurich (city)';
-    const int CITY_ZH_ID = 172;
+    const int CITY_ZH_ID = 178;
     const string CITY_ZH_NAME = 'city of Zurich';
     const string CITY_ZH_COM = 'Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.';
     const string CITY_BE = 'Bern (city)';
-    const int CITY_BE_ID = 174;
+    const int CITY_BE_ID = 180;
     const string CITY_GE = 'Geneva (city)';
-    const int CITY_GE_ID = 175;
+    const int CITY_GE_ID = 181;
     const string CANTON_ZURICH_NAME = 'canton Zurich';
     const string CANTON_ZURICH_COM = 'The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.';
     const string COMPANY_ZURICH = "Zurich Insurance";
-    const int COMPANY_ZURICH_ID = 373;
+    const int COMPANY_ZURICH_ID = 379;
     const string MIO_SYMBOL = 'mio is symbol for million';
-    const int MIO_SYMBOL_ID = 203;
+    const int MIO_SYMBOL_ID = 209;
     // the second symbol of million, which is not used behind a number, because "m" is a unit too
     const string M_SYMBOL = 'm is symbol for million';
-    const int M_SYMBOL_ID = 132;
+    const int M_SYMBOL_ID = 138;
     // the triple of scaling.json that defines "x" as the symbol shown behind a factor number
     const string FACTOR_SYMBOL = 'x is symbol for factor';
-    const int FACTOR_SYMBOL_ID = 134;
+    const int FACTOR_SYMBOL_ID = 140;
     // the triple of scaling.json that defines "%" as the symbol shown behind a percent number
     const string PERCENT_SYMBOL = '% is symbol for percent';
-    const int PERCENT_SYMBOL_ID = 135;
+    const int PERCENT_SYMBOL_ID = 141;
     // the share of the happy time points of the start page problem files, one number type per value
     const string PERCENT_HTP = 'percent htp';
-    const int PERCENT_HTP_ID = 1255;
+    const int PERCENT_HTP_ID = 1262;
     const string CHF_SYMBOL = "CHF is symbol for Swiss franc";
-    const int CHF_SYMBOL_ID = 542;
+    const int CHF_SYMBOL_ID = 548;
     // the currency names are built in currencies.json from the genus word and the issuing
     // country (e.g. franc 'kind of' Swiss), so they are triple phrases and no longer words
     const string SWISS_FRANC = 'Swiss franc';
-    const int SWISS_FRANC_ID = 439;
+    const int SWISS_FRANC_ID = 445;
     const string SWISS_FRANC_COM = 'The Swiss franc (symbol: Fr. or CHF; currency code: CHF) is the official currency and legal tender of Switzerland and Liechtenstein, and is also used in the Italian exclave of Campione d\'Italia. Issued by the Swiss National Bank, it is widely regarded as a safe-haven currency due to Switzerland\'s political stability and low inflation.';
     const string SWISS_FRANC_CURRENCY = 'Swiss franc (currency)';
-    const int SWISS_FRANC_CURRENCY_ID = 540;
+    const int SWISS_FRANC_CURRENCY_ID = 546;
     const string US_DOLLAR_NAME = 'US dollar';
     const string U_S_DOLLAR_NAME = 'U.S. dollar';
-    const int U_S_DOLLAR_ID = 432;
-    const int US_DOLLAR_ID = 431;
+    const int U_S_DOLLAR_ID = 438;
+    const int US_DOLLAR_ID = 437;
     const string US_DOLLAR_COM = 'The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world\'s primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.';
     const string US_DOLLAR_CURRENCY = 'US dollar (currency)';
-    const int US_DOLLAR_CURRENCY_ID = 513;
+    const int US_DOLLAR_CURRENCY_ID = 519;
     const string EURO_CURRENCY = 'Euro (currency)';
-    const int EURO_CURRENCY_ID = 480;
+    const int EURO_CURRENCY_ID = 486;
     const string USD_SYMBOL = "USD is symbol for US dollar";
-    const int USD_SYMBOL_ID = 515;
+    const int USD_SYMBOL_ID = 521;
     const string DOLLAR_ALIAS = "$ is alias of US dollar";
-    const int DOLLAR_ALIAS_ID = 695;
+    const int DOLLAR_ALIAS_ID = 701;
     const string U_S_DOLLAR_ALIAS = "U.S. dollar is alias of US dollar";
-    const int U_S_DOLLAR_ALIAS_ID = 512;
+    const int U_S_DOLLAR_ALIAS_ID = 518;
     const string IN_USD = "in USD";
-    const int IN_USD_ID = 509;
+    const int IN_USD_ID = 515;
     const string EUR_SYMBOL = "EUR is symbol for Euro";
-    const int EUR_SYMBOL_ID = 481;
+    const int EUR_SYMBOL_ID = 487;
     const string EURO_SIGN_SYMBOL = "€ is symbol for Euro";
-    const int EURO_SIGN_SYMBOL_ID = 482;
+    const int EURO_SIGN_SYMBOL_ID = 488;
     // the percent typed share unit of use_cases/pv_lifetime_balance.json and its symbol "share"
     const string SHARE_RATIO = 'share (ratio)';
-    const int SHARE_RATIO_ID = 3813;
+    const int SHARE_RATIO_ID = 3836;
     const string SHARE_SYMBOL = 'share is symbol for share (ratio)';
-    const int SHARE_SYMBOL_ID = 3865;
+    const int SHARE_SYMBOL_ID = 3888;
     const string EURO_SIGN_ALIAS = "€ is alias of Euro";
-    const int EURO_SIGN_ALIAS_ID = 492;
+    const int EURO_SIGN_ALIAS_ID = 498;
     const string IN_EUR = "in EUR";
-    const int IN_EUR_ID = 491;
+    const int IN_EUR_ID = 497;
     const string COMPANY_VESTAS = "Vestas SA";
-    const int COMPANY_VESTAS_ID = 717;
+    const int COMPANY_VESTAS_ID = 723;
     const string COMPANY_ABB = "ABB (company)";
-    const int COMPANY_ABB_ID = 714;
+    const int COMPANY_ABB_ID = 720;
     const string YEAR_2013_FOLLOW = "2014 is follower of 2013";
 
     // list of often used triples used as a default selection e.g. for the phrase selection

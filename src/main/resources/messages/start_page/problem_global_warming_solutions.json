@@ -173,7 +173,6 @@
     },
     {
       "name": "gigatonne",
-      "description": "one billion tonnes, the usual unit of global greenhouse gas emissions",
       "refs": [
         {
           "name": "Tonne",
@@ -186,8 +185,7 @@
       ]
     },
     {
-      "name": "megatonne",
-      "description": "one million tonnes"
+      "name": "megatonne"
     },
     {
       "name": "CO2",

@@ -227,7 +227,10 @@
       "name": "disclosure"
     },
     {
-      "name": "conflict-of-interest"
+      "name": "conflict"
+    },
+    {
+      "name": "interest"
     },
     {
       "name": "data"
@@ -272,7 +275,11 @@
       "name": "prebunking"
     },
     {
-      "name": "fact-checking"
+      "name": "checking",
+      "description": "the comparison of a statement or a number with an independent source"
+    },
+    {
+      "name": "fact"
     },
     {
       "name": "notices"
@@ -714,6 +721,12 @@
       "description": "'source transparency' is one of the compared biased information solutions."
     },
     {
+      "name": "conflict-of-interest",
+      "from": "conflict",
+      "verb": "of",
+      "to": "interest"
+    },
+    {
       "name": "conflict-of-interest disclosure",
       "from": "disclosure",
       "verb": "of",
@@ -829,6 +842,12 @@
       "verb": "is a",
       "to": "biased information solution",
       "description": "'prebunking' is one of the compared biased information solutions."
+    },
+    {
+      "name": "fact-checking",
+      "from": "checking",
+      "verb": "of",
+      "to": "fact"
     },
     {
       "name": "fact-checking (biased information solution)",

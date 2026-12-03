@@ -128,7 +128,11 @@
       "name": "column"
     },
     {
-      "name": "computer-aided"
+      "name": "aided",
+      "description": "supported by a tool or a helper"
+    },
+    {
+      "name": "computer"
     },
     {
       "name": "conditional"
@@ -239,7 +243,7 @@
       "name": "school"
     },
     {
-      "name": "school-based"
+      "name": "based"
     },
     {
       "name": "secondary"
@@ -591,6 +595,12 @@
       "description": "'teacher attendance monitoring' is one of the compared education solutions."
     },
     {
+      "name": "computer-aided",
+      "from": "aided",
+      "verb": "with",
+      "to": "computer"
+    },
+    {
       "name": "computer-aided instruction",
       "from": "instruction",
       "verb": "kind of",
@@ -694,6 +704,12 @@
       "verb": "is a",
       "to": "education solution",
       "description": "'school libraries' is one of the compared education solutions."
+    },
+    {
+      "name": "school-based",
+      "from": "based",
+      "verb": "in",
+      "to": "school"
     },
     {
       "name": "school-based management",

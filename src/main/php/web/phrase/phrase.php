@@ -721,10 +721,23 @@ class phrase extends combine_named
     {
         if ($this->own_view_id() > 0) {
             $html = new html_base();
-            return $html->ref($html->url_back($this->own_view_id(), $this->id()), $this->name(), $this->get_description());
+            return $this->name_link_to($html->url_back($this->own_view_id(), $this->id()));
         } else {
             return $this->obj()->name_link();
         }
+    }
+
+    /**
+     * the name of the phrase as a link to a page that the caller has selected, e.g. the calculator
+     * of a table row or the list behind the "..." of a table cell
+     *
+     * @param string $url the url of the page that the name should open
+     * @returns string the html code of the phrase name with its description as the tooltip
+     */
+    function name_link_to(string $url): string
+    {
+        $html = new html_base();
+        return $html->ref($url, $this->name(), $this->get_description());
     }
 
     /**
@@ -776,6 +789,18 @@ class phrase extends combine_named
     {
         $msk_id = $this->obj()?->view_id() ?? 0;
         return in_array($msk_id, views::PHRASE_MASKS_IDS) ? $msk_id : 0;
+    }
+
+    /**
+     * @return bool true if this phrase is a triple by which a phrase with the calculator view refines
+     *              another phrase, e.g. "global climate change cost 2026" refines "potential loss",
+     *              so that the calculator explains the numbers of that phrase (phrase_list::calculator_url)
+     */
+    function is_calculator_refinement(): bool
+    {
+        $refines = ($this->get_verb()?->get_code_id() == verbs::REFINES);
+        $refines_phrase = ($refines and $this->get_to() != null);
+        return ($refines_phrase and $this->get_from()?->own_view_id() == views::CALCULATOR_ID);
     }
 
     /**

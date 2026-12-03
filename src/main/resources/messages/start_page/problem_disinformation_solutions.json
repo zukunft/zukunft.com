@@ -183,7 +183,10 @@
       "name": "education"
     },
     {
-      "name": "fact-checking"
+      "name": "checking"
+    },
+    {
+      "name": "fact"
     },
     {
       "name": "forwarding"
@@ -414,6 +417,12 @@
       "verb": "is a",
       "to": "disinformation solution",
       "description": "'prebunking' is one of the compared disinformation solutions."
+    },
+    {
+      "name": "fact-checking",
+      "from": "checking",
+      "verb": "of",
+      "to": "fact"
     },
     {
       "name": "fact-checking (disinformation solution)",

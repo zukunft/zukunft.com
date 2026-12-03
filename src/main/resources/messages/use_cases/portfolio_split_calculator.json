@@ -699,8 +699,8 @@
   ],
   "values": [
     {"words": ["example portfolio split", "portfolio value", "original", "CHF"], "number": "19610900", "source": "bank reporting bank leu client xy"},
-    {"words": ["example portfolio split", "first child portfolio", "target share", "percent"], "number": "0.35"},
-    {"words": ["example portfolio split", "second child portfolio", "target share", "percent"], "number": "0.35"},
+    {"words": ["example portfolio split", "first child portfolio", "target share", "percent"], "number": "0.35", "source": "split agreement"},
+    {"words": ["example portfolio split", "second child portfolio", "target share", "percent"], "number": "0.35", "source": "split agreement"},
     {"words": ["exchange rate", "CHF per EUR"], "number": "0.98", "source": "bank reporting bank leu client xy"},
     {"words": ["exchange rate", "CHF per USD"], "number": "0.9", "source": "bank reporting bank leu client xy"},
     {"words": ["exchange rate", "CHF per GBP"], "number": "1.13", "source": "bank reporting bank leu client xy"},

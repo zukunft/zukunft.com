@@ -252,6 +252,16 @@ class test_verbs extends test_objects
     }
 
     /**
+     * @return verb to make a phrase more precise e.g. the calculator page phrase refines a problem
+     */
+    function verb_refines(): verb
+    {
+        $vrb = new verb(verbs::REFINES_ID, verbs::REFINES_NAME, verbs::REFINES);
+        $vrb->set_user($this->env->usr1);
+        return $vrb;
+    }
+
+    /**
      * @return verb to combine two phrases to a new phrase e.g. the two columns of a chart
      */
     function verb_and(): verb
