@@ -88,7 +88,6 @@ use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
-use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -176,7 +175,7 @@ class update_put_write_tests
         [triples::FIELD_LIMIT_UP, 'new NPP verdict scale'],
         [triples::FIELD_LIMIT_DOWN, 'new NPP verdict scale']
     ];
-    const array NPP_PRESET_CLEARED_PHRASES = [words::YEAR, 'construction time', 'Academies pessimistic scenario'];
+    const array NPP_PRESET_CLEARED_PHRASES = ['year (duration unit)', 'construction time', 'Academies pessimistic scenario'];
     // the triples of the table definition of sector of revenue (table_editor_sample.json) that the table editor actions remove, in the order of the delete list
     const array TABLE_MOVE_COLUMN_FOLLOWERS = [
         'sector of revenue columns 2025 is follower of sector of revenue columns 2024',

@@ -119,6 +119,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const CHECK_TOLERANCE = 1e-9;
     // a shown number is first rounded to these decimals, the same as number_format NOISE_DECIMALS
     const NOISE_DECIMALS = 8;
+    // the decimals of a change in a cell of the sensitivity table, of a share in whole percent (ui_list SENSITIVITY_CHANGE_DECIMALS and SENSITIVITY_PERCENT_DECIMALS)
+    const SENSITIVITY_CHANGE_DECIMALS = 2;
+    const SENSITIVITY_PERCENT_DECIMALS = 0;
     // the suffix of the html id of a selector, the same as html_selector builds it from its name
     const SELECT_ID_SUFFIX = '_form_select';
     // between the label of a selector option and its number (ui_list::CALC_OPTION_SEP)
@@ -787,12 +790,21 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function unitOf(entry) {
         let result = '';
         entry.words.forEach(function (w) {
-            if (result === '' && (isMeasure(w) || isRatioUnit(w))) {
+            if (result === '' && (isMeasure(w) || isRatioUnit(w) || hasType(w, PT.factor))) {
                 result = symbols.get(w) || w;
             } else if (result === '' && isPercent(w)) {
                 result = w;
             }
         });
+        return scaledUnit(result, entry);
+    }
+
+    /* the name of the scaling of the number before the unit e.g. "billion $" or "billion" alone, because the number is stated in the scaling (ui_list::scaled_unit) */
+    function scaledUnit(unit, entry) {
+        const scaling = entry.words.find(function (w) {
+            return hasType(w, PT.scaling);
+        }) || '';
+        const result = (scaling + ' ' + unit).trim();
         return result;
     }
 
@@ -826,6 +838,13 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the unit behind a number field (ui_list::field_unit) */
     function fieldUnit(entry) {
         return showsPercent(entry) ? UNIT_PERCENT : unitOf(entry);
+    }
+
+    /* the unit that a number field shows, the symbol of the percent phrase of a share e.g. "%/a", while the save reads % (ui_list::field_unit_text) */
+    function fieldUnitText(entry) {
+        const word = showsPercent(entry) ? entry.words.find(isPercent) : undefined;
+        const result = (word === undefined ? '' : symbols.get(word)) || fieldUnit(entry);
+        return result;
     }
 
     /* the number of the source of a value in the source list of the page e.g. [2] */
@@ -1425,7 +1444,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function roundedNumber(num, decimals) {
         const factor = Math.pow(10, decimals);
         const clean = Number(num.toFixed(NOISE_DECIMALS));
-        return Math.sign(clean) * Math.round(Math.abs(clean) * factor) / factor;
+        // also the noise of the multiplication, so that 68.475 is 68.48 like PHP round and not 68.47 by 6847.4999...
+        return Math.sign(clean) * Math.round(Number((Math.abs(clean) * factor).toFixed(NOISE_DECIMALS))) / factor;
     }
 
     function formatNumber(num, decimals) {
@@ -1506,7 +1526,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             result = percentText(entry, rowDecimals);
         } else {
             const fmt = formats.get(unitOf(entry));
-            const unit = withUnit ? (fmt.text === null ? unitOf(entry) : fmt.text) : '';
+            // the conversion changes the measure e.g. kg to tonne, but not the scaling of the number (ui_list::calculator_cell_unit)
+            const unit = withUnit ? (fmt.text === null ? unitOf(entry) : scaledUnit(fmt.text, entry)) : '';
             result = formatNumber(Number(entry.number) * fmt.factor, rowDecimals === null ? fmt.decimals : rowDecimals) + (unit === '' ? '' : FMT.unit_sep + unit);
         }
         return result;
@@ -1631,7 +1652,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 const decimals = sep < 0 ? 0 : Number(name.slice(sep + 1));
                 // the number of the page first, which a value of a study with the same phrase must not hide (ui_list::calculator_text_value)
                 const entry = cellEntry([page.name, phrase]) || fieldEntry(phrase);
-                result = entry === null ? '' : formatNumber(entry.number, decimals);
+                // a share in percent as a field shows it e.g. -8 for the upside -0.08 (ui_list::field_shown)
+                result = entry === null ? '' : formatNumber(fieldShown(entry.number, entry), decimals);
             }
             return result;
         });
@@ -1644,7 +1666,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the names of the sources that the texts of the page name by a placeholder (calculator::text_sources) */
     function textSources() {
-        const texts = [ownText(page.name, KW.more) || ownText(base, KW.more) || ''];
+        // the text of the source order first, which gives the numbers of the sources e.g. of a hand made sample
+        const texts = [ownText(page.name, KW.sources) || ownText(base, KW.sources) || '',
+            ownText(page.name, KW.more) || ownText(base, KW.more) || ''];
         items(KW.argument).forEach(function (item) {
             texts.push((phrases.get(item.to) || {}).description || '');
         });
@@ -1694,7 +1718,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         let result = '';
         if (state !== null && states.length >= 3) {
             const item = states[state.idx];
-            let body = block('p', block('span', esc(label(item)), STYLE.headline)) + block('p', textHtml(hint(item)));
+            let body = block('p', block('span', textHtml(label(item)), STYLE.headline)) + block('p', textHtml(hint(item)));
             const scale = property(grp.name, KW.scale);
             const down = scale === null ? null : fieldProperty(scale.name, KW.limit_down);
             const up = scale === null ? null : fieldProperty(scale.name, KW.limit_up);
@@ -1743,8 +1767,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                         const nums = cellItems.map(function (item, pos) {
                             const entry = cellEntry([page.name, item.to]);
                             const num = entry === null ? 0 : Number(entry.number);
-                            const text = formatNumber(num, pos === 0 ? 0 : 2);
-                            return pos === 0 ? text : ' (' + (num > 0 ? '+' : '') + text + ')';
+                            return pos === 0 ? formatNumber(num, 0) : sensitivityChange(entry, num);
                         }).join('');
                         const state = verdictGroup === null ? null : verdictState(verdictGroup);
                         const style = state === null || state.idx === 2 ? '' : (state.idx === 0 ? FMT.positive : FMT.negative);
@@ -1763,6 +1786,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             result = block('details', block('summary', esc(label(grp))) + block('div', table(head, body)
                 + (text ? block('p', block('span', esc(text), STYLE.hint)) : ''), STYLE.more), STYLE.sensitivity, axes[0].name);
         }
+        return result;
+    }
+
+    /* a change of a sensitivity cell in brackets with its sign, a share in whole percent e.g. " (-18 %)", else e.g. " (+0.25)" (ui_list::sensitivity_change) */
+    function sensitivityChange(entry, num) {
+        const percent = entry !== null && showsPercent(entry);
+        const shown = percent ? num * 100 : num;
+        const decimals = percent ? SENSITIVITY_PERCENT_DECIMALS : SENSITIVITY_CHANGE_DECIMALS;
+        const text = formatNumber(shown, decimals);
+        // the sign of the shown number, so that a change that rounds to zero is " (0 %)" and not " (+0 %)"
+        const result = ' (' + (roundedNumber(shown, decimals) > 0 ? '+' : '') + text + (percent ? ' ' + UNIT_PERCENT : '') + ')';
         return result;
     }
 
@@ -1797,10 +1831,24 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function roughText(entry, wholeDecimals) {
         const formats = columnFormats([entry], true, FMT.rough_digits);
         const fmt = formats.get(unitOf(entry));
-        if (Number.isInteger(Number(entry.number) * fmt.factor)) {
+        const shown = Number(entry.number) * fmt.factor;
+        if (Number.isInteger(shown)) {
             fmt.decimals = Math.min(fmt.decimals, wholeDecimals);
+        } else {
+            // no zero behind the last decimal of the number e.g. 8.3 g/kWh and not 8.30 g/kWh
+            fmt.decimals = shownDecimals(shown, fmt.decimals);
         }
         return numberText(entry, formats, true);
+    }
+
+    /* the decimals of the number up to the given ones e.g. 1 for 8.3, the given ones for 8.2967 (ui_list::shown_decimals) */
+    function shownDecimals(num, decimals) {
+        const exact = Number(num.toFixed(NOISE_DECIMALS));
+        let result = 0;
+        while (result < decimals && Math.abs(Number(exact.toFixed(result)) - exact) >= Math.pow(10, -NOISE_DECIMALS)) {
+            result++;
+        }
+        return result;
     }
 
     /* the hint of a row with the number of each phrase in curly brackets or an empty text if a number is missing (ui_list::calculator_hint_numbers) */
@@ -1941,8 +1989,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         if (entry !== null) {
             inputEntries.set(field, entry);
         }
-        if (unit !== '') {
-            input += block('span', esc(unit), STYLE.unit);
+        const unitText = entry === null ? '' : fieldUnitText(entry);
+        if (unitText !== '') {
+            input += block('span', esc(unitText), STYLE.unit);
         }
         input += removeButton(name, instance);
         const result = block('div', '<label for="' + field + '">' + text + '</label>' + block('div', input, STYLE.row)
@@ -1990,8 +2039,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         // an operand field is one of the assumptions (inputPanel)
         let input = '<input type="number" name="' + field + '" id="' + field + '" value="' + esc(fieldShown(entry.number, entry)) + '" form="' + esc(ASSUMPTION_FORM) + '">'
             + saveVars(entry.id, entry, lbl, unit, ASSUMPTION_FORM);
-        if (unit !== '') {
-            input += block('span', esc(unit), STYLE.unit);
+        const unitText = fieldUnitText(entry);
+        if (unitText !== '') {
+            input += block('span', esc(unitText), STYLE.unit);
         }
         input += hintHtml(entry.source || '', '');
         inputEntries.set(field, entry);
@@ -2083,7 +2133,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function readOnlyField(item, name) {
         const entry = fieldEntry(name) || readOnlyResult(name);
         const number = entry === null ? '' : roughText(entry, 1);
-        const result = block('div', '<label>' + esc(label(item)) + '</label>' + block('div', esc(number), STYLE.readOnly)
+        let text = esc(label(item));
+        // the own tag of the item e.g. measured of the trailing EPS (ui_list::read_only_tag_style)
+        const tagOwn = ownText(item.name, KW.tag);
+        if (tagOwn && entry !== null) {
+            const tagStyle = entry.result ? STYLE.tag : (entry.source ? STYLE.tagMeasured : STYLE.tagAssumed);
+            text += ' ' + block('span', esc(tagOwn), tagStyle);
+        }
+        const result = block('div', '<label>' + text + '</label>' + block('div', esc(number), STYLE.readOnly)
             + hintHtml(hint(item), fieldSourceRefs(name, entry)), STYLE.field, item.name);
         return result;
     }
@@ -2534,7 +2591,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             const heading = ownText((group(KW.input) || {}).name, KW.label) || TEXTS[TXT.inputs];
             result = block('div', block('h2', esc(heading)) + presets() + fields(inputs, false)
                 + block('div', warningTexts(), STYLE.warnings) + caseField() + buttons(group(KW.input), settings.save || ''), STYLE.inputs);
-            const listed = assumptions.map(function (item) {
+            // also the inputs with a number, whose value may lack the page phrase e.g. the share price of the ABB share,
+            // but no phrase selector, whose option values e.g. the east-west yield factor stay assumptions (ui_list::calculator_number_names)
+            const listed = inputs.filter(function (item) {
+                return fieldType(item.to) !== KW.selector;
+            }).concat(assumptions).map(function (item) {
                 return item.to;
             });
             const assumed = fields(assumptions, true) + operandFields(listed) + buttons(group(KW.assumption), settings.assumption_save || '');
@@ -2811,10 +2872,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 result = Object.assign({}, cells[0], {number: Number(cells[0].number) - Number(cells[1].number)});
             }
         } else {
-            const cellGroup = property(row.name, KW.cell);
-            const cell = cellGroup === null ? undefined : subItems(cellGroup.name, VERB.has).find(function (item) {
-                return filterOf(item) === col.to;
-            });
+            const cell = cellItem(row, col);
             if (cell !== undefined) {
                 result = cellEntry([page.name, cell.to]);
             } else {
@@ -2824,6 +2882,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 }
             }
         }
+        return result;
+    }
+
+    /* the item of the calculator cell list of the row whose filter is the column, undefined if the row has none (calculator::cell_item) */
+    function cellItem(row, col) {
+        const cellGroup = property(row.name, KW.cell);
+        const result = cellGroup === null ? undefined : subItems(cellGroup.name, VERB.has).find(function (item) {
+            return filterOf(item) === col.to;
+        });
         return result;
     }
 
@@ -2867,7 +2934,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     const signed = groupSigned && !plus;
                     const decimals = decimalsOf([r.row.to]);
                     const cells = r.cells.map(function (e, i) {
-                        return cellHtml(e, formats[i], signed && !cols[i].plus, withUnit, decimals, plus || cols[i].plus);
+                        // a cell of a cell item shows the plus sign by the flag of the item, the decimals of the row else of
+                        // the item or of the column item and the label of the item behind the number (ui_list::calculator_cell_plus,
+                        // calculator_cell_decimals, calculator::own_label)
+                        const cell = cellItem(r.row, cols[i]);
+                        const cellPlus = cell === undefined ? cols[i].plus : hasFlag(cell, KW.signed);
+                        const cellDecimals = decimals !== null ? decimals : decimalsOf([cell === undefined ? cols[i].name : cell.name]);
+                        const sub = cell === undefined ? '' : (ownText(cell.name, KW.label) || '');
+                        return cellHtml(e, formats[i], signed && !cellPlus, withUnit, cellDecimals, plus || cellPlus, sub);
                     }).join('');
                     const first = esc(label(r.row, g) + rowNumber(r.row)) + rowSub(r.row);
                     body += block('tr', block('td', first) + cells, hasFlag(r.row, KW.highlight) ? STYLE.key : '', r.row.name);

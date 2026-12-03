@@ -319,8 +319,8 @@ zukunft.com:
               tooltip: "step by step process to calculate the splitting of an investment portfolio taking the round lots into account"
             company_sheet:
               url: ""
-              view name: ""
-              phrase name: ""
+              view name: "Calculator"
+              phrase name: "ABB share decision"
               name: "Company sheet"
               tooltip: "compare two or more key figure sheets related to a company"
             panels:

@@ -351,6 +351,9 @@ class triple_names
     // the read only, checkbox and repeated field of the calculator input test
     const int CALC_FIELDS_FIRST_ID = 920;
     const string CALC_ADD_LABEL = 'Add canton';
+    // the keyword and the own tag of the read only field of the field type test, with free ids above the detail style
+    const int CALC_READ_ONLY_TAG_FIRST_ID = 1999;
+    const string CALC_READ_ONLY_TAG = 'counted';
     // the warning of the calculator input test, which follows the triples of the field types
     const int CALC_WARNING_FIRST_ID = 910;
     const string CALC_WARNING_COM = 'Too many inhabitants.';
@@ -378,6 +381,10 @@ class triple_names
     // the keywords and the triples of the test of a page for a decision, which follow the field of the case name
     const int CALC_DECISION_FIRST_ID = 1968;
     const string CALC_MORE_COM = 'Why the city grows';
+    // the sources of the test page in the order of their numbers, which is not the alphabetic order
+    const string CALC_SOURCE_FIRST = 'Zurich statistical office';
+    const string CALC_SOURCE_SECOND = 'Bern census';
+    const string CALC_SOURCES_COM = '{source:' . self::CALC_SOURCE_FIRST . '}{source:' . self::CALC_SOURCE_SECOND . '}';
     const string CALC_ARGUMENTS_LABEL = 'For | Against';
     const string CALC_PRO_FIRST = 'Bern supports Zurich';
     const string CALC_PRO_FIRST_COM = 'More jobs';
@@ -387,7 +394,12 @@ class triple_names
     const string CALC_CONTRA_COM = 'Less space';
     const string CALC_PRESET_LABEL = 'Last census';
     const string CALC_VERDICT_YES = 'Clear yes';
+    // a label with a result placeholder, like the size of the upside in the label of the ABB share decision
+    const string CALC_VERDICT_NO_START = 'Clear no with ';
+    const string CALC_VERDICT_NO = self::CALC_VERDICT_NO_START . '{result:' . word_names::INHABITANTS . ':0}';
     const string CALC_VERDICT_NOTE = 'A rough estimate';
+    // the label of a cell item behind its number, like "vs. fair" of the P/E of the ABB share decision
+    const string CALC_CELL_NOTE = 'in 2019';
     const string CALC_VERDICT_SCALE = 'Zurich verdict scale';
     const string CALC_SCALE_COM = 'yes | no';
     const string CALC_SENSITIVITY_LABEL = 'What if';
@@ -611,6 +623,10 @@ class triple_names
     const string PORTFOLIO_SECOND_CHILD = 'second child portfolio';
     // the input item of the exchange rate of the same use case, whose own field limits come before those of the phrase
     const string PORTFOLIO_EXCHANGE_RATE_ITEM = 'portfolio split assumption exchange rate';
+    // the worked example of the use case share_buy_sell_abb.json, selected by the name only
+    const string ABB_SHARE_DECISION = 'ABB share decision';
+    // the from side of the page phrase of the same use case, whose values e.g. the share price the walk adds
+    const string ABB_SHARE = 'ABB share';
     // the page phrase of the use case table_editor_sample.json, selected by the name only
     const string SECTOR_OF_REVENUE = 'sector of revenue';
     // a parent row of the table of the use case table_editor_sample.json, selected by the name only
@@ -748,9 +764,9 @@ class triple_names
     const int EURO_SIGN_SYMBOL_ID = 482;
     // the percent typed share unit of use_cases/pv_lifetime_balance.json and its symbol "share"
     const string SHARE_RATIO = 'share (ratio)';
-    const int SHARE_RATIO_ID = 3812;
+    const int SHARE_RATIO_ID = 3813;
     const string SHARE_SYMBOL = 'share is symbol for share (ratio)';
-    const int SHARE_SYMBOL_ID = 3864;
+    const int SHARE_SYMBOL_ID = 3865;
     const string EURO_SIGN_ALIAS = "€ is alias of Euro";
     const int EURO_SIGN_ALIAS_ID = 492;
     const string IN_EUR = "in EUR";

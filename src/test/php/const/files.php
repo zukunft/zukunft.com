@@ -58,9 +58,9 @@ class files
     CONST string SQL = '.sql';
     CONST string TXT = '.txt';
     CONST string MD = '.md';
+    CONST string PDF = '.pdf';
     CONST string PHP = '.php';
     CONST string CSV = '.csv';
-    CONST string PDF = '.pdf';
     CONST string ZIP = '.zip';
     CONST string XML = '.xml';
 
@@ -131,6 +131,15 @@ class files
     CONST string NPP_CH_VOTE_CASES = test_paths::JS . 'npp_ch_vote_cases' . self::JS;
     // ... and opens the sensitivity table, whose cells the page and the editor preview calculate only while it is open
     CONST string NPP_CH_VOTE_SENSITIVITY_CASES = test_paths::JS . 'npp_ch_vote_sensitivity_cases' . self::JS;
+    // the four presets of the page as cases of the sample and of the page of the browser, reported in
+    // NPP_CASE_DIFF_PREFIX + case name; the base case has the numbers that the page shows without a preset
+    CONST string NPP_CASE_DIFF_PREFIX = self::NPP_CH_VOTE_DIFF . '_';
+    CONST string NPP_CASE_OPTIMISTIC = 'optimistic';
+    CONST string NPP_CASE_BASE = 'base';
+    CONST string NPP_CASE_RECENT = 'recent';
+    CONST string NPP_CASE_PESSIMISTIC = 'pessimistic';
+    CONST array NPP_CASES = [self::NPP_CASE_OPTIMISTIC, self::NPP_CASE_BASE, self::NPP_CASE_RECENT,
+        self::NPP_CASE_PESSIMISTIC];
     // the calculator page of the example portfolio split that the server renders without javascript
     CONST string PORTFOLIO_SPLIT_CALCULATOR_NO_JS ='portfolio_split_calculator_no_js';
     // the same page that the browser builds with javascript from the database
@@ -187,6 +196,21 @@ class files
     CONST array PORTFOLIO_CASES = [self::PORTFOLIO_CASE_STANDARD, self::PORTFOLIO_CASE_HIGH, self::PORTFOLIO_CASE_LOW,
         self::PORTFOLIO_CASE_OVER, self::PORTFOLIO_CASE_DIFFER, self::PORTFOLIO_CASE_ADD_CHILD,
         self::PORTFOLIO_CASE_REMOVE_CHILD];
+    // the calculator page of the ABB share decision without javascript and as the browser builds it, next to the hand
+    // made sample; share_buy_sell_abb.html is an older hand made copy of the sample, which no test writes
+    CONST string SHARE_BUY_SELL_ABB_NO_JS = 'share_buy_sell_abb_no_js';
+    CONST string SHARE_BUY_SELL_ABB_JS = 'share_buy_sell_abb_js';
+    CONST string SHARE_BUY_SELL_ABB_SAMPLE = 'share_buy_sell_abb_sample';
+    // the differences of the page without javascript to the sample as a markdown prompt for an llm
+    CONST string SHARE_BUY_SELL_ABB_DIFF = 'share_buy_sell_abb_diff';
+    // the input cases of the sample and the page that the browser builds, reported in SHARE_CASE_DIFF_PREFIX + case name;
+    // the sample fills its sensitivity table by its script, so its diff reads it after a browser has run it
+    CONST string SHARE_BUY_SELL_ABB_CASES = test_paths::JS . 'share_buy_sell_abb_cases' . self::JS;
+    CONST string SHARE_CASE_DIFF_PREFIX = self::SHARE_BUY_SELL_ABB_DIFF . '_';
+    CONST string SHARE_CASE_STANDARD = 'standard';
+    CONST string SHARE_CASE_HIGH = 'high';
+    CONST string SHARE_CASE_LOW = 'low';
+    CONST array SHARE_CASES = [self::SHARE_CASE_STANDARD, self::SHARE_CASE_HIGH, self::SHARE_CASE_LOW];
     // the formula editor of the example PV installation in the use case folder next to the hand made
     // formula_editor_sample.html, because the view test removes every file below views_by_object that it has not written
     CONST string FORMULA_EDITOR = 'formula_editor';
@@ -263,6 +287,9 @@ class files
     // the scenarios that end with the posted request of the PDF tab or the state of its button as their message
     CONST string SCENARIO_PDF_TAB_LABEL = 'pdf_tab_label';
     CONST string SCENARIO_PDF_TAB_OFFLINE = 'pdf_tab_offline';
+    // the scenarios that end with the login link of a refused save, for the session and for another reason
+    CONST string SCENARIO_SAVE_SESSION_REFUSED = 'save_session_refused';
+    CONST string SCENARIO_SAVE_REFUSED = 'save_refused';
     // the scenario that ends with the settings that the clicks on the detail table of the preview show
     CONST string SCENARIO_PREVIEW_DETAIL_PARTS = 'preview_detail_parts';
     // the messages of the scenarios that the write test saves and undoes

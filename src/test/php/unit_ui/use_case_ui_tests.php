@@ -114,6 +114,9 @@ class use_case_ui_tests
     const string PDF_POST_TOKEN_SENT = 'token_sent';
     const string PDF_POST_BODY = 'body';
     const string PDF_BUTTON_DISABLED = 'disabled';
+    // the fields of the message of the refused save scenarios (saveAnswered of calculator_editor_scenarios.js)
+    const string RELOGIN_LINK = 'login_link';
+    const string RELOGIN_URL = 'login_url';
     // the fields of a section of the page structure in the message of the arguments_collapsed scenario and the key of the arguments
     const string TREE_LIST = 'list';
     const string TREE_LIST_OPEN = 'open';
@@ -148,7 +151,7 @@ class use_case_ui_tests
     const string CLICK_MORE = 'more';
     const string CLICK_MORE_OPEN = 'moreOpen';
     const string SHOWN_ARGUMENT = 'Argument: Winter supply gap';
-    const string SHOWN_VERDICT = 'Verdict state: Undecided on cost - decide on the other arguments';
+    const string SHOWN_VERDICT = 'Verdict state: No - under your assumptions a new plant raises the cost';
     const string SHOWN_PAGE = 'Page: New nuclear power plants in Switzerland: the vote of 28 February 2027';
 
     /**
@@ -624,25 +627,45 @@ class use_case_ui_tests
         $test_name = '... but the one result again if the other has the phrase of another column';
         $gen_num = $list->calculator_general_value([$zh_phr, $inh_phr], $gen_res_lst, $msg, [$cnt_phr], true);
         $t->assert($test_name, $gen_num?->number(), 2.0);
-        // a unit is shown by its symbol e.g. "kWh/a" for kilowatthours per year like behind a
-        // number, so also the symbol "€" of Euro for the unit EUR that stands for Euro
-        $test_name = 'a field shows the symbol of its unit';
+        // a unit is shown by its symbol e.g. "kWh/a" for kilowatthours per year like behind a number, but a unit that
+        // is a symbol itself e.g. EUR of Euro as it is, like the browser page shows the USD of the ABB share decision;
+        // after the name of the scaling, without which the number would be wrong by its factor
+        $test_name = 'a field shows the scaling and its unit, which is a symbol itself';
         $unit_val = new test_lib()->ui_value($t_val->value_mio_eur());
         $phr_sys_keep = $ui_sys->typ_lst_cache->phr_sys;
         $phr_lst_keep = $ui_sys->phr_lst;
         $ui_sys->phr_lst = $t_phr->list_unit_symbol_cache_ui();
-        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::EURO_SIGN);
+        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::MIO . ' ' . word_names::EUR);
+        // a factor is no measure, but shown with its symbol e.g. the fair P/E of the ABB share decision as "22 x"
+        $test_name = '... and the symbol of a factor';
+        $ui_sys->phr_lst = $t_phr->list_factor_symbol_cache_ui();
+        $factor_val = new test_lib()->ui_value($t_val->value_factor());
+        $t->assert($test_name, $list->unit_name($factor_val, $msg), word_names::FACTOR_SYMBOL);
+        $ui_sys->phr_lst = $t_phr->list_unit_symbol_cache_ui();
         // the null safe calls report a missing unit phrase as a failed assert and not as a fatal
         $test_name = '... because the unit EUR is a symbol of Euro';
         $eur_phr = $unit_val->phr_lst()->get_by_name(word_names::EUR, $msg);
         $t->assert($test_name, $eur_phr?->symbol_owner()->name(), word_names::EURO);
-        $test_name = '... whose symbol is the unit text';
-        $t->assert($test_name, $eur_phr?->unit_text($msg), word_names::EURO_SIGN);
+        $test_name = '... which is the unit text and not the symbol of Euro';
+        $t->assert($test_name, $eur_phr?->unit_text($msg), word_names::EUR);
+        // the phrase that the symbol stands for shows its own symbol
+        $test_name = '... while Euro shows its symbol';
+        $t->assert($test_name, $eur_phr?->symbol_owner()->unit_text($msg), word_names::EURO_SIGN);
+        // a column that converts the unit of its numbers keeps their scaling e.g. the market capitalisation in billion CHF
+        $test_name = 'a cell of a column with a unit shows the scaling before the unit';
+        $cell_fmt = new number_format();
+        $cell_fmt->unit = $eur_phr;
+        $cell_txt = $list->calculator_cell_text($unit_val, $cell_fmt, true, $msg);
+        $t->assert_text_contains($test_name, $cell_txt, sandbox_value::UNIT_SEPARATOR . word_names::MIO . ' ' . word_names::EUR);
+        // negative: a cell without its unit e.g. of a table whose header names the unit shows neither
+        $test_name = '... but neither without the unit';
+        $no_unit_txt = $list->calculator_cell_text($unit_val, $cell_fmt, false, $msg);
+        $t->assert_text_not_contains($test_name, $no_unit_txt, word_names::MIO);
         // negative: without the symbol triple in any cache the unit is named
         $test_name = '... and the name of a unit without a symbol';
         $ui_sys->typ_lst_cache->phr_sys = new phrase_list_ui();
         $ui_sys->phr_lst = new phrase_list_ui();
-        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::EUR);
+        $t->assert($test_name, $list->unit_name($unit_val, $msg), word_names::MIO . ' ' . word_names::EUR);
         // negative: without the triple the unit is no symbol of another phrase
         $test_name = '... which is its own symbol owner';
         $t->assert($test_name, $eur_phr?->symbol_owner()->name(), word_names::EUR);
@@ -655,10 +678,19 @@ class use_case_ui_tests
         // the symbol of the percent word is shown behind the number times 100 instead
         $test_name = '... which is the percent symbol of the number';
         $t->assert($test_name, $pct_val->percent_symbol($msg), word_names::PERCENT_SYMBOL);
+        // a field shows the symbol of the percent phrase e.g. "%/a" for the percent per year of the ABB share decision
+        $test_name = 'a number field of a share shows the symbol of its percent phrase';
+        $t->assert($test_name, $list->field_unit_text($pct_val, $msg), word_names::PERCENT_SYMBOL);
+        // ... but sends the unit % with the number, which the save divides by 100
+        $test_name = '... but saves it with the unit %';
+        $t->assert($test_name, $list->field_unit($pct_val, $msg), sandbox_value::UNIT_PERCENT);
+        // negative: another number shows its unit, like the save
+        $test_name = '... and another number its unit';
+        $t->assert($test_name, $list->field_unit_text($unit_val, $msg), $list->field_unit($unit_val, $msg));
         // one unit of all numbers is named by the first header, and a share does not count
         $test_name = 'a result table with one unit names it';
         $one_unit = $list->calculation_table_unit([[[$unit_val, $pct_val, null]]], $msg);
-        $t->assert($test_name, $one_unit, word_names::EUR);
+        $t->assert($test_name, $one_unit, word_names::MIO . ' ' . word_names::EUR);
         // negative: two units or no unit stay in the cells
         $test_name = '... but not with a second number without this unit';
         $two_units = $list->calculation_table_unit([[[$unit_val, $inh_val]]], $msg);
@@ -764,6 +796,16 @@ class use_case_ui_tests
         // negative: the value of the page phrase is an input, not an assumption
         $test_name = 'the value of the page phrase is no assumption';
         $t->assert_text_not_contains($test_name, $assumptions, triple_names::CITY_ZH_NAME);
+        // the inhabitants are an input of the calculator reader test, like the share price of the ABB share decision,
+        // which is a value of the ABB share and not of the page phrase
+        $test_name = 'the assumptions of a calculator list a value that no field shows';
+        $dto_as_in = clone $dto_as;
+        $dto_as_in->phr_lst = $t_phr->list_calculator_ui();
+        $as_in_html = $page->calculator_input($wrd, $msg, $dto_as_in, $form, views::CALCULATOR, []);
+        $t->assert_text_contains($test_name, $as_in_html, word_names::BE . ' <span class="' . styles::INPUT_TAG . '">');
+        // negative: a value that an input shows is not repeated as an assumption
+        $test_name = '... but not the value of an input';
+        $t->assert_text_not_contains($test_name, $as_in_html, word_names::INHABITANTS . ' <span class="' . styles::INPUT_TAG . '">');
 
         $t->subheader($ts . 'sources and notes of the calculation');
         // the sources of the page are the sources of the values that its results use as well, named
@@ -841,6 +883,16 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $editor_html, $html->script_data(system_page::CALC_EDITOR_SEED_ID, []));
         $test_name = '... and the session token, which the save sends to the api in the csrf header';
         $t->assert_text_contains($test_name, $editor_html, $html->form_session_token());
+        // a save refused for the session links to the login, which names the pinned id of the login view
+        $test_name = '... and the login url with the editor page as its way back, for a save refused for the session';
+        $editor_url = [url_var::MASK => views::CALCULATOR_EDITOR_ID, url_var::ID => $wrd->id()];
+        $editor_login = new system_page()->calculator_editor($wrd, $msg, $dto, $editor_url);
+        $t->assert_text_contains($test_name, $editor_login, $html->script_data(system_page::CALC_EDITOR_LINKS_ID,
+            [system_page::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $editor_url)]));
+        // negative: without the url of the page the login returns to the start page
+        $test_name = '... but the plain login url without the url of the page';
+        $t->assert_text_contains($test_name, $editor_html, $html->script_data(system_page::CALC_EDITOR_LINKS_ID,
+            [system_page::CALC_EDITOR_LOGIN => api::LOGIN_SCRIPT]));
         // a selected formula is changed in the formula editor, which the calculator editor starts with its own hosts
         $test_name = '... with the formula editor script before the calculator editor script, which starts it';
         $t->assert_text_contains($test_name, $editor_html,
@@ -1063,6 +1115,15 @@ class use_case_ui_tests
         $test_name = '... but a phrase selector sends no group id';
         $canton_id = $dto_in->phr_lst->get_by_name(word_names::CANTON, $msg)->id();
         $t->assert_text_not_contains($test_name, $in_html, 'name="' . url_var::GROUP . $canton_id . '"');
+        // the value that a number field shows is no assumption, like the share price of the ABB share decision
+        $in_calc = new calculator($zh_city->phrase(), $dto_in->phr_lst);
+        $in_names = new ui_list()->calculator_number_names($in_calc, $in_calc->items(triples::CALCULATOR_INPUT), $dto_in, $msg);
+        $test_name = 'the phrase of a number field names a value that no assumption repeats';
+        $t->assert_contains($test_name, $in_names, word_names::INHABITANTS);
+        // negative: a phrase selector shows no number, so a value of its phrase e.g. the measured east-west yield
+        // factor of the PV page stays an assumption
+        $test_name = '... but not the phrase of a phrase selector';
+        $t->assert_contains_not($test_name, $in_names, word_names::CANTON);
         // an option without a number selects only its phrase e.g. the walk order, so its value is no number that a result could read
         $test_name = 'a selector option without a number is offered and selected by its phrase';
         $opt_id = $dto_in->phr_lst->get_by_name(word_names::YEAR_2020, $msg)->id();
@@ -1149,6 +1210,46 @@ class use_case_ui_tests
         $ro_number = $this->read_only_number($fld_html);
         $ro_url_number = $this->read_only_number($ro_url_html);
         $t->assert($test_name, $ro_url_number, $ro_number);
+        // the own tag of a read only field e.g. measured of the trailing EPS of the ABB share decision
+        $test_name = 'a read only field shows the own tag of its item behind the label';
+        $dto_ro_tag = clone $dto_in;
+        $dto_ro_tag->phr_lst = $t_phr->list_calculator_read_only_tag_ui();
+        $ro_tag_html = $page->calculator_input($zh_city, $msg, $dto_ro_tag, $form, views::CALCULATOR, []);
+        $t->assert_text_contains($test_name, $ro_tag_html, '>' . triple_names::CALC_READ_ONLY_TAG . '</span></label>');
+        $test_name = '... after the label';
+        $t->assert_text_contains($test_name, $ro_tag_html, '<label>' . triple_names::CALC_INHABITANTS_LABEL_COM . ' <span class="');
+        // negative: a read only field whose item has no own tag shows only its label, like the parent of the portfolio split
+        $test_name = '... but a read only field without an own tag has none';
+        $t->assert_text_not_contains($test_name, $fld_html, triple_names::CALC_READ_ONLY_TAG);
+        // the style of the own tag says how the number has been found: by its source, else assumed, or by a formula
+        $test_name = 'the own tag of a value with a source is measured';
+        $val = new value_ui();
+        $val->set_source_id(sources::BFS_ID);
+        $t->assert($test_name, $list->read_only_tag_style($val), styles::INPUT_TAG_MEASURED);
+        // negative: a value without a source is assumed
+        $test_name = '... but of a value without a source assumed';
+        $t->assert($test_name, $list->read_only_tag_style(new value_ui()), styles::INPUT_TAG_ASSUMED);
+        $test_name = '... and of a result the tag style, because its own tag says how the operands have been found';
+        $t->assert($test_name, $list->read_only_tag_style($t_res->result_zh_sum_ui(1.0)), styles::INPUT_TAG);
+        // the hint of a number or a read only field with a placeholder e.g. the sources of the trailing EPS
+        $test_name = 'the hint of a field replaces its placeholders';
+        $ro_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM . ' {num:5}', '',
+            $zh_city, $dto_fld, [], $msg);
+        $t->assert_text_contains($test_name, $ro_hint, '<span class="' . styles::CALC_NUM . '">5</span>');
+        // negative: a hint without a placeholder is shown as it is
+        $test_name = '... but a hint without one keeps its text';
+        $ro_plain_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM, '',
+            $zh_city, $dto_fld, [], $msg);
+        $t->assert_text_contains($test_name, $ro_plain_hint, triple_names::CALC_INHABITANTS_HINT_COM);
+        $t->assert_text_not_contains($test_name, $ro_plain_hint, styles::CALC_NUM);
+        // a rough number shows no zero behind its last decimal e.g. the hydropower mix of the PV page as 8.3 g/kWh
+        $test_name = 'a rough number shows only the decimals that it has';
+        $t->assert($test_name, $list->shown_decimals(8.3, 2), 1);
+        // negative: a number with more decimals keeps the decimals of the rough tier
+        $test_name = '... but a number with more decimals keeps the given ones';
+        $t->assert($test_name, $list->shown_decimals(8.2967, 2), 2);
+        $test_name = '... and the float noise of a calculation is no decimal';
+        $t->assert($test_name, $list->shown_decimals(0.1 + 0.2, 2), 1);
         // a read only number that the page calculates e.g. the target weight of the parent as what the children leave
         $test_name = 'a read only field without a value shows the one result of its phrase';
         $dto_ro_res = clone $dto_fld;
@@ -1293,10 +1394,12 @@ class use_case_ui_tests
         $test_name = '... and no instance has none';
         $t->assert($test_name, $list->calculator_remove_button($ins_calc, $ins_canton, null), '');
         $test_name = 'a column shows the plus sign and the unit if it has the flags';
-        $t->assert_true($test_name, $ins_calc->columns([$ins_item])[0][6] and $ins_calc->columns([$ins_item])[0][7]);
+        $t->assert_true($test_name, $ins_calc->columns([$ins_item])[0][calculator::COLUMN_PLUS]
+            and $ins_calc->columns([$ins_item])[0][calculator::COLUMN_UNIT]);
         // negative: without the flags a column has neither
         $test_name = '... but not without the flags';
-        $t->assert_false($test_name, $one_calc->columns([$ins_item])[0][6] or $one_calc->columns([$ins_item])[0][7]);
+        $t->assert_false($test_name, $one_calc->columns([$ins_item])[0][calculator::COLUMN_PLUS]
+            or $one_calc->columns([$ins_item])[0][calculator::COLUMN_UNIT]);
         $test_name = 'the hint of a row phrase is its sub text';
         $t->assert($test_name, $ins_calc->phrase_hint($ins_first), triple_names::CALC_ROW_HINT);
         // negative: another phrase has no hint
@@ -2090,6 +2193,14 @@ class use_case_ui_tests
         $dto_no->val_lst = $t_val->value_list_calculator_input_ui();
         $calc_no = new calculator($zh_city->phrase(), $dto_no->phr_lst);
 
+        $t->subheader($ts . 'calculator source order');
+        $test_name = 'the text of the source order gives the numbers of the sources of the page';
+        $t->assert($test_name, $calc->text_sources(),
+            [triple_names::CALC_SOURCE_FIRST, triple_names::CALC_SOURCE_SECOND]);
+        // negative: a page without the text names its sources only by its other texts
+        $test_name = '... but a page without it names no source by it';
+        $t->assert($test_name, $calc_no->text_sources(), []);
+
         $t->subheader($ts . 'calculator arguments');
         $more = $mtr->txt(msg_id::AND_MORE);
         $arg_html = $list->calculator_arguments($calc, $zh_city, $dto, $msg);
@@ -2114,15 +2225,62 @@ class use_case_ui_tests
         $test_name = '... but not without a request cache';
         $t->assert_text_not_contains($test_name, $page->calculator_title($zh_city, $msg, null), triple_names::CALC_CONTRA_COM);
 
-        // a preset and a slider need the script, so the page of the server has no control without a function
+        // a slider needs the script, so the page of the server has no control without a function
         $t->subheader($ts . 'calculator preset and slider');
         $input_html = $page->calculator_input($zh_city, $msg, $dto, views::CALCULATOR, views::CALCULATOR, []);
         $test_name = 'the page of the server shows the input with a slider flag';
         $t->assert_text_contains($test_name, $input_html, 'type="number"');
         $test_name = '... but no slider';
         $t->assert_text_not_contains($test_name, $input_html, 'type="range"');
-        $test_name = '... and no preset';
-        $t->assert_text_not_contains($test_name, $input_html, triple_names::CALC_PRESET_LABEL);
+        // a preset of the server page is a link that fills the number fields by the url, like the bull case of the ABB page
+        $test_name = '... and the preset as a link like a button';
+        $t->assert_text_contains($test_name, $input_html, 'class="' . styles::CALC_PRESET . '">' . triple_names::CALC_PRESET_LABEL . '</a>');
+        // negative: the page of a preset e.g. a scenario of the editor pdf has no link to the other presets
+        $test_name = '... but not on the page of a preset';
+        $no_pre_html = $page->calculator_input($zh_city, $msg, $dto, views::CALCULATOR, views::CALCULATOR, [], false);
+        $t->assert_text_not_contains($test_name, $no_pre_html, 'class="' . styles::CALC_PRESET . '"');
+        $test_name = 'a preset link sends the number of the preset for each number field';
+        $dto_pre = clone $dto;
+        $dto_pre->val_lst = $t_val->value_list_calculator_preset_ui();
+        $inh_id = $dto->phr_lst->get_by_name(word_names::INHABITANTS, $msg)->id();
+        $pre_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
+        $t->assert_text_contains($test_name, $pre_html, url_var::NUMERIC_VALUE . $inh_id . '=' . values::SAMPLE_INT);
+        // negative: a preset without a number of a field leaves the field as it is
+        $test_name = '... but no number without a value of the preset';
+        $dto_pre->val_lst = new value_list_ui();
+        $t->assert_text_not_contains($test_name, $list->calculator_presets($calc, $zh_city, $dto_pre, $msg), url_var::NUMERIC_VALUE . $inh_id . '=');
+        // like the construction cost of the ETH low preset of the NPP vote, which the value of its source repeats
+        $test_name = '... and the number with the fewest phrases like the page of the browser';
+        $dto_pre->val_lst = $t_val->value_list_calculator_preset_two_ui();
+        $two_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
+        $t->assert_text_contains($test_name, $two_html, url_var::NUMERIC_VALUE . $inh_id . '=' . values::SAMPLE_INT);
+        // negative: two different numbers with the fewest phrases leave the field as it is
+        $test_name = '... but no number if two numbers have the fewest phrases';
+        $dto_pre->val_lst = $t_val->value_list_calculator_preset_two_ui(true);
+        $tie_html = $list->calculator_presets($calc, $zh_city, $dto_pre, $msg);
+        $t->assert_text_not_contains($test_name, $tie_html, url_var::NUMERIC_VALUE . $inh_id . '=');
+        $test_name = '... which is reported';
+        $t->assert_true($test_name, $msg->has_msg_id(msg_id::CALCULATOR_CELL_AMBIGUOUS));
+        $msg->reset();
+        // a scenario is the page calculated with the numbers of a preset, like each preset of the NPP vote in the editor pdf
+        $test_name = 'a scenario shows the page with the number of the preset';
+        $dto_scn = clone $dto;
+        $dto_scn->val_lst = $t_val->value_list_calculator_scenario_ui();
+        $preset = $calc->items(triples::CALCULATOR_PRESET)[0];
+        $show = fn(): string => $page->calculator_input($zh_city, $msg, $dto_scn, views::CALCULATOR, views::CALCULATOR, []);
+        $scn_html = $list->calculator_scenario($calc, $preset, $zh_city, $dto_scn, $show, $msg);
+        $t->assert_text_contains($test_name, $scn_html, 'value="' . values::SAMPLE_INT . '"');
+        // afterward the page shows the own number of the field again and not the number of the preset
+        $test_name = '... and sets the number of the field back afterward';
+        $after_html = $show();
+        $t->assert_text_contains($test_name, $after_html, 'value="' . values::CITY_ZH_INHABITANTS_2019 . '"');
+        // negative: a preset without a number of a field of the page is no scenario
+        $test_name = '... but nothing for a preset that sets no field';
+        $no_scn_html = $list->calculator_scenario($calc, $preset, $zh_city, $dto, $show, $msg);
+        $t->assert($test_name, $no_scn_html, '');
+        // negative: a page without presets has none
+        $test_name = '... and a page without presets has no link';
+        $t->assert($test_name, $list->calculator_presets($calc_no, $zh_city, $dto_no, $msg), '');
 
         $t->subheader($ts . 'calculator verdict');
         $yes_class = '<div class="' . styles::CALC_VERDICT . ' ' . ui_list::CALC_VERDICT_STATES[0] . '"';
@@ -2142,10 +2300,22 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $vd_no_html, '<div class="' . styles::CALC_VERDICT . ' ' . ui_list::CALC_VERDICT_STATES[1] . '"');
         $test_name = '... and not the first';
         $t->assert_text_not_contains($test_name, $vd_no_html, $yes_class);
+        // the label of a state shows its placeholders like its hint e.g. the size of the upside of the ABB share decision
+        $test_name = '... with the number of the placeholder of its label';
+        $t->assert_text_contains($test_name, $vd_no_html, triple_names::CALC_VERDICT_NO_START . '50');
+        // negative: the placeholder itself is not shown
+        $test_name = '... but not the placeholder';
+        $t->assert_text_not_contains($test_name, $vd_no_html, '{result:');
         $test_name = 'a result placeholder shows the named decimals';
         $t->assert($test_name, $list->calculator_text('{result:' . word_names::INHABITANTS . ':1}', $zh_city, $dto, $dto->val_lst, [], $msg), '50.0');
         $test_name = '... and no decimals if it names none';
         $t->assert($test_name, $list->calculator_text('{result:' . word_names::INHABITANTS . '}', $zh_city, $dto, $dto->val_lst, [], $msg), '50');
+        // a share is shown in percent as a field shows it, e.g. the upside of the ABB share decision in its verdict;
+        // the negative is the number 50 above, which is no share
+        $test_name = 'a result placeholder shows a share in percent';
+        $pct_lst = $t_val->value_list_calculator_percent_ui();
+        $pct_text = $list->calculator_text('{result:' . word_names::INHABITANTS . ':1}', $zh_city, $dto, $pct_lst, [], $msg);
+        $t->assert($test_name, $pct_text, '18.3');
         // a result placeholder names a number of the page, which a study value of the same phrase must not hide
         $test_name = 'a result placeholder shows the number of the page before the value of a study';
         $page_lst = $dto->val_lst;
@@ -2201,6 +2371,35 @@ class use_case_ui_tests
         $test_name = '... and is empty if a number is missing';
         $t->assert_null($test_name, $list->calculator_difference($first, null)?->number());
         $t->assert_null($test_name, $list->calculator_difference(null, $second)?->number());
+        // a cell item shows another number than its column e.g. the sell threshold in the vs. price column of the ABB
+        // share decision, so its plus sign, its decimals and its text behind the number are those of the item
+        $cols = $calc->columns($calc->items(triples::CALCULATOR_RESULT_COLUMN));
+        $col_2019 = array_values(array_filter($cols, fn(array $col) => $col[calculator::COLUMN_PHRASE]?->name() == word_names::YEAR_2019))[0];
+        $test_name = 'the cell of a row with a cell item of the column has that item';
+        $cell_be = $calc->cell_item($row_be, $col_2019[calculator::COLUMN_PHRASE]);
+        $t->assert_true($test_name, $cell_be != null);
+        // negative: a row without a cell item of the column has none
+        $test_name = '... but another row has none';
+        $cell_inh = $calc->cell_item($row_inh, $col_2019[calculator::COLUMN_PHRASE]);
+        $t->assert_null($test_name, $cell_inh);
+        $test_name = 'a cell of a cell item shows the plus sign by the flag of the item';
+        $t->assert_true($test_name, $list->calculator_cell_plus($calc, $cell_be, $col_2019));
+        // negative: another cell of the column follows the column, which has no flag
+        $test_name = '... and another cell by the flag of its column';
+        $t->assert_false($test_name, $list->calculator_cell_plus($calc, $cell_inh, $col_2019));
+        $test_name = 'a cell of a cell item shows the label of the item behind the number';
+        $t->assert($test_name, $calc->own_label($cell_be), triple_names::CALC_CELL_NOTE);
+        $test_name = '... and another cell no text';
+        $t->assert($test_name, $calc->own_label($cell_inh), '');
+        $dec_lst = $t_val->value_list_calculator_cell_decimals_ui(false);
+        $test_name = 'a cell of a cell item shows the decimals of the item';
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_be, $cell_be, $col_2019, $dec_lst), 3);
+        $test_name = '... and another cell the decimals of its column item';
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $cell_inh, $col_2019, $dec_lst), 2);
+        // negative: the decimals of the row are taken first e.g. the P/E of the ABB share decision with one decimal
+        $test_name = '... but the decimals of the row first';
+        $row_dec_lst = $t_val->value_list_calculator_cell_decimals_ui(true);
+        $t->assert($test_name, $list->calculator_cell_decimals($calc, $row_inh, $cell_inh, $col_2019, $row_dec_lst), 1);
 
         $t->subheader($ts . 'calculator sensitivity');
         $sens_html = $list->calculator_sensitivity($calc);
@@ -2212,8 +2411,26 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $sens_html, triple_names::CALC_LEVEL_ROW_LABEL);
         $test_name = '... and an empty cell, which only the script of the page fills';
         $t->assert_text_contains($test_name, $sens_html, $html->block(html_base::TD, '', styles::CALC_NUMBER));
+        // the style by which calculator.js finds the cells that the server has filled, to empty them after an input
+        $test_name = '... in a block with the style of the sensitivity table';
+        $t->assert_text_contains($test_name, $sens_html,
+            '<' . html_base::DETAILS . ' ' . html_base::CLASS_HTML . '="' . styles::CALC_SENSITIVITY . '">');
         $test_name = 'a page without the table has none';
         $t->assert($test_name, $list->calculator_sensitivity($calc_no), '');
+        // a change of a share is shown in whole percent, like the upside of the ABB share decision
+        $test_name = 'a change in a sensitivity cell shows a share in whole percent';
+        $pct_val = $t_val->value_list_calculator_percent_ui()->get_by_names([$zh_city->name(), word_names::INHABITANTS, words::PCT]);
+        $t->assert($test_name, $list->sensitivity_change($pct_val, $msg), ' (+18 %)');
+        // negative: a change that rounds to zero has no plus sign
+        $test_name = '... without a sign if it rounds to zero';
+        $zero_val = $t_val->value_list_calculator_percent_ui(0.004)->get_by_names([$zh_city->name(), word_names::INHABITANTS, words::PCT]);
+        $t->assert($test_name, $list->sensitivity_change($zero_val, $msg), ' (0 %)');
+        // negative: another number keeps the decimals of a change e.g. a cost of the NPP page
+        $test_name = '... but another number with its decimals';
+        $num_val = $t_val->value_list_calculator_verdict_ui(5)->get_by_names([$zh_city->name(), word_names::INHABITANTS]);
+        $t->assert($test_name, $list->sensitivity_change($num_val, $msg), ' (+5.00)');
+        $test_name = '... and no number without a result';
+        $t->assert($test_name, $list->sensitivity_change(null, $msg), ' (0.00)');
 
         $t->subheader($ts . 'calculator case');
         $test_name = 'a page built from another phrase has a base';
@@ -2523,6 +2740,17 @@ class use_case_ui_tests
             $disabled = $offline[self::PDF_BUTTON_DISABLED] ?? false;
             $t->assert_true($test_name, $disabled);
             $t->assert_true($test_name, $offline[self::PDF_BUTTON_DISABLED] ?? false);
+            // a save that the pod refuses for the session e.g. an expired one links to the login, because the draft
+            // in the browser keeps the changes
+            $test_name = 'a save refused for the session shows a link to the login';
+            $relogin = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_SAVE_SESSION_REFUSED), true) ?? [];
+            $login_url = $relogin[self::RELOGIN_URL] ?? '';
+            $t->assert_true($test_name, $login_url != '');
+            $t->assert($test_name, $relogin[self::RELOGIN_LINK] ?? '', $login_url);
+            // negative: a save refused for another reason e.g. a wrong value is not solved by a login
+            $test_name = '... but not a save refused for another reason';
+            $refused = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_SAVE_REFUSED), true) ?? [];
+            $t->assert($test_name, $refused[self::RELOGIN_LINK] ?? self::SCENARIO_NOT_ENDED, '');
             // a click on a detail table in the preview selects its column, and a row its table, which defines the rows
             $clicks = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_PREVIEW_DETAIL_PARTS), true) ?? [];
             $test_name = 'a click on a column heading of a detail table in the preview selects the detail column';

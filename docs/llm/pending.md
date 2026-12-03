@@ -1,5 +1,20 @@
 # pending - list of planned llm prompts with prio 1
 
+## calculator page without javascript
+
+From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
+1. the preset buttons (`calculator preset`, e.g. Consensus, Bull: supercycle of the ABB page and the four presets of
+   the NPP page) are shown only by `calculator_json.js`; the page of the server calculates its results from the
+   stored values only (`ui_list::calculator_numbers` ignores the url) and its only form is the post of the save, so a
+   preset as a get form would change the fields but not the results; first let the page of the server calculate with
+   the numbers of the url (like `ui_list::calculator_sensitivity_filled` per cell), then add a get form per preset
+2. the calculator editor keeps the `calculator sources` triple of a page unchanged but cannot edit it, and a renamed
+   source does not change its `{source:name}` placeholders; add it to the page settings like `calculator more`
+3. the page of the server fills the cells of the sensitivity table with the stored numbers, but its script
+   `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
+   sees an empty table without a hint; either calculate the cells in `calculator.js` like `calculator_json.js`
+   (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
+
 ## Calculator editor
 
 ### portfolio split page compared with its sample
@@ -28,6 +43,9 @@ removed; a bank csv is converted by the server: the page sends the csv to a read
 json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
 script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
 table) is not imported, but named in a message, and "Download" stays as it is.
+Done on 2026-11-28 with the re-pin of the ABB share page structure: the key `description` of the pinned view
+"problems" in `config.yaml` and `words::DESCRIPTION`. Open, a task of its own: the start page uses only the url, the
+view name, the name and the tooltip of a pinned view (`html_base::start_page`), so the description is not shown yet.
 
 Next: the developer runs the import of section 67 (`/var/www/html` synced, the cases `import_bank_csv` and
 `import_bank_json` of `system_views_read_tests::assert_holdings_import`), then the open steps, each with its own log
@@ -474,8 +492,7 @@ its message to the existing `api/updatePut` (`update_put_write_tests`), and `uni
 - agent verbs: "verb names", the verb names of `script/calculator_editor.js` written by a php script
 - agent save cases: the open points of "test case": the new triples in `triple_names::TEST_TRIPLES` and the sub-item
   scenarios
-- agent security: "api security" and "relogin": the test that an api request without a session is rejected and the
-  login link in the message of the calculator editor
+- agent security: "api security": the predefined api session login with a key pair
 
 ## calculation editor
 
@@ -524,15 +541,10 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 ## api security
 
-if it does not yet exist create a test that checks if an api request is rejected if it is not part of a previous created session
-
-session can only be created either via a proper session start via gui
-or using a predefined api session login that uses e.g. a public / private key pair and other extra security 
-
-### relogin
-
-if the calculation editor gets a message from the backend that might indicate that e.g. the session id is missing or invalide
-suggest to the user to login again with a link in the message shown to the user
+the test that an api change outside of a session is refused and the login link of the calculator editor are done
+(`docs/llm/log/2026-11-28_api_session_relogin.md`); open: a session can only be created either via a proper session
+start via gui or using a predefined api session login that uses e.g. a public / private key pair and other extra
+security
 
 if done remove this prompt from pending.md
 

@@ -601,6 +601,7 @@ class a_selected_test extends all_unit_tests
             // the config of the database below its title
             $msk_tests->run_start($this);
             //$cfg = $msk_tests->context($this);
+            //$msk_tests->run_start($this);
             //$msk_tests->run_words($this, $cfg);
             //$msk_tests->run_verbs($this, $cfg);
             //$msk_tests->run_triples($this, $cfg);
@@ -615,22 +616,30 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_system_pages($this);
             //$msk_tests->run_use_cases($this, $cfg);
             // the PV page without javascript and its differences to the hand made sample as a prompt for an llm
-            //$msk_tests->run_pv_lifetime_balance($this);
+            $msk_tests->run_pv_lifetime_balance($this);
             //$msk_tests->run_pv_lifetime_balance_diff($this);
             // the sample and the page built by javascript with the standard, high and low input numbers
             //$msk_tests->run_pv_lifetime_balance_cases($this);
             // the portfolio split pages without and with javascript next to the hand made
             // portfolio_split_calculator_sample.html, their differences and the input cases standard, high and low
-            // the javascript page with the high round in its settings, which the cases below read
             //$msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
             // the weights of the children after "Add child" (number format > high round)
             //$msk_tests->run_portfolio_split_calculator_cases($this);
+            // the ABB share decision pages without and with javascript next to the hand made
+            // share_buy_sell_abb_sample.html, their differences and the input cases standard, high and low
+            $msk_tests->run_share_buy_sell_abb($this);
+            $msk_tests->run_share_buy_sell_abb_diff($this);
+            $msk_tests->run_share_buy_sell_abb_cases($this);
             // the Swiss NPP vote pages, their differences to the sample, the editor preview compared with the page
             // and the sensitivity table of the pdf; the calculator editor of the PV lifetime balance as its regression
-            //$msk_tests->run_npp_ch_vote($this);
+            $msk_tests->run_npp_ch_vote($this);
+            // the four presets of the NPP vote pressed on the sample and on the page of the browser
+            $msk_tests->run_npp_ch_vote_cases($this);
             //$msk_tests->run_npp_ch_vote_editor($this);
             //$msk_tests->run_npp_sensitivity($this);
+            // the editor pdf of the NPP vote with a page per preset as a test resource
+            $msk_tests->run_npp_ch_vote_pdf($this);
             //$msk_tests->run_calculator_editor($this);
 
             // the view snapshots above show only the seed data, so the test entries are created after them

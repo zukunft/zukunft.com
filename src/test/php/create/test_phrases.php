@@ -1920,6 +1920,14 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the request cache of the field type test with an own tag of the read only field
+     */
+    function list_calculator_read_only_tag_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_read_only_tag());
+    }
+
+    /**
      * @return phrase_list_ui the request cache of the test with two instances of a repeated field and the imports
      */
     function list_calculator_instances_ui(): phrase_list_ui

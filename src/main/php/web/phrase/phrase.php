@@ -450,13 +450,15 @@ class phrase extends combine_named
     }
 
     /**
-     * the unit of a number in a field or a table cell, shortened by its symbol like behind a number
+     * the unit of a number in a field or a table cell, shortened by its symbol; unlike number_symbol a unit that is a
+     * symbol itself e.g. "USD" is shown as it is and not by the symbol of its owner "$", like the calculator page of
+     * the browser (calculator_json.js unitOf), whose seed has no symbols of the owner
      *
-     * @return string the symbol of this unit e.g. "kWh/a" or "€" for "EUR", else the name of this phrase
+     * @return string the symbol of this unit e.g. "kWh/a" or "x" of factor, else the name of this phrase e.g. "USD"
      */
     function unit_text(user_message $msg): string
     {
-        $result = $this->symbol_owner()->symbol_name($msg);
+        $result = $this->symbol_name($msg);
         if ($result == '') {
             $result = $this->name();
         }

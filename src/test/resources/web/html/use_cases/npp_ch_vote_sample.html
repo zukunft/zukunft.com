@@ -294,7 +294,7 @@
                 The Swiss electorate decides whether the ban on building new nuclear power plants (NPP), in force since
                 2018, is lifted again. Parliament passed the amendment of the Nuclear Energy Act as the indirect
                 counter-proposal to the "Blackout stoppen" initiative; the referendum against it was filed with about
-                132'000 signatures in October 2026. A yes only allows new plants; the build decision would follow
+                132'000 signatures in October 2026 [11] [12]. A yes only allows new plants; the build decision would follow
                 in the 2030s and a plant would run from about 2050 [1] [2]. Below are the arguments of both sides with
                 their numbers, then a calculator: set your own assumptions with the sliders and see whether a new plant,
                 under these assumptions, lowers or raises the average electricity cost in 2050 - and what that suggests
@@ -313,8 +313,9 @@
                         <b>
                             Winter supply gap
                         </b>
-                        The four existing plants deliver <span class="num">36 %</span> of Swiss electricity and almost
-                        half of the winter electricity; the last one (Leibstadt) is expected to stop around 2044, while
+                        The four existing plants deliver <span class="num">27 %</span> of the Swiss electricity
+                        production 2025 (<span class="num">28 %</span> in 2024) and <span class="num">36 %</span> of the
+                        winter production 2024/25 <span class="ref">[7]</span> ; the last one (Leibstadt) is expected to stop around 2044, while
                         demand rises to about <span class="num">76 TWh</span> by 2050. Without new plants the winter net
                         import grows to <span class="num">7.5 TWh</span> in 2050; one EPR cuts it to <span class="num">3.2 TWh</span> .
                         <span class="ref">[2]</span>
@@ -422,7 +423,7 @@
                         </b>
                         About <span class="num">23 years</span> from the vote to commercial operation (2050); the
                         existing plants stop in the 2030s and 2040s. The head of the largest nuclear operator fears ten
-                        years of debate with nothing built. <span class="ref">[2]</span>
+                        years of debate with nothing built. <span class="ref">[2]</span><span class="ref">[13]</span>
                     </li>
                     <li>
                         <b>
@@ -437,7 +438,7 @@
                             No cheaper electricity bill
                         </b>
                         The models do not show a lower energy part of the tariff with new plants than with renewables;
-                        subsidies paid through the grid surcharge raise the bill.
+                        subsidies paid through the grid surcharge raise the bill. <span class="ref">[14]</span>
                     </li>
                     <li>
                         <b>
@@ -445,7 +446,17 @@
                         </b>
                         A residual risk and a single large unit (1.6 GW, about 16 % of demand) whose outage must be
                         covered - the pro study leaves the risk side out; an insurance study prices the risk below
-                        0.0001 Rp/kWh, the opponents call it uninsurable. <span class="ref">[2]</span>
+                        0.0001 Rp/kWh, the opponents call it uninsurable. <span class="ref">[2]</span><span class="ref">[15]</span>
+                    </li>
+                    <li>
+                        <b>
+                            Jobs at risk in PV and construction
+                        </b>
+                        Lifting the ban alone puts <span class="num">5'800 to 9'500 jobs</span> in the Swiss PV and
+                        construction sector at risk within 5 years and up to <span class="num">10'600</span> within 10
+                        years; with the planning or the construction of a plant <span class="num">10'000 to 16'000
+                        jobs</span> . A new plant creates no comparable employment, because know-how and technology are
+                        bought abroad (study commissioned by the Swiss Energy Foundation SES). <span class="ref">[8]</span>
                     </li>
                     </ul>
                 </details>
@@ -494,7 +505,7 @@
                     <div class="field">
                         <label for="n-wacc">
                             Cost of capital (WACC, real)
-                            <span class="tag m">measured 5-8 %</span>
+                            <span class="tag m">measured 5-9 %</span>
                         </label>
                         <div class="row">
                             <input type="range" id="r-wacc" min="1" max="12" step="0.5">
@@ -502,7 +513,7 @@
                             <span class="unit">%</span>
                         </div>
                         <span class="hint">
-                                    8 % market rate for nuclear, 5 % if the state bears part of the risk [1]
+                                    9 % without state guarantees, 5 % with them [16]; ETH: 8 % market rate for nuclear, 5 % if the state bears part of the risk [1]
                                 </span>
                     </div>
                     <div class="field">
@@ -517,62 +528,6 @@
                         </div>
                         <span class="hint">
                                     Olkiluoto 3 took 18 years, Flamanville 3 about 17; BAK assumes 10 [3] [2]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-cap">
-                            New nuclear capacity
-                            <span class="tag m">measured 1.157-2.314 GW</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-cap" min="0.5" max="5" step="0.1">
-                            <input type="number" id="n-cap" value="1.63" min="0.5" max="5" step="0.01">
-                            <span class="unit">GW</span>
-                        </div>
-                        <span class="hint">
-                                    One EPR 1.63 GW, one AP1000 1.157 GW, two AP1000 2.314 GW [2]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-alt">
-                            Cost of the renewable alternative
-                            <span class="tag m">measured 60-130</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-alt" min="30" max="200" step="5">
-                            <input type="number" id="n-alt" value="80" min="30" max="200" step="5">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Levelised cost 2050 of the PV and wind that would replace the nuclear kilowatt-hours: rooftop PV 50-130, wind 60-100 CHF/MWh [2]; Fraunhofer: PV 41-50, wind 43-92 EUR/MWh in Germany [4]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-sys">
-                            System cost of intermittent supply
-                            <span class="tag a">assumed 0.4</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-sys" min="0" max="80" step="5">
-                            <input type="number" id="n-sys" value="20" min="0" max="80" step="5">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]
-                                </span>
-                    </div>
-                    <div class="field">
-                        <label for="n-sec">
-                            Value of secured winter supply
-                            <span class="tag a">assumed 0.3</span>
-                        </label>
-                        <div class="row">
-                            <input type="range" id="r-sec" min="0" max="200" step="10">
-                            <input type="number" id="n-sec" value="0" min="0" max="200" step="10">
-                            <span class="unit">CHF/MWh</span>
-                        </div>
-                        <span class="hint">
-                                    Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [2]
                                 </span>
                     </div>
                 </div>
@@ -607,6 +562,9 @@
                             <input type="number" id="n-life" value="60" min="30" max="80" step="5">
                             <span class="unit">a</span>
                         </div>
+                        <span class="hint">
+                                    [2]
+                                </span>
                     </div>
                     <div class="field">
                         <label for="n-opex">
@@ -628,9 +586,9 @@
                             <span class="tag a">assumed 0.6</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-idc" min="0.2" max="0.6" step="0.05">
-                            <input type="number" id="n-idc" value="0.4" min="0.2" max="0.6" step="0.05">
-                            <span class="unit">share</span>
+                            <input type="range" id="r-idc" min="20" max="60" step="5">
+                            <input type="number" id="n-idc" value="40" min="20" max="60" step="5">
+                            <span class="unit">%</span>
                         </div>
                         <span class="hint">
                                     Share of the construction time over which the full capital is on average financed (S-curve); 0.4 reproduces BAK's 2'868 million CHF of interest [2]
@@ -656,9 +614,9 @@
                             <span class="tag m">measured</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-wsn" min="0.4" max="0.7" step="0.01">
-                            <input type="number" id="n-wsn" value="0.55" min="0.4" max="0.7" step="0.01">
-                            <span class="unit">share</span>
+                            <input type="range" id="r-wsn" min="40" max="70" step="1">
+                            <input type="number" id="n-wsn" value="55" min="40" max="70" step="1">
+                            <span class="unit">%</span>
                         </div>
                         <span class="hint">
                                     Revisions fall into summer, so 55 % of the output is winter output (October to March) [2]
@@ -670,9 +628,9 @@
                             <span class="tag a">assumed 0.6</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-wsa" min="0.2" max="0.6" step="0.01">
-                            <input type="number" id="n-wsa" value="0.3" min="0.2" max="0.6" step="0.01">
-                            <span class="unit">share</span>
+                            <input type="range" id="r-wsa" min="20" max="60" step="1">
+                            <input type="number" id="n-wsa" value="30" min="20" max="60" step="1">
+                            <span class="unit">%</span>
                         </div>
                         <span class="hint">
                                     Rooftop PV on the Swiss plateau yields about 30 % in the winter half-year; alpine PV and wind raise the share
@@ -759,7 +717,7 @@
                             <span class="unit">Rp/kWh</span>
                         </div>
                         <span class="hint">
-                                    Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference
+                                    Taken as today's median energy tariff in real terms; only shifts the absolute level, not the difference [6]
                                 </span>
                     </div>
                     <div class="field">
@@ -774,6 +732,244 @@
                         </div>
                         <span class="hint">
                                     Below this difference the cost argument is called undecided and the vote should rest on the other arguments
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-cap">
+                            New nuclear capacity
+                            <span class="tag m">measured 1.157-2.314 GW</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-cap" min="0.5" max="5" step="0.1">
+                            <input type="number" id="n-cap" value="1.63" min="0.5" max="5" step="0.01">
+                            <span class="unit">GW</span>
+                        </div>
+                        <span class="hint">
+                                    One EPR 1.63 GW, one AP1000 1.157 GW, two AP1000 2.314 GW [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sys">
+                            System cost of intermittent supply
+                            <span class="tag a">assumed 0.4</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sys" min="0" max="80" step="5">
+                            <input type="number" id="n-sys" value="20" min="0" max="80" step="5">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sec">
+                            Value of secured winter supply
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sec" min="0" max="200" step="10">
+                            <input type="number" id="n-sec" value="0" min="0" max="200" step="10">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Per MWh of avoided winter import: 0 counts only the cost; BAK's 520 million CHF per year for 4.3 TWh is about 120 CHF/MWh [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-res">
+                            Reserve cost of the new plant
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-res" min="0" max="40" step="1">
+                            <input type="number" id="n-res" value="12.4" min="0" max="40" step="0.1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 - 1'400 MW for 2035 even with all existing plants [9]; the reserve plants cost about 215 CHF/kW per year, so the 700 MW span of 2035 over the 12.1 TWh of one EPR is 12.4 CHF/MWh [10]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-rwacc">
+                            Cost of capital of the renewables (WACC, real)
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-rwacc" min="1" max="8" step="0.1">
+                            <input type="number" id="n-rwacc" value="2.8" min="1" max="8" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    BFE 2026 nominal: PV 3.75 %, wind 4.45 %; with an inflation of 1 % 2.72 % and 3.42 % real, so 2.8 % for the mix of 90 % PV and 10 % wind [17]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-socc">
+                            Construction cost of small rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-socc" min="500" max="2000" step="10">
+                            <input type="number" id="n-socc" value="940" min="500" max="2000" step="10">
+                            <span class="unit">CHF/kW</span>
+                        </div>
+                        <span class="hint">
+                                    PSI for 2050: 774-1'107 CHF/kW for a roof of 30 kW, 1'034-1'475 for 10 kW [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-locc">
+                            Construction cost of large rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-locc" min="300" max="1500" step="10">
+                            <input type="number" id="n-locc" value="674" min="300" max="1500" step="10">
+                            <span class="unit">CHF/kW</span>
+                        </div>
+                        <span class="hint">
+                                    PSI for 2050: 534-814 CHF/kW for 100 kW, 455-693 for 1'000 kW [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wocc">
+                            Construction cost of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wocc" min="1000" max="3000" step="10">
+                            <input type="number" id="n-wocc" value="1730" min="1000" max="3000" step="10">
+                            <span class="unit">CHF/kW</span>
+                        </div>
+                        <span class="hint">
+                                    Swiss wind parks from 2030: 1'730 CHF/kW, without the planning and permission cost of 4.6-5.6 million CHF per park [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sopex">
+                            Operating cost of small rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sopex" min="0" max="60" step="1">
+                            <input type="number" id="n-sopex" value="30" min="0" max="60" step="1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    3 Rp/kWh up to 100 kW, including the replacement of the inverter [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-lopex">
+                            Operating cost of large rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-lopex" min="0" max="60" step="1">
+                            <input type="number" id="n-lopex" value="20" min="0" max="60" step="1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    2 Rp/kWh above 100 kW, including the replacement of the inverter [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wopex">
+                            Operating cost of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wopex" min="0" max="80" step="1">
+                            <input type="number" id="n-wopex" value="40" min="0" max="80" step="1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    4 Rp/kWh for the Swiss wind parks from 2030 [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-pvcf">
+                            Capacity factor of PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-pvcf" min="8" max="16" step="0.1">
+                            <input type="number" id="n-pvcf" value="11.6" min="8" max="16" step="0.1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    Swiss average yield 1'013 kWh/kW a year, 850-1'500 by site [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wcf">
+                            Capacity factor of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wcf" min="12" max="35" step="1">
+                            <input type="number" id="n-wcf" value="21" min="12" max="35" step="1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    Swiss turbines 21 %, Germany 22 % [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-pvlife">
+                            Lifetime of PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-pvlife" min="20" max="40" step="1">
+                            <input type="number" id="n-pvlife" value="35" min="20" max="40" step="1">
+                            <span class="unit">a</span>
+                        </div>
+                        <span class="hint">
+                                    PSI: the modules last 30 years today and 35 years from 2035 [18]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wlife">
+                            Lifetime of onshore wind
+                            <span class="tag a">assumed 0.5</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wlife" min="15" max="30" step="1">
+                            <input type="number" id="n-wlife" value="20" min="15" max="30" step="1">
+                            <span class="unit">a</span>
+                        </div>
+                        <span class="hint">
+                                    Wind turbines usually run 20 to 25 years; the PSI study gives no lifetime for wind
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-lshare">
+                            Share of large rooftop PV
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-lshare" min="0" max="100" step="5">
+                            <input type="number" id="n-lshare" value="50" min="0" max="100" step="5">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    Half of the PV power installed in 2025 is in plants above 100 kW: 672.6 of 1'332.9 MW [19]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-wshare">
+                            Share of onshore wind
+                            <span class="tag m">measured</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-wshare" min="0" max="50" step="1">
+                            <input type="number" id="n-wshare" value="10" min="0" max="50" step="1">
+                            <span class="unit">%</span>
+                        </div>
+                        <span class="hint">
+                                    ETH 2050 without new plants: PV 36-43 TWh, wind 0.3-8.6 TWh, so about 10 % wind [1]
                                 </span>
                     </div>
                 </details>
@@ -832,7 +1028,7 @@
                                 Annual production
                             </td>
                             <td class="n" id="res-production"></td>
-                            <td class="n">0 TWh</td>
+                            <td class="n">0.00 TWh</td>
                             <td class="n" id="res-production-diff"></td>
                         </tr>
                         <tr>
@@ -845,9 +1041,9 @@
                         </tr>
                         <tr class="key">
                             <td>
-                                Levelised cost of electricity
+                                Cost of the new plant incl. reserve
                                 <span class="sub" id="res-lcoe-sub">
-                                                capital + operation
+                                                capital + operation + reserve
                                             </span>
                             </td>
                             <td class="n" id="res-lcoe"></td>
@@ -974,7 +1170,7 @@
                                 WACC 5 %
                             </th>
                             <th class="n">
-                                WACC 8 %
+                                WACC 9 %
                             </th>
                         </tr>
                         </thead>
@@ -1071,9 +1267,16 @@
                                     cost difference formula
                                 </b>
                                 the annual cost of the scenario with the new plant minus the scenario without: the
-                                production times the levelised cost, minus the production times the alternative cost,
-                                minus the value of the shifted trade, minus the security value; a negative difference
-                                means the new plant is cheaper
+                                production times the cost of the new plant, minus the production times the alternative
+                                cost, minus the value of the shifted trade, minus the security value; a negative
+                                difference means the new plant is cheaper
+                            </p>
+                            <p>
+                                <b>
+                                    new NPP cost formula
+                                </b>
+                                the levelised cost of the new plant plus the cost of the reserve that the grid keeps for
+                                it per MWh, like the alternative cost adds the system cost to the renewable levelised cost
                             </p>
                             <p>
                                 <b>
@@ -1096,7 +1299,8 @@
                                 </b>
                                 the overnight cost at which the cost difference is zero: the levelised cost that makes
                                 both options equal (the alternative cost plus the trade and security value per nuclear
-                                MWh) minus the operating cost, divided by the capital cost per MWh of one CHF per kW
+                                MWh) minus the operating cost and the reserve cost, divided by the capital cost per MWh of
+                                one CHF per kW
                             </p>
                             <p>
                                 <b>
@@ -1151,6 +1355,69 @@
                                         ElCom tariffs 2026 media release
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf">
+                                        BFE electricity balance 2025
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content">
+                                        ZHAW jobs study 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf">
+                                        ElCom winter production capacity 2025
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf">
+                                        Federal Council reserve plants dispatch 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.srf.ch/news/schweiz/diskurs-um-akw-neubauten-initiative-blackout-stoppen-ist-vorerst-vom-tisch">
+                                        SRF Blackout initiative 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.20min.ch/story/132-000-unterschriften-schweiz-stimmt-im-februar-ueber-akw-neubauverbot-ab-103645222">
+                                        20 Minuten referendum filed 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.srf.ch/news/schweiz/axpo-studie-zur-energiepolitik-axpo-chef-ein-neues-kernkraftwerk-ist-im-bau-sehr-teuer">
+                                        SRF Axpo energy report 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://energiestiftung.ch/files/energiestiftung/Medienmitteilungen/Beilagen/20260629_Fact-Sheet_ETH-Studie_AKW-Kosten.pdf">
+                                        SES fact sheet ETH study 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf">
+                                        SSES position paper 2025
+                                    </a>
+                                </li>
+                                <li>
+                                    energy expert feedback 2026
+                                </li>
+                                <li>
+                                    <a href="https://www.bfe.admin.ch/de/wacc-kalkulatorischer-zinssatz">
+                                        BFE WACC 2026
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.psi.ch/sites/default/files/2019-10/CH%202050%20Update.pdf">
+                                        PSI electricity generation costs 2019
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://pubdb.bfe.admin.ch/de/publication/download/12679">
+                                        BFE solar statistics 2025
+                                    </a>
+                                </li>
                             </ol>
                         </div>
                     </div>
@@ -1183,12 +1450,6 @@
                                 "quality": "measured",
                                 "source": 5
                             },
-                            "alt": {
-                                "unit": "CHF/MWh",
-                                "default": 80,
-                                "quality": "measured",
-                                "source": 5
-                            },
                             "sys": {
                                 "unit": "CHF/MWh",
                                 "default": 20,
@@ -1200,6 +1461,90 @@
                                 "default": 0,
                                 "quality": "assumed",
                                 "confidence": 0.3
+                            },
+                            "res": {
+                                "unit": "CHF/MWh",
+                                "default": 12.4,
+                                "quality": "assumed",
+                                "confidence": 0.3
+                            },
+                            "rwacc": {
+                                "unit": "%",
+                                "default": 2.8,
+                                "quality": "measured",
+                                "source": 17
+                            },
+                            "socc": {
+                                "unit": "CHF/kW",
+                                "default": 940,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "locc": {
+                                "unit": "CHF/kW",
+                                "default": 674,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wocc": {
+                                "unit": "CHF/kW",
+                                "default": 1730,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "sopex": {
+                                "unit": "CHF/MWh",
+                                "default": 30,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "lopex": {
+                                "unit": "CHF/MWh",
+                                "default": 20,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wopex": {
+                                "unit": "CHF/MWh",
+                                "default": 40,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "pvcf": {
+                                "unit": "%",
+                                "default": 11.6,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wcf": {
+                                "unit": "%",
+                                "default": 21,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "pvlife": {
+                                "unit": "a",
+                                "default": 35,
+                                "quality": "measured",
+                                "source": 18
+                            },
+                            "wlife": {
+                                "unit": "a",
+                                "default": 20,
+                                "quality": "assumed",
+                                "confidence": 0.5
+                            },
+                            "lshare": {
+                                "unit": "%",
+                                "default": 50,
+                                "quality": "measured",
+                                "source": 19
+                            },
+                            "wshare": {
+                                "unit": "%",
+                                "default": 10,
+                                "quality": "measured",
+                                "source": 1
                             },
                             "cf": {
                                 "unit": "percent",
@@ -1220,8 +1565,8 @@
                                 "source": 5
                             },
                             "idc": {
-                                "unit": "share",
-                                "default": 0.4,
+                                "unit": "%",
+                                "default": 40,
                                 "quality": "assumed",
                                 "confidence": 0.6
                             },
@@ -1232,14 +1577,14 @@
                                 "source": 5
                             },
                             "wsn": {
-                                "unit": "share",
-                                "default": 0.55,
+                                "unit": "%",
+                                "default": 55,
                                 "quality": "measured",
                                 "source": 5
                             },
                             "wsa": {
-                                "unit": "share",
-                                "default": 0.3,
+                                "unit": "%",
+                                "default": 30,
                                 "quality": "assumed",
                                 "confidence": 0.6
                             },
@@ -1368,23 +1713,44 @@
                             return result;
                         }
 
+                        function renewable_cost_per_mwh(occ, rate, life, cf, opex) {
+                            // CHF per MWh of a PV or wind plant: the annual capital per kW over the kWh per kW plus the operating cost
+                            var annual_capital_per_kw = occ * annuity_factor(rate, life);
+                            var annual_kwh_per_kw = cf * 8760;
+                            var result = annual_capital_per_kw / annual_kwh_per_kw * 1000 + opex;
+                            return result;
+                        }
+
                         function calculate(inp) {
                             var r = {};
                             var rate = inp.wacc / 100;
                             var cf = inp.cf / 100;
+                            var idc = inp.idc / 100;
+                            var winter_shift = (inp.wsn - inp.wsa) / 100;
                             r.production = inp.cap * cf * 8760 / 1000;
-                            r.idc_factor = 1 + rate * inp.build * inp.idc;
+                            r.idc_factor = 1 + rate * inp.build * idc;
                             r.capex = inp.occ * inp.cap * 1000000 * r.idc_factor / 1000000000;
                             r.annuity = annuity_factor(rate, inp.life);
-                            r.capital_per_mwh = capital_cost_per_mwh(inp.occ, rate, inp.build, inp.idc, cf, inp.life);
+                            r.capital_per_mwh = capital_cost_per_mwh(inp.occ, rate, inp.build, idc, cf, inp.life);
                             r.lcoe = r.capital_per_mwh + inp.opex;
+                            // the reserve is not paid to the plant, so the subsidy need keeps the levelised cost
+                            r.npp_cost = r.lcoe + inp.res;
                             r.subsidy = r.production * Math.max(0, r.lcoe - inp.mkt);
-                            r.alt_cost = inp.alt + inp.sys;
-                            r.shifted = r.production * (inp.wsn - inp.wsa);
+                            var ren_rate = inp.rwacc / 100;
+                            var pv_cf = inp.pvcf / 100;
+                            var large_share = inp.lshare / 100;
+                            var wind_share = inp.wshare / 100;
+                            r.small_pv = renewable_cost_per_mwh(inp.socc, ren_rate, inp.pvlife, pv_cf, inp.sopex);
+                            r.large_pv = renewable_cost_per_mwh(inp.locc, ren_rate, inp.pvlife, pv_cf, inp.lopex);
+                            r.wind = renewable_cost_per_mwh(inp.wocc, ren_rate, inp.wlife, inp.wcf / 100, inp.wopex);
+                            var pv_mix = (1 - large_share) * r.small_pv + large_share * r.large_pv;
+                            r.renewable = (1 - wind_share) * pv_mix + wind_share * r.wind;
+                            r.alt_cost = r.renewable + inp.sys;
+                            r.shifted = r.production * winter_shift;
                             r.trade = r.shifted * inp.pimp - r.shifted * inp.pexp;
                             r.security = r.shifted * inp.sec;
                             r.wimp_with = inp.wimp - r.shifted;
-                            r.cost_with = r.production * r.lcoe;
+                            r.cost_with = r.production * r.npp_cost;
                             r.cost_without = r.production * r.alt_cost + r.trade + r.security;
                             r.cost_diff = r.cost_with - r.cost_without;
                             r.avg_diff_rp = r.cost_diff / inp.demand / 10;
@@ -1394,9 +1760,9 @@
                             r.price_with = r.energy_with + inp.grid;
                             r.bill_without = r.price_without * 4500 / 100;
                             r.bill_with = r.price_with * 4500 / 100;
-                            var lcoe_even = r.alt_cost + (inp.wsn - inp.wsa) * (inp.pimp - inp.pexp + inp.sec);
-                            var capital_per_mwh_per_chf = capital_cost_per_mwh(1, rate, inp.build, inp.idc, cf, inp.life);
-                            r.breakeven_occ = (lcoe_even - inp.opex) / capital_per_mwh_per_chf;
+                            var lcoe_even = r.alt_cost + winter_shift * (inp.pimp - inp.pexp + inp.sec);
+                            var capital_per_mwh_per_chf = capital_cost_per_mwh(1, rate, inp.build, idc, cf, inp.life);
+                            r.breakeven_occ = (lcoe_even - inp.opex - inp.res) / capital_per_mwh_per_chf;
                             if (r.avg_diff_rp < -inp.thr) {
                                 r.verdict = "yes";
                             } else if (r.avg_diff_rp > inp.thr) {
@@ -1444,12 +1810,12 @@
 
                         function render(inp, r) {
                             set_text("res-production", fmt_unit(r.production, 2, "TWh"));
-                            set_text("res-production-diff", fmt_unit(r.production, 2, "TWh"));
+                            set_text("res-production-diff", fmt_signed(r.production, 2, "TWh"));
                             set_text("res-capex", fmt_unit(r.capex, 1, "billion CHF"));
-                            set_text("res-lcoe", fmt_unit(r.lcoe, 1, "CHF/MWh"));
-                            set_text("res-lcoe-sub", fmt(r.capital_per_mwh, 1) + " capital + " + fmt(inp.opex, 1) + " operation");
+                            set_text("res-lcoe", fmt_unit(r.npp_cost, 1, "CHF/MWh"));
+                            set_text("res-lcoe-sub", fmt(r.capital_per_mwh, 1) + " capital + " + fmt(inp.opex, 1) + " operation + " + fmt(inp.res, 1) + " reserve");
                             set_text("res-alt-lcoe", fmt_unit(r.alt_cost, 1, "CHF/MWh"));
-                            set_text("res-lcoe-diff", fmt_signed(r.lcoe - r.alt_cost, 1, "CHF/MWh"));
+                            set_text("res-lcoe-diff", fmt_signed(r.npp_cost - r.alt_cost, 1, "CHF/MWh"));
                             set_text("res-subsidy", fmt_unit(r.subsidy, 0, "million CHF/a"));
                             set_text("res-wimp-with", fmt_unit(r.wimp_with, 1, "TWh"));
                             set_text("res-wimp-without", fmt_unit(inp.wimp, 1, "TWh"));
@@ -1481,10 +1847,10 @@
                             var bill = fmt(Math.abs(r.bill_with - r.bill_without), 0);
                             if (r.verdict === "yes") {
                                 headline = "Yes - under your assumptions a new plant lowers the cost";
-                                text = "The electricity of the new plant costs " + fmt(r.lcoe, 0) + " CHF/MWh; the renewable alternative with its system cost and the shifted winter trade cost more. The average electricity cost falls by " + diff + " Rp/kWh, an H4 household saves about " + bill + " CHF per year.";
+                                text = "The electricity of the new plant costs " + fmt(r.npp_cost, 0) + " CHF/MWh with its reserve; the renewable alternative with its system cost and the shifted winter trade cost more. The average electricity cost falls by " + diff + " Rp/kWh, an H4 household saves about " + bill + " CHF per year.";
                             } else if (r.verdict === "no") {
                                 headline = "No - under your assumptions a new plant raises the cost";
-                                text = "The electricity of the new plant costs " + fmt(r.lcoe, 0) + " CHF/MWh; the renewable alternative with its system cost and the shifted winter trade cost less. The average electricity cost rises by " + diff + " Rp/kWh, an H4 household pays about " + bill + " CHF more per year.";
+                                text = "The electricity of the new plant costs " + fmt(r.npp_cost, 0) + " CHF/MWh with its reserve; the renewable alternative with its system cost and the shifted winter trade cost less. The average electricity cost rises by " + diff + " Rp/kWh, an H4 household pays about " + bill + " CHF more per year.";
                             } else {
                                 headline = "Undecided on cost - decide on the other arguments";
                                 text = "The difference of " + fmt(r.avg_diff_rp, 2) + " Rp/kWh is within your threshold of " + fmt(inp.thr, 2) + " Rp/kWh: the cost argument does not settle the vote; weigh supply security, risk, waste, land and timing instead. The break-even construction cost is " + fmt(r.breakeven_occ, 0) + " CHF/kW.";
@@ -1499,7 +1865,7 @@
 
                         function render_sensitivity(inp) {
                             var occ_levels = [5000, 8000, 8826, 12000, 16000];
-                            var wacc_levels = [3, 5, 8];
+                            var wacc_levels = [3, 5, 9];
                             var html = "";
                             var i;
                             var j;

@@ -33,7 +33,8 @@
     - the values of the phrase resp. of the walked triples with all their phrases, the formulas of these phrases
       (not of the sides that only name a triple e.g. export of export (system)) with the phrases they use, the labels, hints and flags (triples::CALCULATOR_PROPERTIES) and the
       symbols, acronyms and aliases (verbs::NAME_VERBS) of the phrases, the phrases that every
-      triple is built from and the sources of the values
+      triple is built from, the sources of the values and the sources that a description names
+      by a placeholder e.g. {source:name}, also without a value of the source
     - on request the results of the phrase with their context, the phrases that select the
       values used for the calculation, and the phrases of both
 
@@ -81,6 +82,7 @@ include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -106,6 +108,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -128,6 +131,8 @@ class phrase_data
 
     // the time format of the header e.g. 2026-10-16 01:40:00
     const string TIME_FORMAT = 'Y-m-d H:i:s';
+    // a source that a text names by its placeholder e.g. {source:ABB Ltd, ...} (web calculator::text_sources)
+    const string SOURCE_PLACEHOLDER_PATTERN = '/\{source:([^{}]+)\}/';
 
 
     /*
@@ -239,7 +244,7 @@ class phrase_data
         $this->debug_step('triples exported', count($vars[json_fields::TRIPLES]));
         $vars[json_fields::FORMULAS] = $this->with_ids($frm_lst->lst(), $msg);
         $this->debug_step('formulas exported', count($vars[json_fields::FORMULAS]));
-        $vars[json_fields::SOURCES] = $this->with_ids($val_lst->source_lst($msg), $msg);
+        $vars[json_fields::SOURCES] = $this->with_ids($this->sources($val_lst, $phr_lst, $trp_lst, $msg), $msg);
         $this->debug_step('sources exported', count($vars[json_fields::SOURCES]));
         $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg);
         $this->debug_step('values exported', count($vars[json_fields::VALUES]));
@@ -1115,6 +1120,45 @@ class phrase_data
     private function is_missing_side(int $side_id, array $ids, array $found): bool
     {
         return ($side_id != 0 and !in_array($side_id, $ids) and !in_array($side_id, $found));
+    }
+
+    /**
+     * the sources of the values and the sources that a text of the data names by its placeholder,
+     * because a text e.g. an argument of a calculator page also cites a source of which the page has
+     * no value, and a client numbers only the sources of its data (web ui_list::calculator_source_ids)
+     *
+     * @param value_list $val_lst the values of the data
+     * @param phrase_list $phr_lst the completed phrases of the data with the words and their description
+     * @param triple_list $trp_lst the triples of the data with their description
+     * @param user_message $msg to report a problem of the load
+     * @return array the sources of the values and then the sources named only by a text
+     */
+    private function sources(value_list $val_lst, phrase_list $phr_lst, triple_list $trp_lst, user_message $msg): array
+    {
+        $result = $val_lst->source_lst($msg);
+        $names = array_map(fn(source $src) => $src->name(), $result);
+        foreach ($this->text_source_names([...$phr_lst->words()->lst(), ...$trp_lst->lst()]) as $name) {
+            if (!in_array($name, $names)) {
+                $src = new source($msg->usr);
+                // a placeholder of a source that does not exist is shown without a number by the client
+                if ($src->load_by_name($name, $msg) != 0) {
+                    $result[] = $src;
+                    $names[] = $name;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $lst the words and triples of the data
+     * @return array the names of the sources that their descriptions name by a placeholder, each once
+     */
+    private function text_source_names(array $lst): array
+    {
+        $texts = array_map(fn(sandbox_named|triple $obj) => $obj->get_description() ?? '', $lst);
+        preg_match_all(self::SOURCE_PLACEHOLDER_PATTERN, implode(' ', $texts), $found);
+        return array_values(array_unique($found[1]));
     }
 
 

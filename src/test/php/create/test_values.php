@@ -1941,6 +1941,94 @@ class test_values extends test_objects
     }
 
     /**
+     * @param bool $with_row true to add the decimals of the row of the inhabitants
+     * @return value_list_ui the decimals of the cell item of Bern, of the column 2019 and with $with_row of the row of the
+     *                       inhabitants of the decision page, like the vs. price column of the ABB share decision
+     */
+    function value_list_calculator_cell_decimals_ui(bool $with_row): value_list_ui
+    {
+        $tl = new test_lib();
+        $trp_by_name = [];
+        foreach ([...new test_triples($this->env)->calculator_zh_result(), ...new test_triples($this->env)->calculator_zh_decision()] as $trp) {
+            $trp_by_name[$trp->name()] = $trp;
+        }
+        $dec = $trp_by_name[triples::CALCULATOR_DECIMALS]->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$trp_by_name['Zurich row Bern cell inhabitants']->phrase(), $dec], 3));
+        $lst->add($this->value_for_phrases([$trp_by_name['Zurich column 2019']->phrase(), $dec], 2));
+        if ($with_row) {
+            $lst->add($this->value_for_phrases([new test_words($this->env)->word_inhabitant()->phrase(), $dec], 1));
+        }
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui the inhabitants of the preset 2019 of the decision page, which the preset link of the
+     *                       server page sends in the url, like [bull case, EPS 2027 estimate] of the ABB share decision
+     */
+    function value_list_calculator_preset_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$t_wrd->word_2019()->phrase(), $t_wrd->word_inhabitant()->phrase()], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return value_list_ui the values of the calculator tests with the inhabitants of the preset 2019, so that a scenario
+     *                       shows the page with the number of the preset, like each preset of the NPP vote in the editor pdf,
+     *                       and the own number of the field with its field value phrase 2019 and the page phrase Zurich,
+     *                       which differs from the number of the preset
+     */
+    function value_list_calculator_scenario_ui(): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $y2019 = $t_wrd->word_2019()->phrase();
+        $inhab = $t_wrd->word_inhabitant()->phrase();
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([$t_wrd->word_zh()->phrase(), $inhab, $y2019], values::CITY_ZH_INHABITANTS_2019));
+        $lst->add($this->value_for_phrases([$y2019, $inhab], values::SAMPLE_INT));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param bool $tie true if both values have one phrase more than the preset and the field, so that none has the fewest
+     * @return value_list_ui the inhabitants of the preset 2019 and another number of them for the canton, like the
+     *                       construction cost of the ETH low scenario of the NPP vote next to the value of its source
+     */
+    function value_list_calculator_preset_two_ui(bool $tie = false): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $preset = [$t_wrd->word_2019()->phrase(), $t_wrd->word_inhabitant()->phrase()];
+        $first = $preset;
+        if ($tie) {
+            $first[] = $t_wrd->word_percent()->phrase();
+        }
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases($first, values::SAMPLE_INT));
+        $lst->add($this->value_for_phrases([...$preset, $t_wrd->word_canton()->phrase()], 70));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @param float $share the share e.g. 0.004 for a change that rounds to zero percent
+     * @return value_list_ui the share of the inhabitants of the page in percent, which a text and a sensitivity cell
+     *                       show in percent, like the upside of the ABB share decision
+     */
+    function value_list_calculator_percent_ui(float $share = values::SAMPLE_PCT): value_list_ui
+    {
+        $tl = new test_lib();
+        $t_wrd = new test_words($this->env);
+        $page = new test_triples($this->env)->zh_city()->phrase();
+        $lst = new value_list($this->env->usr1);
+        $lst->add($this->value_for_phrases([$page, $t_wrd->word_inhabitant()->phrase(), $t_wrd->word_percent()->phrase()], $share));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * @return value_list_ui a number of the inhabitants without the page phrase, like the value of a study that a field
      *                       would show, e.g. the capital cost of the BAK base case next to the result of the NPP vote page
      */

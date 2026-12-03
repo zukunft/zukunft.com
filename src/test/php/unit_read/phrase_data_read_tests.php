@@ -271,6 +271,38 @@ class phrase_data_read_tests
         $tbl_frm_names = $this->names($tbl_vars[json_fields::FORMULAS] ?? []);
         $t->assert_contains_not($test_name, $tbl_frm_names, [formula_names::DELIVERED_ELECTRICITY]);
 
+        // a text of a calculator page names its sources by a placeholder, also a source of which the page has no
+        // value e.g. the press release of the sale of Robotics in an argument of the ABB share decision
+        $t->subheader($ts . 'from walk of a page whose texts name sources');
+        $test_name = 'the phrase data of the ABB share decision contains every source that a text names';
+        $phr_abb = new phrase($t->usr1);
+        $phr_abb->load_by_name(triple_names::ABB_SHARE_DECISION, $msg);
+        $abb_vars = $phd->export_json($phr_abb->id(), phrase_data_walks::FROM, false, $msg);
+        $abb_src_names = $this->names($abb_vars[json_fields::SOURCES] ?? []);
+        $abb_text_src_names = $this->text_source_names($abb_vars);
+        $t->assert_contains($test_name, $abb_src_names, $abb_text_src_names, $t::TIMEOUT_LIMIT_IMPORT);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        $test_name = '... also one of which the page has no value';
+        $abb_val_src_names = $this->value_source_names($abb_vars[json_fields::VALUES] ?? []);
+        $t->assert_true($test_name, array_diff($abb_text_src_names, $abb_val_src_names) != []);
+        // negative: no other source of the database e.g. one of the use case file that neither a text nor a value names
+        $test_name = '... but no source that neither a text nor a value names';
+        $other_src_names = array_values(array_diff($abb_src_names, $abb_text_src_names, $abb_val_src_names));
+        $t->assert($test_name, $other_src_names, []);
+        // the page phrase is a kind of decision of the ABB share, so the walk adds the values of its from side
+        $test_name = 'the phrase data of the ABB share decision contains the values of the share e.g. the price';
+        $abb_file = json_decode(file_get_contents(files::SHARE_BUY_SELL_ABB_FILE), true);
+        $abb_file_vals = $abb_file[json_fields::VALUES] ?? [];
+        $abb_vals = $abb_vars[json_fields::VALUES] ?? [];
+        $abb_share_keys = $this->value_keys($this->values_by_phrase($abb_file_vals, triple_names::ABB_SHARE, true));
+        $abb_val_keys = $this->value_keys($abb_vals);
+        $t->assert_contains($test_name, $abb_val_keys, $abb_share_keys);
+        // negative: no value of another triple of the shared word ABB e.g. a row of the table editor sample
+        $test_name = '... but no value of another phrase of ABB';
+        $abb_other_vals = $this->values_by_phrase($abb_vals, triple_names::ABB_ELECTRIFICATION, true);
+        $t->assert($test_name, $abb_other_vals, []);
+
         // the format of a csv as phrases is a use case file, whose definition convert_csv reads from the database by
         // the walk of the format phrase, so the import file is the expected minimum of the walk (docs/json_structure.md
         // "csv format")
@@ -478,6 +510,39 @@ class phrase_data_read_tests
         $result = [];
         foreach ($objects as $obj) {
             $result[] = $obj[json_fields::NAME] ?? '';
+        }
+        sort($result);
+        return $result;
+    }
+
+    /**
+     * @param array $vars the phrase data with the words and the triples
+     * @return array the sorted names of the sources that a description names by a placeholder, each once
+     */
+    private function text_source_names(array $vars): array
+    {
+        $texts = [];
+        foreach ([...$vars[json_fields::WORDS] ?? [], ...$vars[json_fields::TRIPLES] ?? []] as $obj) {
+            $texts[] = $obj[json_fields::DESCRIPTION] ?? '';
+        }
+        preg_match_all(phrase_data::SOURCE_PLACEHOLDER_PATTERN, implode(' ', $texts), $found);
+        $result = array_values(array_unique($found[1]));
+        sort($result);
+        return $result;
+    }
+
+    /**
+     * @param array $values the json of values
+     * @return array the sorted names of the sources of the values, each once
+     */
+    private function value_source_names(array $values): array
+    {
+        $result = [];
+        foreach ($values as $val) {
+            $name = $val[json_fields::SOURCE_NAME] ?? '';
+            if ($name != '' and !in_array($name, $result)) {
+                $result[] = $name;
+            }
         }
         sort($result);
         return $result;

@@ -1,94 +1,94 @@
 phrase_id,phrase_name
--8787,base currency priority (convention)
--8784,Swiss franc as major currency
--8783,Canadian dollar as major currency
--8782,Australian dollar as major currency
--8781,Sterling as major currency
--8780,Japanese yen as major currency
--8779,Euro as major currency
--8778,US dollar as major currency
--8728,alternative investment stock
--6906,low voltage products (sector)
--6905,discrete automation and motion (sector)
--6441,corporate and other (sector)
--6440,power systems (sector)
--6439,power products (sector)
--6438,process automation (sector)
--5796,ABB Automation AMEA (sector of revenue)
--5795,ABB Automation Americas (sector of revenue)
--5794,ABB Automation Europe (sector of revenue)
--5793,ABB Motion AMEA (sector of revenue)
--5792,ABB Motion Americas (sector of revenue)
--5791,ABB Motion Europe (sector of revenue)
--5790,ABB Electrification AMEA (sector of revenue)
--5789,ABB Electrification Americas (sector of revenue)
--5788,ABB Electrification Europe (sector of revenue)
--5740,ABB Robotics division (sector of revenue)
--5739,ABB Corporate and Other (sector of revenue)
--5738,ABB Automation (sector of revenue)
--5737,ABB Motion (sector of revenue)
--5736,ABB Electrification (sector of revenue)
--4756,bond price kind
--4720,second child portfolio instance
--4719,first child portfolio instance
--4707,stock price kind
--4665,SEK cash holding
--4664,DKK cash holding
--4663,JPY cash holding
--4662,GBP cash holding
--4661,USD cash holding
--4660,EUR cash holding
--4659,CHF cash holding
--4656,bond holding
--4652,TreasuryUS27 (bond (finance))
--4651,BundDE30 (bond (finance))
--4650,RocheBond28 (bond (finance))
--4649,NestleBond27 (bond (finance))
--4648,ConfedBond30 (bond (finance))
--4599,SEK (currency)
--4598,DKK (currency)
--4597,JPY (currency)
--4596,GBP (currency)
--4557,cash (holding)
--4556,stock (holding)
--4518,UBSG (stock)
--4517,ADEN (stock)
--4516,SDZ (stock)
--4515,ABBN (stock)
--4514,BANB (stock)
--4513,BAER (stock)
--4512,ALC (stock)
--4511,NESN (stock)
--4510,HOLN (stock)
--4509,SGSN (stock)
--4508,NOVN (stock)
--4507,LOGN (stock)
--4506,STMN (stock)
--4505,SREN (stock)
--4504,CFR (stock)
--4503,UHR (stock)
--4502,KNIN (stock)
--4501,SIKA (stock)
--4500,SCHP (stock)
--4499,SOON (stock)
--4498,ROG (stock)
--4497,VACN (stock)
--4496,SCMN (stock)
--4495,ZURN (stock)
--4494,LONN (stock)
--4493,GEBN (stock)
--4492,PGHN (stock)
--4491,GIVN (stock)
--4490,LISN (stock)
--4489,LISP (stock)
--4074,Gösgen (existing NPP)
--4073,Leibstadt (existing NPP)
--4072,AP1000 (new NPP)
--4071,EPR (new NPP)
--4015,Flamanville 3 (EPR)
--4014,Olkiluoto 3 (EPR)
--3828,production mix (replacement mix)
--3827,residual mix (replacement mix)
+-8947,base currency priority (convention)
+-8944,Swiss franc as major currency
+-8943,Canadian dollar as major currency
+-8942,Australian dollar as major currency
+-8941,Sterling as major currency
+-8940,Japanese yen as major currency
+-8939,Euro as major currency
+-8938,US dollar as major currency
+-8888,alternative investment stock
+-7066,low voltage products (sector)
+-7065,discrete automation and motion (sector)
+-6601,corporate and other (sector)
+-6600,power systems (sector)
+-6599,power products (sector)
+-6598,process automation (sector)
+-5956,ABB Automation AMEA (sector of revenue)
+-5955,ABB Automation Americas (sector of revenue)
+-5954,ABB Automation Europe (sector of revenue)
+-5953,ABB Motion AMEA (sector of revenue)
+-5952,ABB Motion Americas (sector of revenue)
+-5951,ABB Motion Europe (sector of revenue)
+-5950,ABB Electrification AMEA (sector of revenue)
+-5949,ABB Electrification Americas (sector of revenue)
+-5948,ABB Electrification Europe (sector of revenue)
+-5900,ABB Robotics division (sector of revenue)
+-5899,ABB Corporate and Other (sector of revenue)
+-5898,ABB Automation (sector of revenue)
+-5897,ABB Motion (sector of revenue)
+-5896,ABB Electrification (sector of revenue)
+-4866,bond price kind
+-4830,second child portfolio instance
+-4829,first child portfolio instance
+-4817,stock price kind
+-4775,SEK cash holding
+-4774,DKK cash holding
+-4773,JPY cash holding
+-4772,GBP cash holding
+-4771,USD cash holding
+-4770,EUR cash holding
+-4769,CHF cash holding
+-4766,bond holding
+-4762,TreasuryUS27 (bond (finance))
+-4761,BundDE30 (bond (finance))
+-4760,RocheBond28 (bond (finance))
+-4759,NestleBond27 (bond (finance))
+-4758,ConfedBond30 (bond (finance))
+-4709,SEK (currency)
+-4708,DKK (currency)
+-4707,JPY (currency)
+-4706,GBP (currency)
+-4667,cash (holding)
+-4666,stock (holding)
+-4628,UBSG (stock)
+-4627,ADEN (stock)
+-4626,SDZ (stock)
+-4625,ABBN (stock)
+-4624,BANB (stock)
+-4623,BAER (stock)
+-4622,ALC (stock)
+-4621,NESN (stock)
+-4620,HOLN (stock)
+-4619,SGSN (stock)
+-4618,NOVN (stock)
+-4617,LOGN (stock)
+-4616,STMN (stock)
+-4615,SREN (stock)
+-4614,CFR (stock)
+-4613,UHR (stock)
+-4612,KNIN (stock)
+-4611,SIKA (stock)
+-4610,SCHP (stock)
+-4609,SOON (stock)
+-4608,ROG (stock)
+-4607,VACN (stock)
+-4606,SCMN (stock)
+-4605,ZURN (stock)
+-4604,LONN (stock)
+-4603,GEBN (stock)
+-4602,PGHN (stock)
+-4601,GIVN (stock)
+-4600,LISN (stock)
+-4599,LISP (stock)
+-4078,Gösgen (existing NPP)
+-4077,Leibstadt (existing NPP)
+-4076,AP1000 (new NPP)
+-4075,EPR (new NPP)
+-4016,Flamanville 3 (EPR)
+-4015,Olkiluoto 3 (EPR)
+-3829,production mix (replacement mix)
+-3828,residual mix (replacement mix)
 -3519,7604 (CN code)
 -3518,7208 (CN code)
 -3501,hydrogen (CBAM good)

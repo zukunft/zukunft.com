@@ -6811,7 +6811,11 @@
             tor.php
     \-- cell_phrase - section for function cell_phrase not yet defined that it should be lists in /component/execute/cal
             culator.php
+    \-- cell_item - section for function cell_item not yet defined that it should be lists in /component/execute/calcula
+            tor.php
     \-- is_difference - section for function is_difference is expected to be info in /component/execute/calculator.php
+    \-- source_order - section for function source_order not yet defined that it should be lists in /component/execute/c
+            alculator.php
     \-- text_sources - section for function text_sources not yet defined that it should be lists in /component/execute/c
             alculator.php
     \-- table_columns - section for function table_columns not yet defined that it should be lists in /component/execute
@@ -6890,6 +6894,7 @@
             ator.php
 \-- calculator_definition_report
     \-- pdf - section for function pdf missing in /component/execute/calculator_definition_report.php
+    \-- writer - section for function writer missing in /component/execute/calculator_definition_report.php
     \-- page_name - section for function page_name missing in /component/execute/calculator_definition_report.php
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
@@ -7319,8 +7324,10 @@
     \-- unit_name - section for function unit_name missing in /component/execute/ui_list.php
     \-- formula_notes - section for function formula_notes missing in /component/execute/ui_list.php
     \-- assumption_fields - section for function assumption_fields missing in /component/execute/ui_list.php
+    \-- calculator_number_names - section for function calculator_number_names missing in /component/execute/ui_list.php
     \-- assumption_tag - section for function assumption_tag missing in /component/execute/ui_list.php
     \-- calculator_fields - section for function calculator_fields missing in /component/execute/ui_list.php
+    \-- calculator_field_hint - section for function calculator_field_hint missing in /component/execute/ui_list.php
     \-- calculator_text - section for function calculator_text missing in /component/execute/ui_list.php
     \-- calculator_arguments - section for function calculator_arguments missing in /component/execute/ui_list.php
     \-- calculator_more - section for function calculator_more missing in /component/execute/ui_list.php
@@ -7328,19 +7335,25 @@
     \-- calculator_sensitivity - section for function calculator_sensitivity missing in /component/execute/ui_list.php
     \-- calculator_sensitivity_filled - section for function calculator_sensitivity_filled missing in /component/execute
             /ui_list.php
+    \-- sensitivity_change - section for function sensitivity_change missing in /component/execute/ui_list.php
     \-- calculator_remove_button - section for function calculator_remove_button missing in /component/execute/ui_list.p
             hp
     \-- calculator_imports - section for function calculator_imports missing in /component/execute/ui_list.php
     \-- calculator_warnings - section for function calculator_warnings missing in /component/execute/ui_list.php
+    \-- read_only_tag_style - section for function read_only_tag_style missing in /component/execute/ui_list.php
     \-- field_decimals - section for function field_decimals missing in /component/execute/ui_list.php
     \-- field_shown - section for function field_shown missing in /component/execute/ui_list.php
     \-- field_unit - section for function field_unit missing in /component/execute/ui_list.php
+    \-- field_unit_text - section for function field_unit_text missing in /component/execute/ui_list.php
     \-- calculator_option_text - section for function calculator_option_text missing in /component/execute/ui_list.php
     \-- calculator_source_ids - section for function calculator_source_ids missing in /component/execute/ui_list.php
     \-- calculator_hint - section for function calculator_hint missing in /component/execute/ui_list.php
     \-- calculator_hint_numbers - section for function calculator_hint_numbers missing in /component/execute/ui_list.php
     \-- calculation_table - section for function calculation_table missing in /component/execute/ui_list.php
     \-- calculation_table_unit - section for function calculation_table_unit missing in /component/execute/ui_list.php
+    \-- calculator_cell_decimals - section for function calculator_cell_decimals missing in /component/execute/ui_list.p
+            hp
+    \-- calculator_cell_plus - section for function calculator_cell_plus missing in /component/execute/ui_list.php
     \-- result_width - section for function result_width missing in /component/execute/ui_list.php
     \-- calculator_difference - section for function calculator_difference missing in /component/execute/ui_list.php
     \-- calculation_row_context - section for function calculation_row_context missing in /component/execute/ui_list.php
@@ -7352,6 +7365,8 @@
     \-- calculator_csv_line - section for function calculator_csv_line missing in /component/execute/ui_list.php
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
+    \-- calculator_presets - section for function calculator_presets missing in /component/execute/ui_list.php
+    \-- calculator_scenario - section for function calculator_scenario missing in /component/execute/ui_list.php
     \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
     \-- calculator_check - section for function calculator_check missing in /component/execute/ui_list.php
     \-- calculator_check_same - section for function calculator_check_same missing in /component/execute/ui_list.php
@@ -7370,6 +7385,7 @@
             hp
     \-- calculator_needed_results - section for function calculator_needed_results missing in /component/execute/ui_list
             .php
+    \-- shown_decimals - section for function shown_decimals missing in /component/execute/ui_list.php
     \-- calculator_general_value - section for function calculator_general_value missing in /component/execute/ui_list.p
             hp
     \-- sources_used - section for function sources_used missing in /component/execute/ui_list.php
@@ -8155,6 +8171,7 @@
     \-- space - section for function space not yet defined that it should be add in /html/pdf_writer.php
     \-- table - section for function table not yet defined that it should be add in /html/pdf_writer.php
     \-- output - section for function output not yet defined that it should be output in /html/pdf_writer.php
+    \-- plain_text - section for function plain_text not yet defined that it should be output in /html/pdf_writer.php
     \-- text_width - section for function text_width not yet defined that it should be internal in /html/pdf_writer.php
     \-- text_code - section for function text_code not yet defined that it should be internal in /html/pdf_writer.php
 \-- rest_call
@@ -10059,6 +10076,9 @@
         \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
                 he format of the phraseData api)
         \-- calculator_report - @param word|triple|null $dbo the phrase of the page
+    \-- writer
+        \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
+                he format of the phraseData api)
     \-- page_name
         \-- calculator_definition_report - @param array $doc the data of the page
     \-- page_cache
@@ -10299,10 +10319,16 @@
         \-- ui_list - the notes of a page: the descriptions of the formulas that calculate the results of the
     \-- assumption_fields
         \-- ui_list - the assumptions of a page: the values that the calculation of the results of the page uses
+    \-- calculator_number_names
+        \-- ui_list - the phrases of the items whose number a field shows,
+                 so that no assumption field repeats it e.g. the share
     \-- assumption_tag
         \-- ui_list - @param value $val the value used by a result of the page
     \-- calculator_fields
         \-- ui_list - the fields of a calculator list (docs/llm/new_view_sample_pv_balance.md section 3.2): one
+    \-- calculator_field_hint
+        \-- ui_list - @param string $hint the hint of the item e.g. "per unit of currency,
+                 bank report {source:bank report}"
     \-- calculator_text
         \-- ui_list - a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
     \-- calculator_arguments
@@ -10315,7 +10341,10 @@
         \-- ui_list - the sensitivity table with its rows and columns; the numbers need a calculation of the page per ce
                 ll,
     \-- calculator_sensitivity_filled
-        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for a pdf, which has no script:
+        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf,
+                 which have no script
+    \-- sensitivity_change
+        \-- ui_list - @param sandbox_value|null $res the result of the change, null if the page has none
     \-- calculator_remove_button
         \-- ui_list - the button to remove an instance of a repeated field at its place,
                  without a function so far (docs/llm/pending.md)
@@ -10325,12 +10354,17 @@
     \-- calculator_warnings
         \-- ui_list - the warnings of a calculator whose result of the page phrase is above zero e.g. the excess of the 
                 target shares
+    \-- read_only_tag_style
+        \-- ui_list - @param value|result $val the number of the read only field
     \-- field_decimals
         \-- ui_list - @param sandbox_value $val the value that a field shows
     \-- field_shown
         \-- ui_list - @param float|null $num a number of the field e.g. its value or a limit
     \-- field_unit
         \-- ui_list - @param sandbox_value $val the value that a number field shows
+    \-- field_unit_text
+        \-- ui_list - the unit that a number field shows, which can differ from the unit that it saves (field_unit),
+                 because the save
     \-- calculator_option_text
         \-- ui_list - @param string $label the label of the option
     \-- calculator_source_ids
@@ -10345,6 +10379,11 @@
     \-- calculation_table_unit
         \-- ui_list - @param array $vals per row group,
                  row and column the number of the cell or null (calculation_table_values)
+    \-- calculator_cell_decimals
+        \-- ui_list - the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with
+                 one decimal,
+    \-- calculator_cell_plus
+        \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- result_width
         \-- ui_list - @param phrase $phr the phrase of the calculator page
     \-- calculator_difference
@@ -10365,6 +10404,12 @@
                 py as json and
     \-- calculator_case_field
         \-- ui_list - the field of the name of a case of the page of the server, which only shows the name, because
+    \-- calculator_presets
+        \-- ui_list - the presets of the page of the server as links like buttons: the server page has no script,
+                 so a preset sends
+    \-- calculator_scenario
+        \-- ui_list - a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of 
+                its fields,
     \-- calculator_report_url
         \-- ui_list - @param int $phr_id the phrase id of the page, which is negative for a triple
     \-- calculator_check
@@ -10400,6 +10445,8 @@
         \-- ui_list - @return array the number format of the user for the calculator scripts: the decimal point,
     \-- calculator_needed_results
         \-- ui_list - the results that the calculator script calculates: the result of each cell and the results
+    \-- shown_decimals
+        \-- ui_list - @param float $num the number as it is shown e.g. 8.3 in g/kWh
     \-- calculator_general_value
         \-- ui_list - a fact that does not name the page e.g. the Swiss consumption mix of a month in the table of one P
                 V installation;
@@ -10666,11 +10713,16 @@
                  false for those that limit it
     \-- cell_phrase
         \-- calculator - @param phrase $row a row of the result table
+    \-- cell_item
+        \-- calculator - @param phrase $row a row of the result table
     \-- is_difference
         \-- calculator - @param phrase|null $col_phr the phrase of a result column
+    \-- source_order
+        \-- calculator - @return string the text that names the sources of the page by {source:name} in the order of the
+                ir numbers
     \-- text_sources
-        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder in the 
-                order of the page
+        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder: first 
+                in the order of
     \-- table_columns
         \-- calculator - @return array the names of the own columns of the table of the page phrase in their order,
                  empty if the table uses the columns of all tables
@@ -11789,6 +11841,9 @@
                  which is the font that a page uses
     \-- output
         \-- pdf_writer - @return string the complete pdf file with at least one page
+    \-- plain_text
+        \-- pdf_writer - the text of the pdf without its layout e.g. for a test resource of which git shows each changed
+                 line;
 \-- add
     \-- image
         \-- pdf_writer - add a jpeg image at the current position, of which a pdf can use the data as it is

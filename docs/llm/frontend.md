@@ -96,7 +96,11 @@ calculator script, so that the results change as soon as an input changes:
   and evaluates only the tokens with the grammar of `shared/calc/arithmetic.php`.
 - The page stays complete without the script: the inputs are a normal form, the
   cells show the numbers of the page calculation, and a browser without javascript
-  shows the same page as before.
+  shows the same page as before. This includes the cells of the sensitivity table
+  (`ui_list::calculator_sensitivity_filled`, one calculation of the page per cell), which
+  `calculator.js` does not calculate again, so it empties them after an input
+  (`styles::CALC_SENSITIVITY`); only the page built in the browser fills them, and only
+  while the table is open.
 - Every cell of a number has a unique html id (a repeated number gets its count
   behind the id), so the script can update each cell and the save can name it.
 

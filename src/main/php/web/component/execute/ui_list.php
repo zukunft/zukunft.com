@@ -207,6 +207,8 @@ class ui_list extends ui_base
     const int CALC_VERDICT_OPEN = 2;
     // the decimals of a change in a cell of the sensitivity table, like the script of the page
     const int SENSITIVITY_CHANGE_DECIMALS = 2;
+    // a change of a share in whole percent e.g. " (-18 %)", because a cell is an indication
+    const int SENSITIVITY_PERCENT_DECIMALS = 0;
     // a change in a cell of the sensitivity table e.g. " (+0.25)"
     const string SENSITIVITY_CHANGE_START = ' (';
     const string SENSITIVITY_CHANGE_END = ')';
@@ -2555,7 +2557,7 @@ class ui_list extends ui_base
             $this->field_shown($this->field_property($phr, triples::FIELD_LIMIT_DOWN, $dto), $val, $msg),
             $this->field_shown($this->field_property($phr, triples::FIELD_LIMIT_UP, $dto), $val, $msg),
             $this->field_shown($this->field_property($phr, triples::FIELD_STEP, $dto), $val, $msg), $form_name);
-        $unit = $this->field_unit($val, $msg);
+        $unit = $this->field_unit_text($val, $msg);
         if ($unit != '') {
             $input .= $html->span($unit, styles::INPUT_UNIT);
         }
@@ -2565,20 +2567,39 @@ class ui_list extends ui_base
     /**
      * @param sandbox_value $val a value of the page
      * @param user_message $msg to report a problem of the phrase types
-     * @return string the symbol of the unit phrase of the value e.g. "kWh/a", else its name, or '' if the value has no unit
+     * @return string the symbol of the unit phrase of the value e.g. "kWh/a" or "x" of a factor, else its name, after the
+     *                name of the scaling e.g. "billion $", or '' if the value has no unit
      */
     function unit_name(sandbox_value $val, user_message $msg): string
     {
         $result = '';
         foreach ($val->phr_lst()->lst() as $phr) {
-            if ($result == '' and ($phr->is_measure($msg) or $phr->is_ratio_unit($msg))) {
+            if ($result == '' and ($phr->is_measure($msg) or $phr->is_ratio_unit($msg) or $phr->is_factor($msg))) {
                 $result = $phr->unit_text($msg);
             } elseif ($result == '' and $phr->is_percent($msg)) {
                 // not the symbol "%" of the percent word, because the unit of a table cell is the name; a field uses field_unit
                 $result = $phr->name();
             }
         }
-        return $result;
+        return $this->scaled_unit($result, $val, $msg);
+    }
+
+    /**
+     * @param string $unit the unit of the number e.g. "$" or '' for a number without unit
+     * @param sandbox_value $val the value or result with the phrases of the number
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the name of the shown scaling of the number before the unit e.g. "billion $" or "billion" alone,
+     *                because the number is stated in the scaling, else the unit
+     */
+    private function scaled_unit(string $unit, sandbox_value $val, user_message $msg): string
+    {
+        $scaling = '';
+        foreach ($val->phr_lst()->lst() as $phr) {
+            if ($scaling == '' and $phr->is_scaling($msg) and $phr->is_shown_unit($msg)) {
+                $scaling = $phr->name();
+            }
+        }
+        return trim($scaling . sandbox_value::UNIT_SEPARATOR . $unit);
     }
 
     /**
@@ -2776,7 +2797,7 @@ class ui_list extends ui_base
      * @param string $form_name the name of the refresh form that the fields join
      * @param array $url_arr the url parameters of the page with the entered numbers
      * @param array $skip the names of the phrases whose values are shown already e.g. the
-     *                    assumptions that the calculator lists
+     *                    inputs and the assumptions that the calculator lists
      * @param api_type_list $typ_lst with api_types::LOAD_PER_PHRASE the context of a result is loaded with a call per phrase instead of one paged call
      * @return string the html code of the fields sorted by label or an empty string if the page has no assumption
      */
@@ -2805,6 +2826,29 @@ class ui_list extends ui_base
         }
         ksort($fields);
         return implode('', $fields);
+    }
+
+    /**
+     * the phrases of the items whose number a field shows, so that no assumption field repeats it e.g. the share
+     * price of the ABB share decision (assumption_fields); not a phrase selector, which shows the option phrases and
+     * not the numbers of their values, so that e.g. the measured east-west yield factor of the PV page stays an assumption
+     *
+     * @param calculator $calc the calculator of the page
+     * @param array $items the input items of the calculator
+     * @param data_object $dto the request cache with the field triples
+     * @param user_message $msg to report a problem of the cache
+     * @return array the names of the field phrases e.g. "price"
+     */
+    function calculator_number_names(calculator $calc, array $items, data_object $dto, user_message $msg): array
+    {
+        $result = [];
+        foreach ($items as $item) {
+            $phr = $calc->item_phrase($item);
+            if ($phr != null and $this->field_type($phr, $dto, $msg) != triples::FIELD_PHRASE_SELECTOR_TYPE) {
+                $result[] = $phr->name();
+            }
+        }
+        return $result;
     }
 
     /**
@@ -2928,8 +2972,9 @@ class ui_list extends ui_base
         $unit = $this->field_unit($val, $msg);
         $input = $html->input_number($name, $num, null, null, null, $form_name)
             . $this->calculator_save_vars((string)$val->id(), $val, $label, $unit, $form_name);
-        if ($unit != '') {
-            $input .= $html->span($unit, styles::INPUT_UNIT);
+        $unit_text = $this->field_unit_text($val, $msg);
+        if ($unit_text != '') {
+            $input .= $html->span($unit_text, styles::INPUT_UNIT);
         }
         $hint = $val->src?->name() ?? '';
         if ($hint != '') {
@@ -3178,8 +3223,9 @@ class ui_list extends ui_base
         if ($val != null) {
             $input .= $this->calculator_save_vars($field, $val, $label, $unit, $form_name);
         }
-        if ($unit != '') {
-            $input .= $html->span($unit, styles::INPUT_UNIT);
+        $unit_text = $val == null ? '' : $this->field_unit_text($val, $msg);
+        if ($unit_text != '') {
+            $input .= $html->span($unit_text, styles::INPUT_UNIT);
         }
         $input .= $this->calculator_remove_button($calc, $phr, $instance);
         $refs = $this->field_source_refs($phr, $val, $dto, $src_ids, $msg);
@@ -3223,10 +3269,11 @@ class ui_list extends ui_base
      * @param data_object $dto the request cache of the page
      * @param array $src_ids the sources of the page in the order of their number
      * @param user_message $msg to report a problem of the phrase types
-     * @return string the html code of the hint below a field, a text that names its sources by a placeholder without
-     *                the generated source numbers (calculator_json.js hintHtml)
+     * @return string the html code of the hint below a number or a read only field, a text that names its sources by a
+     *                placeholder without the generated source numbers e.g. the trailing EPS of the ABB share decision
+     *                (calculator_json.js hintHtml)
      */
-    private function calculator_field_hint(
+    function calculator_field_hint(
         string       $hint,
         string       $refs,
         word|triple  $dbo,
@@ -3246,6 +3293,7 @@ class ui_list extends ui_base
     /**
      * a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
      * of the source and {result:phrase:decimals} as the number of the phrase for the page, without decimals if they are not named
+     * and a share in percent
      *
      * @param string $text the text e.g. the description of an argument
      * @param word|triple $dbo the phrase of the page
@@ -3272,7 +3320,8 @@ class ui_list extends ui_base
                 $name = $sep === false ? $arg : substr($arg, 0, $sep);
                 $decimals = $sep === false ? 0 : (int)substr($arg, $sep + 1);
                 $val = $this->calculator_text_value($name, $dbo, $dto, $lst, $msg);
-                $result = $val == null ? '' : $this->calculator_fixed_number((float)$val->number(), $decimals);
+                // a share in percent as a field shows it e.g. -8 for the upside -0.08
+                $result = $val == null ? '' : $this->calculator_fixed_number($this->field_shown((float)$val->number(), $val, $msg), $decimals);
             }
             return $result;
         }, $html->esc($text));
@@ -3385,7 +3434,7 @@ class ui_list extends ui_base
             $scale = $calc->property($grp, triples::CALCULATOR_SCALE);
             $down = $scale == null ? null : $this->field_property($scale, triples::FIELD_LIMIT_DOWN, $dto);
             $up = $scale == null ? null : $this->field_property($scale, triples::FIELD_LIMIT_UP, $dto);
-            $body = $html->p($html->span($html->esc($calc->label($state)), styles::CALC_HEADLINE))
+            $body = $html->p($html->span($this->calculator_text($calc->label($state), $dbo, $dto, $lst, $src_ids, $msg), styles::CALC_HEADLINE))
                 . $html->p($this->calculator_text($calc->hint($state), $dbo, $dto, $lst, $src_ids, $msg));
             if ($scale != null and $down !== null and $up !== null and $up > $down) {
                 $left = max(1, min(99, ($num - $down) / ($up - $down) * 100));
@@ -3430,7 +3479,7 @@ class ui_list extends ui_base
 
     /**
      * the sensitivity table with its rows and columns; the numbers need a calculation of the page per cell,
-     * so the page leaves the cells to its script, which fills them when the user opens the table
+     * so the page leaves the cells to a script, which fills them when the user opens the table
      *
      * @param calculator $calc the calculator reader of the page
      * @return string the html code of the table or an empty string if the page has none
@@ -3441,7 +3490,8 @@ class ui_list extends ui_base
     }
 
     /**
-     * the sensitivity table with the numbers of each cell, e.g. for a pdf, which has no script:
+     * the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf, which have no script
+     * that fills them:
      * per cell the page is calculated again with the number of the row and of the column in place of
      * the numbers of their input fields, like the script of the page does (calculator_json.js sensitivity)
      *
@@ -3530,14 +3580,34 @@ class ui_list extends ui_base
         $html = new html_base();
         $result = '';
         if ($changes != []) {
-            $before = $this->numbers_before($lst, $changes);
-            $this->set_numbers($changes);
-            $this->recalculate($lst, $dto, $msg);
-            $text = $this->sensitivity_text($calc, $dbo, $lst, $msg);
-            $state = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
-            $this->set_numbers($before);
-            $result = $html->span($html->esc($text), $this->verdict_style($state));
+            $show = function () use ($calc, $dbo, $dto, $lst, $html, $msg): string {
+                $text = $this->sensitivity_text($calc, $dbo, $lst, $msg);
+                $state = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
+                return $html->span($html->esc($text), $this->verdict_style($state));
+            };
+            $result = $this->calculated_with($changes, $lst, $dto, $show, $msg);
         }
+        return $result;
+    }
+
+    /**
+     * the page calculated with other numbers of its fields, e.g. of a cell of the sensitivity table or of a preset:
+     * the results are calculated again with the numbers, shown, and then each number is set back
+     *
+     * @param array $changes per field the value and the number that the calculation uses for it
+     * @param value_list $lst the values and results of the page, which have their numbers again afterward
+     * @param data_object $dto the request cache of the page with the formulas
+     * @param Closure $show gives the html code while the values and results have the calculated numbers
+     * @param user_message $msg to report a problem of the calculation
+     * @return string the html code that $show gives
+     */
+    private function calculated_with(array $changes, value_list $lst, data_object $dto, Closure $show, user_message $msg): string
+    {
+        $before = $this->numbers_before($lst, $changes);
+        $this->set_numbers($changes);
+        $this->recalculate($lst, $dto, $msg);
+        $result = $show();
+        $this->set_numbers($before);
         return $result;
     }
 
@@ -3581,25 +3651,34 @@ class ui_list extends ui_base
         $cell_grp = $calc->property($grp, triples::CALCULATOR_CELL);
         $items = $cell_grp == null ? [] : $calc->sub_items($cell_grp, verbs::HAS_ID);
         $fmt = new number_format();
+        $fmt->decimals = 0;
         $result = '';
         foreach ($items as $pos => $item) {
             $res = $this->calculator_result([$dbo->phrase(), $calc->item_phrase($item)], $lst, $msg);
-            $num = $res?->number() ?? 0;
-            $fmt->decimals = $pos == 0 ? 0 : self::SENSITIVITY_CHANGE_DECIMALS;
-            $result .= $pos == 0 ? $fmt->text($num) : $this->sensitivity_change($fmt->text($num), $num);
+            $result .= $pos == 0 ? $fmt->text($res?->number() ?? 0) : $this->sensitivity_change($res, $msg);
         }
         return $result;
     }
 
     /**
-     * @param string $text the formatted change
-     * @param float $num the change
-     * @return string the change in brackets with its sign e.g. " (+0.25)"
+     * @param sandbox_value|null $res the result of the change, null if the page has none
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the change in brackets with its sign, a share in whole percent e.g. " (-18 %)", else e.g. " (+0.25)"
      */
-    private function sensitivity_change(string $text, float $num): string
+    function sensitivity_change(?sandbox_value $res, user_message $msg): string
     {
-        $sign = $num > 0 ? self::SENSITIVITY_PLUS : '';
-        return self::SENSITIVITY_CHANGE_START . $sign . $text . self::SENSITIVITY_CHANGE_END;
+        $fmt = new number_format();
+        $fmt->decimals = self::SENSITIVITY_CHANGE_DECIMALS;
+        $num = $res?->number() ?? 0;
+        $unit = '';
+        if ($this->shows_percent($res, $msg)) {
+            $fmt->decimals = self::SENSITIVITY_PERCENT_DECIMALS;
+            $num = $num * 100;
+            $unit = sandbox_value::UNIT_SEPARATOR . sandbox_value::UNIT_PERCENT;
+        }
+        // the sign of the shown number, so that a change that rounds to zero is " (0 %)" and not " (+0 %)"
+        $sign = round($num, $fmt->decimals) > 0 ? self::SENSITIVITY_PLUS : '';
+        return self::SENSITIVITY_CHANGE_START . $sign . $fmt->text($num) . $unit . self::SENSITIVITY_CHANGE_END;
     }
 
     /**
@@ -3669,7 +3748,8 @@ class ui_list extends ui_base
             $hint = $calc->own_hint($grp);
             $body = $this->calculator_table($head, $rows)
                 . ($hint == '' ? '' : $html->p($html->span($html->esc($hint), styles::INPUT_HINT)));
-            $result = $html->details($html->esc($calc->label($grp)), $html->div($body, styles::CALC_MORE));
+            $result = $html->details($html->esc($calc->label($grp)), $html->div($body, styles::CALC_MORE),
+                styles::CALC_SENSITIVITY);
         }
         return $result;
     }
@@ -3784,10 +3864,30 @@ class ui_list extends ui_base
             $val = $this->calculator_read_only_result($phr, $dto, $msg);
         }
         $number = $val == null ? '' : $this->calculator_rough_text($val, $msg, 1);
-        $refs = $this->field_source_refs($phr, $val, $dto, $src_ids, $msg);
-        return $html->div($html->label_no_for($html->esc($calc->label($item)))
+        $text = $html->esc($calc->label($item));
+        // the own tag of the item e.g. measured of the trailing EPS, which the page calculates from the reported EPS
+        $tag = $calc->tag($item);
+        if ($tag != '' and $val != null) {
+            $text .= ' ' . $html->span($html->esc($tag), $this->read_only_tag_style($val));
+        }
+        return $html->div($html->label_no_for($text)
             . $html->div($html->esc($number), styles::INPUT_READ_ONLY)
-            . $this->calculator_hint($calc->hint($item), $refs), styles::INPUT_FIELD);
+            . $this->calculator_field_hint($calc->hint($item), $this->field_source_refs($phr, $val, $dto, $src_ids, $msg),
+                $dbo, $dto, $src_ids, $msg), styles::INPUT_FIELD);
+    }
+
+    /**
+     * @param value|result $val the number of the read only field
+     * @return string the style of its own tag: measured or assumed by the source of a value, or of a tag for a result,
+     *                whose own tag says how its operands have been found
+     */
+    function read_only_tag_style(value|result $val): string
+    {
+        $result = styles::INPUT_TAG;
+        if ($val instanceof value) {
+            $result = $val->source_id() == null ? styles::INPUT_TAG_ASSUMED : styles::INPUT_TAG_MEASURED;
+        }
+        return $result;
     }
 
     /**
@@ -4092,6 +4192,23 @@ class ui_list extends ui_base
     function field_unit(sandbox_value $val, user_message $msg): string
     {
         return $this->shows_percent($val, $msg) ? sandbox_value::UNIT_PERCENT : $this->unit_name($val, $msg);
+    }
+
+    /**
+     * the unit that a number field shows, which can differ from the unit that it saves (field_unit), because the save
+     * reads % as the sign that the entered number is a share in percent
+     *
+     * @param sandbox_value $val the value that a number field shows
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the symbol of the percent phrase of a share e.g. "%/a" for percent per year, else the unit of the field
+     */
+    function field_unit_text(sandbox_value $val, user_message $msg): string
+    {
+        $result = $this->field_unit($val, $msg);
+        if ($this->shows_percent($val, $msg) and $val->percent_symbol($msg) != '') {
+            $result = $val->percent_symbol($msg);
+        }
+        return $result;
     }
 
     /**
@@ -4606,11 +4723,14 @@ class ui_list extends ui_base
                     // a flagged row shows the plus sign like a flagged column, a flagged group only the style of the sign
                     $plus = $calc->has_flag($row, triples::CALCULATOR_SIGNED);
                     $signed = ($grp_signed and !$plus);
-                    $decimals = $this->row_decimals($calc->item_phrase($row), $dto->val_lst);
                     $cells = '';
-                    foreach (array_keys($cols) as $c) {
-                        $col_plus = ($cols[$c][calculator::COLUMN_PLUS] ?? false);
-                        $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$col_plus, $with_unit, $msg, $decimals, $plus or $col_plus);
+                    foreach ($cols as $c => $col) {
+                        // the cell item of the column e.g. vs. fair sets the plus sign, the decimals and the label behind the number
+                        $cell = $calc->cell_item($row, $col[calculator::COLUMN_PHRASE]);
+                        $cell_plus = $this->calculator_cell_plus($calc, $cell, $col);
+                        $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$cell_plus, $with_unit, $msg,
+                            $this->calculator_cell_decimals($calc, $row, $cell, $col, $dto->val_lst), $plus or $cell_plus,
+                            $calc->own_label($cell));
                     }
                     $first = $html->esc($calc->label($row, $grp) . $this->calculator_row_number($calc, $row, $dbo, $dto, $msg))
                         . $this->calculator_sub($calc, $row, $dbo, $dto, $lst, $msg);
@@ -4649,6 +4769,36 @@ class ui_list extends ui_base
     private function row_decimals(?phrase $phr, value_list $lst): ?int
     {
         return $phr == null ? null : $this->decimals_of([$phr], $lst);
+    }
+
+    /**
+     * the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with one decimal,
+     * else of the item that defines the cell, its calculator cell item or its column item e.g. the vs. price column;
+     * the item and not its phrase, because the phrase of a column may set the decimals of a detail table e.g. original
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $row the row item of the cell
+     * @param phrase|null $cell the calculator cell item of the cell (calculator::cell_item), null for the column item
+     * @param array $col the column of the cell (calculator::columns)
+     * @param value_list $lst the values with the property values
+     * @return int|null the decimals that the page sets, null for the decimals of the column format
+     */
+    function calculator_cell_decimals(calculator $calc, phrase $row, ?phrase $cell, array $col, value_list $lst): ?int
+    {
+        $item = $cell ?? $col[calculator::COLUMN_ITEM] ?? null;
+        return $this->row_decimals($calc->item_phrase($row), $lst) ?? $this->row_decimals($item, $lst);
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase|null $cell the calculator cell item of the cell (calculator::cell_item), null for the flag of the column
+     * @param array $col the column of the cell (calculator::columns)
+     * @return bool true if the cell shows the plus sign: a cell of a calculator cell item only by the flag of the item,
+     *              because it shows another number than the column e.g. the sell threshold in the vs. price column
+     */
+    function calculator_cell_plus(calculator $calc, ?phrase $cell, array $col): bool
+    {
+        return $cell == null ? ($col[calculator::COLUMN_PLUS] ?? false) : $calc->has_flag($cell, triples::CALCULATOR_SIGNED);
     }
 
     /**
@@ -4699,7 +4849,7 @@ class ui_list extends ui_base
      */
     private function cell_decimals(calculator $calc, ?phrase $row_phr, array $col, value_list $lst): ?int
     {
-        $col_phrases = array_filter([$col[1], $col[2]]);
+        $col_phrases = array_filter([$col[calculator::COLUMN_PHRASE], $col[calculator::COLUMN_FILTER]]);
         $result = null;
         foreach ($row_phr == null ? [] : $calc->row_kinds($row_phr) as $kind) {
             foreach ($col_phrases as $phr) {
@@ -4722,13 +4872,13 @@ class ui_list extends ui_base
     private function calculator_column_unit(?sandbox_value $val, ?phrase $row_phr, array $col, user_message $msg): string
     {
         $result = '';
-        if ($col[7] and $val != null) {
+        if ($col[calculator::COLUMN_UNIT] and $val != null) {
             foreach ($val->phr_lst()->lst() as $phr) {
                 if ($result == '' and $phr->is_measure($msg)) {
                     $result = $phr->name();
                 }
             }
-            $others = array_diff($val->phr_lst()->names(), [$row_phr?->name(), $col[1]?->name(), $col[2]?->name()]);
+            $others = array_diff($val->phr_lst()->names(), [$row_phr?->name(), $col[calculator::COLUMN_PHRASE]?->name(), $col[calculator::COLUMN_FILTER]?->name()]);
             if ($result == '' and count($others) == 1) {
                 $result = reset($others);
             }
@@ -5021,7 +5171,7 @@ class ui_list extends ui_base
      */
     private function is_editable_cell(array $col, ?sandbox_value $val): bool
     {
-        return ($col[8] and $val instanceof value and $val->number() !== null);
+        return (($col[calculator::COLUMN_EDITABLE] ?? false) and $val instanceof value and $val->number() !== null);
     }
 
     /**
@@ -5321,6 +5471,150 @@ class ui_list extends ui_base
                 . '" ' . html_base::VALUE . '="' . $html->esc($calc->case_name()) . '" title="' . $html->esc($mtr->txt(msg_id::CALCULATOR_CASE_NO_JS)) . '" disabled>';
             $label = $html->label($html->esc($mtr->txt(msg_id::CALCULATOR_CASE_NAME)), self::CALC_CASE_FIELD_ID);
             $result = $html->div($label . $input, styles::INPUT_FIELD);
+        }
+        return $result;
+    }
+
+    /**
+     * the presets of the page of the server as links like buttons: the server page has no script, so a preset sends
+     * the page again with its numbers in the url, which fill the number fields, and the save calculates them like a
+     * number that the user enters; the browser page sets the fields at once (calculator_json.js applyPreset)
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache with the values of the presets e.g. [bull case, EPS 2027 estimate]
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the html code of the preset links, empty if the page has no preset
+     */
+    function calculator_presets(calculator $calc, word|triple $dbo, data_object $dto, user_message $msg): string
+    {
+        $html = new html_base();
+        $links = '';
+        // the page url keeps only the page vars, so the numbers of each preset are added behind it
+        $page_vars = [url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()];
+        $page_url = $html->page_url($page_vars);
+        foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
+            $preset = $calc->item_phrase($item);
+            $query = $this->calculator_preset_query($calc, $preset, $dto, $html, $msg);
+            $url = $page_url . $query;
+            $links .= $html->ref($url, $calc->label($item), $calc->hint($item), styles::CALC_PRESET);
+        }
+        return $links == '' ? '' : $html->div($links, styles::CALC_PRESETS);
+    }
+
+    /**
+     * a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of its fields,
+     * e.g. each preset of the Swiss NPP vote in the editor pdf; afterward each number has its number before again
+     *
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $item the preset item of the page e.g. the optimistic case
+     * @param word|triple $dbo the phrase of the page
+     * @param data_object $dto the request cache of the page, whose numbers are the same again afterward
+     * @param Closure $show gives the html code of the page while it has the numbers of the preset
+     * @param user_message $msg to report a problem of the calculation
+     * @return string the html code that $show gives, empty if the preset sets no field of the page
+     */
+    function calculator_scenario(
+        calculator   $calc,
+        phrase       $item,
+        word|triple  $dbo,
+        data_object  $dto,
+        Closure      $show,
+        user_message $msg
+    ): string
+    {
+        $result = '';
+        $preset = $calc->item_phrase($item);
+        $changes = [];
+        if ($preset != null) {
+            foreach ($this->preset_values($calc, $preset, $dto, $msg) as [$phr, $val]) {
+                $field = $this->calculator_value($phr, $dbo, $dto, $msg);
+                if ($field != null) {
+                    $changes[] = [$field, $val->number()];
+                }
+            }
+        }
+        if ($changes != []) {
+            $result = $this->calculated_with($changes, $this->values_and_results($dto, $msg), $dto, $show, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase|null $preset the phrase of the preset e.g. bull case, null if the preset item has none
+     * @param data_object $dto the request cache with the values of the preset
+     * @param html_base $html the html builder of the page that formats the numbers
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the numbers of the preset as url vars behind the page url e.g. "&n-5371=4.2", empty if it has none
+     */
+    private function calculator_preset_query(
+        calculator   $calc,
+        ?phrase      $preset,
+        data_object  $dto,
+        html_base    $html,
+        user_message $msg
+    ): string
+    {
+        if ($preset == null) {
+            return '';
+        }
+        $result = '';
+        $numbers = [];
+        foreach ($this->preset_values($calc, $preset, $dto, $msg) as [$phr, $val]) {
+            $shown = $this->field_shown($val->number(), $val, $msg);
+            $numbers[url_var::NUMERIC_VALUE . $phr->id()] = $html->number_value($shown);
+        }
+        if ($numbers != []) {
+            $result = url_var::ADD . http_build_query($numbers);
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $preset the phrase of the preset e.g. bull case
+     * @param data_object $dto the request cache with the values of the preset
+     * @param user_message $msg to report a problem of the phrase types or an ambiguous number of the preset
+     * @return array per number field of the inputs and the assumptions that the preset sets its phrase and the value
+     *               of the preset, e.g. the construction cost and the 5'000 CHF/kW of the ETH low scenario
+     */
+    private function preset_values(calculator $calc, phrase $preset, data_object $dto, user_message $msg): array
+    {
+        $result = [];
+        $fields = [...$calc->items(triples::CALCULATOR_INPUT), ...$calc->items(triples::CALCULATOR_ASSUMPTION)];
+        foreach ($fields as $field) {
+            $phr = $this->preset_field_phrase($calc, $field, $dto, $msg);
+            if ($phr != null) {
+                // the fewest phrases like the browser (calculator_json.js cellEntry), because a source may repeat the number
+                $val = $this->calculator_result([$preset, $phr], $dto->val_lst, $msg);
+                if ($val != null) {
+                    $result[] = [$phr, $val];
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator $calc the calculator reader of the page
+     * @param phrase $item an input or an assumption of the page
+     * @param data_object $dto the request cache with the field triples
+     * @param user_message $msg to report a problem of the phrase types
+     * @return phrase|null the phrase of the item if it is shown as a number field (calculator_fields), which a preset
+     *                     can set, null for a read only, a repeated, a checkbox or a selector field
+     */
+    private function preset_field_phrase(calculator $calc, phrase $item, data_object $dto, user_message $msg): ?phrase
+    {
+        $result = null;
+        $phr = $calc->item_phrase($item);
+        $type = $phr == null ? '' : $this->field_type($phr, $dto, $msg);
+        if ($phr != null
+            and !$calc->has_flag($item, triples::CALCULATOR_READ_ONLY)
+            and !$calc->has_flag($item, triples::CALCULATOR_REPEAT)
+            and $type != triples::CALCULATOR_CHECKBOX
+            and $type != triples::FIELD_PHRASE_SELECTOR_TYPE) {
+            $result = $phr;
         }
         return $result;
     }
@@ -6158,7 +6452,8 @@ class ui_list extends ui_base
     {
         $result = '';
         if ($with_unit and $fmt->unit != null) {
-            $result = $fmt->unit_text($msg);
+            // the conversion changes the measure e.g. kg to tonne, but not the scaling of the number
+            $result = $this->scaled_unit($fmt->unit_text($msg), $val, $msg);
         } elseif ($with_unit) {
             // a ratio unit e.g. "share" is no measure, so it is never converted
             $result = $this->unit_name($val, $msg);
@@ -6633,8 +6928,26 @@ class ui_list extends ui_base
         $shown = (float)$val->number() * $fmt->factor;
         if ($whole_decimals !== null and $shown == floor($shown)) {
             $fmt->decimals = min($fmt->decimals, $whole_decimals);
+        } elseif ($shown != floor($shown)) {
+            // no zero behind the last decimal of the number e.g. 8.3 g/kWh and not 8.30 g/kWh
+            $fmt->decimals = $this->shown_decimals($shown, $fmt->decimals);
         }
         return $this->calculator_cell_text($val, $fmt, true, $msg);
+    }
+
+    /**
+     * @param float $num the number as it is shown e.g. 8.3 in g/kWh
+     * @param int $decimals the most decimals that the number is shown with e.g. 2 for three digits
+     * @return int the decimals of the number up to the given ones e.g. 1 for 8.3, the given ones for 8.2967
+     */
+    function shown_decimals(float $num, int $decimals): int
+    {
+        $exact = round($num, number_format::NOISE_DECIMALS);
+        $result = 0;
+        while ($result < $decimals and abs(round($exact, $result) - $exact) >= pow(10, -number_format::NOISE_DECIMALS)) {
+            $result++;
+        }
+        return $result;
     }
 
     /**
@@ -6732,7 +7045,7 @@ class ui_list extends ui_base
         $result = [];
         $row_phr = array_slice($ctx, 1);
         // the phrases of the other single columns, so that the count of a child is not taken for its cumulative deviation
-        $single = array_column(array_filter($cols, fn($col) => !$col[4] and $col[1] != null), 1);
+        $single = array_column(array_filter($cols, fn($col) => !$col[calculator::COLUMN_REPEATED] and $col[calculator::COLUMN_PHRASE] != null), calculator::COLUMN_PHRASE);
         foreach ($cols as $c => [, $col_phr, $col_flt, , $repeated, $is_phrase]) {
             $result[$c] = null;
             // a column also selects the kinds of its phrase e.g. the stock price and the bond price for the price

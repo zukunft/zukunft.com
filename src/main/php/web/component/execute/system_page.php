@@ -186,6 +186,10 @@ class system_page extends component
     const string CALC_EDITOR_SEED_ID = 'seed';
     const string CALC_EDITOR_TYPES_ID = 'calcEditorTypes';
     const string CALC_EDITOR_TEXTS_ID = 'calcEditorTexts';
+    // the urls that the calculator editor script links to by their key, because e.g. the login url names the pinned
+    // id of the login view, which the script does not know
+    const string CALC_EDITOR_LINKS_ID = 'calcEditorLinks';
+    const string CALC_EDITOR_LOGIN = 'login';
     // the calculator editor script gets all messages with this prefix (see calculator_editor_texts)
     const string CALC_EDITOR_TEXT_PREFIX = 'calc_editor_';
     // the texts of the editor without the prefix, which the calculator page uses too
@@ -241,6 +245,7 @@ class system_page extends component
         'scaling' => phrase_types::SCALING,
         'scaling_hidden' => phrase_types::SCALING_HIDDEN,
         'time' => phrase_types::TIME,
+        'factor' => phrase_types::FACTOR,
     ];
     // the names of the calculator and field keywords by the key that the script reads
     const array CALC_PAGE_KEYWORD_NAMES = [
@@ -290,6 +295,7 @@ class system_page extends component
         'preset' => triples::CALCULATOR_PRESET,
         'tag' => triples::CALCULATOR_TAG,
         'more' => triples::CALCULATOR_MORE,
+        'sources' => triples::CALCULATOR_SOURCES,
         'argument' => triples::CALCULATOR_ARGUMENT,
         'verdict' => triples::CALCULATOR_VERDICT,
         'scale' => triples::CALCULATOR_SCALE,
@@ -1674,7 +1680,7 @@ class system_page extends component
 
     /**
      * the input panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
-     * the heading, the input fields and the save button in the inputs frame, then a collapsed
+     * the heading, the presets, the input fields and the save button in the inputs frame, then a collapsed
      * block with the assumptions that the calculator lists and after them the other values that
      * the results of the page use; the headings are the labels of the groups, else the default text
      *
@@ -1684,6 +1690,8 @@ class system_page extends component
      * @param string $form_name the name of the save form that the fields join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param array $url_arr the url parameters of the page with the entered numbers
+     * @param bool $with_presets false for the page of a preset e.g. a scenario of the editor pdf,
+     *                           which needs no link to the others
      * @return string the html code of the inputs or an empty string if the calculator has no input and no assumption
      */
     function calculator_input(
@@ -1692,7 +1700,8 @@ class system_page extends component
         ?data_object                                          $cfg,
         string                                                $form_name,
         string|int                                            $msk_key,
-        array                                                 $url_arr
+        array                                                 $url_arr,
+        bool                                                  $with_presets = true
     ): string
     {
         global $mtr;
@@ -1707,12 +1716,15 @@ class system_page extends component
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_INPUT))
                     ?: $mtr->txt(msg_id::CALCULATOR_INPUTS);
                 $result = $html->div($html->block(html_base::H2, $html->esc($heading))
+                    . ($with_presets ? $list->calculator_presets($calc, $dbo, $cfg, $msg) : '')
                     . $list->calculator_fields($calc, $inputs, $dbo, $msg, $cfg, $form_name, $url_arr)
                     . $list->calculator_warnings($calc, $dbo, $cfg, $msg)
                     . $list->calculator_case_field($calc)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_INPUT), $this->calculator_button_save($form_name, $msk_key, $dbo)),
                     styles::INPUTS);
-                $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions);
+                // also the inputs with a number, whose value may lack the page phrase e.g. the share price of the ABB share
+                $listed = [...$list->calculator_number_names($calc, $inputs, $cfg, $msg),
+                    ...array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions)];
                 $asm_form = $this->calculator_assumption_form($calc, $form_name);
                 $asm_save = $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo);
                 $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $asm_form, $url_arr, true)
@@ -1814,12 +1826,14 @@ class system_page extends component
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
      * @param user_message $msg with the requesting user and to report an api answer without the phrase data
      * @param data_object|null $cfg the request cache, which says if the phrase data may be read from the api
+     * @param array $url_arr the url parameters of the editor page, which the login link returns to after a refused save
      * @return string the html code of the editor or an empty string if the page has no phrase or no javascript is allowed
      */
     function calculator_editor(
         db_object|type_object|combine_named|sandbox_list|null $dbo,
         user_message                                          $msg,
-        ?data_object                                          $cfg
+        ?data_object                                          $cfg,
+        array                                                 $url_arr = []
     ): string
     {
         $result = '';
@@ -1835,6 +1849,9 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_SEED_ID, $seed)
                 . $html->script_data(self::CALC_EDITOR_TYPES_ID, $this->calculator_editor_types($msg))
                 . $html->script_data(self::CALC_EDITOR_TEXTS_ID, $this->calculator_editor_texts())
+                // a save refused for the session links to the login, which returns to the editor (calculator_editor.js reloginHtml)
+                . $html->script_data(self::CALC_EDITOR_LINKS_ID,
+                    [self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr)])
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
                 // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
                 . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, null, '', '', $msg))
@@ -2055,7 +2072,8 @@ class system_page extends component
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
      * @param user_message $msg to report a problem of the load or a stored result that differs
      * @param data_object|null $cfg the request cache with the calculator triples, the values and the results of the page
-     * @param bool $filled true to calculate the cells of the sensitivity table e.g. for a pdf, which has no script to fill them
+     * @param bool $filled true to calculate the cells of the sensitivity table e.g. for the server page and a pdf,
+     *                     which have no script to fill them
      * @param string $form_name the save form that the number fields of an editable detail column join, '' e.g. for a
      *                          pdf, which shows the numbers
      * @return string the html code of the results or an empty string if the calculator has no result
@@ -2084,7 +2102,8 @@ class system_page extends component
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_RESULT_COLUMN));
                 $result = ($heading == '' ? '' : $html->block(html_base::H2, $html->esc($heading))) . $table;
             }
-            // the numbers of the sensitivity table only if no script fills them, because each cell calculates the page again
+            // the numbers of the sensitivity table only if no script fills them, because each cell calculates the
+            // page again; calculator_json.js fills them, but the script of the server page (calculator.js) does not
             if ($filled) {
                 $sensitivity = $list->calculator_sensitivity_filled($calc, $dbo, $cfg, $lst, $msg);
             } else {

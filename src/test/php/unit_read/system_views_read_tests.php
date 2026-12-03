@@ -58,6 +58,7 @@ include_once test_paths::UTILS . 'headless_browser.php';
 include_once test_paths::UTILS . 'csv_table_diff.php';
 include_once test_paths::UTILS . 'html_page_diff.php';
 
+use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
@@ -118,10 +119,15 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 class system_views_read_tests
 {
 
-    // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost and the verdict number of the
-    // construction cost and the cost of capital of the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
-    const string NPP_SENSITIVITY_INPUT_CELL = '114 (-0.01)';
-    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.77)';
+    // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost without the reserve and the change
+    // of the average electricity cost in Rp/kWh incl. the reserve, of the construction cost and the cost of capital of
+    // the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
+    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.43)';
+    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.34)';
+    // the change of the average electricity cost of the inputs in the text of the verdict no of the Swiss NPP vote
+    const string NPP_VERDICT_TEXT = 'The average electricity cost rises by 0.43 Rp/kWh';
+    // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
+    const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
     const string CASE_RESULT_ID = 'caseResult';
     const string CASE_MISSING = 'missing';
@@ -227,9 +233,14 @@ class system_views_read_tests
         $this->run_portfolio_split_calculator($t);
         $this->run_portfolio_split_calculator_diff($t);
         $this->run_portfolio_split_calculator_cases($t);
+        $this->run_share_buy_sell_abb($t);
+        $this->run_share_buy_sell_abb_diff($t);
+        $this->run_share_buy_sell_abb_cases($t);
         $this->run_npp_ch_vote($t);
+        $this->run_npp_ch_vote_cases($t);
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
+        $this->run_npp_ch_vote_pdf($t);
         $this->run_global_warming_solutions_csv($t);
         $this->run_populism_solutions_table($t);
         $this->run_context_values_per_phrase($t);
@@ -828,7 +839,7 @@ class system_views_read_tests
         $brw = new headless_browser();
         if ($brw->start() != '') {
             $sample_copy = $brw->page_copy($sample_html, $cases_script, test_files::USE_CASE_CASES);
-            $result = $this->pv_case($brw, $sample_copy, self::CASE_UNCHANGED)[self::CASE_PAGE];
+            $result = $this->page_case($brw, $sample_copy, self::CASE_UNCHANGED)[self::CASE_PAGE];
             unlink($sample_copy);
         }
         $brw->stop();
@@ -877,6 +888,35 @@ class system_views_read_tests
         // negative: other decimals stay a difference, also of a number input
         $test_name = '... but other decimals are a difference';
         $t->assert_false($test_name, $input_row == $hpd->page_items(sprintf($num_html, "30'000'000")));
+        // the snapshot puts each source number on its own line, which the sample writes without white space
+        $test_name = 'the compare reads the source numbers of a text the same with and without white space';
+        $ref_html = '<main><ul><li>More jobs <span class="ref">[1]</span>%s<span class="ref">[3]</span>%s; more trade'
+            . '</li></ul></main>';
+        $no_space_ref = $hpd->page_items(sprintf($ref_html, '', ''));
+        $t->assert($test_name, $hpd->page_items(sprintf($ref_html, "\n    ", "\n    ")), $no_space_ref);
+        // negative: another source number stays a difference
+        $test_name = '... but another source number is a difference';
+        $other_ref = $hpd->page_items(str_replace('[3]', '[2]', sprintf($ref_html, '', '')));
+        $t->assert_false($test_name, $no_space_ref == $other_ref);
+        // the NPP sample writes a space between a number and the punctuation mark behind it, the javascript page none
+        $test_name = 'the compare reads a number before a punctuation mark the same with and without white space';
+        $num_end_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2 TWh</span>%s.</li></ul></main>';
+        $no_space_num = $hpd->page_items(sprintf($num_end_html, ''));
+        $t->assert($test_name, $hpd->page_items(sprintf($num_end_html, ' ')), $no_space_num);
+        // negative: only the space before a punctuation mark is ignored, the space before a word stays
+        $test_name = '... but a space before a word is a difference';
+        $unit_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2%sTWh</span></li></ul></main>';
+        $unit_space = $hpd->page_items(sprintf($unit_html, ' '));
+        $t->assert_false($test_name, $hpd->page_items(sprintf($unit_html, '')) == $unit_space);
+        // the snapshot puts a number behind an opening bracket on its own line, which the sample writes without space
+        $test_name = 'the compare reads a number after an opening bracket the same with and without white space';
+        $bracket_html = '<main><ul><li>27 %% (%s<span class="num">28 %%</span> in 2024)</li></ul></main>';
+        $no_space_bracket = $hpd->page_items(sprintf($bracket_html, ''));
+        $t->assert($test_name, $hpd->page_items(sprintf($bracket_html, "\n    ")), $no_space_bracket);
+        // negative: the space after a word before the bracket stays
+        $test_name = '... but a missing space before the bracket is a difference';
+        $word_bracket = $hpd->page_items(str_replace(' (', '(', sprintf($bracket_html, '')));
+        $t->assert_false($test_name, $no_space_bracket == $word_bracket);
         // a collapsed box whose toggle looks like a button is a button for the reader e.g. copy as csv
         $test_name = 'the compare reads a summary with the button style as a button';
         $box_html = '<main><details><summary%s>' . self::COPY_CSV . '</summary><textarea>a;b</textarea></details></main>';
@@ -936,7 +976,7 @@ class system_views_read_tests
             }
             // negative: a field of a case that the page does not have is reported, not skipped
             $test_name = 'a case with a field that the page does not have is reported';
-            $case_res = $this->pv_case($brw, $page, test_files::PV_CASE_MISSING_FIELD);
+            $case_res = $this->page_case($brw, $page, test_files::PV_CASE_MISSING_FIELD);
             $missing = $case_res[self::CASE_MISSING];
             $t->assert($test_name, $missing, [self::CASE_UNKNOWN_FIELD]);
             unlink($sample);
@@ -973,8 +1013,8 @@ class system_views_read_tests
     {
         $hpd = new html_page_diff();
         $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
-        $sample_res = $this->pv_case($brw, $sample, $case);
-        $page_res = $this->pv_case($brw, $page, $case);
+        $sample_res = $this->page_case($brw, $sample, $case);
+        $page_res = $this->page_case($brw, $page, $case);
         $sample_missing = $sample_res[self::CASE_MISSING];
         $page_missing = $page_res[self::CASE_MISSING];
         $not_found = '';
@@ -1022,7 +1062,7 @@ class system_views_read_tests
      * @return array the labels of the case that the page does not have and the html of the page after the case,
      *               which for a case that has not ended are CASE_NOT_ENDED and an empty page
      */
-    private function pv_case(headless_browser $brw, string $page, string $case): array
+    private function page_case(headless_browser $brw, string $page, string $case): array
     {
         $result = [self::CASE_MISSING => [self::CASE_NOT_ENDED], self::CASE_PAGE => ''];
         $json = $brw->text('file://' . $page . '#' . $case, self::CASE_RESULT_ID);
@@ -1490,6 +1530,50 @@ class system_views_read_tests
     }
 
     /**
+     * the Swiss NPP vote page that the browser builds (run_npp_ch_vote) and the hand made sample get the same preset
+     * pressed like a user, so that the differences of the two pages show if the data of a preset has the numbers of
+     * the sample; the actions run in a headless browser, so without one they are skipped
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_cases(test_cleanup $t): void
+    {
+        $brw = new headless_browser();
+        $browser_name = $brw->start();
+        if ($browser_name == '') {
+            $t->dsp_warning('no headless browser found, so the NPP vote preset cases are skipped');
+        } else {
+            $hpd = new html_page_diff();
+            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+            $sample_html = $t->path_file($dir . test_files::NPP_CH_VOTE_SAMPLE . test_files::HTML);
+            $page_html = $t->path_file($dir . test_files::NPP_CH_VOTE_JS . test_files::HTML);
+            $sample = $brw->page_copy($sample_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
+            $page = $brw->page_copy($page_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
+            $page_rows = [];
+            foreach (test_files::NPP_CASES as $case) {
+                $page_items = $this->assert_sample_case($t, $brw, $sample, $page, test_files::NPP_CH_VOTE_SAMPLE,
+                    test_files::NPP_CH_VOTE_JS, test_files::NPP_CASE_DIFF_PREFIX, $case, true);
+                $page_rows[$case] = $this->row_items($page_items);
+            }
+            $test_name = 'the generated NPP vote page shows its rows without a preset';
+            $unchanged_html = $this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE];
+            $unchanged = $this->row_items($hpd->page_items($unchanged_html));
+            $t->assert_true($test_name, $unchanged != []);
+            $test_name = '... and the optimistic preset changes a row of them';
+            $optimistic = $this->differing_items($unchanged, $page_rows[test_files::NPP_CASE_OPTIMISTIC]);
+            $t->assert_true($test_name, $optimistic != []);
+            // negative: the base case has the numbers that the page shows without a preset, so none of its rows changes
+            $test_name = '... but the base case changes none of them';
+            $base = $this->differing_items($unchanged, $page_rows[test_files::NPP_CASE_BASE]);
+            $t->assert($test_name, $base, []);
+            unlink($sample);
+            unlink($page);
+        }
+        $brw->stop();
+    }
+
+    /**
      * the calculator editor of the Swiss NPP vote and the differences of its page preview to the calculator page
      * as the browser builds it (run_npp_ch_vote), because the preview should show the same page; both are read
      * after their script has run in a headless browser, because the html of both holds only the json data, and
@@ -1562,9 +1646,9 @@ class system_views_read_tests
     }
 
     /**
-     * the pdf of the calculator editor fills the cells of the sensitivity table of the Swiss NPP vote page,
-     * which the page leaves to its script: per cell the page is calculated again with the numbers of the
-     * row and of the column, and afterward each number of the page is set back
+     * the page of the server and the pdf of the calculator editor fill the cells of the sensitivity table of the
+     * Swiss NPP vote page, which the page of the browser leaves to its script: per cell the page is calculated
+     * again with the numbers of the row and of the column, and afterward each number of the page is set back
      *
      * @param test_cleanup $t the test environment with the test users
      * @return void
@@ -1582,15 +1666,48 @@ class system_views_read_tests
         $plain_before = $page->calculation_result($dbo, $msg, $dto);
         $filled = $page->calculation_result($dbo, $msg, $dto, true);
         $plain_after = $page->calculation_result($dbo, $msg, $dto);
-        $test_name = 'the pdf fills the sensitivity cell of the numbers of the inputs like the main results';
+        $test_name = 'the server page and the pdf fill the sensitivity cell of the inputs like the main results';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_INPUT_CELL, $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... and a cell of other numbers by calculating the page again';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_OTHER_CELL);
-        // negative: the page leaves the cells to its script, because each cell calculates the page again
-        $test_name = '... but the page leaves the cells empty';
+        // the verdict names a result that the cells calculate again, so it must have its number before and after them
+        $test_name = 'the verdict of the page names the change of the average electricity cost';
+        $t->assert_text_contains($test_name, $plain_before, self::NPP_VERDICT_TEXT);
+        $test_name = '... also after the cells have been calculated';
+        $t->assert_text_contains($test_name, $filled, self::NPP_VERDICT_TEXT);
+        // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
+        $test_name = 'the page of the phrase data walk reports no problem';
+        $t->assert($test_name, $msg->text(), '');
+        // negative: without the request the cells are left to a script, because each cell calculates the page again
+        $test_name = '... but without the request the cells are empty';
         $t->assert_text_not_contains($test_name, $plain_before, self::NPP_SENSITIVITY_INPUT_CELL);
         $test_name = '... and each number of the page is set back after the cells';
         $t->assert($test_name, $plain_after, $plain_before);
+    }
+
+    /**
+     * the pdf of the calculator editor of the Swiss NPP vote as a test resource, so that git shows each change of it:
+     * the page, each preset as a scenario page and the technical setup with the values by their source
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_ch_vote_pdf(test_cleanup $t): void
+    {
+        $msg = new user_message();
+        $trp = new triple_ui();
+        $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
+        $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
+        $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR;
+        $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
+        $writer = new calculator_definition_report()->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
+        $pdf = $writer->output();
+        $t->assert_file($test_name, $pdf, $file . test_files::PDF, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
+        // the text of the pdf as a file of its own, of which git shows each changed line
+        $test_name = '... and its text';
+        $t->assert_file($test_name, $writer->plain_text(), $file . test_files::TXT);
+        $test_name = '... and reports no problem';
+        $t->assert($test_name, $msg->text(), '');
     }
 
     /**
@@ -1646,6 +1763,96 @@ class system_views_read_tests
     }
 
     /**
+     * the ABB share decision like the PV lifetime balance: the system view Calculator shows the triple ABB share
+     * decision by its calculator triples; the pages are written to the use case folder next to the hand made sample
+     * page (share_buy_sell_abb_sample.html), so that the generated page can be compared with the target layout
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_share_buy_sell_abb(test_cleanup $t): void
+    {
+        // sc=0 asks for the page of the server, which shows the page also without javascript
+        $t->assert_view_by_name(views::CALCULATOR_NAME, $t->usr1, new triple($t->usr1),
+            triple_names::ABB_SHARE_DECISION, $t->view_context(),
+            test_paths::HTML . test_paths::USE_CASES . test_files::SHARE_BUY_SELL_ABB_NO_JS,
+            [url_var::JAVASCRIPT => url_var::FALSE]);
+        // by default the browser builds the same page from the json data of the page
+        $t->assert_view_by_name(views::CALCULATOR_NAME, $t->usr1, new triple($t->usr1),
+            triple_names::ABB_SHARE_DECISION, $t->view_context(),
+            test_paths::HTML . test_paths::USE_CASES . test_files::SHARE_BUY_SELL_ABB_JS);
+    }
+
+    /**
+     * the differences of the ABB share page without javascript to the hand made sample, whose sensitivity table its
+     * script fills, so the sample is compared as a browser shows it
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_share_buy_sell_abb_diff(test_cleanup $t): void
+    {
+        $this->assert_sample_diff($t, test_files::SHARE_BUY_SELL_ABB_SAMPLE,
+            test_files::SHARE_BUY_SELL_ABB_NO_JS, test_files::SHARE_BUY_SELL_ABB_DIFF,
+            test_files::SHARE_BUY_SELL_ABB_CASES);
+    }
+
+    /**
+     * the ABB share page that the browser builds (run_share_buy_sell_abb) and the hand made sample get the same
+     * numbers of an input case typed in like a user: standard with the numbers of the sample, high and low with every
+     * input and assumption changed; the actions run in a headless browser, so without one they are skipped
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_share_buy_sell_abb_cases(test_cleanup $t): void
+    {
+        $brw = new headless_browser();
+        $browser_name = $brw->start();
+        if ($browser_name == '') {
+            $t->dsp_warning('no headless browser found, so the ABB share input cases are skipped');
+        } else {
+            $hpd = new html_page_diff();
+            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+            $sample_html = $t->path_file($dir . test_files::SHARE_BUY_SELL_ABB_SAMPLE . test_files::HTML);
+            $page_html = $t->path_file($dir . test_files::SHARE_BUY_SELL_ABB_JS . test_files::HTML);
+            $sample = $brw->page_copy($sample_html, test_files::SHARE_BUY_SELL_ABB_CASES, test_files::USE_CASE_CASES);
+            $page = $brw->page_copy($page_html, test_files::SHARE_BUY_SELL_ABB_CASES, test_files::USE_CASE_CASES);
+            $page_rows = [];
+            foreach (test_files::SHARE_CASES as $case) {
+                $page_items = $this->assert_sample_case($t, $brw, $sample, $page, test_files::SHARE_BUY_SELL_ABB_SAMPLE,
+                    test_files::SHARE_BUY_SELL_ABB_JS, test_files::SHARE_CASE_DIFF_PREFIX, $case, true);
+                $page_rows[$case] = $this->row_items($page_items);
+            }
+            foreach ([test_files::SHARE_CASE_HIGH, test_files::SHARE_CASE_LOW] as $case) {
+                $test_name = '... and the ' . $case . ' case changes a row of the generated ABB share page';
+                $changed = $this->differing_items($page_rows[test_files::SHARE_CASE_STANDARD], $page_rows[$case]);
+                $t->assert_true($test_name, $changed != []);
+            }
+            // negative: the standard case types the numbers that the sample shows, so none of its rows changes
+            $unchanged = $this->row_items($hpd->page_items($this->page_case($brw, $sample, self::CASE_UNCHANGED)[self::CASE_PAGE]));
+            $standard = $this->row_items($hpd->page_items($this->page_case($brw, $sample, test_files::SHARE_CASE_STANDARD)[self::CASE_PAGE]));
+            $test_name = 'the ABB share sample shows its rows after its script has run';
+            $t->assert_true($test_name, $unchanged != []);
+            $test_name = '... and the standard case changes none of them';
+            $t->assert($test_name, $this->differing_items($unchanged, $standard), []);
+            unlink($sample);
+            unlink($page);
+        }
+        $brw->stop();
+    }
+
+    /**
+     * @param array $items the items of a page by their key (html_page_diff::page_items)
+     * @return array only the table rows, whose cells show the calculated numbers, without e.g. the fields
+     */
+    private function row_items(array $items): array
+    {
+        return array_filter($items, fn($key) => str_starts_with((string)$key, html_page_diff::KIND_ROW . ': '),
+            ARRAY_FILTER_USE_KEY);
+    }
+
+    /**
      * the save vars that the script of the portfolio split page draws as hidden inputs, which no case report shows,
      * because a report compares the texts of the page (frontend::action_calculator_save reads them), and the weights
      * of the children after "Add child", which the save writes, and the forms of the rates and of the weights
@@ -1658,7 +1865,7 @@ class system_views_read_tests
      */
     private function assert_calculator_save_vars(test_cleanup $t, headless_browser $brw, string $page_html, string $page): void
     {
-        $added_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_ADD_CHILD)[self::CASE_PAGE];
+        $added_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_ADD_CHILD)[self::CASE_PAGE];
         $added_to = $this->hidden_vars($added_html, url_var::PHRASE_TO);
         $test_name = 'the added child sends the repeated phrase for its is a triple';
         $t->assert($test_name, count($added_to), 1);
@@ -1697,7 +1904,7 @@ class system_views_read_tests
         // for the other pages e.g. the other cases
         $second_ids = array_column(array_filter($t->page_seed($page_html)[json_fields::VALUES] ?? [],
             fn(array $val) => $this->is_share_of($val, triple_names::PORTFOLIO_SECOND_CHILD)), json_fields::ID);
-        $removed_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
+        $removed_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_SAVED_CHILD)[self::CASE_PAGE];
         $test_name = 'the seed of the test has one target share of the second child';
         $t->assert($test_name, count($second_ids), 1);
         $test_name = 'a removed child of the database sends the group id of its target share to exclude';
@@ -1709,7 +1916,7 @@ class system_views_read_tests
         $removed_first = $removed_items[self::FIELD_FIRST_CHILD][html_page_diff::PROP_VALUE] ?? '';
         $t->assert($test_name, $removed_first, self::BOTH_CHILDREN_WEIGHT);
         // negative: a child that is added and removed again is in the database neither before nor after the save
-        $readded_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
+        $readded_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_REMOVE_CHILD)[self::CASE_PAGE];
         $test_name = 'a child that is added and removed again sends no number to exclude';
         $t->assert($test_name, $this->hidden_vars($readded_html, url_var::GROUP_EXCLUDE), []);
         $test_name = '... and no triple to add';
@@ -1727,7 +1934,7 @@ class system_views_read_tests
         $t->assert_not($test_name, $readded_first, self::EQUAL_SPLIT_CHILD_WEIGHT);
         // a removed child of the database is the next one that the add button adds, without a reload of the page, and
         // gets its number of the database back, so that the save updates it; the 70 % of the first child split by two
-        $back_html = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_READD_SAVED_CHILD)[self::CASE_PAGE];
+        $back_html = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_READD_SAVED_CHILD)[self::CASE_PAGE];
         $test_name = 'a removed child of the database can be added again';
         $back_items = new html_page_diff()->page_items($back_html);
         $back_second = $back_items[self::FIELD_SECOND_CHILD][html_page_diff::PROP_VALUE] ?? '';
@@ -1764,7 +1971,7 @@ class system_views_read_tests
     private function assert_unsaved_confirm(test_cleanup $t, headless_browser $brw, string $page): void
     {
         $test_name = 'a save of the rates after "Add child" asks first';
-        $added = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_AFTER_ADD);
+        $added = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_AFTER_ADD);
         $dialogs = $added[self::CASE_DIALOGS] ?? [];
         $t->assert($test_name, count($dialogs), 1);
         $dialog = (string)($dialogs[0] ?? '');
@@ -1776,7 +1983,7 @@ class system_views_read_tests
         $t->assert($test_name, $added[self::CASE_SENT] ?? null, []);
         // negative: without a change of the inputs the save of the rates loses nothing
         $test_name = 'a save of the rates without a change of the inputs does not ask';
-        $unchanged = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
+        $unchanged = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
         $t->assert($test_name, $unchanged[self::CASE_DIALOGS] ?? null, []);
         $test_name = '... and sends the form of the rates';
         $asm_form = views::CALCULATOR . system_page::CALC_ASSUMPTION_FORM_SUFFIX;
@@ -1795,7 +2002,7 @@ class system_views_read_tests
     private function assert_rates_download(test_cleanup $t, headless_browser $brw, string $page): void
     {
         $test_name = '"Download FX" gives the rates of the page as one csv file';
-        $res = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX);
+        $res = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX);
         $files = $res[self::CASE_DOWNLOADS] ?? [];
         $file_count = count($files);
         $t->assert($test_name, $file_count, 1, $t::TIMEOUT_LIMIT_LONG);
@@ -1807,7 +2014,7 @@ class system_views_read_tests
         $t->assert($test_name, $sent_and_fetched, [[], []]);
         // the file has the rates of the inputs, not the ones of the database
         $test_name = '... and with a changed rate as it is on the page';
-        $changed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED);
+        $changed = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED);
         $changed_text = (string)(($changed[self::CASE_DOWNLOADS] ?? [])[0][self::DOWNLOAD_TEXT] ?? '');
         $t->assert_text_contains($test_name, $changed_text, self::EUR_CHANGED_ROW, $t::TIMEOUT_LIMIT_LONG);
         // negative: the changed rate is one of the user, so not of the source of the stored rate
@@ -1817,7 +2024,7 @@ class system_views_read_tests
         $t->assert($test_name, str_ends_with($eur_row, ','), true);
         // negative: another button gives no file
         $test_name = '... but "Save FX rates" gives none';
-        $saved = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
+        $saved = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_FX_UNCHANGED);
         $saved_files = $saved[self::CASE_DOWNLOADS] ?? null;
         $t->assert($test_name, $saved_files, [], $t::TIMEOUT_LIMIT_LONG);
     }
@@ -1834,7 +2041,7 @@ class system_views_read_tests
     private function assert_tables_download(test_cleanup $t, headless_browser $brw, string $page): void
     {
         $test_name = '"Download" gives the detail tables of the page as one csv file';
-        $res = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_TABLES);
+        $res = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_TABLES);
         $files = $res[self::CASE_DOWNLOADS] ?? [];
         $t->assert($test_name, count($files), 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the walk and the holdings of the use case';
@@ -1848,7 +2055,7 @@ class system_views_read_tests
         $t->assert_text_not_contains($test_name, $file_text, self::FX_CSV_HEAD);
         // the file has the numbers of the page as it is, not the ones of the database
         $test_name = '... and with a changed price of a holding as it is on the page';
-        $changed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_TABLES_CHANGED);
+        $changed = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_DOWNLOAD_TABLES_CHANGED);
         $changed_text = (string)(($changed[self::CASE_DOWNLOADS] ?? [])[0][self::DOWNLOAD_TEXT] ?? '');
         $t->assert($test_name, preg_match(self::CHANGED_PRICE_CELL, $changed_text) === 1, true, $t::TIMEOUT_LIMIT_LONG);
         // negative: the stored file has the price of the database
@@ -1874,7 +2081,7 @@ class system_views_read_tests
         $is_third_share = fn(array $val) => (in_array(self::THIRD_CHILD_PORTFOLIO, $val[json_fields::WORDS] ?? [])
             and in_array(self::TARGET_SHARE, $val[json_fields::WORDS] ?? [])
             and in_array(self::TEST_CASE_TRIPLE, $val[json_fields::WORDS] ?? []));
-        $added = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD);
+        $added = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD);
         $test_name = 'a new case name after "Add child" posts one message to the api';
         $added_posts = $added[self::CASE_FETCHED] ?? [];
         $t->assert($test_name, count($added_posts), 1);
@@ -1901,7 +2108,7 @@ class system_views_read_tests
         $whole_count = count($whole_share);
         $t->assert($test_name, $whole_count, 1);
         // negative: without "Add child" the case has no third child
-        $plain = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE);
+        $plain = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE);
         $plain_body = ($plain[self::CASE_FETCHED] ?? [])[0][json_fields::BODY] ?? [];
         $test_name = 'a new case name without "Add child" posts a message';
         // the time of the browser case is charged to this assert
@@ -1913,7 +2120,7 @@ class system_views_read_tests
         // a child is one of a case by its numbers, so a new case after the remove of the second child has none of it
         $is_case_share = fn(array $val, string $child) => ($this->is_share_of($val, $child)
             and in_array(self::TEST_CASE_TRIPLE, $val[json_fields::WORDS] ?? []));
-        $removed = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE);
+        $removed = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE);
         $removed_values = (($removed[self::CASE_FETCHED] ?? [])[0][json_fields::BODY] ?? [])[json_fields::VALUES] ?? [];
         $test_name = 'a new case name after the remove of the second child has no weight of it';
         $second_shares = array_filter($removed_values, fn(array $val) => $is_case_share($val, triple_names::PORTFOLIO_SECOND_CHILD));
@@ -1944,7 +2151,7 @@ class system_views_read_tests
             fn(array $val) => !$this->is_share_of($val, triple_names::PORTFOLIO_SECOND_CHILD)));
         $part = $brw->page_copy($t->with_page_seed($page_html, $part_seed),
             test_files::PORTFOLIO_SPLIT_CALCULATOR_CASES, test_files::USE_CASE_CASES);
-        $part_html = $this->pv_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE];
+        $part_html = $this->page_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE];
         unlink($part);
         $test_name = 'the seed of the test has no target share of the second child';
         $t->assert($test_name, count($part_seed[json_fields::VALUES]), count($values) - 1);
@@ -1955,7 +2162,7 @@ class system_views_read_tests
         $t->assert_true($test_name, isset($part_items[self::FIELD_FIRST_CHILD]));
         // negative: with its target share the second child is a child of the page
         $test_name = '... but with its number it is one';
-        $full_items = new html_page_diff()->page_items($this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $full_items = new html_page_diff()->page_items($this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
         $t->assert_true($test_name, isset($full_items[self::FIELD_SECOND_CHILD]));
     }
 
@@ -1979,8 +2186,8 @@ class system_views_read_tests
             fn(array $res) => !in_array(triple_names::PORTFOLIO_SECOND_CHILD, $res[json_fields::WORDS] ?? [])));
         $part = $brw->page_copy($t->with_page_seed($page_html, $part_seed),
             test_files::PORTFOLIO_SPLIT_CALCULATOR_CASES, test_files::USE_CASE_CASES);
-        $full_items = $hpd->page_items($this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
-        $part_items = $hpd->page_items($this->pv_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $full_items = $hpd->page_items($this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $part_items = $hpd->page_items($this->page_case($brw, $part, self::CASE_UNCHANGED)[self::CASE_PAGE]);
         unlink($part);
         $test_name = 'the seed of the test has fewer results than the page';
         $t->assert($test_name, count($part_seed[json_fields::RESULTS]) < count($seed[json_fields::RESULTS] ?? []), true);
@@ -2000,18 +2207,18 @@ class system_views_read_tests
     {
         $hpd = new html_page_diff();
         $test_name = 'the price of a holding is a number field of its table';
-        $price_case = $this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE);
+        $price_case = $this->page_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE);
         $price_missing = $price_case[self::CASE_MISSING] ?? [];
         $t->assert($test_name, $price_missing, []);
         $test_name = '... whose change calculates the walk again';
-        $unchanged_items = $hpd->page_items($this->pv_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
+        $unchanged_items = $hpd->page_items($this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE]);
         $price_items = $hpd->page_items($price_case[self::CASE_PAGE]);
         // more than the row of the holding itself
         $changed_count = count($this->differing_items($unchanged_items, $price_items));
         $t->assert_greater($test_name, 1, $changed_count);
         // negative: the stored price typed again changes nothing
         $test_name = '... but the stored price changes nothing';
-        $same_items = $hpd->page_items($this->pv_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE_SAME)[self::CASE_PAGE]);
+        $same_items = $hpd->page_items($this->page_case($brw, $page, test_files::PORTFOLIO_CASE_HOLDING_PRICE_SAME)[self::CASE_PAGE]);
         $t->assert($test_name, $this->differing_items($unchanged_items, $same_items), []);
     }
 
@@ -2032,7 +2239,7 @@ class system_views_read_tests
         $new_text = $mtr->txt(msg_id::CALCULATOR_IMPORT_NEW);
         $missing_text = $mtr->txt(msg_id::CALCULATOR_IMPORT_MISSING);
         foreach ([test_files::PORTFOLIO_CASE_IMPORT_BANK_CSV, test_files::PORTFOLIO_CASE_IMPORT_BANK_JSON] as $case) {
-            $res = $this->pv_case($brw, $page, $case);
+            $res = $this->page_case($brw, $page, $case);
             $html = (string)($res[self::CASE_PAGE] ?? '');
             $test_name = '"Import" of the case ' . $case . ' is a button of the inputs';
             $t->assert($test_name, $res[self::CASE_MISSING] ?? null, [], $t::TIMEOUT_LIMIT_LONG);

@@ -151,6 +151,9 @@
       "name": "more"
     },
     {
+      "name": "sources"
+    },
+    {
       "name": "argument"
     },
     {
@@ -534,6 +537,14 @@
       "verb": "has a",
       "to": "more",
       "code_id": "system_calculator_more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources",
+      "code_id": "system_calculator_sources"
     },
     {
       "name": "calculator argument",

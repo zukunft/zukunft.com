@@ -430,6 +430,10 @@ class test_base
     // the chars shown of the diff, the actual and the expected part of a failed test, so that a long json does not
     // flood the console; only the display is cut, the test always compares the complete result
     const int ERROR_PART_MAX_CHARS = 2000;
+    // the result of the compare of a binary file e.g. a pdf if all bytes are the same, and the chars shown of both
+    // files from the first differing byte, because a char diff of a large binary file can take hours
+    const string BINARY_SAME = 'the same bytes';
+    const int BINARY_DIFF_CONTEXT = 60;
     const string FILE_EXT = '.sql';
     const string FILE_MYSQL = '_mysql';
 
@@ -2311,8 +2315,43 @@ class test_base
         } elseif ($file_type == test_files::JSON) {
             $actual = $lib->trim_json($actual);
             $expected = $lib->trim_json($expected);
+        } elseif ($file_type == test_files::PDF) {
+            $actual = $this->binary_compare_text($actual, $expected);
+            $expected = self::BINARY_SAME;
         }
         return $this->assert($test_name, $actual, $expected, $exe_max_time);
+    }
+
+    /**
+     * compare a binary file e.g. a pdf as a whole, because the char diff of the assert searches the rest of the actual
+     * file for each char that only the expected file has, which takes hours for a large change of a large file;
+     * the details of a changed pdf are shown by git diff, which shows a pdf as text
+     *
+     * @param string $actual the actual bytes e.g. the created pdf
+     * @param string $expected the expected bytes read from the test resource file
+     * @return string BINARY_SAME if all bytes are the same, otherwise the sizes and both parts from the first differing byte
+     */
+    private function binary_compare_text(string $actual, string $expected): string
+    {
+        if ($actual === $expected) {
+            return self::BINARY_SAME;
+        }
+        // the xor of the shorter length is zero up to the first differing byte
+        $pos = strspn($actual ^ $expected, "\0");
+        $actual_part = $this->binary_printable(substr($actual, $pos, self::BINARY_DIFF_CONTEXT));
+        $expected_part = $this->binary_printable(substr($expected, $pos, self::BINARY_DIFF_CONTEXT));
+        return strlen($actual) . ' bytes instead of ' . strlen($expected)
+            . ', first difference at byte ' . $pos
+            . ': "' . $actual_part . '" instead of "' . $expected_part . '"';
+    }
+
+    /**
+     * @param string $bytes a part of a binary file
+     * @return string the part with each char that is not printable ascii shown as a question mark
+     */
+    private function binary_printable(string $bytes): string
+    {
+        return preg_replace('/[^\x20-\x7E]/', '?', $bytes);
     }
 
     /**
@@ -7020,6 +7059,43 @@ class test_base
         curl_close($curl);
         $sys->times->switch();
         return $page;
+    }
+
+    /**
+     * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
+     * another page or program that has no session of this pod, to test the session check of a change
+     *
+     * @param string $url the complete url of the entry point with the id e.g. api/word/0
+     * @param string $token the anti csrf token sent in its header, empty to send none
+     * @param bool $with_session false to send the request without the session cookie
+     * @return array the http status code as text e.g. "401", which an assert compares, and the answer
+     */
+    function delete_with_session(string $url, string $token, bool $with_session = true): array
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $headers = [];
+        if ($token != '') {
+            $headers[] = api::CSRF_TOKEN_HEADER . ': ' . $token;
+        }
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        if ($with_session) {
+            curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
+        }
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, rest_ctrl::DELETE);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        $answer = curl_exec($curl);
+        if ($answer === false) {
+            $this->dsp_warning('deleting by ' . $url . ' failed due to ' . curl_error($curl));
+            $answer = '';
+        }
+        $status = (string)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        curl_close($curl);
+        $sys->times->switch();
+        return [$status, $answer];
     }
 
     /**
