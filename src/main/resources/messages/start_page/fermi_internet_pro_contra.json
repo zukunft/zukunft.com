@@ -289,7 +289,10 @@
       "name": "platform"
     },
     {
-      "name": "third-party"
+      "name": "party"
+    },
+    {
+      "name": "third"
     },
     {
       "name": "network"
@@ -712,6 +715,12 @@
       "from": "media",
       "verb": "kind of",
       "to": "social"
+    },
+    {
+      "name": "third-party",
+      "from": "party",
+      "verb": "kind of",
+      "to": "third"
     },
     {
       "name": "third-party platform",

@@ -1740,26 +1740,8 @@
       "name": "133"
     },
     {
-      "name": "watt hour",
-      "description": "A watt hour is a unit of energy equal to the energy of one watt of power for one hour, which is 3600 joules.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
       "name": "Wh",
       "description": "Is a symbol for watt hour",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "kilowatt hour",
-      "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "megawatt hour",
-      "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
@@ -1770,32 +1752,14 @@
       "protection": "admin_protection"
     },
     {
-      "name": "gigawatt hour",
-      "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
       "name": "GWh",
       "description": "Is a symbol for gigawatt hour",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "terawatt hour",
-      "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
       "name": "TWh",
       "description": "Is a symbol for terawatt hour",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "petawatt hour",
-      "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
@@ -1922,6 +1886,12 @@
     {
       "name": "TW",
       "description": "Is a symbol for terawatt",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "petawatt",
+      "description": "A petawatt is a unit of power equal to 1000 terawatts, the power part of the petawatt hour.",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
@@ -3019,6 +2989,60 @@
       "verb": "per",
       "to": "100 km",
       "type": "measure_divisor",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "watt hour",
+      "description": "A watt hour is a unit of energy equal to the energy of one watt of power for one hour, which is 3600 joules.",
+      "from": "watt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "kilowatt hour",
+      "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
+      "from": "kilowatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "megawatt hour",
+      "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
+      "from": "megawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "gigawatt hour",
+      "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
+      "from": "gigawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "terawatt hour",
+      "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
+      "from": "terawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "petawatt hour",
+      "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
+      "from": "petawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
       "protection": "admin_protection"
     },
     {"name": "Wh (unit symbol)", "from": "Wh", "verb": "is symbol for", "to": "watt hour"},

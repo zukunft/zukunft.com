@@ -123,8 +123,10 @@
       "name": "media"
     },
     {
-      "name": "fact-checking",
-      "description": "independent checks of public claims, published next to the claim"
+      "name": "checking"
+    },
+    {
+      "name": "fact"
     },
     {
       "name": "broadcasting"
@@ -275,7 +277,10 @@
       "name": "policymaking"
     },
     {
-      "name": "evidence-based"
+      "name": "based"
+    },
+    {
+      "name": "evidence"
     },
     {
       "name": "data"
@@ -290,7 +295,7 @@
       "name": "institutions"
     },
     {
-      "name": "trust-building"
+      "name": "trust"
     },
     {
       "name": "polarization"
@@ -549,6 +554,13 @@
       "verb": "is a",
       "to": "populism solution",
       "description": "'media literacy' is one of the compared populism solutions."
+    },
+    {
+      "name": "fact-checking",
+      "from": "checking",
+      "verb": "of",
+      "to": "fact",
+      "description": "independent checks of public claims, published next to the claim"
     },
     {
       "name": "fact-checking (populism solution)",
@@ -913,6 +925,12 @@
       "description": "'integration policies' is one of the compared populism solutions."
     },
     {
+      "name": "evidence-based",
+      "from": "based",
+      "verb": "on",
+      "to": "evidence"
+    },
+    {
       "name": "evidence-based policymaking",
       "from": "policymaking",
       "verb": "kind of",
@@ -945,6 +963,12 @@
       "verb": "is a",
       "to": "populism solution",
       "description": "'transparent government data' is one of the compared populism solutions."
+    },
+    {
+      "name": "trust-building",
+      "from": "building",
+      "verb": "of",
+      "to": "trust"
     },
     {
       "name": "trust-building institutions",

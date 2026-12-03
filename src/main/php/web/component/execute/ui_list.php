@@ -7911,7 +7911,7 @@ class ui_list extends ui_base
         if ($dto->start_lst_children == null) {
             $this->add_start_page_cache($dto, $phr, $msg);
             if ($dto->online) {
-                $dto->start_lst_children = $this->start_page_children($dto, $msg);
+                $dto->start_lst_children = $this->start_page_children($dto, $phr, $msg);
             }
         }
         return $phr;
@@ -8028,19 +8028,36 @@ class ui_list extends ui_base
     /**
      * the children of the list triples of the start view, e.g. every reason that "populism
      * reason" links, which names more phrases than the numbers of its row carry, so that the
-     * ", ..." behind a cell counts all of them; they are kept out of the request cache, because
-     * the cache also fills e.g. the phrase selectors of later pages
+     * ", ..." behind a cell counts all of them, and with the same call the triples that link to a
+     * problem, e.g. "global climate change cost 2026 refines global warming", which name the
+     * calculators of the row; a second call adds the links of these calculators, e.g. that the
+     * same calculator refines "potential loss", so that each number opens the calculator that
+     * explains it (phrase_list::calculator_url); they are kept out of the request cache,
+     * because the cache also fills e.g. the phrase selectors of later pages
      *
      * @param data_object $dto the request cache with the links of the numbers of the table
+     * @param phrase $phr the page phrase of the start view, whose children are the problems of the rows
      * @param user_message $msg to report a problem of an api message to the user
-     * @return phrase_list the children of the list triples, empty offline
+     * @return phrase_list the children of the list triples and of the problems with the links of the calculators, empty offline
      */
-    private function start_page_children(data_object $dto, user_message $msg): phrase_list
+    private function start_page_children(data_object $dto, phrase $phr, user_message $msg): phrase_list
     {
         $result = new phrase_list();
         $lst_phr_lst = $dto->phr_lst->column_list_phrases($dto->phr_lst->column_names());
+        foreach ($dto->phr_lst->child_phrases($phr)->lst() as $row_phr) {
+            if (!$lst_phr_lst->has_id($row_phr->id())) {
+                $lst_phr_lst->add_phrase($row_phr);
+            }
+        }
         if ($dto->online and !$lst_phr_lst->is_empty()) {
             $result->load_related_by_ids($lst_phr_lst, foaf_direction::DOWN, $msg);
+        }
+        // all phrases that a calculator refines are needed to select it for a number, so the links
+        // are loaded for every calculator at once; the merge skips the triples loaded already
+        $calc_lst = $result->calculators();
+        $calc_lnk_lst = new phrase_list();
+        if (!$calc_lst->is_empty() and $calc_lnk_lst->load_related_by_ids($calc_lst, foaf_direction::UP, $msg)) {
+            $result->merge($calc_lnk_lst, $msg);
         }
         return $result;
     }

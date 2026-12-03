@@ -1,36 +1,36 @@
 [
     {
-        "id": 474,
+        "id": 469,
         "name": "2013",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 475,
+        "id": 470,
         "name": "2014",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 476,
+        "id": 471,
         "name": "2015",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 477,
+        "id": 472,
         "name": "2016",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 478,
+        "id": 473,
         "name": "2017",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 479,
+        "id": 474,
         "name": "2018",
         "type_id": 11,
         "class": "word"
@@ -49,25 +49,25 @@
         "class": "word"
     },
     {
-        "id": 696,
+        "id": 691,
         "name": "ABB",
         "description": "ABB (ASEA Brown Boveri) is a Swedish-Swiss multinational corporation headquartered in Zürich",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 271,
+        "id": 266,
         "name": "Bern",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 174,
+        "id": 180,
         "name": "Bern (city)",
         "class": "triple"
     },
     {
-        "id": 230,
+        "id": 225,
         "protection": 3,
         "name": "billion",
         "description": "to specify numbers in billions - 10⁹",
@@ -75,38 +75,38 @@
         "class": "word"
     },
     {
-        "id": 272,
+        "id": 267,
         "name": "canton",
         "description": "a member state of the Swiss federation",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 699,
+        "id": 694,
         "name": "cash",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 708,
+        "id": 714,
         "name": "cash flow",
         "class": "triple"
     },
     {
-        "id": 711,
+        "id": 717,
         "name": "cash flow statement",
         "description": "financial statement that shows how changes in balance sheet accounts and income affect cash and cash equivalents, and breaks the analysis down to operating, investing and financing activities. see Wikipedia: Cash flow statement (Q460184)",
         "class": "triple"
     },
     {
-        "id": 555,
+        "id": 550,
         "name": "CHF",
         "description": "ISO 4217 alphabetic code for the Swiss franc (Confoederatio Helvetica Franc), also widely used as the currency's typographic symbol.",
         "type_id": 2,
         "class": "word"
     },
     {
-        "id": 542,
+        "id": 548,
         "name": "CHF is symbol for Swiss franc",
         "class": "triple"
     },
@@ -119,21 +119,21 @@
         "class": "word"
     },
     {
-        "id": 274,
+        "id": 269,
         "name": "city",
         "description": "a large permanent human settlement",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 324,
+        "id": 319,
         "name": "climate",
         "description": "long-term statistical characterization of atmospheric conditions in a region, typically averaged over periods of 30 years or more",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 275,
+        "id": 270,
         "protection": 3,
         "name": "company",
         "description": "legal entity made up of an association of people for the purpose of carrying on a commercial or industrial enterprise",
@@ -165,14 +165,14 @@
         "class": "word"
     },
     {
-        "id": 351,
+        "id": 346,
         "name": "education",
         "description": "process of teaching and learning",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 211,
+        "id": 217,
         "name": "education can be global problem",
         "class": "triple"
     },
@@ -184,7 +184,7 @@
         "class": "triple"
     },
     {
-        "id": 277,
+        "id": 272,
         "name": "fact",
         "type_id": 1,
         "class": "word"
@@ -198,113 +198,113 @@
         "class": "word"
     },
     {
-        "id": 278,
+        "id": 273,
         "name": "Geneva",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 175,
+        "id": 181,
         "name": "Geneva (city)",
         "class": "triple"
     },
     {
-        "id": 280,
+        "id": 275,
         "name": "global",
         "description": "relating to the whole world - here more a something that effects all people on earth (wikipedia does not really match)",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 170,
+        "id": 176,
         "name": "global problem",
         "description": "here more a personal issue (wikipedia does not really match)",
         "class": "triple"
     },
     {
-        "id": 198,
+        "id": 204,
         "name": "global warming",
         "description": "the long-term rise in Earth's average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.",
         "class": "triple"
     },
     {
-        "id": 267,
+        "id": 273,
         "name": "global warming (global problem)",
         "class": "triple"
     },
     {
-        "id": 199,
+        "id": 205,
         "name": "global warming potential",
         "description": "see Wikipedia: Global warming potential",
         "class": "triple"
     },
     {
-        "id": 279,
+        "id": 274,
         "name": "government",
         "description": "the system or group of people governing an organized community, generally a state.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 281,
+        "id": 276,
         "name": "group",
         "description": "the social source of external information, i.e. the four peer actors",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 282,
+        "id": 277,
         "name": "hand",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 363,
+        "id": 358,
         "name": "happy",
         "description": "feeling or showing pleasure or contentment",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 264,
+        "id": 270,
         "name": "happy time points",
         "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\".",
         "class": "triple"
     },
     {
-        "id": 347,
+        "id": 342,
         "name": "health",
         "description": "a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 208,
+        "id": 214,
         "name": "health can be a global problem",
         "description": "poor health of many people is one of the problems ranked on the start page",
         "class": "triple"
     },
     {
-        "id": 368,
+        "id": 363,
         "name": "htp",
         "description": "the symbol used in formulas for happy time points",
         "type_id": 2,
         "class": "word"
     },
     {
-        "id": 399,
+        "id": 394,
         "name": "income",
         "description": "Income is the consumption and saving opportunity gained by an entity within a specified time frame, which is generally expressed in monetary terms.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 709,
+        "id": 715,
         "name": "income taxes",
         "class": "triple"
     },
     {
-        "id": 283,
+        "id": 278,
         "name": "inhabitants",
         "type_id": 1,
         "class": "word"
@@ -318,7 +318,7 @@
         "class": "word"
     },
     {
-        "id": 285,
+        "id": 280,
         "name": "man",
         "type_id": 1,
         "class": "word"
@@ -340,7 +340,7 @@
         "class": "word"
     },
     {
-        "id": 229,
+        "id": 224,
         "protection": 3,
         "name": "million",
         "description": "to specify numbers in millions",
@@ -371,19 +371,19 @@
         "class": "word"
     },
     {
-        "id": 286,
+        "id": 281,
         "name": "part",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 702,
+        "id": 697,
         "name": "parts",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 231,
+        "id": 226,
         "protection": 3,
         "name": "percent",
         "description": "A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.",
@@ -391,7 +391,7 @@
         "class": "word"
     },
     {
-        "id": 287,
+        "id": 282,
         "name": "person",
         "description": "an individual human being",
         "type_id": 2,
@@ -413,58 +413,58 @@
         "class": "triple"
     },
     {
-        "id": 288,
+        "id": 283,
         "name": "place",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 365,
+        "id": 360,
         "name": "points",
         "description": "a counted unit on a rating scale",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 331,
+        "id": 326,
         "name": "populism",
         "description": "a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 207,
+        "id": 213,
         "name": "populism (global problem)",
         "class": "triple"
     },
     {
-        "id": 320,
+        "id": 315,
         "name": "potential",
         "description": "the size an effect can reach if nothing counteracts it",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 349,
+        "id": 344,
         "name": "poverty",
         "description": "the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 210,
+        "id": 216,
         "name": "poverty (global problem)",
         "class": "triple"
     },
     {
-        "id": 291,
+        "id": 286,
         "name": "problem",
         "description": "A problem is if someone is getting unhappy. This can be measured with \"happy time points\".",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 698,
+        "id": 693,
         "name": "sales",
         "type_id": 1,
         "class": "word"
@@ -477,74 +477,74 @@
         "class": "word"
     },
     {
-        "id": 312,
+        "id": 307,
         "name": "solution",
         "description": "a homogeneous mixture of a solute dissolved in a solvent",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 700,
+        "id": 695,
         "name": "statement",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 292,
+        "id": 287,
         "name": "Switzerland",
         "description": "a landlocked country at the confluence of Western, Central and Southern Europe.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 402,
+        "id": 397,
         "name": "tax",
         "description": "compulsory financial charge to public authority",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 202,
+        "id": 208,
         "name": "time points",
         "description": "a value multiplied by the time e.g. used for the UN Disability-adjusted life year (DALYs)",
         "class": "triple"
     },
     {
-        "id": 482,
+        "id": 477,
         "name": "total",
         "description": "the whole amount or count, e.g. the total number of possible outcomes",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 369,
+        "id": 364,
         "name": "trillion",
         "description": "the scaling factor of 10^12",
         "type_id": 6,
         "class": "word"
     },
     {
-        "id": 541,
+        "id": 536,
         "name": "USD",
         "description": "ISO 4217 alphabetic code for the United States dollar.",
         "type_id": 2,
         "class": "word"
     },
     {
-        "id": 697,
+        "id": 692,
         "name": "Vestas",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 327,
+        "id": 322,
         "name": "warmer",
         "description": "having a higher temperature than before",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 294,
+        "id": 289,
         "name": "way",
         "type_id": 1,
         "class": "word"
@@ -558,49 +558,49 @@
         "class": "word"
     },
     {
-        "id": 295,
+        "id": 290,
         "name": "woman",
         "description": "an adult female human",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 296,
+        "id": 291,
         "name": "work",
         "description": "In physics, work is the energy transferred to or from an object via the application of force along a displacement.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 297,
+        "id": 292,
         "name": "world",
         "description": "all countries of the earth taken together",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 299,
+        "id": 294,
         "name": "Zurich",
         "description": "place name used for both the city and the canton of Zurich; The prefered use for values is City of Zurich or Canton of Zurich.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 173,
+        "id": 179,
         "protection": 3,
         "name": "Zurich (canton)",
         "description": "The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.",
         "class": "triple"
     },
     {
-        "id": 172,
+        "id": 178,
         "protection": 3,
         "name": "Zurich (city)",
         "description": "Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.",
         "class": "triple"
     },
     {
-        "id": 373,
+        "id": 379,
         "name": "Zurich Insurance",
         "description": "Zurich Insurance Group, a global multi-line insurer headquartered in Zurich",
         "class": "triple"

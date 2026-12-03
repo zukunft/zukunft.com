@@ -2546,6 +2546,7 @@
             j,order of section set and get has difference at set_description should be before set_from_api
 \-- convert_csv
     \-- convert - section for function convert not yet defined that it should be convert in /import/convert_csv.php
+    \-- is_template - section for function is_template is expected to be info in /import/convert_csv.php
 \-- convert_wikipedia_table
     \-- convert - section for function convert missing in /import/convert_wikipedia_table.php
     \-- convert_wiki_json - section for function convert_wiki_json missing in /import/convert_wikipedia_table.php
@@ -6449,6 +6450,9 @@
         \-- type_list - @param array $code_id_list with the code ids that should be converted
     \-- component_id_list
         \-- type_list - @param array $code_id_list with the code ids that should be converted
+\-- the definition
+    \-- is_template
+        \-- convert_csv - @param array $val a value of the definition
 \-- use to apply the time of the parent process for continuous timestamp reporting
     \-- set_start_time
         \-- import - stop the note timer, so that a finished import never shows its skipped step note
@@ -8264,11 +8268,14 @@
     \-- similar - section for function similar not yet defined that it should be related in /phrase/phrase.php
     \-- name_tip - section for function name_tip not yet defined that it should be base in /phrase/phrase.php
     \-- name_link - section for function name_link not yet defined that it should be base in /phrase/phrase.php
+    \-- name_link_to - section for function name_link_to not yet defined that it should be base in /phrase/phrase.php
     \-- name_link_plural - section for function name_link_plural not yet defined that it should be base in /phrase/phras
             e.php
     \-- name_link_with_tip - section for function name_link_with_tip not yet defined that it should be base in /phrase/p
             hrase.php
     \-- own_view_id - section for function own_view_id not yet defined that it should be base in /phrase/phrase.php
+    \-- is_calculator_refinement - section for function is_calculator_refinement is expected to be info in /phrase/phras
+            e.php
     \-- view_id - section for function view_id not yet defined that it should be base in /phrase/phrase.php
     \-- edit_view_id - section for function edit_view_id not yet defined that it should be base in /phrase/phrase.php
     \-- dsp_tbl_cell - section for function dsp_tbl_cell not yet defined that it should be base in /phrase/phrase.php
@@ -8318,6 +8325,12 @@
             se_list.php
     \-- child_phrases - section for function child_phrases not yet defined that it should be related in /phrase/phrase_l
             ist.php
+    \-- calculators - section for function calculators not yet defined that it should be related in /phrase/phrase_list.
+            php
+    \-- calculator_refines - section for function calculator_refines not yet defined that it should be related in /phras
+            e/phrase_list.php
+    \-- calculator_url - section for function calculator_url not yet defined that it should be related in /phrase/phrase
+            _list.php
     \-- child_links - section for function child_links not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- row_names - section for function row_names not yet defined that it should be related in /phrase/phrase_list.php
@@ -8534,7 +8547,6 @@
     \-- figure - section for function figure not yet defined that it should be cast in /result/result.php
     \-- api_array - section for function api_array not yet defined that it should be interface in /result/result.php
     \-- btn_add - section for function btn_add not yet defined that it should be buttons in /result/result.php
-    \-- explain - section for function explain not yet defined that it should be review in /result/result.php
     \-- order error - order of section display has difference at name should be before display
 \-- result_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /result/result_list.php
@@ -9127,7 +9139,6 @@
     \-- phrase_groups - section for function phrase_groups not yet defined that it should be info in /value/value_list.p
             hp
     \-- dsp_table - section for function dsp_table not yet defined that it should be to review in /value/value_list.php
-    \-- html - section for function html not yet defined that it should be to review in /value/value_list.php
     \-- order error - order of section modify has difference at filter should be before add_results,
             order of section display has difference at table should be before list_most_relevant
 \-- verb
@@ -9287,7 +9298,6 @@
     \-- names_linked - section for function names_linked not yet defined that it should be display in /word/triple_list.
             php
     \-- tbl - section for function tbl not yet defined that it should be display in /word/triple_list.php
-    \-- graph - section for function graph not yet defined that it should be display in /word/triple_list.php
     \-- time_lst - section for function time_lst not yet defined that it should be select in /word/triple_list.php
     \-- measure_lst - section for function measure_lst not yet defined that it should be select in /word/triple_list.php
     \-- scaling_lst - section for function scaling_lst not yet defined that it should be select in /word/triple_list.php
@@ -9773,7 +9783,8 @@
     \-- name_link_grouped_by_verb
         \-- phrase_list - html for the parent triples pointing to $phr (excluding the given verbs) grouped by verb:
     \-- name_link_list
-        \-- phrase_list - html for the parent triples pointing to $phr (excluding the given verbs) grouped by verb:
+        \-- phrase_list - @param phrase_list|null $phr_lst_header the phrases already shown e.g. in the table header,
+                 which are left out
     \-- plural
         \-- phrase_list - the plural of each phrase is its own user data, so the list asks every phrase instead of
     \-- headline
@@ -9826,8 +9837,6 @@
         \-- triple_list - @param array $url_arr the url vars of the calling page for the back link
     \-- tbl
         \-- triple_list - show all triples of the list as table row (ex display)
-    \-- graph
-        \-- triple_list - TODO Prio 2 move the relevant parts to other functions
 \-- set and get
     \-- 1
         \-- phrase_list - set the vars of this phrase list frontend object based on the url array
@@ -11323,6 +11332,12 @@
         \-- phrase_list - a copy of this list that answers child_names and parent_names from an index of the
     \-- child_phrases
         \-- phrase_list - the phrases that this list links to the given phrase by a triple
+    \-- calculators
+        \-- phrase_list - the phrases with the calculator view that refine a phrase by a triple of this list, e.g.
+    \-- calculator_refines
+        \-- phrase_list - the phrases that each calculator of this list refines, e.g. "global climate change cost 2026"
+    \-- calculator_url
+        \-- phrase_list - the calculator that explains a number with the phrases of this list best: of the calculators
     \-- child_links
         \-- phrase_list - the triples of this list that link a phrase to the given phrase, because a number of a row
     \-- row_names

@@ -322,7 +322,7 @@ zukunft.com:
               view name: "Calculator"
               phrase name: "ABB share decision"
               name: "Company sheet"
-              tooltip: "compare two or more key figure sheets related to a company"
+              tooltip: "decide whether to buy, hold or sell a share: five valuation methods on the key figures of the company give a weighted target price, which is compared with the share price including a margin of safety. Every input can be changed, and the ABB share is the worked example"
             panels:
               url: ""
               view name: ""

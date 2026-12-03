@@ -465,7 +465,7 @@
       "name": "venture"
     },
     {
-      "name": "low-voltage"
+      "name": "voltage"
     },
     {
       "name": "business"
@@ -683,16 +683,7 @@
       "name": "only"
     },
     {
-      "name": "analyst consensus target",
-      "description": "the consensus target price of the analysts as a number of the page, so that the row of the analyst consensus shows it next to the targets of the methods"
-    },
-    {
-      "name": "forward P/E vs fair",
-      "description": "how far the price-earnings ratio on the 2027 estimate is above the fair P/E, in multiples of the earnings"
-    },
-    {
-      "name": "EV/EBITA vs fair",
-      "description": "how far the EV/EBITA 2026 is above the fair EV/EBITA, in multiples of the EBITA"
+      "name": "difference"
     }
   ],
   "triples": [
@@ -1065,6 +1056,27 @@
       "description": "the average of the published analyst target prices"
     },
     {
+      "name": "analyst consensus target",
+      "from": "target",
+      "verb": "of",
+      "to": "analyst consensus",
+      "description": "the consensus target price of the analysts as a number of the page, so that the row of the analyst consensus shows it next to the targets of the methods"
+    },
+    {
+      "name": "forward P/E vs fair",
+      "from": "difference",
+      "verb": "of",
+      "to": "forward P/E",
+      "description": "how far the price-earnings ratio on the 2027 estimate is above the fair P/E, in multiples of the earnings"
+    },
+    {
+      "name": "EV/EBITA vs fair",
+      "from": "difference",
+      "verb": "of",
+      "to": "EV/EBITA",
+      "description": "how far the EV/EBITA 2026 is above the fair EV/EBITA, in multiples of the EBITA"
+    },
+    {
       "name": "weighted target price",
       "from": "target price",
       "verb": "kind of",
@@ -1253,6 +1265,12 @@
       "from": "venture",
       "verb": "kind of",
       "to": "joint"
+    },
+    {
+      "name": "low-voltage",
+      "from": "voltage",
+      "verb": "kind of",
+      "to": "low"
     },
     {
       "name": "low-voltage business",
@@ -6347,7 +6365,8 @@
         "ABB share decision",
         "weight",
         "weighted target price",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "1",
       "description": "the weights are normalised, so the weighted target price has the weight of all methods together"

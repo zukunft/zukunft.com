@@ -1,0 +1,1063 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "one-click hide gain for populism 2026",
+      "description": "the page phrase of the gain calculator of one-click hide for populism, which finds the lists and the texts of the page through one-click hide gain for populism"
+    }
+  ],
+  "description": "The gain calculator of the populism row of the start page: the potential gain of one-click hide is the potential loss of populism times the loss reduction, and the loss reduction is the reach of the button (the part of populism that spreads online) times the effect of hiding where it reaches times the usage of the button. With every driver at 100 % the page shows the 4 trillion EUR per year of the start page table; the drivers of the literature give about 0.24 trillion EUR per year.",
+  "words": [
+    {
+      "name": "populism"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "solution"
+    },
+    {
+      "name": "hide"
+    },
+    {
+      "name": "one-click"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "preset"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "reach"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "usage"
+    },
+    {
+      "name": "scenario"
+    },
+    {
+      "name": "high"
+    },
+    {
+      "name": "low"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator preset",
+      "description": "PROPOSED NEW ELEMENT: list: each item is a button with the label and the hint of the item that sets the inputs to the values of the item phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "preset"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "one-click hide",
+      "from": "hide",
+      "verb": "with",
+      "to": "one-click",
+      "description": "a button that lets a reader hide a post or an account with one click, so that emotional content spreads less far (see fermi_internet_pro_contra.json)"
+    },
+    {
+      "name": "populism solution",
+      "from": "solution",
+      "verb": "of",
+      "to": "populism",
+      "description": "a measure that reduces the GDP decline of populism, ranked here by its share of the avoided loss"
+    },
+    {
+      "name": "one-click hide (populism solution)",
+      "from": "one-click hide",
+      "verb": "is a",
+      "to": "populism solution",
+      "description": "'one-click hide' is one of the compared populism solutions."
+    },
+    {
+      "name": "one-click hide gain for populism",
+      "description": "the potential gain of one-click hide as the solution of the populism row of the start page; the base phrase of the gain calculator with its lists and texts",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "one-click hide (populism solution)"
+    },
+    {
+      "name": "one-click hide gain for populism 2026",
+      "description": "the page phrase of the gain calculator of one-click hide for populism, which finds the lists and the texts of the page through one-click hide gain for populism",
+      "from": "one-click hide gain for populism",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "populism gain calculator",
+      "description": "the gain calculator makes the populism row of the start page more precise by the drivers of the loss reduction of one-click hide",
+      "from": "one-click hide gain for populism 2026",
+      "verb": "refines",
+      "to": "populism"
+    },
+    {
+      "name": "populism gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the populism row of the start page and not its potential loss",
+      "from": "one-click hide gain for populism 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "one-click hide reach",
+      "description": "the share of the loss of a problem that comes with the spread of content over the internet, so that a hide button on the platforms can reach it at all",
+      "from": "reach",
+      "verb": "of",
+      "to": "one-click hide"
+    },
+    {
+      "name": "one-click hide effect",
+      "description": "the share of the reached loss that hiding the emotional posts with one click removes where the button is used",
+      "from": "effect",
+      "verb": "of",
+      "to": "one-click hide"
+    },
+    {
+      "name": "one-click hide usage",
+      "description": "the share of the social media use on platforms that offer one-click hide and whose readers use it",
+      "from": "usage",
+      "verb": "of",
+      "to": "one-click hide"
+    },
+    {
+      "name": "one-click hide loss reduction",
+      "description": "the share of the potential loss of populism that one-click hide avoids: the reach times the effect times the usage",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "one-click hide"
+    },
+    {
+      "name": "one-click hide gain for populism scenario",
+      "description": "a set of the drivers of the loss reduction of one-click hide that a preset of the gain calculator applies at once",
+      "from": "scenario",
+      "verb": "of",
+      "to": "one-click hide gain for populism"
+    },
+    {
+      "name": "one-click hide gain for populism high scenario",
+      "description": "the assumption of the start page table: one-click hide avoids the whole loss of populism",
+      "from": "one-click hide gain for populism scenario",
+      "verb": "kind of",
+      "to": "high"
+    },
+    {
+      "name": "one-click hide gain for populism low scenario",
+      "description": "the drivers as the literature suggests them: the online part of the populist vote, the effect of less social media on the polarization and the usage of the solutions comparison",
+      "from": "one-click hide gain for populism scenario",
+      "verb": "kind of",
+      "to": "low"
+    },
+    {
+      "name": "field one-click hide reach",
+      "from": "one-click hide reach",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field one-click hide effect",
+      "from": "one-click hide effect",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field one-click hide usage",
+      "from": "one-click hide usage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "one-click hide gain for populism label",
+      "description": "Gain of one-click hide for populism",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism hint",
+      "description": "How much of the yearly loss of populism does a button avoid that hides an emotional post or account with one click? The gain is the potential loss of populism times the loss reduction, and the loss reduction is the reach of the button times the effect of hiding where it reaches times the usage of the button. The start page table assumes that the button avoids the whole loss; the literature suggests much less. Set the three drivers with the sliders or apply a preset.",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism inputs",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "one-click hide gain for populism inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "one-click hide gain for populism inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism input reach",
+      "from": "one-click hide gain for populism inputs",
+      "verb": "has a",
+      "to": "one-click hide reach"
+    },
+    {
+      "name": "one-click hide gain for populism input reach label",
+      "description": "Reach: part of populism that spreads online",
+      "from": "one-click hide gain for populism input reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism input reach hint",
+      "description": "Share of the loss of populism that comes with the spread of content over the internet, so that a hide button can reach it at all; 100 % is the assumption of the start page table. In 30 European countries the step from no to full mobile internet coverage adds 6.9 percentage points to the right-wing and 5.9 to the left-wing populist vote at mean vote shares of 14.8 % and 6.0 %, so up to 12.8 of 20.8 points or about 62 % {source:Guriev, Melnikov & Zhuravskaya 3G internet}",
+      "from": "one-click hide gain for populism input reach",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism input reach slider",
+      "from": "one-click hide gain for populism input reach",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "one-click hide gain for populism input effect",
+      "from": "one-click hide gain for populism inputs",
+      "verb": "has a",
+      "to": "one-click hide effect"
+    },
+    {
+      "name": "one-click hide gain for populism input effect label",
+      "description": "Effect of hiding where it reaches",
+      "from": "one-click hide gain for populism input effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism input effect hint",
+      "description": "Share of the reached loss that hiding the emotional posts removes; 100 % in the start page table. Four weeks without Facebook lowered the political polarization index by 0.16 standard deviations, while another polarization index rose by 0.38 from 1996 to 2018 {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, which the populism solutions comparison takes as a reduction potential of 16 %; a third less content from like-minded sources during the 2020 US election had no measurable effect on the polarization {source:Nyhan et al. 2023}",
+      "from": "one-click hide gain for populism input effect",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism input effect slider",
+      "from": "one-click hide gain for populism input effect",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "one-click hide gain for populism input effect order",
+      "from": "one-click hide gain for populism input effect",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism input reach"
+    },
+    {
+      "name": "one-click hide gain for populism input usage",
+      "from": "one-click hide gain for populism inputs",
+      "verb": "has a",
+      "to": "one-click hide usage"
+    },
+    {
+      "name": "one-click hide gain for populism input usage label",
+      "description": "Usage of the button",
+      "from": "one-click hide gain for populism input usage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism input usage hint",
+      "description": "Share of the social media use on platforms that offer the button and whose readers use it; 100 % in the start page table. The populism solutions comparison assumes a probability of 60 % that the button is fully in place, because the platforms can add it themselves; no measured usage is known",
+      "from": "one-click hide gain for populism input usage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism input usage slider",
+      "from": "one-click hide gain for populism input usage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "one-click hide gain for populism input usage order",
+      "from": "one-click hide gain for populism input usage",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism input effect"
+    },
+    {
+      "name": "one-click hide gain for populism assumptions",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "one-click hide gain for populism assumption potential loss",
+      "from": "one-click hide gain for populism assumptions",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "one-click hide gain for populism assumption potential loss label",
+      "description": "Potential loss of populism",
+      "from": "one-click hide gain for populism assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism assumption potential loss hint",
+      "description": "Trillion EUR per year, the loss of the populism row of the start page table: 3.6 % of the world GDP of 110 trillion EUR, built on the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}; the loss calculator of populism explains it",
+      "from": "one-click hide gain for populism assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism headline",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "one-click hide gain for populism headline label",
+      "description": "Gain of one-click hide per year",
+      "from": "one-click hide gain for populism headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism headline hint",
+      "description": "One-click hide avoids {result:one-click hide loss reduction:1} % of the potential loss of populism of {result:potential loss:1} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With every driver at 100 % this is the 4 trillion EUR per year of the start page table; with the drivers of the literature (reach 62 %, effect 16 %, usage 60 %) the loss reduction is 6 % and the gain about 0.24 trillion EUR per year.",
+      "from": "one-click hide gain for populism headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism headline gain",
+      "from": "one-click hide gain for populism headline",
+      "verb": "with",
+      "to": "potential gain"
+    },
+    {
+      "name": "one-click hide gain for populism headline gain label",
+      "description": "Potential gain in trillion EUR per year",
+      "from": "one-click hide gain for populism headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism headline loss reduction",
+      "from": "one-click hide gain for populism headline",
+      "verb": "with",
+      "to": "one-click hide loss reduction"
+    },
+    {
+      "name": "one-click hide gain for populism headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "one-click hide gain for populism headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism headline loss reduction order",
+      "from": "one-click hide gain for populism headline loss reduction",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism headline gain"
+    },
+    {
+      "name": "one-click hide gain for populism columns",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "one-click hide gain for populism columns label",
+      "description": "From the drivers to the gain",
+      "from": "one-click hide gain for populism columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism column annual",
+      "from": "one-click hide gain for populism columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "one-click hide gain for populism column annual label",
+      "description": "Per year",
+      "from": "one-click hide gain for populism column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism row groups",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "one-click hide gain for populism rows gain",
+      "from": "one-click hide gain for populism row groups",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "one-click hide gain for populism rows gain label",
+      "description": "Gain of one-click hide",
+      "from": "one-click hide gain for populism rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism row loss reduction",
+      "from": "one-click hide gain for populism rows gain",
+      "verb": "has a",
+      "to": "one-click hide loss reduction"
+    },
+    {
+      "name": "one-click hide gain for populism row loss reduction label",
+      "description": "Loss reduction",
+      "from": "one-click hide gain for populism row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism row loss reduction hint",
+      "description": "reach times effect times usage",
+      "from": "one-click hide gain for populism row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism row potential loss",
+      "from": "one-click hide gain for populism rows gain",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "one-click hide gain for populism row potential loss label",
+      "description": "Potential loss of populism",
+      "from": "one-click hide gain for populism row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism row potential loss hint",
+      "description": "trillion EUR per year as in the start page table",
+      "from": "one-click hide gain for populism row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism row potential loss order",
+      "from": "one-click hide gain for populism row potential loss",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism row loss reduction"
+    },
+    {
+      "name": "one-click hide gain for populism row potential gain",
+      "from": "one-click hide gain for populism rows gain",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "one-click hide gain for populism row potential gain label",
+      "description": "Potential gain",
+      "from": "one-click hide gain for populism row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism row potential gain hint",
+      "description": "trillion EUR per year, the loss times the loss reduction; 4 in the start page table",
+      "from": "one-click hide gain for populism row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism row potential gain highlight",
+      "from": "one-click hide gain for populism row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "one-click hide gain for populism row potential gain order",
+      "from": "one-click hide gain for populism row potential gain",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism row potential loss"
+    },
+    {
+      "name": "one-click hide gain for populism presets",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator preset"
+    },
+    {
+      "name": "one-click hide gain for populism preset high",
+      "from": "one-click hide gain for populism presets",
+      "verb": "has a",
+      "to": "one-click hide gain for populism high scenario"
+    },
+    {
+      "name": "one-click hide gain for populism preset high label",
+      "description": "Start page table (100 %)",
+      "from": "one-click hide gain for populism preset high",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism preset high hint",
+      "description": "every driver at 100 %: the button avoids the whole loss of populism, 4 trillion EUR per year",
+      "from": "one-click hide gain for populism preset high",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism preset low",
+      "from": "one-click hide gain for populism presets",
+      "verb": "has a",
+      "to": "one-click hide gain for populism low scenario"
+    },
+    {
+      "name": "one-click hide gain for populism preset low label",
+      "description": "Literature (about 6 %)",
+      "from": "one-click hide gain for populism preset low",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism preset low hint",
+      "description": "reach 62 % from the mobile internet and the populist vote in Europe, effect 16 % from the Facebook deactivation experiment, usage 60 % as in the populism solutions comparison",
+      "from": "one-click hide gain for populism preset low",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "one-click hide gain for populism preset low order",
+      "from": "one-click hide gain for populism preset low",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism preset high"
+    },
+    {
+      "name": "one-click hide gain for populism notes",
+      "from": "one-click hide gain for populism",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "one-click hide gain for populism notes label",
+      "description": "Notes",
+      "from": "one-click hide gain for populism notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism note literature",
+      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.24 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.38 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
+      "from": "one-click hide gain for populism notes",
+      "verb": "has a",
+      "to": "one-click hide loss reduction"
+    },
+    {
+      "name": "one-click hide gain for populism note literature label",
+      "description": "Why the literature gives much less than the table",
+      "from": "one-click hide gain for populism note literature",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism note model limits",
+      "description": "one chain of three shares that are taken as independent; the gain is the yearly gain once the button is in place and does not count the years until it is; the effect on the polarization is taken as the effect on the populist vote and on the GDP decline; no cost of hiding legitimate posts, no counter-reaction of the populists and no move to platforms without the button; the potential loss of populism is taken from the start page table as given",
+      "from": "one-click hide gain for populism notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "one-click hide gain for populism note model limits label",
+      "description": "Model limits",
+      "from": "one-click hide gain for populism note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "one-click hide gain for populism note model limits order",
+      "from": "one-click hide gain for populism note model limits",
+      "verb": "is follower of",
+      "to": "one-click hide gain for populism note literature"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "one-click hide loss reduction formula",
+      "description": "the share of the potential loss of populism that one-click hide avoids: the part of populism that spreads online times the share of it that hiding removes times the share of the social media use where the button is used",
+      "expression": "\"one-click hide loss reduction\" = \"one-click hide reach\" * \"one-click hide effect\" * \"one-click hide usage\"",
+      "latex": "\\text{one-click hide loss reduction} = \\text{one-click hide reach} \\cdot \\text{one-click hide effect} \\cdot \\text{one-click hide usage}",
+      "assigned": [
+        "one-click hide effect",
+        "one-click hide reach",
+        "one-click hide usage"
+      ]
+    },
+    {
+      "name": "one-click hide gain formula",
+      "description": "the potential gain of one-click hide in trillion EUR per year: the potential loss of populism times the share of it that one-click hide avoids, so that the gain is never bigger than the loss",
+      "expression": "\"potential gain\" = \"potential loss\" * \"one-click hide loss reduction\"",
+      "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{one-click hide loss reduction}",
+      "assigned_word": "one-click hide loss reduction"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+      "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. In Europe the expansion of mobile internet increased the vote shares of the anti-establishment populist parties. Numbers from the working paper draft of September 2019 (section on the elections in 409 subnational districts of 30 European countries, 2007-2018): moving from zero to full 3G coverage results in a 6.9 percentage points higher vote share of the right-wing and a 5.9 percentage points higher vote share of the left-wing populists, whose mean vote shares in the sample are 14.8 % and 6.0 %.",
+      "url": "https://economics.unibocconi.eu/sites/default/files/files/media/attachments/GurievMelnikovZhuravskaya20190920094220.pdf",
+      "doi": "10.1093/qje/qjaa040"
+    },
+    {
+      "name": "Allcott, Braghieri, Eichmeyer & Gentzkow 2020",
+      "description": "Allcott, H., Braghieri, L., Eichmeyer, S., Gentzkow, M. (2020) The Welfare Effects of Social Media. American Economic Review 110(3)",
+      "doi": "10.1257/aer.20190658"
+    },
+    {
+      "name": "Nyhan et al. 2023",
+      "description": "Nyhan B, Settle J, Thorson E, Wojcieszak M, Barberá P et al. (2023). Like-minded sources on Facebook are prevalent but not polarizing. Nature 620, 137-144. A field experiment among 23 377 Facebook users reduced the exposure to content from like-minded sources during the 2020 US presidential election by about one third; it had no measurable effects on eight preregistered attitudinal measures such as the affective polarization.",
+      "doi": "10.1038/s41586-023-06297-w"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "one-click hide reach"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "one-click hide reach"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "one-click hide reach"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "one-click hide effect"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "one-click hide effect"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "one-click hide effect"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "one-click hide usage"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "one-click hide usage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "one-click hide usage"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide reach",
+        "one-click hide gain for populism 2026"
+      ],
+      "description": "the assumption of the start page table that the whole loss of populism comes with the spread of content over the internet",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide effect",
+        "one-click hide gain for populism 2026"
+      ],
+      "description": "the assumption of the start page table that hiding the emotional posts removes the whole reached loss",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide usage",
+        "one-click hide gain for populism 2026"
+      ],
+      "description": "the assumption of the start page table that the button is used on every platform",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "potential loss",
+        "one-click hide gain for populism 2026"
+      ],
+      "description": "the potential loss of the populism row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 3.6348 percent (problem_populism.json)",
+      "number": 4
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide reach",
+        "one-click hide gain for populism high scenario"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide effect",
+        "one-click hide gain for populism high scenario"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide usage",
+        "one-click hide gain for populism high scenario"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide reach",
+        "one-click hide gain for populism low scenario"
+      ],
+      "source": "Guriev, Melnikov & Zhuravskaya 3G internet",
+      "description": "full 3G coverage adds 6.9 + 5.9 = 12.8 percentage points to a mean populist vote of 14.8 + 6.0 = 20.8 percent in Europe, so up to 0.62 of the populist vote comes with the mobile internet; an upper bound, because it compares full with no coverage, and the mobile internet is more than social media",
+      "number": 0.62
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide effect",
+        "one-click hide gain for populism low scenario"
+      ],
+      "source": "Allcott, Braghieri, Eichmeyer & Gentzkow 2020",
+      "description": "the polarization index fell by 0.16 standard deviations after four weeks without Facebook, taken as 16 percent like the reduction potential of the populism solutions comparison; a stronger change than hiding single posts, while a third less like-minded content had no measurable effect (Nyhan et al. 2023)",
+      "number": 0.16
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "one-click hide usage",
+        "one-click hide gain for populism low scenario"
+      ],
+      "description": "the fulfillment probability of one-click hide in the populism solutions comparison: likely to be done, because the platforms can add it themselves",
+      "number": 0.6
+    }
+  ]
+}

@@ -83,8 +83,10 @@
       "description": "the level of education after secondary school e.g. at a university or a college (ISCED 2011 levels 5 to 8)"
     },
     {
-      "name": "out-of-school",
-      "description": "of school age but not enrolled in or not attending a school"
+      "name": "out"
+    },
+    {
+      "name": "school"
     },
     {
       "name": "child"
@@ -346,6 +348,13 @@
       "from": "education",
       "verb": "kind of",
       "to": "tertiary"
+    },
+    {
+      "name": "out-of-school",
+      "from": "out",
+      "verb": "of",
+      "to": "school",
+      "description": "of school age but not enrolled in or not attending a school"
     },
     {
       "name": "out-of-school child",

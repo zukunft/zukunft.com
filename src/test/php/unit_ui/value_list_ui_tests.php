@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\html_names;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
@@ -865,6 +866,90 @@ class value_list_ui_tests
         $test_name = '... and its gain is not shown on the start page';
         $t->assert_text_not_contains($test_name, $lib->html_to_text($tbl_rsn_sol),
             '50' . sandbox_value_ui::QUALITY_MARK_NO_SOURCE);
+
+        // the "..." is the more relevant link, but small, so the solution in front of it opens
+        // the table page of "global warming solution" as well
+        $test_name = 'the solution in front of ", ..." links to the same table page as the "..."';
+        $sol_lst_url = url_var::MASK . '=' . views::TABLE_ID . '&amp;' . url_var::ID . '=-'
+            . triple_names::GLOBAL_WARMING_SOLUTION_ID;
+        $sol_lst_links = substr_count($tbl_sol, $sol_lst_url);
+        $t->assert($test_name, $sol_lst_links, 2);
+        // negative: without ", ..." the solution opens its own page
+        $test_name = 'a solution without ", ..." links to its own page';
+        $t->assert_text_contains($test_name, $tbl_one_sol,
+            url_var::MASK . '=' . views::TRIPLE_ID . '&amp;' . url_var::ID . '=' . triple_names::REDUCE_EMISSIONS_ID);
+        $test_name = '... and not to the table page of the solutions';
+        $t->assert_text_not_contains($test_name, $tbl_one_sol, url_var::MASK . '=' . views::TABLE_ID . '&amp;');
+
+        // a calculator that refines only the problem explains every number of its row, so the row
+        // name, the loss and the gain of global warming open it
+        $gw_calc = $t_phr->list_global_warming_calculator_ui();
+        $tbl_calc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $gw_calc->column_names(), false, true, $gw_calc,
+            value_list_ui::LIMIT_ALL, $start_url);
+        $calc_url = url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;' . url_var::ID . '=-'
+            . triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID;
+        $test_name = 'a problem with a calculator opens it from its name, its loss and its gain';
+        $calc_links = substr_count($tbl_calc, $calc_url);
+        $t->assert($test_name, $calc_links, 3);
+        $test_name = '... with the quality mark inside the link of the number';
+        $t->assert_text_contains($test_name, $tbl_calc, '31.5<' . html_names::SUP . '>');
+        $test_name = '... instead of the page of the problem';
+        $t->assert_text_not_contains($test_name, $tbl_calc,
+            url_var::MASK . '=' . views::TRIPLE_ID . '&amp;' . url_var::ID . '=' . triple_names::GLOBAL_WARMING_ID);
+        // negative: a problem that no calculator refines keeps the link to its own page
+        $test_name = 'a problem without a calculator keeps the link to its page';
+        $t->assert_text_contains($test_name, $tbl_calc,
+            url_var::MASK . '=' . views::WORD_ID . '&amp;' . url_var::ID . '=' . word_names::POPULISM_ID);
+        $test_name = 'without a refining calculator no row opens a calculator';
+        $t->assert_text_not_contains($test_name, $tbl_one_each, url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;');
+        $test_name = '... and the quality mark stays behind the link of the number';
+        $t->assert_text_contains($test_name, $tbl_one_each, '31.5</' . html_base::A . '><' . html_names::SUP . '>');
+        $test_name = 'a refining phrase without the calculator view opens no calculator';
+        $gw_no_calc = $t_phr->list_global_warming_calculator_ui(false);
+        $tbl_no_calc = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $gw_no_calc->column_names(), false, true, $gw_no_calc,
+            value_list_ui::LIMIT_ALL, $start_url);
+        $t->assert_text_not_contains($test_name, $tbl_no_calc, url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;');
+
+        // like climate_change_costs.json each calculator refines the problem and the measure of its
+        // number, so each number opens its own calculator and the row name the one of its first number
+        $test_name = 'the loss and the row name open the loss calculator';
+        $gw_loss_gain = $t_phr->list_global_warming_loss_calculator_ui(true);
+        $tbl_loss_gain = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $gw_loss_gain->column_names(), false, true, $gw_loss_gain,
+            value_list_ui::LIMIT_ALL, $start_url);
+        $loss_gain_links = substr_count($tbl_loss_gain, $calc_url);
+        $t->assert($test_name, $loss_gain_links, 2);
+        $test_name = 'the gain opens the gain calculator';
+        $gain_calc_url = url_var::MASK . '=' . views::CALCULATOR_ID . '&amp;' . url_var::ID . '=-'
+            . triple_names::CBAM_GAIN_CALCULATOR_ID;
+        $gain_links = substr_count($tbl_loss_gain, $gain_calc_url);
+        $t->assert($test_name, $gain_links, 1);
+        $test_name = '... with the quality mark inside the link of the gain';
+        $t->assert_text_contains($test_name, $tbl_loss_gain, '35.2<' . html_names::SUP . '>');
+        // negative: a calculator that refines the problem and the loss does not open from the gain
+        $test_name = 'a loss calculator opens from the loss and the row name only';
+        $gw_loss = $t_phr->list_global_warming_loss_calculator_ui();
+        $tbl_loss = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $gw_loss->column_names(), false, true, $gw_loss,
+            value_list_ui::LIMIT_ALL, $start_url);
+        $loss_links = substr_count($tbl_loss, $calc_url);
+        $t->assert($test_name, $loss_links, 2);
+        $test_name = '... so the gain keeps the link to its value with the quality mark behind it';
+        $t->assert_text_contains($test_name, $tbl_loss, '35.2</' . html_base::A . '><' . html_names::SUP . '>');
+        // the calculator that refines the most phrases of a number wins, so the gain opens the gain
+        // calculator, although the calculator that refines only the problem matches it too
+        $test_name = 'the gain opens the calculator that refines more of its phrases';
+        $gw_most = $t_phr->list_global_warming_calculator_ui(true, true);
+        $tbl_most = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $gw_most->column_names(), false, true, $gw_most,
+            value_list_ui::LIMIT_ALL, $start_url);
+        $most_gain_links = substr_count($tbl_most, $gain_calc_url);
+        $t->assert($test_name, $most_gain_links, 1);
+        $test_name = '... and the loss and the row name the calculator of the problem';
+        $most_problem_links = substr_count($tbl_most, $calc_url);
+        $t->assert($test_name, $most_problem_links, 2);
 
         // the edit menu of the navbar selects the columns of the table, so it offers every column
         // tier and each of them once with and once without the variance

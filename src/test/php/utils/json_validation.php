@@ -44,6 +44,8 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_IMPORT . 'convert_csv.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'triples.php';
@@ -55,8 +57,10 @@ include_once test_paths::CONST . 'files.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
+use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 // only the name of the import class is used (::class needs no include)
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\main\php\shared\const\def as shared_def;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
@@ -179,6 +183,19 @@ class json_validation
     const string CHK_VERB = 'verb not defined';
     const string CHK_FIELD = 'field not read by the import';
     const string CHK_WORD_SPACE = 'word with a space';
+    const string CHK_WORD_COMBINED = 'word combined of other words';
+    // a hyphen joins two words like a space e.g. smoke-free
+    const string WORD_HYPHEN = '-';
+    // a number, a date or a range whose parts a hyphen joins e.g. 2024-12-31, which is no composition of words
+    const string WORD_NUMBER_PATTERN = '/^[0-9.\-]+$/';
+    // a number followed by a letter joins two words e.g. CO2eq of CO2 and eq
+    const string WORD_DIGIT_LETTER_PATTERN = '/[0-9][A-Za-z]/';
+    // a name of letters and numbers only, whose parts the case and the numbers separate
+    const string WORD_PLAIN_PATTERN = '/^[A-Za-z0-9]+$/';
+    // the parts of a name by its case and its numbers e.g. CHF, Per and Share of CHFPerShare
+    const string WORD_PART_PATTERN = '/[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[0-9]+/';
+    // a line of the exceptions file that starts with this char explains the names below it
+    const string WORD_EXCEPTION_COMMENT = '#';
     const string CHK_FORWARD = 'triple uses a phrase that is defined later';
     const string CHK_TRIPLE_KEY = 'triple key used twice';
     const string CHK_NAME_DOUBLE = 'phrase name defined twice';
@@ -338,7 +355,9 @@ class json_validation
             . ' a value with one of the phrases "' . implode('", "', self::SOURCE_EXEMPT_PHRASES) . '"'
             . ' is an own estimate, the output of a model or a formula, a setting of an input field or assesses'
             . ' the uncertainty of another value and needs none, like a value with a keyword of a table'
-            . ' definition e.g. "' . triples::SYSTEM_ROW_LIMIT . '", which is a setting of the table;'
+            . ' definition e.g. "' . triples::SYSTEM_ROW_LIMIT . '", which is a setting of the table, or a value'
+            . ' template of a csv format, whose number convert_csv multiplies with a cell and writes with the'
+            . ' source of the csv;'
             . ' the import resolves the source by its name within the file only (import_mapper'
             . ' reads the data object of the file), so a source that the file does not define in'
             . ' its "sources" section is reported as missing on import; the list shows the values'
@@ -370,7 +389,16 @@ class json_validation
             'a word is the smallest reusable unit of meaning, so a name with a space usually'
             . ' hides a composition that belongs in a triple: define the single word atoms and'
             . ' join them e.g. {from: "textbook", verb: "of", to: "economics"}; an external'
-            . ' proper noun (Burkina Faso) keeps its space and is not listed here');
+            . ' proper noun (Burkina Faso) keeps its space and is not listed here, like a percent typed word'
+            . ' (percent per year), because a percent typed triple is a ratio unit, which is never shown times 100;'
+            . ' a hyphen (smoke-free) or a number followed by letters (CO2eq) joins two words like a space, except'
+            . ' in a proper noun (Guinea-Bissau), in a number or date (2024-12-31), after a prefix that is no word'
+            . ' (non-compete) and in a fixed term (half-life), which ' . basename(test_files::JSON_WORD_JOIN_EXCEPTIONS)
+            . ' lists');
+        $md_txt .= $this->section_md(self::CHK_WORD_COMBINED, $find_lst,
+            'a word whose parts by case and number are all known words or verbs e.g. CHFPerShare of CHF, per and'
+            . ' share is a composition that belongs in a triple like a word with a space; a name of '
+            . basename(test_files::JSON_WORD_JOIN_EXCEPTIONS) . ' e.g. the unit symbol kWh is accepted');
         $md_txt .= $this->section_md(self::CHK_FORWARD, $find_lst,
             'the import resolves the from and the to of a triple against the phrases known at'
             . ' that point of the file, so a building block that stands below its user is not'
@@ -440,15 +468,17 @@ class json_validation
     function findings(bool $update = false): array
     {
         $result = [];
+        $exceptions = $this->word_exceptions();
         foreach (self::SCAN_PATHS as $sec => $path) {
             foreach ($this->json_file_list($path) as $file_path) {
-                $this->check_file($sec, $file_path, $result, $update);
+                $this->check_file($sec, $file_path, $exceptions, $result, $update);
             }
         }
         $this->cross_file_hits($result);
         $this->cross_description_hits($result);
         $this->cross_source_hits($result);
         $this->cross_number_type_hits($result);
+        $this->cross_word_combined_hits($exceptions, $result);
         $this->component_phrase_hits($result);
         $this->section_check_hits($result);
         foreach ($result as $chk => $sec_lst) {
@@ -590,6 +620,28 @@ class json_validation
                 // only the keys, because the key names the typed phrases and the words of the entry
                 foreach (array_keys($this->number_type_hits($json_array, $phr_types)) as $hit) {
                     $find_lst[self::CHK_NUMBER_TYPE][$sec][] = basename($file_path) . ' - ' . $hit;
+                }
+            }
+        }
+    }
+
+    /**
+     * list the words that are combined of other words: a part can be a word of the main data, of the file itself or a
+     * verb, because a test file may define its own words
+     *
+     * @param array $exceptions the word names that are accepted although they join other words (word_exceptions)
+     * @param array $find_lst (in/out) map of the check name and the folder to the findings
+     * @return void
+     */
+    private function cross_word_combined_hits(array $exceptions, array &$find_lst): void
+    {
+        $main_sec = array_key_first(self::SCAN_PATHS);
+        $main_known = $this->known_word_names($this->json_list(self::SCAN_PATHS[$main_sec]));
+        foreach (self::SCAN_PATHS as $sec => $path) {
+            foreach ($this->json_list($path) as $file_path => $json_array) {
+                $known = array_merge($main_known, $this->known_word_names([$json_array]));
+                foreach (array_keys($this->word_combined_hits($json_array, $known, $exceptions)) as $hit) {
+                    $find_lst[self::CHK_WORD_COMBINED][$sec][] = basename($file_path) . ' - ' . $hit;
                 }
             }
         }
@@ -800,11 +852,12 @@ class json_validation
      *
      * @param string $sec the name of the scanned folder e.g. 'test data'
      * @param string $file_path the json file to check
+     * @param array $exceptions the word names that are accepted although they join other words (word_exceptions)
      * @param array $find_lst (in/out) map of the check name and the folder to the findings
      * @param bool $update true to write the version fields if no other check has a finding
      * @return void
      */
-    private function check_file(string $sec, string $file_path, array &$find_lst, bool $update): void
+    private function check_file(string $sec, string $file_path, array $exceptions, array &$find_lst, bool $update): void
     {
         $name = basename($file_path);
         $not_loaded = $this->not_loaded_reason($file_path);
@@ -836,6 +889,10 @@ class json_validation
             foreach ($this->word_space_hits($json_array) as $wrd_name => $sample) {
                 $find_lst[self::CHK_WORD_SPACE][$sec][] = $name . ' - ' . $wrd_name . ' - ' . $sample;
                 $clean = false;
+            }
+            // a joined word is split into a triple in batches, so like a missing source it does not block the version
+            foreach ($this->word_join_hits($json_array, $exceptions) as $wrd_name => $sample) {
+                $find_lst[self::CHK_WORD_SPACE][$sec][] = $name . ' - ' . $wrd_name . ' - ' . $sample;
             }
             foreach ($this->forward_reference_hits($json_array) as $trp_name => $sample) {
                 $find_lst[self::CHK_FORWARD][$sec][] = $name . ' - ' . $trp_name . ' - ' . $sample;
@@ -934,6 +991,7 @@ class json_validation
                 $src_names[] = $src[json_fields::NAME] ?? '';
             }
         }
+        $formats = $this->csv_formats($json_array);
         $hits = [];
         foreach ($json_array[json_fields::VALUES] ?? [] as $val) {
             if (is_array($val)) {
@@ -944,7 +1002,7 @@ class json_validation
                 $src_name = $val[json_fields::SOURCE_NAME] ?? '';
                 $reason = '';
                 if (!is_string($src_name) or $src_name == '') {
-                    if (empty(array_intersect($this->source_exempt_phrases(), $phr_names))) {
+                    if (!$this->is_source_exempt($val, $phr_names, $formats)) {
                         $reason = self::SOURCE_MISSING;
                     }
                 } elseif (!in_array($src_name, $src_names, true)) {
@@ -957,6 +1015,38 @@ class json_validation
             }
         }
         return $hits;
+    }
+
+    /**
+     * @param array $val a value of the file
+     * @param array $phr_names the phrase names of the value
+     * @param array $formats the csv formats of the file (csv_formats)
+     * @return bool true if the value needs no source: it has a phrase of source_exempt_phrases or is a value template
+     *              of a csv format, whose number convert_csv multiplies with a cell and writes with the source of the csv
+     */
+    private function is_source_exempt(array $val, array $phr_names, array $formats): bool
+    {
+        $has_exempt_phrase = !empty(array_intersect($this->source_exempt_phrases(), $phr_names));
+        $is_template = array_any($formats, fn(convert_csv $fmt_conv) => $fmt_conv->is_template($val));
+        return $has_exempt_phrase or $is_template;
+    }
+
+    /**
+     * @param array $json_array the decoded json file
+     * @return array a reader of each csv format that the file defines, which is a phrase with a triple to "csv column"
+     */
+    private function csv_formats(array $json_array): array
+    {
+        $result = [];
+        foreach ($json_array[json_fields::TRIPLES] ?? [] as $trp) {
+            if (is_array($trp) and ($trp[json_fields::EX_TO] ?? '') == triples::CSV_COLUMN) {
+                $fmt_conv = new convert_csv();
+                $fmt_msg = new user_message(); // not reported: an incomplete format is found by the csv import tests, here only its value templates count
+                $fmt_conv->set_format($json_array, $trp[json_fields::EX_FROM] ?? '', $fmt_msg);
+                $result[] = $fmt_conv;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -988,8 +1078,8 @@ class json_validation
      *
      * a word is the most atomic text of the graph, so a composition like "economics textbook"
      * belongs in a triple that joins the single word atoms (docs/llm/json_structure.md);
-     * the documented exception is not reported: an external proper noun that is written with
-     * a space in the real world
+     * the documented exceptions are not reported: an external proper noun that is written with
+     * a space in the real world and a percent typed word e.g. "percent per year"
      *
      * @param array $json_array the decoded json file
      * @return array map of the word name with a space to the first word entry that uses it
@@ -1001,13 +1091,137 @@ class json_validation
             if (is_array($wrd)) {
                 $name = $wrd[json_fields::NAME] ?? '';
                 if (is_string($name) and str_contains(trim($name), ' ')) {
-                    if (!$this->is_proper_noun($name)) {
+                    // a percent typed triple is a ratio unit, which is never shown times 100 (phrase::is_ratio_unit)
+                    $is_percent = ($wrd[json_fields::TYPE_NAME] ?? '') == phrase_types::PERCENT;
+                    if (!$this->is_proper_noun($name) and !$is_percent) {
                         $hits['"' . $name . '"'] ??= $this->sample($wrd);
                     }
                 }
             }
         }
         return $hits;
+    }
+
+    /**
+     * the word names of the given file that join other words by a hyphen e.g. "smoke-free" or by a number followed
+     * by letters e.g. "CO2eq", which belong in a triple like a word with a space; a name with a space is left to
+     * word_space_hits, and a proper noun, a number or a date joined by hyphens is no composition
+     *
+     * @param array $json_array the decoded json file
+     * @param array $exceptions the word names that are accepted although they join other words (word_exceptions)
+     * @return array map of the joined word name to the first word entry that uses it
+     */
+    function word_join_hits(array $json_array, array $exceptions): array
+    {
+        $hits = [];
+        foreach ($json_array[json_fields::WORDS] ?? [] as $wrd) {
+            $name = is_array($wrd) ? ($wrd[json_fields::NAME] ?? '') : '';
+            if (is_string($name) and $this->is_joined($name) and !$this->is_exception($name, $exceptions)) {
+                $hits['"' . $name . '"'] ??= $this->sample($wrd);
+            }
+        }
+        return $hits;
+    }
+
+    /**
+     * the word names of the given file whose parts by case and number are all known words or verbs e.g.
+     * "CHFPerShare" of CHF, per and share, which belong in a triple like a word with a space
+     *
+     * @param array $json_array the decoded json file
+     * @param array $known the lower case names of the words and verbs that a part can be (known_word_names)
+     * @param array $exceptions the word names that are accepted although they join other words (word_exceptions)
+     * @return array map of the combined word name to the first word entry that uses it
+     */
+    function word_combined_hits(array $json_array, array $known, array $exceptions): array
+    {
+        $known_map = array_flip($known);
+        $hits = [];
+        foreach ($json_array[json_fields::WORDS] ?? [] as $wrd) {
+            $name = is_array($wrd) ? ($wrd[json_fields::NAME] ?? '') : '';
+            if (is_string($name) and $this->is_combined($name, $known_map) and !$this->is_exception($name, $exceptions)) {
+                $hits['"' . $name . '"'] ??= $this->sample($wrd);
+            }
+        }
+        return $hits;
+    }
+
+    /**
+     * @return array the word names of the exceptions file, which json_validation accepts although they join words
+     */
+    function word_exceptions(): array
+    {
+        $result = [];
+        foreach (file(test_files::JSON_WORD_JOIN_EXCEPTIONS, FILE_IGNORE_NEW_LINES) ?: [] as $line) {
+            $name = trim($line);
+            if ($name != '' and !str_starts_with($name, self::WORD_EXCEPTION_COMMENT)) {
+                $result[] = $name;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $name the name of a word
+     * @param array $exceptions the names and the prefixes of the exceptions file (word_exceptions)
+     * @return bool true if the name is in the exceptions file or starts with a prefix of it e.g. non-compete with non-,
+     *              because a prefix that is no word of its own joins no two words
+     */
+    private function is_exception(string $name, array $exceptions): bool
+    {
+        $by_prefix = array_any($exceptions, fn(string $exc) => str_ends_with($exc, self::WORD_HYPHEN)
+            and str_starts_with($name, $exc));
+        return in_array($name, $exceptions, true) or $by_prefix;
+    }
+
+    /**
+     * @param array $json_lst the decoded json files
+     * @return array the lower case names of the words of the files and of the verbs, which a part of a word can be
+     */
+    function known_word_names(array $json_lst): array
+    {
+        $result = array_map('strtolower', array_keys($this->verbs_known()));
+        foreach ($json_lst as $json_array) {
+            foreach ($json_array[json_fields::WORDS] ?? [] as $wrd) {
+                $name = is_array($wrd) ? ($wrd[json_fields::NAME] ?? '') : '';
+                if (is_string($name) and $name != '') {
+                    $result[] = strtolower($name);
+                }
+            }
+        }
+        return array_values(array_unique($result));
+    }
+
+    /**
+     * @param string $name the name of a word without a space
+     * @return bool true if a hyphen joins words that are no proper noun and no number, or a number is followed by letters
+     */
+    private function is_joined(string $name): bool
+    {
+        $has_space = str_contains(trim($name), ' ');
+        $has_hyphen = str_contains($name, self::WORD_HYPHEN);
+        $is_proper = $this->is_proper_noun(str_replace(self::WORD_HYPHEN, ' ', $name));
+        $is_number = preg_match(self::WORD_NUMBER_PATTERN, $name) === 1;
+        $by_hyphen = ($has_hyphen and !$is_proper and !$is_number);
+        $by_number = preg_match(self::WORD_DIGIT_LETTER_PATTERN, $name) === 1;
+        return !$has_space and ($by_hyphen or $by_number);
+    }
+
+    /**
+     * @param string $name the name of a word
+     * @param array $known_map the lower case names of the known words and verbs as the keys
+     * @return bool true if the name has at least two letter parts by its case and each of them is a known word or verb,
+     *              so that e.g. CO2 with one letter part is no combination; a number part e.g. 28 of a bond counts
+     */
+    private function is_combined(string $name, array $known_map): bool
+    {
+        $result = false;
+        if (preg_match(self::WORD_PLAIN_PATTERN, $name) === 1) {
+            preg_match_all(self::WORD_PART_PATTERN, $name, $matches);
+            $letter_parts = array_filter($matches[0], fn(string $part) => !ctype_digit($part));
+            $unknown = array_filter($letter_parts, fn(string $part) => !isset($known_map[strtolower($part)]));
+            $result = (count($letter_parts) > 1 and $unknown == []);
+        }
+        return $result;
     }
 
     /**

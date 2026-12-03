@@ -36,8 +36,8 @@ SELECT value_prime_p3_update_log_8010000
         'zukunft.com system test',
         3,
         'zukunft.com system test partner',
-        1284213768327,
-        299,
-        283,
+        1262738604167,
+        294,
+        278,
         135,
         0);

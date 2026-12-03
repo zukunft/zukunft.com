@@ -322,8 +322,7 @@
     },
     {
       "name": "GWh",
-      "type": "measure_unit",
-      "description": "gigawatt hour, unit of energy"
+      "type": "measure_unit"
     },
     {
       "name": "region"

@@ -294,8 +294,7 @@
     },
     {
       "name": "millimetre",
-      "type": "measure_unit",
-      "description": "one thousandth of a metre"
+      "type": "measure_unit"
     },
     {
       "name": "index",

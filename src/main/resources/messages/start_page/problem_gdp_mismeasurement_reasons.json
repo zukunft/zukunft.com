@@ -83,12 +83,10 @@
       "name": "country"
     },
     {
-      "name": "low-income",
-      "description": "classified by the World Bank as a low income economy by its GNI per capita"
+      "name": "income"
     },
     {
-      "name": "middle-income",
-      "description": "classified by the World Bank as a lower-middle or upper-middle income economy by its GNI per capita"
+      "name": "middle"
     },
     {
       "name": "damage",
@@ -113,8 +111,11 @@
       "name": "power"
     },
     {
-      "name": "coal-fired",
-      "description": "burning coal as the fuel"
+      "name": "coal"
+    },
+    {
+      "name": "fired",
+      "description": "burning a fuel e.g. in a power plant or a furnace"
     },
     {
       "name": "agriculture"
@@ -303,6 +304,20 @@
       "to": "GDP"
     },
     {
+      "name": "low-income",
+      "from": "income",
+      "verb": "kind of",
+      "to": "low",
+      "description": "classified by the World Bank as a low income economy by its GNI per capita"
+    },
+    {
+      "name": "middle-income",
+      "from": "income",
+      "verb": "kind of",
+      "to": "middle",
+      "description": "classified by the World Bank as a lower-middle or upper-middle income economy by its GNI per capita"
+    },
+    {
       "name": "low- and middle-income",
       "from": "low-income",
       "verb": "and",
@@ -327,6 +342,13 @@
       "from": "plant",
       "verb": "kind of",
       "to": "power"
+    },
+    {
+      "name": "coal-fired",
+      "from": "fired",
+      "verb": "with",
+      "to": "coal",
+      "description": "burning coal as the fuel"
     },
     {
       "name": "coal-fired power plant",

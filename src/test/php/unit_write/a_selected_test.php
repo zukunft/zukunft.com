@@ -93,10 +93,13 @@ include_once test_paths::UNIT_UI . 'component_ui_tests.php';
 include_once test_paths::UNIT_UI . 'wikidata_import_ui_tests.php';
 include_once test_paths::UNIT_UI . 'localhost_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_data_ui_tests.php';
+include_once test_paths::UNIT_UI . 'phrase_ui_tests.php';
 include_once test_paths::UNIT_UI . 'result_ui_tests.php';
+include_once test_paths::UNIT_UI . 'start_page_ui_tests.php';
 include_once test_paths::UNIT_UI . 'system_view_ui_tests.php';
 include_once test_paths::UNIT_UI . 'triple_ui_tests.php';
 include_once test_paths::UNIT_UI . 'use_case_ui_tests.php';
+include_once test_paths::UNIT_UI . 'value_list_ui_tests.php';
 include_once test_paths::UNIT_UI . 'value_ui_tests.php';
 include_once test_paths::UNIT_UI . 'verb_ui_tests.php';
 include_once test_paths::UNIT_UI . 'view_ui_tests.php';
@@ -214,10 +217,13 @@ use Zukunft\ZukunftCom\test\php\unit_ui\component_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\wikidata_import_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\localhost_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_data_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\phrase_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\result_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\start_page_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\system_view_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\triple_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\use_case_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\value_list_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\value_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\verb_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\view_ui_tests;
@@ -358,7 +364,7 @@ class a_selected_test extends all_unit_tests
         //new system_tests()->run($this);
         //new config_tests()->run($this);
         //new ip_range_tests()->run($this);
-        //new coding_rule_tests()->run($this);
+        new coding_rule_tests()->run($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
         //new sys_log_tests()->run($this);
@@ -714,7 +720,7 @@ class a_selected_test extends all_unit_tests
             //new verb_list_ui_tests()->run($this);
             //new triple_ui_tests()->run($this, $ui);
             //new triple_list_ui_tests()->run($this);
-            //new phrase_ui_tests()->run($this);
+            new phrase_ui_tests()->run($this);
             //new phrase_list_ui_tests()->run($this);
             //new source_ui_tests()->run($this);
             //new reference_ui_tests()->run($this);
@@ -722,8 +728,8 @@ class a_selected_test extends all_unit_tests
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
             //new value_ui_tests()->run($this);
-            //new value_list_ui_tests()->run($this);
-            //new start_page_ui_tests()->run($this);
+            new value_list_ui_tests()->run($this);
+            new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
             //new formula_list_ui_tests()->run($this);
             //new number_format_ui_tests()->run($this);
@@ -739,7 +745,7 @@ class a_selected_test extends all_unit_tests
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
-            //new use_case_ui_tests()->run($this);
+            new use_case_ui_tests()->run($this);
             // the box with an input per unit e.g. per exchange rate of the portfolio split page
             //new phrase_data_ui_tests()->run($this);
             //new language_ui_tests()->run($this);
@@ -867,6 +873,8 @@ class a_selected_test extends all_unit_tests
             // the only active main test: read each main object type via a REST api get call
             //new api_write_tests()->run($this);
             //new import_write_tests()->run($this);
+            // the calculator file sent again through the json api like the import button of the calculator editor
+            new import_write_tests()->run_api_json($this);
             //new xbrl_write_tests()->run($this);
             //new wikidata_write_tests()->run($this);
             //new update_put_write_tests()->run($this);

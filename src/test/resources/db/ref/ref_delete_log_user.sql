@@ -29,6 +29,6 @@ SELECT ref_delete_log_user
         'global warming potential'::text,
         null::text,
         'Q999999999'::text,
-        -199::bigint,
+        -205::bigint,
         null::smallint,
         12::bigint);

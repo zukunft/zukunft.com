@@ -192,6 +192,19 @@ class files
     // the quotation conventions of the foreign exchange market: the pip, the quotation unit of 1 or 100 and the base
     // currency priority, the base of the conversion of the FX csv of the portfolio split page
     const string FX_RATE_CONVENTION_FILE = self::USE_CASE_PATH . 'fx_rate_convention' . self::JSON;
+    // the cost of climate change over a period by a damage function, which the import tests send again through the json api
+    const string CLIMATE_CHANGE_COSTS_FILE = self::USE_CASE_PATH . 'climate_change_costs' . self::JSON;
+    // one calculator per number of the start page table: the potential loss of a problem or the potential gain of its
+    // leading solution, whose page phrase refines the problem and the measure, so that the number opens it
+    const string HEALTH_LOSS_FILE = self::USE_CASE_PATH . 'health_loss' . self::JSON;
+    const string HEALTH_GAIN_FILE = self::USE_CASE_PATH . 'health_gain' . self::JSON;
+    const string POPULISM_LOSS_FILE = self::USE_CASE_PATH . 'populism_loss' . self::JSON;
+    const string POPULISM_GAIN_FILE = self::USE_CASE_PATH . 'populism_gain' . self::JSON;
+    const string GLOBAL_WARMING_GAIN_FILE = self::USE_CASE_PATH . 'global_warming_gain' . self::JSON;
+    const string POVERTY_LOSS_FILE = self::USE_CASE_PATH . 'poverty_loss' . self::JSON;
+    const string POVERTY_GAIN_FILE = self::USE_CASE_PATH . 'poverty_gain' . self::JSON;
+    const string MARKET_POWER_LOSS_FILE = self::USE_CASE_PATH . 'market_power_loss' . self::JSON;
+    const string MARKET_POWER_GAIN_FILE = self::USE_CASE_PATH . 'market_power_gain' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -450,6 +463,16 @@ class files
     const array USE_CASE_FILES_AFTER_XBRL = [
         self::BANK_POSITION_CSV_FILE,
         self::FX_RATE_CONVENTION_FILE,
+        self::CLIMATE_CHANGE_COSTS_FILE,
+        self::HEALTH_LOSS_FILE,
+        self::HEALTH_GAIN_FILE,
+        self::POPULISM_LOSS_FILE,
+        self::POPULISM_GAIN_FILE,
+        self::GLOBAL_WARMING_GAIN_FILE,
+        self::POVERTY_LOSS_FILE,
+        self::POVERTY_GAIN_FILE,
+        self::MARKET_POWER_LOSS_FILE,
+        self::MARKET_POWER_GAIN_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config

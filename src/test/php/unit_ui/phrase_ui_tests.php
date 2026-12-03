@@ -85,6 +85,8 @@ class phrase_ui_tests
         $test_page .= 'word phrase with link: ' . $wrd->name_link() . '<br>';
         $test_page .= 'triple phrase with tooltip: ' . $trp->name_tip() . '<br>';
         $test_page .= 'triple phrase with link: ' . $trp->name_link() . '<br>';
+        $test_page .= 'triple phrase with link to a given page: '
+            . $trp->name_link_to($html->url_back(views::TABLE_ID, $trp->id())) . '<br>';
 
         // the table view renders the values of a phrase with one column per related phrase;
         // word.html shows the word case, so here the triple case, because the component type
@@ -195,6 +197,35 @@ class phrase_ui_tests
         $test_name = 'the page url of a word does not open the triple view';
         $wrd_page_url = $wrd->phrase_page_url();
         $t->assert_text_not_contains($test_name, $wrd_page_url, url_var::MASK . '=' . views::TRIPLE_ID);
+
+        $t->subheader($ts . 'calculator');
+        // like climate_change_costs.json a calculator explains the numbers of all phrases that it
+        // refines, e.g. the cost calculator the potential loss of global warming; which calculator
+        // a number opens is tested with the start page table in value_list_ui_tests
+        $calc_lst = $t_phr->list_global_warming_loss_calculator_ui(true);
+        $no_calc_lst = $t_phr->list_global_warming_calculator_ui(false);
+        $test_name = 'a triple by which a phrase with the calculator view refines a phrase is a calculator refinement';
+        $calc_lnk = $calc_lst->get_by_name(triple_names::GLOBAL_WARMING_COST_CALCULATOR_LOSS, $msg);
+        $t->assert_true($test_name, $calc_lnk->is_calculator_refinement());
+        // negative: a refining phrase without the calculator view is no calculator
+        $test_name = 'a triple by which a phrase without the calculator view refines is no calculator refinement';
+        $no_calc_lnk = $no_calc_lst->get_by_name(triple_names::GLOBAL_WARMING_COST_CALCULATOR, $msg);
+        $t->assert_false($test_name, $no_calc_lnk->is_calculator_refinement());
+        $test_name = 'a triple with another verb is no calculator refinement';
+        $gw_trp = $calc_lst->get_by_name(triple_names::GLOBAL_WARMING, $msg);
+        $t->assert_false($test_name, $gw_trp->is_calculator_refinement());
+        $test_name = 'the calculators of the links are listed once each';
+        $calc_count = $calc_lst->calculators()->count();
+        $t->assert($test_name, $calc_count, 2);
+        $test_name = 'a link of a phrase without the calculator view adds no calculator';
+        $no_calc_count = $no_calc_lst->calculators()->count();
+        $t->assert($test_name, $no_calc_count, 0);
+        $test_name = 'a calculator refines the problem and the measure of the numbers that it explains';
+        $calc_refines = $calc_lst->calculator_refines();
+        $loss_refines = $calc_refines[-triple_names::GLOBAL_CLIMATE_CHANGE_COST_ID] ?? [];
+        $t->assert($test_name, $loss_refines, [-triple_names::GLOBAL_WARMING_ID, -triple_names::POTENTIAL_LOSS_ID]);
+        $test_name = 'a phrase without the calculator view refines nothing for a number';
+        $t->assert($test_name, $no_calc_lst->calculator_refines(), []);
 
         $t->subheader($ts . 'all rows style');
         // the ranking has as many rows as the unit config allows, so the cut is forced with the

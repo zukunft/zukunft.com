@@ -799,7 +799,7 @@ class convert_csv
      * @param array $val a value of the definition
      * @return bool true if the value names a column item or a triple template, so that it is written per row
      */
-    private function is_template(array $val): bool
+    function is_template(array $val): bool
     {
         $phr_names = $val[json_fields::WORDS] ?? [];
         return array_any($phr_names, fn(string $name) => $this->is_column($name) or $this->is_template_name($name));

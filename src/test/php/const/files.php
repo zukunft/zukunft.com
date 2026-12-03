@@ -292,6 +292,9 @@ class files
     CONST string SCENARIO_SAVE_REFUSED = 'save_refused';
     // the scenario that ends with the settings that the clicks on the detail table of the preview show
     CONST string SCENARIO_PREVIEW_DETAIL_PARTS = 'preview_detail_parts';
+    // the scenarios that press Import and choose the json file of a page or a file that is no json
+    CONST string SCENARIO_IMPORT_FILE = 'import_file';
+    CONST string SCENARIO_IMPORT_NO_JSON = 'import_no_json';
     // the messages of the scenarios that the write test saves and undoes
     CONST string UPDATE_PUT_PV_CAPACITY_LABEL = test_paths::WEB_CALCULATOR_EDITOR_RES . self::UI_PUT_PREFIX . self::SCENARIO_PV_CAPACITY_LABEL . self::JSON;
     CONST string UPDATE_PUT_SOURCE_DESCRIPTION = test_paths::WEB_CALCULATOR_EDITOR_RES . self::UI_PUT_PREFIX . self::SCENARIO_SOURCE_DESCRIPTION . self::JSON;
@@ -584,6 +587,7 @@ class files
     CONST string IMPORT_NPP_CH_COST_CALC = test_paths::IMPORT . 'npp_ch_cost_calc' . self::JSON;
     CONST string IMPORT_POWER_DEVOLUTION_PARADOX = test_paths::IMPORT . 'power_devolution_paradox' . self::JSON;
     CONST string IMPORT_SWISS_LIVESTOCK_WITHOUT_IMPORT = test_paths::IMPORT . 'swiss_livestock_without_import' . self::JSON;
+    CONST string IMPORT_TAX_EFFECTS = test_paths::IMPORT . 'tax_effects' . self::JSON;
     CONST string IMPORT_TRUE_COSTS_CLIMATE_CHANGE = test_paths::IMPORT . 'true_costs_climate_change' . self::JSON;
     CONST string IMPORT_WHY_ASK_WHY = test_paths::IMPORT . 'why_ask_why' . self::JSON;
     CONST string IMPORT_EDGE_FIXED_GENERATED_NAME = test_paths::IMPORT_EDGE_CASES . 'fixed_generated_name' . self::JSON;
@@ -729,6 +733,8 @@ class files
     CONST string JSON_FORMAT_TEST_WORDS = 'words_compact' . self::JSON;
     CONST string JSON_FORMAT_TEST_VALUE_LIST = 'value_list_compact' . self::JSON;
     CONST string JSON_FORMAT_TEST_LONG_LINE = 'long_line_expanded' . self::JSON;
+    // the word names that json_validation accepts although they join other words e.g. the unit symbol kWh
+    CONST string JSON_WORD_JOIN_EXCEPTIONS = test_paths::UNIT_JSON . 'word_join_exceptions' . self::TXT;
 
     const array TEST_DATA_FILES = [
         self::IMPORT_POPULISM_FERMI_ESTIMATE,
@@ -814,6 +820,7 @@ class files
         self::IMPORT_CH_BANKING_AND_TAX,
         self::IMPORT_CH_NEWS_ADVERB_MARKET,
         self::IMPORT_BACKFIRE_EFFECT,
+        self::IMPORT_TAX_EFFECTS,
     ];
 
 

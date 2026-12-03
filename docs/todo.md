@@ -8,15 +8,11 @@ A proper issue ticket should be created for these TODOs notes:
     TODO target approche to finish frontend: small commits and final solution
 
     TODO add new ch npp (AKW) example as test on smartvote for initiatives
-    TODO add table editor
     TODO add on results a latex formula tooltip with the calculation
-    TODO fix all Prio 0
     TODO add job dashboard to normal users 
     TODO the admin dashboard the x most changed user settings
     TODO add default ranking 
     TODO add more related phrases, values and results to the results shown on the start page
-    TODO make it more clear that the pinned views are not the legal pages
-    TODO limit the prime phrase id by the int number that can be processed in JavaScript
     TODO add a FAQ to the main page with 'Will this not be replaced by LLM AI'?
     TODO add a short welcome text to the frontpage that explains the what it can be used for with a very few words;methon the difference to an internet search and KI
     TODO allow to search for more than one word
@@ -34,7 +30,6 @@ A proper issue ticket should be created for these TODOs notes:
 
     TODO try to improve the reaction time by moving the page creation and api request fulfillment to paralell processes so that at least cached pages can be returned even if other processes are running
     TODO if for e.g. http://localhost/http/view.php?m=1&dla=table_chart a version without user specific data exists in cache but not yet a user specific version, return the standard and start a parallel process to create the user page or user overlay
-    TODO add equity calculator example
     TODO add CBAM calculator example
     TODO add calculator for SNSF decitions (what should snf.ch focus on)
     TODO if in the calculator Editor an unknown word is typed use a local embadding model model to suggest a wikipedia link and a list of suggested triples, if the new word has spaces or other parts suggest using the parts and create a triple
@@ -113,7 +108,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO finish the frontend component tests
     TODO create the frontend page reaction flow tests
     TODO add test to check that all components show the expected html result
-    TODO check that all words and triples on of the config file have a const in words and triples
     TODO fix issues in the unit tests for all component types ('Component display test' in src/test/php/unit_ui/base_ui_tests.php)
     TODO test user activate and password reset
     TODO Include the user overwrites in the usage and include the usage in the csv compare
@@ -125,8 +119,6 @@ A proper issue ticket should be created for these TODOs notes:
          add to src/test/resources/import/fermi_estimates.json the calculation for the potentail gain, the risk aand the next test step in currency and htp
     TODO review the import in full test so that each file is only imported once
     TODO add to import the option to create a warning if the user changes a object parameter to make sure that the system user does not import contradicting data
-    TODO in import calculate the result values once based on the data_object and report an error if the result values cannot be reproduced and add a sample json for the fail test to src/test/resources/import/inconsistency_tests
-         after data import check that the result values can be reproduced
 
 
     TODO add an auto fallback path to a single "too much trafic" frontpage
@@ -156,7 +148,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO review the CHF page
          add the values with the highest impact
 
-    TODO check how to shorten the urls e.g. that www.zukunft.com/login calls www.zukunft.com/http/view.php?m=61 
     TODO create a job that moves values and formulas from the symbol word to the main phrase
     TODO if a change is above a certain (config.yaml value) level change the background color to indicate the risk
 
@@ -168,7 +159,6 @@ A proper issue ticket should be created for these TODOs notes:
          4. add import test cases for src/test/resources/import/import_test_edge_cases/fixed_generated_name.json
     TODO use the name "nud" (New User Default) for the default data that should be used if the user has not done an overwrite
     TODO use the name "psv" (Public Standard Value) for values and results that are no read and write restrictions 
-    TODO fix all prio 0 TODO including unit tests
     TODO use the url_var class const for all url vars
     TODO check that the user changeable config parameters 'lists.separator.entry' and 'lists.separator.caterory' are use for all one line lists shown the the user
     TODO check that the api, url and import mapper just map the fields
@@ -190,7 +180,6 @@ A proper issue ticket should be created for these TODOs notes:
          - add_admin:      to add a non translatable message to the admin
          - add_develop:    to add a non translatable message for developers
          - merge (ex add): to merge two messages into one
-    TODO check the formula test coverage via script
     TODO split the formula backend class into formula_base, formula_calc and the interface formula class
     TODO group the function by suggested test category which is unit, db read or db write
          and check automatically that each case is at least covered by a test
@@ -202,10 +191,6 @@ A proper issue ticket should be created for these TODOs notes:
          - a type assigns coded functionality to one object
          - a predicate assigns coded functionality to an object link between two objects
          - a specific predicate can be named ..._type e.g. view_relation_type is actually a predicate
-    TODO deprecate global $usr and use instead only
-         - the requesting user which is part of the Message $msg object
-         - the object owner which is a ->usr var within the object
-         - the sandbox root object owner which is a ->owner var of the sandbox object
     TODO add a coding rule test that checks
          - there is at least one succes and on fail test for each function
          - classes are no longer than 1000 lines
@@ -219,8 +204,6 @@ A proper issue ticket should be created for these TODOs notes:
            and create an md function overview document 
          - check that all function have at least one unit test e.g. for the library assume that the unit test is in test/unit/library_tests.php 
          - the var names are using the three char based names whereas functions that might take longer use the full name
-    TODO create a assert_user_message function that checks if an unexpected user_message has been created 
-    TODO the workflow should modify the url array and e.g. replace to_confirm with confirmed
     TODO messages should be shown to the user in the top right corner with an evelopm symbol with a colored dot
     TODO critical messages related to th just pressed button are should above the button so that the button move down
     TODO make all private vars public that have a public set or get function 
@@ -230,7 +213,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO add a color theme per view
     TODO use the view (db) version to update the database by using a next_step-php
     TODO create a seperate php session for backend, frontend and test and from test test the login prozess
-    TODO on term load by name get the formula before the word to avoid loading the formula link word instade of the formula
     TODO cleanup init.php to speed up the api
          make init.php as small and fast as possible
          make const.php as small and fast as possible
@@ -238,7 +220,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO review include so that it is one directional and remove in parent objects the include of a child object
                         so the child includes the parent but the perant never a child
     TODO use the user_message object to collect all messages to the user and present the result to the user
-    TODO note what has to be changed based on the old http scripts (done: about)
     TODO add to all sortable objects the fields usage (int) and the impact (float) for fast sorting 
          because objects can only be sorted by one criteria and the usage is the fallback;
          the phrase that should be used to calculate the impact is defined in the config file
@@ -280,14 +261,10 @@ A proper issue ticket should be created for these TODOs notes:
          - keep object inheritance tree
          - keep highlight of word, value formula
 
-    TODO Substeps: create insert, update and delete sql create tests for the main objects (TODO activate db write)
-                   include the log in the prepared sql write statement
     TODO combine db_row and std_row for with-log use of update word
     TODO start all tests with setting the var $test_name
     TODO move the read db tests from the write test classes to the read test classes
     TODO create the test objects always based on functions in create_test_objects
-    TODO use with-log for insert links e.g. triple
-    TODO use with-log for insert values
     TODO Substeps: create insert, update and delete sql create tests for the remaining objects
     TODO Substeps: move all display functions from the backend objects to the frontend
     TODO Substeps: sort and group the functions in a class e.g. based on the word class sample
@@ -299,7 +276,6 @@ A proper issue ticket should be created for these TODOs notes:
 
     TODO Release 0.0.5
 
-    TODO save the config for backend, frontend and user as a cache json file and use to trigger for recreation
     TODO create a 'manipulated' fortune weel where the sice of the sections are base on the aggregated rating of a country from the travel score
     TODO activate the class section test
     TODO include owner and user in im- and export
@@ -320,7 +296,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO move common api code parts to a separate class
     TODO include the field names in the openapi definition check
 
-    TODO validate the word id const used in the program
     TODO make sure that import of a word without type does not overwrite the type defined in the database use e.g. percent as a test case
     TODO code review
     TODO check the order of the class sections
@@ -343,13 +318,10 @@ A proper issue ticket should be created for these TODOs notes:
     TODO use the possibility to highlight a few (up to 3) entries in a selection list and use it e.g. for the phrase type selector
     TODO add a tooltip text to selection lists like the phrase type
     TODO fille the view selection list with some default values
-    TODO add the triple weight
     TODO add the reserved triple "most relevant" e.g. to define a sort criteria for each phrase and as a sample sort the currencies by last years trading volumn  
     TODO allow views to be depedend on other and allow add, replace and remove of components of the original mask
     TODO make it possible to change the parent view and while changing either keep the view or keep the chances or a combination of both
     TODO for user_values allow a source 0=not set or exclude the source_id from the prime index?
-    TODO add import fail test to check the error message creation
-    TODO on import create a fail message if the import tries to import a word that exists already as a formula (or create a user-specific word and rename the formula)
     TODO test if a table with 1, 2, 4, 8, 16, 32 or 64 smallint key is faster and more efficient than a table with one bigger index
     TODO create an use the figure database view
     TODO clean up the phrase_list (and triple_list and word_list) cfg/class and add unit and db read tests for all
@@ -369,35 +341,25 @@ A proper issue ticket should be created for these TODOs notes:
     TODO import values and formulas from open Access studies and validate the results and figures
     TODO add system parameter to include the log write into the crud sql statements or use separate statements for log
     TODO combine phrase_group_word_links and phrase_group_triple_links to group_phrase_links
-    TODO add a simple value format where the json key is used as the phrase name e.g "system config target number of selection entries": 7
     TODO add system and user config parameter that are e.g. 100 views a view is automatically frozen for the user
     TODO add a trigger to the message header to force the frontend update of types, verbs und user configuration if needed
-    TODO use words and values also for the system and user config
-    TODO create a config get function for the frontend
     TODO cleanup the object vars and use objects instead repeating ids
-    TODO remove the old frontend objects based on the api object
     TODO remove the dsp_obj() functions (without api objects where it can be used for unit tests) and base the frontend objects only on the api json message
     TODO add at least one HTML test for each class
-    TODO remove all dsp_obj functions from the model classes
     TODO make sure that im-and export and api check all objects fields
     TODO move all test const to the api class or a test class
     TODO check the all used object are loaded with include once
-    TODO base the html frontend objects (_ui) on the api JSON using the set_from_json function
     TODO check that in the API            messages the database id is used for all preloaded types e.g. phrase type
     TODO check that in the im- and export messages the     code id is used for all preloaded types e.g. phrase type
     TODO always use a function of the test_new_obj class to create a object for testing
     TODO create unit tests for all display object functions
-    TODO remove the set and get functions from the api objects and make them as simple as possible
-    TODO move the include_once calls from zu_lib to the classes
     TODO check that the child classes do not repeat the parent functions
-    TODO do not base the html frontend objects on the api object because the api object should be as small as possible
     TODO cast api object in model object and dsp object in api object and add the dsp_obj() function to model object
     TODO define all database field names as const
     TODO for reference field names use the destination object
             e.g. for the field name phrase_group_id use phrase_group_db::FLD_ID
     TODO if a translation is missing offer the user to translate the message
     TODO rename phrase_group to group
-    TODO move the time field of phrase groups to the group
     TODO check that all times include the time zone
     TODO unit test: create a unit test for all possible class functions next to review: formula expression
     TODO check that all dummy function that are supposed to be overwritten by the child object create a error if overwrite is missing
@@ -423,7 +385,6 @@ A proper issue ticket should be created for these TODOs notes:
     after that this should be done while keeping step 1. to 4. for each commit:
     TODO check the consistency of the object var default values e.g. if == null is used it must be possible that the var is null
     TODO in api use always field names from the api object
-    TODO reduce the api objects as much as possible and move functionality to the cfg object
     TODO review unit, read and write tests
          each test should be with one line e.g. $t->assert_sql_table_create($wrd);
          3 to 7 tests should be within a block starting with $t->subheader(' ....
@@ -460,9 +421,7 @@ A proper issue ticket should be created for these TODOs notes:
     TODO check that all relevant vars are forwarded from the backend object to the api and display object
     TODO add a system execution time measurement that covers e.g. the import of words (values, ...) ber second
     TODO validate the import before staring the import e.g. check if a triple has always from, verb and to
-    TODO create a word-list for import where just the names are listed without further indications
     TODO the first frontend should look like Excel wit a big empty sheet and file save and load and only a few suggestions while writing to a cell
-    TODO remove the time phrase from result
     TODO rename change and change_log to change
     TODO rename sys_log to log
     TODO log the changes of system tables like the ip blacklist with the SQL based standard log
@@ -472,7 +431,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO use the api json message header for all api messages
     TODO check if reading triples should use a view to generate the triple name and the generated name
     TODO use the sandbox list for all user lists
-    TODO always sort the phrase list by id before creating the group id
     TODO to force sorting of the phrase for a group use triples
     TODO use in the frontend only the code id of types
     TODO use in the backend always the type object instead of the db type id
@@ -488,19 +446,13 @@ A proper issue ticket should be created for these TODOs notes:
     TODO create a vue.js based frontend
     TODO add users to add python based hooks on types and verbs with a zukunft.com object model
     TODO add terraform.io script for deployments
-    TODO automatically measure the test coverage (e.g. the number of facade functions that have a positive and negative test)
     TODO capsule (change from public to private or protected) all class vars that have dependencies e.g lst of user_type_list
     TODO split frontend and backend an connect them using api objects
     TODO add a text export format to the display objects and use it for JSON import validation e.g. for the travel list
-    TODO add simple value list import example
-    TODO add environment variables e.g. for the database connection
-    TODO check the add foreign database keys are defined
     TODO check that all fields used in the frontend API are referenced from a controller::FLD const
     TODO check that all fields used for the export are referenced from a export::FLD const
     TODO add a key store for secure saving of the passwords
     TODO add a trust store for the base url certificates to avoid man in the middle attacks
-    TODO add simple value list table with the hashed phrase list as key and the value
-    TODO add a calculation validation section to the import
     TODO add a text based view validation section to the import
     TODO by default do not use SQL joins also to be able to move the user overwrites to a separate database server
     TODO add a second line of defence e.g. prevent that the web client is using all resources (CPU, memory)
@@ -510,9 +462,6 @@ A proper issue ticket should be created for these TODOs notes:
          and the small object contains basically e.g. the id and the name
     TODO add a simple UI API JSON to text frontend for the view validation
     TODO exclude any search objects from list objects e.g. remove the phrase from the value list which implies to split the list loading into single functions such as load_by_phr
-    TODO use a key-value table without a phrase group if a value is not user-specific and none of the default settings has been changed
-         for the key-value table without a phrase group encode the key, so that automatically a virtual phrase group can be created
-         e.g. convert -12,3,67 to something like 4c48d5685a7e with the possibility to reverse
     TODO create db id sync tables (with this_pod_db_id, foreign_pod, foreign_db_id)
          each pod can create its own database id for words, triple, formulas and users
          if the id request from the master pod takes too long
@@ -535,30 +484,21 @@ A proper issue ticket should be created for these TODOs notes:
     TODO order the phrase types by behaviors
     TODO create a least only test case for each phrase type
     TODO create a behavior table to assign several behaviors to one type
-    TODO complete rename word_type to phrase_type
     TODO cleanup object by removing duplicates
     TODO call include only if needed
     TODO allow to link views, components and formulas to define a successor
     TODO for phrases define the successor via special verbs
     TODO use the git concept of merge and rebase for group changes e.g. if some formulas are assigned to a group these formulas can be used by all members of a group
     TODO additional to the git concept of merge allow also subscribe or auto merge
-    TODO create a simple value table with the compressed phrase ids as a key and the value as a key-value table
     TODO check that all class function follow the setup suggested in user_message
     TODO use log only for unexpected errors an warnings where the user has probably no chance ti fix it
-    TODO move all tests to a class that is extended step by step e.g. test_unit extends test_base, ...
-    TODO make sure that no word, phrase, verb and formula have the same name by using a name view table for each user
-    TODO add JSON tests that check if a just imported JSON file can be exactly recreated with export
     TODO if a formula is supposed to be created with the same name of a phrase suggest to add (formula) at the end
     TODO create a test case where one user has created a word and another user has created a formula with the same name
     TODO all save and import functions should return an empty string, if everything is fine and otherwise the error message that should be shown to the user
     TODO in load_standard the user id of db_con does not need to be set -> remove it
-    TODO create json config files for the default and system views
-    TODO add JSON im- and export port for verbs
     TODO remove the database fields from the objects, that are already part of a linked object e.g. use ref->phr->id instead of ref->phr_id
     TODO allow to load user via im- and export, but make sure that no one can get higher privileges
     TODO replace to id search with object based search e.g. use wrd_lnk->from->id instead of wrd_lnk->from_id
-    TODO add im- and export of users and move the system user loading to one json
-    TODO create the unit tests for the core elements such as word, value, formula, view
     TODO review types again and capsule (move const to to base object e.g. the word type time to the word object)
     TODO for import offer to use all time phrases e.g. "year of fixation": 1975 for "speed of light"
     TODO create an automatic database split based on a phrase and auto sync overlapping values
@@ -596,7 +536,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO use the object constructor if useful
     TODO capsule all critical functions in classes for security reason, to make sure that they never call be called without check e.g. database reset
     TODO to speed up create one database statement for each user action if possible
-    TODO split the user sandbox object into a user sandbox base object and extend it either for a named or a link object
     TODO remove e.g. the word->type_id field and use word->type->id instead to reduce the number of fields
     TODO try to use interface function and make var private to have a well defined interface
     TODO remove all duplicates in objects like the list of ids and replace it by a creation function; if cache is needed do this in the calling function because this knows when to refresh
@@ -614,8 +553,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO auto create two triple for an OR condition in a value selection; this implies that to select a list of values only AND needs to be used and brackets are also not needed
     TODO add a phrase group to sources and allow to import it with "keys:"
     TODO allow to assign more phrases to a source for better suggestion of sources
-    TODO add a request time to each frontend request to check the automatically the response times
-    TODO check that all external links from external libraries are removed, so that the cookie disclaimer can be avoided
     TODO reduce the size of the api messages to improve speed
     TODO add a slider for admin to set the balance between speed and memory usage in the backend (with a default balanced setting and a auto optimize function)
     TODO add a slider for the user to set the balance between speed and memory usage in the frontend and display the effect in a chart with speed increase vs memory usage
@@ -624,8 +561,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO explain why the target build up user needs to be intelligent, but without targeting power
     TODO add example why nobody should own more than the community is spending to save one persons life
     TODO add example how the car insurance uses the value of one person life to calculate the premium and the health insurance for the starting age for gastro check
-    TODO make sure that "sudo apt-get install php-dom" is part of the install process
-    TODO before deleting a word make sure that there are not depending triples
     TODO Include in the message the user@pot or usergroup@pot that can read, write and export the data and who is owner
     TODO base all messages to the final user on a language translation (whereas all log messages are for admin only and only in english)
     TODO Export of restricted data is always pgp secured and the header includes the access rights,
@@ -637,8 +572,6 @@ A proper issue ticket should be created for these TODOs notes:
     TODO for behavior that should apply to several types create a property/behavior table with an n:m reration to phrase types e.g. "show preferred as column" for time phrases
     TODO create a user view for contradicting behaviour e.g. if time should be shown in column, but days in rows
     TODO save time series data in datetime/value tables where the table name contains the group id e.g. TS_0C+0e+12+13+ for inhabitant of Switzerland in Mio
-    TODO add a text table for string and prosa that never should be used for selection
-    TODO add a date table to save dates in an efficient way
     TODO create a alternative backend based on Rust for better speed
     TODO all pods write change requests first to its own database
     TODO if the local pod is not the master pod for the phrase, the change is transferred to the master pod

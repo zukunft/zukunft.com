@@ -32,6 +32,7 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit_ui;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
@@ -65,6 +66,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
@@ -117,6 +119,21 @@ class use_case_ui_tests
     // the fields of the message of the refused save scenarios (saveAnswered of calculator_editor_scenarios.js)
     const string RELOGIN_LINK = 'login_link';
     const string RELOGIN_URL = 'login_url';
+    // the fields of the message of the import scenarios and of each fetch in it (pressImport of calculator_editor_scenarios.js)
+    const string IMPORT_SHOWN = 'shown';
+    const string IMPORT_CALLS = 'calls';
+    const string IMPORT_PHRASE = 'phrase';
+    const string IMPORT_NOTICE = 'notice';
+    const string CALL_METHOD = 'method';
+    const string CALL_ROUTE = 'route';
+    const string CALL_BODY = 'body';
+    // the element with the text of the chosen file and the name of the file that is no json (calculator_editor_scenarios.js)
+    const string IMPORT_FILE_TEXT_ID = 'importFileText';
+    const string NO_JSON_NAME = 'no_json.json';
+    // the parts of an export that the editor does not send to the json import (IMPORT_SKIP_KEYS of calculator_editor.js)
+    const array IMPORT_SKIP_KEYS = [json_fields::TYPE_NAME, json_fields::USER_ID, json_fields::RESULTS];
+    // the root of the editor on a file page, below which it calls the api (boot of calculator_editor.js)
+    const string FILE_PAGE_ROOT = '/';
     // the fields of a section of the page structure in the message of the arguments_collapsed scenario and the key of the arguments
     const string TREE_LIST = 'list';
     const string TREE_LIST_OPEN = 'open';
@@ -1578,6 +1595,7 @@ class use_case_ui_tests
         $this->table_editor_tests($t, $ts);
         $this->calculator_save_tests($t, $ts);
         $this->calculator_editor_scenario_tests($t, $ts);
+        $this->calculator_editor_import_tests($t, $ts);
         $this->calculator_editor_argument_tests($t, $ts);
         $this->table_editor_scenario_tests($t, $ts);
 
@@ -2775,6 +2793,63 @@ class use_case_ui_tests
     }
 
     /**
+     * the import of a json file in the calculator editor: the user presses Import and chooses the file, the editor
+     * sends it without the parts of an export to the json import of the pod and then loads the page phrase of the file;
+     * the actions run in a headless browser, so without a browser the tests are skipped with a warning
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $ts the name of the test section
+     */
+    private function calculator_editor_import_tests(test_cleanup $t, string $ts): void
+    {
+        global $mtr;
+        $lib = new library();
+        $brw = new headless_browser();
+        $browser_name = $brw->start();
+        $t->subheader($ts . 'calculator editor import in ' . $browser_name);
+        if ($browser_name == '') {
+            $t->dsp_warning('no headless browser found, so the calculator editor import tests are skipped');
+        } else {
+            $file = cfg_files::CLIMATE_CHANGE_COSTS_FILE;
+            $page = $this->scenario_page($brw, test_files::CALCULATOR_EDITOR, test_files::CALCULATOR_EDITOR_SCENARIOS, $file);
+            $import = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_IMPORT_FILE), true) ?? [];
+            $calls = $import[self::IMPORT_CALLS] ?? [];
+            $test_name = 'the import button is shown on a pod';
+            $t->assert_true($test_name, $import[self::IMPORT_SHOWN] ?? false);
+            $test_name = 'the chosen file is sent to the json import of the pod';
+            $put = $calls[0] ?? [];
+            $t->assert($test_name, $put[self::CALL_METHOD] ?? self::SCENARIO_NOT_ENDED, rest_ctrl::PUT);
+            $test_name = '... at the route of the json import';
+            $put_route = self::FILE_PAGE_ROOT . url_var::API_PATH . rest_ctrl::JSON . self::FILE_PAGE_ROOT;
+            $t->assert($test_name, $put[self::CALL_ROUTE] ?? '', $put_route);
+            $test_name = '... with the data of the file without the parts of an export';
+            $sent = json_decode($put[self::CALL_BODY] ?? '', true) ?? [];
+            $sent_json = json_encode($sent, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            $t->assert($test_name, $sent_json, $this->import_sent_json($file));
+            $test_name = '... and the editor loads the page phrase of the file afterwards';
+            $file_json = json_decode(file_get_contents($file), true) ?? [];
+            $page_name = $file_json[json_fields::SELECTION][0][json_fields::NAME] ?? '';
+            $t->assert($test_name, $import[self::IMPORT_PHRASE] ?? '', $page_name);
+            $test_name = '... by its name';
+            $load = $calls[1] ?? [];
+            $list_route = $lib->camelize_ex_1($lib->class_to_name(phrase_list_ui::class));
+            $load_route = self::FILE_PAGE_ROOT . url_var::API_PATH . $list_route . self::FILE_PAGE_ROOT
+                . '?' . url_var::PATTERN . '=' . rawurlencode($page_name);
+            $t->assert($test_name, $load[self::CALL_ROUTE] ?? '', $load_route);
+            // negative: a file that is no json is named in a notice and not sent
+            $no_json = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_IMPORT_NO_JSON), true) ?? [];
+            $test_name = 'a file that is no json is not sent';
+            $t->assert($test_name, $no_json[self::IMPORT_CALLS] ?? self::SCENARIO_NOT_ENDED, []);
+            $test_name = '... but named in a notice';
+            $no_json_var = [msg_id::VAR_NAME => self::NO_JSON_NAME];
+            $no_json_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_IMPORT_NO_JSON, $no_json_var]], $mtr);
+            $t->assert($test_name, $no_json[self::IMPORT_NOTICE] ?? '', $no_json_txt);
+            unlink($page);
+        }
+        $brw->stop();
+    }
+
+    /**
      * the pro and contra arguments in the calculator editor of the Swiss NPP vote: the section starts collapsed above
      * the inputs, and a changed, moved, added or removed argument is sent as the change of its claim triple, like the
      * changed hideable lead text of the page as the change of its triple; the
@@ -2995,13 +3070,44 @@ class use_case_ui_tests
      * @param headless_browser $brw the started headless browser
      * @param string $page the name of the snapshot in the use case folder e.g. test_files::CALCULATOR_EDITOR
      * @param string $scenarios the path of the scenarios script e.g. test_files::CALCULATOR_EDITOR_SCENARIOS
+     * @param string $import_file the path of the json file that the import scenario chooses, '' for none
      * @return string the path of the copy in the temp folder, which the caller removes
      */
-    private function scenario_page(headless_browser $brw, string $page, string $scenarios): string
+    private function scenario_page(headless_browser $brw, string $page, string $scenarios, string $import_file = ''): string
     {
         $html = file_get_contents(test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES
             . $page . test_files::HTML);
+        if ($import_file != '') {
+            $html = str_replace('</body>', $this->import_file_element($import_file) . '</body>', $html);
+        }
         return $brw->page_copy($html, $scenarios);
+    }
+
+    /**
+     * @param string $import_file the path of the json file that the import scenario chooses
+     * @return string the html element with the text and the name of the file (IMPORT_FILE_TEXT_ID of
+     *                calculator_editor_scenarios.js); a "</" of the json is escaped, so the text cannot end the element
+     */
+    private function import_file_element(string $import_file): string
+    {
+        $text = str_replace('</', '<\/', file_get_contents($import_file));
+        $name = htmlspecialchars(basename($import_file));
+        return '<script type="application/json" id="' . self::IMPORT_FILE_TEXT_ID . '" data-name="' . $name . '">'
+            . $text . '</script>';
+    }
+
+    /**
+     * @param string $import_file the path of the json file that the import scenario chooses
+     * @return string the json that the editor sends to the json import: the file without the parts of an export,
+     *                encoded like the sent json, so that e.g. 2.0 of the file and 2 of the browser are the same
+     */
+    private function import_sent_json(string $import_file): string
+    {
+        $json = json_decode(file_get_contents($import_file), true) ?? [];
+        foreach (self::IMPORT_SKIP_KEYS as $key) {
+            unset($json[$key]);
+        }
+        return json_encode($json, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 
     /**

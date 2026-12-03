@@ -61,7 +61,7 @@
       "name": "person"
     },
     {
-      "name": "full-time"
+      "name": "full"
     },
     {
       "name": "equivalent"
@@ -829,6 +829,12 @@
       "from": "stability",
       "verb": "of",
       "to": "price"
+    },
+    {
+      "name": "full-time",
+      "from": "time",
+      "verb": "kind of",
+      "to": "full"
     },
     {
       "name": "full-time equivalent",

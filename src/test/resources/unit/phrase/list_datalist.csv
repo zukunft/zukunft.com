@@ -1,23 +1,23 @@
 phrase_id,phrase_name
--711,cash flow statement
--709,income taxes
--708,cash flow
--542,CHF is symbol for Swiss franc
--373,Zurich Insurance
--267,global warming (global problem)
--264,happy time points
--211,education can be global problem
--210,poverty (global problem)
--208,health can be a global problem
--207,populism (global problem)
--202,time points
--199,global warming potential
--198,global warming
--175,Geneva (city)
--174,Bern (city)
--173,Zurich (canton)
--172,Zurich (city)
--170,global problem
+-717,cash flow statement
+-715,income taxes
+-714,cash flow
+-548,CHF is symbol for Swiss franc
+-379,Zurich Insurance
+-273,global warming (global problem)
+-270,happy time points
+-217,education can be global problem
+-216,poverty (global problem)
+-214,health can be a global problem
+-213,populism (global problem)
+-208,time points
+-205,global warming potential
+-204,global warming
+-181,Geneva (city)
+-180,Bern (city)
+-179,Zurich (canton)
+-178,Zurich (city)
+-176,global problem
 -89,𝑒 (unit symbol)
 -87,Pi (math)
 -5,π (unit symbol)
@@ -38,57 +38,57 @@ phrase_id,phrase_name
 135,2019
 136,2020
 137,number
-229,million
-230,billion
-231,percent
-271,Bern
-272,canton
-274,city
-275,company
-277,fact
-278,Geneva
-279,government
-280,global
-281,group
-282,hand
-283,inhabitants
-285,man
-286,part
-287,person
-288,place
-291,problem
-292,Switzerland
-294,way
-295,woman
-296,work
-297,world
-299,Zurich
-312,solution
-320,potential
-324,climate
-327,warmer
-331,populism
-347,health
-349,poverty
-351,education
-363,happy
-365,points
-368,htp
-369,trillion
-399,income
-402,tax
-474,2013
-475,2014
-476,2015
-477,2016
-478,2017
-479,2018
-482,total
-541,USD
-555,CHF
-696,ABB
-697,Vestas
-698,sales
-699,cash
-700,statement
-702,parts
+224,million
+225,billion
+226,percent
+266,Bern
+267,canton
+269,city
+270,company
+272,fact
+273,Geneva
+274,government
+275,global
+276,group
+277,hand
+278,inhabitants
+280,man
+281,part
+282,person
+283,place
+286,problem
+287,Switzerland
+289,way
+290,woman
+291,work
+292,world
+294,Zurich
+307,solution
+315,potential
+319,climate
+322,warmer
+326,populism
+342,health
+344,poverty
+346,education
+358,happy
+360,points
+363,htp
+364,trillion
+394,income
+397,tax
+469,2013
+470,2014
+471,2015
+472,2016
+473,2017
+474,2018
+477,total
+536,USD
+550,CHF
+691,ABB
+692,Vestas
+693,sales
+694,cash
+695,statement
+697,parts

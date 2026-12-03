@@ -157,6 +157,16 @@ class coding_rule_tests
         . 'except in the system language, which shows the message id itself, and each document of the about page '
         . 'needs a translation with the same headings per level, which src/main/resources/translations/docs.csv names' . "\n\n";
     const string TRANSLATION_FINDINGS_NONE = 'no findings';
+    // word names for the tests of the joined word checks of json_validation
+    const string WORD_HYPHEN = 'smoke-free';
+    const string WORD_HYPHEN_PROPER = 'Guinea-Bissau';
+    const string WORD_HYPHEN_DATE = '2024-12-31';
+    const string WORD_DIGIT_LETTER = 'CO2eq';
+    const string WORD_COMBINED = 'CHFPerShare';
+    const array WORD_COMBINED_PARTS = ['chf', 'per', 'share'];
+    const string WORD_UNIT_SYMBOL = 'kWh';
+    const string WORD_PREFIX = 'non-';
+    const string WORD_WITH_PREFIX = 'non-compete';
 
     // the text of a stub that a child class must overwrite e.g. 'name not overwritten by ' . $this::class
     const string STUB_MARK = 'not overwritten by';
@@ -496,6 +506,8 @@ class coding_rule_tests
         // TODO Prio 3 maybe switch it on as a warning
         //$this->json_no_measured_value_tests($t);
         $this->json_value_source_tests($t);
+        $this->json_word_space_tests($t);
+        $this->json_word_join_tests($t);
         $this->json_value_number_type_tests($t);
         $this->json_source_link_tests($t);
         $this->json_view_component_defined_tests($t);
@@ -1255,7 +1267,7 @@ class coding_rule_tests
     /**
      * verify that the source check of json_validation lists a measured value without a source
      * and a source that the file does not define, but neither an assumed, modelled or calculated
-     * value, a setting of an input field nor a value with a defined source; the main data is only
+     * value, a setting of an input field, a value template of a csv format nor a value with a defined source; the main data is only
      * listed in docs/json_findings.md and not asserted, because many values still wait for their
      * source
      *
@@ -1315,6 +1327,18 @@ class coding_rule_tests
         $test_name = '... but a measured value next to the table setting phrases still needs a source';
         $t->assert_false($test_name, in_array(words::YEAR, $chk->source_exempt_phrases()));
 
+        // convert_csv multiplies the number of a value template with a cell and writes it with the source of the csv
+        $test_name = 'a value template of a csv format without a source is not listed';
+        $fmt_arr = json_decode(file_get_contents(files_cfg::BANK_POSITION_CSV_FILE), true);
+        $hits = $chk->value_source_hits($fmt_arr);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a value of the format file that names no column of the csv is no template
+        $test_name = '... but a measured value of the format file still needs a source';
+        $fmt_arr[json_fields::VALUES] = [[json_fields::WORDS => $phr_names, json_fields::NUMBER => 1]];
+        $hits = $chk->value_source_hits($fmt_arr);
+        $missing_key = json_validation::SOURCE_MISSING . ' - ' . json_encode($phr_names, json_validation::SAMPLE_ENCODING);
+        $t->assert($test_name, array_keys($hits), [$missing_key]);
+
         $test_name = 'a value with a source of the file is not listed';
         $val = [json_fields::WORDS => $phr_names, json_fields::SOURCE_NAME => sources::WIKIDATA];
         $src = [json_fields::NAME => sources::WIKIDATA];
@@ -1326,6 +1350,121 @@ class coding_rule_tests
         $src_key = json_validation::SOURCE_NOT_IN_FILE . ' "' . sources::WIKIDATA . '" - '
             . json_encode($phr_names, json_validation::SAMPLE_ENCODING);
         $t->assert($test_name, array_keys($hits), [$src_key]);
+    }
+
+    /**
+     * verify that no word of the main data has a space, because a composition belongs in a triple of the single
+     * words, and that the check of json_validation lists a word with a space, but not a percent typed word, which
+     * stays a word, because a percent typed triple is a ratio unit that is never shown times 100 (phrase::is_ratio_unit)
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_word_space_tests(test_cleanup $t): void
+    {
+        $test_name = 'no word of the main data has a space';
+        $chk = new json_validation();
+        $names = [];
+        foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
+            $json = json_decode(file_get_contents($file_path), true);
+            $hits = is_array($json) ? $chk->word_space_hits($json) : [];
+            foreach (array_keys($hits) as $name) {
+                $names[] = basename($file_path) . ' - ' . $name;
+            }
+        }
+        $t->assert($test_name, implode(', ', $names), '');
+
+        $test_name = 'a word with a space is listed';
+        $space_name = words::PERCENT . ' ' . words::YEAR;
+        $wrd = [json_fields::NAME => $space_name];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), ['"' . $space_name . '"']);
+        // negative: a percent typed word with a space is not listed
+        $test_name = '... but not a percent typed word';
+        $wrd[json_fields::TYPE_NAME] = phrase_types::PERCENT;
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+    }
+
+    /**
+     * verify that the checks of json_validation list a word that joins other words by a hyphen, by a number followed by
+     * letters or by the case of its parts, but neither a proper noun, a number nor a name or prefix of the exceptions
+     * file, and that the main data has no such word
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_word_join_tests(test_cleanup $t): void
+    {
+        $test_name = 'no word of the main data is combined of other words';
+        $chk = new json_validation();
+        $main = [];
+        foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
+            $json = json_decode(file_get_contents($file_path), true);
+            if (is_array($json)) {
+                $main[$file_path] = $json;
+            }
+        }
+        $known = $chk->known_word_names($main);
+        $exceptions = $chk->word_exceptions();
+        $names = [];
+        $joined = [];
+        foreach ($main as $file_path => $json) {
+            foreach (array_keys($chk->word_combined_hits($json, $known, $exceptions)) as $name) {
+                $names[] = basename($file_path) . ' - ' . $name;
+            }
+            foreach (array_keys($chk->word_join_hits($json, $exceptions)) as $name) {
+                $joined[] = basename($file_path) . ' - ' . $name;
+            }
+        }
+        $t->assert($test_name, implode(', ', $names), '');
+        $test_name = 'no word of the main data is joined by a hyphen or a number followed by letters';
+        $t->assert($test_name, implode(', ', $joined), '');
+
+        $test_name = 'a word joined by a hyphen is listed';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_HYPHEN]]], []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_HYPHEN . '"']);
+        // negative: a proper noun and a date keep their hyphen
+        $test_name = '... but not a proper noun with a hyphen';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_HYPHEN_PROPER]]], []);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not a date';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_HYPHEN_DATE]]], []);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a word with a number followed by letters is listed';
+        $digit_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_DIGIT_LETTER]]];
+        $hits = $chk->word_join_hits($digit_json, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_DIGIT_LETTER . '"']);
+        // negative: a name of the exceptions file is not listed
+        $test_name = '... but not if it is a known exception';
+        $hits = $chk->word_join_hits($digit_json, [self::WORD_DIGIT_LETTER]);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a word after a prefix of the exceptions file is not listed';
+        $prefix_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_WITH_PREFIX]]];
+        $hits = $chk->word_join_hits($prefix_json, [self::WORD_PREFIX]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a name of the exceptions file without the hyphen is no prefix
+        $test_name = '... but a name without hyphen is no prefix';
+        $hits = $chk->word_join_hits($prefix_json, [rtrim(self::WORD_PREFIX, '-')]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_WITH_PREFIX . '"']);
+
+        $test_name = 'a word combined of known words by their case is listed';
+        $combined_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_COMBINED]]];
+        $hits = $chk->word_combined_hits($combined_json, self::WORD_COMBINED_PARTS, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_COMBINED . '"']);
+        // negative: a part that is no known word makes the name no combination
+        $test_name = '... but not if one part is no known word';
+        $some_parts = array_slice(self::WORD_COMBINED_PARTS, 1);
+        $hits = $chk->word_combined_hits($combined_json, $some_parts, []);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not if it is a known exception';
+        $hits = $chk->word_combined_hits($combined_json, self::WORD_COMBINED_PARTS, [self::WORD_COMBINED]);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'the exceptions file names e.g. the unit symbols';
+        $t->assert_contains($test_name, $chk->word_exceptions(), [self::WORD_UNIT_SYMBOL, self::WORD_PREFIX]);
     }
 
     /**

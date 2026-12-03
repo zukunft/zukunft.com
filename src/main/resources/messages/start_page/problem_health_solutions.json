@@ -249,7 +249,11 @@
       "name": "screening"
     },
     {
-      "name": "smoke-free"
+      "name": "smoke",
+      "description": "the gases and particles that burning tobacco or another material releases into the air"
+    },
+    {
+      "name": "free"
     },
     {
       "name": "solution"
@@ -373,6 +377,13 @@
       "verb": "is a",
       "to": "health solution",
       "description": "'tobacco tax' is one of the compared health solutions."
+    },
+    {
+      "name": "smoke-free",
+      "from": "free",
+      "verb": "of",
+      "to": "smoke",
+      "description": "without tobacco smoke e.g. a place where smoking is banned"
     },
     {
       "name": "smoke-free laws",

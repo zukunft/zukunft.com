@@ -211,13 +211,20 @@
       "name": "certification"
     },
     {
-      "name": "third-party"
+      "name": "party"
+    },
+    {
+      "name": "third"
     },
     {
       "name": "regulation"
     },
     {
-      "name": "risk-based"
+      "name": "based",
+      "description": "having something as its foundation or starting point"
+    },
+    {
+      "name": "risk"
     },
     {
       "name": "protection"
@@ -695,6 +702,12 @@
       "description": "'independent audits' is one of the compared black-box AI solutions."
     },
     {
+      "name": "third-party",
+      "from": "party",
+      "verb": "kind of",
+      "to": "third"
+    },
+    {
       "name": "third-party certification",
       "from": "certification",
       "verb": "kind of",
@@ -707,6 +720,12 @@
       "verb": "is a",
       "to": "black-box AI solution",
       "description": "'third-party certification' is one of the compared black-box AI solutions."
+    },
+    {
+      "name": "risk-based",
+      "from": "based",
+      "verb": "on",
+      "to": "risk"
     },
     {
       "name": "risk-based regulation",

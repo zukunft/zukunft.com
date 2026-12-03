@@ -253,7 +253,7 @@
       "name": "progress"
     },
     {
-      "name": "quality-adjusted"
+      "name": "quality"
     },
     {
       "name": "rebasing"
@@ -836,6 +836,12 @@
       "from": "index",
       "verb": "of",
       "to": "price"
+    },
+    {
+      "name": "quality-adjusted",
+      "from": "adjusted",
+      "verb": "to",
+      "to": "quality"
     },
     {
       "name": "quality-adjusted price index",

@@ -246,7 +246,11 @@
       "name": "public"
     },
     {
-      "name": "ranked-choice"
+      "name": "choice"
+    },
+    {
+      "name": "ranked",
+      "description": "put in an order of preference"
     },
     {
       "name": "recall"
@@ -490,6 +494,12 @@
       "verb": "is a",
       "to": "citizen participation solution",
       "description": "'multiple-choice referendum' is one of the compared citizen participation solutions."
+    },
+    {
+      "name": "ranked-choice",
+      "from": "choice",
+      "verb": "kind of",
+      "to": "ranked"
     },
     {
       "name": "ranked-choice voting",
