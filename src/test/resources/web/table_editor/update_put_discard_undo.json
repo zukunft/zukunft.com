@@ -9,7 +9,7 @@
         "words": [],
         "triples": [
             {
-                "id": 5770,
+                "id": 5930,
                 "name": "sector of revenue title",
                 "description": "Revenue by business area",
                 "from": "sector of revenue",
@@ -20,7 +20,7 @@
         "formulas": [],
         "values": [
             {
-                "id": 2382403161,
+                "id": 2382403321,
                 "number": 20
             }
         ],

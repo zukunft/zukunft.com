@@ -1339,10 +1339,18 @@ CHF per MWh, new NPP vote 2027, operating cost = 39.3
 CHF per MWh, market price, new NPP vote 2027 = 64
 BAK base case, CHF per kW, overnight construction cost = 8826
 CHF per kW, new NPP vote 2027, overnight construction cost = 8826
+2050, maximum, CHF per MWh, large rooftop PV, levelised cost = 120
+2050, minimum, CHF per MWh, large rooftop PV, levelised cost = 50
+EPR, BAK base case, CHF per MWh, new NPP, wholesale price reduction = 8
+7 to 9 CHF per MWh against the scenario without new NPP, derived from Schwarz et al. 2023
+2050, Switzerland, CHF per MWh, winter price peak, without new NPP = 132.5
+130 to 135 CHF per MWh in the most expensive winter month
 2050, Switzerland, TWh, BAK base case, winter net import with new NPP = 3.2
 with one EPR
 EPR, construction time, new NPP, year (duration unit) = 10
 2040 to 2050 after 13 years of political process and licensing
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 30 of 81
+
 EPR, CHF per MWh, new NPP, operating cost = 39.3
 personnel, maintenance, retrofits, fuel, decommissioning and waste
 AP1000, CHF per MWh, new NPP, operating cost = 37
@@ -1350,8 +1358,6 @@ AP1000, CHF per MWh, new NPP, operating cost = 37
 combined cycle, the reference of the CO2 abatement cost
 2050, hydro, CHF per MWh, levelised cost = 70
 large hydro
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 30 of 81
-
 2050, maximum, CHF per MWh, levelised cost, new NPP = 155
 2050, minimum, CHF per MWh, levelised cost, new NPP = 80
 range of the Axpo Energy Report 2026 and PSI 2017
@@ -1390,18 +1396,12 @@ conservative
 balance model; peak 8.1 TWh in 2045
 2050, maximum, CHF per MWh, levelised cost, small rooftop PV = 130
 2050, minimum, CHF per MWh, levelised cost, small rooftop PV = 60
-2050, maximum, CHF per MWh, large rooftop PV, levelised cost = 120
-2050, minimum, CHF per MWh, large rooftop PV, levelised cost = 50
-EPR, BAK base case, CHF per MWh, new NPP, wholesale price reduction = 8
-7 to 9 CHF per MWh against the scenario without new NPP, derived from Schwarz et al. 2023
-2050, Switzerland, CHF per MWh, winter price peak, without new NPP = 132.5
-130 to 135 CHF per MWh in the most expensive winter month
 Values from BFE solar statistics 2025
 percent, large PV share, new NPP vote 2027 = 0.5
 672.6 of the 1'332.9 MW of PV installed in 2025 are in plants above 100 kW, 50.5 %, rounded; the same yield of
-small and large plants is assumed, so the share of the power is the share of the production
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 31 of 81
 
+small and large plants is assumed, so the share of the power is the share of the production
 Values from BFE WACC 2026
 percent, new NPP vote 2027, renewable WACC = 0.028
 the nominal BFE rates of 2026, 3.75 % for PV and 4.45 % for wind, in real terms with an inflation of 1 % ((1 +
@@ -1446,10 +1446,10 @@ Values from Fraunhofer ISE LCOE 2024 via Faktenfackel
 2024, maximum, PV, levelised cost, Rp per kWh = 5
 2024, minimum, PV, levelised cost, Rp per kWh = 4.1
 ground-mounted, Germany, EUR cent treated as Rp
-2024, maximum, levelised cost, new NPP, Rp per kWh = 49
-EUR cent per kWh treated as Rp, Germany
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 32 of 81
 
+2024, maximum, levelised cost, new NPP, Rp per kWh = 49
+EUR cent per kWh treated as Rp, Germany
 2024, minimum, levelised cost, new NPP, Rp per kWh = 13.6
 EUR cent per kWh treated as Rp, Germany
 2024, maximum, levelised cost, onshore wind, Rp per kWh = 9.2
@@ -1491,10 +1491,10 @@ threshold, field limit down = 0
 threshold, field step = 0.05
 capacity, field limit up = 5
 capacity, field limit down = 0.5
-capacity, field step = 0.01
-WACC, field limit up = 0.12
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 33 of 81
 
+capacity, field step = 0.01
+WACC, field limit up = 0.12
 WACC, field limit down = 0.01
 WACC, field step = 0.005
 levies, field limit up = 25
@@ -1535,10 +1535,10 @@ capacity factor, field limit down = 0.6
 field limit down, system cost = 0
 field limit down, operating cost = 20
 field limit down, market price = 30
-field limit down, winter share = 0.4
-field limit down, import price = 50
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 34 of 81
 
+field limit down, winter share = 0.4
+field limit down, import price = 50
 export price, field limit down = 0
 field limit down, security value = 0
 electricity demand, field limit down = 55
@@ -1579,10 +1579,10 @@ field step, interest-during-construction factor = 0.05
 field step, winter net import = 0.1
 field step, renewable winter share = 0.01
 field step, renewable WACC = 0.001
-field step, wind operating cost = 1
-field step, PV capacity factor = 0.001
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 35 of 81
 
+field step, wind operating cost = 1
+field step, PV capacity factor = 0.001
 field step, wind capacity factor = 0.01
 field step, PV lifetime = 1
 field step, wind lifetime = 1
@@ -1624,10 +1624,10 @@ assumed, confidence, percent, new NPP vote 2027, wind lifetime = 0.5
 assumed, new NPP vote 2027, wind lifetime, year (duration unit) = 20
 the lower end of the usual 20 to 25 years, because the PSI study gives no lifetime for wind
 assumed, TWh, annual production without new NPP, new NPP vote 2027 = 0
-without the new plant it produces nothing
-assumed, percent, economic capacity, health taxes = 0.1
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 36 of 81
 
+without the new plant it produces nothing
+assumed, percent, economic capacity, health taxes = 0.1
 assumed, confidence, percent, renewable alternative, system cost = 0.4
 order of magnitude only; the ETH/PSI models optimise storage endogenously, so the published results carry no
 separate number
@@ -1674,10 +1674,10 @@ the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CH
 reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because
 neither source attributes a reserve to a new plant
 assumed, Academies pessimistic scenario, CHF per kW, overnight construction cost = 19500
-assumed, percent, interest-during-construction factor, new NPP = 0.4
-S-curve: the full investment is on average financed over 40 percent of the construction time; reproduces the 2868
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 37 of 81
 
+assumed, percent, interest-during-construction factor, new NPP = 0.4
+S-curve: the full investment is on average financed over 40 percent of the construction time; reproduces the 2868
 million CHF of interest of the BAK base case within 1 percent
 assumed, confidence, percent, interest-during-construction factor, new NPP = 0.6
 calibrated on one study
@@ -1712,10 +1712,10 @@ Results of capital cost formula
 capital cost, CHF per MWh, new NPP vote 2027 = 75.1426
 Results of cost difference formula
 million, CHF per year, cost difference, new NPP vote 2027 = 325.7319
-Results of energy cost with new NPP formula
-energy cost with new NPP, new NPP vote 2027, Rp per kWh = 12.5286
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 38 of 81
 
+Results of energy cost with new NPP formula
+energy cost with new NPP, new NPP vote 2027, Rp per kWh = 12.5286
 Results of household bill change formula
 CHF per year, household bill change, new NPP vote 2027 = 19.287
 Results of household bill formula
@@ -1746,10 +1746,10 @@ Results of shifted energy formula
 TWh, new NPP vote 2027, shifted energy = 3.0342
 Results of small PV levelised cost formula
 CHF per MWh, new NPP vote 2027, small PV levelised cost = 71.8035
-Results of subsidy need formula
-million, CHF per year, new NPP vote 2027, subsidy need = 612.221
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 39 of 81
 
+Results of subsidy need formula
+million, CHF per year, new NPP vote 2027, subsidy need = 612.221
 Results of trade value formula
 million, CHF per year, new NPP vote 2027, trade value = 182.0547
 Results of verdict formula
@@ -1796,12 +1796,12 @@ the annual recovery of the investment per MWh: million CHF per TWh equals CHF pe
 levelised cost formula
 "levelised cost" = "capital cost" + "operating cost"
 capital cost plus operating cost per MWh
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 40 of 81
+
 subsidy need formula
 "subsidy need" = "annual production" * max( "levelised cost" - "market price" ; 0 )
 what the market does not pay, in million CHF per year; zero if the levelised cost is below the market price
 alternative cost formula
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 40 of 81
-
 "alternative cost" = "renewable levelised cost" + "system cost"
 the levelised cost of the renewable alternative plus the system cost of intermittent supply per MWh
 shifted energy formula
@@ -1854,11 +1854,11 @@ annual cost without new NPP formula
 "annual cost without new NPP" = "annual production" * "alternative cost" + "trade value" + "annual security value"
 the annual cost of the same kilowatt-hours from the renewable alternative plus the value of the shifted trade and
 the secured supply
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 41 of 81
+
 energy cost with new NPP formula
 "energy cost with new NPP" = "energy tariff" + "average cost"
 the energy tariff with the new plant is the tariff without it plus the average cost difference
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 41 of 81
-
 household price without new NPP formula
 "household price without new NPP" = "energy tariff" + "levies"
 the energy tariff plus grid, metering and levies without the new plant
@@ -1912,11 +1912,11 @@ Swiss Academies NPP cost report 2026
 https://www.suedostschweiz.ch/schweiz-und-welt/14-bis-43-milliarden-franken-so-teuer-waere-ein-neues-schweizer-akw-2129904
 Akademien der Wissenschaften Schweiz, Energiekommission (21 August 2026): report on the cost of a new nuclear
 power plant in Switzerland, two reactor types, an optimistic and a pessimistic scenario. Numbers taken from the
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 42 of 81
+
 sda agency report, because the report pdf was not retrieved; reliability medium.
 SES fact sheet ETH study 2026
 https://energiestiftung.ch/files/energiestiftung/Medienmitteilungen/Beilagen/20260629_Fact-Sheet_ETH-Studie_AKW-Kosten.pdf
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 42 of 81
-
 Schweizerische Energie-Stiftung SES (29 June 2026). Fact Sheet: Einordnung des ETH White Paper vom 29. Juni
 2026. The reading of the ETH white paper by the organisation that campaigns for a no.
 Fraunhofer ISE LCOE 2024 via Faktenfackel
@@ -1971,11 +1971,11 @@ Federal Council reserve plants dispatch 2026
 https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf
 Swiss Federal Council (12 June 2026). Botschaft zum Bundesbeschluss über die Finanzierung der
 Reservekraftwerke, provisional version: the reserve plants of 583 MW cost 1.880 billion CHF for their provision and
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 43 of 81
+
 15 years of availability (p. 19), about 215 CHF per kW and year; the estimate of 2024 was 180 million CHF per year
 for 1'000 MW (p. 16); the reserve tariff 2027 to 2044 is on average 0.22 Rp per kWh (p. 26).
 energy expert feedback 2026
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 43 of 81
-
 Feedback of an energy expert on this page (1 December 2026): a WACC of 9 percent for a new plant without state
 guarantees and 5 percent with them, taken as real rates like the 8 percent market rate of the ETH PSI white paper.
 Personal communication, not published; reliability medium.
@@ -2027,11 +2027,11 @@ Time is the continued sequence of existence and events that occurs in an apparen
 the past, through the present, into the future
 year
 A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 44 of 81
+
 kWh
 A kilowatt-hour is a non-SI unit of energy equal to 3.6 megajoules in SI units, which is the energy delivered by one
 kilowatt of power for one hour.
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 44 of 81
-
 gram
 The gram is a unit of mass in the International System of Units (SI) equal to one thousandth of a kilogram.
 g
@@ -2080,11 +2080,11 @@ the social source of external information, i.e. the four peer actors
 Switzerland
 a landlocked country at the confluence of Western, Central and Southern Europe.
 zukunft.com
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 45 of 81
+
 the name of this system, used to mark its internal keywords
 Zurich
 place name used for both the city and the canton of Zurich; The prefered use for values is City of Zurich or Canton
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 45 of 81
-
 of Zurich.
 variance
 In probability theory and statistics, variance is the expectation of the squared deviation of a random variable from
@@ -2133,11 +2133,11 @@ Subjective probability (0 to 1) that the tagged estimate range contains the true
 ratio
 the quotient of two values of the same or of a different unit
 alternative
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 46 of 81
+
 the one offered beside the default
 interest
 In finance and economics, interest is payment from a borrower or deposit-taking financial institution to a lender or
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 46 of 81
-
 depositor of an amount above repayment of the principal sum.
 new
 the current or later value in a comparison, e.g. in percent change
@@ -2187,10 +2187,10 @@ renewable
 replenished naturally on a human timescale
 overnight
 qualifier: lasting for one night
-equivalent
-the amount that corresponds to a reference amount
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 47 of 81
 
+equivalent
+the amount that corresponds to a reference amount
 gap
 a measured difference between two quantities
 investment
@@ -2240,10 +2240,10 @@ verdict
 the recommendation the calculator derives from the numbers: yes, no or undecided
 embodied
 built into a product during its making, for an emission the greenhouse gases released by the production, transport
-and disposal of the product
-payback
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 48 of 81
 
+and disposal of the product
+payback
 the time until the saving has repaid the initial cost; for emissions the operating years until the avoided emission
 equals the embodied emission
 battery
@@ -2293,10 +2293,10 @@ undecided, generation, cheaper, 3, 5, 9, 5000, 8826, 12000, 16000, reserve, CHF/
 Triples
 kWh (unit symbol)
 kWh is symbol for kilowatt hour
-MWh (unit symbol)
-MWh is symbol for megawatt hour
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 49 of 81
 
+MWh (unit symbol)
+MWh is symbol for megawatt hour
 TWh (unit symbol)
 TWh is symbol for terawatt hour
 kW (unit symbol)
@@ -2346,10 +2346,10 @@ Indonesia, the central bank. The rupiah is one of the most heavily denominated c
 banknotes commonly ranging up to 100,000 rupiah.
 EUR is symbol for Euro
 CHF is symbol for Swiss franc
-Rp is symbol for Indonesian rupiah
-2026 (year)
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 50 of 81
 
+Rp is symbol for Indonesian rupiah
+2026 (year)
 2026 is a year
 2024 (year)
 2024 is a year
@@ -2401,11 +2401,11 @@ the increment of the number of the field
 number with limits
 field type can be number
 field type to enter a number between the field limits in the field steps
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 51 of 81
+
 calculator (system)
 calculator can be zukunft.com system
 keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 51 of 81
-
 calculator label
 calculator (system) has a label
 text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g.
@@ -2459,11 +2459,11 @@ triple itself is the step of the slider
 calculator preset
 calculator (system) has a preset
 PROPOSED NEW ELEMENT: list: each item is a button with the label and the hint of the item that sets the inputs to
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 52 of 81
+
 the values of the item phrase
 calculator tag
 calculator (system) has a tag
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 52 of 81
-
 PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the
 generated measured or assumed tag e.g. measured 5-8 %
 calculator more
@@ -2517,11 +2517,11 @@ the years of operation until the avoided emission has repaid the embodied emissi
 annual label
 annual has a calculator label
 Per year
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 53 of 81
+
 PV label
 PV has a calculator label
 PV system
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 53 of 81
-
 duration unit
 unit of duration
 share (ratio)
@@ -2571,11 +2571,11 @@ NPP kind of existing
 Beznau 1 and 2, Gösgen and Leibstadt
 Olkiluoto 3 (EPR)
 Olkiluoto 3 is a EPR
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 54 of 81
+
 Flamanville 3 (EPR)
 Flamanville 3 is a EPR
 construction cost
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 54 of 81
-
 cost of construction
 construction time
 time of construction
@@ -2627,11 +2627,11 @@ need of subsidy
 the annual production times the levelised cost above the market price
 renewable alternative
 alternative kind of renewable
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 55 of 81
+
 the PV and wind that supply the same annual kilowatt-hours in the scenario without the new NPP
 winter share
 share of winter
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 55 of 81
-
 the share of the annual production that falls into the winter half-year
 net import
 import kind of net
@@ -2682,11 +2682,11 @@ recomputes
 Academies optimistic scenario
 scenario kind of optimistic
 no cost overrun in the report of the Swiss Academies
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 56 of 81
+
 Academies pessimistic scenario
 scenario kind of pessimistic
 the cost overruns of Olkiluoto, Flamanville, Hinkley Point and Vogtle repeat
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 56 of 81
-
 WACC de-risked
 WACC kind of de-risked
 rooftop PV
@@ -2736,11 +2736,11 @@ the page phrase of the decision calculator, which finds the lists and the texts 
 EPR (new NPP)
 EPR is a new NPP
 AP1000 (new NPP)
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 57 of 81
+
 AP1000 is a new NPP
 Leibstadt (existing NPP)
 Leibstadt is a existing NPP
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 57 of 81
-
 Gösgen (existing NPP)
 Gösgen is a existing NPP
 construction cost 5000
@@ -2791,11 +2791,11 @@ small rooftop PV
 rooftop PV kind of small
 large rooftop PV
 rooftop PV kind of large
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 58 of 81
+
 life cycle CO2-eq intensity
 CO2-eq intensity of life cycle
 wholesale price reduction
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 58 of 81
-
 reduction of wholesale price
 winter price peak
 peak of wholesale price
@@ -2845,11 +2845,11 @@ field electricity demand
 electricity demand can be number with limits
 field winter share
 winter share can be number with limits
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 59 of 81
+
 field import price
 import price can be number with limits
 field export price
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 59 of 81
-
 export price can be number with limits
 field market price
 market price can be number with limits
@@ -2899,11 +2899,11 @@ PV lifetime
 lifetime of rooftop PV
 the economic lifetime of a rooftop PV plant
 wind lifetime
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 60 of 81
+
 lifetime of onshore wind
 the economic lifetime of an onshore wind turbine
 wind share
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 60 of 81
-
 share of onshore wind
 the share of the onshore wind in the production of the renewable alternative
 wind levelised cost
@@ -2952,11 +2952,11 @@ new NPP assumptions has a threshold
 new NPP input capacity
 new NPP assumptions has a capacity
 new NPP input system cost
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 61 of 81
+
 new NPP assumptions has a system cost
 new NPP input security value
 new NPP assumptions has a security value
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 61 of 81
-
 new NPP column with
 new NPP scenario columns has a with new NPP
 new NPP column without
@@ -3005,11 +3005,11 @@ new NPP verdict threshold
 new NPP verdict with threshold
 new NPP verdict yes
 new NPP verdict has a yes
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 62 of 81
+
 new NPP verdict no
 new NPP verdict has a no
 new NPP verdict undecided
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 62 of 81
-
 new NPP verdict has a undecided
 new NPP verdict scale
 new NPP verdict has a calculator scale
@@ -3060,11 +3060,11 @@ overnight construction cost of small rooftop PV
 the system capital cost of a rooftop PV plant up to 100 kW per kW
 large PV construction cost
 overnight construction cost of large rooftop PV
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 63 of 81
+
 the system capital cost of a rooftop PV plant above 100 kW per kW
 wind construction cost
 overnight construction cost of onshore wind
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 63 of 81
-
 the investment cost of an onshore wind turbine per kW
 small PV operating cost
 operating cost of small rooftop PV
@@ -3114,11 +3114,11 @@ The four existing plants deliver {num:27 %} of the Swiss electricity production 
 {num:36 %} of the winter production 2024/25 {source:BFE electricity balance 2025}; the last one (Leibstadt) is
 expected to stop around 2044, while demand rises to about {num:76 TWh} by 2050. Without new plants the
 winter net import grows to {num:7.5 TWh} in 2050; one EPR cuts it to {num:3.2 TWh}. {source:BAK
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 64 of 81
+
 economiesuisse study 2026}
 competitiveness supports lifting the NPP ban
 With state support and financing at {num:5 %} instead of 8 %, two of four ETH/PSI models build {num:2 GW} at
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 64 of 81
-
 {num:8'000 CHF/kW}, and all four build {num:2.6 to 4.9 GW} at 5'000 CHF/kW. {source:ETH PSI white paper
 2026}
 price stability supports lifting the NPP ban
@@ -3171,11 +3171,11 @@ new NPP input WACC slider
 new NPP input WACC has a calculator slider
 new NPP input WACC order
 new NPP input WACC is follower of new NPP input overnight construction cost
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 65 of 81
+
 new NPP input construction time label
 new NPP input construction time has a calculator label
 Construction time
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 65 of 81
-
 new NPP input construction time hint
 new NPP input construction time has a calculator hint
 Olkiluoto 3 took 18 years, Flamanville 3 about 17; BAK assumes 10 {source:Swiss Academies NPP cost report
@@ -3225,11 +3225,11 @@ new NPP input system cost has a calculator label
 System cost of intermittent supply
 new NPP input system cost hint
 new NPP input system cost has a calculator hint
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 66 of 81
+
 Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists {source:BAK
 economiesuisse study 2026}
 new NPP input system cost slider
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 66 of 81
-
 new NPP input system cost has a calculator slider
 new NPP input system cost order
 new NPP input system cost is follower of new NPP input capacity
@@ -3280,11 +3280,11 @@ new NPP preset ETH high is follower of new NPP preset BAK base
 new NPP preset ETH high label
 new NPP preset ETH high has a calculator label
 Recent projects (12'000 CHF/kW)
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 67 of 81
+
 new NPP preset ETH high hint
 new NPP preset ETH high has a calculator hint
 ETH/PSI white paper: recent European and US projects, 12'000 CHF/kW
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 67 of 81
-
 new NPP preset Academies order
 new NPP preset Academies is follower of new NPP preset ETH high
 new NPP preset Academies label
@@ -3336,11 +3336,11 @@ Operating cost incl. fuel, decommissioning, waste
 new NPP assumption operating cost hint
 new NPP assumption operating cost has a calculator hint
 BAK: 39.3 CHF/MWh for the EPR, 37 for the AP1000; existing plants produce at 44 to 49 CHF/MWh all-in
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 68 of 81
+
 {source:BAK economiesuisse study 2026}{source:Nuklearforum production cost}
 new NPP assumption operating cost slider
 new NPP assumption operating cost has a calculator slider
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 68 of 81
-
 new NPP assumption interest-during-construction factor label
 new NPP assumption interest-during-construction factor has a calculator label
 Interest-during-construction factor
@@ -3391,12 +3391,12 @@ Summer export price 2050
 new NPP assumption export price hint
 new NPP assumption export price has a calculator hint
 What the summer surplus earns abroad; low when all neighbours export PV at noon
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 69 of 81
+
 new NPP assumption export price slider
 new NPP assumption export price has a calculator slider
 new NPP assumption market price label
 new NPP assumption market price has a calculator label
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 69 of 81
-
 Market price 2050 (real)
 new NPP assumption market price hint
 new NPP assumption market price has a calculator hint
@@ -3447,11 +3447,11 @@ new NPP verdict yes hint
 new NPP verdict yes has a calculator hint
 The electricity of the new plant costs {result:new NPP cost:0} CHF/MWh with its reserve; the renewable alternative
 with its system cost and the shifted winter trade cost more. The average electricity cost falls by {result:average
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 70 of 81
+
 cost change:2} Rp/kWh, an H4 household saves about {result:household bill change:0} CHF per year.
 new NPP verdict no order
 new NPP verdict no is follower of new NPP verdict yes
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 70 of 81
-
 new NPP verdict no label
 new NPP verdict no has a calculator label
 No - under your assumptions a new plant raises the cost
@@ -3502,11 +3502,11 @@ new NPP row annual production
 new NPP rows plant has a annual production
 new NPP row investment
 new NPP rows plant has a investment in billion
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 71 of 81
+
 new NPP row levelised cost
 new NPP rows plant has a levelised cost
 new NPP row subsidy need
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 71 of 81
-
 new NPP rows plant has a subsidy need
 new NPP row winter net import
 new NPP rows winter has a winter net import with new NPP
@@ -3555,11 +3555,11 @@ and up to {num:10'600} within 10 years; with the planning or the construction of
 jobs}. A new plant creates no comparable employment, because know-how and technology are bought abroad
 (study commissioned by the Swiss Energy Foundation SES). {source:ZHAW jobs study 2026}
 new NPP input reserve cost label
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 72 of 81
+
 new NPP input reserve cost has a calculator label
 Reserve cost of the new plant
 new NPP input reserve cost hint
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 72 of 81
-
 new NPP input reserve cost has a calculator hint
 Reserve capacity that the grid keeps also with nuclear power: ElCom recommends 500 MW for 2030 and 700 -
 1'400 MW for 2035 even with all existing plants {source:ElCom winter production capacity 2025}; the reserve
@@ -3609,11 +3609,11 @@ Operating cost of onshore wind
 new NPP assumption wind operating cost hint
 new NPP assumption wind operating cost has a calculator hint
 4 Rp/kWh for the Swiss wind parks from 2030 {source:PSI electricity generation costs 2019}
+zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 73 of 81
+
 new NPP assumption wind operating cost slider
 new NPP assumption wind operating cost has a calculator slider
 new NPP assumption PV capacity factor label
-zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 73 of 81
-
 new NPP assumption PV capacity factor has a calculator label
 Capacity factor of PV
 new NPP assumption PV capacity factor hint
@@ -3664,10 +3664,10 @@ new NPP assumption wind share hint
 new NPP assumption wind share has a calculator hint
 ETH 2050 without new plants: PV 36-43 TWh, wind 0.3-8.6 TWh, so about 10 % wind {source:ETH PSI white paper
 2026}
-new NPP assumption wind share slider
-new NPP assumption wind share has a calculator slider
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 74 of 81
 
+new NPP assumption wind share slider
+new NPP assumption wind share has a calculator slider
 supply gap argument label
 supply gap supports lifting the NPP ban has a calculator label
 Winter supply gap
@@ -3719,10 +3719,10 @@ new NPP arguments has a price stability supports lifting the NPP ban
 new NPP argument generation cost
 new NPP arguments has a generation cost supports lifting the NPP ban
 new NPP argument climate and land
-new NPP arguments has a climate and land supports lifting the NPP ban
-new NPP argument value added
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 75 of 81
 
+new NPP arguments has a climate and land supports lifting the NPP ban
+new NPP argument value added
 new NPP arguments has a value added supports lifting the NPP ban
 new NPP argument option
 new NPP arguments has a option supports lifting the NPP ban
@@ -3772,10 +3772,10 @@ new NPP row winter net import has a calculator label
 Winter net import
 new NPP row winter net import cells
 new NPP row winter net import has a calculator cell
-new NPP row trade value order
-new NPP row trade value is follower of new NPP row winter net import
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 76 of 81
 
+new NPP row trade value order
+new NPP row trade value is follower of new NPP row winter net import
 new NPP row trade value label
 new NPP row trade value has a calculator label
 Net value of the shifted trade
@@ -3826,10 +3826,10 @@ new NPP row household bill has a calculator label
 Household bill at 4'500 kWh
 new NPP row household bill cells
 new NPP row household bill has a calculator cell
-new NPP row break-even order
-new NPP row break-even is follower of new NPP row household bill
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 77 of 81
 
+new NPP row break-even order
+new NPP row break-even is follower of new NPP row household bill
 new NPP row break-even label
 new NPP row break-even has a calculator label
 Break-even construction cost
@@ -3881,10 +3881,10 @@ jobs at risk limits lifting the NPP ban has a calculator label
 Jobs at risk in PV and construction
 new NPP argument jobs at risk
 new NPP arguments has a jobs at risk limits lifting the NPP ban
-new NPP assumption small PV construction cost label
-new NPP assumption small PV construction cost has a calculator label
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 78 of 81
 
+new NPP assumption small PV construction cost label
+new NPP assumption small PV construction cost has a calculator label
 Construction cost of small rooftop PV
 new NPP assumption small PV construction cost hint
 new NPP assumption small PV construction cost has a calculator hint
@@ -3936,9 +3936,9 @@ new NPP assumption large PV operating cost has a calculator slider
 new NPP assumption large PV operating cost order
 new NPP assumption large PV operating cost is follower of new NPP assumption small PV operating cost
 new NPP assumption wind operating cost order
-new NPP assumption wind operating cost is follower of new NPP assumption large PV operating cost
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 79 of 81
 
+new NPP assumption wind operating cost is follower of new NPP assumption large PV operating cost
 new NPP assumption large PV share label
 new NPP assumption large PV share has a calculator label
 Share of large rooftop PV
@@ -3989,9 +3989,9 @@ new NPP row annual cost cells has a annual cost without new NPP
 new NPP row energy cost cell without
 new NPP row energy cost cells has a energy tariff
 new NPP row household price cell without
-new NPP row household price cells has a household price without new NPP
 zukunft.com | Calculator definition of new NPP vote 2027 - 2026-12-01 12:00 | Page 80 of 81
 
+new NPP row household price cells has a household price without new NPP
 new NPP row household bill cell without
 new NPP row household bill cells has a household bill without new NPP
 new NPP argument jobs at risk order

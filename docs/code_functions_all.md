@@ -10327,8 +10327,8 @@
     \-- calculator_fields
         \-- ui_list - the fields of a calculator list (docs/llm/new_view_sample_pv_balance.md section 3.2): one
     \-- calculator_field_hint
-        \-- ui_list - the hint of a number or a read only field; a text that names its sources by a placeholder gets no 
-                generated
+        \-- ui_list - @param string $hint the hint of the item e.g. "per unit of currency,
+                 bank report {source:bank report}"
     \-- calculator_text
         \-- ui_list - a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
     \-- calculator_arguments

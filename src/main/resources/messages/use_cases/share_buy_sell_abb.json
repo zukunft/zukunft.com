@@ -3998,6 +3998,18 @@
       "from": "ABB share decision row EV/EBITA cell vs fair",
       "verb": "has a",
       "to": "calculator signed"
+    },
+    {
+      "name": "US dollar",
+      "from": "dollar",
+      "verb": "of",
+      "to": "US"
+    },
+    {
+      "name": "Swiss franc",
+      "from": "franc",
+      "verb": "kind of",
+      "to": "Swiss"
     }
   ],
   "formulas": [

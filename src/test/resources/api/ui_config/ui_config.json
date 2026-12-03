@@ -30691,12 +30691,12 @@
                 "class": "triple"
             },
             {
-                "id": 5313,
+                "id": 5422,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
-                "from_id": 2654,
+                "from_id": 2664,
                 "from_phrase": {
-                    "id": 2654,
+                    "id": 2664,
                     "name": "ABBN",
                     "description": "the SIX ticker of the share of ABB Ltd",
                     "type_id": 1,
@@ -30955,7 +30955,7 @@
                 "class": "triple"
             },
             {
-                "id": 2654,
+                "id": 2664,
                 "name": "ABBN",
                 "description": "the SIX ticker of the share of ABB Ltd",
                 "type_id": 1,
@@ -31043,7 +31043,44 @@
                 "class": "triple"
             },
             {
-                "id": 3906,
+                "id": 5497,
+                "name": "%\/a is symbol for percent per year",
+                "from_id": 2858,
+                "from_phrase": {
+                    "id": 2858,
+                    "name": "%\/a",
+                    "description": "the symbol shown behind a number that is a percentage per year",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": 2857,
+                "to_phrase": {
+                    "id": 2857,
+                    "name": "percent per year",
+                    "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
+                    "type_id": 9,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 3907,
                 "name": "a is symbol for year (duration unit)",
                 "from_id": 1265,
                 "from_phrase": {
@@ -31067,9 +31104,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3863,
+                "to_id": -3864,
                 "to_phrase": {
-                    "id": 3863,
+                    "id": 3864,
                     "name": "year (duration unit)",
                     "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                     "type_id": 2,
@@ -31567,6 +31604,43 @@
                 "class": "triple"
             },
             {
+                "id": 4136,
+                "name": "CHF\/a is symbol for CHF per year",
+                "from_id": 2566,
+                "from_phrase": {
+                    "id": 2566,
+                    "name": "CHF\/a",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": -4072,
+                "to_phrase": {
+                    "id": 4072,
+                    "name": "CHF per year",
+                    "description": "the unit of an annual amount of money",
+                    "type_id": 2,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
+                "class": "triple"
+            },
+            {
                 "id": 542,
                 "name": "CHF is symbol for Swiss franc",
                 "from_id": 555,
@@ -31604,13 +31678,13 @@
                 "class": "triple"
             },
             {
-                "id": 640,
-                "name": "CLP$ is symbol for Chilean peso",
-                "from_id": 594,
+                "id": 4133,
+                "name": "CHF\/kW is symbol for CHF per kW",
+                "from_id": 2563,
                 "from_phrase": {
-                    "id": 594,
-                    "name": "CLP$",
-                    "description": "Symbol or abbreviation for the Chilean peso.",
+                    "id": 2563,
+                    "name": "CHF\/kW",
+                    "description": null,
                     "type_id": 1,
                     "plural": null,
                     "impact": null,
@@ -31628,91 +31702,15 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -447,
+                "to_id": -4008,
                 "to_phrase": {
-                    "id": 447,
-                    "name": "Chilean peso",
-                    "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
-                    "type_id": null,
+                    "id": 4008,
+                    "name": "CHF per kW",
+                    "description": null,
+                    "type_id": 2,
                     "usage": null,
                     "impact": null,
                     "class": "triple"
-                },
-                "class": "triple"
-            },
-            {
-                "id": 638,
-                "name": "CLP is symbol for Chilean peso",
-                "from_id": 593,
-                "from_phrase": {
-                    "id": 593,
-                    "name": "CLP",
-                    "description": "ISO 4217 alphabetic code for the Chilean peso.",
-                    "type_id": 1,
-                    "plural": null,
-                    "impact": null,
-                    "class": "word"
-                },
-                "verb_id": {
-                    "name": "is symbol for",
-                    "code_id": "symbol",
-                    "description": "is used as a symbol for",
-                    "plural": "are symbols for",
-                    "reverse": "can have symbol",
-                    "rev_plural": "can have symbols",
-                    "name_in_formula": null,
-                    "usage": null,
-                    "impact": null,
-                    "id": 18
-                },
-                "to_id": -447,
-                "to_phrase": {
-                    "id": 447,
-                    "name": "Chilean peso",
-                    "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
-                    "type_id": null,
-                    "usage": null,
-                    "impact": null,
-                    "class": "triple"
-                },
-                "class": "triple"
-            },
-            {
-                "id": 82,
-                "name": "cm (unit symbol)",
-                "from_id": 185,
-                "from_phrase": {
-                    "id": 185,
-                    "protection": 3,
-                    "name": "cm",
-                    "description": "Is a symbol for centimetre",
-                    "type_id": 2,
-                    "plural": null,
-                    "impact": null,
-                    "class": "word"
-                },
-                "verb_id": {
-                    "name": "is symbol for",
-                    "code_id": "symbol",
-                    "description": "is used as a symbol for",
-                    "plural": "are symbols for",
-                    "reverse": "can have symbol",
-                    "rev_plural": "can have symbols",
-                    "name_in_formula": null,
-                    "usage": null,
-                    "impact": null,
-                    "id": 18
-                },
-                "to_id": 184,
-                "to_phrase": {
-                    "id": 184,
-                    "protection": 3,
-                    "name": "centimetre",
-                    "description": "A centimetre is a unit of length equal to one hundredth of a metre.",
-                    "type_id": 2,
-                    "plural": null,
-                    "impact": null,
-                    "class": "word"
                 },
                 "class": "triple"
             },
@@ -31743,13 +31741,27 @@
                 "class": "triple"
             },
             {
+                "id": 2858,
+                "name": "%\/a",
+                "description": "the symbol shown behind a number that is a percentage per year",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 2857,
+                "name": "percent per year",
+                "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
+                "type_id": 9,
+                "class": "word"
+            },
+            {
                 "id": 1265,
                 "name": "a",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3863,
+                "id": 3864,
                 "name": "year (duration unit)",
                 "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                 "type_id": 2,
@@ -31908,6 +31920,19 @@
                 "class": "triple"
             },
             {
+                "id": 2566,
+                "name": "CHF\/a",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 4072,
+                "name": "CHF per year",
+                "description": "the unit of an annual amount of money",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
                 "id": 555,
                 "name": "CHF",
                 "description": "ISO 4217 alphabetic code for the Swiss franc (Confoederatio Helvetica Franc), also widely used as the currency's typographic symbol.",
@@ -31921,40 +31946,203 @@
                 "class": "triple"
             },
             {
-                "id": 594,
-                "name": "CLP$",
-                "description": "Symbol or abbreviation for the Chilean peso.",
+                "id": 2563,
+                "name": "CHF\/kW",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 447,
-                "name": "Chilean peso",
-                "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
+                "id": 4008,
+                "name": "CHF per kW",
+                "type_id": 2,
                 "class": "triple"
             },
             {
-                "id": 593,
-                "name": "CLP",
-                "description": "ISO 4217 alphabetic code for the Chilean peso.",
-                "type_id": 1,
-                "class": "word"
+                "id": 4134,
+                "name": "CHF\/MWh is symbol for CHF per MWh",
+                "from_id": 2564,
+                "from_phrase": {
+                    "id": 2564,
+                    "name": "CHF\/MWh",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": -4007,
+                "to_phrase": {
+                    "id": 4007,
+                    "name": "CHF per MWh",
+                    "description": null,
+                    "type_id": 2,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
+                "class": "triple"
             },
             {
-                "id": 185,
-                "protection": 3,
-                "name": "cm",
-                "description": "Is a symbol for centimetre",
-                "type_id": 2,
-                "class": "word"
+                "id": 5498,
+                "name": "CHF\/USD is symbol for CHF per USD",
+                "from_id": 2859,
+                "from_phrase": {
+                    "id": 2859,
+                    "name": "CHF\/USD",
+                    "description": "the symbol shown behind an exchange rate in Swiss francs per US dollar",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": -497,
+                "to_phrase": {
+                    "id": 497,
+                    "name": "CHF per USD",
+                    "description": "the unit of the USD\/CHF exchange rate: how many Swiss francs one US dollar buys",
+                    "type_id": 2,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
+                "class": "triple"
             },
             {
-                "id": 184,
-                "protection": 3,
-                "name": "centimetre",
-                "description": "A centimetre is a unit of length equal to one hundredth of a metre.",
-                "type_id": 2,
-                "class": "word"
+                "id": 640,
+                "name": "CLP$ is symbol for Chilean peso",
+                "from_id": 594,
+                "from_phrase": {
+                    "id": 594,
+                    "name": "CLP$",
+                    "description": "Symbol or abbreviation for the Chilean peso.",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": -447,
+                "to_phrase": {
+                    "id": 447,
+                    "name": "Chilean peso",
+                    "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
+                    "type_id": null,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 638,
+                "name": "CLP is symbol for Chilean peso",
+                "from_id": 593,
+                "from_phrase": {
+                    "id": 593,
+                    "name": "CLP",
+                    "description": "ISO 4217 alphabetic code for the Chilean peso.",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": -447,
+                "to_phrase": {
+                    "id": 447,
+                    "name": "Chilean peso",
+                    "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
+                    "type_id": null,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 82,
+                "name": "cm (unit symbol)",
+                "from_id": 185,
+                "from_phrase": {
+                    "id": 185,
+                    "protection": 3,
+                    "name": "cm",
+                    "description": "Is a symbol for centimetre",
+                    "type_id": 2,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": 184,
+                "to_phrase": {
+                    "id": 184,
+                    "protection": 3,
+                    "name": "centimetre",
+                    "description": "A centimetre is a unit of length equal to one hundredth of a metre.",
+                    "type_id": 2,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
             },
             {
                 "id": 487,
@@ -32446,7 +32634,7 @@
                 "class": "triple"
             },
             {
-                "id": 3813,
+                "id": 3814,
                 "name": "g\/kWh is symbol for gram per kWh",
                 "from_id": 2475,
                 "from_phrase": {
@@ -32520,6 +32708,250 @@
                     "class": "word"
                 },
                 "class": "triple"
+            },
+            {
+                "id": 2564,
+                "name": "CHF\/MWh",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 4007,
+                "name": "CHF per MWh",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 2859,
+                "name": "CHF\/USD",
+                "description": "the symbol shown behind an exchange rate in Swiss francs per US dollar",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 497,
+                "name": "CHF per USD",
+                "description": "the unit of the USD\/CHF exchange rate: how many Swiss francs one US dollar buys",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 594,
+                "name": "CLP$",
+                "description": "Symbol or abbreviation for the Chilean peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 447,
+                "name": "Chilean peso",
+                "description": "The Chilean peso (symbol: $ or CLP$; currency code: CLP) is the official currency of Chile. It is issued by the Central Bank of Chile. The peso is divided in theory into 100 centavos, but centavos are no longer used due to their negligible value.",
+                "class": "triple"
+            },
+            {
+                "id": 593,
+                "name": "CLP",
+                "description": "ISO 4217 alphabetic code for the Chilean peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 185,
+                "protection": 3,
+                "name": "cm",
+                "description": "Is a symbol for centimetre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 184,
+                "protection": 3,
+                "name": "centimetre",
+                "description": "A centimetre is a unit of length equal to one hundredth of a metre.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 550,
+                "name": "CNY",
+                "description": "ISO 4217 alphabetic code for the renminbi (Chinese Yuan).",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 602,
+                "name": "COL$",
+                "description": "Symbol or abbreviation for the Colombian peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 449,
+                "name": "Colombian peso",
+                "description": "The Colombian peso (symbol: $ or COL$; currency code: COP) is the official currency of Colombia. It is divided into 100 centavos and is issued by the Banco de la Rep\u00fablica. Centavos are no longer used in practice due to their negligible value.",
+                "class": "triple"
+            },
+            {
+                "id": 601,
+                "name": "COP",
+                "description": "ISO 4217 alphabetic code for the Colombian peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 585,
+                "name": "CZK",
+                "description": "ISO 4217 alphabetic code for the Czech koruna.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 456,
+                "name": "Czech koruna",
+                "description": "The Czech koruna (symbol: K\u010d; currency code: CZK) is the official currency of the Czech Republic. It is divided into 100 hal\u00e9\u0159 (singular: hal\u00e9\u0159), although hellers are no longer in circulation. It is issued by the Czech National Bank. The word 'koruna' means 'crown'.",
+                "class": "triple"
+            },
+            {
+                "id": 2121,
+                "name": "DE0007100000",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 3037,
+                "name": "Mercedes-Benz Group share",
+                "description": "the registered share of Mercedes-Benz Group AG",
+                "class": "triple"
+            },
+            {
+                "id": 576,
+                "name": "DKK",
+                "description": "ISO 4217 alphabetic code for the Danish krone.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 442,
+                "name": "Danish krone",
+                "description": "The Danish krone (symbol: kr; currency code: DKK) is the official currency of Denmark, Greenland, and the Faroe Islands. It is divided into 100 \u00f8re and is issued by Danmarks Nationalbank. The krone is pegged to the euro through the European Exchange Rate Mechanism II.",
+                "class": "triple"
+            },
+            {
+                "id": 165,
+                "protection": 3,
+                "name": "EJ",
+                "description": "Is a symbol for exajoule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 164,
+                "protection": 3,
+                "name": "exajoule",
+                "description": "An exajoule is a unit of energy equal to 1000 petajoules, e.g. used for the primary energy supply of the world.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 6,
+                "protection": 3,
+                "name": "\ud835\udc52",
+                "description": "Symbol for the Euler's number, which is a mathematical constant approximately equal to 2.71828 that is the base of the natural logarithm and exponential function.",
+                "type_id": 20,
+                "class": "word"
+            },
+            {
+                "id": 2,
+                "protection": 3,
+                "name": "Euler's number",
+                "description": "The number e is a mathematical constant approximately equal to 2.71828 that is the base of the natural logarithm and exponential function.",
+                "type_id": 20,
+                "class": "triple"
+            },
+            {
+                "id": 373,
+                "name": "EUR",
+                "description": "ISO 4217 alphabetic code for the euro.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 592,
+                "name": "Ft",
+                "description": "Symbol or abbreviation for the Hungarian forint.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 458,
+                "name": "Hungarian forint",
+                "description": "The Hungarian forint (symbol: Ft; currency code: HUF) is the official currency of Hungary. It was historically divided into 100 fill\u00e9r, although fill\u00e9r coins are no longer in use. It is issued by the Hungarian National Bank (Magyar Nemzeti Bank).",
+                "class": "triple"
+            },
+            {
+                "id": 548,
+                "name": "GBP",
+                "description": "ISO 4217 alphabetic code for pound sterling (Great Britain Pound).",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 375,
+                "name": "GDP",
+                "description": "a monetary measure of the market value of all the final goods and services produced and rendered in a specific time period by a country.",
+                "type_id": 3,
+                "class": "word"
+            },
+            {
+                "id": 1015,
+                "name": "gross domestic product",
+                "description": "total market value of goods and services produced",
+                "class": "triple"
+            },
+            {
+                "id": 159,
+                "protection": 3,
+                "name": "GJ",
+                "description": "Is a symbol for gigajoule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 158,
+                "protection": 3,
+                "name": "gigajoule",
+                "description": "A gigajoule is a unit of energy equal to 1000 megajoules, e.g. used for the price of natural gas.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 2475,
+                "name": "g\/kWh",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 86,
+                "name": "gram per kWh",
+                "description": "the unit of the emission intensity of electricity",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 181,
+                "protection": 3,
+                "name": "Gt",
+                "description": "Is a symbol for gigatonne",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 180,
+                "protection": 3,
+                "name": "gigatonne",
+                "description": "one billion tonnes, the usual unit of global greenhouse gas emissions",
+                "type_id": 2,
+                "class": "word"
             },
             {
                 "id": 75,
@@ -32713,265 +33145,6 @@
                     "impact": null,
                     "class": "triple"
                 },
-                "class": "triple"
-            },
-            {
-                "id": 550,
-                "name": "CNY",
-                "description": "ISO 4217 alphabetic code for the renminbi (Chinese Yuan).",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 602,
-                "name": "COL$",
-                "description": "Symbol or abbreviation for the Colombian peso.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 449,
-                "name": "Colombian peso",
-                "description": "The Colombian peso (symbol: $ or COL$; currency code: COP) is the official currency of Colombia. It is divided into 100 centavos and is issued by the Banco de la Rep\u00fablica. Centavos are no longer used in practice due to their negligible value.",
-                "class": "triple"
-            },
-            {
-                "id": 601,
-                "name": "COP",
-                "description": "ISO 4217 alphabetic code for the Colombian peso.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 585,
-                "name": "CZK",
-                "description": "ISO 4217 alphabetic code for the Czech koruna.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 456,
-                "name": "Czech koruna",
-                "description": "The Czech koruna (symbol: K\u010d; currency code: CZK) is the official currency of the Czech Republic. It is divided into 100 hal\u00e9\u0159 (singular: hal\u00e9\u0159), although hellers are no longer in circulation. It is issued by the Czech National Bank. The word 'koruna' means 'crown'.",
-                "class": "triple"
-            },
-            {
-                "id": 2121,
-                "name": "DE0007100000",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 3037,
-                "name": "Mercedes-Benz Group share",
-                "description": "the registered share of Mercedes-Benz Group AG",
-                "class": "triple"
-            },
-            {
-                "id": 576,
-                "name": "DKK",
-                "description": "ISO 4217 alphabetic code for the Danish krone.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 442,
-                "name": "Danish krone",
-                "description": "The Danish krone (symbol: kr; currency code: DKK) is the official currency of Denmark, Greenland, and the Faroe Islands. It is divided into 100 \u00f8re and is issued by Danmarks Nationalbank. The krone is pegged to the euro through the European Exchange Rate Mechanism II.",
-                "class": "triple"
-            },
-            {
-                "id": 165,
-                "protection": 3,
-                "name": "EJ",
-                "description": "Is a symbol for exajoule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 164,
-                "protection": 3,
-                "name": "exajoule",
-                "description": "An exajoule is a unit of energy equal to 1000 petajoules, e.g. used for the primary energy supply of the world.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 6,
-                "protection": 3,
-                "name": "\ud835\udc52",
-                "description": "Symbol for the Euler's number, which is a mathematical constant approximately equal to 2.71828 that is the base of the natural logarithm and exponential function.",
-                "type_id": 20,
-                "class": "word"
-            },
-            {
-                "id": 2,
-                "protection": 3,
-                "name": "Euler's number",
-                "description": "The number e is a mathematical constant approximately equal to 2.71828 that is the base of the natural logarithm and exponential function.",
-                "type_id": 20,
-                "class": "triple"
-            },
-            {
-                "id": 373,
-                "name": "EUR",
-                "description": "ISO 4217 alphabetic code for the euro.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 592,
-                "name": "Ft",
-                "description": "Symbol or abbreviation for the Hungarian forint.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 458,
-                "name": "Hungarian forint",
-                "description": "The Hungarian forint (symbol: Ft; currency code: HUF) is the official currency of Hungary. It was historically divided into 100 fill\u00e9r, although fill\u00e9r coins are no longer in use. It is issued by the Hungarian National Bank (Magyar Nemzeti Bank).",
-                "class": "triple"
-            },
-            {
-                "id": 548,
-                "name": "GBP",
-                "description": "ISO 4217 alphabetic code for pound sterling (Great Britain Pound).",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 375,
-                "name": "GDP",
-                "description": "a monetary measure of the market value of all the final goods and services produced and rendered in a specific time period by a country.",
-                "type_id": 3,
-                "class": "word"
-            },
-            {
-                "id": 1015,
-                "name": "gross domestic product",
-                "description": "total market value of goods and services produced",
-                "class": "triple"
-            },
-            {
-                "id": 159,
-                "protection": 3,
-                "name": "GJ",
-                "description": "Is a symbol for gigajoule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 158,
-                "protection": 3,
-                "name": "gigajoule",
-                "description": "A gigajoule is a unit of energy equal to 1000 megajoules, e.g. used for the price of natural gas.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 2475,
-                "name": "g\/kWh",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 86,
-                "name": "gram per kWh",
-                "description": "the unit of the emission intensity of electricity",
-                "type_id": 2,
-                "class": "triple"
-            },
-            {
-                "id": 181,
-                "protection": 3,
-                "name": "Gt",
-                "description": "Is a symbol for gigatonne",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 180,
-                "protection": 3,
-                "name": "gigatonne",
-                "description": "one billion tonnes, the usual unit of global greenhouse gas emissions",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 124,
-                "protection": 3,
-                "name": "g",
-                "description": "Is a symbol for gram",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 123,
-                "protection": 3,
-                "name": "gram",
-                "description": "The gram is a unit of mass in the International System of Units (SI) equal to one thousandth of a kilogram.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 149,
-                "protection": 3,
-                "name": "GWh",
-                "description": "gigawatt hour, unit of energy",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 148,
-                "protection": 3,
-                "name": "gigawatt hour",
-                "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 171,
-                "protection": 3,
-                "name": "GW",
-                "description": "Is a symbol for gigawatt",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 170,
-                "protection": 3,
-                "name": "gigawatt",
-                "description": "A gigawatt is a unit of power equal to 1000 megawatts, e.g. used for the capacity of a large power plant.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 117,
-                "protection": 3,
-                "name": "ha",
-                "description": "Is a symbol for hectare",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 116,
-                "protection": 3,
-                "name": "hectare",
-                "description": "A non-SI metric unit of area equal to a square with 100-metre sides, or 10,000 square metres, primarily used in land measurement.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 308,
-                "name": "high",
-                "description": "above the usual, the average or the expected level e.g. a high precision",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 179,
-                "name": "variance high (system)",
-                "description": "keyword for the upper bound of the variance of a value; the width of the range is defined by the file that states it",
                 "class": "triple"
             },
             {
@@ -33385,7 +33558,7 @@
                 "class": "triple"
             },
             {
-                "id": 3865,
+                "id": 3866,
                 "name": "kg\/kWh is symbol for kg per kWh",
                 "from_id": 2476,
                 "from_phrase": {
@@ -33409,9 +33582,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3778,
+                "to_id": -3779,
                 "to_phrase": {
-                    "id": 3778,
+                    "id": 3779,
                     "name": "kg per kWh",
                     "description": "the unit of the production emission of a battery per kWh of storage capacity",
                     "type_id": 2,
@@ -33537,6 +33710,254 @@
                     "class": "word"
                 },
                 "class": "triple"
+            },
+            {
+                "id": 124,
+                "protection": 3,
+                "name": "g",
+                "description": "Is a symbol for gram",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 123,
+                "protection": 3,
+                "name": "gram",
+                "description": "The gram is a unit of mass in the International System of Units (SI) equal to one thousandth of a kilogram.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 149,
+                "protection": 3,
+                "name": "GWh",
+                "description": "gigawatt hour, unit of energy",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 148,
+                "protection": 3,
+                "name": "gigawatt hour",
+                "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 171,
+                "protection": 3,
+                "name": "GW",
+                "description": "Is a symbol for gigawatt",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 170,
+                "protection": 3,
+                "name": "gigawatt",
+                "description": "A gigawatt is a unit of power equal to 1000 megawatts, e.g. used for the capacity of a large power plant.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 117,
+                "protection": 3,
+                "name": "ha",
+                "description": "Is a symbol for hectare",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 116,
+                "protection": 3,
+                "name": "hectare",
+                "description": "A non-SI metric unit of area equal to a square with 100-metre sides, or 10,000 square metres, primarily used in land measurement.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 308,
+                "name": "high",
+                "description": "above the usual, the average or the expected level e.g. a high precision",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 179,
+                "name": "variance high (system)",
+                "description": "keyword for the upper bound of the variance of a value; the width of the range is defined by the file that states it",
+                "class": "triple"
+            },
+            {
+                "id": 557,
+                "name": "HK$",
+                "description": "Symbol or abbreviation for the Hong Kong dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 435,
+                "name": "Hong Kong dollar",
+                "description": "The Hong Kong dollar (symbol: HK$; currency code: HKD) is the official currency of Hong Kong. It is divided into 100 cents and has been pegged to the United States dollar since 1983 at a rate of approximately 7.80 HKD per USD. It is issued by three commercial note-issuing banks under the authority of the Hong Kong Monetary Authority.",
+                "class": "triple"
+            },
+            {
+                "id": 556,
+                "name": "HKD",
+                "description": "ISO 4217 alphabetic code for the Hong Kong dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 368,
+                "name": "htp",
+                "description": "the symbol used in formulas for happy time points",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 264,
+                "name": "happy time points",
+                "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\".",
+                "class": "triple"
+            },
+            {
+                "id": 591,
+                "name": "HUF",
+                "description": "ISO 4217 alphabetic code for the Hungarian forint.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 583,
+                "name": "IDR",
+                "description": "ISO 4217 alphabetic code for the Indonesian rupiah.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 455,
+                "name": "Indonesian rupiah",
+                "description": "The Indonesian rupiah (symbol: Rp; currency code: IDR) is the official currency of Indonesia. It is issued by Bank Indonesia, the central bank. The rupiah is one of the most heavily denominated currencies in the world, with banknotes commonly ranging up to 100,000 rupiah.",
+                "class": "triple"
+            },
+            {
+                "id": 581,
+                "name": "ILS",
+                "description": "ISO 4217 alphabetic code for the Israeli new shekel.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 566,
+                "name": "INR",
+                "description": "ISO 4217 alphabetic code for the Indian rupee.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 236,
+                "name": "%",
+                "description": "the symbol shown behind a number that is a percentage",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 231,
+                "protection": 3,
+                "name": "percent",
+                "description": "A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.",
+                "type_id": 9,
+                "class": "word"
+            },
+            {
+                "id": 546,
+                "name": "JPY",
+                "description": "ISO 4217 alphabetic code for the Japanese yen.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 50,
+                "protection": 3,
+                "name": "J",
+                "description": "Is a symbol for joule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 49,
+                "protection": 3,
+                "name": "joule",
+                "description": "One joule is equal to the amount of work done when a force of one newton displaces a body through a distance of one metre in the direction of that force.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 586,
+                "name": "K\u010d",
+                "description": "The 'K\u010d' abbreviation, the currency symbol for the Czech koruna.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 2476,
+                "name": "kg\/kWh",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 3779,
+                "name": "kg per kWh",
+                "description": "the unit of the production emission of a battery per kWh of storage capacity",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 28,
+                "protection": 3,
+                "name": "kg",
+                "description": "The symbol for the kilogram. The kilogram was originally defined in 1795 during the French Revolution as the mass of one litre of water.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 27,
+                "protection": 3,
+                "name": "kilogram",
+                "description": "The kilogram is the SI unit of mass. It is defined by taking the fixed numerical value of the Planck constant h to be 6.62607015\u00d710\u221234 when expressed in the unit J\u22c5s, which is equal to kg\u22c5m2\u22c5s\u22121, where the metre and the second are defined in terms of c and \u0394\u03bdCs.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 483,
+                "name": "k",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 228,
+                "protection": 3,
+                "name": "thousand",
+                "description": "to specify numbers in thousand",
+                "type_id": 6,
+                "class": "word"
+            },
+            {
+                "id": 155,
+                "protection": 3,
+                "name": "kJ",
+                "description": "Is a symbol for kilojoule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 154,
+                "protection": 3,
+                "name": "kilojoule",
+                "description": "A kilojoule is a unit of energy equal to 1000 joules, e.g. used for the energy content of food.",
+                "type_id": 2,
+                "class": "word"
             },
             {
                 "id": 112,
@@ -33728,228 +34149,6 @@
                 "class": "triple"
             },
             {
-                "id": 557,
-                "name": "HK$",
-                "description": "Symbol or abbreviation for the Hong Kong dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 435,
-                "name": "Hong Kong dollar",
-                "description": "The Hong Kong dollar (symbol: HK$; currency code: HKD) is the official currency of Hong Kong. It is divided into 100 cents and has been pegged to the United States dollar since 1983 at a rate of approximately 7.80 HKD per USD. It is issued by three commercial note-issuing banks under the authority of the Hong Kong Monetary Authority.",
-                "class": "triple"
-            },
-            {
-                "id": 556,
-                "name": "HKD",
-                "description": "ISO 4217 alphabetic code for the Hong Kong dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 368,
-                "name": "htp",
-                "description": "the symbol used in formulas for happy time points",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 264,
-                "name": "happy time points",
-                "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\".",
-                "class": "triple"
-            },
-            {
-                "id": 591,
-                "name": "HUF",
-                "description": "ISO 4217 alphabetic code for the Hungarian forint.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 583,
-                "name": "IDR",
-                "description": "ISO 4217 alphabetic code for the Indonesian rupiah.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 455,
-                "name": "Indonesian rupiah",
-                "description": "The Indonesian rupiah (symbol: Rp; currency code: IDR) is the official currency of Indonesia. It is issued by Bank Indonesia, the central bank. The rupiah is one of the most heavily denominated currencies in the world, with banknotes commonly ranging up to 100,000 rupiah.",
-                "class": "triple"
-            },
-            {
-                "id": 581,
-                "name": "ILS",
-                "description": "ISO 4217 alphabetic code for the Israeli new shekel.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 566,
-                "name": "INR",
-                "description": "ISO 4217 alphabetic code for the Indian rupee.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 236,
-                "name": "%",
-                "description": "the symbol shown behind a number that is a percentage",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 231,
-                "protection": 3,
-                "name": "percent",
-                "description": "A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.",
-                "type_id": 9,
-                "class": "word"
-            },
-            {
-                "id": 546,
-                "name": "JPY",
-                "description": "ISO 4217 alphabetic code for the Japanese yen.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 50,
-                "protection": 3,
-                "name": "J",
-                "description": "Is a symbol for joule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 49,
-                "protection": 3,
-                "name": "joule",
-                "description": "One joule is equal to the amount of work done when a force of one newton displaces a body through a distance of one metre in the direction of that force.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 586,
-                "name": "K\u010d",
-                "description": "The 'K\u010d' abbreviation, the currency symbol for the Czech koruna.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 2476,
-                "name": "kg\/kWh",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 3778,
-                "name": "kg per kWh",
-                "description": "the unit of the production emission of a battery per kWh of storage capacity",
-                "type_id": 2,
-                "class": "triple"
-            },
-            {
-                "id": 28,
-                "protection": 3,
-                "name": "kg",
-                "description": "The symbol for the kilogram. The kilogram was originally defined in 1795 during the French Revolution as the mass of one litre of water.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 27,
-                "protection": 3,
-                "name": "kilogram",
-                "description": "The kilogram is the SI unit of mass. It is defined by taking the fixed numerical value of the Planck constant h to be 6.62607015\u00d710\u221234 when expressed in the unit J\u22c5s, which is equal to kg\u22c5m2\u22c5s\u22121, where the metre and the second are defined in terms of c and \u0394\u03bdCs.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 483,
-                "name": "k",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 228,
-                "protection": 3,
-                "name": "thousand",
-                "description": "to specify numbers in thousand",
-                "type_id": 6,
-                "class": "word"
-            },
-            {
-                "id": 155,
-                "protection": 3,
-                "name": "kJ",
-                "description": "Is a symbol for kilojoule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 154,
-                "protection": 3,
-                "name": "kilojoule",
-                "description": "A kilojoule is a unit of energy equal to 1000 joules, e.g. used for the energy content of food.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 188,
-                "protection": 3,
-                "name": "km2",
-                "description": "Is a symbol for square kilometre",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 85,
-                "protection": 3,
-                "name": "square kilometre",
-                "description": "A square kilometre is a unit of area equal to the area of a square with sides of one kilometre, which is 100 hectares.",
-                "type_id": 2,
-                "class": "triple"
-            },
-            {
-                "id": 112,
-                "protection": 3,
-                "name": "km",
-                "description": "Is a symbol for kilometre",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 111,
-                "protection": 3,
-                "name": "kilometre",
-                "description": "A kilometre is a unit of length in the International System of Units (SI) equal to one thousand metres.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 561,
-                "name": "kr",
-                "description": "Abbreviation shared by several Scandinavian krona\/krone currencies, including the Swedish krona, Norwegian krone, and Danish krone.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 443,
-                "name": "Norwegian krone",
-                "description": "The Norwegian krone (symbol: kr; currency code: NOK) is the official currency of Norway and its dependent territories. It is divided into 100 \u00f8re and is issued by Norges Bank, the central bank of Norway. The plural form in Norwegian is kroner.",
-                "class": "triple"
-            },
-            {
-                "id": 441,
-                "name": "Swedish krona",
-                "description": "The Swedish krona (symbol: kr; currency code: SEK) is the official currency of Sweden. It is divided into 100 \u00f6re and is issued by the Sveriges Riksbank, the central bank of Sweden. The plural form in Swedish is kronor.",
-                "class": "triple"
-            },
-            {
                 "id": 561,
                 "name": "KRW is symbol for South Korean won",
                 "from_id": 562,
@@ -34065,7 +34264,7 @@
                 "class": "triple"
             },
             {
-                "id": 3861,
+                "id": 3862,
                 "name": "kWh\/a is symbol for kilowatthours per year",
                 "from_id": 2473,
                 "from_phrase": {
@@ -34089,9 +34288,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3809,
+                "to_id": -3810,
                 "to_phrase": {
-                    "id": 3809,
+                    "id": 3810,
                     "name": "kilowatthours per year",
                     "description": "the unit of an annual electricity amount e.g. the household consumption",
                     "type_id": 2,
@@ -34102,7 +34301,7 @@
                 "class": "triple"
             },
             {
-                "id": 3862,
+                "id": 3863,
                 "name": "kWh\/kWp\u00b7a is symbol for kilowatthours per kilowatt peak and year",
                 "from_id": 2474,
                 "from_phrase": {
@@ -34126,9 +34325,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3810,
+                "to_id": -3811,
                 "to_phrase": {
-                    "id": 3810,
+                    "id": 3811,
                     "name": "kilowatthours per kilowatt peak and year",
                     "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
                     "type_id": 2,
@@ -34525,6 +34724,267 @@
                 "class": "triple"
             },
             {
+                "id": 188,
+                "protection": 3,
+                "name": "km2",
+                "description": "Is a symbol for square kilometre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 85,
+                "protection": 3,
+                "name": "square kilometre",
+                "description": "A square kilometre is a unit of area equal to the area of a square with sides of one kilometre, which is 100 hectares.",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 112,
+                "protection": 3,
+                "name": "km",
+                "description": "Is a symbol for kilometre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 111,
+                "protection": 3,
+                "name": "kilometre",
+                "description": "A kilometre is a unit of length in the International System of Units (SI) equal to one thousand metres.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 561,
+                "name": "kr",
+                "description": "Abbreviation shared by several Scandinavian krona\/krone currencies, including the Swedish krona, Norwegian krone, and Danish krone.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 443,
+                "name": "Norwegian krone",
+                "description": "The Norwegian krone (symbol: kr; currency code: NOK) is the official currency of Norway and its dependent territories. It is divided into 100 \u00f8re and is issued by Norges Bank, the central bank of Norway. The plural form in Norwegian is kroner.",
+                "class": "triple"
+            },
+            {
+                "id": 441,
+                "name": "Swedish krona",
+                "description": "The Swedish krona (symbol: kr; currency code: SEK) is the official currency of Sweden. It is divided into 100 \u00f6re and is issued by the Sveriges Riksbank, the central bank of Sweden. The plural form in Swedish is kronor.",
+                "class": "triple"
+            },
+            {
+                "id": 562,
+                "name": "KRW",
+                "description": "ISO 4217 alphabetic code for the South Korean won.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 177,
+                "protection": 3,
+                "name": "kt",
+                "description": "Is a symbol for kilotonne",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 176,
+                "protection": 3,
+                "name": "kilotonne",
+                "description": "A kilotonne is a unit of mass equal to 1000 metric tonnes.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 32,
+                "protection": 3,
+                "name": "K",
+                "description": "Is a symbol for kelvin",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 31,
+                "protection": 3,
+                "name": "kelvin",
+                "description": "The kelvin is the base unit for temperature in the International System of Units (SI). The Kelvin scale is an absolute temperature scale that starts at the lowest possible temperature (absolute zero), taken to be 0 K.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 2473,
+                "name": "kWh\/a",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 3810,
+                "name": "kilowatthours per year",
+                "description": "the unit of an annual electricity amount e.g. the household consumption",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 2474,
+                "name": "kWh\/kWp\u00b7a",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 3811,
+                "name": "kilowatthours per kilowatt peak and year",
+                "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 122,
+                "protection": 3,
+                "name": "kWh",
+                "description": "A kilowatt-hour is a non-SI unit of energy equal to 3.6 megajoules in SI units, which is the energy delivered by one kilowatt of power for one hour.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 145,
+                "protection": 3,
+                "name": "kilowatt hour",
+                "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 167,
+                "protection": 3,
+                "name": "kW",
+                "description": "Is a symbol for kilowatt",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 166,
+                "protection": 3,
+                "name": "kilowatt",
+                "description": "A kilowatt is a unit of power equal to 1000 watts, e.g. used for the power of a car engine or a heat pump.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 606,
+                "name": "L",
+                "description": "Symbol or abbreviation for the Romanian leu (and also several other currencies, such as the Albanian lek).",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 462,
+                "name": "Romanian leu",
+                "description": "The Romanian leu (symbol: L; currency code: RON) is the official currency of Romania. It is divided into 100 bani (singular: ban) and is issued by the National Bank of Romania. The word 'leu' is Romanian for 'lion'. The current leu was introduced in 2005 to replace the old leu at a ratio of 10,000 to 1.",
+                "class": "triple"
+            },
+            {
+                "id": 307,
+                "name": "low",
+                "description": "below the usual, the average or the expected level e.g. a low economic mobility",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 180,
+                "name": "variance low (system)",
+                "description": "keyword for the lower bound of the variance of a value; the width of the range is defined by the file that states it",
+                "class": "triple"
+            },
+            {
+                "id": 121,
+                "protection": 3,
+                "name": "l",
+                "description": "Is a symbol for litre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 120,
+                "protection": 3,
+                "name": "litre",
+                "description": "The litre is a metric unit of volume equal to 1 cubic decimetre, or 1000 cubic centimetres. It is not an official SI unit, though the SI unit for volume is the cubic metre.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 175,
+                "protection": 3,
+                "name": "mg",
+                "description": "Is a symbol for milligram",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 174,
+                "protection": 3,
+                "name": "milligram",
+                "description": "A milligram is a unit of mass equal to one thousandth of a gram, e.g. used for the dose of a drug.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 370,
+                "name": "mio",
+                "description": "the symbol used in formulas for million",
+                "type_id": 6,
+                "class": "word"
+            },
+            {
+                "id": 229,
+                "protection": 3,
+                "name": "million",
+                "description": "to specify numbers in millions",
+                "type_id": 6,
+                "class": "word"
+            },
+            {
+                "id": 26,
+                "protection": 3,
+                "name": "m",
+                "description": "Is a symbol for the metre, the base unit of length in the International System of Units (SI).",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 157,
+                "protection": 3,
+                "name": "MJ",
+                "description": "Is a symbol for megajoule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 156,
+                "protection": 3,
+                "name": "megajoule",
+                "description": "A megajoule is a unit of energy equal to 1000 kilojoules; 3.6 megajoules are one kilowatt hour.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 187,
+                "protection": 3,
+                "name": "ml",
+                "description": "Is a symbol for millilitre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 186,
+                "protection": 3,
+                "name": "millilitre",
+                "description": "A millilitre is a unit of volume equal to one thousandth of a litre or one cubic centimetre.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
                 "id": 81,
                 "name": "mm (unit symbol)",
                 "from_id": 183,
@@ -34710,280 +35170,6 @@
                     "class": "word"
                 },
                 "class": "triple"
-            },
-            {
-                "id": 562,
-                "name": "KRW",
-                "description": "ISO 4217 alphabetic code for the South Korean won.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 177,
-                "protection": 3,
-                "name": "kt",
-                "description": "Is a symbol for kilotonne",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 176,
-                "protection": 3,
-                "name": "kilotonne",
-                "description": "A kilotonne is a unit of mass equal to 1000 metric tonnes.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 32,
-                "protection": 3,
-                "name": "K",
-                "description": "Is a symbol for kelvin",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 31,
-                "protection": 3,
-                "name": "kelvin",
-                "description": "The kelvin is the base unit for temperature in the International System of Units (SI). The Kelvin scale is an absolute temperature scale that starts at the lowest possible temperature (absolute zero), taken to be 0 K.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 2473,
-                "name": "kWh\/a",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 3809,
-                "name": "kilowatthours per year",
-                "description": "the unit of an annual electricity amount e.g. the household consumption",
-                "type_id": 2,
-                "class": "triple"
-            },
-            {
-                "id": 2474,
-                "name": "kWh\/kWp\u00b7a",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 3810,
-                "name": "kilowatthours per kilowatt peak and year",
-                "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
-                "type_id": 2,
-                "class": "triple"
-            },
-            {
-                "id": 122,
-                "protection": 3,
-                "name": "kWh",
-                "description": "A kilowatt-hour is a non-SI unit of energy equal to 3.6 megajoules in SI units, which is the energy delivered by one kilowatt of power for one hour.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 145,
-                "protection": 3,
-                "name": "kilowatt hour",
-                "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 167,
-                "protection": 3,
-                "name": "kW",
-                "description": "Is a symbol for kilowatt",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 166,
-                "protection": 3,
-                "name": "kilowatt",
-                "description": "A kilowatt is a unit of power equal to 1000 watts, e.g. used for the power of a car engine or a heat pump.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 606,
-                "name": "L",
-                "description": "Symbol or abbreviation for the Romanian leu (and also several other currencies, such as the Albanian lek).",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 462,
-                "name": "Romanian leu",
-                "description": "The Romanian leu (symbol: L; currency code: RON) is the official currency of Romania. It is divided into 100 bani (singular: ban) and is issued by the National Bank of Romania. The word 'leu' is Romanian for 'lion'. The current leu was introduced in 2005 to replace the old leu at a ratio of 10,000 to 1.",
-                "class": "triple"
-            },
-            {
-                "id": 307,
-                "name": "low",
-                "description": "below the usual, the average or the expected level e.g. a low economic mobility",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 180,
-                "name": "variance low (system)",
-                "description": "keyword for the lower bound of the variance of a value; the width of the range is defined by the file that states it",
-                "class": "triple"
-            },
-            {
-                "id": 121,
-                "protection": 3,
-                "name": "l",
-                "description": "Is a symbol for litre",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 120,
-                "protection": 3,
-                "name": "litre",
-                "description": "The litre is a metric unit of volume equal to 1 cubic decimetre, or 1000 cubic centimetres. It is not an official SI unit, though the SI unit for volume is the cubic metre.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 175,
-                "protection": 3,
-                "name": "mg",
-                "description": "Is a symbol for milligram",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 174,
-                "protection": 3,
-                "name": "milligram",
-                "description": "A milligram is a unit of mass equal to one thousandth of a gram, e.g. used for the dose of a drug.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 370,
-                "name": "mio",
-                "description": "the symbol used in formulas for million",
-                "type_id": 6,
-                "class": "word"
-            },
-            {
-                "id": 229,
-                "protection": 3,
-                "name": "million",
-                "description": "to specify numbers in millions",
-                "type_id": 6,
-                "class": "word"
-            },
-            {
-                "id": 26,
-                "protection": 3,
-                "name": "m",
-                "description": "Is a symbol for the metre, the base unit of length in the International System of Units (SI).",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 157,
-                "protection": 3,
-                "name": "MJ",
-                "description": "Is a symbol for megajoule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 156,
-                "protection": 3,
-                "name": "megajoule",
-                "description": "A megajoule is a unit of energy equal to 1000 kilojoules; 3.6 megajoules are one kilowatt hour.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 187,
-                "protection": 3,
-                "name": "ml",
-                "description": "Is a symbol for millilitre",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 186,
-                "protection": 3,
-                "name": "millilitre",
-                "description": "A millilitre is a unit of volume equal to one thousandth of a litre or one cubic centimetre.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 183,
-                "protection": 3,
-                "name": "mm",
-                "description": "Is a symbol for millimetre",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 182,
-                "protection": 3,
-                "name": "millimetre",
-                "description": "one thousandth of a metre",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 21,
-                "protection": 3,
-                "name": "metre per second",
-                "description": "The metre per second is the SI unit of both speed and velocity, representing the distance of one metre covered in one second.",
-                "type_id": 2,
-                "class": "triple"
-            },
-            {
-                "id": 179,
-                "protection": 3,
-                "name": "Mt",
-                "description": "Is a symbol for megatonne",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 178,
-                "protection": 3,
-                "name": "megatonne",
-                "description": "one million tonnes",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 25,
-                "protection": 3,
-                "name": "metre",
-                "description": "The metre (or meter in US spelling) has been defined as the length of the path travelled by light in vacuum during a time interval of \u20601\/299792458\u2060 of a second, where the second is defined by a hyperfine transition frequency of caesium.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 147,
-                "protection": 3,
-                "name": "MWh",
-                "description": "Is a symbol for megawatt hour",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 146,
-                "protection": 3,
-                "name": "megawatt hour",
-                "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
-                "type_id": 2,
-                "class": "word"
             },
             {
                 "id": 72,
@@ -35547,6 +35733,250 @@
                 "class": "triple"
             },
             {
+                "id": 183,
+                "protection": 3,
+                "name": "mm",
+                "description": "Is a symbol for millimetre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 182,
+                "protection": 3,
+                "name": "millimetre",
+                "description": "one thousandth of a metre",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 21,
+                "protection": 3,
+                "name": "metre per second",
+                "description": "The metre per second is the SI unit of both speed and velocity, representing the distance of one metre covered in one second.",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 179,
+                "protection": 3,
+                "name": "Mt",
+                "description": "Is a symbol for megatonne",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 178,
+                "protection": 3,
+                "name": "megatonne",
+                "description": "one million tonnes",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 25,
+                "protection": 3,
+                "name": "metre",
+                "description": "The metre (or meter in US spelling) has been defined as the length of the path travelled by light in vacuum during a time interval of \u20601\/299792458\u2060 of a second, where the second is defined by a hyperfine transition frequency of caesium.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 147,
+                "protection": 3,
+                "name": "MWh",
+                "description": "Is a symbol for megawatt hour",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 146,
+                "protection": 3,
+                "name": "megawatt hour",
+                "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 169,
+                "protection": 3,
+                "name": "MW",
+                "description": "Is a symbol for megawatt",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 168,
+                "protection": 3,
+                "name": "megawatt",
+                "description": "A megawatt is a unit of power equal to 1000 kilowatts, e.g. used for the power of a wind turbine.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 569,
+                "name": "MX$",
+                "description": "Symbol or abbreviation for the Mexican peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 446,
+                "name": "Mexican peso",
+                "description": "The Mexican peso (symbol: $ or MX$; currency code: MXN) is the official currency of Mexico. It is divided into 100 centavos and is issued by the Banco de M\u00e9xico. The peso is one of the most-traded currencies in Latin America and serves as a common proxy for emerging-market sentiment.",
+                "class": "triple"
+            },
+            {
+                "id": 568,
+                "name": "MXN",
+                "description": "ISO 4217 alphabetic code for the Mexican peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 599,
+                "name": "MYR",
+                "description": "ISO 4217 alphabetic code for the Malaysian ringgit.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 460,
+                "name": "Malaysian ringgit",
+                "description": "The Malaysian ringgit (symbol: RM; currency code: MYR) is the official currency of Malaysia. It is divided into 100 sen and is issued by Bank Negara Malaysia, the country's central bank. The word 'ringgit' originally meant 'jagged' in Malay, referring to the milled edges of Spanish silver dollars used in colonial-era trade.",
+                "class": "triple"
+            },
+            {
+                "id": 563,
+                "name": "NOK",
+                "description": "ISO 4217 alphabetic code for the Norwegian krone.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 571,
+                "name": "NT$",
+                "description": "Symbol or abbreviation for the New Taiwan dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 504,
+                "name": "New Taiwan dollar",
+                "description": "The New Taiwan dollar (symbol: NT$; currency code: TWD) is the official currency of the Republic of China (Taiwan). It is divided into 100 cents and is issued by the Central Bank of the Republic of China. It replaced the old Taiwan dollar in 1949.",
+                "class": "triple"
+            },
+            {
+                "id": 565,
+                "name": "NZ$",
+                "description": "Symbol or abbreviation for the New Zealand dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 437,
+                "name": "New Zealand dollar",
+                "description": "The New Zealand dollar (symbol: NZ$; currency code: NZD) is the official currency of New Zealand and several Pacific island states (Cook Islands, Niue, Tokelau, Pitcairn Islands). It is divided into 100 cents and is informally known as the 'Kiwi dollar'. It is issued by the Reserve Bank of New Zealand.",
+                "class": "triple"
+            },
+            {
+                "id": 564,
+                "name": "NZD",
+                "description": "ISO 4217 alphabetic code for the New Zealand dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 338,
+                "name": "OLS",
+                "description": "the symbol used in formulas for ordinary least squares",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 268,
+                "name": "ordinary least squares",
+                "description": "Ordinary least squares is a type of linear least squares method for choosing the unknown parameters in a linear regression model.",
+                "class": "triple"
+            },
+            {
+                "id": 607,
+                "name": "PEN",
+                "description": "ISO 4217 alphabetic code for the Peruvian sol.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 463,
+                "name": "Peruvian sol",
+                "description": "The Peruvian sol (symbol: S\/; currency code: PEN) is the official currency of Peru. It is divided into 100 c\u00e9ntimos and is issued by the Central Reserve Bank of Peru. The current sol replaced the nuevo sol in 2015, though it has the same value.",
+                "class": "triple"
+            },
+            {
+                "id": 597,
+                "name": "PHP",
+                "description": "ISO 4217 alphabetic code for the Philippine peso.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 693,
+                "name": "p",
+                "description": "probability of obtaining the observed result under the null hypothesis",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 692,
+                "name": "pence",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 163,
+                "protection": 3,
+                "name": "PJ",
+                "description": "Is a symbol for petajoule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 162,
+                "protection": 3,
+                "name": "petajoule",
+                "description": "A petajoule is a unit of energy equal to 1000 terajoules, e.g. used for the energy statistics of a country.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 577,
+                "name": "PLN",
+                "description": "ISO 4217 alphabetic code for the Polish z\u0142oty.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 453,
+                "name": "Polish z\u0142oty",
+                "description": "The Polish z\u0142oty (symbol: z\u0142; currency code: PLN) is the official currency of Poland. It is divided into 100 groszy (singular: grosz) and is issued by the Narodowy Bank Polski. The word 'z\u0142oty' is the masculine form of the Polish adjective meaning 'golden'.",
+                "class": "triple"
+            },
+            {
+                "id": 153,
+                "protection": 3,
+                "name": "PWh",
+                "description": "Is a symbol for petawatt hour",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 152,
+                "protection": 3,
+                "name": "petawatt hour",
+                "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
                 "id": 594,
                 "name": "R$ is symbol for Brazilian real",
                 "from_id": 575,
@@ -35732,225 +36162,41 @@
                 "class": "triple"
             },
             {
-                "id": 169,
-                "protection": 3,
-                "name": "MW",
-                "description": "Is a symbol for megawatt",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 168,
-                "protection": 3,
-                "name": "megawatt",
-                "description": "A megawatt is a unit of power equal to 1000 kilowatts, e.g. used for the power of a wind turbine.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 569,
-                "name": "MX$",
-                "description": "Symbol or abbreviation for the Mexican peso.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 446,
-                "name": "Mexican peso",
-                "description": "The Mexican peso (symbol: $ or MX$; currency code: MXN) is the official currency of Mexico. It is divided into 100 centavos and is issued by the Banco de M\u00e9xico. The peso is one of the most-traded currencies in Latin America and serves as a common proxy for emerging-market sentiment.",
+                "id": 4135,
+                "name": "Rp\/kWh is symbol for Rp per kWh",
+                "from_id": 2565,
+                "from_phrase": {
+                    "id": 2565,
+                    "name": "Rp\/kWh",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": -4010,
+                "to_phrase": {
+                    "id": 4010,
+                    "name": "Rp per kWh",
+                    "description": null,
+                    "type_id": 2,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
                 "class": "triple"
-            },
-            {
-                "id": 568,
-                "name": "MXN",
-                "description": "ISO 4217 alphabetic code for the Mexican peso.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 599,
-                "name": "MYR",
-                "description": "ISO 4217 alphabetic code for the Malaysian ringgit.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 460,
-                "name": "Malaysian ringgit",
-                "description": "The Malaysian ringgit (symbol: RM; currency code: MYR) is the official currency of Malaysia. It is divided into 100 sen and is issued by Bank Negara Malaysia, the country's central bank. The word 'ringgit' originally meant 'jagged' in Malay, referring to the milled edges of Spanish silver dollars used in colonial-era trade.",
-                "class": "triple"
-            },
-            {
-                "id": 563,
-                "name": "NOK",
-                "description": "ISO 4217 alphabetic code for the Norwegian krone.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 571,
-                "name": "NT$",
-                "description": "Symbol or abbreviation for the New Taiwan dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 504,
-                "name": "New Taiwan dollar",
-                "description": "The New Taiwan dollar (symbol: NT$; currency code: TWD) is the official currency of the Republic of China (Taiwan). It is divided into 100 cents and is issued by the Central Bank of the Republic of China. It replaced the old Taiwan dollar in 1949.",
-                "class": "triple"
-            },
-            {
-                "id": 565,
-                "name": "NZ$",
-                "description": "Symbol or abbreviation for the New Zealand dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 437,
-                "name": "New Zealand dollar",
-                "description": "The New Zealand dollar (symbol: NZ$; currency code: NZD) is the official currency of New Zealand and several Pacific island states (Cook Islands, Niue, Tokelau, Pitcairn Islands). It is divided into 100 cents and is informally known as the 'Kiwi dollar'. It is issued by the Reserve Bank of New Zealand.",
-                "class": "triple"
-            },
-            {
-                "id": 564,
-                "name": "NZD",
-                "description": "ISO 4217 alphabetic code for the New Zealand dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 338,
-                "name": "OLS",
-                "description": "the symbol used in formulas for ordinary least squares",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 268,
-                "name": "ordinary least squares",
-                "description": "Ordinary least squares is a type of linear least squares method for choosing the unknown parameters in a linear regression model.",
-                "class": "triple"
-            },
-            {
-                "id": 607,
-                "name": "PEN",
-                "description": "ISO 4217 alphabetic code for the Peruvian sol.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 463,
-                "name": "Peruvian sol",
-                "description": "The Peruvian sol (symbol: S\/; currency code: PEN) is the official currency of Peru. It is divided into 100 c\u00e9ntimos and is issued by the Central Reserve Bank of Peru. The current sol replaced the nuevo sol in 2015, though it has the same value.",
-                "class": "triple"
-            },
-            {
-                "id": 597,
-                "name": "PHP",
-                "description": "ISO 4217 alphabetic code for the Philippine peso.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 693,
-                "name": "p",
-                "description": "probability of obtaining the observed result under the null hypothesis",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 692,
-                "name": "pence",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 163,
-                "protection": 3,
-                "name": "PJ",
-                "description": "Is a symbol for petajoule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 162,
-                "protection": 3,
-                "name": "petajoule",
-                "description": "A petajoule is a unit of energy equal to 1000 terajoules, e.g. used for the energy statistics of a country.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 577,
-                "name": "PLN",
-                "description": "ISO 4217 alphabetic code for the Polish z\u0142oty.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 453,
-                "name": "Polish z\u0142oty",
-                "description": "The Polish z\u0142oty (symbol: z\u0142; currency code: PLN) is the official currency of Poland. It is divided into 100 groszy (singular: grosz) and is issued by the Narodowy Bank Polski. The word 'z\u0142oty' is the masculine form of the Polish adjective meaning 'golden'.",
-                "class": "triple"
-            },
-            {
-                "id": 153,
-                "protection": 3,
-                "name": "PWh",
-                "description": "Is a symbol for petawatt hour",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 152,
-                "protection": 3,
-                "name": "petawatt hour",
-                "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 575,
-                "name": "R$",
-                "description": "Symbol or abbreviation for the Brazilian real.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 573,
-                "name": "R",
-                "description": "Symbol or abbreviation for the South African rand.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 451,
-                "name": "South African rand",
-                "description": "The South African rand (symbol: R; currency code: ZAR) is the official currency of South Africa and is also legal tender in the Common Monetary Area together with the currencies of Lesotho, Namibia, and Eswatini. It is divided into 100 cents and is issued by the South African Reserve Bank.",
-                "class": "triple"
-            },
-            {
-                "id": 600,
-                "name": "RM",
-                "description": "Symbol or abbreviation for the Malaysian ringgit, derived from 'Ringgit Malaysia'.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 605,
-                "name": "RON",
-                "description": "ISO 4217 alphabetic code for the Romanian leu.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 584,
-                "name": "Rp",
-                "description": "Symbol or abbreviation for the Indonesian rupiah.",
-                "type_id": 1,
-                "class": "word"
             },
             {
                 "id": 663,
@@ -36138,7 +36384,7 @@
                 "class": "triple"
             },
             {
-                "id": 3864,
+                "id": 3865,
                 "name": "share is symbol for share (ratio)",
                 "from_id": 401,
                 "from_phrase": {
@@ -36162,9 +36408,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3812,
+                "to_id": -3813,
                 "to_phrase": {
-                    "id": 3812,
+                    "id": 3813,
                     "name": "share (ratio)",
                     "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                     "type_id": 9,
@@ -36477,6 +36723,201 @@
                 "class": "triple"
             },
             {
+                "id": 575,
+                "name": "R$",
+                "description": "Symbol or abbreviation for the Brazilian real.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 573,
+                "name": "R",
+                "description": "Symbol or abbreviation for the South African rand.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 451,
+                "name": "South African rand",
+                "description": "The South African rand (symbol: R; currency code: ZAR) is the official currency of South Africa and is also legal tender in the Common Monetary Area together with the currencies of Lesotho, Namibia, and Eswatini. It is divided into 100 cents and is issued by the South African Reserve Bank.",
+                "class": "triple"
+            },
+            {
+                "id": 600,
+                "name": "RM",
+                "description": "Symbol or abbreviation for the Malaysian ringgit, derived from 'Ringgit Malaysia'.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 605,
+                "name": "RON",
+                "description": "ISO 4217 alphabetic code for the Romanian leu.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 584,
+                "name": "Rp",
+                "description": "Symbol or abbreviation for the Indonesian rupiah.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 2565,
+                "name": "Rp\/kWh",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 4010,
+                "name": "Rp per kWh",
+                "type_id": 2,
+                "class": "triple"
+            },
+            {
+                "id": 603,
+                "name": "RUB",
+                "description": "ISO 4217 alphabetic code for the Russian ruble.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 559,
+                "name": "S$",
+                "description": "Symbol or abbreviation for the Singapore dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 436,
+                "name": "Singapore dollar",
+                "description": "The Singapore dollar (symbol: S$; currency code: SGD) is the official currency of Singapore. It is divided into 100 cents and is issued by the Monetary Authority of Singapore. It is interchangeable with the Brunei dollar at par under a Currency Interchangeability Agreement.",
+                "class": "triple"
+            },
+            {
+                "id": 595,
+                "name": "SAR",
+                "description": "ISO 4217 alphabetic code for the Saudi riyal.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 459,
+                "name": "Saudi riyal",
+                "description": "The Saudi riyal (symbol: \ufdfc; currency code: SAR) is the official currency of Saudi Arabia. It is divided into 100 halalas and is issued by the Saudi Central Bank. The riyal has been pegged to the US dollar since 1986 at a rate of 3.75 SAR per USD.",
+                "class": "triple"
+            },
+            {
+                "id": 560,
+                "name": "SEK",
+                "description": "ISO 4217 alphabetic code for the Swedish krona.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 558,
+                "name": "SGD",
+                "description": "ISO 4217 alphabetic code for the Singapore dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 401,
+                "name": "share",
+                "description": "attributable proportion of a whole, 0..1",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 3813,
+                "name": "share (ratio)",
+                "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
+                "type_id": 9,
+                "class": "triple"
+            },
+            {
+                "id": 608,
+                "name": "S\/",
+                "description": "Symbol or abbreviation for the Peruvian sol.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 23,
+                "protection": 3,
+                "name": "s",
+                "description": "The symbol for second is a unit of time derived from the division of the day first into 24 hours, then to 60 minutes and finally to 60 seconds each (24 \u00d7 60 \u00d7 60 = 86400).",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 22,
+                "name": "second",
+                "description": "Ambiguous word: either a unit to measure a duration or an ordinal position in a ranking (first, second, third, ...)",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 579,
+                "name": "THB",
+                "description": "ISO 4217 alphabetic code for the Thai baht.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 161,
+                "protection": 3,
+                "name": "TJ",
+                "description": "Is a symbol for terajoule",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 160,
+                "protection": 3,
+                "name": "terajoule",
+                "description": "A terajoule is a unit of energy equal to 1000 gigajoules.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 372,
+                "name": "tn",
+                "description": "the ambiguous symbol for trillion and for tonne, which a page uses for one of them only",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 369,
+                "name": "trillion",
+                "description": "the scaling factor of 10^12",
+                "type_id": 6,
+                "class": "word"
+            },
+            {
+                "id": 125,
+                "protection": 3,
+                "name": "tonne",
+                "description": "A metric unit of mass equal to 1,000 kilograms, also called a metric ton.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 482,
+                "name": "total",
+                "description": "the whole amount or count, e.g. the total number of possible outcomes",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 589,
+                "name": "TRY",
+                "description": "ISO 4217 alphabetic code for the Turkish lira.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
                 "id": 16,
                 "name": "t (unit symbol)",
                 "from_id": 126,
@@ -36703,209 +37144,6 @@
                     "class": "triple"
                 },
                 "class": "triple"
-            },
-            {
-                "id": 603,
-                "name": "RUB",
-                "description": "ISO 4217 alphabetic code for the Russian ruble.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 559,
-                "name": "S$",
-                "description": "Symbol or abbreviation for the Singapore dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 436,
-                "name": "Singapore dollar",
-                "description": "The Singapore dollar (symbol: S$; currency code: SGD) is the official currency of Singapore. It is divided into 100 cents and is issued by the Monetary Authority of Singapore. It is interchangeable with the Brunei dollar at par under a Currency Interchangeability Agreement.",
-                "class": "triple"
-            },
-            {
-                "id": 595,
-                "name": "SAR",
-                "description": "ISO 4217 alphabetic code for the Saudi riyal.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 459,
-                "name": "Saudi riyal",
-                "description": "The Saudi riyal (symbol: \ufdfc; currency code: SAR) is the official currency of Saudi Arabia. It is divided into 100 halalas and is issued by the Saudi Central Bank. The riyal has been pegged to the US dollar since 1986 at a rate of 3.75 SAR per USD.",
-                "class": "triple"
-            },
-            {
-                "id": 560,
-                "name": "SEK",
-                "description": "ISO 4217 alphabetic code for the Swedish krona.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 558,
-                "name": "SGD",
-                "description": "ISO 4217 alphabetic code for the Singapore dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 401,
-                "name": "share",
-                "description": "attributable proportion of a whole, 0..1",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 3812,
-                "name": "share (ratio)",
-                "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
-                "type_id": 9,
-                "class": "triple"
-            },
-            {
-                "id": 608,
-                "name": "S\/",
-                "description": "Symbol or abbreviation for the Peruvian sol.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 23,
-                "protection": 3,
-                "name": "s",
-                "description": "The symbol for second is a unit of time derived from the division of the day first into 24 hours, then to 60 minutes and finally to 60 seconds each (24 \u00d7 60 \u00d7 60 = 86400).",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 22,
-                "name": "second",
-                "description": "Ambiguous word: either a unit to measure a duration or an ordinal position in a ranking (first, second, third, ...)",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 579,
-                "name": "THB",
-                "description": "ISO 4217 alphabetic code for the Thai baht.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 161,
-                "protection": 3,
-                "name": "TJ",
-                "description": "Is a symbol for terajoule",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 160,
-                "protection": 3,
-                "name": "terajoule",
-                "description": "A terajoule is a unit of energy equal to 1000 gigajoules.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 372,
-                "name": "tn",
-                "description": "the ambiguous symbol for trillion and for tonne, which a page uses for one of them only",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 369,
-                "name": "trillion",
-                "description": "the scaling factor of 10^12",
-                "type_id": 6,
-                "class": "word"
-            },
-            {
-                "id": 125,
-                "protection": 3,
-                "name": "tonne",
-                "description": "A metric unit of mass equal to 1,000 kilograms, also called a metric ton.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 482,
-                "name": "total",
-                "description": "the whole amount or count, e.g. the total number of possible outcomes",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 589,
-                "name": "TRY",
-                "description": "ISO 4217 alphabetic code for the Turkish lira.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 126,
-                "protection": 3,
-                "name": "t",
-                "description": "Is a symbol for tonne",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 570,
-                "name": "TWD",
-                "description": "ISO 4217 alphabetic code for the New Taiwan dollar.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 151,
-                "protection": 3,
-                "name": "TWh",
-                "description": "Is a symbol for terawatt hour",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 150,
-                "protection": 3,
-                "name": "terawatt hour",
-                "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 173,
-                "protection": 3,
-                "name": "TW",
-                "description": "Is a symbol for terawatt",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 172,
-                "protection": 3,
-                "name": "terawatt",
-                "description": "A terawatt is a unit of power equal to 1000 gigawatts, e.g. used for the installed power of the world.",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 542,
-                "name": "US$",
-                "description": "Symbol or abbreviation for the United States dollar, used to disambiguate from other dollar-denominated currencies.",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
-                "id": 541,
-                "name": "USD",
-                "description": "ISO 4217 alphabetic code for the United States dollar.",
-                "type_id": 2,
-                "class": "word"
             },
             {
                 "id": 57,
@@ -37246,6 +37484,67 @@
                     "class": "triple"
                 },
                 "class": "triple"
+            },
+            {
+                "id": 126,
+                "protection": 3,
+                "name": "t",
+                "description": "Is a symbol for tonne",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 570,
+                "name": "TWD",
+                "description": "ISO 4217 alphabetic code for the New Taiwan dollar.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 151,
+                "protection": 3,
+                "name": "TWh",
+                "description": "Is a symbol for terawatt hour",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 150,
+                "protection": 3,
+                "name": "terawatt hour",
+                "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 173,
+                "protection": 3,
+                "name": "TW",
+                "description": "Is a symbol for terawatt",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 172,
+                "protection": 3,
+                "name": "terawatt",
+                "description": "A terawatt is a unit of power equal to 1000 gigawatts, e.g. used for the installed power of the world.",
+                "type_id": 2,
+                "class": "word"
+            },
+            {
+                "id": 542,
+                "name": "US$",
+                "description": "Symbol or abbreviation for the United States dollar, used to disambiguate from other dollar-denominated currencies.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 541,
+                "name": "USD",
+                "description": "ISO 4217 alphabetic code for the United States dollar.",
+                "type_id": 2,
+                "class": "word"
             },
             {
                 "id": 144,

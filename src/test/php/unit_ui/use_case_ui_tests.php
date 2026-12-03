@@ -1233,13 +1233,12 @@ class use_case_ui_tests
         $t->assert($test_name, $list->read_only_tag_style($t_res->result_zh_sum_ui(1.0)), styles::INPUT_TAG);
         // the hint of a number or a read only field with a placeholder e.g. the sources of the trailing EPS
         $test_name = 'the hint of a field replaces its placeholders';
-        $ro_phr = $dto_fld->phr_lst->get_by_name(word_names::INHABITANTS, $msg);
-        $ro_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM . ' {num:5}', $ro_phr, null,
+        $ro_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM . ' {num:5}', '',
             $zh_city, $dto_fld, [], $msg);
         $t->assert_text_contains($test_name, $ro_hint, '<span class="' . styles::CALC_NUM . '">5</span>');
         // negative: a hint without a placeholder is shown as it is
         $test_name = '... but a hint without one keeps its text';
-        $ro_plain_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM, $ro_phr, null,
+        $ro_plain_hint = $list->calculator_field_hint(triple_names::CALC_INHABITANTS_HINT_COM, '',
             $zh_city, $dto_fld, [], $msg);
         $t->assert_text_contains($test_name, $ro_plain_hint, triple_names::CALC_INHABITANTS_HINT_COM);
         $t->assert_text_not_contains($test_name, $ro_plain_hint, styles::CALC_NUM);

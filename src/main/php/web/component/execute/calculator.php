@@ -73,6 +73,8 @@ class calculator
     const int COLUMN_UNIT = 7;
     // the position in a column of self::columns of its column item, which sets the decimals of the column in the result table
     const int COLUMN_ITEM = 8;
+    // the position in a column of self::columns of the flag that its cells of a stored value are number fields
+    const int COLUMN_EDITABLE = 9;
 
     // the phrases and triples of the request cache
     private phrase_list $cac;
@@ -648,7 +650,8 @@ class calculator
      * @param phrase[] $cols the column items of the table
      * @return array per column its label, its phrase, its filter phrase, its colour style ('' without the colour flag),
      *               if it is an instance of a repeated phrase, if it shows a phrase instead of a number,
-     *               if it shows the plus sign, if it shows the unit of each number and if its cells are number fields
+     *               if it shows the plus sign, if it shows the unit of each number, its column item and if its cells are
+     *               number fields
      */
     function columns(array $cols): array
     {
@@ -667,7 +670,7 @@ class calculator
             foreach (array_values($repeated ? $this->kinds($phr) : [$phr]) as $pos => $col_phr) {
                 $label = $repeated ? ($short[$col_phr->id()] ?? mb_ucfirst($this->phrase_label($col_phr))) : $this->label($col);
                 $result[] = [$label, $col_phr, $flt, $has_colour ? $this->column_colour($repeated, $pos) : '', $repeated, $is_phrase,
-                    $this->has_flag($col, triples::CALCULATOR_SIGNED), $this->has_flag($col, triples::CALCULATOR_COLUMN_UNIT),
+                    $this->has_flag($col, triples::CALCULATOR_SIGNED), $this->has_flag($col, triples::CALCULATOR_COLUMN_UNIT), $col,
                     $this->has_flag($col, triples::CALCULATOR_EDITABLE)];
             }
         }

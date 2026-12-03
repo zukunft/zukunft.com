@@ -61,7 +61,6 @@ class files
     CONST string PDF = '.pdf';
     CONST string PHP = '.php';
     CONST string CSV = '.csv';
-    CONST string PDF = '.pdf';
     CONST string ZIP = '.zip';
     CONST string XML = '.xml';
 

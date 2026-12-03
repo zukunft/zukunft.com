@@ -1654,28 +1654,33 @@
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2654,
+                            "id": 2437,
+                            "name": "decimals",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 2664,
                             "name": "ABBN",
                             "description": "the SIX ticker of the share of ABB Ltd",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2788,
+                            "id": 2797,
                             "name": "quarter",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2801,
+                            "id": 2810,
                             "name": "margin",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2810,
+                            "id": 2819,
                             "name": "operational",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2813,
+                            "id": 2822,
                             "name": "EBITA",
                             "description": "earnings before interest, taxes and amortisation, the operating profit measure ABB reports",
                             "type_code_id": "default"
@@ -4584,7 +4589,15 @@
                             "to": "label"
                         },
                         {
-                            "id": 3806,
+                            "id": 3726,
+                            "name": "calculator decimals",
+                            "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+                            "from": "calculator (system)",
+                            "verb": "has a",
+                            "to": "decimals"
+                        },
+                        {
+                            "id": 3807,
                             "name": "annual label",
                             "description": "Per year",
                             "from": "annual",
@@ -4592,14 +4605,14 @@
                             "to": "calculator label"
                         },
                         {
-                            "id": 3811,
+                            "id": 3812,
                             "name": "duration unit",
                             "from": "unit",
                             "verb": "of",
                             "to": "duration"
                         },
                         {
-                            "id": 3812,
+                            "id": 3813,
                             "name": "share (ratio)",
                             "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                             "type": "format percent",
@@ -4608,7 +4621,7 @@
                             "to": "ratio"
                         },
                         {
-                            "id": 3863,
+                            "id": 3864,
                             "name": "year (duration unit)",
                             "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                             "type": "measure unit",
@@ -4617,21 +4630,21 @@
                             "to": "duration unit"
                         },
                         {
-                            "id": 3864,
+                            "id": 3865,
                             "name": "share is symbol for share (ratio)",
                             "from": "share",
                             "verb": "is symbol for",
                             "to": "share (ratio)"
                         },
                         {
-                            "id": 3906,
+                            "id": 3907,
                             "name": "a is symbol for year (duration unit)",
                             "from": "a",
                             "verb": "is symbol for",
                             "to": "year (duration unit)"
                         },
                         {
-                            "id": 5313,
+                            "id": 5422,
                             "name": "ABBN (ticker)",
                             "description": "the ticker symbol under which the ABB share is traded on SIX",
                             "from": "ABBN",
@@ -4639,7 +4652,7 @@
                             "to": "ABB"
                         },
                         {
-                            "id": 5321,
+                            "id": 5430,
                             "name": "third quarter",
                             "description": "July to September of a financial year",
                             "from": "quarter",
@@ -4647,7 +4660,7 @@
                             "to": "third"
                         },
                         {
-                            "id": 5333,
+                            "id": 5442,
                             "name": "operational EBITA",
                             "description": "ABB's main profit measure: EBITA adjusted for restructuring, acquisition-related and other non-operational items",
                             "from": "EBITA",
@@ -4655,7 +4668,7 @@
                             "to": "operational"
                         },
                         {
-                            "id": 5400,
+                            "id": 5512,
                             "name": "operational EBITA margin",
                             "description": "the operational EBITA divided by the revenues",
                             "from": "margin",
@@ -5170,13 +5183,21 @@
                             "doi": "10.1017/9781009157926.001"
                         },
                         {
-                            "id": 517,
-                            "name": "Simply Wall St ABB Q3 2026 article",
+                            "id": 525,
+                            "name": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
                             "description": "Simply Wall St via Yahoo Finance: ABB (SWX:ABBN) Q3 Earnings Showcase Record Margins Despite Stock Slump, October 2026. Share down more than 10 % over the past month and quarter, Electrification margin 25.6 %, Motion margin 19.1 %, Gamesa Electric dilutes Motion by about 40 basis points and is loss-making, a discounted cash flow model sees the share about 14 % undervalued.",
                             "url": "https://finance.yahoo.com/markets/stocks/articles/abb-swx-abbn-q3-earnings-042723759.html"
                         }
                     ],
                     "values": [
+                        {
+                            "id": 2161741454,
+                            "words": [
+                                "calculator decimals",
+                                "expected return"
+                            ],
+                            "number": 1
+                        },
                         {
                             "id": 2226422968,
                             "words": [
@@ -7802,7 +7823,7 @@
                             "number": 0.309
                         },
                         {
-                            "id": "/IM-/H7-1b+8s+9t+IR+",
+                            "id": "/K6-/Iq-1b+8s+9t+IR+",
                             "words": [
                                 "2026",
                                 "ABB",
@@ -7811,7 +7832,7 @@
                                 "operational EBITA margin",
                                 "third quarter"
                             ],
-                            "source": "Simply Wall St ABB Q3 2026 article",
+                            "source": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
                             "number": 0.256
                         },
                         {
@@ -27588,6 +27609,8 @@
                     "calc_editor_saved_change": "Saved z$VarValueCount$z change.",
                     "calc_editor_saved_changes": "Saved z$VarValueCount$z changes.",
                     "calc_editor_save_refused": "Not all changes are saved. The pod refused the save: z$VarValue$z. The changes before the problem may be saved; Load shows the database.",
+                    "calc_editor_relogin": "The pod has not accepted the session of this page, e.g. because it has expired or you are not logged in. Your changes are kept as a draft in this browser, so you can log in again and save them.",
+                    "calc_editor_relogin_link": "Log in again",
                     "calc_editor_no_answer": "no answer",
                     "calc_editor_own_version": "(your own version)",
                     "calc_editor_shared_version": "(the shared version)",

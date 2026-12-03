@@ -3234,35 +3234,6 @@ class ui_list extends ui_base
     }
 
     /**
-     * the hint of a number or a read only field; a text that names its sources by a placeholder gets no generated
-     * source number, like the hint of the trailing EPS of the ABB share decision
-     *
-     * @param string $hint the hint of the item of the field
-     * @param phrase $phr the phrase of the field e.g. trailing EPS
-     * @param sandbox_value|null $val the number that the field shows
-     * @param word|triple $dbo the phrase of the page
-     * @param data_object $dto the request cache with the values
-     * @param array $src_ids the sources of the page in the order of their number
-     * @param user_message $msg to report a problem of the phrase types
-     * @return string the html code of the hint with its placeholders replaced, else with the source numbers of the field
-     */
-    function calculator_field_hint(
-        string         $hint,
-        phrase         $phr,
-        ?sandbox_value $val,
-        word|triple    $dbo,
-        data_object    $dto,
-        array          $src_ids,
-        user_message   $msg
-    ): string
-    {
-        $html = new html_base();
-        return preg_match(self::CALC_TEXT_PATTERN, $hint)
-            ? $html->span($this->calculator_text($hint, $dbo, $dto, $dto->val_lst, $src_ids, $msg), styles::INPUT_HINT)
-            : $this->calculator_hint($hint, $this->field_source_refs($phr, $val, $dto, $src_ids, $msg));
-    }
-
-    /**
      * @param phrase $item the item of the field e.g. PV installation input PV capacity
      * @param phrase $phr the phrase of the item e.g. PV capacity
      * @param string $name the url var of the number e.g. "n2757"
@@ -3298,10 +3269,11 @@ class ui_list extends ui_base
      * @param data_object $dto the request cache of the page
      * @param array $src_ids the sources of the page in the order of their number
      * @param user_message $msg to report a problem of the phrase types
-     * @return string the html code of the hint below a field, a text that names its sources by a placeholder without
-     *                the generated source numbers (calculator_json.js hintHtml)
+     * @return string the html code of the hint below a number or a read only field, a text that names its sources by a
+     *                placeholder without the generated source numbers e.g. the trailing EPS of the ABB share decision
+     *                (calculator_json.js hintHtml)
      */
-    private function calculator_field_hint(
+    function calculator_field_hint(
         string       $hint,
         string       $refs,
         word|triple  $dbo,
@@ -3900,7 +3872,8 @@ class ui_list extends ui_base
         }
         return $html->div($html->label_no_for($text)
             . $html->div($html->esc($number), styles::INPUT_READ_ONLY)
-            . $this->calculator_field_hint($calc->hint($item), $phr, $val, $dbo, $dto, $src_ids, $msg), styles::INPUT_FIELD);
+            . $this->calculator_field_hint($calc->hint($item), $this->field_source_refs($phr, $val, $dto, $src_ids, $msg),
+                $dbo, $dto, $src_ids, $msg), styles::INPUT_FIELD);
     }
 
     /**
@@ -5198,7 +5171,7 @@ class ui_list extends ui_base
      */
     private function is_editable_cell(array $col, ?sandbox_value $val): bool
     {
-        return ($col[8] and $val instanceof value and $val->number() !== null);
+        return (($col[calculator::COLUMN_EDITABLE] ?? false) and $val instanceof value and $val->number() !== null);
     }
 
     /**
