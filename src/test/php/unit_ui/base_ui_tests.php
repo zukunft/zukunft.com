@@ -155,6 +155,10 @@ class base_ui_tests
     const string DOC_UPPER_CASE = 'FAQ';
     // a file outside /docs/ that a path of /docs/ reaches by ".."
     const string DOC_OUTSIDE = '..' . DIRECTORY_SEPARATOR . 'README.md';
+    // a name with the chemical formula CO2, its html with the digit lowered and a joined name without a chemical formula
+    const string CHEMICAL_NAME = word_names::CO2 . '-eq';
+    const string CHEMICAL_HTML = 'CO<sub>2</sub>-eq';
+    const string CHEMICAL_JOINED = word_names::CO2 . 'eq';
 
     function run(test_cleanup $t): void
     {
@@ -1226,6 +1230,26 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $html->text_h2('names'), '>names</');
         $test_name = '... without a style class if none is given';
         $t->assert_text_not_contains($test_name, $html->text_h2('names'), html_base::CLASS_HTML . '=');
+
+
+        $t->subheader($ts . 'chemical formula');
+        // a page lowers the digits of a chemical formula also inside a longer name
+        $test_name = 'the digit of CO2 in CO2-eq is lowered';
+        $chm_names = [word_names::CO2];
+        $chm_html = $html->chemical_formula_subscript($html->p(self::CHEMICAL_NAME), $chm_names);
+        $t->assert($test_name, $chm_html, $html->p(self::CHEMICAL_HTML));
+        $test_name = '... but not in the tooltip, which shows no tag';
+        $chm_html = $html->chemical_formula_subscript($html->span(self::CHEMICAL_NAME, '', self::CHEMICAL_NAME), $chm_names);
+        $t->assert($test_name, $chm_html, $html->span(self::CHEMICAL_HTML, '', self::CHEMICAL_NAME));
+        $test_name = '... and not in a text area, whose text the user edits';
+        $txt_area = $html->block(html_base::TEXTAREA, self::CHEMICAL_NAME);
+        $t->assert($test_name, $html->chemical_formula_subscript($txt_area, $chm_names), $txt_area);
+        $test_name = '... and not in a diagram, which shows no html tag';
+        $svg = $html->block(html_base::SVG, $html->block(html_base::SVG, '') . self::CHEMICAL_NAME);
+        $t->assert($test_name, $html->chemical_formula_subscript($svg, $chm_names), $svg);
+        $test_name = '... and not in a joined name';
+        $joined = $html->p(self::CHEMICAL_JOINED);
+        $t->assert($test_name, $html->chemical_formula_subscript($joined, $chm_names), $joined);
 
 
         $t->subheader($ts . 'loading start');

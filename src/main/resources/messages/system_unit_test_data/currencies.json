@@ -607,7 +607,12 @@
       "name": "rand"
     },
     {
-      "name": "South Africa"
+      "name": "south",
+      "description": "the direction towards the South Pole; in a place name the southern part of a region"
+    },
+    {
+      "name": "Africa",
+      "description": "the second-largest continent, south of Europe between the Atlantic and the Indian Ocean"
     },
     {
       "name": "real",
@@ -1113,6 +1118,12 @@
           "type": "wikipedia"
         }
       ]
+    },
+    {
+      "name": "South Africa",
+      "from": "south",
+      "verb": "of",
+      "to": "Africa"
     },
     {
       "name": "South African rand",

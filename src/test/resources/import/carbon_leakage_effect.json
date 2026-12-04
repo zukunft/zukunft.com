@@ -15,7 +15,8 @@
     {"name": "both-effects"},
     {"name": "channel"},
     {"name": "China", "description": "the foreign producer of the steel example, with a coal-heavy electricity mix"},
-    {"name": "CO2eq", "description": "carbon dioxide equivalent"},
+    {"name": "CO2"},
+    {"name": "equivalent"},
     {"name": "conclusion"},
     {"name": "condition-invariance"},
     {"name": "confidence", "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."},
@@ -34,7 +35,7 @@
     {"name": "eA", "description": "domestic emission intensity after abatement triggered by the carbon price"},
     {"name": "eB", "description": "emission intensity of the imported product including transport"},
     {"name": "effect"},
-    {"name": "European"},
+    {"name": "Europe"},
     {
       "name": "example",
       "description": "worked example of the net effect formula with a fixed parameter set; all its parameters and results are illustrative assumed values"
@@ -72,7 +73,7 @@
     {"name": "tipping"},
     {"name": "tipping-point"},
     {"name": "tomatoes", "description": "the traded product of the greenhouse examples"},
-    {"name": "Union"},
+    {"name": "union"},
     {"name": "value", "description": "a stored number; reference the provenance qualifier triple, not this bare word"},
     {"name": "volume"},
     {"name": "world"}
@@ -139,15 +140,16 @@
     },
     {
       "name": "European Union",
-      "from": "Union",
-      "verb": "kind of",
-      "to": "European",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe",
       "description": "the domestic producer of the steel example, at the average intensity of its blast furnace route"
     },
-    {"name": "kg CO2eq", "from": "kg", "verb": "of", "to": "CO2eq"},
+    {"name": "CO2-eq", "from": "equivalent", "verb": "of", "to": "CO2", "description": "carbon dioxide equivalent"},
+    {"name": "kg CO2eq", "from": "kg", "verb": "of", "to": "CO2-eq"},
     {"from": "kg CO2eq", "verb": "per", "to": "kg", "description": "kilograms of CO2 equivalent per kilogram of product"},
     {"name": "kgCO2eq/kg (unit symbol)", "from": "kgCO2eq/kg", "verb": "is symbol for", "to": "kg CO2eq per kg"},
-    {"name": "t CO2eq", "from": "t", "verb": "of", "to": "CO2eq"},
+    {"name": "t CO2eq", "from": "t", "verb": "of", "to": "CO2-eq"},
     {"from": "t CO2eq", "verb": "per", "to": "t", "description": "tonnes of CO2 equivalent per tonne of product"},
     {"name": "tCO2eq/t (unit symbol)", "from": "tCO2eq/t", "verb": "is symbol for", "to": "t CO2eq per t"},
     {

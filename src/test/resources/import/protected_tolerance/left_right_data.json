@@ -55,8 +55,10 @@
       "name": "subjective"
     },
     {
-      "name": "self-reported",
-      "description": "Stated by the person about themselves rather than observed"
+      "name": "reported"
+    },
+    {
+      "name": "self"
     },
     {
       "name": "happiness"
@@ -182,6 +184,13 @@
       "from": "well-being",
       "verb": "kind of",
       "to": "subjective"
+    },
+    {
+      "name": "self-reported",
+      "description": "Stated by the person about themselves rather than observed",
+      "from": "reported",
+      "verb": "kind of",
+      "to": "self"
     },
     {
       "name": "self-reported subjective well-being",

@@ -107,7 +107,10 @@
       "name": "world"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "United States"
@@ -482,6 +485,12 @@
       "from": "market power reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [

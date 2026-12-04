@@ -65,6 +65,8 @@ class markdown
     const string DOC_INTRO = 'idea_and_intro';
     const string DOC_CONCEPT = 'concept';
     const string DOC_FAQ = 'faq';
+    // the format of the json file of a calculator page, which the calculator editor links next to its import button
+    const string DOC_CALCULATOR_JSON = 'json_structure';
     // the documents that the about page links in this order with the message id of the link text
     const array ABOUT_DOCS = [
         self::DOC_INTRO => msg_id::ABOUT_DOC_INTRO,

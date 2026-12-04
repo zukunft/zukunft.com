@@ -1085,5 +1085,61 @@
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
       "number": 110.047109
     }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "percent",
+        "populism loss aftermath",
+        "populism loss growth gap"
+      ],
+      "formula": "populism loss level gap formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss level gap",
+        "percent"
+      ],
+      "number": "0.145139",
+      "note": "1 - ( 1 - 0.0104 ) ^ 15"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "percent",
+        "populism loss governed share",
+        "populism loss level gap"
+      ],
+      "formula": "populism loss GDP share formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss GDP share",
+        "percent"
+      ],
+      "number": "0.036285",
+      "note": "0.145139 * 0.25"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "2024",
+        "EUR",
+        "percent",
+        "populism loss GDP share",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "populism loss per year formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "3.993059",
+      "note": "0.036285 * 110.047109"
+    }
   ]
 }

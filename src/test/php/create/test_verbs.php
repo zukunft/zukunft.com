@@ -282,6 +282,16 @@ class test_verbs extends test_objects
     }
 
     /**
+     * @return verb e.g. for kilowatt times hour
+     */
+    function verb_times(): verb
+    {
+        $vrb = new verb(verbs::TIMES_ID, verbs::TIMES_NAME, verbs::TIMES);
+        $vrb->set_user($this->env->usr1);
+        return $vrb;
+    }
+
+    /**
      * @return verb that indicates a status change e.g. water can get warmer
      */
     function verb_can_get(): verb

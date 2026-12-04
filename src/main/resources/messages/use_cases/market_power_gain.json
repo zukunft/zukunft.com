@@ -1030,5 +1030,45 @@
       "description": "the share of the world GDP in the countries that levy the tax; an own assumption, below the more than 90 percent of the world GDP of the countries that agreed to the global minimum tax in 2021 (OECD), because a market share tax also hits the national champions",
       "number": 0.8
     }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "market share tax gain for market power 2026",
+        "assumed",
+        "market share tax coverage",
+        "market share tax effect",
+        "market share tax reach",
+        "percent"
+      ],
+      "formula": "market share tax loss reduction formula",
+      "words": [
+        "market share tax gain for market power 2026",
+        "market share tax loss reduction",
+        "percent"
+      ],
+      "number": "0.3",
+      "note": "0.75 * 0.5 * 0.8"
+    },
+    {
+      "context": [
+        "market share tax gain for market power 2026",
+        "EUR",
+        "assumed",
+        "market share tax loss reduction",
+        "percent",
+        "potential loss",
+        "trillion"
+      ],
+      "formula": "market share tax gain formula",
+      "words": [
+        "market share tax gain for market power 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.48",
+      "note": "1.6 * 0.3"
+    }
   ]
 }

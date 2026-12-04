@@ -15,7 +15,10 @@
       "name": "proprietary"
     },
     {
-      "name": "open-source"
+      "name": "source"
+    },
+    {
+      "name": "open"
     },
     {
       "name": "licence"
@@ -42,8 +45,11 @@
       "description": "the company that sells and controls a software product"
     },
     {
-      "name": "lock-in",
-      "description": "the dependency of a customer on a product that cannot be left without high switching costs, e.g. because of proprietary file formats, interfaces or licence terms"
+      "name": "lock",
+      "description": "a device that keeps something closed until it is opened with a key"
+    },
+    {
+      "name": "in"
     },
     {
       "name": "switching",
@@ -174,7 +180,10 @@
       "name": "United States"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "world"
@@ -273,6 +282,12 @@
       "to": "proprietary"
     },
     {
+      "name": "open-source",
+      "from": "source",
+      "verb": "kind of",
+      "to": "open"
+    },
+    {
       "name": "open-source software",
       "from": "software",
       "verb": "can be",
@@ -314,6 +329,13 @@
       "from": "upgrade",
       "verb": "of",
       "to": "hardware"
+    },
+    {
+      "name": "lock-in",
+      "description": "the dependency of a customer on a product that cannot be left without high switching costs, e.g. because of proprietary file formats, interfaces or licence terms",
+      "from": "lock",
+      "verb": "kind of",
+      "to": "in"
     },
     {
       "name": "vendor lock-in",
@@ -505,6 +527,12 @@
       "from": "proprietary software reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [

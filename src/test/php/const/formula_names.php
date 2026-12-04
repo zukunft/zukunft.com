@@ -68,6 +68,10 @@ class formula_names
     const int SCALE_TO_SEC_ID = 1;
     // the unit conversion of units.json that the number format uses to show kg in tonne
     const string SCALE_TONNE = 'scale tonne to kg';
+    // the unit conversion of units.json that the number format uses to show kWh in MWh e.g. 248.9 MWh of the PV
+    // balance; its unit "megawatt hour" is a triple (megawatt times hour), unlike the word tonne
+    const string SCALE_MWH = 'scale MWh to kWh';
+    const string MEGAWATT_HOUR = 'megawatt hour';
     // the formula of the result row autarky of pv_lifetime_balance.json, which the calculator
     // editor changes; the changed expression leaves out the battery discharge of the original
     const string AUTARKY = 'autarky formula';

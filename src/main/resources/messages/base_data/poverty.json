@@ -62,14 +62,10 @@
       ]
     },
     {
-      "name": "European Union",
-      "description": "a political and economic union of 27 member states located primarily in Europe.",
-      "refs": [
-        {
-          "name": "European_Union",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "deprivation",
@@ -318,6 +314,19 @@
       "verb": "influences",
       "to": "economic mobility",
       "name": "poverty trap on mobility"
+    },
+    {
+      "name": "European Union",
+      "description": "a political and economic union of 27 member states located primarily in Europe.",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe",
+      "refs": [
+        {
+          "name": "European_Union",
+          "type": "wikipedia"
+        }
+      ]
     }
   ],
   "sources": [

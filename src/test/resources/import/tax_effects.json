@@ -60,7 +60,10 @@
       "name": "modelled"
     },
     {
-      "name": "self-reported"
+      "name": "reported"
+    },
+    {
+      "name": "self"
     },
     {
       "name": "preprint"
@@ -90,7 +93,10 @@
       "name": "official"
     },
     {
-      "name": "peer-reviewed"
+      "name": "reviewed"
+    },
+    {
+      "name": "peer"
     },
     {
       "name": "journal"
@@ -796,6 +802,18 @@
       "from": "journal",
       "verb": "kind of",
       "to": "quality"
+    },
+    {
+      "name": "self-reported",
+      "from": "reported",
+      "verb": "kind of",
+      "to": "self"
+    },
+    {
+      "name": "peer-reviewed",
+      "from": "reviewed",
+      "verb": "kind of",
+      "to": "peer"
     },
     {
       "name": "peer reviewed by quality journal",

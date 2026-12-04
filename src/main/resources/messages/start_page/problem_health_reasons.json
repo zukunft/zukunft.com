@@ -19,8 +19,11 @@
       "name": "disease"
     },
     {
-      "name": "non-communicable",
-      "description": "not passed from person to person, e.g. a cardiovascular disease, a cancer, a chronic respiratory disease, diabetes or a mental disorder"
+      "name": "communicable",
+      "description": "able to be passed from one person to another, of a disease"
+    },
+    {
+      "name": "non"
     },
     {
       "name": "cancer",
@@ -132,7 +135,10 @@
       "name": "world"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "China"
@@ -218,6 +224,13 @@
       "verb": "can be",
       "to": "ill",
       "description": "the poor health of a person or a population caused by a disease, an injury or a mental disorder; used as the cause of the health reasons, because a cost caused by 'health' reads wrongly"
+    },
+    {
+      "name": "non-communicable",
+      "description": "not passed from person to person, e.g. a cardiovascular disease, a cancer, a chronic respiratory disease, diabetes or a mental disorder",
+      "from": "communicable",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-communicable disease",
@@ -481,6 +494,12 @@
       "from": "health reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [

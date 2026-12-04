@@ -286,8 +286,12 @@
       "name": "rate"
     },
     {
-      "name": "de-risked",
-      "description": "with the state bearing part of the financing risk, e.g. by guarantees or contracts for difference"
+      "name": "de",
+      "description": "removes or reverses what follows"
+    },
+    {
+      "name": "risked",
+      "description": "exposed to a risk"
     },
     {
       "name": "demand"
@@ -368,14 +372,10 @@
       "name": "maximum"
     },
     {
-      "name": "ETH Zurich",
-      "description": "the Swiss Federal Institute of Technology in Zurich",
-      "refs": [
-        {
-          "name": "ETH_Zurich",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "ETH"
+    },
+    {
+      "name": "Zurich"
     },
     {
       "name": "BAK",
@@ -421,7 +421,7 @@
       "name": "gas"
     },
     {
-      "name": "CO2-eq"
+      "name": "CO2"
     },
     {
       "name": "life"
@@ -571,10 +571,6 @@
     {"name": "12000"},
     {"name": "16000"},
     {"name": "reserve"},
-    {"name": "CHF/kW"},
-    {"name": "CHF/MWh"},
-    {"name": "Rp/kWh"},
-    {"name": "CHF/a"},
     {"name": "duration"},
     {"name": "unit"},
     {"name": "a"}
@@ -1047,6 +1043,19 @@
       "to": "renewable alternative"
     },
     {
+      "name": "ETH Zurich",
+      "description": "the Swiss Federal Institute of Technology in Zurich",
+      "refs": [
+        {
+          "name": "ETH_Zurich",
+          "type": "wikipedia"
+        }
+      ],
+      "from": "ETH",
+      "verb": "of",
+      "to": "Zurich"
+    },
+    {
       "name": "ETH low scenario",
       "description": "overnight construction cost of 5000 CHF per kW in the ETH/PSI white paper",
       "from": "scenario",
@@ -1095,6 +1104,13 @@
       "to": "market rate"
     },
     {
+      "name": "de-risked",
+      "description": "with the state bearing part of the financing risk, e.g. by guarantees or contracts for difference",
+      "from": "risked",
+      "verb": "kind of",
+      "to": "de"
+    },
+    {
       "name": "WACC de-risked",
       "from": "WACC",
       "verb": "kind of",
@@ -1123,6 +1139,12 @@
       "from": "wind",
       "verb": "kind of",
       "to": "onshore"
+    },
+    {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
     },
     {
       "name": "CO2-eq intensity",
@@ -2082,13 +2104,10 @@
     {"name": "new NPP row levelised cost cell with column", "from": "new NPP row levelised cost cell with", "verb": "with", "to": "with new NPP"},
 
     {"from": "CHF", "verb": "per", "to": "year", "description": "the unit of an annual amount of money", "type": "measure_unit"},
-    {"from": "CHF/kW", "verb": "is symbol for", "to": "CHF per kW"},
-    {"from": "CHF/MWh", "verb": "is symbol for", "to": "CHF per MWh"},
-    {"from": "Rp/kWh", "verb": "is symbol for", "to": "Rp per kWh"},
-    {"from": "CHF/a", "verb": "is symbol for", "to": "CHF per year"},
     {"name": "duration unit", "from": "unit", "verb": "of", "to": "duration"},
     {"name": "year (duration unit)", "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time", "from": "year", "verb": "must be one of", "to": "duration unit", "type": "measure_unit"},
     {"from": "a", "verb": "is symbol for", "to": "year (duration unit)"},
+    {"name": "a (year)", "from": "a", "verb": "is symbol for", "to": "year"},
 
     {"name": "renewable WACC", "description": "the real cost of capital of the PV and wind of the renewable alternative", "from": "WACC", "verb": "of", "to": "renewable alternative"},
     {"name": "small PV construction cost", "description": "the system capital cost of a rooftop PV plant up to 100 kW per kW", "from": "overnight construction cost", "verb": "of", "to": "small rooftop PV"},

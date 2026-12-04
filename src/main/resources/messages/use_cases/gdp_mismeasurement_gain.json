@@ -1,0 +1,1239 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    "gross domestic usage gain for GDP mismeasurement 2026"
+  ],
+  "description": "Use case: the gain calculator of the row GDP mismeasurement of the start page ranking with its solution gross domestic usage, a measure of the actual usage instead of the market turnover, as shown by the system view 'Calculator' for the phrase 'gross domestic usage gain for GDP mismeasurement 2026'. The page takes the potential loss of GDP mismeasurement of the start page table, 0.25 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the growth missed by the GDP that the gross domestic usage captures (Brynjolfsson et al. 2019, GDP-B), the share of the world economy whose statistics publish it and the probability that the policy steers by it. The start page assumes that the solution avoids the whole loss, so with the default drivers the loss reduction is 100 percent and the potential gain the 0.25 trillion EUR per year of the table; the notes show the lower numbers that the study range and the compared solutions suggest.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "mismeasurement"
+    },
+    {
+      "name": "gross"
+    },
+    {
+      "name": "domestic"
+    },
+    {
+      "name": "usage"
+    },
+    {
+      "name": "free"
+    },
+    {
+      "name": "good"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "probability"
+    },
+    {
+      "name": "fulfillment"
+    },
+    {
+      "name": "capture"
+    },
+    {
+      "name": "coverage"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "GDP mismeasurement",
+      "description": "gross domestic product measures the market production and not the benefit, so free goods count as zero and unrepaired damage does not reduce it (concept paper section 11)",
+      "from": "mismeasurement",
+      "verb": "of",
+      "to": "GDP"
+    },
+    {
+      "name": "domestic usage",
+      "description": "the actual usage within one country, the base of the gross domestic usage",
+      "from": "usage",
+      "verb": "can be",
+      "to": "domestic"
+    },
+    {
+      "name": "gross domestic usage",
+      "description": "a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result (concept paper section 11)",
+      "from": "domestic usage",
+      "verb": "can be",
+      "to": "gross"
+    },
+    {
+      "name": "free good",
+      "from": "good",
+      "verb": "can be",
+      "to": "free"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "reduction potential",
+      "from": "potential",
+      "verb": "of",
+      "to": "reduction",
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+    },
+    {
+      "name": "fulfillment probability",
+      "from": "probability",
+      "verb": "of",
+      "to": "fulfillment",
+      "description": "Criterion: probability that the reduction potential is actually delivered once the initial setup is done, reflecting political, social and technical execution risk. Dimensionless, 0 to 1. Range spans about one standard deviation."
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement",
+      "description": "the gain of the gross domestic usage: the part of the potential loss of GDP mismeasurement that the measure of the actual usage instead of the market turnover avoids; the base phrase of the gain calculator with its lists and texts",
+      "from": "gain",
+      "verb": "of",
+      "to": "gross domestic usage"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement 2026",
+      "description": "the page phrase of the gain calculator of the solution gross domestic usage of the GDP mismeasurement row of the start page, which finds the lists and the texts of the page through gross domestic usage gain for GDP mismeasurement",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "GDP mismeasurement gain calculator",
+      "description": "the gain calculator makes the GDP mismeasurement row of the start page more precise by the gain of its solution gross domestic usage",
+      "from": "gross domestic usage gain for GDP mismeasurement 2026",
+      "verb": "refines",
+      "to": "GDP mismeasurement"
+    },
+    {
+      "name": "GDP mismeasurement gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the GDP mismeasurement row of the start page and not its potential loss",
+      "from": "gross domestic usage gain for GDP mismeasurement 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement capture share",
+      "description": "the share of the growth that the GDP misses, because free goods count as zero, which the gross domestic usage captures and shows to the policy",
+      "from": "capture",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement coverage share",
+      "description": "the share of the world economy whose official statistics publish the gross domestic usage next to or instead of the GDP",
+      "from": "coverage",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement fulfillment probability",
+      "description": "the probability that the governments steer their decisions by the gross domestic usage instead of the GDP where it is published",
+      "from": "fulfillment probability",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement reduction potential",
+      "description": "the share of the potential loss of GDP mismeasurement that the gross domestic usage avoids once the policy steers by it everywhere: the capture share times the coverage share",
+      "from": "reduction potential",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement loss reduction",
+      "description": "the share of the potential loss of GDP mismeasurement that the gross domestic usage avoids: the reduction potential times the fulfillment probability",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement potential loss",
+      "description": "the potential loss of GDP mismeasurement per year of the start page table, the loss that the gross domestic usage reduces",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement potential gain",
+      "description": "the potential gain of the gross domestic usage per year: the potential loss of GDP mismeasurement times the loss reduction",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "gross domestic usage gain for GDP mismeasurement"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement field capture share",
+      "from": "gross domestic usage gain for GDP mismeasurement capture share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement field coverage share",
+      "from": "gross domestic usage gain for GDP mismeasurement coverage share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement field fulfillment probability",
+      "from": "gross domestic usage gain for GDP mismeasurement fulfillment probability",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement field potential loss",
+      "from": "gross domestic usage gain for GDP mismeasurement potential loss",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement label",
+      "description": "Gain of measuring the gross domestic usage",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement hint",
+      "description": "How much of the yearly loss of steering by the GDP does a measure of the actual usage avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement more",
+      "description": "The start page counts the potential loss of GDP mismeasurement at about 0.23 % of the world GDP, 0.25 trillion EUR per year: the cost of the wrong policy decisions that follow from a growth number that counts free goods as zero. One single free service alone would have added 0.05 to 0.11 percentage points per year to the measured growth of the US {source:Brynjolfsson et al. (2019) GDP-B}. The solution of the start page is the gross domestic usage, a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result. The start page assumes that it captures the upper end of the missed growth and so avoids the whole loss. This page builds the share of the loss that the solution avoids from three drivers: how much of the missed growth it captures, how much of the world economy publishes it and how likely the policy steers by it. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement sources",
+      "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:IMF World Economic Outlook 2024}",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement inputs",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "gross domestic usage gain for GDP mismeasurement inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input capture share",
+      "from": "gross domestic usage gain for GDP mismeasurement inputs",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement capture share"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input capture share label",
+      "description": "Share of the missed growth captured",
+      "from": "gross domestic usage gain for GDP mismeasurement input capture share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input capture share hint",
+      "description": "Share of the growth that the GDP misses because free goods count as zero which the gross domestic usage captures. One single free service alone would have added 0.05 to 0.11 percentage points per year to the US growth, measured with incentive compatible choice experiments {source:Brynjolfsson et al. (2019) GDP-B}; the start page assumes that the gross domestic usage captures the upper end, 0.11 of 0.11 percentage points, so 100 %",
+      "from": "gross domestic usage gain for GDP mismeasurement input capture share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input capture share slider",
+      "from": "gross domestic usage gain for GDP mismeasurement input capture share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input coverage share",
+      "from": "gross domestic usage gain for GDP mismeasurement inputs",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement coverage share"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input coverage share label",
+      "description": "Share of the world economy that publishes it",
+      "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input coverage share hint",
+      "description": "Share of the world GDP whose official statistics publish the gross domestic usage next to or instead of the GDP; assumed at 100 % as on the start page, which counts the solution for the whole world",
+      "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input coverage share slider",
+      "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input coverage share order",
+      "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement input capture share"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
+      "from": "gross domestic usage gain for GDP mismeasurement inputs",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability label",
+      "description": "Probability that the policy steers by it",
+      "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability hint",
+      "description": "Probability that the governments take their decisions by the gross domestic usage instead of the GDP where it is published; assumed at 100 % as on the start page, which counts the solution as fully in place",
+      "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability slider",
+      "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability order",
+      "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement input coverage share"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement assumptions",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement assumptions label",
+      "description": "Assumptions",
+      "from": "gross domestic usage gain for GDP mismeasurement assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
+      "from": "gross domestic usage gain for GDP mismeasurement assumptions",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement potential loss"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss label",
+      "description": "Potential loss of GDP mismeasurement per year",
+      "from": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss hint",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.23 % of it that the steering by the GDP is assumed to cost per year; its own calculator, GDP mismeasurement loss 2026, explains it",
+      "from": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline label",
+      "description": "Potential gain of the gross domestic usage",
+      "from": "gross domestic usage gain for GDP mismeasurement headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline hint",
+      "description": "The gross domestic usage avoids {result:gross domestic usage gain for GDP mismeasurement loss reduction:1} % of the potential loss of GDP mismeasurement of {result:gross domestic usage gain for GDP mismeasurement potential loss:2} trillion EUR per year, a potential gain of {result:gross domestic usage gain for GDP mismeasurement potential gain:2} trillion EUR per year: it captures {result:gross domestic usage gain for GDP mismeasurement capture share:0} % of the missed growth, is published for {result:gross domestic usage gain for GDP mismeasurement coverage share:0} % of the world economy and the policy steers by it with a probability of {result:gross domestic usage gain for GDP mismeasurement fulfillment probability:0} %. With the default drivers the gain is the 0.25 trillion EUR per year of the start page table.",
+      "from": "gross domestic usage gain for GDP mismeasurement headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline gain",
+      "from": "gross domestic usage gain for GDP mismeasurement headline",
+      "verb": "with",
+      "to": "gross domestic usage gain for GDP mismeasurement potential gain"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline gain label",
+      "description": "Potential gain, trillion EUR per year",
+      "from": "gross domestic usage gain for GDP mismeasurement headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
+      "from": "gross domestic usage gain for GDP mismeasurement headline",
+      "verb": "with",
+      "to": "gross domestic usage gain for GDP mismeasurement loss reduction"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline loss reduction order",
+      "from": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement headline gain"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline potential loss",
+      "from": "gross domestic usage gain for GDP mismeasurement headline",
+      "verb": "with",
+      "to": "gross domestic usage gain for GDP mismeasurement potential loss"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline potential loss label",
+      "description": "Potential loss of GDP mismeasurement per year",
+      "from": "gross domestic usage gain for GDP mismeasurement headline potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement headline potential loss order",
+      "from": "gross domestic usage gain for GDP mismeasurement headline potential loss",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement headline loss reduction"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement columns",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement columns label",
+      "description": "How the gain is built",
+      "from": "gross domestic usage gain for GDP mismeasurement columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement column annual",
+      "from": "gross domestic usage gain for GDP mismeasurement columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement column annual label",
+      "description": "Per year",
+      "from": "gross domestic usage gain for GDP mismeasurement column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row groups",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
+      "from": "gross domestic usage gain for GDP mismeasurement row groups",
+      "verb": "has a",
+      "to": "loss reduction"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement rows loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row reduction potential",
+      "from": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement reduction potential"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row reduction potential label",
+      "description": "Reduction potential once the policy steers by it",
+      "from": "gross domestic usage gain for GDP mismeasurement row reduction potential",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row reduction potential hint",
+      "description": "{result:gross domestic usage gain for GDP mismeasurement capture share:0} % of the missed growth captured times {result:gross domestic usage gain for GDP mismeasurement coverage share:0} % of the world economy that publishes it",
+      "from": "gross domestic usage gain for GDP mismeasurement row reduction potential",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row loss reduction",
+      "from": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement loss reduction"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row loss reduction label",
+      "description": "Loss reduction",
+      "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row loss reduction hint",
+      "description": "the reduction potential times the probability of {result:gross domestic usage gain for GDP mismeasurement fulfillment probability:0} % that the policy steers by it",
+      "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row loss reduction highlight",
+      "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row loss reduction order",
+      "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement row reduction potential"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement rows gain",
+      "from": "gross domestic usage gain for GDP mismeasurement row groups",
+      "verb": "has a",
+      "to": "gain"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement rows gain label",
+      "description": "Gain in trillion EUR per year",
+      "from": "gross domestic usage gain for GDP mismeasurement rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement rows gain order",
+      "from": "gross domestic usage gain for GDP mismeasurement rows gain",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement rows loss reduction"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential loss",
+      "from": "gross domestic usage gain for GDP mismeasurement rows gain",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement potential loss"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential loss label",
+      "description": "Potential loss of GDP mismeasurement",
+      "from": "gross domestic usage gain for GDP mismeasurement row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential loss hint",
+      "description": "the number of the start page table, explained by its own calculator",
+      "from": "gross domestic usage gain for GDP mismeasurement row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential gain",
+      "from": "gross domestic usage gain for GDP mismeasurement rows gain",
+      "verb": "has a",
+      "to": "gross domestic usage gain for GDP mismeasurement potential gain"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential gain label",
+      "description": "Potential gain",
+      "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential gain hint",
+      "description": "the potential loss times the loss reduction of {result:gross domestic usage gain for GDP mismeasurement loss reduction:1} %",
+      "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential gain highlight",
+      "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement row potential gain order",
+      "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement row potential loss"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement notes",
+      "from": "gross domestic usage gain for GDP mismeasurement",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement notes label",
+      "description": "Notes",
+      "from": "gross domestic usage gain for GDP mismeasurement notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note free good",
+      "description": "The start page sets the loss reduction of the gross domestic usage to the growth that it captures divided by the upper end of the growth that the GDP misses for one single free service, 0.11 of 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}, so 100 %. This page keeps the 100 % as the default and builds it from the three drivers above. The study range is 0.05 to 0.11 percentage points: if the gross domestic usage captures only the lower end, the capture share is 0.05 of 0.11, about 45 %, and the potential gain about 0.11 instead of 0.25 trillion EUR per year.",
+      "from": "gross domestic usage gain for GDP mismeasurement notes",
+      "verb": "has a",
+      "to": "free good"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note free good label",
+      "description": "Why 100 percent",
+      "from": "gross domestic usage gain for GDP mismeasurement note free good",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note reduction potential",
+      "description": "The start page compares 30 parts of the gross domestic usage, from the natural capital accounting to the wellbeing budget, each with an assumed reduction potential and an assumed fulfillment probability (problem_gdp_mismeasurement_solutions.json). Their reduction potentials add up to 150 %, so they overlap; weighted by their fulfillment probabilities they add up to a loss reduction of 53.4 %, which is a potential gain of about 0.13 trillion EUR per year. Set the probability that the policy steers by it to 53 % to see this alternative.",
+      "from": "gross domestic usage gain for GDP mismeasurement notes",
+      "verb": "has a",
+      "to": "reduction potential"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note reduction potential label",
+      "description": "The compared solutions",
+      "from": "gross domestic usage gain for GDP mismeasurement note reduction potential",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note reduction potential order",
+      "from": "gross domestic usage gain for GDP mismeasurement note reduction potential",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement note free good"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note model limits",
+      "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the statistics publish the gross domestic usage and until the better decisions show in the welfare are not counted; the study measures the missed growth of one single free service in the US and is applied to the whole loss of the world unchanged; the avoided damage that the gross domestic usage also counts is not modelled separately, because the start page loss is the steering error of the missed growth only; the coverage share and the fulfillment probability are assumed for the world as a whole without a split by income",
+      "from": "gross domestic usage gain for GDP mismeasurement notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note model limits label",
+      "description": "Model limits",
+      "from": "gross domestic usage gain for GDP mismeasurement note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement note model limits order",
+      "from": "gross domestic usage gain for GDP mismeasurement note model limits",
+      "verb": "is follower of",
+      "to": "gross domestic usage gain for GDP mismeasurement note reduction potential"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement reduction potential formula",
+      "description": "the share of the potential loss of GDP mismeasurement that the gross domestic usage avoids once the policy steers by it: the share of the missed growth that it captures times the share of the world economy that publishes it",
+      "expression": "\"gross domestic usage gain for GDP mismeasurement reduction potential\",\"percent\" = \"gross domestic usage gain for GDP mismeasurement capture share\" * \"gross domestic usage gain for GDP mismeasurement coverage share\"",
+      "assigned": [
+        "gross domestic usage gain for GDP mismeasurement capture share",
+        "gross domestic usage gain for GDP mismeasurement coverage share"
+      ]
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement loss reduction formula",
+      "description": "the share of the potential loss of GDP mismeasurement that the gross domestic usage avoids: the reduction potential times the probability that the policy steers by it, the same chain as the loss reduction of the compared GDP mismeasurement solutions",
+      "expression": "\"gross domestic usage gain for GDP mismeasurement loss reduction\",\"percent\" = \"gross domestic usage gain for GDP mismeasurement reduction potential\" * \"gross domestic usage gain for GDP mismeasurement fulfillment probability\"",
+      "assigned": [
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability",
+        "gross domestic usage gain for GDP mismeasurement reduction potential"
+      ]
+    },
+    {
+      "name": "gross domestic usage gain for GDP mismeasurement potential gain formula",
+      "description": "the potential gain of the gross domestic usage in trillion EUR per year: the potential loss of GDP mismeasurement times the loss reduction, so that the gain is never bigger than the loss",
+      "expression": "\"gross domestic usage gain for GDP mismeasurement potential gain\",\"trillion\",\"EUR\" = \"gross domestic usage gain for GDP mismeasurement potential loss\" * \"gross domestic usage gain for GDP mismeasurement loss reduction\"",
+      "assigned": [
+        "gross domestic usage gain for GDP mismeasurement loss reduction",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Brynjolfsson et al. (2019) GDP-B",
+      "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. & Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695.",
+      "url": "https://ssrn.com/abstract=3356697",
+      "type": "PDF"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "gross domestic usage gain for GDP mismeasurement capture share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "gross domestic usage gain for GDP mismeasurement capture share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "gross domestic usage gain for GDP mismeasurement capture share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "gross domestic usage gain for GDP mismeasurement coverage share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "gross domestic usage gain for GDP mismeasurement coverage share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "gross domestic usage gain for GDP mismeasurement coverage share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "field limit down",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "gross domestic usage gain for GDP mismeasurement potential gain"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement capture share"
+      ],
+      "description": "the gross domestic usage captures the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019, GDP-B), as the start page assumes with 0.11 captured of 0.11 missed; no study measures what a gross domestic usage would capture",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement capture share"
+      ],
+      "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement coverage share"
+      ],
+      "description": "the statistics of the whole world economy publish the gross domestic usage, because the start page counts the solution for the whole world",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement coverage share"
+      ],
+      "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+      ],
+      "description": "the governments steer by the gross domestic usage wherever it is published, because the start page counts the solution as fully in place; the 30 compared parts of the solution have assumed fulfillment probabilities between 10 and 60 percent",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+      ],
+      "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ],
+      "description": "the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.22718 percent that the steering by the GDP costs per year (problem_gdp_mismeasurement.json), 0.250005, rounded as the table shows it",
+      "number": 0.25
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement potential loss"
+      ],
+      "description": "the confidence of 15 percent that the start page uses for the 80 percent probability range of the potential loss of GDP mismeasurement",
+      "number": 0.15
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "assumed",
+        "gross domestic usage gain for GDP mismeasurement capture share",
+        "gross domestic usage gain for GDP mismeasurement coverage share",
+        "percent"
+      ],
+      "formula": "gross domestic usage gain for GDP mismeasurement reduction potential formula",
+      "words": [
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement reduction potential",
+        "percent"
+      ],
+      "number": "1",
+      "note": "1 * 1"
+    },
+    {
+      "context": [
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "assumed",
+        "gross domestic usage gain for GDP mismeasurement fulfillment probability",
+        "gross domestic usage gain for GDP mismeasurement reduction potential",
+        "percent"
+      ],
+      "formula": "gross domestic usage gain for GDP mismeasurement loss reduction formula",
+      "words": [
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement loss reduction",
+        "percent"
+      ],
+      "number": "1",
+      "note": "1 * 1"
+    },
+    {
+      "context": [
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "EUR",
+        "assumed",
+        "gross domestic usage gain for GDP mismeasurement loss reduction",
+        "gross domestic usage gain for GDP mismeasurement potential loss",
+        "percent",
+        "trillion"
+      ],
+      "formula": "gross domestic usage gain for GDP mismeasurement potential gain formula",
+      "words": [
+        "gross domestic usage gain for GDP mismeasurement 2026",
+        "gross domestic usage gain for GDP mismeasurement potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.25",
+      "note": "0.25 * 1"
+    }
+  ]
+}

@@ -33,7 +33,10 @@
       "name": "hide"
     },
     {
-      "name": "one-click"
+      "name": "click"
+    },
+    {
+      "name": "one"
     },
     {
       "name": "example"
@@ -315,6 +318,12 @@
       "from": "reduction",
       "verb": "of",
       "to": "loss"
+    },
+    {
+      "name": "one-click",
+      "from": "click",
+      "verb": "kind of",
+      "to": "one"
     },
     {
       "name": "one-click hide",
@@ -855,7 +864,7 @@
     {
       "name": "one-click hide loss reduction formula",
       "description": "the share of the potential loss of populism that one-click hide avoids: the part of populism that spreads online times the share of it that hiding removes times the share of the social media use where the button is used",
-      "expression": "\"one-click hide loss reduction\" = \"one-click hide reach\" * \"one-click hide effect\" * \"one-click hide usage\"",
+      "expression": "\"one-click hide loss reduction\",\"percent\" = \"one-click hide reach\" * \"one-click hide effect\" * \"one-click hide usage\"",
       "latex": "\\text{one-click hide loss reduction} = \\text{one-click hide reach} \\cdot \\text{one-click hide effect} \\cdot \\text{one-click hide usage}",
       "assigned": [
         "one-click hide effect",
@@ -866,7 +875,7 @@
     {
       "name": "one-click hide gain formula",
       "description": "the potential gain of one-click hide in trillion EUR per year: the potential loss of populism times the share of it that one-click hide avoids, so that the gain is never bigger than the loss",
-      "expression": "\"potential gain\" = \"potential loss\" * \"one-click hide loss reduction\"",
+      "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"one-click hide loss reduction\"",
       "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{one-click hide loss reduction}",
       "assigned_word": "one-click hide loss reduction"
     }
@@ -1058,6 +1067,46 @@
       ],
       "description": "the fulfillment probability of one-click hide in the populism solutions comparison: likely to be done, because the platforms can add it themselves",
       "number": 0.6
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "one-click hide gain for populism 2026",
+        "assumed",
+        "one-click hide effect",
+        "one-click hide reach",
+        "one-click hide usage",
+        "percent"
+      ],
+      "formula": "one-click hide loss reduction formula",
+      "words": [
+        "one-click hide gain for populism 2026",
+        "one-click hide loss reduction",
+        "percent"
+      ],
+      "number": "1",
+      "note": "1 * 1 * 1"
+    },
+    {
+      "context": [
+        "one-click hide gain for populism 2026",
+        "EUR",
+        "assumed",
+        "one-click hide loss reduction",
+        "percent",
+        "potential loss",
+        "trillion"
+      ],
+      "formula": "one-click hide gain formula",
+      "words": [
+        "one-click hide gain for populism 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "4",
+      "note": "4 * 1"
     }
   ]
 }

@@ -2612,6 +2612,7 @@
     \-- extract_concepts - section for function extract_concepts missing in /import/import_convert_xbrl.php
     \-- concept_tokens - section for function concept_tokens missing in /import/import_convert_xbrl.php
     \-- extract_facts - section for function extract_facts missing in /import/import_convert_xbrl.php
+    \-- extract_units - section for function extract_units missing in /import/import_convert_xbrl.php
     \-- build_data - section for function build_data missing in /import/import_convert_xbrl.php
     \-- convert - section for function convert missing in /import/import_convert_xbrl.php
     \-- convert_folder - section for function convert_folder missing in /import/import_convert_xbrl.php
@@ -4684,7 +4685,7 @@
         \-- group_link - map the database fields to one db row to this phrase group triple link object
     \-- int2alpha_num
         \-- id - @param int $id a phrase id
-    \-- 14
+    \-- 15
         \-- import_convert_xbrl - build the complete zukunft.com style data array from the extracted facts.
     \-- convert
         \-- convert_wikipedia_table - convert a wikipedia table to a zukunft.com json string
@@ -6862,6 +6863,12 @@
             /execute/calculator.php
     \-- has_flag - section for function has_flag not yet defined that it should be texts and flags in /component/execute
             /calculator.php
+    \-- unit_place - section for function unit_place not yet defined that it should be texts and flags in /component/exe
+            cute/calculator.php
+    \-- unit_form - section for function unit_form not yet defined that it should be texts and flags in /component/execu
+            te/calculator.php
+    \-- has_unit_link - section for function has_unit_link not yet defined that it should be texts and flags in /compone
+            nt/execute/calculator.php
     \-- side_results - section for function side_results not yet defined that it should be texts and flags in /component
             /execute/calculator.php
     \-- item_phrase - section for function item_phrase not yet defined that it should be texts and flags in /component/e
@@ -6901,6 +6908,7 @@
     \-- writer - section for function writer missing in /component/execute/calculator_definition_report.php
     \-- page_name - section for function page_name missing in /component/execute/calculator_definition_report.php
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
+    \-- with_ids - section for function with_ids missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
     \-- pdf - section for function pdf missing in /component/execute/calculator_report.php
     \-- add_footer - section for function add_footer missing in /component/execute/calculator_report.php
@@ -7354,6 +7362,9 @@
     \-- calculator_hint - section for function calculator_hint missing in /component/execute/ui_list.php
     \-- calculator_hint_numbers - section for function calculator_hint_numbers missing in /component/execute/ui_list.php
     \-- calculation_table - section for function calculation_table missing in /component/execute/ui_list.php
+    \-- hint_names_units - section for function hint_names_units missing in /component/execute/ui_list.php
+    \-- row_unit_places - section for function row_unit_places missing in /component/execute/ui_list.php
+    \-- row_units_html - section for function row_units_html missing in /component/execute/ui_list.php
     \-- calculation_table_unit - section for function calculation_table_unit missing in /component/execute/ui_list.php
     \-- calculator_cell_decimals - section for function calculator_cell_decimals missing in /component/execute/ui_list.p
             hp
@@ -7384,6 +7395,7 @@
     \-- calculator_result - section for function calculator_result missing in /component/execute/ui_list.php
     \-- calculator_cell_text - section for function calculator_cell_text missing in /component/execute/ui_list.php
     \-- calculator_cell_shown - section for function calculator_cell_shown missing in /component/execute/ui_list.php
+    \-- formed_unit - section for function formed_unit missing in /component/execute/ui_list.php
     \-- calculator_script - section for function calculator_script missing in /component/execute/ui_list.php
     \-- calculator_number_format - section for function calculator_number_format missing in /component/execute/ui_list.p
             hp
@@ -7908,6 +7920,8 @@
             ml/html_base.php
     \-- sub - section for function sub not yet defined that it should be wrapper for the basic html elements used in /ht
             ml/html_base.php
+    \-- chemical_formula_subscript - section for function chemical_formula_subscript not yet defined that it should be w
+            rapper for the basic html elements used in /html/html_base.php
     \-- url_back - section for function url_back not yet defined that it should be wrapper for internal references used 
             in the html code in /html/html_base.php
     \-- pre_url_part - section for function pre_url_part not yet defined that it should be wrapper for internal referenc
@@ -8398,6 +8412,8 @@
             .php
     \-- ex_scaling_list - section for function ex_scaling_list not yet defined that it should be filter in /phrase/phras
             e_list.php
+    \-- chemical_formula_names - section for function chemical_formula_names not yet defined that it should be filter in
+             /phrase/phrase_list.php
     \-- ex_time - section for function ex_time not yet defined that it should be filter in /phrase/phrase_list.php
     \-- info_list - section for function info_list not yet defined that it should be filter in /phrase/phrase_list.php
     \-- ex_info_list - section for function ex_info_list not yet defined that it should be filter in /phrase/phrase_list
@@ -10092,6 +10108,8 @@
         \-- calculator_definition_report - @param array $doc the data of the page
     \-- page_cache
         \-- calculator_definition_report - @param array $doc the data of the page as the editor exports it
+    \-- with_ids
+        \-- calculator_definition_report - @param array $doc the data of the page as the editor exports it
     \-- add_footer
         \-- calculator_report - add the footer to each page: the pod that creates the pdf on the left,
                  the name of the report with its time
@@ -10385,6 +10403,15 @@
                  which may name phrases e.g. "{PV capacity} × factor {yield factor|number}"
     \-- calculation_table
         \-- ui_list - the main table of a calculation result (docs/llm/new_view_sample_pv_balance.md section
+    \-- hint_names_units
+        \-- ui_list - @param string $hint the hint below the label of a row of the result table e.g. "trillion USD per y
+                ear; ..."
+    \-- row_unit_places
+        \-- ui_list - which cells of a row of the result table show the unit of their number,
+                 by the place that the row sets
+    \-- row_units_html
+        \-- ui_list - @param array $row_units per unit that the row shows below its label the url of the page of its uni
+                t phrase
     \-- calculation_table_unit
         \-- ui_list - @param array $vals per row group,
                  row and column the number of the cell or null (calculation_table_values)
@@ -10448,6 +10475,8 @@
         \-- ui_list - @param sandbox_value $val the number of the cell
     \-- calculator_cell_shown
         \-- ui_list - the number rounded like calculator_cell_text, so that the sign of a cell is the sign of its text
+    \-- formed_unit
+        \-- ui_list - @param sandbox_value $val a value or result of the page
     \-- calculator_script
         \-- ui_list - the calculation of a calculator page as data and the script that repeats it in the browser
     \-- calculator_number_format
@@ -10780,6 +10809,12 @@
         \-- calculator - @param phrase $item a repeated input item e.g. portfolio split input child portfolio
     \-- has_flag
         \-- calculator - @param phrase $item the item e.g. a row or a row group
+    \-- unit_place
+        \-- calculator - @param phrase $row a row of the result table
+    \-- unit_form
+        \-- calculator - @param phrase $row a row of the result table
+    \-- has_unit_link
+        \-- calculator - @param phrase $row a row of the result table
     \-- side_results
         \-- calculator - the candidates of the side results of a row: the phrases that the phrase or the filter
     \-- item_phrase
@@ -11610,6 +11645,9 @@
         \-- html_base - @param string $text the superscript text e.g. the exponent "2"
     \-- sub
         \-- html_base - @param string $text the subscript text e.g. the index "i"
+    \-- chemical_formula_subscript
+        \-- html_base - lower the digits of each chemical formula in the texts of a page e.g. CO2-eq to CO<sub>2</sub>-e
+                q, because a
 \-- wrapper for internal references used in the html code
     \-- url_back
         \-- html_base - the url of a view for an object with the calling page as the back part
@@ -11924,6 +11962,9 @@
         \-- phrase_list - @return phrase_list list of the scaling phrases e.g. billion
     \-- ex_scaling_list
         \-- phrase_list - @return phrase_list list without the scaling phrases e.g. without billion
+    \-- chemical_formula_names
+        \-- phrase_list - @return array the names of the chemical formulas of this list e.g. "CO2",
+                 whose digits every page lowers
     \-- ex_time
         \-- phrase_list - @return phrase_list list without the time phrases e.g. second
     \-- info_list

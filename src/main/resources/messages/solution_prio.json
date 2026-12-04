@@ -244,12 +244,12 @@
       "description": "the period following an event, in which its consequences are measured"
     },
     {
-      "name": "5-year",
-      "description": "covering the five years after the event"
+      "name": "5",
+      "description": "the number five"
     },
     {
-      "name": "15-year",
-      "description": "covering the fifteen years after the event"
+      "name": "15",
+      "description": "the number fifteen"
     },
     {
       "name": "avoid",
@@ -576,8 +576,12 @@
       "description": "the symbol used in formulas for artificial intelligence"
     },
     {
-      "name": "black-box",
-      "description": "usable from the outside while the inner working stays hidden"
+      "name": "box",
+      "description": "a closed container whose content is not seen from the outside"
+    },
+    {
+      "name": "black",
+      "description": "of the darkest colour, which lets no light through"
     },
     {
       "name": "citizen",
@@ -679,7 +683,7 @@
     },
     {
       "name": "free",
-      "description": "usable, studyable, shareable and improvable by everyone"
+      "description": "not restricted or bound by something; the triple names by what e.g. free software is usable, studyable, shareable and improvable by everyone, a smoke-free place is without smoke"
     },
     {
       "name": "fluid",
@@ -810,9 +814,11 @@
       "description": "an account of an observation given by an interested or a single party"
     },
     {
-      "name": "self-reported",
-      "description": "value quality: stated by the party it is about e.g. a survey answer, a company disclosure or a questionnaire",
-      "type": "value_quality"
+      "name": "reported",
+      "description": "stated or published by someone"
+    },
+    {
+      "name": "self"
     },
     {
       "name": "measurement",
@@ -856,8 +862,12 @@
       "description": "based on observing a cohort, a case-control group or a cross-section without assigning a treatment"
     },
     {
-      "name": "peer-reviewed",
-      "description": "checked by independent experts of the same field before the publication"
+      "name": "reviewed",
+      "description": "examined by someone else before it is accepted"
+    },
+    {
+      "name": "peer",
+      "description": "a person of the same rank, age or field"
     },
     {
       "name": "journal",
@@ -868,8 +878,12 @@
       "description": "the degree to which something is good"
     },
     {
-      "name": "pre-registered",
-      "description": "with the hypothesis and the method fixed before the data is collected"
+      "name": "registered",
+      "description": "recorded in an official list"
+    },
+    {
+      "name": "pre",
+      "description": "prefix: before, earlier than the part that follows"
     },
     {
       "name": "trial",
@@ -884,8 +898,11 @@
       "description": "with the participants assigned to the groups by chance"
     },
     {
-      "name": "double-blind",
-      "description": "neither the participants nor the researchers know who is in which group"
+      "name": "blind",
+      "description": "not able to see; in a trial not knowing who is in which group"
+    },
+    {
+      "name": "double"
     },
     {
       "name": "replicated",
@@ -896,9 +913,12 @@
       "description": "by a different team without the influence of the first one"
     },
     {
-      "name": "meta-analysis",
-      "description": "combining the numbers of many studies into one estimate with its uncertainty",
-      "type": "value_quality"
+      "name": "analysis",
+      "description": "a detailed examination of the parts of something"
+    },
+    {
+      "name": "meta",
+      "description": "about something of the same kind e.g. a study of studies"
     },
     {
       "name": "convention",
@@ -1244,6 +1264,20 @@
       "to": "ordinary least squares"
     },
     {
+      "name": "5-year",
+      "description": "covering the five years after the event",
+      "from": "year",
+      "verb": "of",
+      "to": "5"
+    },
+    {
+      "name": "15-year",
+      "description": "covering the fifteen years after the event",
+      "from": "year",
+      "verb": "of",
+      "to": "15"
+    },
+    {
       "from": "populism",
       "verb": "can cause",
       "to": "GDP decline"
@@ -1390,7 +1424,7 @@
     },
     {
       "name": "expected return",
-      "description": "Derived criterion: reduction potential multiplied by fulfillment probability. Unit: Gt CO2eq per year (expected value).",
+      "description": "Derived criterion: reduction potential multiplied by fulfillment probability. Unit: Gt CO2-eq per year (expected value).",
       "from": "return",
       "verb": "can be",
       "to": "expected",
@@ -1497,6 +1531,13 @@
       "from": "AI",
       "verb": "is symbol for",
       "to": "artificial intelligence"
+    },
+    {
+      "name": "black-box",
+      "description": "usable from the outside while the inner working stays hidden",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
     },
     {
       "name": "black-box AI",
@@ -1932,6 +1973,14 @@
       "type": "value_quality"
     },
     {
+      "name": "self-reported",
+      "description": "value quality: stated by the party it is about e.g. a survey answer, a company disclosure or a questionnaire",
+      "from": "reported",
+      "verb": "kind of",
+      "to": "self",
+      "type": "value_quality"
+    },
+    {
       "name": "single measurement",
       "description": "value quality: one observation without a repetition",
       "from": "measurement",
@@ -1971,12 +2020,26 @@
       "to": "quality"
     },
     {
+      "name": "peer-reviewed",
+      "description": "checked by independent experts of the same field before the publication",
+      "from": "reviewed",
+      "verb": "kind of",
+      "to": "peer"
+    },
+    {
       "name": "peer reviewed by quality journal",
       "description": "value quality: published after passing the review of a quality journal",
       "from": "peer-reviewed",
       "verb": "in",
       "to": "quality journal",
       "type": "value_quality"
+    },
+    {
+      "name": "pre-registered",
+      "description": "with the hypothesis and the method fixed before the data is collected",
+      "from": "registered",
+      "verb": "kind of",
+      "to": "pre"
     },
     {
       "name": "pre-registered study",
@@ -2002,6 +2065,13 @@
       "type": "value_quality"
     },
     {
+      "name": "double-blind",
+      "description": "neither the participants nor the researchers know who is in which group",
+      "from": "blind",
+      "verb": "kind of",
+      "to": "double"
+    },
+    {
       "name": "double-blind randomized controlled trial",
       "description": "value quality: a randomized controlled trial where neither the participants nor the researchers know who is in which group",
       "from": "randomized controlled trial",
@@ -2015,6 +2085,14 @@
       "from": "replicated",
       "verb": "kind of",
       "to": "independently",
+      "type": "value_quality"
+    },
+    {
+      "name": "meta-analysis",
+      "description": "combining the numbers of many studies into one estimate with its uncertainty",
+      "from": "analysis",
+      "verb": "kind of",
+      "to": "meta",
       "type": "value_quality"
     },
     {

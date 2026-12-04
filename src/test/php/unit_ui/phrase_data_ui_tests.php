@@ -156,9 +156,10 @@ class phrase_data_ui_tests
     const string LIMIT_ITEM_ID = 'system_test_limit_of_the_item';
     // the form of the fields of the test of the field limits
     const string LIMIT_FORM = 'calculator';
-    // two units of the exchange rates of the portfolio split page, each the generated name of its triple
+    // the unit of the EUR rate of the portfolio split page as the generated name of its triple, by which the seed
+    // names the value, and the unit of the SEK rate as the page shows it, by the symbols of the parts of its triple
     const string RATE_UNIT_EUR = 'CHF per EUR';
-    const string RATE_UNIT_SEK = 'CHF per SEK';
+    const string RATE_SYMBOL_SEK = 'CHF/SEK';
     // the label of an input of the box of the rates, the label of the former field per rate, the currency that the
     // portfolio split page uses and a currency whose cash has one number, as the use case names them
     const string RATE_CURRENCY_EUR = 'EUR';
@@ -178,7 +179,7 @@ class phrase_data_ui_tests
     const string TARGET_SHARE = 'target share';
     const string RATE_NAME_VAR = 'value="Exchange rate" form="';
     // the line of the EUR rate of the box of the exchange rates in the definition pdf of the calculator editor
-    const string REPORT_RATE_LINE = 'EUR 0.98 CHF per EUR';
+    const string REPORT_RATE_LINE = 'EUR 0.98 CHF/EUR';
     // the id of the scaled exchange rate that the test of the fields per unit adds to the seed
     const string RATE_MIO_ID = 'system_test_scaled_exchange_rate';
     // the cells of a csv line and the line, plain and with the chars that a cell is quoted for
@@ -224,9 +225,9 @@ class phrase_data_ui_tests
     const string PDF_NOTO_MISSING_CHAR = '≈';
     const string PDF_NOTO_MISSING_END = ' b';
     // texts of the pv installation page that its definition pdf contains: the page title with the CO₂,
-    // the number of an assumption with its unit and the start of the first source
+    // the number of an assumption with its unit symbol as the sample shows it and the start of the first source
     const string PV_PAGE_TITLE = 'PV lifetime CO₂ balance';
-    const string PV_FIELD_NUMBER = '976 kilowatthours per kilowatt peak and year';
+    const string PV_FIELD_NUMBER = '976 kWh/kWp·a';
     const string PV_SOURCE_START = 'Stucki';
     // a value and a formula of the pv installation data as the technical setup of its definition pdf lists them
     const string PV_SETUP_VALUE = 'example PV installation, PV capacity, kWp, assumed = 10';
@@ -256,14 +257,6 @@ class phrase_data_ui_tests
     // an id that is a number as text, which a new id must not repeat either, and the id above it
     const string CACHE_NUMBER_TEXT_ID = '5';
     const int CACHE_ABOVE_NUMBER_TEXT_ID = 6;
-    // the json fields of the objects of the answer without the results
-    const array OBJECT_FIELDS = [
-        json_fields::WORDS,
-        json_fields::TRIPLES,
-        json_fields::FORMULAS,
-        json_fields::SOURCES,
-        json_fields::VALUES
-    ];
 
     function run(test_cleanup $t): void
     {
@@ -273,7 +266,10 @@ class phrase_data_ui_tests
         $ts = 'unit ui phrase data ';
         $t->header($ts);
 
-        $sample = $this->with_db_ids(json_decode(file_get_contents(test_files::PHRASE_DATA_PV_INSTALL), true));
+        // an object of the sample without an id gets one like in an answer of the api, because a triple that names
+        // it e.g. "round-trip efficiency" with "round-trip" would else miss its from or to phrase
+        $sample = new calculator_definition_report()->with_ids(
+            json_decode(file_get_contents(test_files::PHRASE_DATA_PV_INSTALL), true));
 
         $t->subheader($ts . 'fill the request cache');
         $test_name = 'the sample fills the request cache without a message';
@@ -812,7 +808,7 @@ class phrase_data_ui_tests
         $eur_label = '<label for="' . url_var::NUMERIC_VALUE . $eur_id . '">' . self::RATE_CURRENCY_EUR . '</label>';
         $t->assert_text_contains($test_name, $unit_html, $eur_label);
         $test_name = '... also of the rate that is not the first';
-        $t->assert_text_contains($test_name, $unit_html, self::RATE_UNIT_SEK);
+        $t->assert_text_contains($test_name, $unit_html, self::RATE_SYMBOL_SEK);
         $test_name = '... keyed by the value, because the field phrase is the same';
         $t->assert_text_contains($test_name, $unit_html, 'name="' . url_var::NUMERIC_VALUE . $eur_id . '"');
         // negative: the box replaces the fields, so the label of the item is not repeated per rate
@@ -825,7 +821,7 @@ class phrase_data_ui_tests
         $mio_seed[json_fields::VALUES][] = [json_fields::ID => self::RATE_MIO_ID, json_fields::NUMBER => 0.5,
             json_fields::WORDS => [triple_names::EXCHANGE_RATE, word_names::MIO]];
         $mio_html = $this->assumption_fields($mio_seed, $unit_msg);
-        $t->assert_text_not_contains($test_name, $mio_html, self::RATE_UNIT_SEK);
+        $t->assert_text_not_contains($test_name, $mio_html, self::RATE_SYMBOL_SEK);
 
         // the currency of the portfolio is a selector of the currencies, which only select their phrase
         $t->subheader($ts . 'portfolio currency');
@@ -1443,23 +1439,6 @@ class phrase_data_ui_tests
         $dto->page_data = $sample;
         $dto->page_data_complete = true;
         return $dto;
-    }
-
-    /**
-     * the sample is the expected minimum of an answer and also lists objects that have no database
-     * id yet e.g. a word added to the use case after the ids of the sample have been taken; an
-     * answer of the api has an id for each object (see phrase_data_read_tests)
-     *
-     * @param array $sample the json of the sample
-     * @return array the sample with the objects that have a database id
-     */
-    private function with_db_ids(array $sample): array
-    {
-        foreach (self::OBJECT_FIELDS as $fld) {
-            $sample[$fld] = array_values(array_filter(
-                $sample[$fld] ?? [], fn($obj) => array_key_exists(json_fields::ID, $obj)));
-        }
-        return $sample;
     }
 
     /**

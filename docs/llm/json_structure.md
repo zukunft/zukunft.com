@@ -327,6 +327,11 @@ A word is the atomic phrase:
   file that re-declares the unit either repeats the type verbatim (`{ "name": "watt", "type":
   "unit" }` in `physics.json`) or stays name-only; an untyped unit in a value is a smell
   that the home definition is missing.
+- The formula of a chemical compound gets the type `chemical_formula` (`{ "name": "CO2", "type":
+  "chemical_formula" }` in `global_warming.json`): the name stays plain text, so that it can be
+  typed and searched (`CO2-eq`, `gigatonne CO2-eq per year`), and every page shows its digits as
+  subscript, also inside a longer name (CO<sub>2</sub>-eq, see `html_base::chemical_formula_subscript`).
+  Only the type decides, because a name like `H4`, `Q1` or `GPT-4` has digits too.
 - `refs` lists external citations (Wikipedia article slug, Wikidata Q-id).
 
 ### Prefer a Wikipedia link over a free-text description
@@ -413,7 +418,12 @@ Four narrow exceptions where a space inside a word name is unavoidable:
    (`second`, `year`, `degree`) is still defined without a space.
 2. **External proper nouns** that are written with a space in the real world
    (`Bosnia and Herzegovina`, `Burkina Faso`) stay as a single word — they have
-   no atomic decomposition that is also a useful zukunft.com phrase.
+   no atomic decomposition that is also a useful zukunft.com phrase. A proper
+   noun whose parts are all known words is a triple, so that each part can be
+   connected: `South Africa` = `{from: "south", verb: "of", to: "Africa"}`. An
+   abbreviated part is a word of its own and makes the name a triple:
+   `St.` is an acronym for `Sankt` and `St. Gallen` = `{from: "Gallen", verb:
+   "is a", to: "Sankt"}`.
 3. **External identifiers** carried verbatim (a Wikipedia slug used in a `refs`
    entry, e.g. `Mental_chronometry`) are not word names and are not subject to
    this rule.
@@ -421,14 +431,26 @@ Four narrow exceptions where a space inside a word name is unavoidable:
    typed triple is a ratio unit, which is never shown times 100
    (`phrase::is_ratio_unit`).
 
-A hyphen (`smoke-free`), a number followed by letters (`CO2eq`) or parts by case
-(`CHFPerShare`) join words like a space, so the same rule applies: `smoke-free`
-is the triple `{from: "free", verb: "of", to: "smoke"}` and an adjective compound
-follows the seed pattern `{noun kind of adjective}` e.g. `low-income` =
-`{from: "income", verb: "kind of", to: "low"}`. Such a name stays a word only if
-`src/test/resources/unit/json/word_join_exceptions.txt` lists it: a prefix that is
-no word of its own (`non-`, `self-`), a fixed term that means more than its parts
-(`half-life`, `write-off`), a unit symbol (`kWh`) or an external key.
+A hyphen (`smoke-free`), a slash or a dot of a unit (`CHF/MWh`), a number
+followed by letters (`CO2eq`) or parts by case (`CHFPerShare`) join words like a
+space, so the same rule applies: `smoke-free` is the triple
+`{from: "free", verb: "of", to: "smoke"}` and a compound follows the seed pattern
+`{main part kind of qualifier}`, with the old name as the name of the triple:
+- an adjective: `low-income` = `{from: "income", verb: "kind of", to: "low"}`
+- a prefix is a word with a description (`pre` = before, `self` = of oneself):
+  `pre-carriage` = `{from: "carriage", verb: "kind of", to: "pre"}`
+- a fixed term is split too, so that e.g. `half-life` is connected to `life`:
+  `{from: "life", verb: "kind of", to: "half"}`
+- a direction: `south-east` = `{from: "south", verb: "and", to: "east"}`
+- a duration: `15-year` = `{from: "year", verb: "of", to: "15"}`
+- a unit of a quotient is no word but the symbol of its per triple, built from
+  the symbols of its parts (`CHF/MWh` of `{CHF per MWh}`, `kWh/kWp·a` of
+  `{{kWh per kWp} per year}`)
+
+Such a name stays a word only if
+`src/test/resources/unit/json/word_join_exceptions.txt` lists it: a unit symbol
+(`kWh`), an external key (a postal code, a bank position key, a currency symbol
+like `S/`) or an acronym written with a slash (`P/E`).
 
 If you find yourself adding a multi-word `name` to the `words` array, stop and
 decompose first — add the missing single-word atoms (often half are already in

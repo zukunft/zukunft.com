@@ -75,7 +75,7 @@
       "description": "ABB business division (until 2014) covering motors, drives, robotics and power electronics"
     },
     {
-      "name": "low voltage",
+      "name": "low-voltage",
       "from": "voltage",
       "verb": "kind of",
       "to": "low",
@@ -95,7 +95,7 @@
       "name": "low voltage products",
       "from": "products",
       "verb": "of",
-      "to": "low voltage",
+      "to": "low-voltage",
       "description": "ABB business division (until 2014) for low-voltage switchgear, breakers and control products"
     },
     {

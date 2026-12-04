@@ -21,7 +21,10 @@
       "name": "AI"
     },
     {
-      "name": "black-box"
+      "name": "box"
+    },
+    {
+      "name": "black"
     },
     {
       "name": "public"
@@ -278,9 +281,6 @@
       "name": "models"
     },
     {
-      "name": "open-source"
-    },
-    {
       "name": "literacy"
     },
     {
@@ -362,6 +362,12 @@
       "from": "intelligence",
       "verb": "can be",
       "to": "artificial"
+    },
+    {
+      "name": "black-box",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
     },
     {
       "name": "black-box AI",
@@ -878,6 +884,12 @@
       "verb": "is a",
       "to": "black-box AI solution",
       "description": "'public AI infrastructure' is one of the compared black-box AI solutions."
+    },
+    {
+      "name": "open-source",
+      "from": "source",
+      "verb": "kind of",
+      "to": "open"
     },
     {
       "name": "open-source models",

@@ -111,7 +111,10 @@
       "name": "USD"
     },
     {
-      "name": "anti-corruption"
+      "name": "corruption"
+    },
+    {
+      "name": "anti"
     },
     {
       "name": "assemblies"
@@ -174,7 +177,12 @@
       "name": "direct"
     },
     {
-      "name": "e-petitions"
+      "name": "petitions",
+      "description": "formal written requests to an authority, signed by many people"
+    },
+    {
+      "name": "electronic",
+      "description": "done by computer or over the internet"
     },
     {
       "name": "education"
@@ -210,7 +218,8 @@
       "name": "monitoring"
     },
     {
-      "name": "multiple-choice"
+      "name": "multiple",
+      "description": "more than one"
     },
     {
       "name": "neighbourhood"
@@ -482,6 +491,12 @@
       "description": "'optional referendum' is one of the compared citizen participation solutions."
     },
     {
+      "name": "multiple-choice",
+      "from": "choice",
+      "verb": "kind of",
+      "to": "multiple"
+    },
+    {
       "name": "multiple-choice referendum",
       "from": "referendum",
       "verb": "kind of",
@@ -562,6 +577,12 @@
       "verb": "is a",
       "to": "citizen participation solution",
       "description": "'public consultation' is one of the compared citizen participation solutions."
+    },
+    {
+      "name": "e-petitions",
+      "from": "petitions",
+      "verb": "kind of",
+      "to": "electronic"
     },
     {
       "name": "e-petitions (citizen participation solution)",
@@ -807,6 +828,12 @@
       "verb": "is a",
       "to": "citizen participation solution",
       "description": "'crowdsourced legislation' is one of the compared citizen participation solutions."
+    },
+    {
+      "name": "anti-corruption",
+      "from": "corruption",
+      "verb": "kind of",
+      "to": "anti"
     },
     {
       "name": "anti-corruption measures",

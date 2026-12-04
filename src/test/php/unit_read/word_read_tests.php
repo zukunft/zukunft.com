@@ -113,6 +113,15 @@ class word_read_tests
         $test_name = 'the word retracted is not typed value quality';
         $t->assert_false($test_name, $wrd_ret->is_type(phrase_type_shared::VALUE_QUALITY));
 
+        $t->subheader($ts . 'chemical formula');
+        $test_name = 'the word CO2 is typed chemical formula';
+        $wrd_co2 = new word($t->usr1);
+        $wrd_co2->load_by_name(word_names::CO2, $msg);
+        $t->assert_true($test_name, $wrd_co2->is_type(phrase_type_shared::CHEMICAL_FORMULA));
+        // negative: a word of another type is no chemical formula
+        $test_name = 'the word retracted is not typed chemical formula';
+        $t->assert_false($test_name, $wrd_ret->is_type(phrase_type_shared::CHEMICAL_FORMULA));
+
         $t->subheader($ts . 'unique key');
         $test_name = 'the word ISBN of the use case unique_keys.json is typed unique key';
         $wrd = new word($t->usr1);

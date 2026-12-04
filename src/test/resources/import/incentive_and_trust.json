@@ -285,14 +285,10 @@
       ]
     },
     {
-      "name": "open-source",
-      "description": "software released under a licence in which the copyright holder grants the rights to use, study, change, and distribute the software and its source code.",
-      "refs": [
-        {
-          "name": "Open-source_software",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "source"
+    },
+    {
+      "name": "open"
     },
     {
       "name": "orientation"
@@ -620,6 +616,19 @@
       "verb": "is part of",
       "to": "Norway",
       "description": "the systematically built fund cited as the exception requiring explanation: oil met an already-consolidated rule-of-law state."
+    },
+    {
+      "name": "open-source",
+      "description": "software released under a licence in which the copyright holder grants the rights to use, study, change, and distribute the software and its source code.",
+      "from": "source",
+      "verb": "kind of",
+      "to": "open",
+      "refs": [
+        {
+          "name": "Open-source_software",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "name": "open-source cooperation",

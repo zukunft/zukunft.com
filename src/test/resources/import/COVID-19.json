@@ -383,14 +383,13 @@
       "protection": "admin_protection"
     },
     {
-      "name": "St. Gallen",
-      "refs": [
-        {
-          "name": "St._Gallen",
-          "type": "wikipedia"
-        }
-      ],
-      "protection": "admin_protection"
+      "name": "Sankt"
+    },
+    {
+      "name": "St."
+    },
+    {
+      "name": "Gallen"
     },
     {
       "name": "Switzerland",
@@ -517,6 +516,24 @@
     }
   ],
   "triples": [
+    {
+      "from": "St.",
+      "verb": "is an acronym for",
+      "to": "Sankt"
+    },
+    {
+      "name": "St. Gallen",
+      "from": "Gallen",
+      "verb": "is a",
+      "to": "Sankt",
+      "refs": [
+        {
+          "name": "St._Gallen",
+          "type": "wikipedia"
+        }
+      ],
+      "protection": "admin_protection"
+    },
     {
       "from": "Ticino",
       "verb": "is a",

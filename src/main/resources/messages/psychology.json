@@ -485,32 +485,15 @@
       ]
     },
     {
-      "name": "self-concept",
-      "description": "one's internal beliefs about oneself",
-      "refs": [
-        {
-          "name": "Self-concept",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q1860557",
-          "type": "wikidata"
-        }
-      ]
+      "name": "self"
     },
     {
-      "name": "self-esteem",
-      "description": "term used in psychology to reflect a person's overall emotional evaluation of their own worth",
-      "refs": [
-        {
-          "name": "Self-esteem",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q10981881",
-          "type": "wikidata"
-        }
-      ]
+      "name": "concept",
+      "description": "an abstract idea, the mental representation of something"
+    },
+    {
+      "name": "esteem",
+      "description": "respect and favourable regard for someone"
     },
     {
       "name": "phobia",
@@ -810,18 +793,8 @@
       ]
     },
     {
-      "name": "self-actualization",
-      "description": "term used in various psychology theories",
-      "refs": [
-        {
-          "name": "Self-actualization",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q198827",
-          "type": "wikidata"
-        }
-      ]
+      "name": "actualization",
+      "description": "the act of making something real, the realisation of a potential"
     },
     {
       "name": "emotion",
@@ -2017,6 +1990,40 @@
       "to": "personality psychology"
     },
     {
+      "name": "self-concept",
+      "description": "one's internal beliefs about oneself",
+      "from": "concept",
+      "verb": "kind of",
+      "to": "self",
+      "refs": [
+        {
+          "name": "Self-concept",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1860557",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "self-esteem",
+      "description": "term used in psychology to reflect a person's overall emotional evaluation of their own worth",
+      "from": "esteem",
+      "verb": "kind of",
+      "to": "self",
+      "refs": [
+        {
+          "name": "Self-esteem",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q10981881",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
       "from": "self-concept",
       "verb": "is part of",
       "to": "personality psychology"
@@ -2195,6 +2202,23 @@
       "from": "placebo",
       "verb": "is part of",
       "to": "health psychology"
+    },
+    {
+      "name": "self-actualization",
+      "description": "term used in various psychology theories",
+      "from": "actualization",
+      "verb": "kind of",
+      "to": "self",
+      "refs": [
+        {
+          "name": "Self-actualization",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q198827",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "from": "self-actualization",

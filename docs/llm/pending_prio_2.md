@@ -1,6 +1,21 @@
 # pending prio 2
 
-## data review
+## chemical formula
+
+### the digits of a chemical formula as subscript in the calculator scripts
+
+target: the pages that calculator_json.js, calculator.js and the editors build in the browser show a chemical formula
+like the pages of the server, e.g. CO<sub>2</sub>-eq (see html_base::chemical_formula_subscript)
+
+review:
+- the scripts build their html from the seed of the page and escape each text with their own esc(), about 180 calls
+- the seed has the type of a word only if the use case file repeats it, and the use cases declare CO2 name-only
+
+suggested:
+1. the page adds the names of the words of the type chemical_formula of the system phrases to the json data
+2. one script function that lowers the digits of these names in the html that a script has built, with the same
+   exceptions as the server (a tag, a tooltip, a text area, a diagram)
+3. tests first: CO2-eq shows CO<sub>2</sub>-eq, and CO2eq, a text area and a tooltip stay unchanged
 
 ### xbrl data
 

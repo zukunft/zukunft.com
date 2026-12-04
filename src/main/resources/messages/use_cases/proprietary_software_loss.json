@@ -1,0 +1,1010 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "proprietary software loss 2026",
+      "description": "the page phrase of the loss calculator of proprietary software, which finds the lists and the texts of the page through proprietary software loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the proprietary software row of the start page: the price premium that the customers pay because they are locked in to the vendor of their proprietary software, the world software spending times the share of it under vendor lock-in times the share by which these prices are above the prices of a market in which the customers could switch. With the default inputs it reproduces the 0.1 trillion EUR per year of the start page, 110.05 trillion EUR times 0.09 percent.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "software"
+    },
+    {
+      "name": "proprietary"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "lock"
+    },
+    {
+      "name": "in"
+    },
+    {
+      "name": "vendor"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "premium"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "proprietary software",
+      "description": "closed source software in the public sector that causes opacity, missing verifiability, vendor dependency and risks to national security (concept paper section 9)",
+      "from": "software",
+      "verb": "can be",
+      "to": "proprietary",
+      "refs": [
+        {
+          "name": "Proprietary_software",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "software spending",
+      "from": "spending",
+      "verb": "of",
+      "to": "software"
+    },
+    {
+      "name": "lock-in",
+      "description": "the dependency of a customer on a product that cannot be left without high switching costs, e.g. because of proprietary file formats, interfaces or licence terms",
+      "from": "lock",
+      "verb": "kind of",
+      "to": "in"
+    },
+    {
+      "name": "vendor lock-in",
+      "from": "lock-in",
+      "verb": "kind of",
+      "to": "vendor",
+      "description": "the dependence on one supplier, because changing to another product needs a costly migration of the data, the formats and the trained staff"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "proprietary software loss",
+      "description": "the potential loss of proprietary software, the price premium that the customers pay because they cannot leave the vendor; the base phrase of the loss calculator with its lists and texts",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "proprietary software"
+    },
+    {
+      "name": "proprietary software loss 2026",
+      "description": "the page phrase of the loss calculator of proprietary software, which finds the lists and the texts of the page through proprietary software loss",
+      "from": "proprietary software loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "proprietary software loss calculator",
+      "description": "the loss calculator makes the proprietary software row of the start page more precise by the price premium of the vendor lock-in",
+      "from": "proprietary software loss 2026",
+      "verb": "refines",
+      "to": "proprietary software"
+    },
+    {
+      "name": "proprietary software loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the proprietary software row of the start page and not its potential gain",
+      "from": "proprietary software loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "proprietary software loss software spending",
+      "description": "the money that the companies and the public sector of the world spend on software per year, the licences, the subscriptions and the software as a service",
+      "from": "software spending",
+      "verb": "of",
+      "to": "proprietary software loss"
+    },
+    {
+      "name": "proprietary software loss lock-in share",
+      "description": "the share of the world software spending that is paid for proprietary software whose customers cannot switch to another product without a costly migration",
+      "from": "share",
+      "verb": "of",
+      "to": "proprietary software loss software spending"
+    },
+    {
+      "name": "proprietary software loss lock-in premium",
+      "description": "the share by which the price of software under vendor lock-in is above the price in a market in which the customers could switch to another product at no cost",
+      "from": "premium",
+      "verb": "of",
+      "to": "proprietary software loss"
+    },
+    {
+      "name": "proprietary software loss locked spending",
+      "description": "the software spending under vendor lock-in: the world software spending times the lock-in share",
+      "from": "proprietary software loss software spending",
+      "verb": "kind of",
+      "to": "vendor lock-in"
+    },
+    {
+      "name": "proprietary software loss per year",
+      "description": "the potential loss of proprietary software in one year: the software spending under vendor lock-in times the lock-in premium",
+      "from": "proprietary software loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "proprietary software loss share",
+      "description": "the potential loss of proprietary software as share of the world GDP",
+      "from": "share",
+      "verb": "of",
+      "to": "proprietary software loss"
+    },
+    {
+      "name": "field proprietary software loss software spending",
+      "from": "proprietary software loss software spending",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field proprietary software loss lock-in share",
+      "from": "proprietary software loss lock-in share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field proprietary software loss lock-in premium",
+      "from": "proprietary software loss lock-in premium",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "proprietary software loss label",
+      "description": "Potential loss of proprietary software",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss hint",
+      "description": "Proprietary software ties its customers to one vendor: proprietary file formats, interfaces and licence terms make it costly to leave, so the vendor can ask a price above the price of a market in which the customers could switch. The page estimates this price premium on the world software spending. With the default inputs it gives the 0.1 trillion EUR per year of the proprietary software row of the start page: 0.09 % of the world GDP of 110.05 trillion EUR.",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss more",
+      "description": "The companies and the public sector of the world spend about one trillion EUR per year on software {source:Gartner (2024) Worldwide IT Spending Forecast}. Most of it buys proprietary software, and much of that cannot be left without migrating the data, the formats and the trained staff. The vendor can therefore raise the price above the price of a market with free choice: Microsoft raises the prices of Microsoft 365 by 5 to 25 percent from July 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}, and a study for the European cloud providers finds licence surcharges of about 28 percent for Office 365 on a third-party cloud {source:Jenny (2023) Unfair Software Licensing Practices}. The page multiplies the software spending by the share of it under vendor lock-in and by the price premium; the loss share is this loss divided by the world GDP {source:IMF World Economic Outlook 2024}. Set the lock-in share or the premium higher to see the range of the studies.",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "proprietary software loss inputs",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "proprietary software loss input software spending",
+      "from": "proprietary software loss inputs",
+      "verb": "has a",
+      "to": "proprietary software loss software spending"
+    },
+    {
+      "name": "proprietary software loss input software spending label",
+      "description": "World software spending per year",
+      "from": "proprietary software loss input software spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss input software spending hint",
+      "description": "Trillion EUR: 1'029 billion US dollars forecast for 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}, at 1.0813 US dollars per EUR",
+      "from": "proprietary software loss input software spending",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss input software spending slider",
+      "from": "proprietary software loss input software spending",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "proprietary software loss input lock-in share",
+      "from": "proprietary software loss inputs",
+      "verb": "has a",
+      "to": "proprietary software loss lock-in share"
+    },
+    {
+      "name": "proprietary software loss input lock-in share label",
+      "description": "Share of the spending under vendor lock-in",
+      "from": "proprietary software loss input lock-in share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss input lock-in share hint",
+      "description": "Proprietary software that cannot be left without a costly migration; no source states this share, so it is assumed",
+      "from": "proprietary software loss input lock-in share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss input lock-in share slider",
+      "from": "proprietary software loss input lock-in share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "proprietary software loss input lock-in share order",
+      "from": "proprietary software loss input lock-in share",
+      "verb": "is follower of",
+      "to": "proprietary software loss input software spending"
+    },
+    {
+      "name": "proprietary software loss input lock-in premium",
+      "from": "proprietary software loss inputs",
+      "verb": "has a",
+      "to": "proprietary software loss lock-in premium"
+    },
+    {
+      "name": "proprietary software loss input lock-in premium label",
+      "description": "Price premium of the vendor lock-in",
+      "from": "proprietary software loss input lock-in premium",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss input lock-in premium hint",
+      "description": "The share by which the price is above the price with free choice; a study for the European cloud providers finds about 28 % for Office 365 on a third-party cloud {source:Jenny (2023) Unfair Software Licensing Practices}; assumed lower for all software, so that the default gives the 0.1 trillion EUR per year of the start page",
+      "from": "proprietary software loss input lock-in premium",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss input lock-in premium slider",
+      "from": "proprietary software loss input lock-in premium",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "proprietary software loss input lock-in premium order",
+      "from": "proprietary software loss input lock-in premium",
+      "verb": "is follower of",
+      "to": "proprietary software loss input lock-in share"
+    },
+    {
+      "name": "proprietary software loss assumptions",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "proprietary software loss assumption world GDP",
+      "from": "proprietary software loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "proprietary software loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "proprietary software loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss assumption world GDP hint",
+      "description": "Trillion EUR as on the start page; the IMF states the 110'047 billion in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "proprietary software loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss columns",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "proprietary software loss columns label",
+      "description": "Price premium of the vendor lock-in",
+      "from": "proprietary software loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss column world",
+      "from": "proprietary software loss columns",
+      "verb": "has a",
+      "to": "world"
+    },
+    {
+      "name": "proprietary software loss column world label",
+      "description": "World",
+      "from": "proprietary software loss column world",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss row groups",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "proprietary software loss rows vendor lock-in",
+      "from": "proprietary software loss row groups",
+      "verb": "has a",
+      "to": "vendor lock-in"
+    },
+    {
+      "name": "proprietary software loss rows vendor lock-in label",
+      "description": "Cost of the vendor lock-in",
+      "from": "proprietary software loss rows vendor lock-in",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss row locked spending",
+      "from": "proprietary software loss rows vendor lock-in",
+      "verb": "has a",
+      "to": "proprietary software loss locked spending"
+    },
+    {
+      "name": "proprietary software loss row locked spending label",
+      "description": "Software spending under vendor lock-in",
+      "from": "proprietary software loss row locked spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss row locked spending hint",
+      "description": "trillion EUR: the world software spending times the share under vendor lock-in",
+      "from": "proprietary software loss row locked spending",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss row per year",
+      "from": "proprietary software loss rows vendor lock-in",
+      "verb": "has a",
+      "to": "proprietary software loss per year"
+    },
+    {
+      "name": "proprietary software loss row per year label",
+      "description": "Potential loss per year",
+      "from": "proprietary software loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss row per year hint",
+      "description": "trillion EUR: the locked spending times the price premium; with the default inputs 0.1 = 110.05 times 0.09 %, the number of the proprietary software row of the start page",
+      "from": "proprietary software loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss row per year highlight",
+      "from": "proprietary software loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "proprietary software loss row per year order",
+      "from": "proprietary software loss row per year",
+      "verb": "is follower of",
+      "to": "proprietary software loss row locked spending"
+    },
+    {
+      "name": "proprietary software loss row share",
+      "from": "proprietary software loss rows vendor lock-in",
+      "verb": "has a",
+      "to": "proprietary software loss share"
+    },
+    {
+      "name": "proprietary software loss row share label",
+      "description": "Loss in percent of the world GDP",
+      "from": "proprietary software loss row share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss row share hint",
+      "description": "the potential loss per year divided by the world GDP",
+      "from": "proprietary software loss row share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "proprietary software loss row share order",
+      "from": "proprietary software loss row share",
+      "verb": "is follower of",
+      "to": "proprietary software loss row per year"
+    },
+    {
+      "name": "proprietary software loss detail tables",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "proprietary software loss detail tables label",
+      "description": "Notes and sources",
+      "from": "proprietary software loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss notes",
+      "from": "proprietary software loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "proprietary software loss notes label",
+      "description": "Notes",
+      "from": "proprietary software loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss note premium",
+      "description": "No study states the price premium of the vendor lock-in for all software. A study for CISPE, the association of the European cloud providers, finds that the repurchase of the Office 365 licences for a third-party cloud cost the European customers about 560 million EUR in the first year, a surcharge of about 28 percent on the Office 365 revenue, and that the licence surcharges on SQL Server outside of Azure cost the customers in the European Union about 1 billion EUR {source:Jenny (2023) Unfair Software Licensing Practices}; the study is paid by competitors of the vendor. Microsoft raises the list prices of Microsoft 365 by 5 to 25 percent from July 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. Schleswig-Holstein expects to save more than 15 million EUR of licence costs per year by open-source software, against 9 million EUR of one-time investments {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. The default premium of 15 % is an assumption below the surcharge of the study, because not every licence price is raised to the limit.",
+      "from": "proprietary software loss notes",
+      "verb": "has a",
+      "to": "proprietary software loss lock-in premium"
+    },
+    {
+      "name": "proprietary software loss note premium label",
+      "description": "Why the premium is uncertain",
+      "from": "proprietary software loss note premium",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss note model limits",
+      "description": "one price premium and one lock-in share for all software of the world; the premium is counted as a loss although most of it is a transfer from the customers to the vendors, because the start page counts what the customers could save; the forced hardware upgrades, the one-time switching costs, the missing verifiability and the security risks of closed code are left out (see the reasons of proprietary software); the software spending is the forecast of 2024 and the world GDP of 2024, which the IMF states in US dollars, is used as EUR like on the start page",
+      "from": "proprietary software loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "proprietary software loss note model limits label",
+      "description": "Model limits",
+      "from": "proprietary software loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "proprietary software loss note model limits order",
+      "from": "proprietary software loss note model limits",
+      "verb": "is follower of",
+      "to": "proprietary software loss note premium"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "proprietary software loss locked spending formula",
+      "description": "the software spending under vendor lock-in: the world software spending times the share of it that is paid for proprietary software that cannot be left without a costly migration",
+      "expression": "\"proprietary software loss locked spending\",\"trillion\",\"EUR\" = \"proprietary software loss software spending\" * \"proprietary software loss lock-in share\"",
+      "assigned": [
+        "proprietary software loss software spending",
+        "proprietary software loss lock-in share"
+      ]
+    },
+    {
+      "name": "proprietary software loss per year formula",
+      "description": "the price premium of the vendor lock-in: the software spending under vendor lock-in times the share by which its price is above the price with free choice gives the potential loss of proprietary software per year",
+      "expression": "\"proprietary software loss per year\",\"trillion\",\"EUR\" = \"proprietary software loss locked spending\" * \"proprietary software loss lock-in premium\"",
+      "assigned_word": "proprietary software loss lock-in premium"
+    },
+    {
+      "name": "proprietary software loss share formula",
+      "description": "the potential loss per year divided by the world GDP gives the share of the world GDP that proprietary software costs per year",
+      "expression": "\"proprietary software loss share\",\"percent\" = \"proprietary software loss per year\" / \"world GDP\"",
+      "assigned_word": "proprietary software loss per year"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gartner (2024) Worldwide IT Spending Forecast",
+      "description": "Gartner (2024): Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. Press release, 17 January 2024. Worldwide IT spending forecast in millions of US dollars: software 913'334 in 2023 and 1'029'421 in 2024, a growth of 12.7 percent; total IT spending 4'997'718 in 2024.",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/01-17-2024-gartner-forecasts-worldwide-it-spending-to-grow-six-point-eight-percent-in-2024"
+    },
+    {
+      "name": "Jenny (2023) Unfair Software Licensing Practices",
+      "description": "Jenny, F. (2023): Unfair Software Licensing Practices: A quantification of the cost for cloud customers. Report for CISPE, the association of the cloud infrastructure service providers in Europe, 21 June 2023; paid by competitors of the vendor and not peer reviewed. The repurchase of the Office 365 licences that Microsoft requires since 2019 for a third-party cloud cost the European customers 100 to 930 million EUR in the first year, 560 million EUR in the baseline, which implies a surcharge of approximately 28 percent on the European Office 365 revenue of about half of the 4 billion EUR office productivity software market of 2019; the overcharge of the SQL Server users on a third-party cloud is 500 to 1'900 million EUR in the European Union, 1 billion EUR in the baseline.",
+      "url": "https://cispe.cloud/website_cispe/wp-content/uploads/2023/06/Quantification-of-Cost-of-Unfair-Software-Licensing_Prof-Jenny_-June-2023_web.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
+      "description": "Microsoft (2025): Microsoft 365 packaging and pricing updates, announced 4 December 2025, effective 1 July 2026, commercial list prices in USD per user and month: Microsoft 365 E3 from 36.00 to 39.00 (8 percent), Microsoft 365 E5 from 57.00 to 60.00 (5 percent), Microsoft 365 F3 from 8.00 to 10.00 (25 percent); existing customers keep the current price until renewal.",
+      "url": "https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates"
+    },
+    {
+      "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+      "description": "State government of Schleswig-Holstein, Ministry of Digitalisation (2025): Digitale Souveränität ist möglich und wirtschaftlich, 4 December 2025. The switch to open-source software saves more than 15 million EUR of licence costs, against nine million EUR of one-time investments planned for 2026 for the migration and the development of the open-source solutions; nearly 80 percent of all workplaces outside the tax administration use LibreOffice. heise online (7 December 2025) reports the 15 million EUR as the saving of 2026 alone, with similar amounts in the following years.",
+      "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/_startseite/Artikel2025/IV/251204_cds_digitale_souveraenitaet"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "proprietary software loss software spending"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "field limit down",
+        "proprietary software loss software spending"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field step",
+        "proprietary software loss software spending"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "proprietary software loss lock-in share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "proprietary software loss lock-in share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "proprietary software loss lock-in share"
+      ],
+      "number": 0.05
+    },
+    {
+      "words": [
+        "field limit up",
+        "proprietary software loss lock-in premium"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit down",
+        "proprietary software loss lock-in premium"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "proprietary software loss lock-in premium"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "proprietary software loss locked spending"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "proprietary software loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "proprietary software loss share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "proprietary software loss 2026",
+        "proprietary software loss software spending"
+      ],
+      "source": "Gartner (2024) Worldwide IT Spending Forecast",
+      "description": "the worldwide software spending forecast for 2024, 1'029'421 million US dollars, converted with the ECB 2023 annual average of 1.0813 US dollars per EUR (the value of GDP.json) like the reasons of proprietary software",
+      "number": 0.952022
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "proprietary software loss 2026",
+        "proprietary software loss lock-in share"
+      ],
+      "description": "no source states the share of the software spending that is paid for proprietary software that cannot be left without a costly migration; most of the software spending buys proprietary software, and the share that can be left at a low cost is assumed to be 30 percent",
+      "number": 0.7
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "proprietary software loss 2026",
+        "proprietary software loss lock-in premium"
+      ],
+      "description": "no source states the price premium of the vendor lock-in for all software; assumed below the surcharge of about 28 percent that Jenny (2023) finds for Office 365 on a third-party cloud and chosen so that the default inputs reproduce the 0.1 trillion EUR per year of the proprietary software row of the start page",
+      "number": 0.15
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "world GDP",
+        "proprietary software loss 2026"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "proprietary software loss 2026",
+        "2024",
+        "EUR",
+        "assumed",
+        "percent",
+        "proprietary software loss lock-in share",
+        "proprietary software loss software spending",
+        "trillion"
+      ],
+      "formula": "proprietary software loss locked spending formula",
+      "words": [
+        "proprietary software loss 2026",
+        "proprietary software loss locked spending",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.666415",
+      "note": "0.952022 * 0.7"
+    },
+    {
+      "context": [
+        "proprietary software loss 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "proprietary software loss lock-in premium",
+        "proprietary software loss locked spending",
+        "trillion"
+      ],
+      "formula": "proprietary software loss per year formula",
+      "words": [
+        "proprietary software loss 2026",
+        "proprietary software loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.099962",
+      "note": "0.666415 * 0.15"
+    },
+    {
+      "context": [
+        "proprietary software loss 2026",
+        "2024",
+        "EUR",
+        "proprietary software loss per year",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "proprietary software loss share formula",
+      "words": [
+        "proprietary software loss 2026",
+        "proprietary software loss share",
+        "percent"
+      ],
+      "number": "0.000908",
+      "note": "0.099962 / 110.047109"
+    }
+  ]
+}

@@ -276,7 +276,12 @@
       "name": "attributable"
     },
     {
-      "name": "non-controlling"
+      "name": "non",
+      "description": "prefix: not, the absence or the opposite of the part that follows"
+    },
+    {
+      "name": "controlling",
+      "description": "having the power to direct a company, e.g. by holding the majority of its voting shares"
     },
     {
       "name": "interests"
@@ -1015,6 +1020,12 @@
       "from": "Income",
       "verb": "of",
       "to": "associates and joint ventures"
+    },
+    {
+      "name": "non-controlling",
+      "from": "controlling",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-controlling interests",

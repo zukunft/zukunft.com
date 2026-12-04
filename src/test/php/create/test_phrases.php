@@ -863,6 +863,80 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list the quotients {{kWh per kWp} per year}, {CHF per MWh} and {CHF per kilowatt hour}, the
+     *                     product {kilowatt times hour} and their parts, but no symbol triple
+     */
+    function list_unit_parts_cache(): phrase_list
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($t_wrd->word_kwh()->phrase());
+        $lst->add($t_wrd->word_kwp()->phrase());
+        $lst->add($t_wrd->word_year()->phrase());
+        $lst->add($t_wrd->word_chf()->phrase());
+        $lst->add($t_wrd->word_mwh()->phrase());
+        $lst->add($t_wrd->word_kilowatt()->phrase());
+        $lst->add($t_wrd->word_hour()->phrase());
+        $lst->add($t_trp->kwh_per_kwp()->phrase());
+        $lst->add($t_trp->kwh_per_kwp_year()->phrase());
+        $lst->add($t_trp->chf_per_mwh()->phrase());
+        $lst->add($t_trp->kilowatt_hour()->phrase());
+        $lst->add($t_trp->chf_per_kilowatt_hour()->phrase());
+        return $lst;
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the derived unit symbols, which knows only the symbol "a" of year
+     */
+    function list_unit_part_symbol_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_year_symbol()->phrase());
+        $lst->add($t_trp->year_symbol()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $related true for the second meaning "year (duration unit)" of the symbol "a", which qualifies year,
+     *                      false for the unrelated second meaning kilowatt
+     * @return phrase_list_ui the request cache of the derived unit symbols, in which "a" has a second meaning
+     */
+    function list_unit_part_ambiguous_symbol_cache_ui(bool $related): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_year_symbol()->phrase());
+        $lst->add($t_trp->year_symbol()->phrase());
+        if ($related) {
+            $lst->add($t_wrd->word_duration_unit()->phrase());
+            $lst->add($t_trp->year_duration_unit()->phrase());
+            $lst->add($t_trp->year_duration_unit_symbol()->phrase());
+        } else {
+            $lst->add($t_trp->kilowatt_a_symbol()->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache that knows the own symbols "kWh/kWp·a" and "kWh" of a quotient and of
+     *                        a product, but not the symbol "a" of year
+     */
+    function list_unit_own_symbol_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_kwh_per_kwp_year_symbol()->phrase());
+        $lst->add($t_trp->kwh_per_kwp_year_symbol()->phrase());
+        $lst->add($t_trp->kwh_symbol()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list the unit, percent and scaling words of the system phrases with the hidden scaling
      *                     word "one" and the word "mathematics" without a type to test which phrase is a unit
      */
@@ -884,6 +958,17 @@ class test_phrases
     function list_units_cache_ui(): phrase_list_ui
     {
         return $this->ui_list($this->list_units_cache());
+    }
+
+    /**
+     * @return phrase_list_ui the frontend cache of the unit, percent and scaling words with the chemical formula "CO2"
+     */
+    function list_chemical_formula_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $lst = $this->list_units_cache();
+        $lst->add($t_wrd->word_co2()->phrase());
+        return $this->ui_list($lst);
     }
 
     function phrase_list_zh_mio(): phrase_list
@@ -1940,6 +2025,15 @@ class test_phrases
     function list_calculator_button_ui(): phrase_list_ui
     {
         return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_button());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the unit place test: the calculator input test with the unit settings
+     *         of a row, its row group and the page
+     */
+    function list_calculator_unit_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_unit());
     }
 
     /**

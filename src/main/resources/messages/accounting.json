@@ -148,18 +148,12 @@
       ]
     },
     {
-      "name": "write-off",
-      "description": "reduction in recognized value of an entity",
-      "refs": [
-        {
-          "name": "Write-off",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q5551716",
-          "type": "wikidata"
-        }
-      ]
+      "name": "write",
+      "description": "to record something in writing, e.g. to enter an amount in the books"
+    },
+    {
+      "name": "off",
+      "description": "particle: away, removed from"
     },
     {
       "name": "provision",
@@ -1418,6 +1412,23 @@
       "from": "bad debt",
       "verb": "is part of",
       "to": "financial accounting"
+    },
+    {
+      "name": "write-off",
+      "description": "reduction in recognized value of an entity",
+      "from": "write",
+      "verb": "kind of",
+      "to": "off",
+      "refs": [
+        {
+          "name": "Write-off",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q5551716",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "name": "write-off is part of financial accounting",

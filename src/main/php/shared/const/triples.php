@@ -267,6 +267,18 @@ class triples
     const string SYSTEM_ROW_HIDDEN_USER_CODE_ID = 'system_row_hidden_user';
     const string SYSTEM_ROW_EMPTY = 'empty row (system)';
     const string SYSTEM_ROW_EMPTY_CODE_ID = 'system_row_empty';
+    // the button of a table to add a row, a new child of the row phrase in the sandbox of the user, and the button
+    // to delete a row that the user has added, set by "<table phrase> has a <keyword>"
+    const string SYSTEM_ROW_ADD = 'add row (system)';
+    const string SYSTEM_ROW_ADD_CODE_ID = 'system_row_add';
+    const string SYSTEM_ROW_DELETE = 'delete row (system)';
+    const string SYSTEM_ROW_DELETE_CODE_ID = 'system_row_delete';
+    // a phrase that the add view asks for or offers for each new row, set by "<<table phrase> has a <phrase>> can be
+    // <keyword>" e.g. the potential loss of a new global problem
+    const string SYSTEM_ADD_MANDATORY = 'mandatory add (system)';
+    const string SYSTEM_ADD_MANDATORY_CODE_ID = 'system_add_mandatory';
+    const string SYSTEM_ADD_SUGGESTED = 'suggested add (system)';
+    const string SYSTEM_ADD_SUGGESTED_CODE_ID = 'system_add_suggested';
     const string SYSTEM_HIERARCHY = 'hierarchy (system)';
     const string SYSTEM_HIERARCHY_CODE_ID = 'system_hierarchy';
     const string SYSTEM_HIERARCHY_VERB = 'verb hierarchy (system)';
@@ -637,6 +649,54 @@ class triples
         self::CALCULATOR_PHRASE_COLUMN => self::CALCULATOR_PHRASE_COLUMN_CODE_ID,
         self::CALCULATOR_COLUMN_UNIT => self::CALCULATOR_COLUMN_UNIT_CODE_ID,
     ];
+    // the place of the unit of the numbers of a row of the result table, set on the row, its row group or the page
+    // phrase; without one the first header names a unit of the whole table, the hint a unit of the row, else each cell
+    // the unit only below the label of the row and never in a cell
+    const string CALCULATOR_UNIT_IN_ROW = 'calculator unit in row';
+    const string CALCULATOR_UNIT_IN_ROW_CODE_ID = 'system_calculator_unit_in_row';
+    // the unit behind each number, even if the header or the hint names it
+    const string CALCULATOR_UNIT_IN_EACH_CELL = 'calculator unit in each cell';
+    const string CALCULATOR_UNIT_IN_EACH_CELL_CODE_ID = 'system_calculator_unit_in_each_cell';
+    // the unit behind each number if all numbers of the row share it, else the units below the label of the row
+    const string CALCULATOR_UNIT_IN_ALL_CELLS = 'calculator unit in all cells';
+    const string CALCULATOR_UNIT_IN_ALL_CELLS_CODE_ID = 'system_calculator_unit_in_all_cells';
+    // the unit only behind the first or the last number of the row
+    const string CALCULATOR_UNIT_IN_FIRST_CELL = 'calculator unit in first cell';
+    const string CALCULATOR_UNIT_IN_FIRST_CELL_CODE_ID = 'system_calculator_unit_in_first_cell';
+    const string CALCULATOR_UNIT_IN_LAST_CELL = 'calculator unit in last cell';
+    const string CALCULATOR_UNIT_IN_LAST_CELL_CODE_ID = 'system_calculator_unit_in_last_cell';
+    // the form of the unit: by the words e.g. "trillion USD per year", the scaling by its symbol e.g. "tn USD per
+    // year" or both by their symbols e.g. "tn USD/a"; without one the scaling by its word and the unit by its symbol
+    const string CALCULATOR_UNIT_LONG = 'calculator unit long';
+    const string CALCULATOR_UNIT_LONG_CODE_ID = 'system_calculator_unit_long';
+    const string CALCULATOR_UNIT_MIDDLE = 'calculator unit middle';
+    const string CALCULATOR_UNIT_MIDDLE_CODE_ID = 'system_calculator_unit_middle';
+    const string CALCULATOR_UNIT_SHORT = 'calculator unit short';
+    const string CALCULATOR_UNIT_SHORT_CODE_ID = 'system_calculator_unit_short';
+    // flag: the unit links to the page of the unit phrase
+    const string CALCULATOR_UNIT_LINK = 'calculator unit link';
+    const string CALCULATOR_UNIT_LINK_CODE_ID = 'system_calculator_unit_link';
+    // flag: the panel with the assumptions of the page is on the right side of the result box instead of the left
+    const string CALCULATOR_PANEL_RIGHT = 'calculator panel right';
+    const string CALCULATOR_PANEL_RIGHT_CODE_ID = 'system_calculator_panel_right';
+    // the places and the forms of a unit in the order in which they win if a row has more than one
+    const array CALCULATOR_UNIT_PLACES = [
+        self::CALCULATOR_UNIT_IN_ROW => self::CALCULATOR_UNIT_IN_ROW_CODE_ID,
+        self::CALCULATOR_UNIT_IN_EACH_CELL => self::CALCULATOR_UNIT_IN_EACH_CELL_CODE_ID,
+        self::CALCULATOR_UNIT_IN_ALL_CELLS => self::CALCULATOR_UNIT_IN_ALL_CELLS_CODE_ID,
+        self::CALCULATOR_UNIT_IN_FIRST_CELL => self::CALCULATOR_UNIT_IN_FIRST_CELL_CODE_ID,
+        self::CALCULATOR_UNIT_IN_LAST_CELL => self::CALCULATOR_UNIT_IN_LAST_CELL_CODE_ID,
+    ];
+    const array CALCULATOR_UNIT_FORMS = [
+        self::CALCULATOR_UNIT_LONG => self::CALCULATOR_UNIT_LONG_CODE_ID,
+        self::CALCULATOR_UNIT_MIDDLE => self::CALCULATOR_UNIT_MIDDLE_CODE_ID,
+        self::CALCULATOR_UNIT_SHORT => self::CALCULATOR_UNIT_SHORT_CODE_ID,
+    ];
+    const array CALCULATOR_UNIT_FLAGS = [
+        ...self::CALCULATOR_UNIT_PLACES,
+        ...self::CALCULATOR_UNIT_FORMS,
+        self::CALCULATOR_UNIT_LINK => self::CALCULATOR_UNIT_LINK_CODE_ID,
+    ];
     const string CALCULATOR_FILE_IMPORT = 'calculator file import';
     const string CALCULATOR_FILE_IMPORT_CODE_ID = 'system_calculator_file_import';
     const string CALCULATOR_DOWNLOAD = 'calculator download';
@@ -759,6 +819,7 @@ class triples
         ...triples::FIELD_TYPES,
         ...triples::CALCULATOR_FIELD_KINDS,
         ...triples::CALCULATOR_DETAIL_FLAGS,
+        ...triples::CALCULATOR_UNIT_FLAGS,
         ...triples::CALCULATOR_BLOCKS,
         ...triples::CALCULATOR_PROPOSED,
         ...triples::CALCULATOR_BUTTONS,
@@ -768,6 +829,16 @@ class triples
         self::CALCULATOR_ALTERNATIVE_ORDER => self::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID,
         self::CALCULATOR_DECIMALS => self::CALCULATOR_DECIMALS_CODE_ID,
         self::CALCULATOR_RESULT_WIDTH => self::CALCULATOR_RESULT_WIDTH_CODE_ID,
+        // not proposed, because no renderer reads it yet (docs/llm/pending.md)
+        self::CALCULATOR_PANEL_RIGHT => self::CALCULATOR_PANEL_RIGHT_CODE_ID,
+    ];
+    // the add and the delete button of a table and the phrases that the add view asks for or offers for a new row;
+    // no code reads them yet, the add view waits for its javascript version (docs/llm/pending.md)
+    const array ADD_VIEW_KEYWORDS = [
+        self::SYSTEM_ROW_ADD => self::SYSTEM_ROW_ADD_CODE_ID,
+        self::SYSTEM_ROW_DELETE => self::SYSTEM_ROW_DELETE_CODE_ID,
+        self::SYSTEM_ADD_MANDATORY => self::SYSTEM_ADD_MANDATORY_CODE_ID,
+        self::SYSTEM_ADD_SUGGESTED => self::SYSTEM_ADD_SUGGESTED_CODE_ID,
     ];
     // the keywords of the definition of a table by their code id: the own columns, the own sorting and the
     // parameters of editor_views.json; the phraseData walk stops at them like at the calculator keywords,
@@ -801,6 +872,7 @@ class triples
         self::SYSTEM_ROW_PINNED => self::SYSTEM_ROW_PINNED_CODE_ID,
         self::SYSTEM_ROW_HIDDEN_USER => self::SYSTEM_ROW_HIDDEN_USER_CODE_ID,
         self::SYSTEM_ROW_EMPTY => self::SYSTEM_ROW_EMPTY_CODE_ID,
+        ...triples::ADD_VIEW_KEYWORDS,
         self::SYSTEM_HIERARCHY => self::SYSTEM_HIERARCHY_CODE_ID,
         self::SYSTEM_HIERARCHY_VERB => self::SYSTEM_HIERARCHY_VERB_CODE_ID,
         self::SYSTEM_HIERARCHY_EXPAND => self::SYSTEM_HIERARCHY_EXPAND_CODE_ID,

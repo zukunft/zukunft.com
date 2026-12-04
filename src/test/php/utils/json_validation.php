@@ -186,6 +186,13 @@ class json_validation
     const string CHK_WORD_COMBINED = 'word combined of other words';
     // a hyphen joins two words like a space e.g. smoke-free
     const string WORD_HYPHEN = '-';
+    // a slash, a middle dot and a dot operator join the symbols of a unit, which is the symbol of its triple, so they
+    // join also upper case parts e.g. CHF/MWh, where a hyphen would be part of a proper noun
+    const array WORD_JOIN_SYMBOLS = ['/', '·', '⋅'];
+    // an abbreviated part of a name e.g. St. of St. Gallen or S.A. of Nestlé S.A., which is a word of its own
+    const string WORD_ABBREVIATION_PATTERN = '/^([A-Z][a-z]{0,3}\.)+$/';
+    // a proper noun of letters only, whose parts may all be known words e.g. South Africa
+    const string WORD_PROPER_PLAIN_PATTERN = '/^[A-Za-z ]+$/';
     // a number, a date or a range whose parts a hyphen joins e.g. 2024-12-31, which is no composition of words
     const string WORD_NUMBER_PATTERN = '/^[0-9.\-]+$/';
     // a number followed by a letter joins two words e.g. CO2eq of CO2 and eq
@@ -391,13 +398,15 @@ class json_validation
             . ' join them e.g. {from: "textbook", verb: "of", to: "economics"}; an external'
             . ' proper noun (Burkina Faso) keeps its space and is not listed here, like a percent typed word'
             . ' (percent per year), because a percent typed triple is a ratio unit, which is never shown times 100;'
-            . ' a hyphen (smoke-free) or a number followed by letters (CO2eq) joins two words like a space, except'
-            . ' in a proper noun (Guinea-Bissau), in a number or date (2024-12-31), after a prefix that is no word'
-            . ' (non-compete) and in a fixed term (half-life), which ' . basename(test_files::JSON_WORD_JOIN_EXCEPTIONS)
-            . ' lists');
+            . ' an abbreviation (St. Gallen) is a word of its own, so its name is listed;'
+            . ' a hyphen (smoke-free, pre-carriage, half-life), a slash or a dot of a unit (CHF/MWh) or a number'
+            . ' followed by letters (CO2eq) joins two words like a space, except a hyphen in a proper noun'
+            . ' (Guinea-Bissau) or in a number or date (2024-12-31); a unit symbol, an external key and an acronym of '
+            . basename(test_files::JSON_WORD_JOIN_EXCEPTIONS) . ' are accepted');
         $md_txt .= $this->section_md(self::CHK_WORD_COMBINED, $find_lst,
             'a word whose parts by case and number are all known words or verbs e.g. CHFPerShare of CHF, per and'
-            . ' share is a composition that belongs in a triple like a word with a space; a name of '
+            . ' share, and a proper noun whose parts are all known words e.g. South Africa, is a composition that'
+            . ' belongs in a triple like a word with a space; a name of '
             . basename(test_files::JSON_WORD_JOIN_EXCEPTIONS) . ' e.g. the unit symbol kWh is accepted');
         $md_txt .= $this->section_md(self::CHK_FORWARD, $find_lst,
             'the import resolves the from and the to of a triple against the phrases known at'
@@ -1116,7 +1125,7 @@ class json_validation
         $hits = [];
         foreach ($json_array[json_fields::WORDS] ?? [] as $wrd) {
             $name = is_array($wrd) ? ($wrd[json_fields::NAME] ?? '') : '';
-            if (is_string($name) and $this->is_joined($name) and !$this->is_exception($name, $exceptions)) {
+            if (is_string($name) and $this->is_joined($name) and !in_array($name, $exceptions, true)) {
                 $hits['"' . $name . '"'] ??= $this->sample($wrd);
             }
         }
@@ -1138,7 +1147,7 @@ class json_validation
         $hits = [];
         foreach ($json_array[json_fields::WORDS] ?? [] as $wrd) {
             $name = is_array($wrd) ? ($wrd[json_fields::NAME] ?? '') : '';
-            if (is_string($name) and $this->is_combined($name, $known_map) and !$this->is_exception($name, $exceptions)) {
+            if (is_string($name) and $this->is_combined($name, $known_map) and !in_array($name, $exceptions, true)) {
                 $hits['"' . $name . '"'] ??= $this->sample($wrd);
             }
         }
@@ -1161,19 +1170,6 @@ class json_validation
     }
 
     /**
-     * @param string $name the name of a word
-     * @param array $exceptions the names and the prefixes of the exceptions file (word_exceptions)
-     * @return bool true if the name is in the exceptions file or starts with a prefix of it e.g. non-compete with non-,
-     *              because a prefix that is no word of its own joins no two words
-     */
-    private function is_exception(string $name, array $exceptions): bool
-    {
-        $by_prefix = array_any($exceptions, fn(string $exc) => str_ends_with($exc, self::WORD_HYPHEN)
-            and str_starts_with($name, $exc));
-        return in_array($name, $exceptions, true) or $by_prefix;
-    }
-
-    /**
      * @param array $json_lst the decoded json files
      * @return array the lower case names of the words of the files and of the verbs, which a part of a word can be
      */
@@ -1193,7 +1189,8 @@ class json_validation
 
     /**
      * @param string $name the name of a word without a space
-     * @return bool true if a hyphen joins words that are no proper noun and no number, or a number is followed by letters
+     * @return bool true if a hyphen joins words that are no proper noun and no number, a slash or a dot joins the
+     *              symbols of a unit, or a number is followed by letters
      */
     private function is_joined(string $name): bool
     {
@@ -1202,20 +1199,24 @@ class json_validation
         $is_proper = $this->is_proper_noun(str_replace(self::WORD_HYPHEN, ' ', $name));
         $is_number = preg_match(self::WORD_NUMBER_PATTERN, $name) === 1;
         $by_hyphen = ($has_hyphen and !$is_proper and !$is_number);
+        $by_symbol = array_any(self::WORD_JOIN_SYMBOLS, fn(string $chr) => str_contains($name, $chr));
         $by_number = preg_match(self::WORD_DIGIT_LETTER_PATTERN, $name) === 1;
-        return !$has_space and ($by_hyphen or $by_number);
+        return !$has_space and ($by_hyphen or $by_symbol or $by_number);
     }
 
     /**
      * @param string $name the name of a word
      * @param array $known_map the lower case names of the known words and verbs as the keys
      * @return bool true if the name has at least two letter parts by its case and each of them is a known word or verb,
-     *              so that e.g. CO2 with one letter part is no combination; a number part e.g. 28 of a bond counts
+     *              so that e.g. CO2 with one letter part is no combination; a number part e.g. 28 of a bond counts;
+     *              a proper noun of letters is split by its spaces too e.g. South Africa
      */
     private function is_combined(string $name, array $known_map): bool
     {
         $result = false;
-        if (preg_match(self::WORD_PLAIN_PATTERN, $name) === 1) {
+        $is_plain = preg_match(self::WORD_PLAIN_PATTERN, $name) === 1;
+        $is_proper_plain = (preg_match(self::WORD_PROPER_PLAIN_PATTERN, $name) === 1 and $this->is_proper_noun($name));
+        if ($is_plain or $is_proper_plain) {
             preg_match_all(self::WORD_PART_PATTERN, $name, $matches);
             $letter_parts = array_filter($matches[0], fn(string $part) => !ctype_digit($part));
             $unknown = array_filter($letter_parts, fn(string $part) => !isset($known_map[strtolower($part)]));
@@ -1350,7 +1351,8 @@ class json_validation
      * a name is treated as an external proper noun if it is written like one: it starts with an
      * upper case letter and every following word is upper case too, a short connector ("and",
      * "de"), a name with an apostrophe ("d'Ivoire") or a parenthetical of an official name
-     * ("Cocos (Keeling) Islands"); a lower case start like "second (time)" is never a proper noun
+     * ("Cocos (Keeling) Islands"); a lower case start like "second (time)" is never a proper noun, and
+     * neither is a name with an abbreviated part like "St. Gallen", because the abbreviation is a word
      *
      * @param string $name the word name to judge
      * @return bool true if the space of the name is expected
@@ -1358,12 +1360,11 @@ class json_validation
     private function is_proper_noun(string $name): bool
     {
         $tok_lst = explode(' ', trim($name));
-        $result = $this->starts_upper(array_shift($tok_lst));
-        foreach ($tok_lst as $tok) {
-            if (!$this->starts_upper($tok)
-                and strlen($tok) > self::CONNECTOR_LENGTH
-                and !str_contains($tok, "'")
-                and !str_starts_with($tok, '(')) {
+        $result = $this->starts_upper($tok_lst[0]);
+        foreach ($tok_lst as $pos => $tok) {
+            $is_connector = (strlen($tok) <= self::CONNECTOR_LENGTH or str_contains($tok, "'") or str_starts_with($tok, '('));
+            $is_lower_part = ($pos > 0 and !$this->starts_upper($tok) and !$is_connector);
+            if ($is_lower_part or preg_match(self::WORD_ABBREVIATION_PATTERN, $tok) === 1) {
                 $result = false;
             }
         }

@@ -13,6 +13,7 @@
   "words": [
     {
       "name": "CO2",
+      "type": "chemical_formula",
       "description": "a colourless greenhouse gas with the formula CO2, the main driver of present-day global warming.",
       "refs": [
         {
@@ -32,8 +33,10 @@
       ]
     },
     {
-      "name": "pre-industrial",
-      "description": "the period before the Industrial Revolution (about 1850-1900), used as the baseline for measuring global warming"
+      "name": "pre"
+    },
+    {
+      "name": "industrial"
     },
     {
       "name": "excess",
@@ -101,6 +104,13 @@
     }
   ],
   "triples": [
+    {
+      "name": "pre-industrial",
+      "from": "industrial",
+      "verb": "kind of",
+      "to": "pre",
+      "description": "the period before the Industrial Revolution (about 1850-1900), used as the baseline for measuring global warming"
+    },
     {
       "name": "pre-industrial CO2",
       "from": "CO2",

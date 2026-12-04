@@ -222,14 +222,10 @@
       "description": "the diffusion of content through a network"
     },
     {
-      "name": "half-life",
-      "description": "the time after which half of the total has occurred; here the time in which half of all reposts of a post have happened",
-      "refs": [
-        {
-          "name": "Half-life",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "half"
+    },
+    {
+      "name": "life"
     },
     {
       "name": "saturation",
@@ -1032,6 +1028,19 @@
       "verb": "of",
       "to": "saturation",
       "description": "the time a post needs to reach 90 percent of all the reposts it ever receives"
+    },
+    {
+      "name": "half-life",
+      "from": "life",
+      "verb": "kind of",
+      "to": "half",
+      "description": "the time after which half of the total has occurred; here the time in which half of all reposts of a post have happened",
+      "refs": [
+        {
+          "name": "Half-life",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "name": "repost half-life",

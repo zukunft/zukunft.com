@@ -144,14 +144,11 @@
       ]
     },
     {
-      "name": "South Asia",
-      "description": "the southern region of Asia with India, Pakistan, Bangladesh, Nepal, Sri Lanka, Bhutan, the Maldives and usually Afghanistan",
-      "refs": [
-        {
-          "name": "South_Asia",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "south"
+    },
+    {
+      "name": "Asia",
+      "description": "the largest continent, east of Europe and north of the Indian Ocean"
     },
     {
       "name": "Europe",
@@ -168,21 +165,15 @@
       ]
     },
     {
-      "name": "North America",
-      "description": "the continent of Canada, the United States, Mexico, Central America and the Caribbean",
-      "refs": [
-        {
-          "name": "North_America",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q49",
-          "type": "wikidata"
-        }
-      ]
+      "name": "north",
+      "description": "the direction towards the North Pole"
     },
     {
-      "name": "European Union"
+      "name": "America",
+      "description": "the land of the western hemisphere between the Atlantic and the Pacific Ocean, made of North and South America"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "Germany"
@@ -524,6 +515,42 @@
       "from": "education reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "South Asia",
+      "description": "the southern region of Asia with India, Pakistan, Bangladesh, Nepal, Sri Lanka, Bhutan, the Maldives and usually Afghanistan",
+      "from": "south",
+      "verb": "of",
+      "to": "Asia",
+      "refs": [
+        {
+          "name": "South_Asia",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "North America",
+      "description": "the continent of Canada, the United States, Mexico, Central America and the Caribbean",
+      "from": "north",
+      "verb": "of",
+      "to": "America",
+      "refs": [
+        {
+          "name": "North_America",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q49",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [

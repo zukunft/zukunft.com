@@ -39,10 +39,10 @@
       "name": "OLS"
     },
     {
-      "name": "5-year"
+      "name": "5"
     },
     {
-      "name": "15-year"
+      "name": "15"
     },
     {
       "name": "percent"
@@ -117,7 +117,11 @@
       "name": "hide"
     },
     {
-      "name": "one-click"
+      "name": "click",
+      "description": "a press of a mouse button or a tap on a screen"
+    },
+    {
+      "name": "one"
     },
     {
       "name": "long"
@@ -156,6 +160,18 @@
       "from": "GDP",
       "verb": "can",
       "to": "decline"
+    },
+    {
+      "name": "5-year",
+      "from": "year",
+      "verb": "of",
+      "to": "5"
+    },
+    {
+      "name": "15-year",
+      "from": "year",
+      "verb": "of",
+      "to": "15"
     },
     {
       "name": "wrong decisions",
@@ -200,6 +216,12 @@
       "from": "factor",
       "verb": "of",
       "to": "probability range"
+    },
+    {
+      "name": "one-click",
+      "from": "click",
+      "verb": "kind of",
+      "to": "one"
     },
     {
       "name": "one-click hide",

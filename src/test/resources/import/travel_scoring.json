@@ -1474,28 +1474,16 @@
       ]
     },
     {
-      "name": "South Africa",
-      "refs": [
-        {
-          "name": "South_Africa",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "south"
+    },
+    {
+      "name": "Africa"
     },
     {
       "name": "South Korea",
       "refs": [
         {
           "name": "South_Korea",
-          "type": "wikipedia"
-        }
-      ]
-    },
-    {
-      "name": "South Sudan",
-      "refs": [
-        {
-          "name": "South_Sudan",
           "type": "wikipedia"
         }
       ]
@@ -1919,7 +1907,10 @@
       "name": "Middle East & North Africa"
     },
     {
-      "name": "North America"
+      "name": "north"
+    },
+    {
+      "name": "America"
     },
     {
       "name": "Sub-Saharan Africa"
@@ -1989,6 +1980,36 @@
       "from": "dollar",
       "verb": "of",
       "to": "US"
+    },
+    {
+      "name": "North America",
+      "from": "north",
+      "verb": "of",
+      "to": "America"
+    },
+    {
+      "name": "South Africa",
+      "from": "south",
+      "verb": "of",
+      "to": "Africa",
+      "refs": [
+        {
+          "name": "South_Africa",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "South Sudan",
+      "from": "south",
+      "verb": "of",
+      "to": "Sudan",
+      "refs": [
+        {
+          "name": "South_Sudan",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "from": "Asia & Australasia",

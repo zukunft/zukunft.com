@@ -57,14 +57,10 @@
       "name": "net"
     },
     {
-      "name": "CO2-eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "equivalent"
+    },
+    {
+      "name": "CO2"
     },
     {
       "name": "cycle"
@@ -95,6 +91,9 @@
     },
     {
       "name": "gram"
+    },
+    {
+      "name": "g"
     },
     {
       "name": "kg"
@@ -158,7 +157,11 @@
       ]
     },
     {
-      "name": "lithium-ion"
+      "name": "lithium",
+      "description": "the lightest metal, whose ions carry the charge in most rechargeable batteries"
+    },
+    {
+      "name": "ion"
     },
     {
       "name": "cell"
@@ -176,8 +179,10 @@
       "name": "discharge"
     },
     {
-      "name": "round-trip",
-      "description": "charge and discharge taken together"
+      "name": "round"
+    },
+    {
+      "name": "trip"
     },
     {
       "name": "efficiency"
@@ -205,7 +210,7 @@
       "description": "handed to a consumer, at home or through the grid"
     },
     {
-      "name": "self-consumption"
+      "name": "self"
     },
     {
       "name": "autarky",
@@ -222,12 +227,6 @@
     },
     {
       "name": "south"
-    },
-    {
-      "name": "south-east"
-    },
-    {
-      "name": "south-west"
     },
     {
       "name": "east"
@@ -380,12 +379,6 @@
       "name": "sign"
     },
     {
-      "name": "kWh/a"
-    },
-    {
-      "name": "kWh/kWp·a"
-    },
-    {
       "name": "duration"
     },
     {
@@ -399,15 +392,15 @@
     },
     {
       "name": "maximum"
-    },
-    {
-      "name": "g/kWh"
-    },
-    {
-      "name": "kg/kWh"
     }
   ],
   "triples": [
+    {
+      "name": "lithium-ion",
+      "from": "ion",
+      "verb": "kind of",
+      "to": "lithium"
+    },
     {
       "name": "lithium-ion cell",
       "description": "the battery cells alone, without the housing, the inverter and the control of a home storage system",
@@ -564,6 +557,19 @@
       "description": "the years of operation until the avoided emission has repaid the embodied emission"
     },
     {
+      "name": "CO2-eq",
+      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2",
+      "refs": [
+        {
+          "name": "Global_warming_potential",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
       "from": "gram",
       "verb": "per",
       "to": "kWh",
@@ -611,6 +617,18 @@
       "description": "half the modules facing east, half facing west, the usual layout on a flat roof"
     },
     {
+      "name": "south-east",
+      "from": "south",
+      "verb": "and",
+      "to": "east"
+    },
+    {
+      "name": "south-west",
+      "from": "south",
+      "verb": "and",
+      "to": "west"
+    },
+    {
       "name": "PV capacity",
       "from": "capacity",
       "verb": "of",
@@ -644,6 +662,13 @@
       "verb": "of",
       "to": "battery",
       "description": "the electricity the battery gives back to the house, the charge minus the losses"
+    },
+    {
+      "name": "round-trip",
+      "description": "charge and discharge taken together",
+      "from": "trip",
+      "verb": "kind of",
+      "to": "round"
     },
     {
       "name": "round-trip efficiency",
@@ -706,6 +731,12 @@
       "verb": "kind of",
       "to": "delivered",
       "description": "the PV electricity that reaches a consumer: used directly, taken from the battery after the losses, or exported; every delivered kWh is assumed to displace one kWh of the reference mix"
+    },
+    {
+      "name": "self-consumption",
+      "from": "consumption",
+      "verb": "kind of",
+      "to": "self"
     },
     {
       "name": "self-consumption share",
@@ -2005,22 +2036,12 @@
       "type": "measure_unit"
     },
     {
-      "from": "kWh/a",
-      "verb": "is symbol for",
-      "to": "kilowatthours per year"
-    },
-    {
       "name": "kilowatthours per kilowatt peak and year",
       "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
       "from": "kWh per kWp",
       "verb": "per",
       "to": "year",
       "type": "measure_unit"
-    },
-    {
-      "from": "kWh/kWp·a",
-      "verb": "is symbol for",
-      "to": "kilowatthours per kilowatt peak and year"
     },
     {
       "name": "duration unit",
@@ -2042,6 +2063,13 @@
       "to": "year (duration unit)"
     },
     {
+      "name": "a (year)",
+      "description": "a as the symbol of the year in a unit per year e.g. kWh/kWp·a",
+      "from": "a",
+      "verb": "is symbol for",
+      "to": "year"
+    },
+    {
       "name": "share (ratio)",
       "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
       "from": "share",
@@ -2055,14 +2083,10 @@
       "to": "share (ratio)"
     },
     {
-      "from": "g/kWh",
+      "name": "g (unit symbol)",
+      "from": "g",
       "verb": "is symbol for",
-      "to": "gram per kWh"
-    },
-    {
-      "from": "kg/kWh",
-      "verb": "is symbol for",
-      "to": "kg per kWh"
+      "to": "gram"
     },
     {
       "name": "field limit up",

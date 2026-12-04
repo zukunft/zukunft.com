@@ -127,8 +127,11 @@
       "name": "reference"
     },
     {
-      "name": "pre-registration",
-      "description": "publishing the question, the method and the analysis before the data is collected"
+      "name": "registration",
+      "description": "the recording of something or someone in an official list"
+    },
+    {
+      "name": "pre"
     },
     {
       "name": "blinding",
@@ -138,7 +141,10 @@
       "name": "review"
     },
     {
-      "name": "double-blind"
+      "name": "blind"
+    },
+    {
+      "name": "double"
     },
     {
       "name": "reviews"
@@ -147,8 +153,7 @@
       "name": "systematic"
     },
     {
-      "name": "meta-analysis",
-      "description": "combining the numbers of many studies into one estimate with its uncertainty"
+      "name": "meta"
     },
     {
       "name": "studies"
@@ -178,8 +183,8 @@
       "name": "competing"
     },
     {
-      "name": "pre-mortem",
-      "description": "imagining before the start that the plan has failed and asking why"
+      "name": "mortem",
+      "description": "Latin for death, as in post-mortem"
     },
     {
       "name": "advocate"
@@ -500,6 +505,13 @@
       "description": "'reference class forecasting' is one of the compared biased information solutions."
     },
     {
+      "name": "pre-registration",
+      "description": "publishing the question, the method and the analysis before the data is collected",
+      "from": "registration",
+      "verb": "kind of",
+      "to": "pre"
+    },
+    {
       "name": "pre-registration (biased information solution)",
       "from": "pre-registration",
       "verb": "is a",
@@ -512,6 +524,12 @@
       "verb": "is a",
       "to": "biased information solution",
       "description": "'blinding' is one of the compared biased information solutions."
+    },
+    {
+      "name": "double-blind",
+      "from": "blind",
+      "verb": "kind of",
+      "to": "double"
     },
     {
       "name": "double-blind review",
@@ -540,6 +558,12 @@
       "verb": "is a",
       "to": "biased information solution",
       "description": "'systematic reviews' is one of the compared biased information solutions."
+    },
+    {
+      "name": "meta-analysis",
+      "from": "analysis",
+      "verb": "kind of",
+      "to": "meta"
     },
     {
       "name": "meta-analysis (biased information solution)",
@@ -608,6 +632,13 @@
       "verb": "is a",
       "to": "biased information solution",
       "description": "'analysis of competing hypotheses' is one of the compared biased information solutions."
+    },
+    {
+      "name": "pre-mortem",
+      "description": "imagining before the start that the plan has failed and asking why",
+      "from": "mortem",
+      "verb": "kind of",
+      "to": "pre"
     },
     {
       "name": "pre-mortem (biased information solution)",

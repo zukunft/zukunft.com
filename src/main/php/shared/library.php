@@ -186,6 +186,10 @@ class library
     const string JSON_SCRIPT_TAG = '/^<script\b[^>]*\btype="application\/json"[^>]*>$/i';
     // the same tag inside a page, behind which the json of the script follows (compact_json_scripts)
     const string JSON_SCRIPT_OPEN = '/<script\b[^>]*\btype="application\/json"[^>]*>/i';
+    // the elements whose start and end a browser shows as a block border and not as a space, so the white space next to
+    // them is only the layout of the source (html_to_markdown)
+    const string MD_BLOCK_TAGS = 'html|head|body|main|nav|table|thead|tbody|tfoot|tr|th|td|caption|ul|ol|li|dl|dt|dd'
+        . '|h[1-6]|p|div|br|hr|section|header|footer|article|aside|details|summary|form|fieldset|pre|blockquote';
 
     // to separate two string for the human-readable format
     const string SEPARATOR = ',';
@@ -1940,8 +1944,12 @@ class library
     function html_to_markdown(string $html_string): string
     {
         // collapse the whitespace between tags so the source layout (e.g. the line breaks
-        // and indentation between table rows) cannot add blank lines that break a markdown table
-        $result = preg_replace('/>\s+</', '><', $html_string);
+        // and indentation between table rows) cannot add blank lines that break a markdown table,
+        // but keep one space between two inline elements, which the browser shows e.g. between
+        // the links of the unit "CO2-eq kg"
+        $result = preg_replace('/>\s+</', '> <', $html_string);
+        $result = preg_replace('/(<\/?(?:' . self::MD_BLOCK_TAGS . ')\b[^>]*>) (?=<)/i', '$1', $result);
+        $result = preg_replace('/> (?=<\/?(?:' . self::MD_BLOCK_TAGS . ')\b)/i', '>', $result);
         // keep an icon as an inline-code placeholder of its css class so the next tag
         // removal does not drop it and the result stays valid markdown (an angle-bracket
         // placeholder would be hidden as an unknown html tag) e.g.

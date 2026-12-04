@@ -806,7 +806,7 @@
     {
       "name": "market power loss price distortion formula",
       "description": "the share by which the price is above the price without market power: the markup divided by the markup without market power minus one; never below zero",
-      "expression": "\"market power loss price distortion\" = max( \"market power loss markup\" / \"market power loss base markup\" - 1 ; 0 )",
+      "expression": "\"market power loss price distortion\",\"percent\" = max( \"market power loss markup\" / \"market power loss base markup\" - 1 ; 0 )",
       "assigned": [
         "market power loss base markup",
         "market power loss markup"
@@ -815,7 +815,7 @@
     {
       "name": "market power loss share formula",
       "description": "Harberger triangle: the loss of a price that is the share r above the cost is half of r squared times the elasticity of demand times the sales, here the share of the world GDP with these markups",
-      "expression": "\"market power loss share\" = 0.5 * \"market power loss demand elasticity\" * \"market power loss price distortion\" * \"market power loss price distortion\" * \"market power loss scope\"",
+      "expression": "\"market power loss share\",\"percent\" = 0.5 * \"market power loss demand elasticity\" * \"market power loss price distortion\" * \"market power loss price distortion\" * \"market power loss scope\"",
       "assigned": [
         "market power loss demand elasticity",
         "market power loss scope"
@@ -824,7 +824,7 @@
     {
       "name": "market power loss per year formula",
       "description": "the loss share times the world GDP gives the potential loss of market power per year",
-      "expression": "\"market power loss per year\" = \"world GDP\" * \"market power loss share\"",
+      "expression": "\"market power loss per year\",\"trillion\",\"EUR\" = \"world GDP\" * \"market power loss share\"",
       "assigned_word": "market power loss share"
     }
   ],
@@ -1018,6 +1018,62 @@
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
       "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "market power loss 2026",
+        "factor",
+        "market power loss base markup",
+        "market power loss markup"
+      ],
+      "formula": "market power loss price distortion formula",
+      "words": [
+        "market power loss 2026",
+        "market power loss price distortion",
+        "percent"
+      ],
+      "number": "0.4",
+      "note": "max( 1.61 / 1.15 - 1 ; 0 )"
+    },
+    {
+      "context": [
+        "market power loss 2026",
+        "assumed",
+        "market power loss demand elasticity",
+        "market power loss price distortion",
+        "market power loss scope",
+        "percent"
+      ],
+      "formula": "market power loss share formula",
+      "words": [
+        "market power loss 2026",
+        "market power loss share",
+        "percent"
+      ],
+      "number": "0.014536",
+      "note": "0.5 * 1 * 0.4 * 0.4 * 0.1817"
+    },
+    {
+      "context": [
+        "market power loss 2026",
+        "2024",
+        "EUR",
+        "market power loss share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "market power loss per year formula",
+      "words": [
+        "market power loss 2026",
+        "market power loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "1.599645",
+      "note": "110.047109 * 0.014536"
     }
   ]
 }

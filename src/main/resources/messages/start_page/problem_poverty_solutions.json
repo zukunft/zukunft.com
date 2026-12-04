@@ -112,7 +112,10 @@
       "name": "measures"
     },
     {
-      "name": "anti-corruption"
+      "name": "corruption"
+    },
+    {
+      "name": "anti"
     },
     {
       "name": "education"
@@ -441,6 +444,12 @@
       "verb": "is a",
       "to": "poverty solution",
       "description": "'rule of law' is one of the compared poverty solutions."
+    },
+    {
+      "name": "anti-corruption",
+      "from": "corruption",
+      "verb": "kind of",
+      "to": "anti"
     },
     {
       "name": "anti-corruption measures",

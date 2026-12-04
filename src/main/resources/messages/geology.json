@@ -1326,7 +1326,11 @@
       "name": "interval"
     },
     {
-      "name": "cross-sectional"
+      "name": "cross"
+    },
+    {
+      "name": "sectional",
+      "description": "relating to a section, the surface of a cut through an object"
     },
     {
       "name": "area"
@@ -2064,6 +2068,12 @@
       "from": "interval",
       "verb": "of",
       "to": "depth"
+    },
+    {
+      "name": "cross-sectional",
+      "from": "sectional",
+      "verb": "kind of",
+      "to": "cross"
     },
     {
       "name": "cross-sectional area",

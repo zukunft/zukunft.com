@@ -15,7 +15,10 @@
       "name": "intelligence"
     },
     {
-      "name": "black-box"
+      "name": "box"
+    },
+    {
+      "name": "black"
     },
     {
       "name": "AI"
@@ -201,7 +204,10 @@
       "name": "United States"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "Netherlands",
@@ -293,10 +299,22 @@
       "to": "artificial"
     },
     {
+      "name": "black-box",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
+    },
+    {
       "name": "black-box AI",
       "from": "artificial intelligence",
       "verb": "can be",
       "to": "black-box"
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
     },
     {
       "name": "high-risk",

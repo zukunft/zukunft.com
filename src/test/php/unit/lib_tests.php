@@ -570,6 +570,15 @@ class lib_tests
         $result = $lib->html_to_markdown($text);
         $t->assert($test_name, $result, $target);
 
+        // the space between two phrase links is shown by the browser, e.g. of the unit CO2-eq kg in a row name
+        $test_name = 'html_to_markdown keeps the space between two links';
+        $text = '<table><tr><td>emission in <a href="a">CO<sub>2</sub>-eq</a> <a href="b">kg</a></td></tr></table>';
+        $t->assert($test_name, $lib->html_to_markdown($text), '| emission in CO2-eq kg |');
+        // negative: the layout white space between the rows of a table adds no blank line, which would end the table
+        $test_name = '... but not the white space between two table rows';
+        $text = "<table>\n  <tr><th>row</th></tr>\n  <tr>\n    <td> a </td>\n  </tr>\n</table>";
+        $t->assert($test_name, $lib->html_to_markdown($text), "| row |\n| --- |\n| a |");
+
         // the text of an element read from the dom dump of the headless browser
         $brw = new headless_browser();
         $id = 'putMessage';

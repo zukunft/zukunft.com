@@ -169,8 +169,27 @@ class view_exe extends view_base
                 $result .= new html_base()->add_style($entries, $this->get_style_id());
             }
             $result .= $this->dsp_type_close($msg);
+            $result = $this->chemical_formula_subscript($result, $msg);
         }
 
+        return $result;
+    }
+
+    /**
+     * @param string $page the html code of the view
+     * @return string the html code with the digits of the chemical formulas of the system phrases as subscript
+     */
+    private function chemical_formula_subscript(string $page, user_message $msg): string
+    {
+        global $ui_sys;
+
+        $result = $page;
+        $sys_lst = $ui_sys?->typ_lst_cache?->phr_sys;
+        // without the preload the type cache is missing, which the page reports elsewhere
+        if ($sys_lst != null) {
+            $chm_names = $sys_lst->chemical_formula_names($msg);
+            $result = new html_base()->chemical_formula_subscript($page, $chm_names);
+        }
         return $result;
     }
 

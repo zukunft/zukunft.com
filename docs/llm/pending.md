@@ -1,74 +1,28 @@
 # pending - list of planned llm prompts with prio 1
 
-## review calculator jsons
+## data review
 
-see /docs/llm/coding.md and the page 'http://localhost/http/view.php?m=16&id=-8996&9m=1&9dla=table_chart' does not yet calculate any numbers. Adjust the json so that the values for 'Period start	Middle of the period	Period end	Sum over the period' are calculated for 'Warming above 1850-1900straight line from 2025 to the warming in 2100				
-World GDPtrillion USD per year; the sum column adds up all years				
-Share of the GDP lostdamage at 3 °C times (warming / 3 °C)² plus the extra damage per 0.1 °C times the warming in tenths of a degree; the sum column is the share of the GDP of the whole period'
+### atom words of the split joined words
 
-## avoid combine word also by '-' and logic
-
-json_validation lists a word joined by a hyphen or by a number followed by letters in "word with a space" (word_join_hits) and a word whose parts by case are known words in "word combined of other words" (word_combined_hits); the accepted names are in src/test/resources/unit/json/word_join_exceptions.txt
-
-words like 'kWh/kWp·a', 'south-west', 'pre-carriage' and 'St. Gallen' should be a triple e.g. for 'St. Gallen' the word 'sankt' should be part of the triple. Adjust the json files and the json-validation or exceptions if needed.
-
-### a unit symbol of a quotient or a product is derived from its triple
-
-target: a unit like kWh/kWp·a is no word but the symbol of its triple, built from the symbols of its parts; the symbol word and its "is symbol for" triple are deleted
-
-review: the main data has 12 words with a slash, all in use_cases: kWh/kWp·a, kWh/a, g/kWh, kg/kWh (pv_lifetime_balance.json), CHF/MWh, CHF/a, CHF/kW, Rp/kWh (npp_ch_vote.json), CHF/USD, %/a, P/E (share_buy_sell_abb.json) and the currency symbol S/ (currencies.json); each of the unit words is the symbol of a per triple that already exists e.g. "kilowatthours per kilowatt peak and year" = {kWh per kWp} per year, and the symbols of the parts exist (kWh, kW, MWh, g, kg in units.json, % in scaling.json, a in pv_lifetime_balance.json)
-
-suggested code changes:
-1. web/phrase/phrase.php symbol_name: if the cache knows no symbol of a measure triple with the verb per or times, the result is the symbol of from, then "/" for per or "⋅" for times, then the symbol of to; a per triple whose from is a per triple joins the second divisor with "·" e.g. kWh/kWp·a; the symbol of a part falls back to its name, so that nothing is lost; one return
-2. resources/script/calculator_json.js unitOf: the same rule from the triples of the page data (from, verb, to), so that the browser shows the same unit as the server (ui_list::scaled_unit)
-3. json_validation is_joined: a slash, a "·" or a "⋅" joins words like a hyphen (const WORD_JOIN_CHARS instead of WORD_HYPHEN); a currency symbol (S/) goes to the exceptions file under a new group "a currency symbol is an external key"
-4. tests first: a phrase ui unit test that {kWh per kWp} per year shows kWh/kWp·a and {CHF per MWh} shows CHF/MWh, and its negative that a per triple with an own symbol triple shows that symbol; a coding_rule test that CHF/MWh is listed
-
-data changes: delete the 11 unit words and their "is symbol for" triples, use the per triple in the values, formulas and views; CHF/USD is the FX rate {CHF per USD}; P/E is the acronym of the triple "price earnings ratio" (verb "is an acronym for") and stays a word in a new exceptions group "an acronym written with a slash"
-
-test resources: the snapshots of pv_lifetime_balance, npp_ch_vote, share_buy_sell_abb, portfolio_split_calculator, calculator_editor(_sample) and formula_editor and the samples api/phrase_data/phrase_data_pv_install(_actual).json carry these words; the test writes the new snapshot, the old one is reported as stale (test resources add only)
-
-### prefixes, directions and abbreviations are triples too
-
-target: the exceptions file keeps only atomic names (unit symbols like kWh, external keys like postal codes, bank position keys and currency symbols) and fixed terms; a prefix, a direction and an abbreviation are words and the compound is a triple
-
-review:
-- 21 words of the main data use a prefix that word_join_exceptions.txt accepts today (anti-, counter-, cross-, de-, e-, meta-, non-, pre-, self-) e.g. pre-carriage in cbam_calculator.json, self-consumption in pv_lifetime_balance.json
-- south-east and south-west of pv_lifetime_balance.json are exceptions today; the seed pattern of a direction is "middle east" = {middle and east}
-- St. Gallen and St. Moritz of pv_yield_switzerland.json pass as a proper noun, Nestlé S.A. of portfolio_split_calculator.json as well; "St." is an abbreviation of Sankt
-
-suggested code changes:
-1. json_validation is_proper_noun: a name with an abbreviation part (const WORD_ABBREVIATION_PATTERN e.g. '/^[A-Z][a-z]{0,3}\.$/' for St.) is no proper noun, so word_space_hits lists St. Gallen
-2. json_validation is_exception: delete the prefix branch, the nine prefix lines and the group south-east and south-west of word_join_exceptions.txt, the consts WORD_PREFIX and WORD_WITH_PREFIX and the two prefix tests of coding_rule_tests; new tests that pre-carriage and St. Gallen are listed, and that Burkina Faso is not
-3. docs/llm/json_structure.md word rule: name the prefix, the direction and the abbreviation patterns below
-
-data changes:
-- a prefix is a word with a description e.g. "pre" = before, "self" = of oneself, and the compound the seed pattern {noun kind of prefix} with the old name e.g. pre-carriage = {carriage kind of pre}; on-carriage of the same file with it, so that both carriages read alike
-- south-east = {south and east}, south-west = {south and west}
-- the words Sankt (description: German for saint, part of many place names), St. (is an acronym for Sankt), Gallen and Moritz; St. Gallen = {Sankt and Gallen} and St. Moritz = {Sankt and Moritz} with the old name, the description and the refs moving to the triple
-
-test resources: the test imports COVID-19.json (St. Gallen), portfolio_instruments.json (Nestlé S.A.), NESN_2019.json (non-controlling), left_right_data.json and tax_effects.json (self-reported) and inner_conflicts.json (self-esteem) declare a name of this task as a word, so each gets a new copy with the triple before the split and its const in src/test/php/const/files.php points to the copy; the pv snapshots change like in the task before
-
-#### Questions to the developer
-
-1. which verb joins the parts of a place name: {Sankt and Gallen} (the seed pattern of middle east) or a new verb e.g. "named after"? -> using 'and' is fine better would be 'Gallen' 'is a' 'Sankt'
-2. are the fixed terms of the exceptions file (half-life, write-off, break-even, black-box, lock-in, phase-out, ...) accepted as words, or should they follow pre-carriage? -> half-life should also be splitted to be able to connect this to 'life'
-3. should a proper noun whose parts are all known words (European Union, South Africa, North America, ETH Zurich) become a triple as well, or stay a word as docs/llm/json_structure.md says today? -> 'South Africa' should be 'South' 'of' 'Africa' to allow more connections
-4. Nestlé S.A.: is "S.A." (société anonyme, the legal form) split off as a word, so that Nestlé S.A. = {Nestlé kind of S.A.}, or is the full company name an external key? -> 'société' 'can be' 'anonyme' is the triple to use
-5. is the duration adjective 15-year, 5-year, 52-week an exception, or a triple {year of 15}? yes, year of 15 so that a scaling formula from 5 to 15 years can better be checked
-
-### split the joined words of the main data into triples
-
-the exceptions file names the words that wait for a split under "to be split"
-
-1. open-source and peer-reviewed: the test files eu_software_sovereignty.json, incentive_and_trust.json and tax_effects.json declare them as a word, so these need new copies before the split
-2. CO2eq of start_page/problem_global_warming_solutions.json: a seed triple clashes with the word CO2eq of the test files carbon_leakage_effect.json and pro_contra_npp_ch.json, so these need new copies that repeat the triple before the split
-3. USDPerShare and CHFPerShare of the XBRL fileset: import_convert_xbrl writes the unit id as a word, so a divide unit of the XBRL instance becomes the triple e.g. "USD per share" in the converter and the copy files::XBRL_ABB_2013_FILE is the converted json again; the units Megawatt-Hour and EquityBeta of the same fileset with it
-4. remove each split name from word_join_exceptions.txt
-5. the test file ABB_2013.json names the link {voltage kind of low} "low voltage", while share_buy_sell_abb.json names it "low-voltage" and the XBRL fileset uses the name "low voltage" for {low and voltage}; a new copy of ABB_2013.json uses the name low-voltage
-6. "free" of solution_prio.json is described as free software, while smoke-free uses it as without; decide whether free needs the must be one of qualifier triples
+the split of the joined words into triples left these points of the data:
+- `union` of math.json is the set union, but European Union = {Europe of union} uses it as a political union; the same
+  for `multiple` (more than one in problem_citizen_participation_solutions.json, a valuation multiple in
+  share_buy_sell_abb.json), `self` and `round` (conformity_mri_berns.json describes a self rating and a round of a
+  procedure, used for self-consumption and round-trip) and `ETH` (the ISO code of Ethiopia, used for ETH Zurich): each
+  needs the `must be one of` qualifier triples of docs/llm/json_structure.md
+- the words `in` and `on` (feed-in, lock-in, in-house, on-carriage) have the names of the verbs in and on, like the
+  existing word `limits`
+- the XBRL fileset has the lower case words africa, america, europe, european, off and non, and wind_investment.json
+  the word North, next to Africa, America, Europe, off, non and north of the main data
+- the converter of the wikipedia country list (import/wikipedia/country-ISO-3166.json) still writes South Africa and
+  South Sudan as words, while the main country-ISO-3166.json has them as triples
+- the symbol Rp stands for the Indonesian rupiah in currencies.json and for the Swiss Rappen in npp_ch_vote.json
+- the test import import/ABB_2013.json names {products of low-voltage} "low voltage products", which the XBRL
+  fileset uses for {low voltage kind of products}
 
 ## add system triples for add views
+
+see /docs/llm/coding.md and to reduce the number of re-pin needed try to add all system triples needed and do:
 
 add system triples to be able to define mandatory and suggested phrases, values and formulas for a new phrase.
 E.g. if a new global problem is added it should be possible to define via triples that the potential loss also needs to be added
@@ -84,41 +38,27 @@ review:
 - nothing defines mandatory or suggested phrases, values or formulas yet; the closest are the field properties of process_catch_fields.json ("field suggestion", "field limit up"), read by ui_list::field_property
 - the add word view already writes several triples in one save with numbered url rows (url_var::TRIPLE_ROW, system_form::form_triple_rows, phrase::save_triple_rows, docs/llm/log/2026-11-20_add_word_suggest.md)
 - the verbs "term type needed" and "is selector for" are seeded, but no code reads them -> create a test case for this
-
-### add button of a table switched by a system triple
-
-target: "global problem has a add row (system)" shows an add button below the last row of every table whose rows are the children of global problem; without the triple no button is shown
-
-suggested code changes:
-1. src/main/php/shared/const/triples.php: SYSTEM_ROW_ADD = 'add row (system)' with its code id next to SYSTEM_ROW_FROZEN, and in the keyword list of the table options
-2. the seed triple in the json file that holds the other row keywords, and "global problem has a add row (system)" in solution_prio.json next to the global problem column tiers
-3. value_list::table_html: if the row parent phrase has the add row triple (phrase_list lookup of the loaded triples, no extra db read), one last row with phrase::btn_add, whose url opens the add word view with the triple row "<new word> is a global problem" already filled (url_var::TRIPLE_ROW); the parent phrase is handed down from ui_list::start_list
-4. script/table_editor.js reads the same flag for the js tables
-5. tests first: a ui test that the start table shows the add button with the flag and, negative, none without it
-
-this covers "### add button to table" of "## add entry to table", which can be deleted when this task is done
+- the system triples are seeded with the existing verbs, so that their code needs no re-pin: the keywords 'add row (system)', 'delete row (system)', 'mandatory add (system)' and 'suggested add (system)' (editor_views.json, triples::ADD_VIEW_KEYWORDS) with their use for the global problems ("global problem add row", "global problem delete row", "mandatory potential loss of a global problem" = {{global problem has a potential loss} can be mandatory add (system)}, "suggested potential gain of a global problem"), and 'calculator panel right' (calculator_keywords.json); triple_read_tests checks them, no other code reads them yet
 
 ### mandatory and suggested phrases, values and formulas of a new phrase
 
-target: "global problem needs potential loss" makes the add view ask for the potential loss of each new global problem; "global problem suggests potential gain" offers it as an optional row; the json_validation lists a child of global problem in the main data without a needed value
+target: "mandatory potential loss of a global problem" makes the add view ask for the potential loss of each new global problem; "suggested potential gain of a global problem" offers it as an optional row; the json_validation lists a child of global problem in the main data without a mandatory value
 
 suggested code changes:
-1. two new verbs in src/main/resources/verbs.json and src/main/php/shared/types/verbs.php (NEED, SUGGEST with _NAME, _ID, _COM, in SYSTEM_VERBS and PRELOAD_VERBS): "needs" (code id need, "each new child of the left phrase needs the right phrase, a value of it or a link to it e.g. global problem needs potential loss") and "suggests" (code id suggest, "the add view offers the right phrase for each new child of the left phrase, the user can skip it")
+1. a phrase_list function that returns the mandatory and the suggested phrases of a parent: the to side of each "<parent> has a <phrase>" triple that can be triples::SYSTEM_ADD_MANDATORY or SYSTEM_ADD_SUGGESTED
 2. the meaning of the target: a measure phrase (potential loss) asks for a value of the new phrase with that measure, the unit and scaling taken from a value of a sibling (another global problem); any other phrase asks for a triple from the new phrase to the target, the verb taken from the link of a sibling; a formula needs nothing new, because a formula assigned to the parent phrase is calculated for each child (to verify in formula_link)
-3. web: after the add word view has a triple row to a parent phrase, system_form adds one row per needs and suggests triple of the parent (the same numbered rows as the triple rows); a needs row is required (html required), a suggests row can be removed; phrase::save_triple_rows saves the values with the phrase in one save
-4. json_validation: a new check "child without a needed value": for each needs triple of the main data, every child of the left phrase needs a value with the target phrase; the start page data is the first test case
-5. seed: "global problem needs potential loss" and "global problem suggests potential gain" in solution_prio.json
-6. tests first: verb const test, a ui test that the add view of a new global problem shows the required potential loss row and, negative, no row for a phrase without parent; the json_validation check with a child that has the value and one that has not
+3. web, in the javascript add view: after the new word is saved with its triple to the parent phrase, the view asks for one row per mandatory phrase (required) and offers one per suggested phrase (can be removed), and saves the triples and values of the rows
+4. json_validation: a new check "child without a mandatory value": for each mandatory triple of the main data, every child of the parent phrase needs a value with the target phrase; the start page data is the first test case
+5. tests first: the phrase_list function with a parent that has a mandatory and a suggested phrase and, negative, a parent without; the json_validation check with a child that has the value and one that has not
 
 ### other system triples that might be useful
 
-- 'del row (system)' - the counterpart of the add button: a delete button per row, only for the rows that the user has added; use: "global problem has a del row (system)"
-- 'moderated row (system)' - keeps the start page curated: a row added by a user is shown only to that user until an admin accepts it; use: "global problem has a moderated row (system)"
+- 'delete row (system)' (seeded) - the counterpart of the add button: a delete button per row, only for the rows that the user has added; use: "global problem delete row"
 - 'field limit down' and 'field limit up' - refuse an impossible number in the add view e.g. a negative potential loss; today only for process catch fields (ui_list::field_property), use: "potential loss has a field limit down" with the value 0
 - 'suggests' to a calculator page phrase - offers a new global problem a copy of the calculator of a sibling with its own numbers (phrase_list::calculator_url); use: "global problem suggests global problem calculator"
 - 'needs' to 'source' - a value of the measure is saved only with a source, the json_validation rule "value without a valid source" as data for the add view; use: "potential loss needs source"
 - 'is ranked by' (exists) - puts a new row at the place of its value instead of at the end; use: "global problem is ranked by potential loss"
-- 'panel right' - to move the panel in the calculator views where the user can enter the assumptions from the left side to the right side of the result box
+- 'calculator panel right' (seeded) - to move the panel in the calculator views where the user can enter the assumptions from the left side to the right side of the result box; the calculator renderers and the calculator editor do not read it yet
 
 #### Questions to the developer
 
@@ -126,6 +66,17 @@ suggested code changes:
 2. does a needs triple block the save of a new phrase, or only mark the phrase as incomplete with a warning? recommended: required in the add view and the json_validation check, but no block in the backend, because an import may add the value after the phrase -> need and suggested block for easy adding and yes, first the word is added and after that the triples and values which probably can be done by the javascript
 3. who may add a row to the start table: every user in their own sandbox, or only an admin (see the moderated row suggestion)? -> every user in their own sandbox
 4. should the add button send the user to the add word view (no_js) or wait for the js add view of "## create JavaScript based add, edit and del views"? -> wait
+
+### add button of a table switched by a system triple
+
+target: "global problem add row" = {global problem has a add row (system)} shows an add button below the last row of every table whose rows are the children of global problem; without the triple no button is shown
+
+suggested code changes:
+1. value_list::table_html: if the row parent phrase has the add row triple (phrase_list lookup of the loaded triples, no extra db read), one last row with phrase::btn_add, whose url opens the add word view with the triple row "<new word> is a global problem" already filled (url_var::TRIPLE_ROW); the parent phrase is handed down from ui_list::start_list
+2. script/table_editor.js reads the same flag for the js tables
+3. tests first: a ui test that the start table shows the add button with the flag and, negative, none without it
+
+this covers "### add button to table" of "## add entry to table", which can be deleted when this task is done
 
 ## create a calculator for the top 5 global problems
 
@@ -135,6 +86,10 @@ each number of the start page table opens its own calculator: a calculator page 
 
 1. a note mark for a number: the value of a statistical life of the climate cost calculator is in USD of 2022 at purchasing power parities, the other numbers of the page in USD of 2025 at market exchange rates; show such a note like the assumed "a" as a grey superscript, e.g. "n" with the value description as the tooltip, for a value with the new value quality phrase "converted" (sandbox_value::quality_mark and the number of calculator_json.js)
 2. the climate cost calculator shows the average cost of 2025 to 2100 in USD (about 12 trillion per year with the mortality cost), the start page row the loss of today of 2.2 trillion EUR (2 % of the world GDP); the other calculators reproduce their table number with the default inputs, so align the climate calculator or name the difference in its headline
+3. a gain calculator builds on the model of its loss calculator: gdp_mismeasurement_loss counts unpaid care work and natural capital depletion, gdp_mismeasurement_gain the free digital goods of Brynjolfsson et al.; wealth_concentration_loss counts the growth lost per Gini point, wealth_concentration_gain the lost demand (share 0.7607, tuned); align each pair to one model
+4. a default input has a source: these inputs are only tuned to reproduce the table number, so find a source or show the sourced number and change the table: reference Gini 25.28 (wealth_concentration_loss), misallocation share 2.16 % (gdp_mismeasurement_loss), wasted share of a biased decision 11.4 % (biased_information_loss), value lost by a disinformed decision 4.4 % (disinformation_loss), work value destroyed 0.94 % (black_box_ai_loss), value lost by a misallocated euro 17.5 % (citizen_participation_loss), lost demand share 0.7607 (wealth_concentration_gain)
+5. one value for the government spending share of the world GDP: disinformation_loss uses 36 %, citizen_participation_loss 37 %, both built from the IMF Fiscal Monitor group values
+6. a gain at 100 %: gdp_mismeasurement_gain (capture, coverage and fulfillment) and citizen_participation_gain (reach and usage) reproduce the table only with a full effect; their notes and presets show the sourced numbers (0.11 and 0.13, 0.0135 trillion EUR per year), so lower the table number or name the full effect in the headline
 
 ## language
 

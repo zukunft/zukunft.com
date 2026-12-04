@@ -108,7 +108,10 @@
       "name": "hide"
     },
     {
-      "name": "one-click"
+      "name": "click"
+    },
+    {
+      "name": "one"
     },
     {
       "name": "education"
@@ -183,7 +186,12 @@
       "name": "measures"
     },
     {
-      "name": "anti-corruption"
+      "name": "corruption",
+      "description": "the abuse of entrusted power for private gain"
+    },
+    {
+      "name": "anti",
+      "description": "against"
     },
     {
       "name": "lobbying"
@@ -304,7 +312,11 @@
       "name": "dialogue"
     },
     {
-      "name": "cross-partisan"
+      "name": "partisan",
+      "description": "supporting one party or one side"
+    },
+    {
+      "name": "cross"
     },
     {
       "name": "building"
@@ -337,7 +349,11 @@
       "name": "campaigns"
     },
     {
-      "name": "counter-disinformation"
+      "name": "disinformation"
+    },
+    {
+      "name": "counter",
+      "description": "against or in answer to"
     },
     {
       "name": "prebunking",
@@ -512,6 +528,12 @@
       "from": "probability",
       "verb": "of",
       "to": "fulfillment"
+    },
+    {
+      "name": "one-click",
+      "from": "click",
+      "verb": "kind of",
+      "to": "one"
     },
     {
       "name": "one-click hide",
@@ -690,6 +712,12 @@
       "verb": "is a",
       "to": "populism solution",
       "description": "'affordable housing' is one of the compared populism solutions."
+    },
+    {
+      "name": "anti-corruption",
+      "from": "corruption",
+      "verb": "kind of",
+      "to": "anti"
     },
     {
       "name": "anti-corruption measures",
@@ -999,6 +1027,12 @@
       "description": "'reducing polarization' is one of the compared populism solutions."
     },
     {
+      "name": "cross-partisan",
+      "from": "partisan",
+      "verb": "kind of",
+      "to": "cross"
+    },
+    {
       "name": "cross-partisan dialogue",
       "from": "dialogue",
       "verb": "kind of",
@@ -1079,6 +1113,12 @@
       "verb": "is a",
       "to": "populism solution",
       "description": "'critical thinking education' is one of the compared populism solutions."
+    },
+    {
+      "name": "counter-disinformation",
+      "from": "disinformation",
+      "verb": "kind of",
+      "to": "counter"
     },
     {
       "name": "counter-disinformation campaigns",

@@ -371,10 +371,6 @@ class system_views_read_tests
         $t->assert_view(views::WORD, $t->usr1, new word($t->usr1), words::CHF_ID, $cfg);
         // inhabitants is the example for the related formula list (e.g. the "increase" formula)
         $t->assert_view(views::WORD, $t->usr1, new word($t->usr1), word_names::INHABITANT_ID, $cfg);
-        // the values of 15-year have a variance, which is shown only if the url asks for it
-        $t->assert_view(views::WORD, $t->usr1, new word($t->usr1), word_names::FIFTEEN_YEAR_ID, $cfg);
-        $t->assert_view(views::WORD, $t->usr1, new word($t->usr1), word_names::FIFTEEN_YEAR_ID, $cfg,
-            [url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE]);
         $t->assert_view(views::WORD_ADD_DETAIL, $t->usr1, new word($t->usr1), word_names::MATH_ID);
         // the one field form that adds a word just by its name
         $t->assert_view(views::WORD_ADD, $t->usr1, new word($t->usr1));
@@ -406,6 +402,10 @@ class system_views_read_tests
         $t->assert_view(views::TRIPLE, $t->usr1, new triple($t->usr1), triple_names::PI_ID, $cfg);
         $t->assert_view(views::TRIPLE, $t->usr1, new triple($t->usr1), triple_names::SPEED_OF_LIGHT_ID, $cfg);
         $t->assert_view(views::TRIPLE, $t->usr1, new triple($t->usr1), triple_names::CANTON_ZURICH_ID, $cfg);
+        // the values of 15-year have a variance, which is shown only if the url asks for it
+        $t->assert_view(views::TRIPLE, $t->usr1, new triple($t->usr1), triple_names::FIFTEEN_YEAR_ID, $cfg);
+        $t->assert_view(views::TRIPLE, $t->usr1, new triple($t->usr1), triple_names::FIFTEEN_YEAR_ID, $cfg,
+            [url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE]);
         $t->assert_view(views::TRIPLE_ADD_DETAIL, $t->usr1, new triple($t->usr1));
         $t->assert_view(views::TRIPLE_EDIT, $t->usr1, new triple($t->usr1), 1, $cfg);
         $t->assert_view(views::TRIPLE_DEL, $t->usr1, new triple($t->usr1), 1, $cfg);
@@ -898,6 +898,15 @@ class system_views_read_tests
         $test_name = '... but another source number is a difference';
         $other_ref = $hpd->page_items(str_replace('[3]', '[2]', sprintf($ref_html, '', '')));
         $t->assert_false($test_name, $no_space_ref == $other_ref);
+        // the snapshot puts the subscript of a chemical formula on its own lines, which the browser shows as "CO₂-eq"
+        $test_name = 'the compare reads a subscript as part of its word e.g. CO2-eq';
+        $sub_html = '<main><div class="field"><label>electricity %s life cycle mix</label></div></main>';
+        $sub_field = $hpd->page_items(sprintf($sub_html, "CO\n    <sub>\n        2\n    </sub>\n    -eq"));
+        $t->assert($test_name, $sub_field, $hpd->page_items(sprintf($sub_html, 'CO2-eq')));
+        // negative: another subscript stays a difference
+        $test_name = '... but another subscript is a difference';
+        $other_sub = $hpd->page_items(sprintf($sub_html, "CO\n    <sub>\n        3\n    </sub>\n    -eq"));
+        $t->assert_false($test_name, $sub_field == $other_sub);
         // the NPP sample writes a space between a number and the punctuation mark behind it, the javascript page none
         $test_name = 'the compare reads a number before a punctuation mark the same with and without white space';
         $num_end_html = '<main><ul><li>one EPR cuts it to <span class="num">3.2 TWh</span>%s.</li></ul></main>';
@@ -1219,7 +1228,7 @@ class system_views_read_tests
         $t->assert($test_name, ($export['solar energy']['potential gain in trillion EUR'] ?? '') != '', true);
         // negative: a solution without a calculated gain would be a row with an empty cell
         $test_name = '... and the calculated reduction potential of a solution without a stated one';
-        $t->assert($test_name, ($export['coal phase-out']['reduction potential in gigatonne CO2eq per year'] ?? '') != '', true);
+        $t->assert($test_name, ($export['coal phase-out']['reduction potential in gigatonne CO2-eq per year'] ?? '') != '', true);
         // the gain per effort uses the calculated gain of this table, the numbers are the calc-validation of the json
         $eur_col = 'gain per effort in billion EUR per person year';
         $htp_col = 'gain per effort in million htp per person year';
@@ -1655,6 +1664,8 @@ class system_views_read_tests
      */
     function run_npp_sensitivity(test_cleanup $t): void
     {
+        global $ui_sys;
+
         $msg = new user_message();
         $trp = new triple_ui();
         $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
@@ -1663,9 +1674,22 @@ class system_views_read_tests
         $dto = $def_rpt->page_cache($json, $msg);
         $dbo = $dto->phr_lst->get_by_name(triple_names::NEW_NPP_VOTE, $msg)?->obj();
         $page = new system_page();
+        // the time of each step of the cells read before the time report books them, so the report keeps them
+        $cell_steps = [ui_list::STEP_RECALCULATE, ui_list::STEP_SENSITIVITY_CHANGES, ui_list::STEP_SENSITIVITY_TEXT,
+            ui_list::STEP_SENSITIVITY_VERDICT];
+        $steps_start = $this->step_times($ui_sys, $cell_steps);
         $plain_before = $page->calculation_result($dbo, $msg, $dto);
+        $steps_plain = $this->step_times($ui_sys, $cell_steps);
         $filled = $page->calculation_result($dbo, $msg, $dto, true);
+        $steps_filled = $this->step_times($ui_sys, $cell_steps);
         $plain_after = $page->calculation_result($dbo, $msg, $dto);
+        // the cells take the most time of a page with a sensitivity table, so the time report names each of their steps
+        $test_name = 'the time report names each step of the cells of the sensitivity table';
+        $timed_steps = array_values(array_filter($cell_steps, fn(string $step) => $steps_filled[$step] > $steps_plain[$step]));
+        $t->assert($test_name, $timed_steps, $cell_steps);
+        // negative: the page without the cells books no time of the cells
+        $test_name = '... but not without the cells';
+        $t->assert($test_name, $steps_plain, $steps_start);
         $test_name = 'the server page and the pdf fill the sensitivity cell of the inputs like the main results';
         $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_INPUT_CELL, $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... and a cell of other numbers by calculating the page again';
@@ -1683,6 +1707,20 @@ class system_views_read_tests
         $t->assert_text_not_contains($test_name, $plain_before, self::NPP_SENSITIVITY_INPUT_CELL);
         $test_name = '... and each number of the page is set back after the cells';
         $t->assert($test_name, $plain_after, $plain_before);
+    }
+
+    /**
+     * @param data_object_ui|null $ui_sys the frontend cache, which collects the time of each step until the time report books it
+     * @param array $steps the names of the steps e.g. ui_list::STEP_RECALCULATE
+     * @return array per step name the seconds collected so far, 0 for a step without time or without a frontend cache
+     */
+    private function step_times(?data_object_ui $ui_sys, array $steps): array
+    {
+        $result = [];
+        foreach ($steps as $step) {
+            $result[$step] = (float)($ui_sys?->html_steps[$step] ?? 0);
+        }
+        return $result;
     }
 
     /**

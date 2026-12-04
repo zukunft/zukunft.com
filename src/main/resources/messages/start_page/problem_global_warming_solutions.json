@@ -9,7 +9,7 @@
     "initial effort",
     "gain per effort"
   ],
-  "description": "47 climate solutions ranked by potential gain per initial effort. Chain per solution: reduction potential at full deployment (gigatonne CO2eq per year) times the effective years of the period 2025 to 2050 gives the avoided emissions; times the social cost of carbon (Rennert et al. 2022, converted to EUR) gives the gain in trillion EUR; times the welfare cost of carbon (Bressler 2021 mortality cost, times life years lost per death, times the Maslow extension to the two lowest need levels) gives the gain in billion htp; divided by the initial effort in person years gives the ratio the solutions are sorted by. Potentials are gross and not additive: instruments and the hardware they finance avoid the same tonnes. Anchors with a source: coal and total fossil CO2 (Global Carbon Budget 2024), methane (UNEP CCAC 2021 with IPCC AR6 GWP100), solar and wind ranges (IPCC AR6 WG3), the 2030 potentials of efficiency, buildings, transport, materials and food (IPCC AR6 WG3 Figure SPM.7), fossil fuel price reform (IMF 2023). Every other potential and every effort is assumed with its own confidence.",
+  "description": "47 climate solutions ranked by potential gain per initial effort. Chain per solution: reduction potential at full deployment (gigatonne CO2-eq per year) times the effective years of the period 2025 to 2050 gives the avoided emissions; times the social cost of carbon (Rennert et al. 2022, converted to EUR) gives the gain in trillion EUR; times the welfare cost of carbon (Bressler 2021 mortality cost, times life years lost per death, times the Maslow extension to the two lowest need levels) gives the gain in billion htp; divided by the initial effort in person years gives the ratio the solutions are sorted by. Potentials are gross and not additive: instruments and the hardware they finance avoid the same tonnes. Anchors with a source: coal and total fossil CO2 (Global Carbon Budget 2024), methane (UNEP CCAC 2021 with IPCC AR6 GWP100), solar and wind ranges (IPCC AR6 WG3), the 2030 potentials of efficiency, buildings, transport, materials and food (IPCC AR6 WG3 Figure SPM.7), fossil fuel price reform (IMF 2023). Every other potential and every effort is assumed with its own confidence.",
   "words": [
     {
       "name": "trillion"
@@ -201,18 +201,7 @@
       ]
     },
     {
-      "name": "CO2eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q901344",
-          "type": "wikidata"
-        }
-      ]
+      "name": "equivalent"
     },
     {
       "name": "carbon",
@@ -350,8 +339,10 @@
       ]
     },
     {
-      "name": "phase-out",
-      "description": "the gradual discontinuation of a technology, fuel or practice until it is no longer used"
+      "name": "phase"
+    },
+    {
+      "name": "out"
     },
     {
       "name": "methane",
@@ -920,15 +911,32 @@
       "type": "measure_unit"
     },
     {
-      "name": "gigatonne CO2eq",
+      "name": "CO2-eq",
+      "description": "carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2",
+      "refs": [
+        {
+          "name": "Global_warming_potential",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q901344",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "gigatonne CO2-eq",
       "from": "gigatonne",
       "verb": "of",
-      "to": "CO2eq",
+      "to": "CO2-eq",
       "description": "one billion tonnes of carbon dioxide equivalent, the unit of cumulative emissions",
       "type": "measure_unit"
     },
     {
-      "from": "gigatonne CO2eq",
+      "from": "gigatonne CO2-eq",
       "verb": "per",
       "to": "year",
       "description": "the unit of annual greenhouse gas emissions and of annual reduction potentials",
@@ -1234,6 +1242,13 @@
       "verb": "of",
       "to": "price reform",
       "description": "the global emission reduction of the full fossil fuel price reform"
+    },
+    {
+      "name": "phase-out",
+      "description": "the gradual discontinuation of a technology, fuel or practice until it is no longer used",
+      "from": "phase",
+      "verb": "kind of",
+      "to": "out"
     },
     {
       "name": "phase-out share",
@@ -1886,7 +1901,7 @@
     {
       "from": "reduction potential",
       "verb": "in",
-      "to": "gigatonne CO2eq per year"
+      "to": "gigatonne CO2-eq per year"
     },
     {
       "from": "potential gain",
@@ -1930,7 +1945,7 @@
       "name": "global warming solution columns reduction potential",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "reduction potential in gigatonne CO2eq per year"
+      "to": "reduction potential in gigatonne CO2-eq per year"
     },
     {
       "name": "global warming solution columns potential gain in EUR",
@@ -2043,8 +2058,8 @@
     },
     {
       "name": "methane to CO2 equivalent",
-      "expression": "\"gigatonne CO2eq per year\" = \"megatonne per year\" * \"global warming potential\" / 1000",
-      "latex": "\\text{gigatonne CO2eq per year} = \\frac{\\text{megatonne per year} \\cdot \\text{global warming potential}}{1000}",
+      "expression": "\"gigatonne CO2-eq per year\" = \"megatonne per year\" * \"global warming potential\" / 1000",
+      "latex": "\\text{gigatonne CO2-eq per year} = \\frac{\\text{megatonne per year} \\cdot \\text{global warming potential}}{1000}",
       "assigned_word": "megatonne per year"
     },
     {
@@ -2268,7 +2283,7 @@
         "fossil",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023"
       ],
       "number": "37.79",
@@ -2280,7 +2295,7 @@
         "coal",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023"
       ],
       "number": "15.4",
@@ -2378,7 +2393,7 @@
       "words": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "low"
       ],
@@ -2390,7 +2405,7 @@
       "words": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "high"
       ],
@@ -2401,7 +2416,7 @@
       "words": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "low"
       ],
@@ -2412,7 +2427,7 @@
       "words": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "high"
       ],
@@ -2559,7 +2574,7 @@
       "words": [
         "energy efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "3",
@@ -2599,7 +2614,7 @@
       "words": [
         "building retrofit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -2639,7 +2654,7 @@
       "words": [
         "heat pump",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -2678,7 +2693,7 @@
       "words": [
         "district heating",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -2717,7 +2732,7 @@
       "words": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "6",
@@ -2756,7 +2771,7 @@
       "words": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "5",
@@ -2795,7 +2810,7 @@
       "words": [
         "hydropower",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.8",
@@ -2834,7 +2849,7 @@
       "words": [
         "nuclear energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -2873,7 +2888,7 @@
       "words": [
         "geothermal energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -2912,7 +2927,7 @@
       "words": [
         "energy storage",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -2951,7 +2966,7 @@
       "words": [
         "grid expansion",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -2990,7 +3005,7 @@
       "words": [
         "electrification",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2.5",
@@ -3029,7 +3044,7 @@
       "words": [
         "public transit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3069,7 +3084,7 @@
       "words": [
         "bicycle traffic",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.3",
@@ -3109,7 +3124,7 @@
       "words": [
         "speed limit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.1",
@@ -3178,7 +3193,7 @@
       "words": [
         "climate allowance",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3217,7 +3232,7 @@
       "words": [
         "climate tariff",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3286,7 +3301,7 @@
       "words": [
         "electric mobility",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2.5",
@@ -3326,7 +3341,7 @@
       "words": [
         "freight transport",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.8",
@@ -3365,7 +3380,7 @@
       "words": [
         "circular economy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3404,7 +3419,7 @@
       "words": [
         "recycling",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3444,7 +3459,7 @@
       "words": [
         "material efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.8",
@@ -3484,7 +3499,7 @@
       "words": [
         "sufficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3523,7 +3538,7 @@
       "words": [
         "reforestation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3562,7 +3577,7 @@
       "words": [
         "wetland restoration",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3601,7 +3616,7 @@
       "words": [
         "humus formation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3640,7 +3655,7 @@
       "words": [
         "CCS",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3679,7 +3694,7 @@
       "words": [
         "CCU",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.3",
@@ -3718,7 +3733,7 @@
       "words": [
         "green hydrogen",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3757,7 +3772,7 @@
       "words": [
         "sustainable agriculture",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -3796,7 +3811,7 @@
       "words": [
         "reduced meat consumption",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3836,7 +3851,7 @@
       "words": [
         "food waste",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.3",
@@ -3876,7 +3891,7 @@
       "words": [
         "air travel",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3915,7 +3930,7 @@
       "words": [
         "CO2 standard",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3954,7 +3969,7 @@
       "words": [
         "climate research",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -3993,7 +4008,7 @@
       "words": [
         "innovation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -4032,7 +4047,7 @@
       "words": [
         "climate finance",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -4071,7 +4086,7 @@
       "words": [
         "supply chain law",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.3",
@@ -4140,7 +4155,7 @@
       "words": [
         "climate education",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -4179,7 +4194,7 @@
       "words": [
         "digitalization",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -4218,7 +4233,7 @@
       "words": [
         "international agreement",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "3",
@@ -4257,7 +4272,7 @@
       "words": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "base",
         "assumed"
       ],
@@ -4297,7 +4312,7 @@
       "words": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "high",
         "assumed"
       ],
@@ -4397,7 +4412,7 @@
         "coal",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023",
         "coal phase-out",
         "phase-out share",
@@ -4410,7 +4425,7 @@
       "words": [
         "coal phase-out",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated"
       ],
       "number": "10.01",
@@ -4431,7 +4446,7 @@
       "words": [
         "methane reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated"
       ],
       "number": "5.13",
@@ -4443,7 +4458,7 @@
         "fossil",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023",
         "fossil fuel price reform",
         "reduction share",
@@ -4455,7 +4470,7 @@
       "words": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "calculated"
       ],
@@ -4466,7 +4481,7 @@
       "context": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "calculated",
         "CO2 price",
@@ -4478,7 +4493,7 @@
       "words": [
         "CO2 price",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated"
       ],
       "number": "4.062425"
@@ -4487,7 +4502,7 @@
       "context": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "calculated",
         "emissions trading",
@@ -4499,7 +4514,7 @@
       "words": [
         "emissions trading",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated"
       ],
       "number": "2.924946"
@@ -4508,7 +4523,7 @@
       "context": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "calculated",
         "subsidy reduction",
@@ -4520,7 +4535,7 @@
       "words": [
         "subsidy reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated"
       ],
       "number": "1.949964"
@@ -4529,7 +4544,7 @@
       "context": [
         "coal phase-out",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated",
         "effective year",
         "year (unit)",
@@ -4539,7 +4554,7 @@
       "words": [
         "coal phase-out",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -4549,7 +4564,7 @@
       "context": [
         "coal phase-out",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -4571,7 +4586,7 @@
       "context": [
         "coal phase-out",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -4635,7 +4650,7 @@
       "context": [
         "methane reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated",
         "effective year",
         "year (unit)",
@@ -4645,7 +4660,7 @@
       "words": [
         "methane reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -4655,7 +4670,7 @@
       "context": [
         "methane reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -4677,7 +4692,7 @@
       "context": [
         "methane reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -4741,7 +4756,7 @@
       "context": [
         "energy efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -4752,7 +4767,7 @@
       "words": [
         "energy efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -4762,7 +4777,7 @@
       "context": [
         "energy efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -4784,7 +4799,7 @@
       "context": [
         "energy efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -4848,7 +4863,7 @@
       "context": [
         "building retrofit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -4859,7 +4874,7 @@
       "words": [
         "building retrofit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -4869,7 +4884,7 @@
       "context": [
         "building retrofit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -4891,7 +4906,7 @@
       "context": [
         "building retrofit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -4955,7 +4970,7 @@
       "context": [
         "heat pump",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -4966,7 +4981,7 @@
       "words": [
         "heat pump",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -4976,7 +4991,7 @@
       "context": [
         "heat pump",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -4998,7 +5013,7 @@
       "context": [
         "heat pump",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5062,7 +5077,7 @@
       "context": [
         "district heating",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5073,7 +5088,7 @@
       "words": [
         "district heating",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5083,7 +5098,7 @@
       "context": [
         "district heating",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5105,7 +5120,7 @@
       "context": [
         "district heating",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5169,7 +5184,7 @@
       "context": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5180,7 +5195,7 @@
       "words": [
         "solar energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5190,7 +5205,7 @@
       "context": [
         "solar energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5212,7 +5227,7 @@
       "context": [
         "solar energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5276,7 +5291,7 @@
       "context": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5287,7 +5302,7 @@
       "words": [
         "wind energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5297,7 +5312,7 @@
       "context": [
         "wind energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5319,7 +5334,7 @@
       "context": [
         "wind energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5383,7 +5398,7 @@
       "context": [
         "hydropower",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5394,7 +5409,7 @@
       "words": [
         "hydropower",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5404,7 +5419,7 @@
       "context": [
         "hydropower",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5426,7 +5441,7 @@
       "context": [
         "hydropower",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5490,7 +5505,7 @@
       "context": [
         "nuclear energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5501,7 +5516,7 @@
       "words": [
         "nuclear energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5511,7 +5526,7 @@
       "context": [
         "nuclear energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5533,7 +5548,7 @@
       "context": [
         "nuclear energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5597,7 +5612,7 @@
       "context": [
         "geothermal energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5608,7 +5623,7 @@
       "words": [
         "geothermal energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5618,7 +5633,7 @@
       "context": [
         "geothermal energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5640,7 +5655,7 @@
       "context": [
         "geothermal energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5704,7 +5719,7 @@
       "context": [
         "energy storage",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5715,7 +5730,7 @@
       "words": [
         "energy storage",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5725,7 +5740,7 @@
       "context": [
         "energy storage",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5747,7 +5762,7 @@
       "context": [
         "energy storage",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5811,7 +5826,7 @@
       "context": [
         "grid expansion",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5822,7 +5837,7 @@
       "words": [
         "grid expansion",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5832,7 +5847,7 @@
       "context": [
         "grid expansion",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5854,7 +5869,7 @@
       "context": [
         "grid expansion",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -5918,7 +5933,7 @@
       "context": [
         "electrification",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -5929,7 +5944,7 @@
       "words": [
         "electrification",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -5939,7 +5954,7 @@
       "context": [
         "electrification",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -5961,7 +5976,7 @@
       "context": [
         "electrification",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6025,7 +6040,7 @@
       "context": [
         "public transit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6036,7 +6051,7 @@
       "words": [
         "public transit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6046,7 +6061,7 @@
       "context": [
         "public transit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6068,7 +6083,7 @@
       "context": [
         "public transit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6132,7 +6147,7 @@
       "context": [
         "bicycle traffic",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6143,7 +6158,7 @@
       "words": [
         "bicycle traffic",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6153,7 +6168,7 @@
       "context": [
         "bicycle traffic",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6175,7 +6190,7 @@
       "context": [
         "bicycle traffic",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6239,7 +6254,7 @@
       "context": [
         "speed limit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6250,7 +6265,7 @@
       "words": [
         "speed limit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6260,7 +6275,7 @@
       "context": [
         "speed limit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6282,7 +6297,7 @@
       "context": [
         "speed limit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6346,7 +6361,7 @@
       "context": [
         "CO2 price",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated",
         "effective year",
         "year (unit)",
@@ -6356,7 +6371,7 @@
       "words": [
         "CO2 price",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6366,7 +6381,7 @@
       "context": [
         "CO2 price",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6388,7 +6403,7 @@
       "context": [
         "CO2 price",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6452,7 +6467,7 @@
       "context": [
         "climate allowance",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6463,7 +6478,7 @@
       "words": [
         "climate allowance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6473,7 +6488,7 @@
       "context": [
         "climate allowance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6495,7 +6510,7 @@
       "context": [
         "climate allowance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6559,7 +6574,7 @@
       "context": [
         "climate tariff",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6570,7 +6585,7 @@
       "words": [
         "climate tariff",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6580,7 +6595,7 @@
       "context": [
         "climate tariff",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6602,7 +6617,7 @@
       "context": [
         "climate tariff",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6666,7 +6681,7 @@
       "context": [
         "emissions trading",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated",
         "effective year",
         "year (unit)",
@@ -6676,7 +6691,7 @@
       "words": [
         "emissions trading",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6686,7 +6701,7 @@
       "context": [
         "emissions trading",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6708,7 +6723,7 @@
       "context": [
         "emissions trading",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6772,7 +6787,7 @@
       "context": [
         "electric mobility",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6783,7 +6798,7 @@
       "words": [
         "electric mobility",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6793,7 +6808,7 @@
       "context": [
         "electric mobility",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6815,7 +6830,7 @@
       "context": [
         "electric mobility",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6879,7 +6894,7 @@
       "context": [
         "freight transport",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6890,7 +6905,7 @@
       "words": [
         "freight transport",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -6900,7 +6915,7 @@
       "context": [
         "freight transport",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -6922,7 +6937,7 @@
       "context": [
         "freight transport",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -6986,7 +7001,7 @@
       "context": [
         "circular economy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -6997,7 +7012,7 @@
       "words": [
         "circular economy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7007,7 +7022,7 @@
       "context": [
         "circular economy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7029,7 +7044,7 @@
       "context": [
         "circular economy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7093,7 +7108,7 @@
       "context": [
         "recycling",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7104,7 +7119,7 @@
       "words": [
         "recycling",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7114,7 +7129,7 @@
       "context": [
         "recycling",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7136,7 +7151,7 @@
       "context": [
         "recycling",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7200,7 +7215,7 @@
       "context": [
         "material efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7211,7 +7226,7 @@
       "words": [
         "material efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7221,7 +7236,7 @@
       "context": [
         "material efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7243,7 +7258,7 @@
       "context": [
         "material efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7307,7 +7322,7 @@
       "context": [
         "sufficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7318,7 +7333,7 @@
       "words": [
         "sufficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7328,7 +7343,7 @@
       "context": [
         "sufficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7350,7 +7365,7 @@
       "context": [
         "sufficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7414,7 +7429,7 @@
       "context": [
         "reforestation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7425,7 +7440,7 @@
       "words": [
         "reforestation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7435,7 +7450,7 @@
       "context": [
         "reforestation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7457,7 +7472,7 @@
       "context": [
         "reforestation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7521,7 +7536,7 @@
       "context": [
         "wetland restoration",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7532,7 +7547,7 @@
       "words": [
         "wetland restoration",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7542,7 +7557,7 @@
       "context": [
         "wetland restoration",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7564,7 +7579,7 @@
       "context": [
         "wetland restoration",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7628,7 +7643,7 @@
       "context": [
         "humus formation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7639,7 +7654,7 @@
       "words": [
         "humus formation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7649,7 +7664,7 @@
       "context": [
         "humus formation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7671,7 +7686,7 @@
       "context": [
         "humus formation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7735,7 +7750,7 @@
       "context": [
         "CCS",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7746,7 +7761,7 @@
       "words": [
         "CCS",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7756,7 +7771,7 @@
       "context": [
         "CCS",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7778,7 +7793,7 @@
       "context": [
         "CCS",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7842,7 +7857,7 @@
       "context": [
         "CCU",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7853,7 +7868,7 @@
       "words": [
         "CCU",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7863,7 +7878,7 @@
       "context": [
         "CCU",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7885,7 +7900,7 @@
       "context": [
         "CCU",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -7949,7 +7964,7 @@
       "context": [
         "green hydrogen",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -7960,7 +7975,7 @@
       "words": [
         "green hydrogen",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -7970,7 +7985,7 @@
       "context": [
         "green hydrogen",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -7992,7 +8007,7 @@
       "context": [
         "green hydrogen",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8056,7 +8071,7 @@
       "context": [
         "sustainable agriculture",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8067,7 +8082,7 @@
       "words": [
         "sustainable agriculture",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8077,7 +8092,7 @@
       "context": [
         "sustainable agriculture",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8099,7 +8114,7 @@
       "context": [
         "sustainable agriculture",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8163,7 +8178,7 @@
       "context": [
         "reduced meat consumption",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8174,7 +8189,7 @@
       "words": [
         "reduced meat consumption",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8184,7 +8199,7 @@
       "context": [
         "reduced meat consumption",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8206,7 +8221,7 @@
       "context": [
         "reduced meat consumption",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8270,7 +8285,7 @@
       "context": [
         "food waste",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8281,7 +8296,7 @@
       "words": [
         "food waste",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8291,7 +8306,7 @@
       "context": [
         "food waste",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8313,7 +8328,7 @@
       "context": [
         "food waste",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8377,7 +8392,7 @@
       "context": [
         "air travel",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8388,7 +8403,7 @@
       "words": [
         "air travel",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8398,7 +8413,7 @@
       "context": [
         "air travel",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8420,7 +8435,7 @@
       "context": [
         "air travel",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8484,7 +8499,7 @@
       "context": [
         "CO2 standard",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8495,7 +8510,7 @@
       "words": [
         "CO2 standard",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8505,7 +8520,7 @@
       "context": [
         "CO2 standard",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8527,7 +8542,7 @@
       "context": [
         "CO2 standard",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8591,7 +8606,7 @@
       "context": [
         "climate research",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8602,7 +8617,7 @@
       "words": [
         "climate research",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8612,7 +8627,7 @@
       "context": [
         "climate research",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8634,7 +8649,7 @@
       "context": [
         "climate research",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8698,7 +8713,7 @@
       "context": [
         "innovation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8709,7 +8724,7 @@
       "words": [
         "innovation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8719,7 +8734,7 @@
       "context": [
         "innovation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8741,7 +8756,7 @@
       "context": [
         "innovation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8805,7 +8820,7 @@
       "context": [
         "climate finance",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8816,7 +8831,7 @@
       "words": [
         "climate finance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8826,7 +8841,7 @@
       "context": [
         "climate finance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8848,7 +8863,7 @@
       "context": [
         "climate finance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -8912,7 +8927,7 @@
       "context": [
         "supply chain law",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -8923,7 +8938,7 @@
       "words": [
         "supply chain law",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -8933,7 +8948,7 @@
       "context": [
         "supply chain law",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -8955,7 +8970,7 @@
       "context": [
         "supply chain law",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -9019,7 +9034,7 @@
       "context": [
         "subsidy reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "calculated",
         "effective year",
         "year (unit)",
@@ -9029,7 +9044,7 @@
       "words": [
         "subsidy reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -9039,7 +9054,7 @@
       "context": [
         "subsidy reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -9061,7 +9076,7 @@
       "context": [
         "subsidy reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -9125,7 +9140,7 @@
       "context": [
         "climate education",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -9136,7 +9151,7 @@
       "words": [
         "climate education",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -9146,7 +9161,7 @@
       "context": [
         "climate education",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -9168,7 +9183,7 @@
       "context": [
         "climate education",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -9232,7 +9247,7 @@
       "context": [
         "digitalization",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -9243,7 +9258,7 @@
       "words": [
         "digitalization",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -9253,7 +9268,7 @@
       "context": [
         "digitalization",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -9275,7 +9290,7 @@
       "context": [
         "digitalization",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -9339,7 +9354,7 @@
       "context": [
         "international agreement",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "effective year",
         "year (unit)",
@@ -9350,7 +9365,7 @@
       "words": [
         "international agreement",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated"
       ],
@@ -9360,7 +9375,7 @@
       "context": [
         "international agreement",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "social cost of carbon",
@@ -9382,7 +9397,7 @@
       "context": [
         "international agreement",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "welfare cost of carbon",
@@ -9446,7 +9461,7 @@
       "context": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "base",
         "effective year",
@@ -9458,7 +9473,7 @@
       "words": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "base"
@@ -9469,7 +9484,7 @@
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "base",
@@ -9493,7 +9508,7 @@
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "base",
@@ -9563,7 +9578,7 @@
       "context": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed",
         "high",
         "effective year",
@@ -9575,7 +9590,7 @@
       "words": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "high"
@@ -9586,7 +9601,7 @@
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "high",
@@ -9610,7 +9625,7 @@
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
         "calculated",
         "high",

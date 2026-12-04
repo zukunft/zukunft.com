@@ -408,18 +408,10 @@
       ]
     },
     {
-      "name": "North America",
-      "description": "the continent comprising Canada, the United States, Mexico and adjacent states.",
-      "refs": [
-        {
-          "name": "North_America",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q49",
-          "type": "wikidata"
-        }
-      ]
+      "name": "north"
+    },
+    {
+      "name": "America"
     },
     {
       "name": "Germany",
@@ -851,6 +843,23 @@
       "verb": "of",
       "to": "token volume",
       "description": "the share of tokens spent reading external state, which does not shrink with model capability and forms the floor under per-task compute."
+    },
+    {
+      "name": "North America",
+      "from": "north",
+      "verb": "of",
+      "to": "America",
+      "description": "the continent comprising Canada, the United States, Mexico and adjacent states.",
+      "refs": [
+        {
+          "name": "North_America",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q49",
+          "type": "wikidata"
+        }
+      ]
     }
   ],
   "sources": [

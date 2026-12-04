@@ -149,7 +149,11 @@
       "name": "ending"
     },
     {
-      "name": "step-up"
+      "name": "step"
+    },
+    {
+      "name": "up",
+      "description": "towards a higher place or level"
     },
     {
       "name": "basis"
@@ -279,7 +283,10 @@
       "name": "measures"
     },
     {
-      "name": "anti-corruption"
+      "name": "corruption"
+    },
+    {
+      "name": "anti"
     },
     {
       "name": "table"
@@ -535,6 +542,12 @@
       "verb": "is a",
       "to": "wealth concentration solution",
       "description": "'inheritance tax' is one of the compared wealth concentration solutions."
+    },
+    {
+      "name": "step-up",
+      "from": "step",
+      "verb": "kind of",
+      "to": "up"
     },
     {
       "from": "step-up",
@@ -948,6 +961,12 @@
       "verb": "is a",
       "to": "wealth concentration solution",
       "description": "'campaign finance limits' is one of the compared wealth concentration solutions."
+    },
+    {
+      "name": "anti-corruption",
+      "from": "corruption",
+      "verb": "kind of",
+      "to": "anti"
     },
     {
       "name": "anti-corruption measures",

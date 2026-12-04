@@ -165,8 +165,14 @@ class coding_rule_tests
     const string WORD_COMBINED = 'CHFPerShare';
     const array WORD_COMBINED_PARTS = ['chf', 'per', 'share'];
     const string WORD_UNIT_SYMBOL = 'kWh';
-    const string WORD_PREFIX = 'non-';
-    const string WORD_WITH_PREFIX = 'non-compete';
+    const string WORD_WITH_PREFIX = 'pre-carriage';
+    // a slash, a middle dot and a dot operator join the symbols of a unit, also between upper case parts
+    const array WORD_UNIT_JOINED = ['CHF/MWh', 'kWp·a', 'kW⋅h'];
+    const string WORD_ACRONYM_SLASH = 'P/E';
+    const string WORD_ABBREVIATION = 'St. Gallen';
+    const string WORD_PROPER = 'Burkina Faso';
+    const string WORD_PROPER_COMBINED = 'South Africa';
+    const array WORD_PROPER_COMBINED_PARTS = ['south', 'africa'];
 
     // the text of a stub that a child class must overwrite e.g. 'name not overwritten by ' . $this::class
     const string STUB_MARK = 'not overwritten by';
@@ -1354,8 +1360,9 @@ class coding_rule_tests
 
     /**
      * verify that no word of the main data has a space, because a composition belongs in a triple of the single
-     * words, and that the check of json_validation lists a word with a space, but not a percent typed word, which
-     * stays a word, because a percent typed triple is a ratio unit that is never shown times 100 (phrase::is_ratio_unit)
+     * words, and that the check of json_validation lists a word with a space or an abbreviation, but neither a proper
+     * noun nor a percent typed word, which stays a word, because a percent typed triple is a ratio unit that is never
+     * shown times 100 (phrase::is_ratio_unit)
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1384,12 +1391,20 @@ class coding_rule_tests
         $wrd[json_fields::TYPE_NAME] = phrase_types::PERCENT;
         $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
         $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a name with an abbreviation is listed, because the abbreviation is a word of its own';
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_ABBREVIATION]]]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_ABBREVIATION . '"']);
+        // negative: a proper noun keeps its space
+        $test_name = '... but not a proper noun';
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER]]]);
+        $t->assert($test_name, array_keys($hits), []);
     }
 
     /**
-     * verify that the checks of json_validation list a word that joins other words by a hyphen, by a number followed by
-     * letters or by the case of its parts, but neither a proper noun, a number nor a name or prefix of the exceptions
-     * file, and that the main data has no such word
+     * verify that the checks of json_validation list a word that joins other words by a hyphen, a slash or a dot, by a
+     * number followed by letters, by the case of its parts or as a proper noun of known words, but neither a proper
+     * noun with a hyphen, a number nor a name of the exceptions file, and that the main data has no such word
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1441,14 +1456,21 @@ class coding_rule_tests
         $hits = $chk->word_join_hits($digit_json, [self::WORD_DIGIT_LETTER]);
         $t->assert($test_name, array_keys($hits), []);
 
-        $test_name = 'a word after a prefix of the exceptions file is not listed';
+        $test_name = 'a word after a prefix is listed, because the prefix is a word of its own';
         $prefix_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_WITH_PREFIX]]];
-        $hits = $chk->word_join_hits($prefix_json, [self::WORD_PREFIX]);
-        $t->assert($test_name, array_keys($hits), []);
-        // negative: a name of the exceptions file without the hyphen is no prefix
-        $test_name = '... but a name without hyphen is no prefix';
-        $hits = $chk->word_join_hits($prefix_json, [rtrim(self::WORD_PREFIX, '-')]);
+        $hits = $chk->word_join_hits($prefix_json, $exceptions);
         $t->assert($test_name, array_keys($hits), ['"' . self::WORD_WITH_PREFIX . '"']);
+
+        $test_name = 'a unit joined by a slash or a dot is listed, because it is the symbol of a triple';
+        $unit_words = array_map(fn(string $name) => [json_fields::NAME => $name], self::WORD_UNIT_JOINED);
+        $hits = $chk->word_join_hits([json_fields::WORDS => $unit_words], $exceptions);
+        $expected = array_map(fn(string $name) => '"' . $name . '"', self::WORD_UNIT_JOINED);
+        $t->assert($test_name, array_keys($hits), $expected);
+        // negative: an acronym written with a slash is a name of the exceptions file
+        $test_name = '... but not an acronym of the exceptions file';
+        $acronym_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_ACRONYM_SLASH]]];
+        $hits = $chk->word_join_hits($acronym_json, $exceptions);
+        $t->assert($test_name, array_keys($hits), []);
 
         $test_name = 'a word combined of known words by their case is listed';
         $combined_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_COMBINED]]];
@@ -1463,8 +1485,18 @@ class coding_rule_tests
         $hits = $chk->word_combined_hits($combined_json, self::WORD_COMBINED_PARTS, [self::WORD_COMBINED]);
         $t->assert($test_name, array_keys($hits), []);
 
+        $test_name = 'a proper noun of known words is listed';
+        $proper_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_COMBINED]]];
+        $hits = $chk->word_combined_hits($proper_json, self::WORD_PROPER_COMBINED_PARTS, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_PROPER_COMBINED . '"']);
+        // negative: a proper noun with a part that is no known word is a name of its own
+        $test_name = '... but not if one part is no known word';
+        $some_parts = array_slice(self::WORD_PROPER_COMBINED_PARTS, 1);
+        $hits = $chk->word_combined_hits($proper_json, $some_parts, []);
+        $t->assert($test_name, array_keys($hits), []);
+
         $test_name = 'the exceptions file names e.g. the unit symbols';
-        $t->assert_contains($test_name, $chk->word_exceptions(), [self::WORD_UNIT_SYMBOL, self::WORD_PREFIX]);
+        $t->assert_contains($test_name, $exceptions, [self::WORD_UNIT_SYMBOL, self::WORD_ACRONYM_SLASH]);
     }
 
     /**

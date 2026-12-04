@@ -189,7 +189,11 @@
       "name": "guarantee"
     },
     {
-      "name": "in-house"
+      "name": "house",
+      "description": "a building where people live or work"
+    },
+    {
+      "name": "in"
     },
     {
       "name": "interoperability"
@@ -211,9 +215,6 @@
     },
     {
       "name": "open"
-    },
-    {
-      "name": "open-source"
     },
     {
       "name": "order"
@@ -434,6 +435,12 @@
       "verb": "is a",
       "to": "proprietary software solution",
       "description": "'data portability' is one of the compared proprietary software solutions."
+    },
+    {
+      "name": "open-source",
+      "from": "source",
+      "verb": "kind of",
+      "to": "open"
     },
     {
       "name": "open-source preference",
@@ -708,6 +715,12 @@
       "verb": "is a",
       "to": "proprietary software solution",
       "description": "'staff training' is one of the compared proprietary software solutions."
+    },
+    {
+      "name": "in-house",
+      "from": "house",
+      "verb": "kind of",
+      "to": "in"
     },
     {
       "name": "in-house development",

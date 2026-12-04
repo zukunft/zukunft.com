@@ -310,8 +310,10 @@
       "description": "negative attitudes toward transgender persons."
     },
     {
-      "name": "self-esteem",
-      "description": "a person's overall evaluation of their own worth."
+      "name": "self"
+    },
+    {
+      "name": "esteem"
     },
     {
       "name": "mediation",
@@ -541,6 +543,13 @@
       "verb": "of",
       "to": "sex",
       "description": "guilt feelings connected to one's own sexual behaviour."
+    },
+    {
+      "name": "self-esteem",
+      "from": "esteem",
+      "verb": "kind of",
+      "to": "self",
+      "description": "a person's overall evaluation of their own worth."
     },
     {
       "name": "self-esteem threat",

@@ -78,7 +78,10 @@
       "name": "parent"
     },
     {
-      "name": "non-controlling"
+      "name": "non"
+    },
+    {
+      "name": "controlling"
     },
     {
       "name": "interests"
@@ -192,6 +195,12 @@
       "from": "equity",
       "verb": "of",
       "to": "shareholders of the parent"
+    },
+    {
+      "name": "non-controlling",
+      "from": "controlling",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-controlling interests",

@@ -244,18 +244,10 @@
       ]
     },
     {
-      "name": "open-source",
-      "description": "software released under a license in which the copyright holder grants users the rights to use, study, change, and distribute the software and its source code.",
-      "refs": [
-        {
-          "name": "Open-source_software",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q1130645",
-          "type": "wikidata"
-        }
-      ]
+      "name": "source"
+    },
+    {
+      "name": "open"
     },
     {
       "name": "forkable",
@@ -991,6 +983,23 @@
     }
   ],
   "triples": [
+    {
+      "name": "open-source",
+      "description": "software released under a license in which the copyright holder grants users the rights to use, study, change, and distribute the software and its source code.",
+      "from": "source",
+      "verb": "kind of",
+      "to": "open",
+      "refs": [
+        {
+          "name": "Open-source_software",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1130645",
+          "type": "wikidata"
+        }
+      ]
+    },
     {
       "name": "software sovereignty",
       "from": "sovereignty",

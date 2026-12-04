@@ -498,18 +498,7 @@
       ]
     },
     {
-      "name": "in-group",
-      "description": "a social group to which a person psychologically identifies as being a member",
-      "refs": [
-        {
-          "name": "In-group_favoritism",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q6008637",
-          "type": "wikidata"
-        }
-      ]
+      "name": "in"
     },
     {
       "name": "prejudice",
@@ -2580,6 +2569,23 @@
       "from": "social identity",
       "verb": "is part of",
       "to": "social psychology"
+    },
+    {
+      "name": "in-group",
+      "description": "a social group to which a person psychologically identifies as being a member",
+      "from": "group",
+      "verb": "kind of",
+      "to": "in",
+      "refs": [
+        {
+          "name": "In-group_favoritism",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q6008637",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "from": "in-group",

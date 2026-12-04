@@ -101,6 +101,34 @@ class import_tests
 
     // the group id of a value as the calculator editor sends it and as the database uses it, e.g. of word 289
     // and the triples 1997 and 1999; a prime id is at most group_id::JS_INT_MAX, so javascript reads it exactly
+    // the loss and gain calculators of the start page, whose table and headline show only the stored results of their calc validation
+    const array LOSS_GAIN_CALCULATOR_FILES = [
+        cfg_files::BIASED_INFORMATION_LOSS_FILE,
+        cfg_files::BIASED_INFORMATION_GAIN_FILE,
+        cfg_files::BLACK_BOX_AI_LOSS_FILE,
+        cfg_files::BLACK_BOX_AI_GAIN_FILE,
+        cfg_files::CITIZEN_PARTICIPATION_LOSS_FILE,
+        cfg_files::CITIZEN_PARTICIPATION_GAIN_FILE,
+        cfg_files::DISINFORMATION_LOSS_FILE,
+        cfg_files::DISINFORMATION_GAIN_FILE,
+        cfg_files::EDUCATION_LOSS_FILE,
+        cfg_files::EDUCATION_GAIN_FILE,
+        cfg_files::GDP_MISMEASUREMENT_LOSS_FILE,
+        cfg_files::GDP_MISMEASUREMENT_GAIN_FILE,
+        cfg_files::GLOBAL_WARMING_GAIN_FILE,
+        cfg_files::HEALTH_LOSS_FILE,
+        cfg_files::HEALTH_GAIN_FILE,
+        cfg_files::MARKET_POWER_LOSS_FILE,
+        cfg_files::MARKET_POWER_GAIN_FILE,
+        cfg_files::POPULISM_LOSS_FILE,
+        cfg_files::POPULISM_GAIN_FILE,
+        cfg_files::POVERTY_LOSS_FILE,
+        cfg_files::POVERTY_GAIN_FILE,
+        cfg_files::PROPRIETARY_SOFTWARE_LOSS_FILE,
+        cfg_files::PROPRIETARY_SOFTWARE_GAIN_FILE,
+        cfg_files::WEALTH_CONCENTRATION_LOSS_FILE,
+        cfg_files::WEALTH_CONCENTRATION_GAIN_FILE,
+    ];
     const string TV_GROUP_ID_TEXT = '1243523942351';
     const int TV_GROUP_ID = 1243523942351;
     // a text id like the one of a value with more than four phrases, which must not become a number
@@ -121,6 +149,25 @@ class import_tests
     const string CSV_STOCK_PRICE = 'stock price';
     // the phrases of a value of another use case that the export of the format phrase can have, e.g. of the ABB page
     const array CSV_OTHER_VALUE = ['field step', 'price'];
+    // the triples of the divide units of test_files::IMPORT_XBRL_UNIT_XML: the per triple of the measures and the
+    // times triple of a product of measures e.g. CHF per share and year
+    const array XBRL_UNIT_TRIPLES = [
+        [
+            json_fields::EX_FROM => word_names::USD,
+            json_fields::EX_VERB => verbs::PER_NAME,
+            json_fields::EX_TO => word_names::SHARE,
+        ],
+        [
+            json_fields::EX_FROM => word_names::SHARE,
+            json_fields::EX_VERB => verbs::TIMES_NAME,
+            json_fields::EX_TO => word_names::UTR_YEAR,
+        ],
+        [
+            json_fields::EX_FROM => words::CHF,
+            json_fields::EX_VERB => verbs::PER_NAME,
+            json_fields::EX_TO => word_names::SHARE . ' ' . verbs::TIMES_NAME . ' ' . word_names::UTR_YEAR,
+        ],
+    ];
 
     function run(test_cleanup $t): void
     {
@@ -400,6 +447,7 @@ class import_tests
         $by_code_id = [
             ...triples::CALCULATOR_FIELD_KINDS,
             ...triples::CALCULATOR_DETAIL_FLAGS,
+            ...triples::CALCULATOR_UNIT_FLAGS,
             ...triples::CALCULATOR_BLOCKS,
             ...triples::CALCULATOR_BUTTONS,
             ...triples::CALCULATOR_PROPOSED,
@@ -885,6 +933,47 @@ class import_tests
         }
         $imp->get_data_object($json_array, $msg);
         $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+
+        // the cost of climate change calculator shows the headline results and per row of its period
+        // table the numbers at the start, the middle and the end of the period and their sum, which
+        // the page finds only as the stored results of the calc validation
+        $test_name = 'the import of the cost of climate change use case reports no problem';
+        $msg = new user_message($t->usr1);
+        $json_str = file_get_contents(cfg_files::CLIMATE_CHANGE_COSTS_FILE);
+        $json_array = json_decode($json_str, true);
+        $dto = $imp->get_data_object($json_array, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        $test_name = '... and its calc validation reproduces every result of the page';
+        $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+        // negative: another warming in 2100 breaks the warming, the damage share and the cost of the period
+        $test_name = '... and a changed warming in 2100 is reported';
+        $msg = new user_message($t->usr1);
+        foreach ($json_array[json_fields::VALUES] as $i => $val) {
+            if ($val[json_fields::WORDS] == [word_names::CELSIUS, triple_names::GLOBAL_CLIMATE_CHANGE_COST, triple_names::TARGET_YEAR_WARMING]) {
+                $json_array[json_fields::VALUES][$i][json_fields::NUMBER] = '4';
+            }
+        }
+        $imp->get_data_object($json_array, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+
+        // each loss and gain calculator shows its results only if its calc validation stores them
+        foreach (self::LOSS_GAIN_CALCULATOR_FILES as $file) {
+            $test_name = 'the import of ' . basename($file) . ' reports no problem';
+            $msg = new user_message($t->usr1);
+            $json_array = json_decode(file_get_contents($file), true);
+            $dto = $imp->get_data_object($json_array, $msg);
+            $t->assert($test_name, $msg->all_message_text(), '');
+            $test_name = '... and its calc validation reproduces every result of the page';
+            $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+            // negative: a stored result that the formulas do not reproduce is reported
+            $test_name = '... and a changed result is reported';
+            $msg = new user_message($t->usr1);
+            $last = array_key_last($json_array[json_fields::CALC_VALIDATION]);
+            $wrong = (float)$json_array[json_fields::CALC_VALIDATION][$last][json_fields::NUMBER] + 1;
+            $json_array[json_fields::CALC_VALIDATION][$last][json_fields::NUMBER] = (string)$wrong;
+            $imp->get_data_object($json_array, $msg);
+            $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+        }
 
         // the calc validation of the portfolio split use case must reproduce the holding values, the
         // target, the count and the deviation of every row of the split walk, the remainder of the
@@ -1463,6 +1552,21 @@ class import_tests
             $caught = true;
         }
         $t->assert($test_name, $caught, true);
+
+        // a divide unit of an XBRL instance is the per triple of its measures, never a joined word like USDPerShare
+        $test_name = 'XBRL divide units are converted to the per triple of their measures';
+        $unit_msg = new user_message($t->usr1);
+        $unit_xml = file_get_contents(test_files::IMPORT_XBRL_UNIT_XML);
+        $unit_txt = $conv_xbrl->convert_facts($unit_xml, test_base::TEST_TIMESTAMP, $unit_msg);
+        $unit_json = json_decode($unit_txt, true);
+        $t->assert($test_name, $unit_json[json_fields::TRIPLES], self::XBRL_UNIT_TRIPLES);
+        $test_name = '... and the value of the fact in USD per share names the triple';
+        $val_names = $unit_json[json_fields::VALUES][0][json_fields::WORDS];
+        $t->assert_contains($test_name, $val_names, triple_names::USD_PER_SHARE);
+        // negative: a plain unit stays the word of its unit id
+        $test_name = '... but the plain unit "' . word_names::PURE . '" stays a word';
+        $wrd_names = array_column($unit_json[json_fields::WORDS], json_fields::NAME);
+        $t->assert_contains($test_name, $wrd_names, word_names::PURE);
 
         $t->subheader($ts . 'time estimate');
 

@@ -106,8 +106,7 @@
       "description": "the polling company of the poll cited by cash.ch"
     },
     {
-      "name": "BAK Economics",
-      "description": "the Basel economic research institute that wrote the study commissioned by the FDP"
+      "name": "BAK"
     },
     {
       "name": "CHF"
@@ -296,7 +295,12 @@
       "name": "incidence"
     },
     {
-      "name": "pass-through"
+      "name": "pass",
+      "description": "to hand something on to the next one"
+    },
+    {
+      "name": "through",
+      "description": "from one side to the other side of something"
     },
     {
       "name": "indirect"
@@ -365,7 +369,10 @@
       "name": "generation"
     },
     {
-      "name": "break-even"
+      "name": "break"
+    },
+    {
+      "name": "even"
     },
     {
       "name": "poll"
@@ -926,6 +933,12 @@
       "verb": "kind of",
       "to": "no scenario",
       "description": "the bottom line of the household on the no path"
+    },
+    {
+      "name": "break-even",
+      "from": "break",
+      "verb": "and",
+      "to": "even"
     },
     {
       "name": "break-even spending",
@@ -1637,6 +1650,12 @@
       "from": "AHV financing vote input unfunded weight",
       "verb": "is follower of",
       "to": "AHV financing vote input federal share"
+    },
+    {
+      "name": "pass-through",
+      "from": "pass",
+      "verb": "kind of",
+      "to": "through"
     },
     {
       "name": "AHV financing vote input pass-through",
@@ -3541,6 +3560,12 @@
       "to": "year (duration unit)"
     },
     {
+      "name": "a (year)",
+      "from": "a",
+      "verb": "is symbol for",
+      "to": "year"
+    },
+    {
       "name": "Swiss franc",
       "from": "franc",
       "verb": "kind of",
@@ -4754,7 +4779,7 @@
       "words": [
         "Switzerland",
         "VAT increase",
-        "BAK Economics",
+        "BAK",
         "Swiss output",
         "billion",
         "CHF"
@@ -4767,7 +4792,7 @@
       "words": [
         "Switzerland",
         "VAT increase",
-        "BAK Economics",
+        "BAK",
         "private household",
         "cost",
         "CHF per year"

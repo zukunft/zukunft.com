@@ -203,18 +203,11 @@
       ]
     },
     {
-      "name": "half-life",
-      "description": "the time required for half of a quantity to react or decay",
-      "refs": [
-        {
-          "name": "Half-life",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q47270",
-          "type": "wikidata"
-        }
-      ]
+      "name": "half",
+      "description": "one of two equal parts of a whole"
+    },
+    {
+      "name": "life"
     },
     {
       "name": "catalyst",
@@ -1908,6 +1901,23 @@
       "from": "equilibrium constant",
       "verb": "is part of",
       "to": "physical chemistry"
+    },
+    {
+      "name": "half-life",
+      "description": "the time required for half of a quantity to react or decay",
+      "from": "life",
+      "verb": "kind of",
+      "to": "half",
+      "refs": [
+        {
+          "name": "Half-life",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q47270",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "from": "half-life",

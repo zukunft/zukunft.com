@@ -1,0 +1,962 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "Delphi method gain for biased information 2026",
+      "description": "the page phrase of the gain calculator of the Delphi method for biased information, which finds the lists and the texts of the page through Delphi method gain for biased information"
+    }
+  ],
+  "description": "The gain calculator of the biased information row of the start page: the potential gain of the Delphi method is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method (the part of the loss that comes from decisions an expert consultation can inform) times the effect of a Delphi consultation where it is used times the usage of the method. With the default drivers the loss reduction is the 15 % of the start page table and the gain the 0.07 trillion EUR per year of the table; every driver is an assumed value.",
+  "words": [
+    {
+      "name": "biased"
+    },
+    {
+      "name": "information"
+    },
+    {
+      "name": "Delphi"
+    },
+    {
+      "name": "method"
+    },
+    {
+      "name": "solution"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "reach"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "usage"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "biased information",
+      "description": "incomplete or one sided information used as the basis for political and social decisions (concept paper section 4)",
+      "from": "information",
+      "verb": "can be",
+      "to": "biased"
+    },
+    {
+      "name": "Delphi method",
+      "description": "structured, iterative and anonymised consultation of experts, in a real time variant used to let transparent consensus building set the direction instead of the emotional impulse (concept paper section 4)",
+      "from": "method",
+      "verb": "of",
+      "to": "Delphi",
+      "refs": [
+        {
+          "name": "Delphi_method",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "biased information solution",
+      "from": "solution",
+      "verb": "of",
+      "to": "biased information",
+      "description": "a measure that reduces the loss of decisions based on biased information, ranked here by its share of the avoided loss"
+    },
+    {
+      "name": "Delphi method (biased information solution)",
+      "from": "Delphi method",
+      "verb": "is a",
+      "to": "biased information solution"
+    },
+    {
+      "name": "Delphi method gain for biased information",
+      "description": "the potential gain of the Delphi method as the solution of the biased information row of the start page; the base phrase of the gain calculator with its lists and texts",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "Delphi method (biased information solution)"
+    },
+    {
+      "name": "Delphi method gain for biased information 2026",
+      "description": "the page phrase of the gain calculator of the Delphi method for biased information, which finds the lists and the texts of the page through Delphi method gain for biased information",
+      "from": "Delphi method gain for biased information",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "biased information gain calculator",
+      "description": "the gain calculator makes the biased information row of the start page more precise by the drivers of the loss reduction of the Delphi method",
+      "from": "Delphi method gain for biased information 2026",
+      "verb": "refines",
+      "to": "biased information"
+    },
+    {
+      "name": "biased information gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the biased information row of the start page and not its potential loss",
+      "from": "Delphi method gain for biased information 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "Delphi method reach",
+      "description": "the share of the loss of biased information that comes from decisions on questions that a panel of experts can judge and that are big enough for a consultation over several rounds, so that the Delphi method can reach it at all",
+      "from": "reach",
+      "verb": "of",
+      "to": "Delphi method"
+    },
+    {
+      "name": "Delphi method effect",
+      "description": "the share of the reached loss that a Delphi consultation avoids where it is used, because the anonymous rounds with feedback replace the one sided view of a single expert or of an open meeting",
+      "from": "effect",
+      "verb": "of",
+      "to": "Delphi method"
+    },
+    {
+      "name": "Delphi method usage",
+      "description": "the share of the reachable decisions that are really prepared by a Delphi consultation",
+      "from": "usage",
+      "verb": "of",
+      "to": "Delphi method"
+    },
+    {
+      "name": "Delphi method loss reduction",
+      "description": "the share of the potential loss of biased information that the Delphi method avoids: the reach times the effect times the usage",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "Delphi method"
+    },
+    {
+      "name": "field Delphi method reach",
+      "from": "Delphi method reach",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field Delphi method effect",
+      "from": "Delphi method effect",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field Delphi method usage",
+      "from": "Delphi method usage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "Delphi method gain for biased information label",
+      "description": "Gain of the Delphi method for biased information",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information hint",
+      "description": "How much of the yearly loss of decisions taken on biased information does the Delphi method avoid, the structured consultation of anonymous experts over several rounds with feedback? The gain is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method times the effect of a Delphi consultation where it is used times the usage of the method. The default drivers give the loss reduction of 15 % and the gain of 0.07 trillion EUR per year of the start page table. Set the three drivers with the sliders.",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information inputs",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "Delphi method gain for biased information inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "Delphi method gain for biased information inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information input reach",
+      "from": "Delphi method gain for biased information inputs",
+      "verb": "has a",
+      "to": "Delphi method reach"
+    },
+    {
+      "name": "Delphi method gain for biased information input reach label",
+      "description": "Reach: part of the loss that experts can judge",
+      "from": "Delphi method gain for biased information input reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information input reach hint",
+      "description": "Share of the loss of biased information that comes from decisions on questions that a panel of experts can judge and that are big enough for a consultation over several rounds, e.g. budgets, forecasts and policy options; an assumed 60 %, because no measured share is known",
+      "from": "Delphi method gain for biased information input reach",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information input reach slider",
+      "from": "Delphi method gain for biased information input reach",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "Delphi method gain for biased information input effect",
+      "from": "Delphi method gain for biased information inputs",
+      "verb": "has a",
+      "to": "Delphi method effect"
+    },
+    {
+      "name": "Delphi method gain for biased information input effect label",
+      "description": "Effect of a Delphi consultation",
+      "from": "Delphi method gain for biased information input effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information input effect hint",
+      "description": "Share of the reached loss that a Delphi consultation avoids where it is used; an assumed 50 %. The reviews give no effect size in percent but a tally: Delphi groups were more accurate than traditional groups in five studies to one with two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}",
+      "from": "Delphi method gain for biased information input effect",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information input effect slider",
+      "from": "Delphi method gain for biased information input effect",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "Delphi method gain for biased information input effect order",
+      "from": "Delphi method gain for biased information input effect",
+      "verb": "is follower of",
+      "to": "Delphi method gain for biased information input reach"
+    },
+    {
+      "name": "Delphi method gain for biased information input usage",
+      "from": "Delphi method gain for biased information inputs",
+      "verb": "has a",
+      "to": "Delphi method usage"
+    },
+    {
+      "name": "Delphi method gain for biased information input usage label",
+      "description": "Usage of the method",
+      "from": "Delphi method gain for biased information input usage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information input usage hint",
+      "description": "Share of the reachable decisions that are really prepared by a Delphi consultation; an assumed 50 %, because the method is known for decades but a consultation over several rounds takes time, and no measured usage is known",
+      "from": "Delphi method gain for biased information input usage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information input usage slider",
+      "from": "Delphi method gain for biased information input usage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "Delphi method gain for biased information input usage order",
+      "from": "Delphi method gain for biased information input usage",
+      "verb": "is follower of",
+      "to": "Delphi method gain for biased information input effect"
+    },
+    {
+      "name": "Delphi method gain for biased information assumptions",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "Delphi method gain for biased information assumption potential loss",
+      "from": "Delphi method gain for biased information assumptions",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "Delphi method gain for biased information assumption potential loss label",
+      "description": "Potential loss of biased information",
+      "from": "Delphi method gain for biased information assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information assumption potential loss hint",
+      "description": "Trillion EUR per year, the loss of the biased information row of the start page table: an assumed 0.41 % of the world GDP of 110 trillion EUR, built on the assumption that 30 % of the decisions are taken on incomplete or one sided information; the loss calculator of biased information explains it",
+      "from": "Delphi method gain for biased information assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information headline",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "Delphi method gain for biased information headline label",
+      "description": "Gain of the Delphi method per year",
+      "from": "Delphi method gain for biased information headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information headline hint",
+      "description": "The Delphi method avoids {result:Delphi method loss reduction:1} % of the potential loss of biased information of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With the default drivers (reach 60 %, effect 50 %, usage 50 %) this is the loss reduction of 15 % and the 0.07 trillion EUR per year of the start page table.",
+      "from": "Delphi method gain for biased information headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information headline gain",
+      "from": "Delphi method gain for biased information headline",
+      "verb": "with",
+      "to": "potential gain"
+    },
+    {
+      "name": "Delphi method gain for biased information headline gain label",
+      "description": "Potential gain in trillion EUR per year",
+      "from": "Delphi method gain for biased information headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information headline loss reduction",
+      "from": "Delphi method gain for biased information headline",
+      "verb": "with",
+      "to": "Delphi method loss reduction"
+    },
+    {
+      "name": "Delphi method gain for biased information headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "Delphi method gain for biased information headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information headline loss reduction order",
+      "from": "Delphi method gain for biased information headline loss reduction",
+      "verb": "is follower of",
+      "to": "Delphi method gain for biased information headline gain"
+    },
+    {
+      "name": "Delphi method gain for biased information columns",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "Delphi method gain for biased information columns label",
+      "description": "From the drivers to the gain",
+      "from": "Delphi method gain for biased information columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information column annual",
+      "from": "Delphi method gain for biased information columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "Delphi method gain for biased information column annual label",
+      "description": "Per year",
+      "from": "Delphi method gain for biased information column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information row groups",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "Delphi method gain for biased information rows gain",
+      "from": "Delphi method gain for biased information row groups",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "Delphi method gain for biased information rows gain label",
+      "description": "Gain of the Delphi method",
+      "from": "Delphi method gain for biased information rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information row loss reduction",
+      "from": "Delphi method gain for biased information rows gain",
+      "verb": "has a",
+      "to": "Delphi method loss reduction"
+    },
+    {
+      "name": "Delphi method gain for biased information row loss reduction label",
+      "description": "Loss reduction",
+      "from": "Delphi method gain for biased information row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information row loss reduction hint",
+      "description": "reach times effect times usage; 15 % in the start page table",
+      "from": "Delphi method gain for biased information row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential loss",
+      "from": "Delphi method gain for biased information rows gain",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential loss label",
+      "description": "Potential loss of biased information",
+      "from": "Delphi method gain for biased information row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential loss hint",
+      "description": "trillion EUR per year as in the start page table",
+      "from": "Delphi method gain for biased information row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential loss order",
+      "from": "Delphi method gain for biased information row potential loss",
+      "verb": "is follower of",
+      "to": "Delphi method gain for biased information row loss reduction"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential gain",
+      "from": "Delphi method gain for biased information rows gain",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential gain label",
+      "description": "Potential gain",
+      "from": "Delphi method gain for biased information row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential gain hint",
+      "description": "trillion EUR per year, the loss times the loss reduction; 0.07 in the start page table",
+      "from": "Delphi method gain for biased information row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential gain highlight",
+      "from": "Delphi method gain for biased information row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "Delphi method gain for biased information row potential gain order",
+      "from": "Delphi method gain for biased information row potential gain",
+      "verb": "is follower of",
+      "to": "Delphi method gain for biased information row potential loss"
+    },
+    {
+      "name": "Delphi method gain for biased information notes",
+      "from": "Delphi method gain for biased information",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "Delphi method gain for biased information notes label",
+      "description": "Notes",
+      "from": "Delphi method gain for biased information notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information note literature",
+      "description": "The start page table assumes that the Delphi method reduces the decisions taken on biased information by 15 %. The method lets a panel of anonymous experts answer in several rounds and shows them the answers and reasons of the others between the rounds {source:Linstone & Turoff (1975) Delphi method}. The reviews find that Delphi groups are more accurate than traditional groups in five studies to one with two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. So the direction of the effect is supported, but its size is not: the studies mostly compare estimates of almanac questions and short term forecasts, not the loss of public decisions, and no study measures how many decisions use the method. Therefore reach, effect and usage are assumed values that only reproduce the 15 % of the table.",
+      "from": "Delphi method gain for biased information notes",
+      "verb": "has a",
+      "to": "Delphi method loss reduction"
+    },
+    {
+      "name": "Delphi method gain for biased information note literature label",
+      "description": "What the literature supports",
+      "from": "Delphi method gain for biased information note literature",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information note model limits",
+      "description": "one chain of three shares that are taken as independent; the gain is the yearly gain once the method is used and does not count the years until it is; the higher accuracy of the panel estimates is taken as the share of the loss that is avoided; no cost of the consultations, no delay of urgent decisions and no bias of a panel whose experts share the same view; the potential loss of biased information is taken from the start page table as given",
+      "from": "Delphi method gain for biased information notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "Delphi method gain for biased information note model limits label",
+      "description": "Model limits",
+      "from": "Delphi method gain for biased information note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "Delphi method gain for biased information note model limits order",
+      "from": "Delphi method gain for biased information note model limits",
+      "verb": "is follower of",
+      "to": "Delphi method gain for biased information note literature"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Delphi method loss reduction formula",
+      "description": "the share of the potential loss of biased information that the Delphi method avoids: the part of the loss from decisions that experts can judge times the share of it that a Delphi consultation avoids times the share of these decisions that use the method",
+      "expression": "\"Delphi method loss reduction\",\"percent\" = \"Delphi method reach\" * \"Delphi method effect\" * \"Delphi method usage\"",
+      "latex": "\\text{Delphi method loss reduction} = \\text{Delphi method reach} \\cdot \\text{Delphi method effect} \\cdot \\text{Delphi method usage}",
+      "assigned": [
+        "Delphi method effect",
+        "Delphi method reach",
+        "Delphi method usage"
+      ]
+    },
+    {
+      "name": "Delphi method gain formula",
+      "description": "the potential gain of the Delphi method in trillion EUR per year: the potential loss of biased information times the share of it that the Delphi method avoids, so that the gain is never bigger than the loss",
+      "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"Delphi method loss reduction\"",
+      "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{Delphi method loss reduction}",
+      "assigned_word": "Delphi method loss reduction"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Linstone & Turoff (1975) Delphi method",
+      "description": "Linstone, H. A. & Turoff, M. (Eds.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley.",
+      "url": "https://web.njit.edu/~turoff/pubs/delphibook/index.html",
+      "type": "api"
+    },
+    {
+      "name": "Rowe & Wright 1999",
+      "description": "Rowe, G., Wright, G. (1999) The Delphi technique as a forecasting tool: issues and analysis. International Journal of Forecasting 15(4), 353-375",
+      "doi": "10.1016/S0169-2070(99)00018-7"
+    },
+    {
+      "name": "Rowe & Wright 2001",
+      "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Summarizes the review of Rowe & Wright 1999: Delphi groups outperformed traditional groups by five studies to one with two ties, and the averaged first round or statistical groups by 12 studies to two with two ties.",
+      "doi": "10.1007/978-0-306-47630-3_7"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "Delphi method reach"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "Delphi method reach"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "Delphi method reach"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "Delphi method effect"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "Delphi method effect"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "Delphi method effect"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "Delphi method usage"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "Delphi method usage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "Delphi method usage"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "Delphi method reach",
+        "Delphi method gain for biased information 2026"
+      ],
+      "description": "the assumed share of the loss of biased information that comes from decisions on questions that a panel of experts can judge; no measured share is known",
+      "number": 0.6
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "Delphi method effect",
+        "Delphi method gain for biased information 2026"
+      ],
+      "source": "Rowe & Wright 1999",
+      "description": "the assumed share of the reached loss that a Delphi consultation avoids; the review supports that Delphi groups are more accurate than traditional and statistical groups, but gives no effect size in percent",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "Delphi method usage",
+        "Delphi method gain for biased information 2026"
+      ],
+      "description": "the assumed share of the reachable decisions that are prepared by a Delphi consultation; no measured usage is known",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "potential loss",
+        "Delphi method gain for biased information 2026"
+      ],
+      "description": "the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 0.4089 percent (problem_biased_information.json)",
+      "number": 0.45
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "Delphi method gain for biased information 2026",
+        "Delphi method effect",
+        "Delphi method reach",
+        "Delphi method usage",
+        "assumed",
+        "percent"
+      ],
+      "formula": "Delphi method loss reduction formula",
+      "words": [
+        "Delphi method gain for biased information 2026",
+        "Delphi method loss reduction",
+        "percent"
+      ],
+      "number": "0.15",
+      "note": "0.6 * 0.5 * 0.5"
+    },
+    {
+      "context": [
+        "Delphi method gain for biased information 2026",
+        "Delphi method loss reduction",
+        "EUR",
+        "assumed",
+        "percent",
+        "potential loss",
+        "trillion"
+      ],
+      "formula": "Delphi method gain formula",
+      "words": [
+        "Delphi method gain for biased information 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.0675",
+      "note": "0.45 * 0.15"
+    }
+  ]
+}

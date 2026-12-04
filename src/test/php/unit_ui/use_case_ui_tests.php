@@ -47,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\ref\source as source_ui;
@@ -124,12 +125,18 @@ class use_case_ui_tests
     const string IMPORT_CALLS = 'calls';
     const string IMPORT_PHRASE = 'phrase';
     const string IMPORT_NOTICE = 'notice';
+    const string IMPORT_DOCS = 'docs';
     const string CALL_METHOD = 'method';
     const string CALL_ROUTE = 'route';
     const string CALL_BODY = 'body';
     // the element with the text of the chosen file and the name of the file that is no json (calculator_editor_scenarios.js)
     const string IMPORT_FILE_TEXT_ID = 'importFileText';
     const string NO_JSON_NAME = 'no_json.json';
+    // the file with a word that is the name of a triple and a triple that exists twice (INVALID_TEXT of calculator_editor_scenarios.js)
+    const string INVALID_NAME = 'invalid_names.json';
+    const string INVALID_WORD = 'solar power';
+    const string INVALID_FROM = 'solar';
+    const string INVALID_KEY = 'grid | has a | power';
     // the parts of an export that the editor does not send to the json import (IMPORT_SKIP_KEYS of calculator_editor.js)
     const array IMPORT_SKIP_KEYS = [json_fields::TYPE_NAME, json_fields::USER_ID, json_fields::RESULTS];
     // the root of the editor on a file page, below which it calls the api (boot of calculator_editor.js)
@@ -715,6 +722,99 @@ class use_case_ui_tests
         $test_name = '... and not without a unit';
         $no_unit = $list->calculation_table_unit([[[$inh_val]]], $msg);
         $t->assert($test_name, $no_unit, '');
+        // the hint below the label of a row of the cost of climate change e.g. "trillion USD per year; the sum column
+        // adds up all years" names the unit, so the cells of the row show the numbers without it
+        $row_unit = word_names::MIO . ' ' . word_names::EUR;
+        $row_fmts = [[$row_unit => new number_format()], [words::PCT => new number_format()]];
+        $test_name = 'a row whose hint names the unit of its numbers shows them without the unit';
+        $unit_hint = $row_unit . ' per year; the sum column adds up all years';
+        $t->assert_true($test_name, $list->hint_names_units($unit_hint, [$unit_val, $pct_val], $row_fmts, $msg));
+        // negative: a hint without the unit e.g. of the warming keeps the unit behind each number
+        $test_name = '... but a row whose hint does not name the unit keeps it';
+        $t->assert_false($test_name, $list->hint_names_units('straight line from 2025', [$unit_val], $row_fmts, $msg));
+        $test_name = '... and so does a row without a hint';
+        $t->assert_false($test_name, $list->hint_names_units('', [$unit_val], $row_fmts, $msg));
+        // negative: the unit behind a number of the hint e.g. "3.11 CHF x 22.0" of the earnings multiple of the ABB share
+        // decision is the unit of that operand and does not name the unit of the row
+        $test_name = '... and so does a row whose hint names the unit only behind a number';
+        $opd_hint = '{result:EPS 2027 estimate:2} ' . $row_unit . ' x {result:fair P/E:1}';
+        $t->assert_false($test_name, $list->hint_names_units($opd_hint, [$unit_val], $row_fmts, $msg));
+        $test_name = '... but not a row whose hint names it also on its own';
+        $own_hint = $opd_hint . ' in ' . $row_unit;
+        $t->assert_true($test_name, $list->hint_names_units($own_hint, [$unit_val], $row_fmts, $msg));
+        // negative: a placeholder is a phrase name e.g. "{battery count|number}", which can contain the unit "t" of a
+        // number of the PV balance, and a part of a longer unit e.g. "kWh/kWp" is no unit of the row either
+        $test_name = '... and so does a row whose hint has the unit only within a placeholder';
+        $plc_hint = '{' . $row_unit . ' count|number} × 2';
+        $t->assert_false($test_name, $list->hint_names_units($plc_hint, [$unit_val], $row_fmts, $msg));
+        $test_name = '... or only as part of a longer unit';
+        $part_hint = 'in ' . $row_unit . '/kWp';
+        $t->assert_false($test_name, $list->hint_names_units($part_hint, [$unit_val], $row_fmts, $msg));
+        // negative: a share shows its percent symbol as part of the number, so a row of shares has no unit to leave out
+        $test_name = '... and a row of shares only';
+        $t->assert_false($test_name, $list->hint_names_units($unit_hint, [null, $pct_val], $row_fmts, $msg));
+        // the unit form that a row sets e.g. "trillion USD per year", "tn USD per year" or "tn USD/a"
+        $ui_sys->phr_lst = $t_phr->list_unit_symbol_cache_ui();
+        $euro_phr = $eur_phr?->symbol_owner();
+        $test_name = 'the long form of a unit names the scaling and the unit';
+        $long_unit = $list->formed_unit($unit_val, $euro_phr, triples::CALCULATOR_UNIT_LONG, $msg);
+        $t->assert($test_name, $long_unit, word_names::MIO . ' ' . word_names::EURO);
+        $test_name = '... the middle form the symbol of the scaling and the name of the unit';
+        $middle_unit = $list->formed_unit($unit_val, $euro_phr, triples::CALCULATOR_UNIT_MIDDLE, $msg);
+        $t->assert($test_name, $middle_unit, word_names::MIO_SHORT . ' ' . word_names::EURO);
+        $test_name = '... and the short form the symbols of both';
+        $short_unit = $list->formed_unit($unit_val, $euro_phr, triples::CALCULATOR_UNIT_SHORT, $msg);
+        $t->assert($test_name, $short_unit, word_names::MIO_SHORT . ' ' . word_names::EURO_SIGN);
+        // negative: a unit without a symbol is named in the short form too
+        $test_name = '... but the name of a unit without a symbol';
+        $short_eur = $list->formed_unit($unit_val, $eur_phr, triples::CALCULATOR_UNIT_SHORT, $msg);
+        $t->assert($test_name, $short_eur, word_names::MIO_SHORT . ' ' . word_names::EUR);
+        // the place of the unit that a row sets: only the first or the last number of the row shows it
+        $place_cells = [$unit_val, $pct_val, $unit_val];
+        $place_fmts = [[], [], []];
+        $test_name = 'a row with the unit in the first cell shows it behind the first number only';
+        [$first_units] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_FIRST_CELL, $place_cells, $place_fmts, true, '', '', $msg);
+        $t->assert($test_name, $first_units, [true, false, false]);
+        $test_name = '... and with the unit in the last cell behind the last number only, because a share has no unit';
+        [$last_units] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_LAST_CELL, $place_cells, $place_fmts, true, '', '', $msg);
+        $t->assert($test_name, $last_units, [false, false, true]);
+        $test_name = 'a row with the unit in the row shows it once below the label';
+        [$row_cells, $row_units] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_ROW, $place_cells, $place_fmts, true, '', '', $msg);
+        $t->assert($test_name, [$row_cells, count($row_units)], [[false, false, false], 1]);
+        $test_name = 'a row with the unit in each cell shows it even if the header names it';
+        [$each_units] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_EACH_CELL, $place_cells, $place_fmts, false, '', '', $msg);
+        $t->assert($test_name, $each_units, [true, true, true]);
+        $test_name = 'a row with the unit in all cells shows it behind each number of the one unit';
+        [$all_units, $all_row] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_ALL_CELLS, $place_cells, $place_fmts, true, '', '', $msg);
+        $t->assert($test_name, [$all_units, $all_row], [[true, true, true], []]);
+        // negative: with two units the units are shown below the label instead
+        $test_name = '... but below the label if the numbers of the row have two units';
+        $two_cells = [$unit_val, $factor_val];
+        [$two_units, $two_row] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_ALL_CELLS, $two_cells, [[], []], true, '',
+            triples::CALCULATOR_UNIT_LONG, $msg);
+        $t->assert($test_name, [$two_units, count($two_row)], [[false, false], 2]);
+        // negative: without a place the hint that names the unit keeps the numbers without it
+        $test_name = 'a row without a unit place shows the numbers without the unit that its hint names';
+        $hint_long = $long_unit . ' per year';
+        $hint_default = $list->unit_name($unit_val, $msg) . ' per year';
+        [$default_units] = $list->row_unit_places('', [$unit_val], [[]], true, $hint_default, '', $msg);
+        $t->assert($test_name, $default_units, [false]);
+        $test_name = '... but behind each number if its hint does not name it';
+        [$no_hint_units] = $list->row_unit_places('', [$unit_val], [[]], true, '', '', $msg);
+        $t->assert($test_name, $no_hint_units, [true]);
+        $test_name = '... the units below the label as links if the row sets it';
+        $euro_url = $euro_phr?->phrase_page_url() ?? '';
+        $link_html = $list->row_units_html([$long_unit => $euro_url], '', true);
+        $t->assert_text_contains($test_name, $link_html, '>' . $long_unit . '</a>');
+        // negative: without the link flag the unit is text, and a unit that the hint names is not repeated
+        $test_name = '... but as text without the link flag';
+        $t->assert_text_not_contains($test_name, $list->row_units_html([$long_unit => $euro_url], '', false), '</a>');
+        $test_name = '... and not at all if the hint names it';
+        $t->assert($test_name, $list->row_units_html([$long_unit => $euro_url], $hint_long, true), '');
+        // negative: a unit of the hint behind a number is the unit of that operand, so the row unit is still shown
+        $test_name = '... but if the hint names it only behind a number';
+        $opd_html = $list->row_units_html([$long_unit => $euro_url], '{result:cost:1} ' . $long_unit, false);
+        $t->assert_text_contains($test_name, $opd_html, $long_unit);
         // a qualified percent unit has a symbol that names the stored ratio
         $test_name = '... and the symbol of a qualified percent unit e.g. share (ratio)';
         $ui_sys->phr_lst = $t_phr->list_share_symbol_cache_ui();
@@ -904,12 +1004,16 @@ class use_case_ui_tests
         $test_name = '... and the login url with the editor page as its way back, for a save refused for the session';
         $editor_url = [url_var::MASK => views::CALCULATOR_EDITOR_ID, url_var::ID => $wrd->id()];
         $editor_login = new system_page()->calculator_editor($wrd, $msg, $dto, $editor_url);
-        $t->assert_text_contains($test_name, $editor_login, $html->script_data(system_page::CALC_EDITOR_LINKS_ID,
-            [system_page::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $editor_url)]));
+        // the import of the editor links the format of its json file next to the button
+        $docs_url = new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON);
+        $t->assert_text_contains($test_name, $editor_login, $html->script_data(system_page::CALC_EDITOR_LINKS_ID, [
+            system_page::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $editor_url),
+            system_page::CALC_EDITOR_DOCS => $docs_url]));
         // negative: without the url of the page the login returns to the start page
         $test_name = '... but the plain login url without the url of the page';
-        $t->assert_text_contains($test_name, $editor_html, $html->script_data(system_page::CALC_EDITOR_LINKS_ID,
-            [system_page::CALC_EDITOR_LOGIN => api::LOGIN_SCRIPT]));
+        $t->assert_text_contains($test_name, $editor_html, $html->script_data(system_page::CALC_EDITOR_LINKS_ID, [
+            system_page::CALC_EDITOR_LOGIN => api::LOGIN_SCRIPT,
+            system_page::CALC_EDITOR_DOCS => $docs_url]));
         // a selected formula is changed in the formula editor, which the calculator editor starts with its own hosts
         $test_name = '... with the formula editor script before the calculator editor script, which starts it';
         $t->assert_text_contains($test_name, $editor_html,
@@ -1185,6 +1289,26 @@ class use_case_ui_tests
         $test_name = '... but a button that the list does not have has none';
         $no_hint = $btn_calc->button_hint($btn_inputs, triples::CALCULATOR_REPORT);
         $t->assert($test_name, $no_hint, '');
+        // the unit settings of a row win over the ones of its row group, which win over the ones of the page
+        $unit_lst = $t_phr->list_calculator_unit_ui();
+        $unit_calc = new calculator($zh_city->phrase(), $unit_lst);
+        $unit_grp = $unit_calc->group(triples::CALCULATOR_INPUT);
+        $unit_row = $unit_lst->get_by_name(triple_names::CALC_UNIT_ROW, $msg);
+        $test_name = 'the unit place of a row wins over the one of its row group';
+        $t->assert($test_name, $unit_row == null ? '' : $unit_calc->unit_place($unit_row, $unit_grp), triples::CALCULATOR_UNIT_IN_ROW);
+        $test_name = '... which another row of the group takes';
+        $t->assert($test_name, $unit_calc->unit_place($zh_city->phrase(), $unit_grp), triples::CALCULATOR_UNIT_IN_FIRST_CELL);
+        $test_name = 'the unit form of a row wins over the one of the page';
+        $t->assert($test_name, $unit_row == null ? '' : $unit_calc->unit_form($unit_row, $unit_grp), triples::CALCULATOR_UNIT_LONG);
+        $test_name = '... which another row takes';
+        $t->assert($test_name, $unit_calc->unit_form($zh_city->phrase(), $unit_grp), triples::CALCULATOR_UNIT_SHORT);
+        $test_name = 'a row with the unit link flag links its unit';
+        $t->assert_true($test_name, $unit_row != null and $unit_calc->has_unit_link($unit_row, $unit_grp));
+        // negative: a row without the flag and a page without any unit setting keep the default
+        $test_name = '... but not another row';
+        $t->assert_false($test_name, $unit_calc->has_unit_link($zh_city->phrase(), $unit_grp));
+        $test_name = 'a page without a unit setting shows the units by default';
+        $t->assert($test_name, $btn_calc->unit_place($zh_city->phrase(), $btn_inputs) . $btn_calc->unit_form($zh_city->phrase(), $btn_inputs), '');
         // the input list shows two buttons per line with the save button in front of the download
         $test_name = 'the save button is part of the two buttons per line of the input list';
         $save_html = $list->calculator_buttons($btn_calc, $btn_calc->group(triples::CALCULATOR_INPUT), self::CALC_SAVE_HTML);
@@ -2844,6 +2968,36 @@ class use_case_ui_tests
             $no_json_var = [msg_id::VAR_NAME => self::NO_JSON_NAME];
             $no_json_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_IMPORT_NO_JSON, $no_json_var]], $mtr);
             $t->assert($test_name, $no_json[self::IMPORT_NOTICE] ?? '', $no_json_txt);
+            // the import button links the format of the file, but only on a pod, because the url is on the pod
+            $test_name = 'the link to the format of the file is next to the import button';
+            $docs_url = new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON);
+            $t->assert($test_name, $import[self::IMPORT_DOCS] ?? '', $docs_url);
+            $offline = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_IMPORT_OFFLINE), true) ?? [];
+            $test_name = '... but neither the link nor the import button without a pod';
+            $offline_shown = [$offline[self::IMPORT_SHOWN] ?? self::SCENARIO_NOT_ENDED, $offline[self::IMPORT_DOCS] ?? self::SCENARIO_NOT_ENDED];
+            $t->assert($test_name, $offline_shown, [false, '']);
+            // a file whose names are wrong in any import is not sent, and the notice lists each problem
+            $invalid = json_decode($this->scenario_message($brw, $page, test_files::SCENARIO_IMPORT_INVALID), true) ?? [];
+            $test_name = 'a file whose names are wrong is not sent';
+            $t->assert($test_name, $invalid[self::IMPORT_CALLS] ?? self::SCENARIO_NOT_ENDED, []);
+            $invalid_notice = $invalid[self::IMPORT_NOTICE] ?? '';
+            $test_name = '... but named in a notice';
+            $invalid_var = [msg_id::VAR_NAME => self::INVALID_NAME];
+            $invalid_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_IMPORT_INVALID, $invalid_var]], $mtr);
+            $t->assert_text_contains($test_name, $invalid_notice, $invalid_txt);
+            $test_name = '... with the word that is also the name of a triple';
+            $word_var = [msg_id::VAR_NAME => self::INVALID_WORD];
+            $word_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_IMPORT_WORD_TRIPLE, $word_var]], $mtr);
+            $t->assert_text_contains($test_name, $invalid_notice, $word_txt);
+            $test_name = '... and the triple that exists twice';
+            $key_var = [msg_id::VAR_NAME => self::INVALID_KEY, msg_id::VAR_VALUE_COUNT => 2];
+            $key_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_WARN_TRIPLE_TWICE, $key_var]], $mtr);
+            $t->assert_text_contains($test_name, $invalid_notice, $key_txt);
+            // negative: a word that is no name of a triple e.g. the from of the triple solar power is no problem
+            $test_name = '... but not a word that is only the from of a triple';
+            $from_var = [msg_id::VAR_NAME => self::INVALID_FROM];
+            $from_txt = $lib->msg_var_text([[msg_id::CALC_EDITOR_IMPORT_WORD_TRIPLE, $from_var]], $mtr);
+            $t->assert_text_not_contains($test_name, $invalid_notice, $from_txt);
             unlink($page);
         }
         $brw->stop();

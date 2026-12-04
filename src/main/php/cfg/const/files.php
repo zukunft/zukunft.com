@@ -205,6 +205,22 @@ class files
     const string POVERTY_GAIN_FILE = self::USE_CASE_PATH . 'poverty_gain' . self::JSON;
     const string MARKET_POWER_LOSS_FILE = self::USE_CASE_PATH . 'market_power_loss' . self::JSON;
     const string MARKET_POWER_GAIN_FILE = self::USE_CASE_PATH . 'market_power_gain' . self::JSON;
+    const string WEALTH_CONCENTRATION_LOSS_FILE = self::USE_CASE_PATH . 'wealth_concentration_loss' . self::JSON;
+    const string WEALTH_CONCENTRATION_GAIN_FILE = self::USE_CASE_PATH . 'wealth_concentration_gain' . self::JSON;
+    const string EDUCATION_LOSS_FILE = self::USE_CASE_PATH . 'education_loss' . self::JSON;
+    const string EDUCATION_GAIN_FILE = self::USE_CASE_PATH . 'education_gain' . self::JSON;
+    const string BIASED_INFORMATION_LOSS_FILE = self::USE_CASE_PATH . 'biased_information_loss' . self::JSON;
+    const string BIASED_INFORMATION_GAIN_FILE = self::USE_CASE_PATH . 'biased_information_gain' . self::JSON;
+    const string DISINFORMATION_LOSS_FILE = self::USE_CASE_PATH . 'disinformation_loss' . self::JSON;
+    const string DISINFORMATION_GAIN_FILE = self::USE_CASE_PATH . 'disinformation_gain' . self::JSON;
+    const string GDP_MISMEASUREMENT_LOSS_FILE = self::USE_CASE_PATH . 'gdp_mismeasurement_loss' . self::JSON;
+    const string GDP_MISMEASUREMENT_GAIN_FILE = self::USE_CASE_PATH . 'gdp_mismeasurement_gain' . self::JSON;
+    const string BLACK_BOX_AI_LOSS_FILE = self::USE_CASE_PATH . 'black_box_ai_loss' . self::JSON;
+    const string BLACK_BOX_AI_GAIN_FILE = self::USE_CASE_PATH . 'black_box_ai_gain' . self::JSON;
+    const string CITIZEN_PARTICIPATION_LOSS_FILE = self::USE_CASE_PATH . 'citizen_participation_loss' . self::JSON;
+    const string CITIZEN_PARTICIPATION_GAIN_FILE = self::USE_CASE_PATH . 'citizen_participation_gain' . self::JSON;
+    const string PROPRIETARY_SOFTWARE_LOSS_FILE = self::USE_CASE_PATH . 'proprietary_software_loss' . self::JSON;
+    const string PROPRIETARY_SOFTWARE_GAIN_FILE = self::USE_CASE_PATH . 'proprietary_software_gain' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -473,6 +489,22 @@ class files
         self::POVERTY_GAIN_FILE,
         self::MARKET_POWER_LOSS_FILE,
         self::MARKET_POWER_GAIN_FILE,
+        self::WEALTH_CONCENTRATION_LOSS_FILE,
+        self::WEALTH_CONCENTRATION_GAIN_FILE,
+        self::EDUCATION_LOSS_FILE,
+        self::EDUCATION_GAIN_FILE,
+        self::BIASED_INFORMATION_LOSS_FILE,
+        self::BIASED_INFORMATION_GAIN_FILE,
+        self::DISINFORMATION_LOSS_FILE,
+        self::DISINFORMATION_GAIN_FILE,
+        self::GDP_MISMEASUREMENT_LOSS_FILE,
+        self::GDP_MISMEASUREMENT_GAIN_FILE,
+        self::BLACK_BOX_AI_LOSS_FILE,
+        self::BLACK_BOX_AI_GAIN_FILE,
+        self::CITIZEN_PARTICIPATION_LOSS_FILE,
+        self::CITIZEN_PARTICIPATION_GAIN_FILE,
+        self::PROPRIETARY_SOFTWARE_LOSS_FILE,
+        self::PROPRIETARY_SOFTWARE_GAIN_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config

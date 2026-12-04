@@ -22,7 +22,10 @@
       "name": "Switzerland"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "electricity",
@@ -51,14 +54,10 @@
       "description": "not caused, because something else has taken its place"
     },
     {
-      "name": "CO2-eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "equivalent"
+    },
+    {
+      "name": "CO2"
     },
     {
       "name": "cycle"
@@ -124,6 +123,18 @@
       "from": "column (system)",
       "verb": "can be",
       "to": "mayor"
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
+    },
+    {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
     },
     {
       "from": "PV",

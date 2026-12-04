@@ -213,10 +213,18 @@
       "name": "neutrality"
     },
     {
-      "name": "no-poach"
+      "name": "no"
     },
     {
-      "name": "non-compete"
+      "name": "poach",
+      "description": "to hire away the staff of another employer"
+    },
+    {
+      "name": "non"
+    },
+    {
+      "name": "compete",
+      "description": "to try to win against others e.g. for customers or for staff"
     },
     {
       "name": "numeric"
@@ -240,7 +248,11 @@
       "name": "patent"
     },
     {
-      "name": "pay-for-delay"
+      "name": "pay"
+    },
+    {
+      "name": "delay",
+      "description": "the time by which something happens later than planned"
     },
     {
       "name": "portability"
@@ -444,6 +456,12 @@
       "description": "'leniency programs' is one of the compared market power solutions."
     },
     {
+      "name": "non-compete",
+      "from": "compete",
+      "verb": "kind of",
+      "to": "non"
+    },
+    {
       "name": "non-compete ban",
       "from": "ban",
       "verb": "of",
@@ -456,6 +474,12 @@
       "verb": "is a",
       "to": "market power solution",
       "description": "'non-compete ban' is one of the compared market power solutions."
+    },
+    {
+      "name": "no-poach",
+      "from": "poach",
+      "verb": "kind of",
+      "to": "no"
     },
     {
       "name": "no-poach ban",
@@ -567,6 +591,12 @@
       "verb": "is a",
       "to": "market power solution",
       "description": "'patent reform' is one of the compared market power solutions."
+    },
+    {
+      "name": "pay-for-delay",
+      "from": "pay",
+      "verb": "used for",
+      "to": "delay"
     },
     {
       "name": "pay-for-delay ban",

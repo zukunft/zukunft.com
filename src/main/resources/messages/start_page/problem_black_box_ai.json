@@ -18,7 +18,10 @@
       "name": "AI"
     },
     {
-      "name": "black-box"
+      "name": "box"
+    },
+    {
+      "name": "black"
     },
     {
       "name": "public"
@@ -147,6 +150,12 @@
       "from": "AI",
       "verb": "is symbol for",
       "to": "artificial intelligence"
+    },
+    {
+      "name": "black-box",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
     },
     {
       "name": "black-box AI",

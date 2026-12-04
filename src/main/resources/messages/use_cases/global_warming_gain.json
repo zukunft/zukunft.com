@@ -1148,5 +1148,63 @@
       "description": "the potential loss of the global warming row of the start page: the annual damage of 2 percent of the world GDP of 110.047 trillion EUR (problem_global_warming.json); assumed, because the coverage of the damage share is assumed",
       "number": 2.2
     }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "public CBAM calculation gain for global warming 2026",
+        "assumed",
+        "global carbon price coverage",
+        "percent",
+        "public CBAM calculation reach"
+      ],
+      "formula": "additional carbon price coverage formula",
+      "words": [
+        "public CBAM calculation gain for global warming 2026",
+        "additional carbon price coverage",
+        "percent"
+      ],
+      "number": "0.71",
+      "note": "( 1 - 0.29 ) * 1"
+    },
+    {
+      "context": [
+        "public CBAM calculation gain for global warming 2026",
+        "additional carbon price coverage",
+        "assumed",
+        "carbon leakage reduction",
+        "carbon price effect",
+        "global carbon price coverage",
+        "percent"
+      ],
+      "formula": "public CBAM calculation loss reduction formula",
+      "words": [
+        "public CBAM calculation gain for global warming 2026",
+        "public CBAM calculation loss reduction",
+        "percent"
+      ],
+      "number": "0.7274",
+      "note": "0.71 * 1 + 0.29 * 0.06"
+    },
+    {
+      "context": [
+        "public CBAM calculation gain for global warming 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "potential loss",
+        "public CBAM calculation loss reduction",
+        "trillion"
+      ],
+      "formula": "public CBAM calculation gain formula",
+      "words": [
+        "public CBAM calculation gain for global warming 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "1.60028",
+      "note": "2.2 * 0.7274"
+    }
   ]
 }

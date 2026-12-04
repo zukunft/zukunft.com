@@ -361,9 +361,23 @@
         } else {
             result = fixed(num * cell.factor, cell.decimals);
         }
-        if (cell.unit !== '') {
+        // a linked unit is added as a link element by show
+        if (cell.unit !== '' && !cell.unit_url) {
             result += data.format.unit_sep + cell.unit;
         }
+        return result;
+    }
+
+    /**
+     * @param cell the format of a cell whose unit links to the page of the unit phrase (ui_list::CALC_CELL_UNIT_URL)
+     * @returns the separator and the link of the unit, which show adds behind the number
+     */
+    function unitLink(cell) {
+        const link = document.createElement('a');
+        link.href = cell.unit_url;
+        link.textContent = cell.unit;
+        const result = document.createDocumentFragment();
+        result.append(data.format.unit_sep, link);
         return result;
     }
 
@@ -401,6 +415,9 @@
                     td.replaceChildren(span);
                 } else {
                     td.textContent = txt;
+                }
+                if (cell.unit !== '' && cell.unit_url) {
+                    td.appendChild(unitLink(cell));
                 }
                 if (cell.sub) {
                     const sub = document.createElement('span');

@@ -1,0 +1,1112 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "fluid democracy gain for citizen participation 2026",
+      "description": "the page phrase of the gain calculator of fluid democracy for citizen participation, which finds the lists and the texts of the page through fluid democracy gain for citizen participation"
+    }
+  ],
+  "description": "The gain calculator of the citizen participation row of the start page: the potential gain of fluid democracy is the potential loss of citizen participation times the loss reduction, and the loss reduction is the reach of fluid democracy (the share of the public decisions that it decides) times its usage (the share of the citizens whose positions enter the decision, directly or by delegation) times its effect (the share of the positions lost in a binary referendum that the argument level voting restores). With the drivers of the start page table (100 %, 100 % and 50 %) the page shows the 0.09 trillion EUR per year of the table; with the usage of the LiquidFeedback platform of the German Pirate Party the gain is about 0.01 trillion EUR per year.",
+  "words": [
+    {
+      "name": "citizen"
+    },
+    {
+      "name": "participation"
+    },
+    {
+      "name": "democracy"
+    },
+    {
+      "name": "fluid"
+    },
+    {
+      "name": "solution"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "reach"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "usage"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "preset"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "scenario"
+    },
+    {
+      "name": "high"
+    },
+    {
+      "name": "low"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator preset",
+      "description": "PROPOSED NEW ELEMENT: list: each item is a button with the label and the hint of the item that sets the inputs to the values of the item phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "preset"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "citizen participation",
+      "description": "the missing overview of the solidarity effects of an initiative, which reduces a multifaceted issue to a binary yes or no decision (concept paper section 10)",
+      "from": "participation",
+      "verb": "of",
+      "to": "citizen",
+      "refs": [
+        {
+          "name": "Public_participation",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "fluid democracy",
+      "description": "a structured, argument based and iterative process in which every citizen can propose, debate and decide binding rules (concept paper section 10)",
+      "from": "democracy",
+      "verb": "can be",
+      "to": "fluid"
+    },
+    {
+      "name": "citizen participation solution",
+      "description": "a solution of citizen participation; the page of this phrase shows the table of the solutions with the gain that each reaches",
+      "from": "solution",
+      "verb": "of",
+      "to": "citizen participation"
+    },
+    {
+      "name": "fluid democracy (citizen participation solution)",
+      "from": "fluid democracy",
+      "verb": "is a",
+      "to": "citizen participation solution"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation",
+      "description": "the potential gain of fluid democracy as the solution of the citizen participation row of the start page; the base phrase of the gain calculator with its lists and texts",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "fluid democracy (citizen participation solution)"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation 2026",
+      "description": "the page phrase of the gain calculator of fluid democracy for citizen participation, which finds the lists and the texts of the page through fluid democracy gain for citizen participation",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "citizen participation gain calculator",
+      "description": "the gain calculator makes the citizen participation row of the start page more precise by the drivers of the loss reduction of fluid democracy",
+      "from": "fluid democracy gain for citizen participation 2026",
+      "verb": "refines",
+      "to": "citizen participation"
+    },
+    {
+      "name": "citizen participation gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the citizen participation row of the start page and not its potential loss",
+      "from": "fluid democracy gain for citizen participation 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "fluid democracy reach",
+      "description": "the share of the binding public decisions, weighted by the public money they allocate, that are decided by fluid democracy instead of a binary referendum or a representative alone",
+      "from": "reach",
+      "verb": "of",
+      "to": "fluid democracy"
+    },
+    {
+      "name": "fluid democracy usage",
+      "description": "the share of the citizens whose positions enter a decision of fluid democracy, by their own vote or by a delegation to another citizen",
+      "from": "usage",
+      "verb": "of",
+      "to": "fluid democracy"
+    },
+    {
+      "name": "fluid democracy effect",
+      "description": "the share of the positions lost in a binary referendum that the argument level voting of fluid democracy restores where it decides and is used",
+      "from": "effect",
+      "verb": "of",
+      "to": "fluid democracy"
+    },
+    {
+      "name": "fluid democracy loss reduction",
+      "description": "the share of the potential loss of citizen participation that fluid democracy avoids: the reach times the usage times the effect",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "fluid democracy"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation scenario",
+      "description": "a set of the drivers of the loss reduction of fluid democracy that a preset of the gain calculator applies at once",
+      "from": "scenario",
+      "verb": "of",
+      "to": "fluid democracy gain for citizen participation"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation high scenario",
+      "description": "the assumption of the start page table: fluid democracy decides every binding public decision, every citizen takes part directly or by delegation and the argument level voting restores half of the positions lost in a binary referendum",
+      "from": "fluid democracy gain for citizen participation scenario",
+      "verb": "kind of",
+      "to": "high"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation low scenario",
+      "description": "the drivers of the start page table, but with the share of the members who voted regularly on the LiquidFeedback platform of the German Pirate Party as the usage",
+      "from": "fluid democracy gain for citizen participation scenario",
+      "verb": "kind of",
+      "to": "low"
+    },
+    {
+      "name": "field fluid democracy reach",
+      "from": "fluid democracy reach",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field fluid democracy usage",
+      "from": "fluid democracy usage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field fluid democracy effect",
+      "from": "fluid democracy effect",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation label",
+      "description": "Gain of fluid democracy for citizen participation",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation hint",
+      "description": "How much of the yearly loss of citizen participation does fluid democracy avoid? A referendum reduces a multifaceted issue to a yes or a no, so the public money is spent against many of the positions of the voters. The gain is the potential loss of citizen participation times the loss reduction, and the loss reduction is the reach of fluid democracy times its usage times the share of the lost positions that its argument level voting restores. The start page table assumes full reach, full usage and half of the positions restored; the usage of the only large delegative voting platform that has been studied was much lower. Set the three drivers with the sliders or apply a preset.",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation inputs",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "fluid democracy gain for citizen participation inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input reach",
+      "from": "fluid democracy gain for citizen participation inputs",
+      "verb": "has a",
+      "to": "fluid democracy reach"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input reach label",
+      "description": "Reach: share of the public decisions",
+      "from": "fluid democracy gain for citizen participation input reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input reach hint",
+      "description": "Share of the binding public decisions, weighted by the public money they allocate, that fluid democracy decides; 100 % is the assumption of the start page table. No country decides its budget this way yet, so no measured share is known",
+      "from": "fluid democracy gain for citizen participation input reach",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input reach slider",
+      "from": "fluid democracy gain for citizen participation input reach",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input usage",
+      "from": "fluid democracy gain for citizen participation inputs",
+      "verb": "has a",
+      "to": "fluid democracy usage"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input usage label",
+      "description": "Usage: share of the citizens taking part",
+      "from": "fluid democracy gain for citizen participation input usage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input usage hint",
+      "description": "Share of the citizens whose positions enter the decision, by their own vote or by a delegation; 100 % in the start page table. On the LiquidFeedback platform of the German Pirate Party 3'658 of the 24'438 members, about 15 %, voted more than 10 times from 2010 to 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; for comparison, 55.5 % of the voting age population voted in the elections of 2023 worldwide {source:International IDEA (2024) The Global State of Democracy 2024}",
+      "from": "fluid democracy gain for citizen participation input usage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input usage slider",
+      "from": "fluid democracy gain for citizen participation input usage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input usage order",
+      "from": "fluid democracy gain for citizen participation input usage",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation input reach"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input effect",
+      "from": "fluid democracy gain for citizen participation inputs",
+      "verb": "has a",
+      "to": "fluid democracy effect"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input effect label",
+      "description": "Effect: share of the lost positions restored",
+      "from": "fluid democracy gain for citizen participation input effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input effect hint",
+      "description": "Share of the positions lost in a binary referendum that the argument level voting restores; 50 % is the assumption of the start page table and no source states it. A referendum lets a voter express exactly two positions {source:Referendum (Wikipedia)}, the argument level voting an assumed twenty",
+      "from": "fluid democracy gain for citizen participation input effect",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input effect slider",
+      "from": "fluid democracy gain for citizen participation input effect",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation input effect order",
+      "from": "fluid democracy gain for citizen participation input effect",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation input usage"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation assumptions",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation assumption potential loss",
+      "from": "fluid democracy gain for citizen participation assumptions",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation assumption potential loss label",
+      "description": "Potential loss of citizen participation",
+      "from": "fluid democracy gain for citizen participation assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation assumption potential loss hint",
+      "description": "Trillion EUR per year, the loss of the citizen participation row of the start page table: an assumed 0.16 % of the world GDP of 110 trillion EUR spent against the positions that a binary referendum cannot express; the loss calculator of citizen participation explains it",
+      "from": "fluid democracy gain for citizen participation assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline label",
+      "description": "Gain of fluid democracy per year",
+      "from": "fluid democracy gain for citizen participation headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline hint",
+      "description": "Fluid democracy avoids {result:fluid democracy loss reduction:1} % of the potential loss of citizen participation of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:3} trillion EUR per year. With the drivers of the start page table (reach 100 %, usage 100 %, effect 50 %) this is the 0.09 trillion EUR per year of the table; with the usage of the LiquidFeedback platform of the German Pirate Party (15 %) the loss reduction is 7.5 % and the gain about 0.01 trillion EUR per year.",
+      "from": "fluid democracy gain for citizen participation headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline gain",
+      "from": "fluid democracy gain for citizen participation headline",
+      "verb": "with",
+      "to": "potential gain"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline gain label",
+      "description": "Potential gain in trillion EUR per year",
+      "from": "fluid democracy gain for citizen participation headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline loss reduction",
+      "from": "fluid democracy gain for citizen participation headline",
+      "verb": "with",
+      "to": "fluid democracy loss reduction"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "fluid democracy gain for citizen participation headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation headline loss reduction order",
+      "from": "fluid democracy gain for citizen participation headline loss reduction",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation headline gain"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation columns",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation columns label",
+      "description": "From the drivers to the gain",
+      "from": "fluid democracy gain for citizen participation columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation column annual",
+      "from": "fluid democracy gain for citizen participation columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation column annual label",
+      "description": "Per year",
+      "from": "fluid democracy gain for citizen participation column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row groups",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation rows gain",
+      "from": "fluid democracy gain for citizen participation row groups",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation rows gain label",
+      "description": "Gain of fluid democracy",
+      "from": "fluid democracy gain for citizen participation rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row loss reduction",
+      "from": "fluid democracy gain for citizen participation rows gain",
+      "verb": "has a",
+      "to": "fluid democracy loss reduction"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row loss reduction label",
+      "description": "Loss reduction",
+      "from": "fluid democracy gain for citizen participation row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row loss reduction hint",
+      "description": "reach times usage times effect",
+      "from": "fluid democracy gain for citizen participation row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential loss",
+      "from": "fluid democracy gain for citizen participation rows gain",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential loss label",
+      "description": "Potential loss of citizen participation",
+      "from": "fluid democracy gain for citizen participation row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential loss hint",
+      "description": "trillion EUR per year as in the start page table",
+      "from": "fluid democracy gain for citizen participation row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential loss order",
+      "from": "fluid democracy gain for citizen participation row potential loss",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation row loss reduction"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential gain",
+      "from": "fluid democracy gain for citizen participation rows gain",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential gain label",
+      "description": "Potential gain",
+      "from": "fluid democracy gain for citizen participation row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential gain hint",
+      "description": "trillion EUR per year, the loss times the loss reduction; 0.09 in the start page table",
+      "from": "fluid democracy gain for citizen participation row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential gain highlight",
+      "from": "fluid democracy gain for citizen participation row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation row potential gain order",
+      "from": "fluid democracy gain for citizen participation row potential gain",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation row potential loss"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation presets",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator preset"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset high",
+      "from": "fluid democracy gain for citizen participation presets",
+      "verb": "has a",
+      "to": "fluid democracy gain for citizen participation high scenario"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset high label",
+      "description": "Start page table (50 %)",
+      "from": "fluid democracy gain for citizen participation preset high",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset high hint",
+      "description": "reach 100 %, usage 100 % and effect 50 %: fluid democracy avoids half of the loss of citizen participation, 0.09 trillion EUR per year",
+      "from": "fluid democracy gain for citizen participation preset high",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset low",
+      "from": "fluid democracy gain for citizen participation presets",
+      "verb": "has a",
+      "to": "fluid democracy gain for citizen participation low scenario"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset low label",
+      "description": "Usage as on LiquidFeedback (7.5 %)",
+      "from": "fluid democracy gain for citizen participation preset low",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset low hint",
+      "description": "reach 100 % and effect 50 % as in the start page table, usage 15 %, the share of the members of the German Pirate Party who voted more than 10 times on its LiquidFeedback platform from 2010 to 2013",
+      "from": "fluid democracy gain for citizen participation preset low",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation preset low order",
+      "from": "fluid democracy gain for citizen participation preset low",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation preset high"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation notes",
+      "from": "fluid democracy gain for citizen participation",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation notes label",
+      "description": "Notes",
+      "from": "fluid democracy gain for citizen participation notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation note evidence",
+      "description": "The start page table counts half of the potential loss of citizen participation as the gain of fluid democracy, because it assumes that the argument level voting restores half of the positions that a binary referendum cannot express {source:Referendum (Wikipedia)}; no study measures this share. The comparison of the 31 parts of fluid democracy, from participatory budgeting to the citizens' assemblies, adds up to a loss reduction of about 47 %, close to the 50 % of the table, but each of its numbers is assumed too. The only large delegative voting platform that has been studied, LiquidFeedback of the German Pirate Party, had 13'836 registered users among 24'438 members, and 3'658 members voted more than 10 times from 2010 to 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; with this usage of about 15 % the loss reduction is 7.5 % and the gain about 0.01 trillion EUR per year. The delegations raise the usage above the share of the active voters, but the study does not state by how much.",
+      "from": "fluid democracy gain for citizen participation notes",
+      "verb": "has a",
+      "to": "fluid democracy loss reduction"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation note evidence label",
+      "description": "What the table assumes and what is measured",
+      "from": "fluid democracy gain for citizen participation note evidence",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation note model limits",
+      "description": "one chain of three shares that are taken as independent; the gain is the yearly gain once fluid democracy is in place and does not count the years until it is or the cost to set it up; a restored position is taken to avoid the same share of the misallocated public money; no concentration of the delegations on a few super-voters and no loss of quality by less informed votes; the potential loss of citizen participation is taken from the start page table as given",
+      "from": "fluid democracy gain for citizen participation notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation note model limits label",
+      "description": "Model limits",
+      "from": "fluid democracy gain for citizen participation note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "fluid democracy gain for citizen participation note model limits order",
+      "from": "fluid democracy gain for citizen participation note model limits",
+      "verb": "is follower of",
+      "to": "fluid democracy gain for citizen participation note evidence"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "fluid democracy loss reduction formula",
+      "description": "the share of the potential loss of citizen participation that fluid democracy avoids: the share of the public decisions that it decides times the share of the citizens whose positions enter them times the share of the positions lost in a binary referendum that its argument level voting restores",
+      "expression": "\"fluid democracy loss reduction\",\"percent\" = \"fluid democracy reach\" * \"fluid democracy usage\" * \"fluid democracy effect\"",
+      "latex": "\\text{fluid democracy loss reduction} = \\text{fluid democracy reach} \\cdot \\text{fluid democracy usage} \\cdot \\text{fluid democracy effect}",
+      "assigned": [
+        "fluid democracy effect",
+        "fluid democracy reach",
+        "fluid democracy usage"
+      ]
+    },
+    {
+      "name": "fluid democracy gain formula",
+      "description": "the potential gain of fluid democracy in trillion EUR per year: the potential loss of citizen participation times the share of it that fluid democracy avoids, so that the gain is never bigger than the loss",
+      "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"fluid democracy loss reduction\"",
+      "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{fluid democracy loss reduction}",
+      "assigned_word": "fluid democracy loss reduction"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Referendum (Wikipedia)",
+      "description": "A referendum is a direct vote in which the electorate accepts or rejects one proposal, so a voter can express exactly two positions on it.",
+      "url": "https://en.wikipedia.org/wiki/Referendum",
+      "type": "api"
+    },
+    {
+      "name": "International IDEA (2024) The Global State of Democracy 2024",
+      "description": "International IDEA (2024): The Global State of Democracy 2024. The global average voter turnout, the percentage of the voting age population who vote, fell from 65.2 percent in 2008 to 55.5 percent in 2023 (International IDEA Voter Turnout Database, accessed 8 July 2024); in roughly one in five elections between 2020 and 2024 at least one losing candidate or party rejected the result.",
+      "url": "https://idea.int/news/credibility-elections-under-threat-worldwide"
+    },
+    {
+      "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+      "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. The LiquidFeedback installation of the German Pirate Party, the largest online community implementing delegative democracy, had 13,836 registered users, while the party had 24,438 members as of January 2015; from August 2010 to November 2013 the dataset holds 499,009 votes on 6,517 initiatives and 14,964 delegations; 3,658 members voted more than 10 times, 1,156 more than 100 times and 54 more than 1,000 times.",
+      "url": "https://arxiv.org/abs/1503.07723",
+      "doi": "10.48550/arXiv.1503.07723"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "fluid democracy reach"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "fluid democracy reach"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "fluid democracy reach"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "fluid democracy usage"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "fluid democracy usage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "fluid democracy usage"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "fluid democracy effect"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "fluid democracy effect"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "fluid democracy effect"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy reach",
+        "fluid democracy gain for citizen participation 2026"
+      ],
+      "description": "the assumption of the start page table that fluid democracy decides every binding public decision",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy usage",
+        "fluid democracy gain for citizen participation 2026"
+      ],
+      "description": "the assumption of the start page table that the positions of every citizen enter the decisions, by the own vote or by a delegation",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy effect",
+        "fluid democracy gain for citizen participation 2026"
+      ],
+      "description": "the assumption of the start page table that the argument level voting restores half of the positions lost in a binary referendum (problem_citizen_participation.json); no source states it",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "potential loss",
+        "fluid democracy gain for citizen participation 2026"
+      ],
+      "description": "the potential loss of the citizen participation row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 0.16357 percent (problem_citizen_participation.json)",
+      "number": 0.18
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy reach",
+        "fluid democracy gain for citizen participation high scenario"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy usage",
+        "fluid democracy gain for citizen participation high scenario"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy effect",
+        "fluid democracy gain for citizen participation high scenario"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy reach",
+        "fluid democracy gain for citizen participation low scenario"
+      ],
+      "description": "kept at the assumption of the start page table, because no measured share of the public decisions decided by fluid democracy is known",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy usage",
+        "fluid democracy gain for citizen participation low scenario"
+      ],
+      "source": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+      "description": "3'658 of the 24'438 members of the German Pirate Party voted more than 10 times on its LiquidFeedback platform from 2010 to 2013, so about 0.15 of the members took part regularly; a lower bound, because the votes of the members who delegated are not counted",
+      "number": 0.15
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "fluid democracy effect",
+        "fluid democracy gain for citizen participation low scenario"
+      ],
+      "description": "kept at the assumption of the start page table, because no study measures the share of the lost positions that the argument level voting restores",
+      "number": 0.5
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "fluid democracy gain for citizen participation 2026",
+        "assumed",
+        "fluid democracy effect",
+        "fluid democracy reach",
+        "fluid democracy usage",
+        "percent"
+      ],
+      "formula": "fluid democracy loss reduction formula",
+      "words": [
+        "fluid democracy gain for citizen participation 2026",
+        "fluid democracy loss reduction",
+        "percent"
+      ],
+      "number": "0.5",
+      "note": "1 * 1 * 0.5"
+    },
+    {
+      "context": [
+        "fluid democracy gain for citizen participation 2026",
+        "EUR",
+        "assumed",
+        "fluid democracy loss reduction",
+        "percent",
+        "potential loss",
+        "trillion"
+      ],
+      "formula": "fluid democracy gain formula",
+      "words": [
+        "fluid democracy gain for citizen participation 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.09",
+      "note": "0.18 * 0.5"
+    }
+  ]
+}

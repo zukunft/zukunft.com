@@ -151,6 +151,8 @@ class word_names
     const int GRAM_ID = 123;
     const string KWH = 'kWh';
     const int KWH_ID = 122;
+    // the unit of a warming e.g. the target year warming of climate_change_costs.json
+    const string CELSIUS = '°C';
     const string POPULISM = 'populism';
     const int POPULISM_ID = 326;
     const string POPULISM_COM = 'a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.';
@@ -165,9 +167,26 @@ class word_names
     const string EDUCATION_COM = 'process of teaching and learning';
     // the qualifier of a value that is estimated instead of taken from a source
     const string ASSUMED = 'assumed';
-    const int ASSUMED_ID = 404;
+    const int ASSUMED_ID = 405;
     // the unit of the PV capacity of pv_lifetime_balance.json, a phrase of the value that a calculator editor scenario changes
     const string KWP = 'kWp';
+    // the parts of the derived unit symbols e.g. kWh/kWp·a of {{kWh per kWp} per year} (phrase::symbol_name); a word of
+    // a use case is selected by the name only, so its id is a unit fixture id that no database reaches
+    const int KWP_ID = 2127;
+    const int MWH_ID = 144;
+    const string KILOWATT = 'kilowatt';
+    const int KILOWATT_ID = 160;
+    const string YEAR_SYMBOL = 'a';
+    const int YEAR_SYMBOL_ID = 1260;
+    // the to side of the qualifier year (duration unit)
+    const string DURATION_UNIT = 'duration unit';
+    const int DURATION_UNIT_ID = 2466;
+    // the own symbol of the unit kilowatthours per kilowatt peak and year, which wins over the derived one
+    const string KWH_PER_KWP_YEAR_SYMBOL = 'kWh/kWp·a';
+    // a word of the type chemical formula, whose digits every page shows as subscript (global_warming.json)
+    const string CO2 = 'CO2';
+    const int CO2_ID = 1150;
+    const int KWH_PER_KWP_YEAR_SYMBOL_ID = 2465;
     // the status of a value that has been withdrawn, whatever its quality was
     const string RETRACTED = 'retracted';
     // a unique key and one of its sample entries of the use case unique_keys.json, which is user
@@ -181,7 +200,7 @@ class word_names
     const int HIGH_ID = 303;
     // the confidence that the range of a value contains the true value
     const string CONFIDENCE = 'confidence';
-    const int CONFIDENCE_ID = 407;
+    const int CONFIDENCE_ID = 408;
     // the problems and solutions of solution_prio.json that are a word, not a triple
     // with the description of the import, which the start page shows as the tooltip
     const string DISINFORMATION = 'disinformation';
@@ -201,7 +220,7 @@ class word_names
     const string TRILLION = 'trillion';
     const int TRILLION_ID = 364;
     const string USD = 'USD';
-    const int USD_ID = 536;
+    const int USD_ID = 542;
     // the chart types of solution_prio.json and the tiers they are assigned to (see triples::SYSTEM_CHART_TYPE)
     const string DEFAULT = 'default';
     const int DEFAULT_ID = 295;
@@ -210,24 +229,24 @@ class word_names
     const string MINOR = 'minor';
     const int MINOR_ID = 353;
     const string ALTERNATIVE = 'alternative';
-    const int ALTERNATIVE_ID = 454;
+    const int ALTERNATIVE_ID = 460;
     // the reason column of the start page ranking (see triple_names::COLUMN_REASON)
     const string REASON = 'reason';
-    const int REASON_ID = 462;
+    const int REASON_ID = 468;
 
     // words from import file company.json used for the start page in order of appearance
     const string SALES = 'sales';
-    const int SALES_ID = 693;
+    const int SALES_ID = 700;
     const string CASH = 'cash';
-    const int CASH_ID = 694;
+    const int CASH_ID = 701;
     const string STATEMENT = 'statement';
-    const int STATEMENT_ID = 695;
+    const int STATEMENT_ID = 702;
     const string PARTS = 'parts';
-    const int PARTS_ID = 697;
+    const int PARTS_ID = 704;
     const string INCOME = 'income';
-    const int INCOME_ID = 394;
+    const int INCOME_ID = 395;
     const string TAX = 'tax';
-    const int TAX_ID = 397;
+    const int TAX_ID = 398;
 
     // words from import file country.json used for the start page in order of appearance
     const string GERMANY = 'Germany';
@@ -259,30 +278,27 @@ class word_names
     const string ORIGINAL = 'original';
     // the unit of the original quantity of a holding of the split walk e.g. LISP original shares
     const string SHARES = 'shares';
-    // the word of solution_prio.json whose values of populism have a variance range
-    const string FIFTEEN_YEAR = '15-year';
-    const int FIFTEEN_YEAR_ID = 336;
     const string YEAR_2013 = '2013';
-    const int YEAR_2013_ID = 469;
+    const int YEAR_2013_ID = 475;
     const string YEAR_2014 = '2014';
-    const int YEAR_2014_ID = 470;
+    const int YEAR_2014_ID = 476;
     const string YEAR_2015 = '2015';
-    const int YEAR_2015_ID = 471;
+    const int YEAR_2015_ID = 477;
     const string YEAR_2016 = '2016';
-    const int YEAR_2016_ID = 472;
+    const int YEAR_2016_ID = 478;
     const string YEAR_2017 = '2017';
-    const int YEAR_2017_ID = 473;
+    const int YEAR_2017_ID = 479;
     const string YEAR_2018 = '2018';
-    const int YEAR_2018_ID = 474;
+    const int YEAR_2018_ID = 480;
 
     // words from import test file companies.json used for the start page in order of appearance
     const string COMPANY = 'company';
     const string COMPANY_COM = 'legal entity made up of an association of people for the purpose of carrying on a commercial or industrial enterprise';
     const int COMPANY_ID = 270;
     const string ABB = 'ABB';
-    const int ABB_ID = 691;
+    const int ABB_ID = 698;
     const string VESTAS = 'Vestas';
-    const int VESTAS_ID = 692;
+    const int VESTAS_ID = 699;
 
     const string TEXT = 'text';
     const string HTML = 'html';
@@ -299,7 +315,7 @@ class word_names
     const string PROFIT = 'profit';
     const string GROSS = 'gross';
     const string COST = 'cost';
-    const int COST_ID = 405;
+    const int COST_ID = 406;
     const string REVENUE = 'revenue';
     // the parts of the concepts that the base setup defines as a triple, so that the XBRL import
     // re-declares the triple instead of joining the two tokens with "and" (import_convert_xbrl::CONCEPT_TRIPLES)
@@ -324,6 +340,12 @@ class word_names
     const string ACCUMULATED = 'accumulated';
     const string CREDIT = 'credit';
     const string CAPITAL = 'capital';
+    // the parts of the XBRL units that are no single word (import_convert_xbrl::UNIT_WORDS and UNIT_TRIPLES)
+    const string MWH = 'MWh';
+    const string BETA = 'beta';
+    // the plain unit and the year measure of the hand made unit facts (files::IMPORT_XBRL_UNIT_XML)
+    const string PURE = 'Pure';
+    const string UTR_YEAR = 'Y';
     // the parts of the concepts that the use case share_buy_sell_abb.json defines as a triple
     const string BACKLOG = 'backlog';
     const string ORDERS = 'orders';
@@ -343,25 +365,25 @@ class word_names
     const int HOUR_ID = 101;
     const string YEAR_2020_COM = 'the year 2020';
     const string YEAR_2021 = '2021';
-    const int YEAR_2021_ID = 759;
+    const int YEAR_2021_ID = 766;
     const string YEAR_2022 = '2022';
-    const int YEAR_2022_ID = 534;
+    const int YEAR_2022_ID = 540;
     const string YEAR_2023 = '2023';
-    const int YEAR_2023_ID = 758;
+    const int YEAR_2023_ID = 765;
     const string YEAR_2024 = '2024';
     const int YEAR_2024_ID = 372;
     const string YEAR_2025 = '2025';
-    const int YEAR_2025_ID = 757;
+    const int YEAR_2025_ID = 764;
     const string YEAR_2026 = '2026';
-    const int YEAR_2026_ID = 756;
+    const int YEAR_2026_ID = 763;
     const string YEAR_2027 = '2027';
-    const int YEAR_2027_ID = 755;
+    const int YEAR_2027_ID = 762;
     const string YEAR_2028 = '2028';
-    const int YEAR_2028_ID = 754;
+    const int YEAR_2028_ID = 761;
     const string YEAR_2029 = '2029';
-    const int YEAR_2029_ID = 753;
+    const int YEAR_2029_ID = 760;
     const string YEAR_2030 = '2030';
-    const int YEAR_2030_ID = 752;
+    const int YEAR_2030_ID = 759;
     const string LIGHT = 'light';
     const int LIGHT_ID = 84;
     const string SPEED = 'speed';
@@ -413,18 +435,18 @@ class word_names
     const string ANNUAL = 'annual';
     const int ANNUAL_ID = 369;
     const string EURO = 'Euro';
-    const int EURO_ID = 524;
+    const int EURO_ID = 530;
     const string EURO_COM = 'The euro (symbol: €; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.';
     const string DOLLAR = '$';
-    const int DOLLAR_ID = 538;
+    const int DOLLAR_ID = 544;
     const string EURO_SIGN = '€';
-    const int EURO_SIGN_ID = 540;
+    const int EURO_SIGN_ID = 546;
     // the words of the share unit of use_cases/pv_lifetime_balance.json
     const string SHARE = 'share';
-    const int SHARE_ID = 396;
+    const int SHARE_ID = 397;
     const string RATIO = 'ratio';
-    const int RATIO_ID = 410;
-    const int CURRENCY_ID = 487;
+    const int RATIO_ID = 411;
+    const int CURRENCY_ID = 493;
     const string US = 'US';
 
 

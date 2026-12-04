@@ -73,6 +73,12 @@ class xbrl
     const string FACT_UNIT = 'unit';
     const string FACT_VALUE = 'value';
 
+    // the XBRL measure of a number of shares e.g. the denominator of the unit "USDPerShare"
+    const string MEASURE_SHARES = 'xbrli:shares';
+    // the units of the ABB fileset whose id is no single word
+    const string UNIT_MEGAWATT_HOUR = 'Megawatt-Hour';
+    const string UNIT_EQUITY_BETA = 'EquityBeta';
+
     // keys used inside the segment array returned by import_convert_xbrl::extract_segment_sales()
     const string SEG_SECTOR = word_names::SECTOR;
     const string SEG_VALUE = self::FACT_VALUE;

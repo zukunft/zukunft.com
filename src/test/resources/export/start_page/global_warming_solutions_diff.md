@@ -12,7 +12,7 @@ Change the data or the table so that the export global warming solution has what
 
 ## Columns only in the export (3)
 
-- reduction potential in gigatonne CO2eq per year
+- reduction potential in gigatonne CO2-eq per year
 - gain per effort in billion EUR per person year
 - gain per effort in million htp per person year
 

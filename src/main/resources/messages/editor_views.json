@@ -123,6 +123,18 @@
       "name": "empty"
     },
     {
+      "name": "add"
+    },
+    {
+      "name": "delete"
+    },
+    {
+      "name": "mandatory"
+    },
+    {
+      "name": "suggested"
+    },
+    {
       "name": "expand"
     },
     {
@@ -283,6 +295,21 @@
     },
     {
       "name": "design"
+    },
+    {
+      "name": "problem"
+    },
+    {
+      "name": "global"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
     }
   ],
   "triples": [
@@ -573,6 +600,38 @@
       "verb": "can be",
       "to": "empty",
       "code_id": "system_row_empty"
+    },
+    {
+      "name": "add row (system)",
+      "description": "Flag: the table shows a button to add a row, which adds a new child of the row phrase in the sandbox of the user.",
+      "from": "row (system)",
+      "verb": "can be",
+      "to": "add",
+      "code_id": "system_row_add"
+    },
+    {
+      "name": "delete row (system)",
+      "description": "Flag: each row that the user has added shows a button to delete it.",
+      "from": "row (system)",
+      "verb": "can be",
+      "to": "delete",
+      "code_id": "system_row_delete"
+    },
+    {
+      "name": "mandatory add (system)",
+      "description": "A triple '<table phrase> has a <phrase>' that can be this keyword makes the add view ask for the phrase or a value of it for each new row e.g. the potential loss of a new global problem.",
+      "from": "add row (system)",
+      "verb": "can be",
+      "to": "mandatory",
+      "code_id": "system_add_mandatory"
+    },
+    {
+      "name": "suggested add (system)",
+      "description": "A triple '<table phrase> has a <phrase>' that can be this keyword makes the add view offer the phrase or a value of it for each new row, which the user can skip.",
+      "from": "add row (system)",
+      "verb": "can be",
+      "to": "suggested",
+      "code_id": "system_add_suggested"
     },
     {
       "name": "hierarchy (system)",
@@ -1141,6 +1200,64 @@
       "verb": "can be",
       "to": "version",
       "code_id": "system_view_version"
+    },
+    {
+      "name": "global problem",
+      "from": "problem",
+      "verb": "can be",
+      "to": "global"
+    },
+    {
+      "name": "potential loss",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "global problem add row",
+      "description": "the start table of the global problems shows a button to add a global problem",
+      "from": "global problem",
+      "verb": "has a",
+      "to": "add row (system)"
+    },
+    {
+      "name": "global problem delete row",
+      "description": "the start table of the global problems shows a button to delete a global problem that the user has added",
+      "from": "global problem",
+      "verb": "has a",
+      "to": "delete row (system)"
+    },
+    {
+      "name": "potential loss of a global problem",
+      "from": "global problem",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "mandatory potential loss of a global problem",
+      "description": "the add view asks for the potential loss of each new global problem",
+      "from": "potential loss of a global problem",
+      "verb": "can be",
+      "to": "mandatory add (system)"
+    },
+    {
+      "name": "potential gain of a global problem",
+      "from": "global problem",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "suggested potential gain of a global problem",
+      "description": "the add view offers the potential gain of each new global problem, which the user can skip",
+      "from": "potential gain of a global problem",
+      "verb": "can be",
+      "to": "suggested add (system)"
     }
   ],
   "components": [

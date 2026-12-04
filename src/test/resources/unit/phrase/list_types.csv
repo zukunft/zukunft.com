@@ -32,3 +32,4 @@ phrase_type_id,type_name,code_id,description,scaling_factor,symbol
 31,symbol,symbol,words that indicate e.g. that a table column contains a symbol,,
 32,rank,rank,words that indicate e.g. that a table column contains a ranking number,,
 33,ignore,ignore,words that indicate e.g. to set column names to be excluded from the import,,
+34,chemical formula,chemical_formula,"the formula of a chemical compound e.g. CO2, whose digits every page shows as subscript",,

@@ -103,7 +103,7 @@
       "name": "populist"
     },
     {
-      "name": "non-populist"
+      "name": "non"
     },
     {
       "name": "probability"
@@ -112,7 +112,10 @@
       "name": "fund"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
     },
     {
       "name": "frozen",
@@ -169,7 +172,10 @@
       "name": "variance"
     },
     {
-      "name": "15-year"
+      "name": "year"
+    },
+    {
+      "name": "15"
     },
     {
       "name": "aftermath"
@@ -251,6 +257,12 @@
       "from": "variance",
       "verb": "can be",
       "to": "high"
+    },
+    {
+      "name": "15-year",
+      "from": "year",
+      "verb": "of",
+      "to": "15"
     },
     {
       "name": "GDP per capita",
@@ -379,11 +391,23 @@
       "to": "populist"
     },
     {
+      "name": "non-populist",
+      "from": "populist",
+      "verb": "kind of",
+      "to": "non"
+    },
+    {
       "name": "non-populist leader",
       "from": "leader",
       "verb": "kind of",
       "to": "non-populist",
       "description": "a democratically elected leader who is not a populist"
+    },
+    {
+      "name": "European Union",
+      "from": "union",
+      "verb": "of",
+      "to": "Europe"
     },
     {
       "name": "EU fund",

@@ -67,6 +67,7 @@ include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'phrase_types.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED . 'api.php';
@@ -95,6 +96,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -1445,12 +1447,32 @@ class phrase_list extends sandbox_list_named
         $result = false;
         foreach ($this->symbol_triples() as $trp) {
             $other = $trp->get_to();
-            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id());
+            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id()
+                and !$this->is_qualifier_of($other, $phr, $page_lst) and !$this->is_qualifier_of($phr, $other, $page_lst));
             if ($is_other and $page_lst?->has_id((string)$other->id()) and $this->shortens_more($other, $phr)) {
                 $result = true;
             }
         }
         return $result;
+    }
+
+    /**
+     * a symbol of a phrase and of its qualifier is no ambiguous symbol, because both name the same unit e.g. "a" of year
+     * and of year (duration unit), so that a page with a lifetime in years still shows "CHF/a"
+     *
+     * @param phrase $qualified a phrase that might qualify the other e.g. year (duration unit)
+     * @param phrase $phr the phrase that might be qualified e.g. year
+     * @param phrase_list|null $page_lst the phrases of the page, which know the parts of a triple that the preload of
+     *                                   the symbols knows by its id and name only
+     * @return bool true if the qualified phrase is a triple whose from is the phrase
+     */
+    private function is_qualifier_of(phrase $qualified, phrase $phr, ?phrase_list $page_lst): bool
+    {
+        $cac_phr = $page_lst?->cached_phrase($qualified) ?? $qualified;
+        if ($cac_phr === $qualified) {
+            $cac_phr = $this->cached_phrase($qualified);
+        }
+        return ($cac_phr->is_triple() and $cac_phr->get_from()?->id() == $phr->id());
     }
 
     /**
@@ -2029,6 +2051,20 @@ class phrase_list extends sandbox_list_named
         foreach ($this->lst() as $phr) {
             if (!$phr->is_scaling($msg)) {
                 $result->add($phr, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the names of the chemical formulas of this list e.g. "CO2", whose digits every page lowers
+     */
+    function chemical_formula_names(user_message $msg): array
+    {
+        $result = [];
+        foreach ($this->lst() as $phr) {
+            if ($phr->obj()->is_type(phrase_types::CHEMICAL_FORMULA, $msg)) {
+                $result[] = $phr->name();
             }
         }
         return $result;

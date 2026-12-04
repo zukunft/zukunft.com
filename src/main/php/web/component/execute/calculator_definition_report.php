@@ -412,9 +412,10 @@ class calculator_definition_report
      * @param array $doc the data of the page as the editor exports it
      * @return array the data in which an object that the editor has added and that has no id yet has an id
      *               above the ids of its list, so that the page can show it like a saved object; a group id that
-     *               is a compact key is kept, and a new value or result gets an id above both lists
+     *               is a compact key is kept, and a new value or result gets an id above both lists; public for a
+     *               sample of a phraseData answer, which names an object that has no id yet by its name only
      */
-    private function with_ids(array $doc): array
+    function with_ids(array $doc): array
     {
         foreach (self::OBJECT_LISTS as $fld) {
             $objects = $doc[$fld] ?? [];

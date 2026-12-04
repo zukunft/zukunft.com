@@ -1,0 +1,1198 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    "spending gain for education 2026"
+  ],
+  "description": "Use case: the gain calculator of the row education of the start page ranking with its solution spending, a higher and better targeted public spending on education, as shown by the system view 'Calculator' for the phrase 'spending gain for education 2026'. The page takes the potential loss of education of the start page table, 0.55 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the learning poverty that can be avoided by 2030 (the World Bank target to cut it by at least half), the share of this reduction that needs additional money and not only a better use of the existing budgets, and the probability that the spending rises to the needed level and goes to cost-effective approaches in every low and middle income country. With the default drivers the loss reduction is the 5 percent of the start page and the potential gain 0.0275 trillion EUR per year, the 0.03 of the table.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "education"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "learning"
+    },
+    {
+      "name": "poverty"
+    },
+    {
+      "name": "funding"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "probability"
+    },
+    {
+      "name": "fulfillment"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "avoidable"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "education spending",
+      "description": "the public spending on education; the solution shown for education on the start page",
+      "from": "spending",
+      "verb": "of",
+      "to": "education"
+    },
+    {
+      "name": "learning poverty",
+      "description": "the share of ten year olds in low and middle income countries who cannot read and understand a simple text",
+      "from": "poverty",
+      "verb": "of",
+      "to": "learning"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "reduction potential",
+      "from": "potential",
+      "verb": "of",
+      "to": "reduction",
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+    },
+    {
+      "name": "fulfillment probability",
+      "from": "probability",
+      "verb": "of",
+      "to": "fulfillment",
+      "description": "Criterion: probability that the reduction potential is actually delivered once the initial setup is done, reflecting political, social and technical execution risk. Dimensionless, 0 to 1. Range spans about one standard deviation."
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "spending gain for education",
+      "description": "the gain of the education spending: the part of the potential loss of education that a higher and better targeted public spending on education avoids; the base phrase of the gain calculator with its lists and texts",
+      "from": "gain",
+      "verb": "of",
+      "to": "education spending"
+    },
+    {
+      "name": "spending gain for education 2026",
+      "description": "the page phrase of the gain calculator of the solution spending of the education row of the start page, which finds the lists and the texts of the page through spending gain for education",
+      "from": "spending gain for education",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "education gain calculator",
+      "description": "the gain calculator makes the education row of the start page more precise by the gain of its solution spending",
+      "from": "spending gain for education 2026",
+      "verb": "refines",
+      "to": "education"
+    },
+    {
+      "name": "education gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the education row of the start page and not its potential loss",
+      "from": "spending gain for education 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "spending gain for education avoidable share",
+      "description": "the share of the learning poverty, and so of the potential loss of education, that can be avoided by 2030 if every low and middle income country makes the progress of the best performing countries",
+      "from": "avoidable",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education funding share",
+      "description": "the share of the avoidable reduction of the learning poverty that needs additional money, e.g. for teachers, classrooms and books, and that a better use of the existing education budgets cannot reach",
+      "from": "funding",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education fulfillment probability",
+      "description": "the probability that the public spending on education rises to the needed level and goes to cost-effective approaches in every low and middle income country",
+      "from": "fulfillment probability",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education reduction potential",
+      "description": "the share of the potential loss of education that the education spending avoids once it is in place everywhere: the avoidable share times the funding share",
+      "from": "reduction potential",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education loss reduction",
+      "description": "the share of the potential loss of education that the education spending avoids: the reduction potential times the fulfillment probability",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education potential loss",
+      "description": "the potential loss of education per year of the start page table, the loss that the education spending reduces",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education potential gain",
+      "description": "the potential gain of the education spending per year: the potential loss of education times the loss reduction",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "spending gain for education"
+    },
+    {
+      "name": "spending gain for education field avoidable share",
+      "from": "spending gain for education avoidable share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "spending gain for education field funding share",
+      "from": "spending gain for education funding share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "spending gain for education field fulfillment probability",
+      "from": "spending gain for education fulfillment probability",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "spending gain for education field potential loss",
+      "from": "spending gain for education potential loss",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "spending gain for education label",
+      "description": "Gain of a higher and better targeted education spending",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education hint",
+      "description": "How much of the yearly loss of the learning poverty does a higher and better targeted education spending avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education more",
+      "description": "The start page counts the potential loss of education at about 0.5 % of the world GDP, 0.55 trillion EUR per year: the earnings lost because children cannot read and understand a simple text at the age of ten. Its solution is a higher and better targeted public spending on education. This page builds the share of the loss that the solution avoids from three drivers. The World Bank target is to cut the learning poverty by at least half by 2030; even if every country made the progress of the top performers, the rate would fall from 53 % in 2015 only to 27 % in 2030 {source:Azevedo et al. (2021) Will every child be able to read by 2030}. A part of this reduction needs more money, because low and lower-middle income countries lack about USD 97 billion per year to reach their national education targets {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}; the other part comes from a better use of the existing budgets, e.g. by the smart buys that support teachers and parents {source:Akyeampong et al. 2023}. And the money has to arrive in every country. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "spending gain for education sources",
+      "description": "{source:Azevedo et al. (2021) Will every child be able to read by 2030}{source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}{source:Akyeampong et al. 2023}{source:IMF World Economic Outlook 2024}",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "spending gain for education inputs",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "spending gain for education inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "spending gain for education inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education input avoidable share",
+      "from": "spending gain for education inputs",
+      "verb": "has a",
+      "to": "spending gain for education avoidable share"
+    },
+    {
+      "name": "spending gain for education input avoidable share label",
+      "description": "Avoidable share of the learning poverty",
+      "from": "spending gain for education input avoidable share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education input avoidable share hint",
+      "description": "Share of the learning poverty, and so of its loss, that can be avoided by 2030: the World Bank target is to cut it by at least half; if every country reduced it like the top performers of 2000 to 2015, it would fall from 53 % to 27 %, a cut of about one half {source:Azevedo et al. (2021) Will every child be able to read by 2030}",
+      "from": "spending gain for education input avoidable share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education input avoidable share slider",
+      "from": "spending gain for education input avoidable share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "spending gain for education input funding share",
+      "from": "spending gain for education inputs",
+      "verb": "has a",
+      "to": "spending gain for education funding share"
+    },
+    {
+      "name": "spending gain for education input funding share label",
+      "description": "Share that needs additional money",
+      "from": "spending gain for education input funding share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education input funding share hint",
+      "description": "Share of the avoidable reduction that needs more money for teachers, classrooms and books and that a better use of the existing budgets cannot reach. Assumed at one half: low and lower-middle income countries lack about USD 97 billion per year to reach their national education targets {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, while inputs without addressing the underlying problems are rated a bad buy and several cost-effective approaches need little money {source:Akyeampong et al. 2023}",
+      "from": "spending gain for education input funding share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education input funding share slider",
+      "from": "spending gain for education input funding share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "spending gain for education input funding share order",
+      "from": "spending gain for education input funding share",
+      "verb": "is follower of",
+      "to": "spending gain for education input avoidable share"
+    },
+    {
+      "name": "spending gain for education input fulfillment probability",
+      "from": "spending gain for education inputs",
+      "verb": "has a",
+      "to": "spending gain for education fulfillment probability"
+    },
+    {
+      "name": "spending gain for education input fulfillment probability label",
+      "description": "Probability that the spending is in place",
+      "from": "spending gain for education input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education input fulfillment probability hint",
+      "description": "Probability that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches; assumed at one in five, because two thirds of the low and lower-middle income countries cut their public education spending after the onset of the pandemic {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}",
+      "from": "spending gain for education input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education input fulfillment probability slider",
+      "from": "spending gain for education input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "spending gain for education input fulfillment probability order",
+      "from": "spending gain for education input fulfillment probability",
+      "verb": "is follower of",
+      "to": "spending gain for education input funding share"
+    },
+    {
+      "name": "spending gain for education assumptions",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "spending gain for education assumptions label",
+      "description": "Assumptions",
+      "from": "spending gain for education assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education assumption potential loss",
+      "from": "spending gain for education assumptions",
+      "verb": "has a",
+      "to": "spending gain for education potential loss"
+    },
+    {
+      "name": "spending gain for education assumption potential loss label",
+      "description": "Potential loss of education per year",
+      "from": "spending gain for education assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education assumption potential loss hint",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.5 % of it that the learning poverty is assumed to cost per year; its own calculator, education loss 2026, explains it",
+      "from": "spending gain for education assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education headline",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "spending gain for education headline label",
+      "description": "Potential gain of the education spending",
+      "from": "spending gain for education headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education headline hint",
+      "description": "A higher and better targeted education spending avoids {result:spending gain for education loss reduction:1} % of the potential loss of education of {result:spending gain for education potential loss:2} trillion EUR per year, a potential gain of {result:spending gain for education potential gain:4} trillion EUR per year: {result:spending gain for education avoidable share:0} % of the learning poverty is avoidable, {result:spending gain for education funding share:0} % of that needs additional money, and the spending is in place with a probability of {result:spending gain for education fulfillment probability:0} %. With the default drivers the gain is 0.0275 trillion EUR per year, the 0.03 trillion EUR per year of the start page table.",
+      "from": "spending gain for education headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education headline gain",
+      "from": "spending gain for education headline",
+      "verb": "with",
+      "to": "spending gain for education potential gain"
+    },
+    {
+      "name": "spending gain for education headline gain label",
+      "description": "Potential gain, trillion EUR per year",
+      "from": "spending gain for education headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education headline loss reduction",
+      "from": "spending gain for education headline",
+      "verb": "with",
+      "to": "spending gain for education loss reduction"
+    },
+    {
+      "name": "spending gain for education headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "spending gain for education headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education headline loss reduction order",
+      "from": "spending gain for education headline loss reduction",
+      "verb": "is follower of",
+      "to": "spending gain for education headline gain"
+    },
+    {
+      "name": "spending gain for education headline potential loss",
+      "from": "spending gain for education headline",
+      "verb": "with",
+      "to": "spending gain for education potential loss"
+    },
+    {
+      "name": "spending gain for education headline potential loss label",
+      "description": "Potential loss of education per year",
+      "from": "spending gain for education headline potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education headline potential loss order",
+      "from": "spending gain for education headline potential loss",
+      "verb": "is follower of",
+      "to": "spending gain for education headline loss reduction"
+    },
+    {
+      "name": "spending gain for education columns",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "spending gain for education columns label",
+      "description": "How the gain is built",
+      "from": "spending gain for education columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education column annual",
+      "from": "spending gain for education columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "spending gain for education column annual label",
+      "description": "Per year",
+      "from": "spending gain for education column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education row groups",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "spending gain for education rows loss reduction",
+      "from": "spending gain for education row groups",
+      "verb": "has a",
+      "to": "loss reduction"
+    },
+    {
+      "name": "spending gain for education rows loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "spending gain for education rows loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education row reduction potential",
+      "from": "spending gain for education rows loss reduction",
+      "verb": "has a",
+      "to": "spending gain for education reduction potential"
+    },
+    {
+      "name": "spending gain for education row reduction potential label",
+      "description": "Reduction potential once in place everywhere",
+      "from": "spending gain for education row reduction potential",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education row reduction potential hint",
+      "description": "{result:spending gain for education avoidable share:0} % avoidable times {result:spending gain for education funding share:0} % that needs additional money",
+      "from": "spending gain for education row reduction potential",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education row loss reduction",
+      "from": "spending gain for education rows loss reduction",
+      "verb": "has a",
+      "to": "spending gain for education loss reduction"
+    },
+    {
+      "name": "spending gain for education row loss reduction label",
+      "description": "Loss reduction",
+      "from": "spending gain for education row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education row loss reduction hint",
+      "description": "the reduction potential times the probability of {result:spending gain for education fulfillment probability:0} % that the spending is in place",
+      "from": "spending gain for education row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education row loss reduction highlight",
+      "from": "spending gain for education row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "spending gain for education row loss reduction order",
+      "from": "spending gain for education row loss reduction",
+      "verb": "is follower of",
+      "to": "spending gain for education row reduction potential"
+    },
+    {
+      "name": "spending gain for education rows gain",
+      "from": "spending gain for education row groups",
+      "verb": "has a",
+      "to": "gain"
+    },
+    {
+      "name": "spending gain for education rows gain label",
+      "description": "Gain in trillion EUR per year",
+      "from": "spending gain for education rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education rows gain order",
+      "from": "spending gain for education rows gain",
+      "verb": "is follower of",
+      "to": "spending gain for education rows loss reduction"
+    },
+    {
+      "name": "spending gain for education row potential loss",
+      "from": "spending gain for education rows gain",
+      "verb": "has a",
+      "to": "spending gain for education potential loss"
+    },
+    {
+      "name": "spending gain for education row potential loss label",
+      "description": "Potential loss of education",
+      "from": "spending gain for education row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education row potential loss hint",
+      "description": "the number of the start page table, explained by its own calculator",
+      "from": "spending gain for education row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education row potential gain",
+      "from": "spending gain for education rows gain",
+      "verb": "has a",
+      "to": "spending gain for education potential gain"
+    },
+    {
+      "name": "spending gain for education row potential gain label",
+      "description": "Potential gain",
+      "from": "spending gain for education row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education row potential gain hint",
+      "description": "the potential loss times the loss reduction of {result:spending gain for education loss reduction:1} %",
+      "from": "spending gain for education row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "spending gain for education row potential gain highlight",
+      "from": "spending gain for education row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "spending gain for education row potential gain order",
+      "from": "spending gain for education row potential gain",
+      "verb": "is follower of",
+      "to": "spending gain for education row potential loss"
+    },
+    {
+      "name": "spending gain for education notes",
+      "from": "spending gain for education",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "spending gain for education notes label",
+      "description": "Notes",
+      "from": "spending gain for education notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education note learning poverty",
+      "description": "The start page sets the loss reduction of the education spending equal to an assumed fall of the learning poverty by 5 %. This page keeps the 5 % only as the default result and builds it from the three drivers above: one half avoidable times one half that needs additional money times a probability of one in five that the spending is in place. The learning poverty has risen since the target was set: from 57 % before the pandemic to an estimated 70 % of the ten year olds in low and middle income countries {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, so the avoidable share is a share of a larger rate. The money gap is about USD 97 billion, about 0.09 trillion EUR, per year {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, more than the 0.03 trillion EUR of yearly gain counted here, because the gain of a child who learns to read shows in the earnings of a whole working life, while this page counts only the yearly share of the loss.",
+      "from": "spending gain for education notes",
+      "verb": "has a",
+      "to": "learning poverty"
+    },
+    {
+      "name": "spending gain for education note learning poverty label",
+      "description": "Why 5 percent",
+      "from": "spending gain for education note learning poverty",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education note model limits",
+      "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the spending is raised and until the children who learn to read earn more are not counted; the avoidable share is a reduction of the learning poverty and is applied to the loss in GDP unchanged; the funding share and the fulfillment probability are assumed for all low and middle income countries together without a split by income or region; the 32 compared education solutions of the start page, which are parts of the solution spending, are not added, because they act on the same avoidable loss",
+      "from": "spending gain for education notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "spending gain for education note model limits label",
+      "description": "Model limits",
+      "from": "spending gain for education note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "spending gain for education note model limits order",
+      "from": "spending gain for education note model limits",
+      "verb": "is follower of",
+      "to": "spending gain for education note learning poverty"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "spending gain for education reduction potential formula",
+      "description": "the share of the potential loss of education that the education spending avoids once it is in place everywhere: the avoidable share of the learning poverty times the share of it that needs additional money",
+      "expression": "\"spending gain for education reduction potential\",\"percent\" = \"spending gain for education avoidable share\" * \"spending gain for education funding share\"",
+      "assigned": [
+        "spending gain for education avoidable share",
+        "spending gain for education funding share"
+      ]
+    },
+    {
+      "name": "spending gain for education loss reduction formula",
+      "description": "the share of the potential loss of education that the education spending avoids: the reduction potential times the probability that the spending rises to the needed level and goes to cost-effective approaches everywhere, the same chain as the loss reduction of the compared education solutions",
+      "expression": "\"spending gain for education loss reduction\",\"percent\" = \"spending gain for education reduction potential\" * \"spending gain for education fulfillment probability\"",
+      "assigned": [
+        "spending gain for education fulfillment probability",
+        "spending gain for education reduction potential"
+      ]
+    },
+    {
+      "name": "spending gain for education potential gain formula",
+      "description": "the potential gain of the education spending in trillion EUR per year: the potential loss of education times the loss reduction, so that the gain is never bigger than the loss",
+      "expression": "\"spending gain for education potential gain\",\"trillion\",\"EUR\" = \"spending gain for education potential loss\" * \"spending gain for education loss reduction\"",
+      "assigned": [
+        "spending gain for education loss reduction",
+        "spending gain for education potential loss"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Azevedo et al. (2021) Will every child be able to read by 2030",
+      "description": "Azevedo, J. P., Goldemberg, D., Montoya, S., Nayar, R., Rogers, H., Saavedra, J., Stacy, B. (2021): Will every child be able to read by 2030? World Bank blog Let's Talk Development, 3 May 2021. The World Bank target is by 2030 to reduce by at least half the share of children in low and middle income countries who cannot read by age 10; with the progress rate of 2000 to 2017, 44 percent of the children in 2030 will still be unable to read at age 10; if every country reduced the learning poverty like the top performers over the 2000 to 2015 period, the global learning poverty rate could be reduced from 53 percent in 2015 only to 27 percent in 2030.",
+      "url": "https://blogs.worldbank.org/en/developmenttalk/will-every-child-be-able-read-2030"
+    },
+    {
+      "name": "UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks",
+      "description": "UNESCO Global Education Monitoring Report (2023): Can countries afford their national SDG 4 benchmarks? Policy paper, reported by UN News on 14 April 2023 as 'New UNESCO report reveals $97 billion barrier to reaching education targets'. Without USD 97 billion of extra funding per year, low and lower-middle income countries will fail to meet their 2030 national education targets; the largest gap is in sub-Saharan Africa with USD 70 billion per year; around one third of the gap could be filled if donors fulfilled their aid commitments; two thirds of the low and lower-middle income countries cut their public education spending in the first year after the onset of the pandemic.",
+      "url": "https://news.un.org/en/node/1135697"
+    },
+    {
+      "name": "Akyeampong et al. 2023",
+      "description": "Akyeampong et al. (2023) Cost-Effective Approaches to Improve Global Learning: What does recent evidence tell us are Smart Buys for improving learning in low- and middle-income countries?",
+      "url": "https://www.worldbank.org/en/news/press-release/2023/05/09/education-smart-buys-cost-effectively-supporting-teachers-and-parents-can-lead-to-significant-learning-improvements"
+    },
+    {
+      "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+      "description": "World Bank press release of 23 June 2022 on The State of Global Learning Poverty: 2022 Update by the World Bank, UNESCO, UNICEF, FCDO, USAID and the Bill & Melinda Gates Foundation. The learning poverty in low and middle income countries rose from 57 percent before the pandemic to an estimated 70 percent; the current generation of students is at risk of losing USD 21 trillion in potential lifetime earnings in present value, the equivalent of 17 percent of today's global GDP, up from the USD 17 trillion estimated in 2021.",
+      "url": "https://www.worldbank.org/en/news/press-release/2022/06/23/70-of-10-year-olds-now-in-learning-poverty-unable-to-read-and-understand-a-simple-text"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "spending gain for education avoidable share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "spending gain for education avoidable share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "spending gain for education avoidable share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "spending gain for education funding share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "spending gain for education funding share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "spending gain for education funding share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "spending gain for education fulfillment probability"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "spending gain for education fulfillment probability"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "spending gain for education fulfillment probability"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "spending gain for education potential loss"
+      ],
+      "number": 5
+    },
+    {
+      "words": [
+        "field limit down",
+        "spending gain for education potential loss"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "spending gain for education potential loss"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "spending gain for education potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "spending gain for education potential gain"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "percent",
+        "spending gain for education 2026",
+        "spending gain for education avoidable share"
+      ],
+      "source": "Azevedo et al. (2021) Will every child be able to read by 2030",
+      "description": "the World Bank target to reduce the learning poverty by at least half by 2030; if every country reduced it like the top performers of 2000 to 2015, it would fall from 53 to 27 percent, a cut of 49 percent; a reduction of the learning poverty, used here as the share of the loss in GDP",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "spending gain for education 2026",
+        "spending gain for education funding share"
+      ],
+      "description": "one half of the avoidable reduction of the learning poverty needs additional money; no study states this share, the UNESCO financing gap of USD 97 billion per year shows that the money is missing, and the smart buys of the GEEAP show that a part of the reduction needs a better use of the budgets rather than more money",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "spending gain for education 2026",
+        "spending gain for education funding share"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "spending gain for education 2026",
+        "spending gain for education fulfillment probability"
+      ],
+      "description": "a probability of one in five that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches, because two thirds of these countries cut their education spending after the onset of the pandemic",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "spending gain for education 2026",
+        "spending gain for education fulfillment probability"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "spending gain for education 2026",
+        "spending gain for education potential loss"
+      ],
+      "description": "the potential loss of education per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.4998 percent that the learning poverty costs per year (problem_education.json), rounded as the table shows it",
+      "number": 0.55
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "spending gain for education 2026",
+        "spending gain for education potential loss"
+      ],
+      "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of education",
+      "number": 0.2
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "spending gain for education 2026",
+        "assumed",
+        "percent",
+        "spending gain for education avoidable share",
+        "spending gain for education funding share"
+      ],
+      "formula": "spending gain for education reduction potential formula",
+      "words": [
+        "spending gain for education 2026",
+        "spending gain for education reduction potential",
+        "percent"
+      ],
+      "number": "0.25",
+      "note": "0.5 * 0.5"
+    },
+    {
+      "context": [
+        "spending gain for education 2026",
+        "assumed",
+        "percent",
+        "spending gain for education fulfillment probability",
+        "spending gain for education reduction potential"
+      ],
+      "formula": "spending gain for education loss reduction formula",
+      "words": [
+        "spending gain for education 2026",
+        "spending gain for education loss reduction",
+        "percent"
+      ],
+      "number": "0.05",
+      "note": "0.25 * 0.2"
+    },
+    {
+      "context": [
+        "spending gain for education 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "spending gain for education loss reduction",
+        "spending gain for education potential loss",
+        "trillion"
+      ],
+      "formula": "spending gain for education potential gain formula",
+      "words": [
+        "spending gain for education 2026",
+        "spending gain for education potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.0275",
+      "note": "0.55 * 0.05"
+    }
+  ]
+}

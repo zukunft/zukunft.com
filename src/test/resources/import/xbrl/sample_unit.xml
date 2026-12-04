@@ -1,0 +1,27 @@
+<xbrli:unit id="USDPerShare">
+  <xbrli:divide>
+    <xbrli:unitNumerator>
+      <xbrli:measure>iso4217:USD</xbrli:measure>
+    </xbrli:unitNumerator>
+    <xbrli:unitDenominator>
+      <xbrli:measure>xbrli:shares</xbrli:measure>
+    </xbrli:unitDenominator>
+  </xbrli:divide>
+</xbrli:unit>
+<xbrli:unit id="CHFPerShareYear">
+  <xbrli:divide>
+    <xbrli:unitNumerator>
+      <xbrli:measure>iso4217:CHF</xbrli:measure>
+    </xbrli:unitNumerator>
+    <xbrli:unitDenominator>
+      <xbrli:measure>xbrli:shares</xbrli:measure>
+      <xbrli:measure>utr:Y</xbrli:measure>
+    </xbrli:unitDenominator>
+  </xbrli:divide>
+</xbrli:unit>
+<xbrli:unit id="Pure">
+  <xbrli:measure>xbrli:pure</xbrli:measure>
+</xbrli:unit>
+<us-gaap:Dividends decimals="2" contextRef="D2013" unitRef="USDPerShare">0.68</us-gaap:Dividends>
+<us-gaap:Dividends decimals="2" contextRef="D2013" unitRef="CHFPerShareYear">0.68</us-gaap:Dividends>
+<us-gaap:Leverage decimals="2" contextRef="D2013" unitRef="Pure">0.5</us-gaap:Leverage>

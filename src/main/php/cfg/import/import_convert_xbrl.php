@@ -278,6 +278,24 @@ class import_convert_xbrl
         verbs::WITH => verbs::WITH_NAME,
     ];
 
+    // the measure whose word is not its local name: the singular share like "earnings per share" of accounting.json
+    const array MEASURE_WORDS = [
+        xbrl::MEASURE_SHARES => word_names::SHARE,
+    ];
+    // the plain units whose id is no single word with the word or the triple that is written instead
+    // e.g. the unit symbol MWh of units.json for "Megawatt-Hour"
+    const array UNIT_WORDS = [
+        xbrl::UNIT_MEGAWATT_HOUR => word_names::MWH,
+    ];
+    const array UNIT_TRIPLES = [
+        xbrl::UNIT_EQUITY_BETA => [
+            json_fields::NAME => triple_names::EQUITY_BETA,
+            json_fields::EX_FROM => word_names::BETA,
+            json_fields::EX_VERB => verbs::KIND_OF_NAME,
+            json_fields::EX_TO => word_names::EQUITY,
+        ],
+    ];
+
 
     /**
      * unzip an XBRL fileset .zip into a uniquely-named subfolder of $target_root
@@ -603,6 +621,44 @@ class import_convert_xbrl
     }
 
     /**
+     * get the measures of the units of an XBRL instance like the Arelle ModelUnit
+     * e.g. "USDPerShare" leads to [["iso4217:USD"], ["xbrli:shares"]] with the numerator and the denominator measures
+     * and the plain unit "Pure" to [["xbrli:pure"], []]
+     *
+     * @param string $instance_xml the XBRL instance document or a facts snippet with the unit definitions
+     * @return array the numerator and the denominator measures with the unit id as key
+     */
+    function extract_units(string $instance_xml): array
+    {
+        $result = [];
+        $pattern = '/<xbrli:unit id="([^"]+)">(.*?)<\/xbrli:unit>/s';
+        if (preg_match_all($pattern, $instance_xml, $matches, PREG_SET_ORDER) > 0) {
+            foreach ($matches as $match) {
+                $parts = explode('<xbrli:unitDenominator>', $match[2]);
+                $numerator = $this->unit_measures($parts[0]);
+                $denominator = $this->unit_measures($parts[1] ?? '');
+                $result[$match[1]] = [$numerator, $denominator];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * get the measures of a part of an XBRL unit definition
+     *
+     * @param string $unit_xml the unit definition or the part of it e.g. the denominator
+     * @return array the measures e.g. ["xbrli:shares"]
+     */
+    private function unit_measures(string $unit_xml): array
+    {
+        $result = [];
+        if (preg_match_all('/<xbrli:measure>\s*([^<\s]+)\s*<\/xbrli:measure>/', $unit_xml, $matches) > 0) {
+            $result = $matches[1];
+        }
+        return $result;
+    }
+
+    /**
      * get an attribute value from the attribute part of an XBRL fact tag
      *
      * @param string $attributes the attribute part of the fact tag
@@ -700,6 +756,7 @@ class import_convert_xbrl
      * @param array  $concepts the concept names used in the calculation linkbase
      * @param array  $facts all facts of the instance as extracted with extract_facts
      * @param user_message $msg to report the inconsistencies of the facts
+     * @param array  $unit_measures the units of the facts as extracted with extract_units
      * @return array the data structure ready to be encoded as JSON
      */
     function build_data(
@@ -711,7 +768,8 @@ class import_convert_xbrl
         string        $currency = '',
         array         $calc_arcs = [],
         array         $concepts = [],
-        array         $facts = []
+        array         $facts = [],
+        array         $unit_measures = []
     ): array
     {
         $year = $this->year_of_file_name($file_name);
@@ -817,7 +875,7 @@ class import_convert_xbrl
         // add the values of all full year facts of the instance
         // e.g. the fair value disclosures with the dimension members as words
         if (count($facts) > 0) {
-            foreach ($this->facts_json($facts, $source_name, $words, $triples, $msg) as $fact_value) {
+            foreach ($this->facts_json($facts, $unit_measures, $source_name, $words, $triples, $msg) as $fact_value) {
                 $values[] = $fact_value;
             }
         }
@@ -1075,14 +1133,16 @@ class import_convert_xbrl
      * are reported as inconsistencies via the user message
      *
      * @param array $facts the facts as extracted with extract_facts
+     * @param array $unit_measures the units of the facts as extracted with extract_units
      * @param string $source_name the name of the import source of the values
      * @param array $words extended with the words of the years, units, concepts and members
-     * @param array $triples extended with the triples of the concept phrases
+     * @param array $triples extended with the triples of the unit and the concept phrases
      * @param user_message $msg to report the inconsistencies of the facts
      * @return array the import json of the values
      */
     private function facts_json(
         array        $facts,
+        array        $unit_measures,
         string       $source_name,
         array        &$words,
         array        &$triples,
@@ -1123,8 +1183,9 @@ class import_convert_xbrl
         foreach ($years as $year) {
             $words[] = [json_fields::NAME => $year, json_fields::TYPE_NAME => phrase_type_shared::TIME];
         }
+        $unit_names = [];
         foreach ($units as $unit) {
-            $words[] = [json_fields::NAME => $unit];
+            $unit_names[$unit] = $this->unit_phrase($unit, $unit_measures, $words, $triples);
         }
 
         // one phrase hierarchy per concept and one value per fact
@@ -1145,7 +1206,7 @@ class import_convert_xbrl
                 $names[] = $this->decompose_member($member, $words, $triples);
             }
             if ($fact[xbrl::FACT_UNIT] != '') {
-                $names[] = $fact[xbrl::FACT_UNIT];
+                $names[] = $unit_names[$fact[xbrl::FACT_UNIT]];
             }
             $names[] = $this->context_year($fact[xbrl::FACT_CONTEXT]);
             $value_key = implode(' ', $names);
@@ -1163,6 +1224,63 @@ class import_convert_xbrl
             }
         }
         return $values;
+    }
+
+    /**
+     * the phrase of an XBRL unit, so that a unit is never a joined word
+     * e.g. the triple "USD per share" of the divide unit "USDPerShare" or the word "Pure" of the plain unit "Pure"
+     *
+     * @param string $unit_id the unit id that a fact refers to e.g. "USDPerShare"
+     * @param array $unit_measures the units of the facts as extracted with extract_units
+     * @param array $words extended with the words of the unit
+     * @param array $triples extended with the triples of the unit
+     * @return string the name of the unit phrase that the values use
+     */
+    private function unit_phrase(string $unit_id, array $unit_measures, array &$words, array &$triples): string
+    {
+        [$numerator, $denominator] = $unit_measures[$unit_id] ?? [[], []];
+        if (key_exists($unit_id, self::UNIT_TRIPLES)) {
+            $trp_json = self::UNIT_TRIPLES[$unit_id];
+            $words[] = [json_fields::NAME => $trp_json[json_fields::EX_FROM]];
+            $words[] = [json_fields::NAME => $trp_json[json_fields::EX_TO]];
+            $triples[] = $trp_json;
+            $result = $trp_json[json_fields::NAME];
+        } elseif (count($numerator) > 0 and count($denominator) > 0) {
+            $from = $this->measure_phrase($numerator, $words, $triples);
+            $to = $this->measure_phrase($denominator, $words, $triples);
+            $result = $from . ' ' . verbs::PER_NAME . ' ' . $to;
+            $this->add_phrase_triple($triples, $result, $from, verbs::PER_NAME, $to);
+        } else {
+            $result = self::UNIT_WORDS[$unit_id] ?? $unit_id;
+            $words[] = [json_fields::NAME => $result];
+        }
+        return $result;
+    }
+
+    /**
+     * the phrase of the measures of one side of an XBRL divide unit e.g. the word "share" of "xbrli:shares"
+     * or the triple "share times Y" of the product of "xbrli:shares" and "utr:Y"
+     *
+     * @param array $measures the measures of the numerator or the denominator e.g. ["xbrli:shares"]
+     * @param array $words extended with one word per measure
+     * @param array $triples extended with the triples of a product of measures
+     * @return string the name of the phrase
+     */
+    private function measure_phrase(array $measures, array &$words, array &$triples): string
+    {
+        $result = '';
+        foreach ($measures as $measure) {
+            $name = self::MEASURE_WORDS[$measure] ?? library::str_right_of_or_all($measure, ':');
+            $words[] = [json_fields::NAME => $name];
+            if ($result == '') {
+                $result = $name;
+            } else {
+                $product = $result . ' ' . verbs::TIMES_NAME . ' ' . $name;
+                $this->add_phrase_triple($triples, $product, $result, verbs::TIMES_NAME, $name);
+                $result = $product;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -1351,8 +1469,10 @@ class import_convert_xbrl
 
         // get all facts of the instance to convert e.g. the fair value disclosures
         $facts = $this->extract_facts($instance_xml);
+        $unit_measures = $this->extract_units($instance_xml);
 
-        $data = $this->build_data($segments, $file_name, $msg, $time, $statement, $currency, $calc_arcs, $concepts, $facts);
+        $data = $this->build_data(
+            $segments, $file_name, $msg, $time, $statement, $currency, $calc_arcs, $concepts, $facts, $unit_measures);
         return library::json_for_humans($data);
     }
 
@@ -1449,7 +1569,8 @@ class import_convert_xbrl
         $words = [];
         $words[] = [json_fields::NAME => self::ISSUER_ABB];
         $triples = [];
-        $values = $this->facts_json($facts, $source_name, $words, $triples, $msg);
+        $unit_measures = $this->extract_units($facts_xml);
+        $values = $this->facts_json($facts, $unit_measures, $source_name, $words, $triples, $msg);
         $words = $this->unique_words($words);
         $triples = $this->unique_triples($triples);
 

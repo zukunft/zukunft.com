@@ -7,7 +7,8 @@
     {"name": "aluminium"},
     {"name": "assumed"},
     {"name": "burden"},
-    {"name": "CO2-eq", "description": "carbon dioxide equivalent"},
+    {"name": "CO2"},
+    {"name": "equivalent"},
     {"name": "confidence", "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."},
     {"name": "conversion"},
     {"name": "cost"},
@@ -49,6 +50,7 @@
     {"name": "value", "description": "a stored number; reference the provenance qualifier triple, not this bare word"}
   ],
   "triples": [
+    {"name": "CO2-eq", "description": "carbon dioxide equivalent", "from": "equivalent", "verb": "of", "to": "CO2"},
     {
       "name": "aluminium recycling",
       "from": "recycling",

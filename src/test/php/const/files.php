@@ -99,7 +99,8 @@ class files
     CONST string PV_LIFETIME_BALANCE_NO_JS = 'pv_lifetime_balance_no_js';
     // the calculator page of the example PV installation that the browser builds with javascript, next to pv_lifetime_balance_no_js.html
     CONST string PV_LIFETIME_BALANCE_JS = 'pv_lifetime_balance_js';
-    // the hand made target layout of the PV calculator page, which no test changes
+    // the hand made target layout of the PV calculator page, which no test changes; the label of a reference mix names
+    // the triple CO2-eq after the words electricity and Europe like the generated page
     CONST string PV_LIFETIME_BALANCE_SAMPLE = 'pv_lifetime_balance_sample';
     // the end of the name of a hand made target page next to the page that a use case view renders
     CONST string SAMPLE_SUFFIX = '_sample';
@@ -295,6 +296,9 @@ class files
     // the scenarios that press Import and choose the json file of a page or a file that is no json
     CONST string SCENARIO_IMPORT_FILE = 'import_file';
     CONST string SCENARIO_IMPORT_NO_JSON = 'import_no_json';
+    // the scenario that chooses a file whose names are wrong in any import, and the one of the editor without a pod
+    CONST string SCENARIO_IMPORT_INVALID = 'import_invalid';
+    CONST string SCENARIO_IMPORT_OFFLINE = 'import_offline';
     // the messages of the scenarios that the write test saves and undoes
     CONST string UPDATE_PUT_PV_CAPACITY_LABEL = test_paths::WEB_CALCULATOR_EDITOR_RES . self::UI_PUT_PREFIX . self::SCENARIO_PV_CAPACITY_LABEL . self::JSON;
     CONST string UPDATE_PUT_SOURCE_DESCRIPTION = test_paths::WEB_CALCULATOR_EDITOR_RES . self::UI_PUT_PREFIX . self::SCENARIO_SOURCE_DESCRIPTION . self::JSON;
@@ -514,6 +518,8 @@ class files
     CONST string IMPORT_CURRENCY_CONVERT = test_paths::IMPORT_WIKIPEDIA . 'currency-convert' . self::JSON;
     CONST string IMPORT_CURRENCY_WIKI = test_paths::IMPORT_WIKIPEDIA . 'currency-wiki' . self::JSON;
     CONST string IMPORT_CURRENCY_CONTEXT = test_paths::IMPORT_WIKIPEDIA . 'currency-context' . self::JSON;
+    // declares South Africa, South Sudan and North America as the triples {south of Africa},
+    // {south of Sudan} and {north of America} like the main data
     CONST string IMPORT_TRAVEL_SCORING = test_paths::IMPORT . 'travel_scoring' . self::JSON;
     CONST string IMPORT_POPULISM_FERMI_ESTIMATE = test_paths::IMPORT . 'fermi_estimates' . self::JSON;
     CONST string IMPORT_TRUE_COST_BURGER = test_paths::IMPORT . 'true_costs_burger' . self::JSON;
@@ -527,6 +533,7 @@ class files
     CONST string IMPORT_PORTFOLIO_CSV_SAMPLE_JSON = self::IMPORT_PORTFOLIO_CSV_PATH . 'bank_positions_sample' . self::JSON;
     CONST string IMPORT_PORTFOLIO_CSV_SPLIT = self::IMPORT_PORTFOLIO_CSV_PATH . 'bank_positions_portfolio_split' . self::CSV;
     CONST string IMPORT_PORTFOLIO_CSV_SPLIT_JSON = self::IMPORT_PORTFOLIO_CSV_PATH . 'bank_positions_portfolio_split' . self::JSON;
+    // declares Nestlé S.A. as the triple {Nestlé kind of S.A.} like portfolio_split_calculator.json
     CONST string IMPORT_PORTFOLIO_INSTRUMENTS = test_paths::IMPORT . 'portfolio_instruments' . self::JSON;
     CONST string IMPORT_PORTFOLIO_REPORT = test_paths::IMPORT . 'portfolio_report' . self::JSON;
     CONST string IMPORT_PORTFOLIO_SPLIT_PARAMETERS_SAMPLE = test_paths::IMPORT . 'portfolio_split_parameters_sample' . self::JSON;
@@ -534,6 +541,8 @@ class files
     CONST string IMPORT_WIKI_DEMOCRACY = test_paths::IMPORT_WIKIPEDIA . 'democracy_index_table' . self::JSON;
 
     // remaining JSON files in test/resources/import/, in alphabetical order
+    // names {voltage kind of low} "low-voltage" like share_buy_sell_abb.json, because the XBRL fileset
+    // names {low and voltage} "low voltage"
     CONST string IMPORT_ABB_2013 = test_paths::IMPORT . 'ABB_2013' . self::JSON;
     CONST string IMPORT_ABB_2017 = test_paths::IMPORT . 'ABB_2017' . self::JSON;
     CONST string IMPORT_ABB_2019 = test_paths::IMPORT . 'ABB_2019' . self::JSON;
@@ -543,9 +552,11 @@ class files
     CONST string IMPORT_CBAM_BLUEBERRY_PACKED = test_paths::IMPORT . 'CBAM_blueberry_packed' . self::JSON;
     CONST string IMPORT_COSTS_ELECTRICITY_WIKI_DE = test_paths::IMPORT . 'costs_electricity_wiki_de' . self::JSON;
     CONST string IMPORT_COSTS_ELECTRICITY_WIKI_EN = test_paths::IMPORT . 'costs_electricity_wiki_en' . self::JSON;
+    // declares St. Gallen as the triple {Gallen is a Sankt} like pv_yield_switzerland.json
     CONST string IMPORT_COVID_19 = test_paths::IMPORT . 'COVID-19' . self::JSON;
     CONST string IMPORT_ELECTRICITY_PRICES = test_paths::IMPORT . 'electricity_prices' . self::JSON;
     CONST string IMPORT_FERMI_POLARISATION_US = test_paths::IMPORT . 'fermi_polarisation_us' . self::JSON;
+    // declares non-controlling as the triple {controlling kind of non} like companies.json
     CONST string IMPORT_NESN_2019 = test_paths::IMPORT . 'NESN_2019' . self::JSON;
     CONST string IMPORT_PERSONAL_CLIMATE_GAS_EMISSIONS_TIMON = test_paths::IMPORT . 'personal_climate_gas_emissions_timon' . self::JSON;
     CONST string IMPORT_PRO_CONTRA_NPP_CH = test_paths::IMPORT . 'pro_contra_npp_ch' . self::JSON;
@@ -566,8 +577,10 @@ class files
     CONST string IMPORT_BACKFIRE_EFFECT = test_paths::IMPORT . 'backfire_effect' . self::JSON;
     CONST string IMPORT_CAR_COLOR_INTEREST_RATE_CORRELATION = test_paths::IMPORT . 'car_color_interest_rate_correlation' . self::JSON;
     CONST string IMPORT_CARBON_LEAKAGE_EFFECT = test_paths::IMPORT . 'carbon_leakage_effect' . self::JSON;
+    // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_CBAM_ALU = test_paths::IMPORT . 'CBAM_alu' . self::JSON;
     CONST string IMPORT_CBAM_COSTS = test_paths::IMPORT . 'CBAM_costs' . self::JSON;
+    // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_CBAM_PREREQUISITE = test_paths::IMPORT . 'CBAM_ prerequisite' . self::JSON;
     CONST string IMPORT_CBAM_SETUP = test_paths::IMPORT . 'CBAM_setup' . self::JSON;
     CONST string IMPORT_CH_BANKING_AND_TAX = test_paths::IMPORT . 'ch_banking_and_tax' . self::JSON;
@@ -583,6 +596,7 @@ class files
     CONST string IMPORT_INCENTIVE_AND_TRUST = test_paths::IMPORT . 'incentive_and_trust' . self::JSON;
     CONST string IMPORT_INNER_CONFLICTS = test_paths::IMPORT . 'inner_conflicts' . self::JSON;
     CONST string IMPORT_INTERNET_SOLUTION_PROBLEM_MATRIX = test_paths::IMPORT . 'internet_solution_problem_matrix' . self::JSON;
+    // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_METHANE_CLIMATE_METRICS = test_paths::IMPORT . 'methane_climate_metrics' . self::JSON;
     CONST string IMPORT_NPP_CH_COST_CALC = test_paths::IMPORT . 'npp_ch_cost_calc' . self::JSON;
     CONST string IMPORT_POWER_DEVOLUTION_PARADOX = test_paths::IMPORT . 'power_devolution_paradox' . self::JSON;
@@ -674,6 +688,8 @@ class files
     CONST string IMPORT_XBRL_SAMPLE_JSON = self::IMPORT_XBRL_ABB_2013_DIR . self::IMPORT_XBRL_SAMPLE_NAME . self::FACTS_JSON_SUFFIX . self::JSON;
     CONST string IMPORT_XBRL_CONFLICT_XML = test_paths::IMPORT_XBRL . 'sample_conflict' . self::XML;
     CONST string IMPORT_XBRL_PERIOD_XML = test_paths::IMPORT_XBRL . 'sample_period' . self::XML;
+    // hand made facts of a divide unit, a divide unit with a product of measures and a plain unit
+    CONST string IMPORT_XBRL_UNIT_XML = test_paths::IMPORT_XBRL . 'sample_unit' . self::XML;
     CONST string IMPORT_XBRL_MISSING_NAME = 'does_not_exist';
 
     CONST string FIXED_DB_CSV = 'list' . self::CSV;

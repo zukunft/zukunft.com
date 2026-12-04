@@ -1,36 +1,36 @@
 [
     {
-        "id": 469,
+        "id": 475,
         "name": "2013",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 470,
+        "id": 476,
         "name": "2014",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 471,
+        "id": 477,
         "name": "2015",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 472,
+        "id": 478,
         "name": "2016",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 473,
+        "id": 479,
         "name": "2017",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 474,
+        "id": 480,
         "name": "2018",
         "type_id": 11,
         "class": "word"
@@ -49,7 +49,7 @@
         "class": "word"
     },
     {
-        "id": 691,
+        "id": 698,
         "name": "ABB",
         "description": "ABB (ASEA Brown Boveri) is a Swedish-Swiss multinational corporation headquartered in Zürich",
         "type_id": 1,
@@ -82,31 +82,31 @@
         "class": "word"
     },
     {
-        "id": 694,
+        "id": 701,
         "name": "cash",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 714,
+        "id": 723,
         "name": "cash flow",
         "class": "triple"
     },
     {
-        "id": 717,
+        "id": 726,
         "name": "cash flow statement",
         "description": "financial statement that shows how changes in balance sheet accounts and income affect cash and cash equivalents, and breaks the analysis down to operating, investing and financing activities. see Wikipedia: Cash flow statement (Q460184)",
         "class": "triple"
     },
     {
-        "id": 550,
+        "id": 556,
         "name": "CHF",
         "description": "ISO 4217 alphabetic code for the Swiss franc (Confoederatio Helvetica Franc), also widely used as the currency's typographic symbol.",
         "type_id": 2,
         "class": "word"
     },
     {
-        "id": 548,
+        "id": 557,
         "name": "CHF is symbol for Swiss franc",
         "class": "triple"
     },
@@ -228,7 +228,7 @@
         "class": "triple"
     },
     {
-        "id": 273,
+        "id": 278,
         "name": "global warming (global problem)",
         "class": "triple"
     },
@@ -266,7 +266,7 @@
         "class": "word"
     },
     {
-        "id": 270,
+        "id": 275,
         "name": "happy time points",
         "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\".",
         "class": "triple"
@@ -292,14 +292,14 @@
         "class": "word"
     },
     {
-        "id": 394,
+        "id": 395,
         "name": "income",
         "description": "Income is the consumption and saving opportunity gained by an entity within a specified time frame, which is generally expressed in monetary terms.",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 715,
+        "id": 724,
         "name": "income taxes",
         "class": "triple"
     },
@@ -377,7 +377,7 @@
         "class": "word"
     },
     {
-        "id": 697,
+        "id": 704,
         "name": "parts",
         "type_id": 1,
         "class": "word"
@@ -464,7 +464,7 @@
         "class": "word"
     },
     {
-        "id": 693,
+        "id": 700,
         "name": "sales",
         "type_id": 1,
         "class": "word"
@@ -484,7 +484,7 @@
         "class": "word"
     },
     {
-        "id": 695,
+        "id": 702,
         "name": "statement",
         "type_id": 1,
         "class": "word"
@@ -497,7 +497,7 @@
         "class": "word"
     },
     {
-        "id": 397,
+        "id": 398,
         "name": "tax",
         "description": "compulsory financial charge to public authority",
         "type_id": 1,
@@ -510,7 +510,7 @@
         "class": "triple"
     },
     {
-        "id": 477,
+        "id": 483,
         "name": "total",
         "description": "the whole amount or count, e.g. the total number of possible outcomes",
         "type_id": 1,
@@ -524,14 +524,14 @@
         "class": "word"
     },
     {
-        "id": 536,
+        "id": 542,
         "name": "USD",
         "description": "ISO 4217 alphabetic code for the United States dollar.",
         "type_id": 2,
         "class": "word"
     },
     {
-        "id": 692,
+        "id": 699,
         "name": "Vestas",
         "type_id": 1,
         "class": "word"
@@ -600,7 +600,7 @@
         "class": "triple"
     },
     {
-        "id": 379,
+        "id": 387,
         "name": "Zurich Insurance",
         "description": "Zurich Insurance Group, a global multi-line insurer headquartered in Zurich",
         "class": "triple"

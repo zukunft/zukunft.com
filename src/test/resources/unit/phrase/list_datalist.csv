@@ -1,11 +1,11 @@
 phrase_id,phrase_name
--717,cash flow statement
--715,income taxes
--714,cash flow
--548,CHF is symbol for Swiss franc
--379,Zurich Insurance
--273,global warming (global problem)
--270,happy time points
+-726,cash flow statement
+-724,income taxes
+-723,cash flow
+-557,CHF is symbol for Swiss franc
+-387,Zurich Insurance
+-278,global warming (global problem)
+-275,happy time points
 -217,education can be global problem
 -216,poverty (global problem)
 -214,health can be a global problem
@@ -75,20 +75,20 @@ phrase_id,phrase_name
 360,points
 363,htp
 364,trillion
-394,income
-397,tax
-469,2013
-470,2014
-471,2015
-472,2016
-473,2017
-474,2018
-477,total
-536,USD
-550,CHF
-691,ABB
-692,Vestas
-693,sales
-694,cash
-695,statement
-697,parts
+395,income
+398,tax
+475,2013
+476,2014
+477,2015
+478,2016
+479,2017
+480,2018
+483,total
+542,USD
+556,CHF
+698,ABB
+699,Vestas
+700,sales
+701,cash
+702,statement
+704,parts

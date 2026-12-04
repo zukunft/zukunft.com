@@ -52,6 +52,7 @@ include_once html_paths::HELPER . 'config_tree.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HELPER . 'number_format.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'markdown.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::PHRASE . 'phrase.php';
@@ -103,6 +104,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\config_tree;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
@@ -190,6 +192,8 @@ class system_page extends component
     // id of the login view, which the script does not know
     const string CALC_EDITOR_LINKS_ID = 'calcEditorLinks';
     const string CALC_EDITOR_LOGIN = 'login';
+    // the format of the json file, which the editor links next to its import button
+    const string CALC_EDITOR_DOCS = 'docs';
     // the calculator editor script gets all messages with this prefix (see calculator_editor_texts)
     const string CALC_EDITOR_TEXT_PREFIX = 'calc_editor_';
     // the texts of the editor without the prefix, which the calculator page uses too
@@ -233,6 +237,10 @@ class system_page extends component
     // behind the id of the save form of the inputs for the own form of the assumptions
     const string CALC_ASSUMPTION_FORM_SUFFIX = '_assumptions';
     const string CALC_PAGE_REPORT = 'report';
+    // the page of a word and of a triple without the id, which a unit links to (ui_list::unit_url)
+    const string CALC_PAGE_UNIT_URL = 'unit_url';
+    const string CALC_PAGE_UNIT_URL_WORD = 'word';
+    const string CALC_PAGE_UNIT_URL_TRIPLE = 'triple';
     const string CALC_PAGE_TEXTS = 'texts';
     const string CALC_PAGE_KEYWORDS = 'keywords';
     const string CALC_PAGE_VERBS = 'verbs';
@@ -279,6 +287,15 @@ class system_page extends component
         'row_number' => triples::CALCULATOR_ROW_NUMBER,
         'phrase_column' => triples::CALCULATOR_PHRASE_COLUMN,
         'column_unit' => triples::CALCULATOR_COLUMN_UNIT,
+        'unit_in_row' => triples::CALCULATOR_UNIT_IN_ROW,
+        'unit_in_each_cell' => triples::CALCULATOR_UNIT_IN_EACH_CELL,
+        'unit_in_all_cells' => triples::CALCULATOR_UNIT_IN_ALL_CELLS,
+        'unit_in_first_cell' => triples::CALCULATOR_UNIT_IN_FIRST_CELL,
+        'unit_in_last_cell' => triples::CALCULATOR_UNIT_IN_LAST_CELL,
+        'unit_long' => triples::CALCULATOR_UNIT_LONG,
+        'unit_middle' => triples::CALCULATOR_UNIT_MIDDLE,
+        'unit_short' => triples::CALCULATOR_UNIT_SHORT,
+        'unit_link' => triples::CALCULATOR_UNIT_LINK,
         'decimals' => triples::CALCULATOR_DECIMALS,
         'result_width' => triples::CALCULATOR_RESULT_WIDTH,
         'read_only' => triples::CALCULATOR_READ_ONLY,
@@ -318,6 +335,8 @@ class system_page extends component
         'acronym' => verbs::ACRONYM,
         'supports' => verbs::SUPPORTS,
         'limits' => verbs::LIMITS,
+        'per' => verbs::PER,
+        'times' => verbs::TIMES,
     ];
     // the translated texts of the calculator page script by their message id
     const array CALC_PAGE_TEXT_IDS = [
@@ -1850,8 +1869,9 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_TYPES_ID, $this->calculator_editor_types($msg))
                 . $html->script_data(self::CALC_EDITOR_TEXTS_ID, $this->calculator_editor_texts())
                 // a save refused for the session links to the login, which returns to the editor (calculator_editor.js reloginHtml)
-                . $html->script_data(self::CALC_EDITOR_LINKS_ID,
-                    [self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr)])
+                . $html->script_data(self::CALC_EDITOR_LINKS_ID, [
+                    self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr),
+                    self::CALC_EDITOR_DOCS => new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON)])
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
                 // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
                 . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, null, '', '', $msg))
@@ -2258,6 +2278,10 @@ class system_page extends component
             self::CALC_PAGE_VERBS => $this->calculator_type_names($ui_sys?->typ_lst_cache?->vrb, self::CALC_PAGE_VERB_CODE_IDS),
             self::CALC_PAGE_PHRASE_TYPES => $this->calculator_type_names($ui_sys?->typ_lst_cache?->phr_typ, self::CALC_PAGE_PHRASE_TYPE_CODE_IDS),
             self::CALC_PAGE_CONVERSIONS => new number_format()->unit_conversions($msg),
+            self::CALC_PAGE_UNIT_URL => [
+                self::CALC_PAGE_UNIT_URL_WORD => new html_base()->url_back(views::WORD_ID),
+                self::CALC_PAGE_UNIT_URL_TRIPLE => new html_base()->url_back(views::TRIPLE_ID),
+            ],
         ];
     }
 

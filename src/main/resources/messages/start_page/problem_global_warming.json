@@ -6,7 +6,7 @@
   "selection": [
     "global warming key figures"
   ],
-  "description": "The most relevant number of the problem \"global warming\" of the start page ranking and the potential solution: without a border adjustment a large share of the emissions avoided in a regulated region reappears in a region without a carbon price. The carbon leakage rate with and without a border adjustment and the coverage of the global emissions by a direct carbon price are the figures that decide whether a unilateral climate policy is effective at all. The file also ranks the 46 climate solutions of the concept paper as parts of the solution: each with its reduction potential (Gt CO2eq per year by about 2035), one-time initial effort (billion USD) and fulfillment probability, the derived expected return and effort return score with a rank, and its loss reduction, gain and initial effort in the measures of the start page ranking. All estimate ranges span about one standard deviation. Potentials overlap between solutions and must not be summed.",
+  "description": "The most relevant number of the problem \"global warming\" of the start page ranking and the potential solution: without a border adjustment a large share of the emissions avoided in a regulated region reappears in a region without a carbon price. The carbon leakage rate with and without a border adjustment and the coverage of the global emissions by a direct carbon price are the figures that decide whether a unilateral climate policy is effective at all. The file also ranks the 46 climate solutions of the concept paper as parts of the solution: each with its reduction potential (Gt CO2-eq per year by about 2035), one-time initial effort (billion USD) and fulfillment probability, the derived expected return and effort return score with a rank, and its loss reduction, gain and initial effort in the measures of the start page ranking. All estimate ranges span about one standard deviation. Potentials overlap between solutions and must not be summed.",
   "words": [
     {
       "name": "climate"
@@ -309,7 +309,11 @@
       "name": "peatland"
     },
     {
-      "name": "phase-out"
+      "name": "phase"
+    },
+    {
+      "name": "out",
+      "description": "away from the inside or to an end"
     },
     {
       "name": "public"
@@ -588,7 +592,7 @@
       "from": "potential",
       "verb": "of",
       "to": "reduction",
-      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
     },
     {
       "name": "fulfillment probability",
@@ -602,7 +606,7 @@
       "from": "return",
       "verb": "can be",
       "to": "expected",
-      "description": "Derived criterion: reduction potential multiplied by fulfillment probability. Unit: Gt CO2eq per year (expected value)."
+      "description": "Derived criterion: reduction potential multiplied by fulfillment probability. Unit: Gt CO2-eq per year (expected value)."
     },
     {
       "name": "return per effort",
@@ -616,7 +620,7 @@
       "from": "score",
       "verb": "of",
       "to": "return per effort",
-      "description": "Derived criterion: expected return divided by initial effort in trillion US dollar. Unit: Gt CO2eq per year per trillion US dollar. Higher is better."
+      "description": "Derived criterion: expected return divided by initial effort in trillion US dollar. Unit: Gt CO2-eq per year per trillion US dollar. Higher is better."
     },
     {
       "name": "effort return rank",
@@ -643,7 +647,13 @@
       "from": "greenhouse gas emission",
       "verb": "kind of",
       "to": "global",
-      "description": "Global net anthropogenic greenhouse gas emissions in Gt CO2eq per year."
+      "description": "Global net anthropogenic greenhouse gas emissions in Gt CO2-eq per year."
+    },
+    {
+      "name": "phase-out",
+      "from": "phase",
+      "verb": "kind of",
+      "to": "out"
     },
     {
       "name": "coal phase-out",
@@ -657,7 +667,7 @@
       "from": "reduction",
       "verb": "of",
       "to": "methane",
-      "description": "Cutting CH4 from oil, gas, coal, waste and agriculture. UNEP/CCAC: up to 45 percent (180 Mt CH4/yr, about 5 Gt CO2eq at GWP100) by 2030, avoiding about 0.3 degree C by the 2040s; majority of measures at low or negative cost. Translation of the German keyword 'Methanreduktion'."
+      "description": "Cutting CH4 from oil, gas, coal, waste and agriculture. UNEP/CCAC: up to 45 percent (180 Mt CH4/yr, about 5 Gt CO2-eq at GWP100) by 2030, avoiding about 0.3 degree C by the 2040s; majority of measures at low or negative cost. Translation of the German keyword 'Methanreduktion'."
     },
     {
       "name": "energy efficiency",
@@ -803,7 +813,7 @@
       "from": "rewetting",
       "verb": "of",
       "to": "peatland",
-      "description": "Rewetting drained peatlands, which currently emit on the order of 1 to 2 Gt CO2eq/yr globally. Translation of the German keyword 'Wiedervernässung'."
+      "description": "Rewetting drained peatlands, which currently emit on the order of 1 to 2 Gt CO2-eq/yr globally. Translation of the German keyword 'Wiedervernässung'."
     },
     {
       "name": "soil carbon",

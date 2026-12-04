@@ -1,0 +1,1339 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    "basic income gain for wealth concentration 2026"
+  ],
+  "description": "The gain calculator of the wealth concentration row of the start page: the potential gain of the basic income against wealth concentration of 0.42 trillion EUR per year is the potential loss of wealth concentration of 1.4 trillion EUR per year times the loss reduction of 30 %. The loss reduction is built from its drivers: the share of the loss that comes from the lost demand, the size of the basic income compared with the lost demand, the share of the payout that the recipients spend, the part of the effect that is lost because the recipients work less and the share of the counted years that come after the time to scale up the payout.",
+  "words": [
+    {
+      "name": "basic"
+    },
+    {
+      "name": "income"
+    },
+    {
+      "name": "wealth"
+    },
+    {
+      "name": "concentration"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "demand"
+    },
+    {
+      "name": "size"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "labour"
+    },
+    {
+      "name": "supply"
+    },
+    {
+      "name": "delay"
+    },
+    {
+      "name": "length"
+    },
+    {
+      "name": "period"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "unit"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "year (unit)",
+      "from": "year",
+      "verb": "must be one of",
+      "to": "unit",
+      "type": "measure_unit"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "wealth concentration",
+      "description": "concentration of money and power that destroys democratic participation (concept paper section 5)",
+      "from": "concentration",
+      "verb": "of",
+      "to": "wealth",
+      "refs": [
+        {
+          "name": "Distribution_of_wealth",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "basic income",
+      "description": "a proto unconditional basic income implemented as a negative income tax, started so low that almost nobody feels an effect and raised as long as the net effect stays positive (concept paper section 5)",
+      "from": "income",
+      "verb": "can be",
+      "to": "basic",
+      "refs": [
+        {
+          "name": "Basic_income",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "labour supply",
+      "from": "supply",
+      "verb": "of",
+      "to": "labour"
+    },
+    {
+      "name": "period length",
+      "description": "the years from the period start to the period end",
+      "from": "length",
+      "verb": "of",
+      "to": "period"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "basic income gain for wealth concentration",
+      "description": "the potential gain per year of the basic income against wealth concentration: the potential loss of wealth concentration times the share of it that the basic income avoids by giving back the lost demand; the base phrase of the gain calculator with its lists and texts",
+      "from": "basic income",
+      "verb": "reduces",
+      "to": "wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration 2026",
+      "description": "the page phrase of the gain calculator of the basic income against wealth concentration, which finds the lists and the texts of the page through basic income gain for wealth concentration",
+      "from": "basic income gain for wealth concentration",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "wealth concentration gain calculator",
+      "description": "the gain calculator makes the wealth concentration row of the start page more precise by the gain of its solution basic income",
+      "from": "basic income gain for wealth concentration 2026",
+      "verb": "refines",
+      "to": "wealth concentration"
+    },
+    {
+      "name": "wealth concentration gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the wealth concentration row of the start page and not its potential loss",
+      "from": "basic income gain for wealth concentration 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "basic income gain for wealth concentration demand share",
+      "description": "the share of the potential loss of wealth concentration that comes from the demand that the concentrated wealth withdraws from the economy; the rest comes from the misallocation of the capital, which a basic income does not change",
+      "from": "demand",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration size",
+      "description": "the yearly payout of the basic income compared with the demand that the wealth concentration withdraws; 100 % means that the payout is as big as the lost demand",
+      "from": "size",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration spending",
+      "description": "the share of the payout of the basic income that the recipients spend instead of saving it, the marginal propensity to consume of the recipients",
+      "from": "spending",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration",
+      "refs": [
+        {
+          "name": "Marginal_propensity_to_consume",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "basic income gain for wealth concentration labour supply",
+      "description": "the labour supply of the recipients of the basic income",
+      "from": "labour supply",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration labour supply reduction",
+      "description": "the share by which the recipients of the basic income reduce their labour supply; the same share of the restored demand is taken as lost again, because less work produces less",
+      "from": "reduction",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration labour supply"
+    },
+    {
+      "name": "basic income gain for wealth concentration delay",
+      "description": "the years from the start of the basic income at a level that almost nobody feels to the payout at its full size",
+      "from": "delay",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration period length",
+      "description": "the years over which the gain per year is averaged",
+      "from": "period length",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration time share",
+      "description": "the share of the counted years that come after the time to scale the basic income up to its full size",
+      "from": "share",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration period length"
+    },
+    {
+      "name": "basic income gain for wealth concentration loss",
+      "description": "the potential loss of wealth concentration per year from which the gain of the basic income is calculated",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration loss reduction",
+      "description": "the share of the potential loss of wealth concentration that the basic income avoids on average over the counted years",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration per year",
+      "description": "the potential gain of the basic income against wealth concentration per year, averaged over the counted years",
+      "from": "basic income gain for wealth concentration",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "basic income gain for wealth concentration demand share field",
+      "from": "basic income gain for wealth concentration demand share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "basic income gain for wealth concentration size field",
+      "from": "basic income gain for wealth concentration size",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "basic income gain for wealth concentration spending field",
+      "from": "basic income gain for wealth concentration spending",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "basic income gain for wealth concentration labour supply reduction field",
+      "from": "basic income gain for wealth concentration labour supply reduction",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "basic income gain for wealth concentration delay field",
+      "from": "basic income gain for wealth concentration delay",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "basic income gain for wealth concentration label",
+      "description": "Basic income against wealth concentration: the potential gain",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration hint",
+      "description": "How much of the yearly loss that wealth concentration causes can a basic income avoid? The concentrated wealth withdraws demand from the economy; a basic income, paid as a negative income tax, gives part of it back. Its gain counts only for the part of the loss that comes from the lost demand, only as far as the payout covers the lost demand, only for the share of the payout that the recipients spend {source:Jappelli Pistaferri AEJ 2020}, minus the work that the recipients give up {source:Robins (1985) negative income tax experiments} and only after the time to scale the payout up. With the default inputs the basic income avoids 30 % of the potential loss of 1.4 trillion EUR per year, the 0.42 trillion EUR per year of the start page; change the drivers with the sliders.",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration inputs",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "basic income gain for wealth concentration inputs label",
+      "description": "Drivers of the basic income gain",
+      "from": "basic income gain for wealth concentration inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration input demand share",
+      "from": "basic income gain for wealth concentration inputs",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration demand share"
+    },
+    {
+      "name": "basic income gain for wealth concentration input demand share label",
+      "description": "Share of the loss from lost demand",
+      "from": "basic income gain for wealth concentration input demand share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration input demand share hint",
+      "description": "The loss of wealth concentration comes from the demand that the concentrated wealth withdraws and from the misallocation of the capital; a basic income acts only on the demand. No source splits the loss, so the share is assumed and tuned so that the defaults give the 30 % loss reduction of the start page",
+      "from": "basic income gain for wealth concentration input demand share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration input demand share slider",
+      "from": "basic income gain for wealth concentration input demand share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "basic income gain for wealth concentration input size",
+      "from": "basic income gain for wealth concentration inputs",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration size"
+    },
+    {
+      "name": "basic income gain for wealth concentration input size label",
+      "description": "Size of the basic income",
+      "from": "basic income gain for wealth concentration input size",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration input size hint",
+      "description": "Yearly payout compared with the lost demand; 100 % pays back as much as the concentration withdraws. The basic income starts so low that almost nobody feels it and is raised as long as the net effect stays positive, so the full size is assumed",
+      "from": "basic income gain for wealth concentration input size",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration input size slider",
+      "from": "basic income gain for wealth concentration input size",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "basic income gain for wealth concentration input size order",
+      "from": "basic income gain for wealth concentration input size",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration input demand share"
+    },
+    {
+      "name": "basic income gain for wealth concentration input spending",
+      "from": "basic income gain for wealth concentration inputs",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration spending"
+    },
+    {
+      "name": "basic income gain for wealth concentration input spending label",
+      "description": "Share of the payout spent",
+      "from": "basic income gain for wealth concentration input spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration input spending hint",
+      "description": "Marginal propensity to consume: Italian households report that they would spend 48 % of an unexpected extra income on average, and the households with little cash on hand much more {source:Jappelli Pistaferri AEJ 2020}; a payout to the bottom raises the spending share",
+      "from": "basic income gain for wealth concentration input spending",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration input spending slider",
+      "from": "basic income gain for wealth concentration input spending",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "basic income gain for wealth concentration input spending order",
+      "from": "basic income gain for wealth concentration input spending",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration input size"
+    },
+    {
+      "name": "basic income gain for wealth concentration input labour supply reduction",
+      "from": "basic income gain for wealth concentration inputs",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration labour supply reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration input labour supply reduction label",
+      "description": "Less work of the recipients",
+      "from": "basic income gain for wealth concentration input labour supply reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration input labour supply reduction hint",
+      "description": "The four negative income tax experiments of the 1970s found that the recipients reduce their labour supply by about 5 % {source:Robins (1985) negative income tax experiments}; the universal and permanent dividend of Alaska did not reduce the employment and raised the part-time work {source:Jones Marinescu AEJ 2022}",
+      "from": "basic income gain for wealth concentration input labour supply reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration input labour supply reduction slider",
+      "from": "basic income gain for wealth concentration input labour supply reduction",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "basic income gain for wealth concentration input labour supply reduction order",
+      "from": "basic income gain for wealth concentration input labour supply reduction",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration input spending"
+    },
+    {
+      "name": "basic income gain for wealth concentration input delay",
+      "from": "basic income gain for wealth concentration inputs",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration delay"
+    },
+    {
+      "name": "basic income gain for wealth concentration input delay label",
+      "description": "Time to full size",
+      "from": "basic income gain for wealth concentration input delay",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration input delay hint",
+      "description": "Years from the start at a level that almost nobody feels to the payout at its full size; assumed; the gain counts only for the years after it",
+      "from": "basic income gain for wealth concentration input delay",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration input delay slider",
+      "from": "basic income gain for wealth concentration input delay",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "basic income gain for wealth concentration input delay order",
+      "from": "basic income gain for wealth concentration input delay",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration input labour supply reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumptions",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumptions label",
+      "description": "Assumptions",
+      "from": "basic income gain for wealth concentration assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption loss",
+      "from": "basic income gain for wealth concentration assumptions",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration loss"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption loss label",
+      "description": "Potential loss of wealth concentration",
+      "from": "basic income gain for wealth concentration assumption loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption loss hint",
+      "description": "Trillion EUR per year: 1.2722 % of the world GDP of 110.05 trillion EUR (IMF 2024), the number of the start page; its own calculator explains how it is built",
+      "from": "basic income gain for wealth concentration assumption loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption period length",
+      "from": "basic income gain for wealth concentration assumptions",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration period length"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption period length label",
+      "description": "Years counted",
+      "from": "basic income gain for wealth concentration assumption period length",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption period length hint",
+      "description": "From 2026 to 2100, the end of the century as in the climate change cost calculator; the gain per year is the average over these years",
+      "from": "basic income gain for wealth concentration assumption period length",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption period length order",
+      "from": "basic income gain for wealth concentration assumption period length",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration assumption loss"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline label",
+      "description": "Gain of the basic income against wealth concentration",
+      "from": "basic income gain for wealth concentration headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline hint",
+      "description": "With your inputs the basic income avoids {result:basic income gain for wealth concentration loss reduction:2} % of the potential loss of wealth concentration of {result:basic income gain for wealth concentration loss:1} trillion EUR per year, a gain of {result:basic income gain for wealth concentration per year:2} trillion EUR per year on average over the counted years. With the default inputs this is the loss reduction of 30 % and the potential gain of 0.42 trillion EUR per year that the start page shows for the basic income against wealth concentration.",
+      "from": "basic income gain for wealth concentration headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline gain",
+      "from": "basic income gain for wealth concentration headline",
+      "verb": "with",
+      "to": "basic income gain for wealth concentration per year"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline gain label",
+      "description": "Potential gain per year",
+      "from": "basic income gain for wealth concentration headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline loss reduction",
+      "from": "basic income gain for wealth concentration headline",
+      "verb": "with",
+      "to": "basic income gain for wealth concentration loss reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "basic income gain for wealth concentration headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration headline loss reduction order",
+      "from": "basic income gain for wealth concentration headline loss reduction",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration headline gain"
+    },
+    {
+      "name": "basic income gain for wealth concentration columns",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "basic income gain for wealth concentration columns label",
+      "description": "How the gain is built",
+      "from": "basic income gain for wealth concentration columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration column value",
+      "from": "basic income gain for wealth concentration columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "basic income gain for wealth concentration column value label",
+      "description": "With your inputs",
+      "from": "basic income gain for wealth concentration column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row groups",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "basic income gain for wealth concentration rows loss reduction",
+      "from": "basic income gain for wealth concentration row groups",
+      "verb": "has a",
+      "to": "loss reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration rows loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "basic income gain for wealth concentration rows loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row time share",
+      "from": "basic income gain for wealth concentration rows loss reduction",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration time share"
+    },
+    {
+      "name": "basic income gain for wealth concentration row time share label",
+      "description": "Years at full size",
+      "from": "basic income gain for wealth concentration row time share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row time share hint",
+      "description": "share of the counted years that come after the time to full size",
+      "from": "basic income gain for wealth concentration row time share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss reduction",
+      "from": "basic income gain for wealth concentration rows loss reduction",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration loss reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss reduction label",
+      "description": "Loss reduction",
+      "from": "basic income gain for wealth concentration row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss reduction hint",
+      "description": "share from lost demand times size times share spent times the work kept times years at full size; the start page uses 30 %",
+      "from": "basic income gain for wealth concentration row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss reduction highlight",
+      "from": "basic income gain for wealth concentration row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss reduction order",
+      "from": "basic income gain for wealth concentration row loss reduction",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration row time share"
+    },
+    {
+      "name": "basic income gain for wealth concentration rows gain",
+      "from": "basic income gain for wealth concentration row groups",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "basic income gain for wealth concentration rows gain label",
+      "description": "Gain in money",
+      "from": "basic income gain for wealth concentration rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration rows gain order",
+      "from": "basic income gain for wealth concentration rows gain",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration rows loss reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss",
+      "from": "basic income gain for wealth concentration rows gain",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration loss"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss label",
+      "description": "Potential loss of wealth concentration",
+      "from": "basic income gain for wealth concentration row loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row loss hint",
+      "description": "trillion EUR per year, the number of the start page",
+      "from": "basic income gain for wealth concentration row loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration row gain",
+      "from": "basic income gain for wealth concentration rows gain",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration per year"
+    },
+    {
+      "name": "basic income gain for wealth concentration row gain label",
+      "description": "Potential gain",
+      "from": "basic income gain for wealth concentration row gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row gain hint",
+      "description": "trillion EUR per year: potential loss times loss reduction; the start page shows 0.42",
+      "from": "basic income gain for wealth concentration row gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration row gain highlight",
+      "from": "basic income gain for wealth concentration row gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "basic income gain for wealth concentration row gain order",
+      "from": "basic income gain for wealth concentration row gain",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration row loss"
+    },
+    {
+      "name": "basic income gain for wealth concentration notes",
+      "from": "basic income gain for wealth concentration",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "basic income gain for wealth concentration notes label",
+      "description": "Notes",
+      "from": "basic income gain for wealth concentration notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration note model limits",
+      "description": "The loss reduction is the product of the drivers, so halving any of them halves the gain. Only the gain through the demand that the payout gives back is counted, not a gain through less poverty, better health or more democratic participation, and not a loss through the taxes that finance the payout. The share of the loss from lost demand is an assumption, tuned so that the default inputs reproduce the start page, and the time to full size is an assumption too. The spending share is reported by Italian households and the labour supply reduction was measured in the US experiments of the 1970s; both may differ for a worldwide basic income. A lower labour supply is taken as a loss of the same share of the restored demand. The potential loss is taken as constant over the counted years, and the gain is not discounted.",
+      "from": "basic income gain for wealth concentration notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "basic income gain for wealth concentration note model limits label",
+      "description": "Model limits",
+      "from": "basic income gain for wealth concentration note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "basic income gain for wealth concentration time share formula",
+      "description": "the share of the counted years that come after the time to scale the basic income up to its full size; zero if that time is longer than the counted years",
+      "expression": "\"basic income gain for wealth concentration time share\",\"percent\" = max( \"basic income gain for wealth concentration period length\" - \"basic income gain for wealth concentration delay\" ; 0 ) / \"basic income gain for wealth concentration period length\"",
+      "assigned": [
+        "basic income gain for wealth concentration delay",
+        "basic income gain for wealth concentration period length"
+      ]
+    },
+    {
+      "name": "basic income gain for wealth concentration loss reduction formula",
+      "description": "the share of the potential loss of wealth concentration that the basic income avoids: the share of the loss from the lost demand times the size of the payout compared with the lost demand times the share of the payout that the recipients spend times the share of the restored demand that is not lost by less work times the share of the years at full size",
+      "expression": "\"basic income gain for wealth concentration loss reduction\",\"percent\" = \"basic income gain for wealth concentration demand share\" * \"basic income gain for wealth concentration size\" * \"basic income gain for wealth concentration spending\" * ( 1 - \"basic income gain for wealth concentration labour supply reduction\" ) * \"basic income gain for wealth concentration time share\"",
+      "assigned": [
+        "basic income gain for wealth concentration demand share",
+        "basic income gain for wealth concentration labour supply reduction",
+        "basic income gain for wealth concentration size",
+        "basic income gain for wealth concentration spending",
+        "basic income gain for wealth concentration time share"
+      ]
+    },
+    {
+      "name": "basic income gain for wealth concentration per year formula",
+      "description": "the potential gain of the basic income per year: the potential loss of wealth concentration times the loss reduction, so that the gain is stated in the unit of the loss and is never bigger than the loss",
+      "expression": "\"basic income gain for wealth concentration per year\",\"trillion\",\"EUR\" = \"basic income gain for wealth concentration loss\" * \"basic income gain for wealth concentration loss reduction\"",
+      "assigned": [
+        "basic income gain for wealth concentration loss",
+        "basic income gain for wealth concentration loss reduction"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Robins (1985) negative income tax experiments",
+      "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Cited by the concept paper section 5 together with Widerquist (2004) for an average labour supply reduction of about 5 percent."
+    },
+    {
+      "name": "Jappelli Pistaferri AEJ 2020",
+      "description": "Jappelli T, Pistaferri L (2020). Reported MPC and Unobserved Heterogeneity. American Economic Journal: Economic Policy 12(4), 275-297. In the 2010 and 2016 Italian Survey of Household Income and Wealth the households report that they would spend on average 48 percent (2010) and 47 percent (2016) of an unexpected transitory income change; the households with little cash on hand report a much higher marginal propensity to consume.",
+      "url": "https://web.stanford.edu/~pista/mpc_panel_final.pdf",
+      "doi": "10.1257/pol.20180420"
+    },
+    {
+      "name": "Jones Marinescu AEJ 2022",
+      "description": "Jones D, Marinescu I (2022). The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund. American Economic Journal: Economic Policy 14(2), 315-340. The yearly dividend that every resident of Alaska receives had no effect on the employment and increased the part-time work by 1.8 percentage points (17 percent).",
+      "url": "https://www.nber.org/papers/w24312",
+      "doi": "10.1257/pol.20190299"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "basic income gain for wealth concentration demand share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "basic income gain for wealth concentration demand share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "basic income gain for wealth concentration demand share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "basic income gain for wealth concentration size"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "field limit down",
+        "basic income gain for wealth concentration size"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "basic income gain for wealth concentration size"
+      ],
+      "number": 0.05
+    },
+    {
+      "words": [
+        "field limit up",
+        "basic income gain for wealth concentration spending"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "basic income gain for wealth concentration spending"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "basic income gain for wealth concentration spending"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "basic income gain for wealth concentration labour supply reduction"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit down",
+        "basic income gain for wealth concentration labour supply reduction"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "basic income gain for wealth concentration labour supply reduction"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "basic income gain for wealth concentration delay"
+      ],
+      "number": 50
+    },
+    {
+      "words": [
+        "field limit down",
+        "basic income gain for wealth concentration delay"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "basic income gain for wealth concentration delay"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "basic income gain for wealth concentration time share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "basic income gain for wealth concentration loss reduction"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "basic income gain for wealth concentration loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "basic income gain for wealth concentration per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration demand share",
+        "percent",
+        "assumed"
+      ],
+      "description": "the share of the potential loss of wealth concentration that comes from the lost demand; no source splits the loss into the lost demand and the misallocation of the capital, so the share is assumed and tuned so that the default inputs give the loss reduction of 30 % that the start page has used until now",
+      "number": 0.7607
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration demand share",
+        "percent",
+        "assumed",
+        "confidence"
+      ],
+      "description": "the confidence of 20 percent of an estimate, which the start page uses for the probability range of the basic income gain",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration size",
+        "percent",
+        "assumed"
+      ],
+      "description": "the yearly payout of the basic income at its full size as big as the demand that the wealth concentration withdraws, because the basic income is raised as long as its net effect stays positive",
+      "number": 1
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration spending",
+        "percent"
+      ],
+      "source": "Jappelli Pistaferri AEJ 2020",
+      "description": "the average share of an unexpected transitory income change that the Italian households report they would spend in 2010; used as the share of the payout of the basic income that the recipients spend",
+      "number": 0.48
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration labour supply reduction",
+        "percent"
+      ],
+      "source": "Robins (1985) negative income tax experiments",
+      "description": "the average reduction of the labour supply of the recipients in the four negative income tax experiments of the 1970s",
+      "number": 0.05
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration delay",
+        "year (unit)",
+        "assumed"
+      ],
+      "description": "the years from the start of the basic income at a level that almost nobody feels to the payout at its full size",
+      "number": 10
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration loss",
+        "trillion",
+        "EUR",
+        "assumed"
+      ],
+      "description": "the potential loss of wealth concentration per year of the start page: 1.2722 percent of the world GDP of 110.05 trillion EUR (IMF 2024), which is 1.40006 trillion EUR",
+      "number": 1.4
+    },
+    {
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration period length",
+        "year (unit)",
+        "assumed"
+      ],
+      "description": "the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator",
+      "number": 74
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "basic income gain for wealth concentration 2026",
+        "assumed",
+        "basic income gain for wealth concentration delay",
+        "basic income gain for wealth concentration period length",
+        "year (unit)"
+      ],
+      "formula": "basic income gain for wealth concentration time share formula",
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration time share",
+        "percent"
+      ],
+      "number": "0.864865",
+      "note": "max( 74 - 10 ; 0 ) / 74"
+    },
+    {
+      "context": [
+        "basic income gain for wealth concentration 2026",
+        "assumed",
+        "basic income gain for wealth concentration demand share",
+        "basic income gain for wealth concentration labour supply reduction",
+        "basic income gain for wealth concentration size",
+        "basic income gain for wealth concentration spending",
+        "basic income gain for wealth concentration time share",
+        "percent"
+      ],
+      "formula": "basic income gain for wealth concentration loss reduction formula",
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration loss reduction",
+        "percent"
+      ],
+      "number": "0.300004",
+      "note": "0.7607 * 1 * 0.48 * ( 1 - 0.05 ) * 0.864865"
+    },
+    {
+      "context": [
+        "basic income gain for wealth concentration 2026",
+        "EUR",
+        "assumed",
+        "basic income gain for wealth concentration loss",
+        "basic income gain for wealth concentration loss reduction",
+        "percent",
+        "trillion"
+      ],
+      "formula": "basic income gain for wealth concentration per year formula",
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.420006",
+      "note": "1.4 * 0.300004"
+    }
+  ]
+}
