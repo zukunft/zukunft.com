@@ -1101,6 +1101,7 @@
         "gross domestic usage gain for GDP mismeasurement 2026",
         "gross domestic usage gain for GDP mismeasurement capture share"
       ],
+      "source": "Brynjolfsson et al. (2019) GDP-B",
       "description": "the gross domestic usage captures the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019, GDP-B), as the start page assumes with 0.11 captured of 0.11 missed; no study measures what a gross domestic usage would capture",
       "number": 1
     },

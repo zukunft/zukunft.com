@@ -264,8 +264,6 @@ class frontend
      */
 
     const string PAR_VIEW_ID = 'view'; // if the user has selected a special view, use it
-    // the http header that asks a proxy to pass the start of a page at once (see send_loading_start)
-    const string HEADER_NO_BUFFERING = 'X-Accel-Buffering: no';
     // the php errors that end a request e.g. the time or the memory limit
     const array FATAL_ERRORS = [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_PARSE];
 
@@ -1485,7 +1483,7 @@ class frontend
     private function send_at_once(string $html): void
     {
         // e.g. nginx would otherwise hold back the start until the page is complete
-        header(self::HEADER_NO_BUFFERING);
+        header(api::HEADER_NO_BUFFERING);
         while (ob_get_level() > 0) {
             ob_end_flush();
         }

@@ -427,6 +427,9 @@ class test_base
     const string TEST_TYPE_NOT = 'not';
     // the chars shown before and after an unexpected hit of assert_text_not_contains
     const int NOT_CONTAINS_CONTEXT = 100;
+    // the test log shows a progress line after twice the response time target of config.yaml without a line,
+    // so that a step that logs its own progress after each target period e.g. an import is not interrupted
+    const int PROGRESS_FACTOR = 2;
     // the chars shown of the diff, the actual and the expected part of a failed test, so that a long json does not
     // flood the console; only the display is cut, the test always compares the complete result
     const int ERROR_PART_MAX_CHARS = 2000;
@@ -501,6 +504,11 @@ class test_base
 
     private float $exe_start_time; // time when the test run has started (end the end time of all tests)
     private float $section_start_time; // time when the test section has been started
+    // the seconds without a test log line after which the log shows what runs: the response time target of config.yaml
+    // times PROGRESS_FACTOR, so that the own progress lines of a step e.g. of an import are not interrupted
+    private float $progress_sec = 0;
+    private int $progress_ob_level = 0; // the output buffers of the test run itself, so that a progress line is never collected
+    private string $last_test_name = ''; // so that a progress line names where the test run is
 
     // the counter of the error for the summery
     private int $error_counter;
@@ -550,6 +558,51 @@ class test_base
         // load the test config
         //$this->format = text_log_format::from($cfg->get_by([words::TEST, triples::OUTPUT_FORMAT]));
         //$this->level = level::from($cfg->get_by([words::TEST, words::LEVEL]));
+        $target_names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        $this->progress_sec = self::PROGRESS_FACTOR * (float)($cfg?->get_by($target_names,
+                def_shared::FALLBACK_RESPONSE_TIME_TARGET) ?? def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        $this->progress_ob_level = ob_get_level();
+        $this->attach_progress();
+    }
+
+    /**
+     * let the backend timing and the frontend steps write a progress line to the test log, so that the log shows
+     * what a long test does; called again by each assert, because a test may replace the frontend cache and the
+     * line names the test object that runs
+     *
+     * @return void
+     */
+    private function attach_progress(): void
+    {
+        global $sys;
+        global $ui_sys;
+        $running = fn(string $step) => $this->progress('running ' . $step . ', '
+            . round(microtime(true) - $this->section_start_time, 1) . ' sec after "' . $this->last_test_name . '"');
+        if ($sys?->times != null) {
+            $sys->times->on_switch = $running;
+        }
+        if ($ui_sys != null) {
+            $ui_sys->on_step = $running;
+        }
+    }
+
+    /**
+     * write a progress line if the test log has had no line for twice the response time target of config.yaml
+     *
+     * @param string $text what runs at the moment
+     * @return bool true if the progress line has been written
+     */
+    function progress(string $text): bool
+    {
+        global $log_txt;
+        global $sys;
+        // never within a collected output e.g. the echoed answer of an api call, which the line would change
+        if (ob_get_level() > $this->progress_ob_level) {
+            return false;
+        }
+        // and not shortly after a line of the system log e.g. the own progress of an import
+        $sys_log = isset($sys->log_txt) ? $sys->log_txt : null;
+        return $log_txt?->progress('progress: ' . $text, $this->progress_sec, $sys_log) ?? false;
     }
 
     function set_users(): void
@@ -6732,9 +6785,12 @@ class test_base
             $final_msg .= $this->duration_text($since_start);
             $log_txt->echo_log($final_msg);
         }
-        flush();
-
         $this->total_tests++;
+        $this->last_test_name = $test_name;
+        // many fast tests that write no line are shown as one progress line per response time target
+        $this->progress($this->total_tests . ' tests, the last "' . $test_name . '"');
+        $this->attach_progress();
+        flush();
         $this->section_start($new_start_time);
 
         return $test_result;

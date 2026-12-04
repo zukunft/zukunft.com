@@ -57,6 +57,7 @@ include_once paths::SHARED . 'json_fields.php';
 include_once test_paths::UTILS . 'headless_browser.php';
 include_once test_paths::UTILS . 'csv_table_diff.php';
 include_once test_paths::UTILS . 'html_page_diff.php';
+include_once test_paths::UTILS . 'recalc_times.php';
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
@@ -114,6 +115,7 @@ use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\utils\csv_table_diff;
 use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\utils\html_page_diff;
+use Zukunft\ZukunftCom\test\php\utils\recalc_times;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class system_views_read_tests
@@ -170,6 +172,35 @@ class system_views_read_tests
     // the labels of the weights that "Add child" changes, which a save of the rates would lose
     const string LABEL_FIRST_CHILD = 'Target weight first child';
     const string LABEL_THIRD_CHILD = 'Target weight third child';
+    // the selector of the portfolio split page that changes the order of the walk and so the previous row of an operand
+    const string LABEL_WALK_ORDER = 'Walk order';
+    // the button of the portfolio split page that adds a child with its numbers to the page
+    const string BUTTON_ADD_CHILD = 'Add child';
+    // the inner functions of calculator_json.js that search the value or result of an operand of a result and the
+    // values and results that a cell of the page may show
+    const string OPERAND_SEARCH = 'searchOperandEntry';
+    const string CELL_SEARCH = 'searchCellCandidates';
+    // the milliseconds of an edit of a field of the sample and of the generated page of a fixed recalc times result,
+    // the edits of each field, its part with the calls of the edits, the size of the page, the name of its browser and
+    // the rows of the field and of the part of the generated page in the report
+    const float RECALC_SAMPLE_MS = 1.0;
+    const float RECALC_PAGE_MS = 3.0;
+    const int RECALC_EDITS = 2;
+    const string RECALC_PART = 'calc recalculate';
+    const string RECALC_PART_KIND = 'step';
+    const int RECALC_PART_CALLS = 4;
+    const int RECALC_SIZE = 50000;
+    const string RECALC_BROWSER = 'librewolf';
+    const string RECALC_FIELD_ROW = '| Target weight first child | 1.00 | 3.00 | 3.0 |';
+    const string RECALC_PART_ROW = '| calc recalculate | step | 2.00 | 3.00 |';
+    // a page script with an inner function of a function in strict mode, the same with the wrap of the profile, and a
+    // script whose function has no inner function
+    const string RECALC_SCRIPT = "function render(host) {\n    'use strict';\n    function sum(a, b) {\n"
+        . "        return a + b;\n    }\n    return sum(host, 1);\n}";
+    const string RECALC_SCRIPT_PROFILED = "function render(host) {\n    'use strict';\n"
+        . "    sum = recalcTimed(\"sum\", sum);\n    function sum(a, b) {\n"
+        . "        return a + b;\n    }\n    return sum(host, 1);\n}";
+    const string RECALC_SCRIPT_FLAT = "const x = 1;\nfunction render(host) {\n    return host + x;\n}";
     // the phrase of the weight of a child in the seed of the portfolio split page
     const string TARGET_SHARE = 'target share';
     // the bodies of the posts that a case has recorded (use_case_cases.js CASE_FETCHED)
@@ -233,6 +264,7 @@ class system_views_read_tests
         $this->run_portfolio_split_calculator($t);
         $this->run_portfolio_split_calculator_diff($t);
         $this->run_portfolio_split_calculator_cases($t);
+        $this->run_calculator_operand_cache($t);
         $this->run_share_buy_sell_abb($t);
         $this->run_share_buy_sell_abb_diff($t);
         $this->run_share_buy_sell_abb_cases($t);
@@ -241,6 +273,7 @@ class system_views_read_tests
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
         $this->run_npp_ch_vote_pdf($t);
+        $this->run_recalc_times($t);
         $this->run_global_warming_solutions_csv($t);
         $this->run_populism_solutions_table($t);
         $this->run_context_values_per_phrase($t);
@@ -1674,53 +1707,54 @@ class system_views_read_tests
         $dto = $def_rpt->page_cache($json, $msg);
         $dbo = $dto->phr_lst->get_by_name(triple_names::NEW_NPP_VOTE, $msg)?->obj();
         $page = new system_page();
-        // the time of each step of the cells read before the time report books them, so the report keeps them
+        // each assert books the time of the steps, so the steps of a call are read right after it and the log shows
+        // a line after each of the three slow calls
+        $page_steps = [ui_list::STEP_CALC_NUMBERS, ui_list::STEP_CALC_TABLE, ui_list::STEP_CALC_SENSITIVITY,
+            ui_list::STEP_CALC_VERDICT];
         $cell_steps = [ui_list::STEP_RECALCULATE, ui_list::STEP_SENSITIVITY_CHANGES, ui_list::STEP_SENSITIVITY_TEXT,
             ui_list::STEP_SENSITIVITY_VERDICT];
-        $steps_start = $this->step_times($ui_sys, $cell_steps);
         $plain_before = $page->calculation_result($dbo, $msg, $dto);
-        $steps_plain = $this->step_times($ui_sys, $cell_steps);
-        $filled = $page->calculation_result($dbo, $msg, $dto, true);
-        $steps_filled = $this->step_times($ui_sys, $cell_steps);
-        $plain_after = $page->calculation_result($dbo, $msg, $dto);
-        // the cells take the most time of a page with a sensitivity table, so the time report names each of their steps
-        $test_name = 'the time report names each step of the cells of the sensitivity table';
-        $timed_steps = array_values(array_filter($cell_steps, fn(string $step) => $steps_filled[$step] > $steps_plain[$step]));
-        $t->assert($test_name, $timed_steps, $cell_steps);
-        // negative: the page without the cells books no time of the cells
-        $test_name = '... but not without the cells';
-        $t->assert($test_name, $steps_plain, $steps_start);
-        $test_name = 'the server page and the pdf fill the sensitivity cell of the inputs like the main results';
-        $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_INPUT_CELL, $t::TIMEOUT_LIMIT_IMPORT);
-        $test_name = '... and a cell of other numbers by calculating the page again';
-        $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_OTHER_CELL);
+        $steps_plain = $this->timed_steps($ui_sys, [...$page_steps, ...$cell_steps]);
+        // a slow calculator page shows in the time report which of its parts takes the time
+        $test_name = 'the time report names each part of the calculator page';
+        $t->assert($test_name, $steps_plain, $page_steps, $t::TIMEOUT_LIMIT_IMPORT);
         // the verdict names a result that the cells calculate again, so it must have its number before and after them
         $test_name = 'the verdict of the page names the change of the average electricity cost';
         $t->assert_text_contains($test_name, $plain_before, self::NPP_VERDICT_TEXT);
-        $test_name = '... also after the cells have been calculated';
-        $t->assert_text_contains($test_name, $filled, self::NPP_VERDICT_TEXT);
-        // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
-        $test_name = 'the page of the phrase data walk reports no problem';
-        $t->assert($test_name, $msg->text(), '');
         // negative: without the request the cells are left to a script, because each cell calculates the page again
         $test_name = '... but without the request the cells are empty';
         $t->assert_text_not_contains($test_name, $plain_before, self::NPP_SENSITIVITY_INPUT_CELL);
+        $filled = $page->calculation_result($dbo, $msg, $dto, true);
+        $steps_filled = $this->timed_steps($ui_sys, $cell_steps);
+        // the cells take the most time of a page with a sensitivity table, so the time report names each of their steps
+        $test_name = 'the time report names each step of the cells of the sensitivity table';
+        $t->assert($test_name, $steps_filled, $cell_steps, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = 'the server page and the pdf fill the sensitivity cell of the inputs like the main results';
+        $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_INPUT_CELL);
+        $test_name = '... and a cell of other numbers by calculating the page again';
+        $t->assert_text_contains($test_name, $filled, self::NPP_SENSITIVITY_OTHER_CELL);
+        $test_name = '... also after the cells have been calculated';
+        $t->assert_text_contains($test_name, $filled, self::NPP_VERDICT_TEXT);
+        $plain_after = $page->calculation_result($dbo, $msg, $dto);
         $test_name = '... and each number of the page is set back after the cells';
-        $t->assert($test_name, $plain_after, $plain_before);
+        $t->assert($test_name, $plain_after, $plain_before, $t::TIMEOUT_LIMIT_IMPORT);
+        // negative: a phrase that is no calculator shows no page, so it books no part of it
+        $test_name = '... but a phrase without a calculator books no part of the page';
+        $page->calculation_result(null, $msg, $dto);
+        $t->assert($test_name, $this->timed_steps($ui_sys, [...$page_steps, ...$cell_steps]), []);
+        // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
+        $test_name = 'the page of the phrase data walk reports no problem';
+        $t->assert($test_name, $msg->text(), '');
     }
 
     /**
-     * @param data_object_ui|null $ui_sys the frontend cache, which collects the time of each step until the time report books it
+     * @param data_object_ui|null $ui_sys the frontend cache, which collects the time of each step until an assert books it
      * @param array $steps the names of the steps e.g. ui_list::STEP_RECALCULATE
-     * @return array per step name the seconds collected so far, 0 for a step without time or without a frontend cache
+     * @return array the given steps that have a time since the last assert, in the given order
      */
-    private function step_times(?data_object_ui $ui_sys, array $steps): array
+    private function timed_steps(?data_object_ui $ui_sys, array $steps): array
     {
-        $result = [];
-        foreach ($steps as $step) {
-            $result[$step] = (float)($ui_sys?->html_steps[$step] ?? 0);
-        }
-        return $result;
+        return array_values(array_filter($steps, fn(string $step) => ($ui_sys?->html_steps[$step] ?? 0) > 0));
     }
 
     /**
@@ -1732,13 +1766,20 @@ class system_views_read_tests
      */
     function run_npp_ch_vote_pdf(test_cleanup $t): void
     {
+        global $ui_sys;
+
         $msg = new user_message();
         $trp = new triple_ui();
         $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
         $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
         $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR;
         $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
-        $writer = new calculator_definition_report()->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
+        $rpt = new calculator_definition_report();
+        $writer = $rpt->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
+        // read before the assert books them
+        $pdf_steps = [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_LEAD, ui_list::STEP_CALC_INPUT, ui_list::STEP_PDF_HTML,
+            ui_list::STEP_PDF_SETUP];
+        $steps_pdf = $this->timed_steps($ui_sys, $pdf_steps);
         $pdf = $writer->output();
         $t->assert_file($test_name, $pdf, $file . test_files::PDF, test_files::PDF, '', $t::TIMEOUT_LIMIT_IMPORT);
         // the text of the pdf as a file of its own, of which git shows each changed line
@@ -1746,6 +1787,188 @@ class system_views_read_tests
         $t->assert_file($test_name, $writer->plain_text(), $file . test_files::TXT);
         $test_name = '... and reports no problem';
         $t->assert($test_name, $msg->text(), '');
+        // a slow pdf shows in the time report which of its parts takes the time
+        $test_name = '... and its time report names each part of the pdf';
+        $t->assert($test_name, $steps_pdf, $pdf_steps);
+        // negative: the pdf of a page without a calculator has no page, so it books only the cache and the setup
+        $test_name = '... but the pdf of data without a calculator books no part of the page';
+        $rpt->writer([], new DateTime(self::NPP_PDF_TIME), new user_message());
+        $t->assert($test_name, $this->timed_steps($ui_sys, $pdf_steps), [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_SETUP]);
+    }
+
+    /**
+     * the calculator page searches the value or result of each operand of its results and the values and results that
+     * a cell may show once and calculates and shows a changed number only with those found, because they depend on the
+     * phrases, the numbers of the page and the walked order, not on the number of a value; the profile of the edits
+     * counts the searches; the results after an add and a remove of a child are checked by
+     * run_portfolio_split_calculator_cases
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_calculator_operand_cache(test_cleanup $t): void
+    {
+        $brw = new headless_browser();
+        $browser_name = $brw->start();
+        if ($browser_name == '') {
+            $t->dsp_warning('no headless browser found, so the operand cache of the calculator page is not checked');
+        } else {
+            $rct = new recalc_times();
+            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+            $html = $t->path_file($dir . test_files::PORTFOLIO_SPLIT_CALCULATOR_JS . test_files::HTML);
+            $copy = $rct->page_copy($brw, $html, true);
+            $test_name = 'a changed number calculates the results without a new search of an operand';
+            $profile = $rct->profile_field($brw, $copy, self::LABEL_FIRST_CHILD);
+            $calls = $rct->part_calls($profile, self::OPERAND_SEARCH);
+            $t->assert($test_name, $calls, 0, $t::TIMEOUT_LIMIT_IMPORT);
+            // negative: another order of the walk changes the previous row that an operand reads, so it searches again
+            $test_name = '... but another walk order searches the operands again';
+            $profile = $rct->profile_field($brw, $copy, self::LABEL_WALK_ORDER);
+            $calls = $rct->part_calls($profile, self::OPERAND_SEARCH);
+            $t->assert_greater_zero($test_name, $calls, $t::TIMEOUT_LIMIT_IMPORT);
+            // the same for the values and results that a cell of the page may show
+            $test_name = 'a changed number shows the results without a new search of a cell';
+            $profile = $rct->profile_field($brw, $copy, self::LABEL_FIRST_CHILD);
+            $calls = $rct->part_calls($profile, self::CELL_SEARCH);
+            $t->assert($test_name, $calls, 0, $t::TIMEOUT_LIMIT_IMPORT);
+            // negative: an added child adds numbers to the page, which a cell may show, so the cells search again
+            $test_name = '... but an added child searches the cells again';
+            $profile = $rct->profile_field($brw, $copy, self::BUTTON_ADD_CHILD);
+            $calls = $rct->part_calls($profile, self::CELL_SEARCH);
+            $t->assert_greater_zero($test_name, $calls, $t::TIMEOUT_LIMIT_IMPORT);
+            unlink($copy);
+        }
+        $brw->stop();
+    }
+
+    /**
+     * how long each hand made sample and the page that the pod renders for it take until they show their results
+     * again after a changed field, written next to the sample e.g. to portfolio_split_calculator_recalc_times.md with
+     * the time of a page load and the most time consuming parts of both pages, to find out how the tests and the pages
+     * can become faster; the page of a sample is the one that the browser builds, else the one of the server; the
+     * times change from run to run, so the report is written again by each run and only its parts are checked, and
+     * without a browser with a precise timer the measurement is skipped
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_recalc_times(test_cleanup $t): void
+    {
+        $rct = new recalc_times();
+        $sample_file = test_files::PORTFOLIO_SPLIT_CALCULATOR_SAMPLE . test_files::HTML;
+        $page_file = test_files::PORTFOLIO_SPLIT_CALCULATOR_JS . test_files::HTML;
+        $test_name = 'the recalc times report the time of an edit of a field of both pages';
+        $sample_res = $this->recalc_result([self::LABEL_FIRST_CHILD, self::LABEL_THIRD_CHILD], self::RECALC_SAMPLE_MS);
+        $page_res = $this->recalc_result([self::LABEL_FIRST_CHILD], self::RECALC_PAGE_MS);
+        $rpt = $rct->report($sample_file, $page_file, $sample_res, $page_res, self::RECALC_BROWSER);
+        $t->assert_text_contains($test_name, $rpt, self::RECALC_FIELD_ROW);
+        $test_name = '... and the time and the calls of a part per edit';
+        $t->assert_text_contains($test_name, $rpt, self::RECALC_PART_ROW);
+        // negative: a field of only one page has no time to compare, so it is listed apart
+        $test_name = '... but not of a field of only one page, which is listed apart';
+        $t->assert_text_not_contains($test_name, $rpt, '| ' . self::LABEL_THIRD_CHILD . ' |');
+        $t->assert_text_contains($test_name, $rpt, '- ' . recalc_times::ONLY_SAMPLE . self::LABEL_THIRD_CHILD);
+        // negative: a measurement that has not ended is named, not left out
+        $test_name = '... and names a measurement that has not ended';
+        $page_res[recalc_times::CASE_TIMES] = null;
+        $rpt = $rct->report($sample_file, $page_file, $sample_res, $page_res, self::RECALC_BROWSER);
+        $t->assert_text_contains($test_name, $rpt, recalc_times::CASE_NAMES[recalc_times::CASE_TIMES] . ' of '
+            . $page_file . ' ' . recalc_times::NOT_ENDED);
+        // the parts are measured by an edit of the field that takes the most time
+        $test_name = 'the parts of a page are measured by the slowest field';
+        $sample_res[recalc_times::CASE_TIMES][recalc_times::FIELDS][1][recalc_times::MS] = self::RECALC_PAGE_MS;
+        $t->assert($test_name, $rct->slowest_field($sample_res[recalc_times::CASE_TIMES]), self::LABEL_THIRD_CHILD);
+        // negative: a page without a number field has no field to profile
+        $test_name = '... but not on a page without a field';
+        $t->assert($test_name, $rct->slowest_field([recalc_times::FIELDS => []]), '');
+        // the calls of a part, which show whether an edit has called a function at all
+        $test_name = 'the profile counts the calls of a part by all edits';
+        $calls = $rct->part_calls($page_res[recalc_times::CASE_PROFILE], self::RECALC_PART);
+        $t->assert($test_name, $calls, self::RECALC_PART_CALLS);
+        // negative: a part that the edits have not called has no call
+        $test_name = '... and none of a part that the edits have not called';
+        $calls = $rct->part_calls($page_res[recalc_times::CASE_PROFILE], self::OPERAND_SEARCH);
+        $t->assert($test_name, $calls, 0);
+        // the profile reaches the inner functions of a page script by a wrap as the first statement of the function
+        $test_name = 'the profile wraps the inner functions of a page script after its use strict';
+        $t->assert($test_name, $rct->profiled_script(self::RECALC_SCRIPT), self::RECALC_SCRIPT_PROFILED);
+        // negative: a function without inner functions and the code outside of a function stay as they are
+        $test_name = '... but not a function without inner functions';
+        $t->assert($test_name, $rct->profiled_script(self::RECALC_SCRIPT_FLAT), self::RECALC_SCRIPT_FLAT);
+
+        $brw = new headless_browser(true);
+        $browser_name = $brw->start();
+        if (!$brw->has_precise_time()) {
+            $t->dsp_warning('no headless browser with a precise timer found, so the recalc times are not measured');
+        } else {
+            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+            foreach (glob($dir . '*' . test_files::SAMPLE_SUFFIX . test_files::HTML) as $sample_path) {
+                $name = basename($sample_path, test_files::SAMPLE_SUFFIX . test_files::HTML);
+                $page_name = $name . test_files::JS_PAGE_SUFFIX;
+                if (!is_file($dir . $page_name . test_files::HTML)) {
+                    $page_name = $name;
+                }
+                $sample_file = basename($sample_path);
+                $page_file = $page_name . test_files::HTML;
+                $sample = $this->recalc_measure($t, $brw, $rct, $sample_file, $t->path_file($sample_path));
+                $page = $this->recalc_measure($t, $brw, $rct, $page_file, $t->path_file($dir . $page_file));
+                $t->update_path_file($dir . $name . test_files::RECALC_TIMES_SUFFIX . test_files::MD,
+                    $rct->report($sample_file, $page_file, $sample, $page, $browser_name));
+            }
+        }
+        $brw->stop();
+    }
+
+    /**
+     * measure the page in three calls of the browser, each with its own test line, because a call takes seconds
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param headless_browser $brw the started headless browser with a precise timer
+     * @param recalc_times $rct the recalc times that measure the page
+     * @param string $file the file name of the page e.g. portfolio_split_calculator_js.html
+     * @param string $html the html code of the page
+     * @return array the results of the page by the case e.g. recalc_times::CASE_TIMES
+     */
+    private function recalc_measure(
+        test_cleanup     $t,
+        headless_browser $brw,
+        recalc_times     $rct,
+        string           $file,
+        string           $html
+    ): array
+    {
+        $copy = $rct->page_copy($brw, $html);
+        $load = $rct->load($brw, $copy);
+        $t->assert_true('the recalc times measure the page load of ' . $file, $load !== null, $t::TIMEOUT_LIMIT_IMPORT);
+        $times = $rct->times($brw, $copy);
+        $t->assert_true('... and an edit of its first fields', $times !== null, $t::TIMEOUT_LIMIT_IMPORT);
+        unlink($copy);
+        $copy = $rct->page_copy($brw, $html, true);
+        $profile = $rct->profile($brw, $copy, $times);
+        $t->assert_true('... and the parts of an edit of its slowest field', $profile !== null, $t::TIMEOUT_LIMIT_IMPORT);
+        unlink($copy);
+        return [recalc_times::CASE_LOAD => $load, recalc_times::CASE_TIMES => $times, recalc_times::CASE_PROFILE => $profile];
+    }
+
+    /**
+     * @param array $labels the labels of the fields of the page e.g. Target weight first child
+     * @param float $ms the milliseconds of an edit of each field
+     * @return array the results of recalc_times.js by the case with the edits of each field and one part of the edits
+     *               of the first field, as if the page had been measured
+     */
+    private function recalc_result(array $labels, float $ms): array
+    {
+        $fields = array_map(fn(string $label) => [recalc_times::LABEL => $label, recalc_times::MS => $ms,
+            recalc_times::EDITS => self::RECALC_EDITS], $labels);
+        $part = [recalc_times::NAME => self::RECALC_PART, recalc_times::KIND => self::RECALC_PART_KIND,
+            recalc_times::CALLS => self::RECALC_PART_CALLS, recalc_times::MS => $ms * self::RECALC_EDITS];
+        return [
+            recalc_times::CASE_LOAD => [recalc_times::SIZE => self::RECALC_SIZE, recalc_times::LOADED => $ms,
+                recalc_times::LOAD_STEPS => [], recalc_times::CALL_MS => $ms],
+            recalc_times::CASE_TIMES => [recalc_times::FIELDS => $fields, recalc_times::NOT_MEASURED => 0],
+            recalc_times::CASE_PROFILE => [recalc_times::FIELD => $labels[0], recalc_times::EDITS => self::RECALC_EDITS,
+                recalc_times::PARTS => [$part]]
+        ];
     }
 
     /**

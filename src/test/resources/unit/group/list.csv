@@ -1,4 +1,9 @@
 group_id,user_id,group_name,description
+0aC-0a8-1W+4J+,1,,"the 20 percent of the public discourse that the start page assumes to be disinformation (problem_disinformation.json); the measured share of untrustworthy websites in the US news diet of 2016 is 6 percent (Guess, Nyhan & Reifler 2020)"
+0aC-0a9-1W+4J+,1,,"the world share of the general government expenditure in the GDP, assumed between the 2023 averages of 41.3 percent for the advanced economies and 31.8 percent for the emerging market and middle-income economies of the IMF Fiscal Monitor April 2023"
+0aC-0aB-1W+4J+,1,,"the share of the value of a public spending decision lost if it rests on disinformation; no study measures it, so it is assumed such that with the 20 percent discourse share and the 36 percent spending share the loss is the 0.318 percent of the world GDP of the start page"
+0aC-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars"
+0bc-0bW-3g+3k+4J+,1,,"the potential loss of disinformation per year of the start page table: the world GDP of 110.047109 trillion EUR times the assumed 0.318 percent that disinformation costs per year (problem_disinformation.json), rounded to 0.35 as the table shows it and uses it for the gain"
 0Bs-0Bq-1V+3k+,1,,"GDP of 2025 at current prices, status 25 November 2026"
 0Bs-jb-1U+6S+,1,,global population-weighted mean in USD of 2022 at purchasing power parities
 0Bt-0Bs-1W+4J+,1,,"one real rate for 2025 to 2150; below the 3.1 percent the IMF expects for 2026, because growth is expected to slow over the century"
@@ -6,25 +11,58 @@ group_id,user_id,group_name,description
 0BV-55-1W+4J+4M+,1,,own judgement of the probability that the assumed rank of this currency is right relative to its neighbours
 0BV-56-1W+4J+4M+,1,,own judgement of the probability that the assumed rank of this currency is right relative to its neighbours
 0BV-57-1W+4J+4M+,1,,own judgement of the probability that the assumed rank of this currency is right relative to its neighbours
+0bX-0bW-1W+4J+,1,,"one half of the loss of disinformation spreads over the platforms that the rules cover; no study states this share: search and aggregators are the main gateway to online news for 33 % and social media for 29 % of the online news users in 47 markets, while television, private messages and talk carry a part of the disinformation outside of the covered platforms"
 0By-0Bs-0Ba-3g+,1,,at current prices and market exchange rates
+0bY-0bW-1W+4J+,1,,"the enforced rules remove or keep from spreading 40 % of the disinformation on the covered platforms; no study measures the effect of a whole rule set: each single measure of the disinformation solutions comparison (problem_disinformation_solutions.json) avoids 2 to 10 % of the loss once it is fully in place, and the rules bundle several of them"
+0bZ-0bW-1W+4J+,1,,"even odds that democratically legitimised platform rules are in place and enforced for the internet users of the whole world; today the Digital Services Act covers the European Union with about 450 million people, at most 8 % of the 5.5 billion people online (ITU Facts and Figures 2024)"
 0Co-0Bs-1V+3k+,1,,the loss of economic output of Germany by the heat waves of the summer of 2026
-/0D-//B-xv-4J+,1,,"the lower end of the usual 20 to 25 years, because the PSI study gives no lifetime for wind"
+0cs-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
+0cs-0cr-1W+4J+,1,,"the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year; no study measures it, tuned so that with the measured care work and depletion shares it gives the 0.23 percent of the world GDP of the start page"
+/0D-//B-xv-4J+,1,,"the economic lifetime of the Swiss reference wind turbine of the PSI study of 2017 (section 8.5.5.3, p. 297), which the update of 2019 keeps; the lower end of the usual 20 to 25 years"
+0e9-0e8-1W+4J+,1,,"the gross domestic usage captures the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019, GDP-B), as the start page assumes with 0.11 captured of 0.11 missed; no study measures what a gross domestic usage would capture"
+0e9-0e8-1W+4J+4M+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage
+0eA-0e8-1W+4J+,1,,"the statistics of the whole world economy publish the gross domestic usage, because the start page counts the solution for the whole world"
+0eA-0e8-1W+4J+4M+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage
+0eB-0e8-1W+4J+,1,,"the governments steer by the gross domestic usage wherever it is published, because the start page counts the solution as fully in place; the 30 compared parts of the solution have assumed fulfillment probabilities between 10 and 60 percent"
+0eB-0e8-1W+4J+4M+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage
+0eE-0e8-1W+4J+4M+,1,,the confidence of 15 percent that the start page uses for the 80 percent probability range of the potential loss of GDP mismeasurement
+0eE-0e8-3g+3k+4J+,1,,"the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.22718 percent that the steering by the GDP costs per year (problem_gdp_mismeasurement.json), 0.250005, rounded as the table shows it"
+0fZ-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
+0fZ-0fX-1W+4J+,1,,no study measures the share of the work value that the mistakes due to AI destroy; tuned so that the calculated loss matches the 0.22 trillion EUR of the start page
+0fZ-ee-1W+3o+,1,,"the global labour income share, 52.3 percent since 2022"
+0gx-0gu-1W+4J+,1,,"almost the whole AI use with societal decision relevance runs on public AI once it is organised, because public AI is defined by this use; the rest are the systems that stay outside its rules; no study states this share"
+0h.-0gu-1W+4J+4M+,1,,"the confidence below 15 percent that the start page uses for the 80 percent probability range of the potential loss of black-box AI, which spans the centre divided and multiplied by 3"
+0h.-0gu-3g+3k+4J+,1,,"the potential loss of black-box AI per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.1999 percent that the wrong decisions taken on unverifiable AI output cost per year (problem_black_box_ai.json), rounded as the table shows it"
 0H3-0Bc-3g+3k+3o+,1,,"the world GDP 2024 of the start page (solution_prio.json and problem_health.json), which the IMF states in US dollars; the EUR label is still open"
 0H4-0H3-1W+4J+,1,,"the share of the potential working time of the world lost to ill health; no global measurement has been found, so it is tuned that the loss share is about 5 percent of the world GDP as on the start page; slightly below the 5.7 percent of the year that the certified sick days alone take in Germany (20.8 of 365 days in 2024, BAuA 2025)"
 0Ia-0IU-1W+4J+4M+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of health
 0Ia-0IU-3g+3k+4J+,1,,"the potential loss of health per year of the start page table: the world GDP of 110.047109 trillion times the assumed 4.998 percent that poor health costs per year (problem_health.json), rounded as the table shows it"
 /0i-//B-0G+4J+,1,,without the new plant it produces nothing
+0iG-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
+0iG-0iC-1W+4J+,1,,"the general government expenditure 2024 of the advanced economies (40.8 percent of GDP), the emerging market and middle-income economies (32.0 percent) and the low-income developing countries (17.9 percent), weighted by an assumed 60, 38 and 2 percent of the world GDP; the IMF states no world average, so the weighted 37 percent is assumed"
+0iG-0iE-1W+4J+,1,,"the share of the value of a misallocated euro that is lost; no source states it, so it is an own assumption with low confidence, chosen so that with the other two shares the default gives the 0.16 percent of the world GDP of the start page"
 /0I-/.r-0G+2T+KQ+,1,,with one EPR
 0IW-0IU-1W+4J+,1,,"one half of the avoidable loss stays because the care is not paid; no study states this share, the WHO and World Bank count of about 2 billion people with financial hardship from out-of-pocket health spending in 2019 shows that the cost barrier is large"
 0IX-0IU-1W+4J+,1,,"even odds that every country links the health insurance contributions to the economic capacity, because the link needs a tax or insurance base that the poorer countries are still building"
+0je-0ja-1W+4J+,1,,the assumption of the start page table that fluid democracy decides every binding public decision
+0je-0jb-1W+4J+,1,,"the assumption of the start page table that the positions of every citizen enter the decisions, by the own vote or by a delegation"
+0je-0jc-1W+4J+,1,,the assumption of the start page table that the argument level voting restores half of the positions lost in a binary referendum (problem_citizen_participation.json); no source states it
+0je-1R-3g+3k+4J+,1,,the potential loss of the citizen participation row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 0.16357 percent (problem_citizen_participation.json)
 0Js-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0Js-0Jq-1W+4J+,1,,"assumed equal to the more than 25 percent of the 60 countries of Funke, Schularick and Trebesch that were ruled by populists in 2018, which is a share of the countries and not of the GDP; with the measured growth gap and the 15 years it gives the 3.63 percent of the start page"
+0jv-0ja-1W+4J+,1,,"kept at the assumption of the start page table, because no measured share of the public decisions decided by fluid democracy is known"
+0jv-0jb-1W+4J+,1,,"3'658 of the 24'438 members of the German Pirate Party voted more than 10 times on its LiquidFeedback platform from 2010 to 2013, so about 0.15 of the members took part regularly; a lower bound, because the votes of the members who delegated are not counted"
+0jv-0jc-1W+4J+,1,,"kept at the assumption of the start page table, because no study measures the share of the lost positions that the argument level voting restores"
+0ko-0Bc-3g+3k+3o+,1,,the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json
+0kp-0ko-3g+3k+3o+,1,,"the worldwide software spending forecast for 2024, 1'029'421 million US dollars, converted with the ECB 2023 annual average of 1.0813 US dollars per EUR (the value of GDP.json) like the reasons of proprietary software"
+0kq-0ko-1W+4J+,1,,no source states the price premium of the vendor lock-in for all software; assumed below the surcharge of about 28 percent that Jenny (2023) finds for Office 365 on a third-party cloud and chosen so that the default inputs reproduce the 0.1 trillion EUR per year of the proprietary software row of the start page
 0l-08+2Z+2b+4I+B0+Ce+Cf+,1,,a prediction that is used by two times more user accounts is used with factor e.g. of 2
 0l-08+2Z+2b+4I+B0+Cg+Ch+,1,,a value or formula that is used by two times more user accounts used with factor e.g. of 2 for the ranking
 0l-08+2Z+2b+AI+B0+Ce+Cf+,1,,a prediction with double the impact is used with factor e.g. of 2
 0l-08+2Z+2b+AI+B0+Cg+Ch+,1,,a value or formula with double the impact on others is used with factor e.g. of 2 for the ranking
 0l-08+2Z+2b+B0+Ce+Ch+Ci+,1,,a valid predictions makes e.g. 20% of the total user ranking
 0l-08+2Z+2b+B0+Cg+Ch+Ci+,1,,a valid contribution makes e.g. 80% of the total user ranking
+0l2-0ko-1W+4J+,1,,"no source states the share of the software spending that is paid for proprietary software that cannot be left without a costly migration; most of the software spending buys proprietary software, and the share that can be left at a low cost is assumed to be 30 percent"
 0l-2R+2Z+2b+58+Af+B0+Cz+D7+,1,,a point of a scatter chart and its number in the legend
 0l-2R+2Z+2b+58+Af+B0+Cz+D7+DO+,1,,a point of a scatter chart in the dark mode
 0l-2U+2Z+2b+B0+C/+,1,,either 'technical' for a shortest possible url which is not human readable or 'readable' for an url which is easier to understand for humans or 'moveable' for a pod independent url
@@ -173,9 +211,14 @@ group_id,user_id,group_name,description
 0l-I+M+2Q+2Z+B/+B0+BB+CB+CO+CP+,1,,a user whose data changing api requests have taken at least these milliseconds in the dashboard days is shown as critical
 0l-I+/X+2Z+AY+B9+BA+BB+BE+,1,,if the log type is round robin older log entries are automatically deleted
 0l-I+/X+/a+2Z+AS+AY+Ao+B9+,1,,a cached html page older than this is recreated on the next request to prevent stale pages
+0lo-0ln-1W+4J+,1,,"80 percent of the workplaces of the public and the private sector switch to free software once the principle is in place; the share that the state of Schleswig-Holstein has reached outside its tax administration, assumed for the world"
+0lp-0ln-1W+4J+,1,,"a switched workplace saves 90 percent of the cost of the proprietary software after paying the support, the development and the migration of the free software; no study states this share, the more than 15 million EUR of yearly licence savings against nine million EUR of one-time investments of Schleswig-Holstein show that the one-time cost is soon paid back"
+0lq-0ln-1W+4J+,1,,"a probability of 70 percent that the public sector follows the principle public money, public code, because the switch needs political will against the vendors and own development teams"
 0LR-0L6-1W+4J+,1,,"full 3G coverage adds 6.9 + 5.9 = 12.8 percentage points to a mean populist vote of 14.8 + 6.0 = 20.8 percent in Europe, so up to 0.62 of the populist vote comes with the mobile internet; an upper bound, because it compares full with no coverage, and the mobile internet is more than social media"
 0LR-0L7-1W+4J+,1,,"the polarization index fell by 0.16 standard deviations after four weeks without Facebook, taken as 16 percent like the reduction potential of the populism solutions comparison; a stronger change than hiding single posts, while a third less like-minded content had no measurable effect (Nyhan et al. 2023)"
 0LR-0L8-1W+4J+,1,,"the fulfillment probability of one-click hide in the populism solutions comparison: likely to be done, because the platforms can add it themselves"
+0lt-0ln-1W+4J+4M+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of proprietary software
+0lt-0ln-3g+3k+4J+,1,,"the potential loss of proprietary software per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.09087 percent that proprietary software costs per year (problem_proprietary_software.json), rounded as the table shows it"
 0l-/X+08+2Z+2b+B0+Ce+Cf+,1,,a prediction with double the time period is used with factor e.g. of 2
 0MQ-0ML-1W+4J+,1,,the potential: every emission without a carbon price comes under a price once its embedded emissions can be calculated publicly; with the full effect of the price this reproduces the loss reduction of 72.73 percent and the gain of 1.6 trillion EUR of the start page
 0MQ-0MM-1W+4J+,1,,"the potential: the new price reaches the social cost of carbon, so that the whole damage of a newly priced emission leaves the potential loss; at the average carbon price of 2026 the effect would be about a tenth"
@@ -193,11 +236,32 @@ group_id,user_id,group_name,description
 0RT-0RP-1W+4J+,1,,"the share of the loss in the covered segments that the tax removes; an own assumption, half, because the aggregate markup causes about two thirds of the cost of the markups, but a size-dependent policy also raises the misallocation (Edmond, Midrigan & Xu)"
 0RT-0RQ-1W+4J+,1,,"the share of the world GDP in the countries that levy the tax; an own assumption, below the more than 90 percent of the world GDP of the countries that agreed to the global minimum tax in 2021 (OECD), because a market share tax also hits the national champions"
 0RT-1R-3g+3k+4J+,1,,"the potential loss of market power per year of the start page table, the world GDP of 110.047109 trillion times the assumed deadweight loss of the markups of 1.4539 percent of the GDP (problem_market_power.json); the loss calculator of market power explains it"
+0Sh-0Bc-3g+3k+3o+,1,,the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json
 0t-1U+2Y+3k+3m+3o+4J+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre times the factor of a structural number of the range table"
 0t-C+1V+2H+3e+4J+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre times the factor of a structural number of the range table"
+0Th-0Tg-1W+4J+,1,,"the share of the potential loss of wealth concentration that comes from the lost demand; no source splits the loss into the lost demand and the misallocation of the capital, so the share is assumed and tuned so that the default inputs give the loss reduction of 30 % that the start page has used until now"
+0Th-0Tg-1W+4J+4M+,1,,"the confidence of 20 percent of an estimate, which the start page uses for the probability range of the basic income gain"
+0Ti-0Tg-1W+4J+,1,,"the yearly payout of the basic income at its full size as big as the demand that the wealth concentration withdraws, because the basic income is raised as long as its net effect stays positive"
+0Tl-0Tg-Ko-4J+,1,,the years from the start of the basic income at a level that almost nobody feels to the payout at its full size
+0Tm-0Tg-Ko-4J+,1,,"the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator"
+0Tn-0Tg-3g+3k+4J+,1,,"the potential loss of wealth concentration per year of the start page: 1.2722 percent of the world GDP of 110.05 trillion EUR (IMF 2024), which is 1.40006 trillion EUR"
 0u-1U+2Y+3k+3m+3o+4J+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre divided by the factor of a structural number of the range table"
 0u-C+1V+2H+3e+4J+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre divided by the factor of a structural number of the range table"
 0v-0l-2Z+2b+Af+B0+Cz+,1,,"1 to show the pages always light, which is the default, 2 always dark and 0 light or dark like the setting of the browser; the user menu switches between light and dark"
+0VB-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
+0VB-0V9-3g+6Q+6S+,1,,"the potential lifetime earnings in present value that the current generation of students is at risk of losing, 17 percent of the global GDP of 2022, the update of the 17 trillion USD of 2021"
+0VC-0VB-/d+4J+,1,,"the working life over which the lost lifetime earnings are spread, the working life of about 40 years with which problem_education.json annualises the lost earnings; with the lower bound of the crime share it reproduces the potential loss of 0.55 trillion EUR per year of the start page table"
+0Wa-0WU-1W+4J+4M+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of education
+0Wa-0WU-3g+3k+4J+,1,,"the potential loss of education per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.4998 percent that the learning poverty costs per year (problem_education.json), rounded as the table shows it"
+0WW-0WU-1W+4J+,1,,"one half of the avoidable reduction of the learning poverty needs additional money; no study states this share, the UNESCO financing gap of USD 97 billion per year shows that the money is missing, and the smart buys of the GEEAP show that a part of the reduction needs a better use of the budgets rather than more money"
+0WX-0WU-1W+4J+,1,,"a probability of one in five that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches, because two thirds of these countries cut their education spending after the onset of the pandemic"
+0Xs-0Bc-3g+3k+3o+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
+0Xs-0Xp-1W+4J+,1,,"the assumed 30 percent of the decisions taken on incomplete information of problem_biased_information.json, applied to the public procurement spending"
+0Xs-0Xq-1W+4J+,1,,"about half of the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of Flyvbjerg, Holm and Buhl is; tuned so that with the measured procurement share and the assumed biased share the loss gives the 0.45 trillion EUR and the 0.41 percent of the start page"
+0Z9-0Z5-1W+4J+,1,,the assumed share of the loss of biased information that comes from decisions on questions that a panel of experts can judge; no measured share is known
+0Z9-0Z6-1W+4J+,1,,"the assumed share of the reached loss that a Delphi consultation avoids; the review supports that Delphi groups are more accurate than traditional and statistical groups, but gives no effect size in percent"
+0Z9-0Z7-1W+4J+,1,,the assumed share of the reachable decisions that are prepared by a Delphi consultation; no measured usage is known
+0Z9-1R-3g+3k+4J+,1,,the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 0.4089 percent (problem_biased_information.json)
 1b-1W+3l+3m+4J+,1,,the share of the world GDP lost per year because a referendum reduces a multifaceted issue to two positions instead of the assumed twenty; tuned so that the calculated loss matches the number that the start page has used until now
 1B-1Z+4J+Il+,1,,"blend for the 180 megatonnes of the assessment, roughly 60 percent from fossil fuel sources and 40 percent from agriculture and waste"
 1B-1Z+Il+Ki+,1,,GWP100 of non-fossil methane
@@ -302,7 +366,7 @@ a1-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of reform
 a1-HC-1W+4J+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because general workshops change little unless they are linked to classroom practice"
 a.-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of the classrooms and the training of new pre-primary teachers
 a/-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of training the home visitors and the health workers
-/.A-2T+4J+KQ+VQ+bF+,1,,"grid 10.75, metering 1.65 and levies 3.76 of 2026 kept in real terms; the word levies stands for the whole non-energy part here"
+/.A-2T+4J+KQ+VQ+bF+,1,,"the median total of 27.7 minus the median energy tariff of 12.1 of 2026 kept in real terms, so grid, metering, grid surcharge and levies; the word levies stands for the whole non-energy part here"
 /.A-2T+9v+Dc+VQ+,1,,median grid tariff without metering; metering adds 1.65 Rp
 /.A-2T+9v+VQ+bF+,1,,"grid surcharge 2.3, electricity reserve 0.41, solidarised costs 0.05, municipalities 1.0"
 a3-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of the reading materials and a short training
@@ -503,7 +567,7 @@ C5-0l-2Z+2b+Af+B0+B7+B9+,1,,number of values to show at once e.g. on a word page
 C6-0l-2Z+2b+Af+B0+B7+B9+,1,,number of the most relevant open system errors to show to the user
 C7-0l-2Z+2b+Af+B0+B7+B9+Cu+,1,,"maximal number of related phrases shown inline per verb in a page title (e.g. for Zurich with limit 2 the title 'Zurich (city, canton, ...)' shows the first two and a '...' link to the full list); also bounds the load on the backend so the response stays compact"
 c7-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the wellbeing analysis of every new spending proposal in all ministries of finance
-/.c-/.7-2T+4J+KQ+b8+,1,,between the annual average of about 90 and the winter peak of 130 to 135 CHF per MWh of the BAK scenario without new NPP
+/.c-/.7-2T+4J+KQ+b8+,1,,"the volume weighted import price of 2050 of about 105 to 110 CHF per MWh of the energy perspectives 2050+ (figure 32, p. 48, read from the figure); between the annual average of about 90 and the winter peak of 130 to 135 CHF per MWh of the BAK scenario without new NPP"
 c7-HC-1W+4J+,1,,"the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place: a large share, because the steering error of the policy is the loss itself and the budget is where the policy decides"
 C8-0l-2Z+2b+9q+Af+B0+Cz+,1,,the screen width in pixel from which the full set of 'side or below' columns (up to four) is shown side by side; on smaller screens the columns wrap onto fewer rows and finally stack
 C8-0l-2Z+2b+Af+Am+B0+Cz+,1,,the minimal screen width in pixel to show a 'side or below' component beside the previous component; on smaller screens the component is shown below
@@ -611,7 +675,7 @@ d3-cv-05+1W+2Y+,1,,share of the global population
 d3-GC-05+1U+2O+2Y+,1,,"people living in extreme poverty who faced impoverishing out-of-pocket health spending, almost half of the people living in extreme poverty"
 d4-1V+2Y+9y+,1,,"all causes, 95 percent uncertainty interval 2.64 to 3.15 billion"
 d4-cz-1V+2Y+9y+,1,,95 percent uncertainty interval 1.54 to 1.94 billion
-/.d-/.7-2T+4J+KQ+b9+,1,,low because all neighbours export PV at noon
+/.d-/.7-2T+4J+KQ+b9+,1,,"low because all neighbours export PV at noon: the summer weeks of 2050 of the energy perspectives 2050+ mostly at 15 to 50 CHF per MWh (figure 16, p. 29, read from the figure); the price of the shifted summer surplus, not the average export price of the year, which the storage hydro plants raise to about 200 CHF per MWh (figure 32, p. 48)"
 /d+CL+Fa+Fo+,1,,the age of a teenager is below 20
 /d+CL+Fb+Fp+,1,,"a pensioner is older than 64, the reference age of the Swiss old-age insurance (AHV, federal act art. 21), which the AHV 21 reform raises to 65 for women too by 2028"
 d.-cw-cr-2Y+3g+3k+,1,,16.3 trillion USD of 2010 at the ECB 2023 average of 1.0813 USD per EUR; part of the loss of the non-communicable diseases
@@ -688,7 +752,7 @@ eC-1q-1V+4J+6S+,1,,"the cost to set up the solution worldwide: the cost of the f
 /Ec-29+2T+3o+Du+Jj+,1,,"the cantons that accepted the initiative, of 26"
 eC-HC-1W+4J+,1,,"the share of the loss of health that the solution avoids if it is fully in place: a medium share, because fine particles cause heart disease, strokes and lung disease in most cities"
 eD-1q-1V+4J+6S+,1,,"the cost to set up the solution worldwide: the cost of the stoves, the cylinders and the distribution"
-/Ed-/E5-1W+4J+,1,,the share of a payroll contribution that the employee bears in the end
+/Ed-/E5-1W+4J+,1,,"the share of a payroll contribution that the employee bears in the end; the Ecoplan study of 2020 finds 76 percent, the one of 2014 68 percent (via Blick)"
 /Ed-/E5-1W+4J+4M+,1,,"formally half, the shifting of the employer's half to wages is a matter of years"
 /Ed-/E8-4Z+eS+,1,,"1 if the replacement financing of the no path is in force in 2030, 0 if not: with the start year 2028 plus a delay of 4 years the replacement starts in 2032, so 0; the comparison needs a condition that the formulas do not have, so the flag is stored as a modelled value"
 /Ed-/EC-//9-4J+,1,,below this cost difference the cost argument is called undecided
@@ -833,6 +897,7 @@ fp-HC-1W+4J+,1,,"the share of the loss of market power that the solution avoids 
 fr-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of more examiners and of the treaty changes
 FR-3k+9x+Fx+,1,,4562.6e9 USD at the ECB 2023 average of 1.0813 USD per EUR
 /Fr-/Dx-//9-4J+,1,,the household of the page is a working household without a 13th pension
+/Fr-/EL-/Dx-//9-4J+,1,,the maximum 13th pension of a married couple
 fr-HC-1W+4J+,1,,"the share of the loss of market power that the solution avoids if it is fully in place: a small share, because patents are a legal monopoly and many are used to block competitors rather than to reward an invention"
 fu-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of the wage commissions and of the labour inspections
 fu-HC-1W+4J+,1,,"the share of the loss of market power that the solution avoids if it is fully in place: a small share, because the posted wages are 5 to 17 percent lower in concentrated labour markets (Azar, Marinescu & Steinbaum 2022) and a minimum wage removes the gap at the bottom"
@@ -1471,6 +1536,7 @@ L5-Ky-Ko-4J+,1,,full effect from 2040 to 2050
 L7-HH-Fb-KV+,1,,warming avoided by the 2040s if the 45 percent cut is realised
 /L7-/Kn-/Kj-4J+6g+,1,,the UBS target
 /L8-/Kn-/Kj-4J+6g+,1,,the Jefferies target
+/L9-/Kn-/Kj-4J+6g+,1,,"the mean of the nine targets, 693 / 9 = 77"
 L9-L8-Kx-HH-,1,,premature deaths avoided per year through lower ground-level ozone
 LA-1W+4B+6Q+Iz+,1,,share of the explicit subsidies in the total
 LA-3g+6Q+6S+Iz+,1,,"explicit plus implicit subsidies, 7.1 percent of world GDP"
@@ -1696,6 +1762,7 @@ O1-1Q-0t-1W+3C+,1,,the public debt to GDP ratio is up to ten percentage points h
 o1-kf-kd-3l+,1,,"PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2517 N 20.1502 E, 88 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 37 degree and azimuth -2 degree from south"
 o1-ko-ke-3l+,1,,"PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2517 N 20.1502 E, 88 m"
 o1-kp-ke-3l+,1,,"PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2517 N 20.1502 E, 88 m, slope 37 degree, azimuth -2 degree from south"
+/.o-1W+4J+bC+,1,,"the de-risked WACC variant of the white paper (table 1, p. 11), with which new plants of 5000 to 8000 CHF per kW become competitive (key findings, p. 4)"
 o2-kf-kd-3l+,1,,"PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 41.8983 N 12.4722 E, 34 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 37 degree and azimuth -3 degree from south"
 o2-ko-ke-3l+,1,,"PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 41.8983 N 12.4722 E, 34 m"
 o2-kp-ke-3l+,1,,"PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 41.8983 N 12.4722 E, 34 m, slope 37 degree, azimuth -3 degree from south"
@@ -1866,6 +1933,7 @@ Py-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of regula
 Py-HC-1W+4J+,1,,"the share of the loss of populism that the solution avoids if it is fully in place: a medium share, because the platforms are where the populist message spreads"
 PZ-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of building or reforming broadcasters in many countries
 PZ-HC-1W+4J+,1,,"the share of the loss of populism that the solution avoids if it is fully in place: a medium share, because a shared factual base limits the space for populist claims"
+/.q-1W+4J+bC+,1,,"the de-risked WACC variant of the white paper (table 1, p. 11), which it combines with every cost variant; its key findings (p. 4) pair the high cost of 12000 CHF per kW with the private investor rate of 8 percent"
 Q6-1V+3k+4A+5S+LQ+,1,,78 billion GBP per year of public spending and lost tax revenue at the ECB 2023 average of 0.86979 GBP per EUR
 Q6-1W+3m+4A+5S+LQ+,1,,78 billion GBP per year of public spending and lost tax revenue
 Q6-Q0-0t-1V+3k+3l+Fx+,1,,1100 billion USD at the ECB 2023 average of 1.0813 USD per EUR
@@ -1997,7 +2065,7 @@ sB-rk-rj-4Z+,1,,"the own direct emission, which the page counts in the rules col
 SB-S1-2O+Fx+Mi+,1,,the additional road deaths in the twelve months after 11 September 2001 of Americans who drove instead of flying; the source attributes them to the fear of the dread risk
 sB-s6-rk-4Z+,1,,3 under the rules + the electricity 2.66 and the transport 0.0625
 SC-1V+3k+3l+4K+5R+Fx+,1,,17 billion USD per year for the IRA retirement savings at the ECB 2023 average of 1.0813 USD per EUR
-sC-rk-rj-4J+,1,,a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter; replace it by the verified actual value of the installation or by the default value of the country of origin
+sC-rk-rj-4J+,1,,"a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter, the total of 2.07 of pig iron 7201 (p. 7), rounded; replace it by the verified actual value of the installation or by the default value of the country of origin"
 sC-rp-rl-4J+9v+,1,,"the round certificate price of the first worked example, the order of magnitude of the EU ETS auction prices; the measured quarterly prices of 2026 are the values with Q1, Q2 and Q3"
 sC-rq-rl-4J+,1,,"a carbon tax effectively paid in the country of origin for the embedded emission, after any rebate"
 SC-S2-1W+3l+Fx+,1,,the lower annual return of the savers who receive conflicted advice
@@ -2008,8 +2076,10 @@ sE-rk-r8-4J+,1,,"the hot metal, coke and sintered ore benchmarks weighted by the
 sE-rk-rG-4J+,1,,"the primary aluminium benchmark, because the bars, profiles and sheets have no benchmark of their own"
 sE-s/-rk-4J+,1,,"the hot metal, coke and sintered ore benchmarks weighted by the quantities of a BF-BOF route, used for a flat-rolled product or tube declared by default value"
 sF-1W+4J+4M+,1,,the confidence of the assumed default embedded emissions; the values of Implementing Regulation (EU) 2025/2621 are measured
-sF-rk-4J+Ie+,1,,steam methane reforming
+sF-rk-4J+Ie+,1,,"steam methane reforming; the direct emission of 10.4 of hydrogen 2804 10 00 (p. 21), rounded"
+sF-rk-qm-4J+,1,,"the total emission of 0.87 of cement clinker 2523 10 00 (p. 16), rounded"
 sF-rk-r8-4J+,1,,the BF-BOF route of the other countries
+sF-rk-rD-4J+,1,,"the direct emission of 0.31 of sintered ore 2601 12 00 (p. 7), rounded"
 sF-rk-rF-4J+,1,,the direct emission incl. the anode and the PFC emission of the other countries
 sF-ry-rk-YH+,1,,"the default value of hot-rolled flat products from Türkiye, before the mark-up"
 sF-rz-rk-K8+,1,,"the default value of the direct emission of aluminium bars and profiles from China, before the mark-up"
@@ -2171,7 +2241,7 @@ V.-HC-1W+4J+,1,,"the share of the loss of black-box AI that the solution avoids 
 V/-HC-1W+4J+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a small share, because it shifts who has the black box, not whether it is one"
 VH-HC-1W+4J+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a small share, because it pays the authors but changes the answers little"
 VI-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of the engineering
-//V-/.i-/.A-2T+4J+KQ+VQ+,1,,"today's median energy tariff kept in real terms; shifts only the level of the household price, not the difference"
+//V-/.i-/.A-2T+4J+KQ+VQ+,1,,"today's median energy tariff of the ElCom kept in real terms; shifts only the level of the household price, not the difference"
 VI-HC-1W+4J+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a small share, because privacy is a different harm than the wrong answer"
 VJ-1q-1V+4J+6S+,1,,the cost to set up the solution worldwide: the cost of the test suites
 VJ-HC-1W+4J+,1,,"the share of the loss of black-box AI that the solution avoids if it is fully in place: a medium share, because the biased answer is found before it is used; a balanced test set showed error rates of up to 34.7 percent for darker-skinned women and at most 0.8 percent for lighter-skinned men in commercial face classifiers (Buolamwini and Gebru 2018)"
@@ -2300,9 +2370,9 @@ XC-HC-1W+4J+,1,,"the share of the loss of citizen participation that the solutio
 xC-we-4J+VH+,1,,"the system size, the first input of the page; 10 kWp is a typical single family roof"
 xC-wg-/u+4J+,1,,"the usable battery capacity, the third input of the page; set it to 0 for an installation without battery"
 xC-wl-1g+4J+,1,,"the monthly dispatch of the page assumes at most one full battery cycle per day, so the full cycles of a month are its days in a year without leap day"
-xC-wt-wf-1W+1g+2T+4J+,1,,"the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1"
+xC-wt-wf-1W+1g+2T+4J+,1,,"the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025"
 xC-wt-wo-1W+1g+2T+4J+,1,,"the share of the annual household consumption that falls into the month, more in winter for light and heating pumps; the twelve shares sum to 1"
-xC-x3-wo-3l+4J+,1,,"the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car"
+xC-x3-wo-3l+4J+,1,,"the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment"
 xC-x7-ws-wo-4J+,1,,"the share of the household consumption that falls into the hours with PV production; a household where nobody is at home during the day, higher with home office or a heat pump running at noon"
 xC-x7-ws-wo-4J+4M+,1,,"a rough split, the hourly profile of a household is well known but varies a lot between households"
 XD-1q-1V+4J+6S+,1,,"the cost to set up the solution worldwide: the cost of new ballots, counting software and voter information"
@@ -2327,7 +2397,7 @@ Xf-Xd-XW-1W+LQ+,1,,"the MMR vaccination rate in the UK in 1997-98, at the time o
 Xf-Xd-XX-1W+LQ+,1,,"the MMR vaccination rate in the UK in 2003-04 after the MMR scare, while the other childhood vaccines held steady"
 Xg-2O+9y+QG+,1,,fewer COVID-19 deaths by the end of November 2021 if the people who believed COVID-19 to be a hoax or exaggerated had not delayed or refused the vaccination; a conservative model estimate for March to November 2021
 xG-x7-4J+4M+aL+,1,,"manufacturers state 90 to 95 percent for the cells, measured systems reach 80 to 92 percent"
-xG-x7-4J+aL+,1,,the usual system efficiency of a lithium-ion home storage incl. the inverter losses
+xG-x7-4J+aL+,1,,"the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
 Xh-1W+4B+5S+Fx+GN+,1,,"the average share of the untrustworthy websites in the news diet of the Americans before the 2016 election, as stated by the press release of the University of Exeter"
 Xh-1W+4B+5S+Fx+QE+,1,,"the share of the exposures to the Russian Internet Research Agency accounts on Twitter that went to only 1 percent of the users; the study finds no meaningful relationship with changes of attitudes, polarization or voting"
 X.-HC-1W+4J+,1,,"the share of the loss of citizen participation that the solution avoids if it is fully in place: a small share, because citizens can only influence the spending that they can see"
@@ -2435,7 +2505,7 @@ ZI-ZB-Z3-1W+2Y+Qw+,1,,"the average reduction of the under-5 mortality per additi
 ZI-ZB-Z4-1W+2Y+Mq+,1,,"children of mothers with 12 years of education compared to mothers with no education, 95 percent CI 29.0 to 32.6 percent"
 ZI-ZB-Z4-1W+2Y+Qw+,1,,"children of fathers with 12 years of education compared to fathers with no education, 95 percent CI 15.0 to 18.8 percent"
 /.Z-/.N-1W+4J+4M+,1,,"order of magnitude only; the ETH/PSI models optimise storage endogenously, so the published results carry no separate number"
-/.Z-/.N-/.7-4J+,1,,"storage, backup and grid per renewable MWh; BAK states that no Swiss figure exists"
+/.Z-/.N-/.7-4J+,1,,"storage, backup and grid per renewable MWh; no Swiss figure per MWh exists (BAK and Nexus-e leave out the grid); the OECD NEA gives 17.5 USD at a wind and PV share of 30 percent and about 30 USD per MWh at 50 percent (figure 39, p. 121), lower with flexible hydro (p. 122)"
 Zy-1q-1V+4J+6S+,1,,"the cost to set up the solution worldwide: the cost of writing the lesson plans, printing the books and training the coaches, which is low for the gain, so the panel ranks it a great buy (Akyeampong et al. 2023)"
 Zy-HC-1W+4J+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a big share, because a national programme raised reading by more than half a standard deviation (Piper et al. 2018) and the panel ranks it a great buy (Akyeampong et al. 2023)"
 Zz-1q-1V+4J+6S+,1,,"the cost to set up the solution worldwide: the cost of the level tests, the materials and the training of teachers or volunteers, which is low compared to the learning gain (Angrist et al. 2020)"

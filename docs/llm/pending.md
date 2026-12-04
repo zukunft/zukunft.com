@@ -166,6 +166,14 @@ if done remove this prompt from pending.md
 
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
 
+## pinned views
+
+add a view link type to pin suggested views e.g. if the 'Potential loss of market power' calculator is linked to the 'market power solution' table the other should be shown to the user as a suggested altervative view. This way if the default view is the calculator for the potential gain of the top 'market power reduction' the user can switch easy to the other potential 'market power reduction' solutions.
+
+## table <-> calculator compare
+
+create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the pontential loss of populism is 4 trillien EUR, which should match with the result of the linked calculator.
+
 ## Calculator editor
 
 ### portfolio split page compared with its sample

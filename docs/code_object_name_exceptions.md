@@ -22,6 +22,7 @@ $sys: the system time control including the preloaded types and system configura
 ## Classes with a suggested var name created with a different name
 
 MapObject: $map_ui
+api_status: $fast_sts, $off_sts
 button: $b
 change: $chg, $log_new
 change_log: $chg, $log
@@ -88,7 +89,7 @@ arithmetic: $calc
 button_dsp: $btn
 calc_internal: $calc
 calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $one_calc, $row_calc, $unit_calc, $wrn_calc
-calculator_definition_report: $def_rpt
+calculator_definition_report: $def_rpt, $rpt
 calculator_report: $rpt
 change_action: $act, $typ
 change_field: $fld, $tbl, $typ, $type
@@ -191,6 +192,7 @@ pod_type: $pod_typ
 position_type: $cmp_pos_typ
 prior_operand: $pri, $pri_two
 protection_type: $prt_typ
+recalc_times: $rct
 ref_link_conceptnet: $cpn
 ref_link_wikipedia: $wik
 ref_list: $db_lst, $lst, $ref_lst, $std_lst
@@ -265,7 +267,7 @@ test_values: $t_val
 test_verbs: $t_vrb, $t_vrp
 test_views: $t_msk
 test_words: $t_wrd
-text_log: $log_txt
+text_log: $log_txt, $sys_log
 triple_list: $add_lst, $db_lst, $db_lst_all, $lnk_lst, $lst, $rel_trp_lst, $result, $symbols, $trp_lst, $trp_lst_empty, $trp_lst_map, $trp_lst_ui, $wrd_lst
 trm_ids: $ids, $trm_ids
 type_list: $typ_lst

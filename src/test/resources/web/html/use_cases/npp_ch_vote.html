@@ -825,8 +825,8 @@
                             <div class="field">
                                 <label for="n-4136">
                                     Winter import price 2050
-                                    <span class="tag a">
-                                        assumed 0.5
+                                    <span class="tag m">
+                                        measured
                                     </span>
                                 </label>
                                 <div class="row">
@@ -1011,7 +1011,7 @@
                             <div class="field">
                                 <label for="n-4121">
                                     System cost of intermittent supply
-                                    <span class="tag a">
+                                    <span class="tag m">
                                         assumed 0.4
                                     </span>
                                 </label>
@@ -1059,7 +1059,7 @@
                             <div class="field">
                                 <label for="n-4170">
                                     Reserve cost of the new plant
-                                    <span class="tag a">
+                                    <span class="tag m">
                                         assumed 0.3
                                     </span>
                                 </label>
@@ -1327,8 +1327,8 @@
                             <div class="field">
                                 <label for="n-4239">
                                     Lifetime of onshore wind
-                                    <span class="tag a">
-                                        assumed 0.5
+                                    <span class="tag m">
+                                        measured
                                     </span>
                                 </label>
                                 <div class="row">
@@ -1342,7 +1342,7 @@
                                     </span>
                                 </div>
                                 <span class="hint">
-                                    Wind turbines usually run 20 to 25 years; the PSI study gives no lifetime for wind
+                                    Wind turbines usually run 20 to 25 years; the PSI study gives no lifetime for wind [22]
                                 </span>
                             </div>
                             <div class="field">
@@ -2005,7 +2005,7 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="https://www.suedostschweiz.ch/schweiz-und-welt/14-bis-43-milliarden-franken-so-teuer-waere-ein-neues-schweizer-akw-2129904">
+                                            <a href="https://doi.org/10.5281/zenodo.21803454">
                                                 Swiss Academies NPP cost report 2026
                                             </a>
                                         </li>
@@ -2085,6 +2085,21 @@
                                         <li>
                                             <a href="https://pubdb.bfe.admin.ch/de/publication/download/12679">
                                                 BFE solar statistics 2025
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://pubdb.bfe.admin.ch/de/publication/download/10641">
+                                                BFE energy perspectives winter electricity 2021
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.oecd-nea.org/upload/docs/application/pdf/2019-12/7299-system-costs.pdf">
+                                                OECD NEA system costs 2019
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://pubdb.bfe.admin.ch/de/publication/download/8864">
+                                                PSI electricity generation costs 2017
                                             </a>
                                         </li>
                                     </ol>
@@ -8488,119 +8503,139 @@
                                 ],
                                 "sources": [
                                     {
-                                        "id": 483,
+                                        "id": 485,
+                                        "name": "BFE electricity balance 2025",
+                                        "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizit\u00e4tsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %); monthly net photovoltaic production in GWh 2024: 123, 270, 440, 615, 740, 771, 920, 882, 548, 328, 196, 128 (total 5'961) and 2025: 200, 274, 647, 950, 1'004, 1'189, 1'063, 1'049, 689, 450, 269, 164 (total 7'948).",
+                                        "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"
+                                    },
+                                    {
+                                        "id": 488,
                                         "name": "ETH PSI white paper 2026",
-                                        "description": "Bardow A, Burgherr P, Darudi A, Fernandez de Losada L, Filippini M, Guidati G, Hug G, Lordan-Perret R, Manera A, McKenna R, Moret S, Panos E, Patt A, Pautz A, Sansavini G, Schaffner C, Schmidt T, Savelsberg J, Turan E (2026). Nuclear Power and the Future Swiss Energy System: A Techno-Economic Modelling Analysis. Joint White Paper by ETH Zurich and the Paul Scherrer Institute, 29 June 2026. Four energy system models, 45 TWh expansion target, net zero 2050. Numbers taken from the PSI media release of the same day.",
+                                        "description": "Bardow A, Burgherr P, Darudi A, Fernandez de Losada L, Filippini M, Guidati G, Hug G, Lordan-Perret R, Manera A, McKenna R, Moret S, Panos E, Patt A, Pautz A, Sansavini G, Schaffner C, Schmidt T, Savelsberg J, Turan E (2026). Nuclear Power and the Future Swiss Energy System: A Techno-Economic Modelling Analysis. Joint White Paper by ETH Zurich and the Paul Scherrer Institute, 29 June 2026. Four energy system models, 45 TWh expansion target, net zero 2050. Numbers taken from the white paper (table 1, p. 11: overnight cost variants 5000, 8000 and 12000 CHF2024 per kW, WACC variants 5 and 8 percent, construction time 10 years, lifetime 60 years) and the PSI media release of the same day.",
                                         "url": "https://www.psi.ch/en/news/media-releases/when-new-nuclear-power-plants-are-worth-it-in-switzerland",
                                         "doi": "10.3929/ethz-c-000801809"
                                     },
                                     {
-                                        "id": 484,
+                                        "id": 489,
                                         "name": "BAK economiesuisse study 2026",
                                         "description": "BAK Economics (2026). Volkswirtschaftliche Auswirkungen eines Ersatzneubaus der Schweizer Kernkraftwerke. Study commissioned by economiesuisse, July 2026. Base case: one EPR of 1.63 GW, commercial operation 2050, 60 years, capacity factor 85 percent, WACC 5 percent after tax, prices of 2024. Commissioned by the business federation that campaigns for a yes; the LCOE inputs come from Schwarz et al. 2023 (ETH Nexus-e) and the Axpo Energy Report 2026.",
                                         "url": "https://backend.economiesuisse.ch/sites/default/files/2026-07/BAK_Economics_ecnoomiesuisse_Impact-Analyse_KKW-Ersatzneubau.pdf"
                                     },
                                     {
-                                        "id": 485,
+                                        "id": 490,
                                         "name": "Swiss Academies NPP cost report 2026",
-                                        "description": "Akademien der Wissenschaften Schweiz, Energiekommission (21 August 2026): report on the cost of a new nuclear power plant in Switzerland, two reactor types, an optimistic and a pessimistic scenario. Numbers taken from the sda agency report, because the report pdf was not retrieved; reliability medium.",
-                                        "url": "https://www.suedostschweiz.ch/schweiz-und-welt/14-bis-43-milliarden-franken-so-teuer-waere-ein-neues-schweizer-akw-2129904"
+                                        "description": "Neu U (21 August 2026). Baukosten und Finanzierung von neuen Kernkraftwerken in der Schweiz. Swiss Academies Reports 21 (6), Akademien der Wissenschaften Schweiz, Energiekommission, Bern: the total construction cost including the financing during the construction in CHF of 2024 for an EPR of 1630 MW and an AP1000 of 1250 MW in a low and a high scenario (table 2, p. 13: EPR about 21 and 43, AP1000 about 14 and 25 billion CHF); no discount rate and no construction time per scenario.",
+                                        "url": "https://doi.org/10.5281/zenodo.21803454",
+                                        "doi": "10.5281/zenodo.21803454"
                                     },
                                     {
-                                        "id": 486,
+                                        "id": 491,
                                         "name": "SES fact sheet ETH study 2026",
                                         "description": "Schweizerische Energie-Stiftung SES (29 June 2026). Fact Sheet: Einordnung des ETH White Paper vom 29. Juni 2026. The reading of the ETH white paper by the organisation that campaigns for a no.",
                                         "url": "https://energiestiftung.ch/files/energiestiftung/Medienmitteilungen/Beilagen/20260629_Fact-Sheet_ETH-Studie_AKW-Kosten.pdf"
                                     },
                                     {
-                                        "id": 487,
+                                        "id": 492,
                                         "name": "Fraunhofer ISE LCOE 2024 via Faktenfackel",
                                         "description": "Fraunhofer ISE (July 2024), Stromgestehungskosten erneuerbare Energien, as cited by the fact check site Faktenfackel (July 2026): new nuclear 13.6 to 49.0, onshore wind 4.3 to 9.2, ground-mounted PV 4.1 to 5.0 EUR cent per kWh in Germany. Secondary citation; reliability medium.",
                                         "url": "https://faktenfackel.de/faktenchecks/politik/energie/akw-fast-gratis-manera"
                                     },
                                     {
-                                        "id": 488,
+                                        "id": 493,
                                         "name": "Nuklearforum production cost",
                                         "description": "Nuklearforum Schweiz, page Wirtschaftlichkeit: production cost of Leibstadt 2025 (4.9 Rp per kWh, 9558 GWh) and the normalised production cost of G\u00f6sgen 2024 (4.44 Rp per kWh, 7994 GWh), as reported by the operators. Industry association that campaigns for a yes.",
                                         "url": "https://www.nuklearforum.ch/de/stromzukunft/wirtschaftlichkeit"
                                     },
                                     {
-                                        "id": 489,
+                                        "id": 494,
                                         "name": "ElCom tariffs 2026 media release",
                                         "description": "Swiss Federal Electricity Commission ElCom, media release of September 2025 on the tariffs 2026: median values for an H4 household of 4500 kWh.",
                                         "url": "https://www.admin.ch/de/newnsb/8nuE_fvwnfqCu8OHNOwKu"
                                     },
                                     {
-                                        "id": 490,
+                                        "id": 495,
                                         "name": "20 Minuten referendum filed 2026",
                                         "description": "20 Minuten (October 2026): the alliance 'Nein zu neuen AKW' filed 131793 signatures against the amendment of the Nuclear Energy Act; the vote is expected in February 2027.",
                                         "url": "https://www.20min.ch/story/132-000-unterschriften-schweiz-stimmt-im-februar-ueber-akw-neubauverbot-ab-103645222"
                                     },
                                     {
-                                        "id": 491,
+                                        "id": 496,
                                         "name": "SRF Axpo energy report 2026",
                                         "description": "SRF Tagesgespr\u00e4ch (25 March 2026) with Axpo CEO Christoph Brand on the Axpo Energy Report: Axpo favours renewables and gas over new NPP because of the construction cost and the risk of a decade of debate without building.",
                                         "url": "https://www.srf.ch/news/schweiz/axpo-studie-zur-energiepolitik-axpo-chef-ein-neues-kernkraftwerk-ist-im-bau-sehr-teuer"
                                     },
                                     {
-                                        "id": 492,
+                                        "id": 497,
                                         "name": "SRF Blackout initiative 2026",
                                         "description": "SRF, June 2026: \"Blackout stoppen\" initiative conditionally withdrawn, vote on the counter-proposal expected on 28 February 2027",
                                         "url": "https://www.srf.ch/news/schweiz/diskurs-um-akw-neubauten-initiative-blackout-stoppen-ist-vorerst-vom-tisch"
                                     },
                                     {
-                                        "id": 493,
+                                        "id": 498,
                                         "name": "SSES position paper 2025",
                                         "description": "SSES position paper on nuclear power, March 2025",
                                         "url": "https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf"
                                     },
                                     {
-                                        "id": 494,
-                                        "name": "BFE electricity balance 2025",
-                                        "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizit\u00e4tsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %).",
-                                        "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"
-                                    },
-                                    {
-                                        "id": 495,
+                                        "id": 499,
                                         "name": "ZHAW jobs study 2026",
                                         "description": "M\u00fcller D, Perot A, Stalder N, Rohrer J (8 May 2026). \u00abTechnologieoffenheit\u00bb und Arbeitspl\u00e4tze: Auswirkungen einer Aufhebung des AKW-Neubauverbots auf die Besch\u00e4ftigung in der Schweiz. ZHAW Institut f\u00fcr Umwelt und Nat\u00fcrliche Ressourcen, commissioned by the Schweizerische Energie-Stiftung SES, which campaigns for a no; pages 31 and 32: the lower bound is the PV sector, the upper bound PV plus construction, whose jobs the scenarios lose by the end of the building programme in 2030.",
                                         "url": "https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content",
                                         "doi": "10.21256/zhaw-2583"
                                     },
                                     {
-                                        "id": 496,
+                                        "id": 500,
                                         "name": "ElCom winter production capacity 2025",
                                         "description": "Swiss Federal Electricity Commission ElCom (8 May 2025). Update Winterproduktionsf\u00e4higkeit - Einsch\u00e4tzung der ElCom zur Stromversorgungssicherheit Schweiz bis 2035: reserves of at least 500 MW for 2030 and 700 to 1'400 MW for 2035 also with all existing nuclear plants (pp. 4 and 17); 5 TWh of winter import equal 1'141 MW, the capacity of one plant like G\u00f6sgen or Leibstadt (p. 8); table 3 (p. 15) covers the existing plants only; no cost figure.",
                                         "url": "https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf"
                                     },
                                     {
-                                        "id": 497,
+                                        "id": 501,
                                         "name": "Federal Council reserve plants dispatch 2026",
                                         "description": "Swiss Federal Council (12 June 2026). Botschaft zum Bundesbeschluss \u00fcber die Finanzierung der Reservekraftwerke, provisional version: the reserve plants of 583 MW cost 1.880 billion CHF for their provision and 15 years of availability (p. 19), about 215 CHF per kW and year; the estimate of 2024 was 180 million CHF per year for 1'000 MW (p. 16); the reserve tariff 2027 to 2044 is on average 0.22 Rp per kWh (p. 26).",
                                         "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf"
                                     },
                                     {
-                                        "id": 498,
+                                        "id": 502,
                                         "name": "energy expert feedback 2026",
                                         "description": "Feedback of an energy expert on this page (1 December 2026): a WACC of 9 percent for a new plant without state guarantees and 5 percent with them, taken as real rates like the 8 percent market rate of the ETH PSI white paper. Personal communication, not published; reliability medium."
                                     },
                                     {
-                                        "id": 499,
+                                        "id": 503,
                                         "name": "BFE WACC 2026",
                                         "description": "Swiss Federal Office of Energy BFE. WACC - Kalkulatorischer Zinssatz, and the media release of the UVEK of 2 March 2026 (UVEK legt WACC f\u00fcr F\u00f6rderinstrumente der erneuerbaren Energien f\u00fcr das Jahr 2026 fest): the nominal WACC of the investment contributions for the applications of 2026 is 3.75 % for PV in general, 4.28 % for large PV (Art. 71a EnG), 4.45 % for wind, 4.28 % for hydro and biomass and 4.63 % for geothermal.",
                                         "url": "https://www.bfe.admin.ch/de/wacc-kalkulatorischer-zinssatz"
                                     },
                                     {
-                                        "id": 500,
+                                        "id": 504,
                                         "name": "PSI electricity generation costs 2019",
                                         "description": "Bauer C (ed.), Cox B, Heck T, Zhang X (September 2019). Potenziale, Kosten und Umweltauswirkungen von Stromproduktionsanlagen, update of the main report of 2017, PSI for the BFE. Data sheet PV for 2050: system capital cost 774-1'107 CHF/kW for 30 kW and 534-814 CHF/kW for 100 kW, lifetime of the modules 35 years, Swiss average yield 1'013 kWh/kW a year; table 10.2: operation and maintenance 3 Rp/kWh up to 100 kW and 2 Rp/kWh above; section 9.3.1.2: Swiss wind parks from 2030 with 1'730 CHF/kW and 4 Rp/kWh operation and maintenance; data sheet wind: Swiss capacity factor 0.21; all levelised costs of the study with a discount rate of 5 %.",
                                         "url": "https://www.psi.ch/sites/default/files/2019-10/CH%202050%20Update.pdf"
                                     },
                                     {
-                                        "id": 501,
+                                        "id": 505,
                                         "name": "BFE solar statistics 2025",
                                         "description": "Hostettler T (9 July 2026). Statistik Sonnenenergie, Referenzjahr 2025, Swiss energy statistics of the BFE: of the 1'332.9 MW of grid-connected PV installed in 2025, 536.2 MW are plants of 100 to 1'000 kW and 136.4 MW plants above 1'000 kW (section 2.4, by size).",
                                         "url": "https://pubdb.bfe.admin.ch/de/publication/download/12679"
+                                    },
+                                    {
+                                        "id": 507,
+                                        "name": "PSI electricity generation costs 2017",
+                                        "description": "Bauer C, Hirschberg S (eds.) et al. (November 2017). Potenziale, Kosten und Umweltauswirkungen von Stromproduktionsanlagen / Potentials, costs and environmental assessment of electricity generation technologies, PSI, WSL, ETHZ and EPFL for the BFE: the general economic lifetime of a wind turbine is 20 years (section 8.5.4, p. 293), the default lifetime of all components of the Swiss reference wind turbine 20 years (section 8.5.5.3, p. 297); the update of 2019 keeps it.",
+                                        "url": "https://pubdb.bfe.admin.ch/de/publication/download/8864"
+                                    },
+                                    {
+                                        "id": 508,
+                                        "name": "OECD NEA system costs 2019",
+                                        "description": "OECD Nuclear Energy Agency (2019). The Costs of Decarbonisation: System Costs with High Shares of Nuclear and Renewables, NEA No. 7299, OECD Publishing, Paris: the profile, balancing, grid and connection costs per MWh of wind and PV are about 7 USD at a share of 10 %, 17.5 USD at 30 % and 30 USD at 50 % (figure 39, p. 121); at 50 % 28 USD for the reference system and 48 USD for a system without flexible hydro (p. 122).",
+                                        "url": "https://www.oecd-nea.org/upload/docs/application/pdf/2019-12/7299-system-costs.pdf",
+                                        "doi": "10.1787/9789264312180-en"
+                                    },
+                                    {
+                                        "id": 509,
+                                        "name": "BFE energy perspectives winter electricity 2021",
+                                        "description": "Prognos, TEP Energy and INFRAS for the BFE (13 October 2021). Energieperspektiven 2050+, Exkurs Winterstrom, prices in real CHF of 2017, scenario ZERO Basis: in 2050 the volume weighted import price is about 105 to 110 CHF per MWh and the export price about 200 (figure 32, p. 48); the summer weeks of 2050 are mostly at 15 to 50 CHF per MWh, the winter weeks at 150 to 335 (figure 16, p. 29); all read from the figures.",
+                                        "url": "https://pubdb.bfe.admin.ch/de/publication/download/10641"
                                     }
                                 ],
                                 "values": [
@@ -9708,7 +9743,7 @@
                                             "percent",
                                             "renewable winter share"
                                         ],
-                                        "description": "rooftop PV on the Swiss plateau yields about 30 percent in the winter half-year; alpine PV and wind raise the share of the mix",
+                                        "description": "rooftop PV on the Swiss plateau yields about 30 percent in the winter half-year (EnergieSchweiz winter electricity PV study 2021: a typical rooftop plant in Bern, p. 8; the PV fleet of today 27 percent, p. 2); alpine PV and wind raise the share of the mix",
                                         "number": 0.3
                                     },
                                     {
@@ -9896,6 +9931,7 @@
                                             "year (duration unit)"
                                         ],
                                         "source": "Swiss Academies NPP cost report 2026",
+                                        "description": "the actual construction time of Flamanville 3 (table 1, p. 10), because the scenarios of the report set no construction time; the report assumes about ten years or more for a Swiss plant (p. 12)",
                                         "number": 17
                                     },
                                     {
@@ -10254,7 +10290,8 @@
                                             "renewable alternative",
                                             "system cost"
                                         ],
-                                        "description": "storage, backup and grid per renewable MWh; BAK states that no Swiss figure exists",
+                                        "source": "OECD NEA system costs 2019",
+                                        "description": "storage, backup and grid per renewable MWh; no Swiss figure per MWh exists (BAK and Nexus-e leave out the grid); the OECD NEA gives 17.5 USD at a wind and PV share of 30 percent and about 30 USD per MWh at 50 percent (figure 39, p. 121), lower with flexible hydro (p. 122)",
                                         "number": 20
                                     },
                                     {
@@ -10291,7 +10328,8 @@
                                             "CHF per MWh",
                                             "import price"
                                         ],
-                                        "description": "between the annual average of about 90 and the winter peak of 130 to 135 CHF per MWh of the BAK scenario without new NPP",
+                                        "source": "BFE energy perspectives winter electricity 2021",
+                                        "description": "the volume weighted import price of 2050 of about 105 to 110 CHF per MWh of the energy perspectives 2050+ (figure 32, p. 48, read from the figure); between the annual average of about 90 and the winter peak of 130 to 135 CHF per MWh of the BAK scenario without new NPP",
                                         "number": 110
                                     },
                                     {
@@ -10318,7 +10356,7 @@
                                             "CHF per MWh",
                                             "export price"
                                         ],
-                                        "description": "low because all neighbours export PV at noon",
+                                        "description": "low because all neighbours export PV at noon: the summer weeks of 2050 of the energy perspectives 2050+ mostly at 15 to 50 CHF per MWh (figure 16, p. 29, read from the figure); the price of the shifted summer surplus, not the average export price of the year, which the storage hydro plants raise to about 200 CHF per MWh (figure 32, p. 48)",
                                         "number": 50
                                     },
                                     {
@@ -10425,6 +10463,8 @@
                                             "WACC",
                                             "ETH low scenario"
                                         ],
+                                        "source": "ETH PSI white paper 2026",
+                                        "description": "the de-risked WACC variant of the white paper (table 1, p. 11), with which new plants of 5000 to 8000 CHF per kW become competitive (key findings, p. 4)",
                                         "number": 0.05
                                     },
                                     {
@@ -10469,6 +10509,8 @@
                                             "WACC",
                                             "ETH high scenario"
                                         ],
+                                        "source": "ETH PSI white paper 2026",
+                                        "description": "the de-risked WACC variant of the white paper (table 1, p. 11), which it combines with every cost variant; its key findings (p. 4) pair the high cost of 12000 CHF per kW with the private investor rate of 8 percent",
                                         "number": 0.05
                                     },
                                     {
@@ -10666,6 +10708,7 @@
                                             "new NPP",
                                             "reserve cost"
                                         ],
+                                        "source": "BAK economiesuisse study 2026",
                                         "description": "the BAK study counts no reserve for the new plant, so the BAK base case of the calc-validation chain keeps its numbers",
                                         "number": 0
                                     },
@@ -10715,6 +10758,7 @@
                                             "new NPP vote 2027",
                                             "system cost"
                                         ],
+                                        "source": "OECD NEA system costs 2019",
                                         "number": 20
                                     },
                                     {
@@ -10736,6 +10780,7 @@
                                             "import price",
                                             "new NPP vote 2027"
                                         ],
+                                        "source": "BFE energy perspectives winter electricity 2021",
                                         "number": 110
                                     },
                                     {
@@ -10820,6 +10865,7 @@
                                             "new NPP vote 2027",
                                             "reserve cost"
                                         ],
+                                        "source": "Federal Council reserve plants dispatch 2026",
                                         "description": "the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CHF per kW and year of the reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because neither source attributes a reserve to a new plant",
                                         "number": 12.4
                                     },
@@ -11040,7 +11086,7 @@
                                             "Rp per kWh",
                                             "without new NPP"
                                         ],
-                                        "description": "today's median energy tariff kept in real terms; shifts only the level of the household price, not the difference",
+                                        "description": "today's median energy tariff of the ElCom kept in real terms; shifts only the level of the household price, not the difference",
                                         "number": 12.1
                                     },
                                     {
@@ -11349,7 +11395,8 @@
                                             "wind lifetime",
                                             "year (duration unit)"
                                         ],
-                                        "description": "the lower end of the usual 20 to 25 years, because the PSI study gives no lifetime for wind",
+                                        "source": "PSI electricity generation costs 2017",
+                                        "description": "the economic lifetime of the Swiss reference wind turbine of the PSI study of 2017 (section 8.5.5.3, p. 297), which the update of 2019 keeps; the lower end of the usual 20 to 25 years",
                                         "number": 20
                                     },
                                     {
@@ -14569,7 +14616,10 @@
                                     "digits": 4,
                                     "rough_digits": 3,
                                     "positive": "pos",
-                                    "negative": "neg"
+                                    "negative": "neg",
+                                    "chemical_formulas": [
+                                        "CO2"
+                                    ]
                                 }
                             }
                         </script>

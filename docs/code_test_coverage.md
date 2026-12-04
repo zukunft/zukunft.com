@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1816 of 6628 public functions have at least 2 unit test calls; the 4604 functions below do not; the 208 functions of the last section are called nowhere
+1821 of 6637 public functions have at least 2 unit test calls; the 4608 functions below do not; the 208 functions of the last section are called nowhere
 
-## 1823 functions of main backend have no test at all
+## 1824 functions of main backend have no test at all
 
 ```
 \-- application
@@ -1580,6 +1580,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- echo_lines - 0 unit test calls
     \-- echo_log - 0 unit test calls
     \-- echo_text_log - 0 unit test calls
+    \-- since_last_sec - 0 unit test calls
     \-- start_time - 0 unit test calls shared by 2 classes
 \-- text_log_functions
     \-- log_debug - 0 unit test calls shared by 3 classes
@@ -2002,7 +2003,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- generate_valid_xml_from_obj - 0 unit test calls
 ```
 
-## 71 functions of shared have no test at all
+## 72 functions of shared have no test at all
 
 ```
 \-- IdObject
@@ -2028,6 +2029,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- api
     \-- check_api_msg - 0 unit test calls
     \-- class_to_url - 0 unit test calls
+\-- api_status
+    \-- send - 0 unit test calls shared by 2 classes
 \-- api_type_list
     \-- include_components - 0 unit test calls
     \-- include_terms - 0 unit test calls
@@ -2099,7 +2102,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- id_to_code_id - 0 unit test calls
 ```
 
-## 889 functions of frontend have no test at all
+## 888 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2474,9 +2477,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- status - 0 unit test calls shared by 2 classes
     \-- time - 0 unit test calls shared by 3 classes
 \-- mail_sender
-    \-- send - 0 unit test calls
-\-- number_format
-    \-- unit_conversions - 0 unit test calls
+    \-- send - 0 unit test calls shared by 2 classes
 \-- pdf_font
     \-- glyph_id - 0 unit test calls
     \-- has_glyphs - 0 unit test calls
@@ -3093,7 +3094,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1217 functions of main backend have incomplete tests
+## 1218 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -4098,6 +4099,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_by_view - 2 unit test calls shared by 3 classes
     \-- term_list - 7 unit test calls shared by 7 classes
     \-- view_list - 3 unit test calls shared by 4 classes
+\-- text_log
+    \-- time_stamp - 1 unit test calls
 \-- triple
     \-- can_be_ready - 2 unit test calls shared by 8 classes
     \-- check - 1 unit test calls shared by 6 classes
@@ -4534,7 +4537,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 566 functions of frontend have incomplete tests
+## 568 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4560,8 +4563,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- phrases - 1 unit test calls shared by 3 classes
     \-- row_kinds - 1 unit test calls
     \-- title - 6 unit test calls shared by 4 classes
-\-- calculator_definition_report
-    \-- writer - 1 unit test calls
 \-- change_log_link_list
     \-- tbl - 3 unit test calls shared by 7 classes
 \-- change_log_list
@@ -4626,6 +4627,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- formula_link_list - 2 unit test calls shared by 2 classes
     \-- formula_list - 6 unit test calls shared by 4 classes
     \-- get_view_by_id - 3 unit test calls shared by 2 classes
+    \-- html_step - 3 unit test calls shared by 2 classes
     \-- set_from_json - 9 unit test calls shared by 9 classes
     \-- set_value_list - 1 unit test calls shared by 2 classes
     \-- view_list - 3 unit test calls shared by 4 classes
@@ -4782,6 +4784,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- markdown
     \-- title - 6 unit test calls shared by 4 classes
 \-- number_format
+    \-- unit_conversions - 1 unit test calls
     \-- unit_text - 1 unit test calls shared by 2 classes
 \-- pdf_writer
     \-- table - 5 unit test calls shared by 5 classes
@@ -4963,6 +4966,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- row_right - 1 unit test calls shared by 2 classes
 \-- system_page
     \-- about_body - 1 unit test calls shared by 2 classes
+    \-- api_status_script - 1 unit test calls
     \-- calculator_editor - 1 unit test calls
     \-- sandbox - 1 unit test calls
     \-- value_details - 1 unit test calls
@@ -5067,11 +5071,11 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- calculator_arguments - 1 unit test calls
     \-- calculator_diagrams - 1 unit test calls
     \-- calculator_notes - 1 unit test calls
-    \-- calculator_number_format - 1 unit test calls
     \-- calculator_number_names - 1 unit test calls
     \-- calculator_sensitivity - 1 unit test calls
     \-- calculator_sources - 1 unit test calls
     \-- formula_list - 6 unit test calls shared by 4 classes
+    \-- html_step - 3 unit test calls shared by 2 classes
 \-- ui_rank
     \-- ranking_parameters - 1 unit test calls
 \-- user

@@ -170,6 +170,47 @@ class sys_log_tests
         $test_name = 'an empty text has no time stamp line';
         $stamped_empty = $log_txt->time_stamp_lines('');
         $t->assert($test_name, $stamped_empty, '');
+        // the test log shows what a long step does, if it has had no line for the response time target
+        $test_name = 'a progress line is written after the given seconds without a line';
+        usleep(self::STEP_PAUSE_USEC);
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC);
+        $progress_out = ob_get_clean();
+        $t->assert_true($test_name, $written);
+        $test_name = '... with its text';
+        $t->assert_text_contains($test_name, $progress_out, self::TV_LOG_TEXT);
+        // negative: right after a line no progress line is written, so that the log is not filled with them
+        $test_name = '... but not right after a line';
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC);
+        $t->assert($test_name, ob_get_clean(), '');
+        $test_name = '... which is reported as not written';
+        $t->assert_false($test_name, $written);
+        // negative: without seconds the progress is switched off
+        $test_name = '... and never without seconds';
+        usleep(self::STEP_PAUSE_USEC);
+        ob_start();
+        $log_txt->progress(self::TV_LOG_TEXT, 0);
+        $t->assert($test_name, ob_get_clean(), '');
+        // the own progress lines of an import are written by the system log, which the progress line waits for
+        $sys_log = new text_log();
+        usleep(self::STEP_PAUSE_USEC);
+        $sys_log->time_stamp();
+        $test_name = 'no progress line right after a line of the other log e.g. of an import';
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC, $sys_log);
+        $t->assert($test_name, ob_get_clean(), '');
+        $test_name = '... which is reported as not written';
+        $t->assert_false($test_name, $written);
+        // positive: if both logs have had no line for the seconds, the progress line is written
+        $test_name = '... but after the seconds without a line in both logs';
+        usleep(self::STEP_PAUSE_USEC);
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC, $sys_log);
+        ob_get_clean();
+        $t->assert_true($test_name, $written);
+        $test_name = 'the test log waits twice the response time target for a progress line';
+        $t->assert($test_name, test_base::PROGRESS_FACTOR, 2);
 
         $t->subheader($ts . 'sys_log insert throttle');
 
@@ -457,6 +498,21 @@ class sys_log_tests
         $sys_tim_lst->book_frontend(self::TV_STEP_DB_READ_SEC, [], []);
         $test_name = 'without a counted category no frontend time is booked';
         $t->assert_text_not_contains($test_name, $sys_tim_lst->report(), system_time_type::API_WAIT);
+        // the test log shows the category that a long test counts at the moment
+        $sys_tim_lst = new system_time_list();
+        $switched = [];
+        $sys_tim_lst->on_switch = function (string $cat) use (&$switched): void {
+            $switched[] = $cat;
+        };
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $sys_tim_lst->switch();
+        $test_name = 'each switch names the category counted then to the listener of the test log';
+        $t->assert($test_name, $switched, [system_time_type::DB_READ, '']);
+        // negative: a time list without a listener e.g. of an api request counts as before
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $test_name = '... but without a listener it only counts';
+        $t->assert($test_name, $sys_tim_lst->current(), system_time_type::DB_READ);
         // the includes of an api script are done before the timing starts, so they are added afterwards
         $sys_tim_lst = new system_time_list();
         $sys_tim_lst->add_script_loading(self::TV_FAST_SEC, self::TV_SLOW_SEC);

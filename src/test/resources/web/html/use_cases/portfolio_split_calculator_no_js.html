@@ -8832,18 +8832,18 @@
                                         "type_code_id": "default"
                                     },
                                     {
-                                        "id": 3125,
+                                        "id": 3124,
                                         "name": "instrument",
                                         "type_code_id": "default"
                                     },
                                     {
-                                        "id": 3334,
+                                        "id": 3333,
                                         "name": "quotation",
                                         "description": "the statement of a price, e.g. of an exchange rate as the amount of one currency for one or for a fixed number of units of another currency",
                                         "type_code_id": "default"
                                     },
                                     {
-                                        "id": 3335,
+                                        "id": 3334,
                                         "name": "SNB",
                                         "description": "the Swiss National Bank, the central bank of Switzerland, which is responsible for the monetary policy of the Swiss franc and publishes the official exchange rates of the franc",
                                         "type_code_id": "default"
@@ -15167,39 +15167,51 @@
                                         "description": "S\u0026P Global Ratings credit report for the canton of Zurich"
                                     },
                                     {
-                                        "id": 502,
+                                        "id": 510,
                                         "name": "bank reporting bank leu client xy",
                                         "description": "synthetic statement of the depot bank used as the source of the holdings, the prices, the lot sizes and the exchange rates of this sample (portfolio_report.json)",
                                         "url": "https://bankleu.com/api/client_xy/portfolio_reporting.json"
                                     },
                                     {
-                                        "id": 503,
+                                        "id": 511,
                                         "name": "split agreement",
                                         "description": "the written agreement of the family that fixes the 30 / 35 / 35 split and signs off on the resulting allocation of the two Lindt \u0026 Spr\u00fcngli holdings (portfolio_split_parameters_sample.json)"
                                     },
                                     {
-                                        "id": 527,
+                                        "id": 512,
+                                        "name": "SIX ISO 4217 currency list 2026",
+                                        "description": "SIX Financial Information, maintenance agency of ISO 4217: List One, current currency and funds code list, published 17 September 2026: the minor unit (number of decimals) of each currency, 2 for CHF, EUR, USD, GBP, DKK, SEK and NOK, 0 for JPY, so the smallest cash amount is 0.01 or 1 JPY.",
+                                        "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+                                    },
+                                    {
+                                        "id": 537,
                                         "name": "Trading Economics: USD/CHF 0.827 on 15 October 2026",
                                         "description": "Trading Economics: Swiss franc, USD/CHF 0.82711 on 15 October 2026.",
                                         "url": "https://de.tradingeconomics.com/liechtenstein/currency"
                                     },
                                     {
-                                        "id": 537,
+                                        "id": 547,
                                         "name": "Wikipedia: Currency pair",
                                         "description": "Wikipedia article Currency pair: base and quote currency, the list of the major currencies and the established priority ranking of the base currency",
                                         "url": "https://en.wikipedia.org/wiki/Currency_pair"
                                     },
                                     {
-                                        "id": 538,
+                                        "id": 548,
                                         "name": "SNB data portal: exchange rates devkum",
                                         "description": "Swiss National Bank data portal, cube devkum (foreign exchange rates, monthly): the dimension list states the number of foreign currency units that each Swiss franc rate is quoted for, e.g. JPY 100, SEK 100, DKK 100, EUR 1; retrieved 2026-11-30",
                                         "url": "https://data.snb.ch/api/cube/devkum/dimensions/en"
                                     },
                                     {
-                                        "id": 539,
+                                        "id": 549,
                                         "name": "CMC Markets: Base currency explained",
                                         "description": "CMC Markets learning page Base currency explained: common market convention of the base currency EUR, GBP, AUD, NZD, USD, then the others; a broker page, so weaker than an official source",
                                         "url": "https://www.cmcmarkets.com/en-au/cfd/learn/cfds-explained/base-currency-explained"
+                                    },
+                                    {
+                                        "id": 550,
+                                        "name": "OpenGamma Strata currency pair conventions 2020",
+                                        "description": "OpenGamma Strata, open-source market risk library, CurrencyPair.ini (last changed 11 May 2020): the currency pairs in standard market convention, for the Scandinavian currencies EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK and USD/SEK; a software library, so weaker than an official source",
+                                        "url": "https://github.com/OpenGamma/Strata/blob/main/modules/basics/src/main/resources/META-INF/com/opengamma/strata/config/base/CurrencyPair.ini"
                                     }
                                 ],
                                 "values": [
@@ -16442,6 +16454,7 @@
                                             "base currency priority",
                                             "Swedish krona"
                                         ],
+                                        "source": "OpenGamma Strata currency pair conventions 2020",
                                         "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK and NOK/SEK",
                                         "number": 9
                                     },
@@ -16462,6 +16475,7 @@
                                             "base currency priority",
                                             "Norwegian krone"
                                         ],
+                                        "source": "OpenGamma Strata currency pair conventions 2020",
                                         "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and NOK/SEK against each other",
                                         "number": 8
                                     },
@@ -17592,7 +17606,7 @@
                                         "number": 1000
                                     },
                                     {
-                                        "id": 14323740091218,
+                                        "id": 14319445123922,
                                         "words": [
                                             "EUR",
                                             "SNB",
@@ -17602,7 +17616,7 @@
                                         "number": 1
                                     },
                                     {
-                                        "id": 14323751494482,
+                                        "id": 14319456527186,
                                         "words": [
                                             "SNB",
                                             "USD",
@@ -17612,7 +17626,7 @@
                                         "number": 1
                                     },
                                     {
-                                        "id": 14323751822162,
+                                        "id": 14319456854866,
                                         "words": [
                                             "JPY",
                                             "SNB",
@@ -17622,7 +17636,7 @@
                                         "number": 100
                                     },
                                     {
-                                        "id": 14323751953234,
+                                        "id": 14319456985938,
                                         "words": [
                                             "GBP",
                                             "SNB",
@@ -17632,7 +17646,7 @@
                                         "number": 1
                                     },
                                     {
-                                        "id": 14323752739666,
+                                        "id": 14319457772370,
                                         "words": [
                                             "SEK",
                                             "SNB",
@@ -17642,7 +17656,7 @@
                                         "number": 100
                                     },
                                     {
-                                        "id": 14323753788242,
+                                        "id": 14319458820946,
                                         "words": [
                                             "DKK",
                                             "SNB",
@@ -17723,6 +17737,7 @@
                                             "CHF cash",
                                             "lot size"
                                         ],
+                                        "source": "SIX ISO 4217 currency list 2026",
                                         "number": 0.01
                                     },
                                     {
@@ -17733,6 +17748,7 @@
                                             "EUR cash",
                                             "lot size"
                                         ],
+                                        "source": "SIX ISO 4217 currency list 2026",
                                         "number": 0.01
                                     },
                                     {
@@ -17743,6 +17759,7 @@
                                             "lot size",
                                             "USD cash"
                                         ],
+                                        "source": "SIX ISO 4217 currency list 2026",
                                         "number": 0.01
                                     },
                                     {
@@ -17753,6 +17770,7 @@
                                             "GBP cash",
                                             "lot size"
                                         ],
+                                        "source": "SIX ISO 4217 currency list 2026",
                                         "number": 0.01
                                     },
                                     {
@@ -17773,6 +17791,7 @@
                                             "DKK cash",
                                             "lot size"
                                         ],
+                                        "source": "SIX ISO 4217 currency list 2026",
                                         "number": 0.01
                                     },
                                     {
@@ -17783,6 +17802,7 @@
                                             "lot size",
                                             "SEK cash"
                                         ],
+                                        "source": "SIX ISO 4217 currency list 2026",
                                         "number": 0.01
                                     },
                                     {
@@ -64868,7 +64888,10 @@
                                     "digits": 4,
                                     "rough_digits": 3,
                                     "positive": "pos",
-                                    "negative": "neg"
+                                    "negative": "neg",
+                                    "chemical_formulas": [
+                                        "CO2"
+                                    ]
                                 },
                                 "warnings": [
                                     {

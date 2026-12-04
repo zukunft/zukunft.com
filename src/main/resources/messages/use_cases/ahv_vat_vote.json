@@ -3891,6 +3891,11 @@
       "name": "Blick shopping tourism",
       "description": "Blick (Daniel Ballmer): Tiefere Wertfreigrenze nützt nichts - Schweizer Einkaufstourismus lässt sich nicht bremsen, 2026. Shopping tourism of more than 10 billion CHF a year despite the duty-free limit cut from 300 to 150 CHF in 2025; the euro at a record low of 92 Rappen; Swiss Retail Federation and BAK Economics.",
       "url": "https://www.blick.ch/politik/tiefere-wertfreigrenze-nuetzt-nichts-schweizer-einkaufstourismus-laesst-sich-nicht-bremsen-id21677707.html"
+    },
+    {
+      "name": "Blick Ecoplan payroll incidence 2024",
+      "description": "Blick / Handelszeitung, Valda A (27 January 2024). Lohnverlust, Jobabbau und Inflation: the Ecoplan study of 2014 for the Confederation finds that 68 % of a higher payroll contribution is passed on to the employees and 32 % stays with the employers; a second Ecoplan study of 2020 finds a pass-through factor of 76 %. A press report; reliability medium until the original Ecoplan report of 2020 is read.",
+      "url": "https://www.blick.ch/politik/lohnverlust-jobabbau-und-inflation-das-sind-die-moeglichen-folgen-eines-ja-zur-13-ahv-rente-id19374854.html"
     }
   ],
   "values": [
@@ -4006,6 +4011,7 @@
         "assumed"
       ],
       "number": "1",
+      "source": "blue News ESTV household burden",
       "description": "the seventh input of the page: the ESTV assumes that firms pass the increase on in full"
     },
     {
@@ -4039,6 +4045,7 @@
         "assumed"
       ],
       "number": "4.4",
+      "source": "BSV vote page 13th AHV pension",
       "description": "the revenue of one point of payroll contributions as the page uses it, rounded from the 2025 figures"
     },
     {
@@ -4084,7 +4091,8 @@
         "assumed"
       ],
       "number": "0.75",
-      "description": "the share of a payroll contribution that the employee bears in the end"
+      "source": "Blick Ecoplan payroll incidence 2024",
+      "description": "the share of a payroll contribution that the employee bears in the end; the Ecoplan study of 2020 finds 76 percent, the one of 2014 68 percent (via Blick)"
     },
     {
       "words": [
@@ -4116,6 +4124,7 @@
         "assumed"
       ],
       "number": "240",
+      "source": "BFS household scenarios 2025-2055",
       "description": "an equal split of one billion CHF of federal savings over 4.1 million households, rounded"
     },
     {
@@ -4966,7 +4975,9 @@
         "CHF per year",
         "assumed"
       ],
-      "number": "3780"
+      "number": "3780",
+      "source": "BSV vote page 13th AHV pension",
+      "description": "the maximum 13th pension of a married couple"
     },
     {
       "words": [

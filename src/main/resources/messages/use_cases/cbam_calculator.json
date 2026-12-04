@@ -1396,6 +1396,16 @@
       "name": "GLEC Framework",
       "description": "the Global Logistics Emissions Council framework of the Smart Freight Centre for the calculation of the emissions of transport; the transport intensities by mode are an order of magnitude after it",
       "url": "https://www.smartfreightcentre.org/en/our-programs/global-logistics-emissions-council/calculate-report-glec-framework/"
+    },
+    {
+      "name": "CBAM default values transitional period 2023",
+      "description": "European Commission DG TAXUD (22 December 2023). Default values for the transitional period of the CBAM between 1 October 2023 and 31 December 2025, JRC estimates of the direct / indirect / total emission in tonne CO2e per tonne of good: sintered ore 2601 12 00 0.31/0.05/0.36 and pig iron 7201 1.90/0.17/2.07 (p. 7), cement clinker 2523 10 00 0.83/0.04/0.87 and other Portland cement 2523 29 00 0.81/0.06/0.87 (p. 16), nitric acid 2808 00 00 2.56/0.05/2.60 and ammonia 2814 2.68/0.14/2.82 (p. 17), unwrought aluminium 7601 2.36/8.14/10.49 (p. 19), hydrogen 2804 10 00 10.4/0.0/10.4 (p. 21).",
+      "url": "https://taxation-customs.ec.europa.eu/system/files/2023-12/Default%20values%20transitional%20period.pdf"
+    },
+    {
+      "name": "ICAP Türkiye ETS pilot 2026",
+      "description": "International Carbon Action Partnership (8 September 2026). Türkiye's Carbon Market Board clarifies initial national ETS pilot design: the pilot phase runs from 2026 through 2027 with a free allocation rate of 100 percent for all pilot sectors, and covered entities face only a reporting obligation in 2026.",
+      "url": "https://icapcarbonaction.com/en/news/turkiyes-carbon-market-board-clarifies-initial-national-ets-pilot-design"
     }
   ],
   "values": [
@@ -1578,6 +1588,7 @@
         "assumed"
       ],
       "number": "80",
+      "source": "CBAM certificate price Q3 2026",
       "description": "the round certificate price of the first worked example, the order of magnitude of the EU ETS auction prices; the measured quarterly prices of 2026 are the values with Q1, Q2 and Q3"
     },
     {
@@ -1598,7 +1609,8 @@
         "assumed"
       ],
       "number": "2",
-      "description": "a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter; replace it by the verified actual value of the installation or by the default value of the country of origin"
+      "source": "CBAM default values transitional period 2023",
+      "description": "a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter, the total of 2.07 of pig iron 7201 (p. 7), rounded; replace it by the verified actual value of the installation or by the default value of the country of origin"
     },
     {
       "words": [
@@ -1793,7 +1805,9 @@
         "tonne CO2-eq per tonne",
         "assumed"
       ],
-      "number": "0.3"
+      "number": "0.3",
+      "source": "CBAM default values transitional period 2023",
+      "description": "the direct emission of 0.31 of sintered ore 2601 12 00 (p. 7), rounded"
     },
     {
       "words": [
@@ -1812,7 +1826,9 @@
         "tonne CO2-eq per tonne",
         "assumed"
       ],
-      "number": "0.9"
+      "number": "0.9",
+      "source": "CBAM default values transitional period 2023",
+      "description": "the total emission of 0.87 of cement clinker 2523 10 00 (p. 16), rounded"
     },
     {
       "words": [
@@ -1849,7 +1865,8 @@
         "assumed"
       ],
       "number": "10",
-      "description": "steam methane reforming"
+      "source": "CBAM default values transitional period 2023",
+      "description": "steam methane reforming; the direct emission of 10.4 of hydrogen 2804 10 00 (p. 21), rounded"
     },
     {
       "words": [
@@ -2080,6 +2097,7 @@
         "assumed"
       ],
       "number": "0",
+      "source": "ICAP Türkiye ETS pilot 2026",
       "description": "Türkiye runs a pilot emissions trading system from 2026 without a cash price yet"
     },
     {

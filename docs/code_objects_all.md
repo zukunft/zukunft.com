@@ -389,6 +389,7 @@ the object structure is:
 │       └── userUi - $usr - functions to create the HTML code to display the user setup and log information
 ├── TranslatorShared - $mtr - translates a message for the user into the user language
 ├── WorkflowShared - $wrk - defines which view to show next
+├── api_statusShared - $sts - the status lines of a slow api call or pdf before its answer
 ├── json_fieldsShared - list of json field names used for the api and im- and export
 ├── libraryShared - $lib - some useful function e.g. for string handling
 ├── api_type_listShared - a list of parameters to configure the api message

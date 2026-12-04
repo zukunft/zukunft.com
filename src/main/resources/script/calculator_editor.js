@@ -3132,19 +3132,24 @@ async function createPdf() {
         pdfCreating = true;
         renderPane();
         notice(txtHtml(TXT.pdfCreating), "");
-        const headers = {"Content-Type": "application/json", Accept: PDF_TYPE};
+        const pdfUrl = SOURCE.root + PDF_ROUTE;
+        const headers = apiStatus.headers({"Content-Type": "application/json", Accept: PDF_TYPE}, pdfUrl);
         const token = document.querySelector('input[name="' + SESSION_TOKEN_NAME + '"]');
         if (token) {
             headers[CSRF_HEADER] = token.value;
         }
         let problem = "";
         try {
-            const resp = await fetch(SOURCE.root + PDF_ROUTE, {
+            const resp = await fetch(pdfUrl, {
                 method: "POST", credentials: "same-origin", headers: headers, body: exportJson(editedDoc())
             });
             if (resp.ok) {
+                /* the step of the pdf that takes the time behind the notice until the pdf has arrived */
+                const bytes = await apiStatus.answerBytes(resp, function (status) {
+                    notice(txtHtml(TXT.pdfCreating) + " " + esc(status), "");
+                });
                 const name = selectionName(DOC).replace(EXPORT_NAME_CHAR, EXPORT_NAME_REPLACE) + PDF_EXT;
-                const url = URL.createObjectURL(await resp.blob());
+                const url = URL.createObjectURL(new Blob([bytes], {type: PDF_TYPE}));
                 const link = document.createElement("a");
                 link.href = url;
                 link.download = name;
@@ -3668,7 +3673,8 @@ function reloginHtml(r) {
 
 /* one api call; never throws, the answer says if it worked */
 async function apiCall(method, route, params, body) {
-    const opts = {method: method, credentials: "same-origin", headers: {Accept: "application/json"}};
+    const url = apiUrl(route, params);
+    const opts = {method: method, credentials: "same-origin", headers: apiStatus.headers({Accept: "application/json"}, url)};
     if (body !== undefined) {
         opts.headers["Content-Type"] = "application/json";
         opts.body = JSON.stringify(body);
@@ -3679,8 +3685,16 @@ async function apiCall(method, route, params, body) {
     }
     let result = {ok: false, status: 0, json: null, message: ""};
     try {
-        const resp = await fetch(apiUrl(route, params), opts);
-        const text = await resp.text();
+        const resp = await fetch(url, opts);
+        /* the step of a slow call below the toolbar until its answer */
+        let waited = false;
+        const text = await apiStatus.answerText(resp, function (status) {
+            waited = true;
+            notice(esc(status), "");
+        });
+        if (waited) {
+            notice("", "");
+        }
         let json = null;
         try {
             json = text ? parseJson(text) : null;

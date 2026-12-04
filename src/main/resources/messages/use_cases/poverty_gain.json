@@ -964,6 +964,11 @@
   ],
   "sources": [
     {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
       "name": "World Bank 2018 State of Social Safety Nets",
       "description": "World Bank (2018) The State of Social Safety Nets 2018. World Bank, Washington DC",
       "doi": "10.1596/978-1-4648-1254-5"

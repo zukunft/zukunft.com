@@ -92,6 +92,7 @@ include_once test_paths::UNIT_UI . 'reference_ui_tests.php';
 include_once test_paths::UNIT_UI . 'component_ui_tests.php';
 include_once test_paths::UNIT_UI . 'wikidata_import_ui_tests.php';
 include_once test_paths::UNIT_UI . 'localhost_ui_tests.php';
+include_once test_paths::UNIT_UI . 'number_format_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_data_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_list_ui_tests.php';
@@ -218,6 +219,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\reference_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\component_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\wikidata_import_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\localhost_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\number_format_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_data_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_list_ui_tests;
@@ -371,7 +373,7 @@ class a_selected_test extends all_unit_tests
         new coding_rule_tests()->run($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
-        //new sys_log_tests()->run($this);
+        new sys_log_tests()->run($this);
         //new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
@@ -641,7 +643,10 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
             // the weights of the children after "Add child" (number format > high round)
-            //$msk_tests->run_portfolio_split_calculator_cases($this);
+            $msk_tests->run_portfolio_split_calculator_cases($this);
+            // an edit of a number calculates and shows without a new search of an operand or a cell, an edit of the walk
+            // order searches the operands and an added child the cells again
+            $msk_tests->run_calculator_operand_cache($this);
             // the ABB share decision pages without and with javascript next to the hand made
             // share_buy_sell_abb_sample.html, their differences and the input cases standard, high and low
             $msk_tests->run_share_buy_sell_abb($this);
@@ -652,12 +657,16 @@ class a_selected_test extends all_unit_tests
             $msk_tests->run_npp_ch_vote($this);
             // the four presets of the NPP vote pressed on the sample and on the page of the browser
             $msk_tests->run_npp_ch_vote_cases($this);
-            //$msk_tests->run_npp_ch_vote_editor($this);
+            $msk_tests->run_npp_ch_vote_editor($this);
             // the sensitivity table filled by the server with one calculation for all cells and the time of its steps
             $msk_tests->run_npp_sensitivity($this);
             // the editor pdf of the NPP vote with a page per preset as a test resource
             $msk_tests->run_npp_ch_vote_pdf($this);
-            //$msk_tests->run_calculator_editor($this);
+            // the time of an edit of each sample and its generated page with the most time consuming parts, written to
+            // the *_recalc_times.md next to the sample
+            $msk_tests->run_recalc_times($this);
+            // the editor preview builds the page by calculator_json.js too
+            $msk_tests->run_calculator_editor($this);
 
             // the view snapshots above show only the seed data, so the test entries are created after them
             // like in test.php (all_unit_read_tests) for the read tests below
@@ -747,7 +756,8 @@ class a_selected_test extends all_unit_tests
             new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
             //new formula_list_ui_tests()->run($this);
-            //new number_format_ui_tests()->run($this);
+            // the conversion of a unit for the script with the id of the other unit, which a converted unit links to
+            new number_format_ui_tests()->run($this);
             //new result_ui_tests()->run($this);
             //new result_list_ui_tests()->run($this);
             //new figure_ui_tests()->run($this);
@@ -891,7 +901,8 @@ class a_selected_test extends all_unit_tests
             //new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor
             new import_write_tests()->run_api_json($this);
-            // the XBRL unit of a quotient as a triple e.g. USD per share
+            // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
+            // which also renews the XBRL json of the db setup
             new xbrl_write_tests()->run($this);
             //new wikidata_write_tests()->run($this);
             //new update_put_write_tests()->run($this);

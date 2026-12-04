@@ -104,6 +104,14 @@ class files
     CONST string PV_LIFETIME_BALANCE_SAMPLE = 'pv_lifetime_balance_sample';
     // the end of the name of a hand made target page next to the page that a use case view renders
     CONST string SAMPLE_SUFFIX = '_sample';
+    // the end of the name of the page that the browser builds with javascript, next to the page of the same use case
+    // that the server renders e.g. pv_lifetime_balance_js
+    CONST string JS_PAGE_SUFFIX = '_js';
+    // the script that measures how long a page takes until it shows its results again after a changed field
+    // (utils/recalc_times.php), and the end of the name of its report next to the sample e.g.
+    // portfolio_split_calculator_recalc_times.md
+    CONST string RECALC_TIMES = test_paths::JS . 'recalc_times' . self::JS;
+    CONST string RECALC_TIMES_SUFFIX = '_recalc_times';
     // the differences of pv_lifetime_balance_no_js.html to the sample as a markdown prompt for an llm
     CONST string PV_LIFETIME_BALANCE_DIFF = 'pv_lifetime_balance_diff';
     // the input cases that a headless browser types into the sample and into pv_lifetime_balance_js.html, selected

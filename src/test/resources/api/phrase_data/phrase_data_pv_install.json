@@ -3231,7 +3231,7 @@
         "assumed"
       ],
       "number": "4500",
-      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car"
+      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment"
     },
     {
       "id": 9028031777439,
@@ -3616,7 +3616,7 @@
         "assumed"
       ],
       "number": "0.9",
-      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses"
+      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
     },
     {
       "id": "ex-ea-3G+3J+Ui+",
@@ -3721,7 +3721,7 @@
         "assumed"
       ],
       "number": "0.03",
-      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1"
+      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025"
     },
     {
       "id": "ej-eW-0U+0f+1R+3G+",

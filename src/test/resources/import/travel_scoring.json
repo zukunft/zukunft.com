@@ -4061,11 +4061,11 @@
   "sources": [
     {
       "name": "Democracy Index 2019 (Economist Intelligence Unit)",
-      "url": "https://www.eiu.com/http/topical_report.aspx?campaignid=democracyindex2019"
+      "url": "https://www.eiu.com/public/topical_report.aspx?campaignid=democracyindex2019"
     },
     {
-      "name": "Global Peace Index 2019 (Economist Intelligence Unit)",
-      "url": "http://visionofhumanity.org/app/uploads/2019/06/GPI-2019-web003.pdf"
+      "name": "Global Peace Index 2019 (Institute for Economics and Peace)",
+      "url": "https://www.visionofhumanity.org/wp-content/uploads/2020/10/GPI-2019web.pdf"
     },
     {
       "name": "World Economic Outlook Database (International Monetary Fund)",
@@ -15775,7 +15775,7 @@
         "2019"
       ],
       "number": "1.072",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15785,7 +15785,7 @@
         "2019"
       ],
       "number": "1.221",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15795,7 +15795,7 @@
         "2019"
       ],
       "number": "1.274",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15805,7 +15805,7 @@
         "2019"
       ],
       "number": "1.291",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15815,7 +15815,7 @@
         "2019"
       ],
       "number": "1.316",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15825,7 +15825,7 @@
         "2019"
       ],
       "number": "1.327",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15835,7 +15835,7 @@
         "2019"
       ],
       "number": "1.347",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15845,7 +15845,7 @@
         "2019"
       ],
       "number": "1.355",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15855,7 +15855,7 @@
         "2019"
       ],
       "number": "1.369",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15864,8 +15864,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.375",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.383",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15874,8 +15874,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.383",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.375",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15885,7 +15885,7 @@
         "2019"
       ],
       "number": "1.39",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15895,7 +15895,7 @@
         "2019"
       ],
       "number": "1.419",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15905,7 +15905,7 @@
         "2019"
       ],
       "number": "1.488",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15915,7 +15915,7 @@
         "2019"
       ],
       "number": "1.506",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15925,7 +15925,7 @@
         "2019"
       ],
       "number": "1.529",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15935,7 +15935,7 @@
         "2019"
       ],
       "number": "1.53",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15945,7 +15945,7 @@
         "2019"
       ],
       "number": "1.533",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15955,7 +15955,7 @@
         "2019"
       ],
       "number": "1.533",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15965,7 +15965,7 @@
         "2019"
       ],
       "number": "1.536",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15975,7 +15975,7 @@
         "2019"
       ],
       "number": "1.54",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15985,7 +15985,7 @@
         "2019"
       ],
       "number": "1.547",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -15995,7 +15995,7 @@
         "2019"
       ],
       "number": "1.55",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16004,8 +16004,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.562",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.606",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16014,8 +16014,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.606",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.562",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16025,7 +16025,7 @@
         "2019"
       ],
       "number": "1.607",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16035,7 +16035,7 @@
         "2019"
       ],
       "number": "1.634",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16045,7 +16045,7 @@
         "2019"
       ],
       "number": "1.645",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16055,7 +16055,7 @@
         "2019"
       ],
       "number": "1.654",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16065,7 +16065,7 @@
         "2019"
       ],
       "number": "1.676",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16075,7 +16075,7 @@
         "2019"
       ],
       "number": "1.696",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16085,7 +16085,7 @@
         "2019"
       ],
       "number": "1.699",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16095,7 +16095,7 @@
         "2019"
       ],
       "number": "1.706",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16105,7 +16105,7 @@
         "2019"
       ],
       "number": "1.711",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16115,7 +16115,7 @@
         "2019"
       ],
       "number": "1.718",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16125,7 +16125,7 @@
         "2019"
       ],
       "number": "1.725",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16135,7 +16135,7 @@
         "2019"
       ],
       "number": "1.727",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16144,8 +16144,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.728",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.779",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16155,7 +16155,7 @@
         "2019"
       ],
       "number": "1.754",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16164,8 +16164,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.779",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.728",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16175,7 +16175,7 @@
         "2019"
       ],
       "number": "1.785",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16185,7 +16185,7 @@
         "2019"
       ],
       "number": "1.792",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16195,7 +16195,7 @@
         "2019"
       ],
       "number": "1.794",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16205,7 +16205,7 @@
         "2019"
       ],
       "number": "1.796",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16215,7 +16215,7 @@
         "2019"
       ],
       "number": "1.801",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16225,7 +16225,7 @@
         "2019"
       ],
       "number": "1.801",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16235,7 +16235,7 @@
         "2019"
       ],
       "number": "1.804",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16244,8 +16244,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.805",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.914",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16255,7 +16255,7 @@
         "2019"
       ],
       "number": "1.805",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16265,7 +16265,7 @@
         "2019"
       ],
       "number": "1.812",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16275,7 +16275,7 @@
         "2019"
       ],
       "number": "1.821",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16285,7 +16285,7 @@
         "2019"
       ],
       "number": "1.822",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16295,7 +16295,7 @@
         "2019"
       ],
       "number": "1.847",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16305,7 +16305,7 @@
         "2019"
       ],
       "number": "1.86",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16315,7 +16315,7 @@
         "2019"
       ],
       "number": "1.867",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16325,7 +16325,7 @@
         "2019"
       ],
       "number": "1.867",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16335,7 +16335,7 @@
         "2019"
       ],
       "number": "1.877",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16345,7 +16345,7 @@
         "2019"
       ],
       "number": "1.883",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16355,7 +16355,7 @@
         "2019"
       ],
       "number": "1.889",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16365,7 +16365,7 @@
         "2019"
       ],
       "number": "1.892",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16375,7 +16375,7 @@
         "2019"
       ],
       "number": "1.892",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16385,7 +16385,7 @@
         "2019"
       ],
       "number": "1.908",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16394,8 +16394,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "1.914",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "1.805",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16405,7 +16405,7 @@
         "2019"
       ],
       "number": "1.932",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16415,7 +16415,7 @@
         "2019"
       ],
       "number": "1.933",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16425,7 +16425,7 @@
         "2019"
       ],
       "number": "1.933",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16435,7 +16435,7 @@
         "2019"
       ],
       "number": "1.939",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16445,7 +16445,7 @@
         "2019"
       ],
       "number": "1.951",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16455,7 +16455,7 @@
         "2019"
       ],
       "number": "1.953",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16465,7 +16465,7 @@
         "2019"
       ],
       "number": "1.957",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16475,7 +16475,7 @@
         "2019"
       ],
       "number": "1.98",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16485,7 +16485,7 @@
         "2019"
       ],
       "number": "1.986",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16495,7 +16495,7 @@
         "2019"
       ],
       "number": "1.986",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16505,7 +16505,7 @@
         "2019"
       ],
       "number": "1.986",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16515,7 +16515,7 @@
         "2019"
       ],
       "number": "1.989",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16525,7 +16525,7 @@
         "2019"
       ],
       "number": "2.003",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16535,7 +16535,7 @@
         "2019"
       ],
       "number": "2.012",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16545,7 +16545,7 @@
         "2019"
       ],
       "number": "2.012",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16555,7 +16555,7 @@
         "2019"
       ],
       "number": "2.014",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16565,7 +16565,7 @@
         "2019"
       ],
       "number": "2.016",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16575,7 +16575,7 @@
         "2019"
       ],
       "number": "2.019",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16585,7 +16585,7 @@
         "2019"
       ],
       "number": "2.035",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16595,7 +16595,7 @@
         "2019"
       ],
       "number": "2.038",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16605,7 +16605,7 @@
         "2019"
       ],
       "number": "2.041",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16615,7 +16615,7 @@
         "2019"
       ],
       "number": "2.044",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16625,7 +16625,7 @@
         "2019"
       ],
       "number": "2.049",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16635,7 +16635,7 @@
         "2019"
       ],
       "number": "2.052",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16645,7 +16645,7 @@
         "2019"
       ],
       "number": "2.055",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16655,7 +16655,7 @@
         "2019"
       ],
       "number": "2.066",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16665,7 +16665,7 @@
         "2019"
       ],
       "number": "2.07",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16675,7 +16675,7 @@
         "2019"
       ],
       "number": "2.073",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16685,7 +16685,7 @@
         "2019"
       ],
       "number": "2.075",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16695,7 +16695,7 @@
         "2019"
       ],
       "number": "2.094",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16705,7 +16705,7 @@
         "2019"
       ],
       "number": "2.099",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16715,7 +16715,7 @@
         "2019"
       ],
       "number": "2.105",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16725,7 +16725,7 @@
         "2019"
       ],
       "number": "2.112",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16735,7 +16735,7 @@
         "2019"
       ],
       "number": "2.115",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16745,7 +16745,7 @@
         "2019"
       ],
       "number": "2.118",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16755,7 +16755,7 @@
         "2019"
       ],
       "number": "2.122",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16765,7 +16765,7 @@
         "2019"
       ],
       "number": "2.125",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16775,7 +16775,7 @@
         "2019"
       ],
       "number": "2.128",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16785,7 +16785,7 @@
         "2019"
       ],
       "number": "2.166",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16795,7 +16795,7 @@
         "2019"
       ],
       "number": "2.167",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16805,7 +16805,7 @@
         "2019"
       ],
       "number": "2.176",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16815,7 +16815,7 @@
         "2019"
       ],
       "number": "2.196",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16825,7 +16825,7 @@
         "2019"
       ],
       "number": "2.196",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16835,7 +16835,7 @@
         "2019"
       ],
       "number": "2.203",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16845,7 +16845,7 @@
         "2019"
       ],
       "number": "2.205",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16855,7 +16855,7 @@
         "2019"
       ],
       "number": "2.207",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16865,7 +16865,7 @@
         "2019"
       ],
       "number": "2.217",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16875,7 +16875,7 @@
         "2019"
       ],
       "number": "2.219",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16885,7 +16885,7 @@
         "2019"
       ],
       "number": "2.237",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16895,7 +16895,7 @@
         "2019"
       ],
       "number": "2.262",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16905,7 +16905,7 @@
         "2019"
       ],
       "number": "2.264",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16915,7 +16915,7 @@
         "2019"
       ],
       "number": "2.265",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16925,7 +16925,7 @@
         "2019"
       ],
       "number": "2.271",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16935,7 +16935,7 @@
         "2019"
       ],
       "number": "2.278",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16945,7 +16945,7 @@
         "2019"
       ],
       "number": "2.294",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16955,7 +16955,7 @@
         "2019"
       ],
       "number": "2.3",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16965,7 +16965,7 @@
         "2019"
       ],
       "number": "2.312",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16975,7 +16975,7 @@
         "2019"
       ],
       "number": "2.323",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16985,7 +16985,7 @@
         "2019"
       ],
       "number": "2.333",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -16995,7 +16995,7 @@
         "2019"
       ],
       "number": "2.341",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17005,7 +17005,7 @@
         "2019"
       ],
       "number": "2.357",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17015,7 +17015,7 @@
         "2019"
       ],
       "number": "2.393",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17025,7 +17025,7 @@
         "2019"
       ],
       "number": "2.394",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17035,7 +17035,7 @@
         "2019"
       ],
       "number": "2.399",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17045,7 +17045,7 @@
         "2019"
       ],
       "number": "2.401",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17055,7 +17055,7 @@
         "2019"
       ],
       "number": "2.409",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17065,7 +17065,7 @@
         "2019"
       ],
       "number": "2.425",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17075,7 +17075,7 @@
         "2019"
       ],
       "number": "2.434",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17085,7 +17085,7 @@
         "2019"
       ],
       "number": "2.463",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17095,7 +17095,7 @@
         "2019"
       ],
       "number": "2.504",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17105,7 +17105,7 @@
         "2019"
       ],
       "number": "2.516",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17115,7 +17115,7 @@
         "2019"
       ],
       "number": "2.52",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17125,7 +17125,7 @@
         "2019"
       ],
       "number": "2.521",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17135,7 +17135,7 @@
         "2019"
       ],
       "number": "2.522",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17145,7 +17145,7 @@
         "2019"
       ],
       "number": "2.538",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17155,7 +17155,7 @@
         "2019"
       ],
       "number": "2.542",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17165,7 +17165,7 @@
         "2019"
       ],
       "number": "2.6",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17175,7 +17175,7 @@
         "2019"
       ],
       "number": "2.605",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17185,7 +17185,7 @@
         "2019"
       ],
       "number": "2.608",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17195,7 +17195,7 @@
         "2019"
       ],
       "number": "2.661",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17205,7 +17205,7 @@
         "2019"
       ],
       "number": "2.671",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17215,7 +17215,7 @@
         "2019"
       ],
       "number": "2.71",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17225,7 +17225,7 @@
         "2019"
       ],
       "number": "2.735",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17235,7 +17235,7 @@
         "2019"
       ],
       "number": "2.8",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17245,7 +17245,7 @@
         "2019"
       ],
       "number": "2.898",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17254,8 +17254,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "2.921",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "2.995",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17265,7 +17265,7 @@
         "2019"
       ],
       "number": "2.95",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17274,8 +17274,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "2.995",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "2.921",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17285,7 +17285,7 @@
         "2019"
       ],
       "number": "3.015",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17295,7 +17295,7 @@
         "2019"
       ],
       "number": "3.072",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17305,7 +17305,7 @@
         "2019"
       ],
       "number": "3.093",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17315,7 +17315,7 @@
         "2019"
       ],
       "number": "3.218",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17325,7 +17325,7 @@
         "2019"
       ],
       "number": "3.285",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17335,7 +17335,7 @@
         "2019"
       ],
       "number": "3.296",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17344,8 +17344,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "3.3",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "3.574",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17354,8 +17354,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "3.369",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "3.412",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17364,8 +17364,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "3.412",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "3.566",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17375,7 +17375,7 @@
         "2019"
       ],
       "number": "3.526",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17384,8 +17384,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "3.573",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "3.369",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [
@@ -17394,8 +17394,8 @@
         "Global Peace Index",
         "2019"
       ],
-      "number": "3.574",
-      "source": "Global Peace Index 2019 (Economist Intelligence Unit)"
+      "number": "3.3",
+      "source": "Global Peace Index 2019 (Institute for Economics and Peace)"
     },
     {
       "words": [

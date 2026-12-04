@@ -1251,8 +1251,23 @@ class import_convert_xbrl
             $result = $from . ' ' . verbs::PER_NAME . ' ' . $to;
             $this->add_phrase_triple($triples, $result, $from, verbs::PER_NAME, $to);
         } else {
-            $result = self::UNIT_WORDS[$unit_id] ?? $unit_id;
+            $result = self::UNIT_WORDS[$unit_id] ?? $this->plain_unit_word($unit_id, $numerator);
             $words[] = [json_fields::NAME => $result];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $unit_id the id of a plain unit e.g. "Shares" or "Pure"
+     * @param array $measures the measures of the unit e.g. ["xbrli:shares"]
+     * @return string the word of its measure that a divide unit uses too e.g. "share" of "xbrli:shares", so that one
+     *                measure is one phrase, else the unit id e.g. "Pure"
+     */
+    private function plain_unit_word(string $unit_id, array $measures): string
+    {
+        $result = $unit_id;
+        if (count($measures) == 1 and key_exists($measures[0], self::MEASURE_WORDS)) {
+            $result = self::MEASURE_WORDS[$measures[0]];
         }
         return $result;
     }

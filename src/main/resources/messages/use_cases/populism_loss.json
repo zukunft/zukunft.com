@@ -1060,6 +1060,7 @@
         "populism loss 2026",
         "populism loss aftermath"
       ],
+      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
       "description": "the 15-year aftermath of the study, assumed as the years over which the growth gap adds up to the gap of the GDP level",
       "number": 15
     },
@@ -1070,6 +1071,7 @@
         "populism loss 2026",
         "populism loss governed share"
       ],
+      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
       "description": "assumed equal to the more than 25 percent of the 60 countries of Funke, Schularick and Trebesch that were ruled by populists in 2018, which is a share of the countries and not of the GDP; with the measured growth gap and the 15 years it gives the 3.63 percent of the start page",
       "number": 0.25
     },

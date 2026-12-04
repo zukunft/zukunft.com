@@ -82,6 +82,7 @@ include_once test_paths::UNIT_WORKFLOW . 'url_test_base.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'word_names.php';
+include_once test_paths::CONST . 'triple_names.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as files_cfg;
@@ -128,6 +129,7 @@ use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\unit_workflow\url_test_base;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use ReflectionClass;
 use ReflectionClassConstant;
 
@@ -1273,9 +1275,9 @@ class coding_rule_tests
     /**
      * verify that the source check of json_validation lists a measured value without a source
      * and a source that the file does not define, but neither an assumed, modelled or calculated
-     * value, a setting of an input field, a value template of a csv format nor a value with a defined source; the main data is only
-     * listed in docs/json_findings.md and not asserted, because many values still wait for their
-     * source
+     * value, a setting of an input field, a value template of a csv format nor a value with a defined source; asserted
+     * for the use cases, while the other main data is only listed in docs/json_findings.md, because many values still
+     * wait for their source
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1356,6 +1358,33 @@ class coding_rule_tests
         $src_key = json_validation::SOURCE_NOT_IN_FILE . ' "' . sources::WIKIDATA . '" - '
             . json_encode($phr_names, json_validation::SAMPLE_ENCODING);
         $t->assert($test_name, array_keys($hits), [$src_key]);
+
+        // a use case shows the source of each number, so every measured number names a study of its file
+        $test_name = 'every measured value of a use case names a source of its file';
+        $uc_hits = [];
+        foreach ($chk->json_file_list(files_cfg::USE_CASE_PATH) as $uc_path) {
+            $uc_arr = json_decode(file_get_contents($uc_path), true) ?? [];
+            foreach (array_keys($chk->value_source_hits($uc_arr)) as $hit) {
+                $uc_hits[] = basename($uc_path) . ': ' . $hit;
+            }
+        }
+        $t->assert($test_name, $uc_hits, []);
+        $npp_arr = json_decode(file_get_contents(files_cfg::NPP_CH_VOTE_FILE), true);
+        // an assumed value is exempt from the check, so the study that an assumption rests on is asserted here
+        $test_name = '... and the assumed reserve cost names the source of its cost per kW';
+        $rsv_vals = array_filter($npp_arr[json_fields::VALUES], fn($val) => $val[json_fields::WORDS] ==
+            [triple_names::NEW_NPP_VOTE, triple_names::RESERVE_COST, words::ASSUMED, triple_names::CHF_PER_MWH]);
+        $rsv_src = array_column($rsv_vals, json_fields::SOURCE_NAME);
+        $t->assert($test_name, $chk->value_source_hits([json_fields::SOURCES => $npp_arr[json_fields::SOURCES],
+            json_fields::VALUES => $rsv_vals]), []);
+        $test_name = '... which is one source';
+        $t->assert($test_name, count($rsv_src), 1);
+        // negative: a measured value of the file without its source is listed
+        $test_name = '... but a measured value of the Swiss NPP vote without its source is listed';
+        $npp_vals = array_values(array_filter($npp_arr[json_fields::VALUES], fn($val) => isset($val[json_fields::SOURCE_NAME])
+            and !in_array(words::ASSUMED, $val[json_fields::WORDS])));
+        unset($npp_vals[0][json_fields::SOURCE_NAME]);
+        $t->assert($test_name, count($chk->value_source_hits([json_fields::VALUES => [$npp_vals[0]]])), 1);
     }
 
     /**

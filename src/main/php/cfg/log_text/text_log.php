@@ -170,10 +170,42 @@ class text_log
      */
     function since_last(): string
     {
-        return sprintf('%.4f', microtime(true) - $this->last_time) . ' sec';
+        return sprintf('%.4f', $this->since_last_sec()) . ' sec';
     }
 
-    protected function time_stamp(): string
+    /**
+     * @return float the seconds since the last timestamped line
+     */
+    function since_last_sec(): float
+    {
+        return microtime(true) - $this->last_time;
+    }
+
+    /**
+     * write a progress line if no line has been written for the given seconds, so that the log of a long step
+     * shows what runs, e.g. the response time target of config.yaml for the test log
+     *
+     * @param string $text what runs at the moment e.g. "calculator recalculation"
+     * @param float $after_sec the seconds without a line after which the progress is written; 0 or less for never
+     * @param text_log|null $other a second log that writes to the same output e.g. the system log of an import,
+     *                             so that its own progress lines are not interrupted by a progress line
+     * @return bool true if the progress line has been written
+     */
+    function progress(string $text, float $after_sec, ?text_log $other = null): bool
+    {
+        $due = ($after_sec > 0 and $this->since_last_sec() >= $after_sec
+            and ($other?->since_last_sec() ?? INF) >= $after_sec);
+        if ($due) {
+            $this->echo_text_log($text);
+        }
+        return $due;
+    }
+
+    /**
+     * @return string the runtime timestamp of a new line e.g. "000194.6323 ", which also marks the time of the last
+     *                line, public so that e.g. the progress of an import that writes its own lines is a line of the log
+     */
+    function time_stamp(): string
     {
         $this->last_time = microtime(true);
         return sprintf('%08.4f', $this->last_time - $this->start_time) . ' ';

@@ -54,6 +54,11 @@
     const NOISE_DECIMALS = 8;
     // the style of the sub text of a cell, the same as styles CALC_SUB
     const SUB_STYLE = 'sub';
+    // a chemical formula of the format e.g. CO2, but not as a part of a longer name e.g. CO2eq, and the elements whose
+    // text shows no tag, the same as html_base CHEMICAL_FORMULA_PATTERN without the entity check, because a text node
+    // has no entity, and PLAIN_TEXT_ELEMENTS
+    const CHEMICAL_FORMULA_PATTERN = '(?<![\\p{L}\\p{N}])(?:%s)(?![\\p{L}\\p{N}])';
+    const PLAIN_TEXT_ELEMENTS = 'script, style, title, textarea, option, svg';
     // the style of the sensitivity table and of a cell with a number, the same as styles CALC_SENSITIVITY and
     // CALC_NUMBER
     const SENSITIVITY_STYLE = 'sensitivity';
@@ -408,16 +413,15 @@
                 const num = numbers[cell.number];
                 const txt = text(num, cell);
                 const shown = shownNumber(num, cell);
-                if (cell.signed || cell.plus) {
-                    const span = document.createElement('span');
-                    span.className = shown < 0 ? data.format.negative : (shown > 0 || !cell.plus ? data.format.positive : '');
-                    span.textContent = (cell.plus && shown > 0 ? '+' : '') + txt;
-                    td.replaceChildren(span);
-                } else {
-                    td.textContent = txt;
-                }
+                // the number and its unit link are in the span of a signed number, like on the server page
+                const box = cell.signed || cell.plus ? document.createElement('span') : td;
+                box.textContent = (cell.plus && shown > 0 ? '+' : '') + txt;
                 if (cell.unit !== '' && cell.unit_url) {
-                    td.appendChild(unitLink(cell));
+                    box.appendChild(unitLink(cell));
+                }
+                if (box !== td) {
+                    box.className = shown < 0 ? data.format.negative : (shown > 0 || !cell.plus ? data.format.positive : '');
+                    td.replaceChildren(box);
                 }
                 if (cell.sub) {
                     const sub = document.createElement('span');
@@ -425,8 +429,53 @@
                     sub.textContent = cell.sub;
                     td.appendChild(sub);
                 }
+                lowerChemicalDigits(td);
             }
         });
+    }
+
+    /**
+     * write the digits of each chemical formula in the texts below the element as subscript e.g. CO2 as CO<sub>2</sub>
+     * like the server page (html_base::chemical_formula_subscript); a lowered formula is no match any more
+     *
+     * @param root the element whose texts the script has written
+     */
+    function lowerChemicalDigits(root) {
+        const names = data.format.chemical_formulas || [];
+        if (names.length > 0) {
+            const quoted = names.map((name) => name.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'));
+            const pattern = new RegExp(CHEMICAL_FORMULA_PATTERN.replace('%s', quoted.join('|')), 'gu');
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) {
+                nodes.push(walker.currentNode);
+            }
+            nodes.filter((node) => node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null).forEach((node) => {
+                const parts = node.nodeValue.split(pattern);
+                const found = node.nodeValue.match(pattern) || [];
+                if (found.length > 0) {
+                    node.replaceWith(...parts.flatMap((part, i) => i < found.length ? [part, subscriptDigits(found[i])] : [part]));
+                }
+            });
+        }
+    }
+
+    /**
+     * @param name the name of a chemical formula e.g. CO2
+     * @returns the name with its digits as subscript e.g. CO<sub>2</sub> (html_base::digits_as_subscript)
+     */
+    function subscriptDigits(name) {
+        const result = document.createDocumentFragment();
+        name.split(/(\d+)/).forEach((part, i) => {
+            if (i % 2 === 1) {
+                const sub = document.createElement('sub');
+                sub.textContent = part;
+                result.append(sub);
+            } else if (part !== '') {
+                result.append(part);
+            }
+        });
+        return result;
     }
 
     /**
@@ -446,6 +495,7 @@
                 div.textContent = warningText;
                 return div;
             }));
+            lowerChemicalDigits(host);
         }
     }
 

@@ -1223,8 +1223,8 @@ Because the namespaces are separate, a source name put into `words` is not a
 phrase and cannot resolve. Provenance goes in `source`; the phrase group names
 the **claim the number is about**.
 
-- **Wrong**: `{"words": ["confidence", "Berns paper", "assumed"], "number": "0.7"}`
-- **Right**: `{"words": ["confidence", "model harm weight", "assumed"], "number": "0.7", "source": "Berns paper"}`
+- **Wrong**: `{"words": ["confidence", "Berns paper"], "number": "0.7"}`
+- **Right**: `{"words": ["confidence", "model harm weight"], "number": "0.7", "source": "Berns paper"}`
 
 If two values would then share one phrase group, that is the signal that the
 group is under-qualified — name the distinct claim, do not fall back to the

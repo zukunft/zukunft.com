@@ -2817,6 +2817,10 @@
     \-- time_stamp_lines - section for function time_stamp_lines not yet defined that it should be display in /log_text/
             text_log.php
     \-- since_last - section for function since_last not yet defined that it should be display in /log_text/text_log.php
+    \-- since_last_sec - section for function since_last_sec not yet defined that it should be display in /log_text/text
+            _log.php
+    \-- progress - section for function progress not yet defined that it should be display in /log_text/text_log.php
+    \-- time_stamp - section for function time_stamp not yet defined that it should be display in /log_text/text_log.php
 \-- phr_ids
     \-- __construct - section for function __construct is expected to be construct and map in /phrase/phr_ids.php
     \-- count - section for function count missing in /phrase/phr_ids.php
@@ -6153,6 +6157,14 @@
         \-- text_log - put the runtime timestamp in front of every physical line of the given text
     \-- since_last
         \-- text_log - @return string the seconds since the last timestamped line e.g. "0.3540 sec", so that a debug
+    \-- since_last_sec
+        \-- text_log - @return float the seconds since the last timestamped line
+    \-- progress
+        \-- text_log - write a progress line if no line has been written for the given seconds,
+                 so that the log of a long step
+    \-- time_stamp
+        \-- text_log - @return string the runtime timestamp of a new line e.g. "000194.6323 ",
+                 which also marks the time of the last
 \-- filter
     \-- diff
         \-- element_list - get all objects that are not in the given list
@@ -7257,6 +7269,8 @@
             d be process catch in /component/execute/system_page.php
     \-- calculator_json - section for function calculator_json not yet defined that it should be process catch in /compo
             nent/execute/system_page.php
+    \-- api_status_script - section for function api_status_script not yet defined that it should be process catch in /c
+            omponent/execute/system_page.php
     \-- process_catch_fields - section for function process_catch_fields not yet defined that it should be process catch
              in /component/execute/system_page.php
     \-- process_catch_tab - section for function process_catch_tab not yet defined that it should be process catch in /c
@@ -7327,6 +7341,7 @@
     \-- values_by_word - section for function values_by_word missing in /component/execute/ui_list.php
     \-- values_most_relevant - section for function values_most_relevant missing in /component/execute/ui_list.php
     \-- values_in_columns - section for function values_in_columns missing in /component/execute/ui_list.php
+    \-- html_step - section for function html_step missing in /component/execute/ui_list.php
     \-- table_with_related_columns - section for function table_with_related_columns missing in /component/execute/ui_li
             st.php
     \-- prior_names - section for function prior_names missing in /component/execute/ui_list.php
@@ -10330,6 +10345,9 @@
         \-- ui_list - show the values related to the given object grouped for a quick overview: the newest time period
     \-- values_in_columns
         \-- ui_list - show the values related to the given phrase in up to four columns that are shown side by side
+    \-- html_step
+        \-- ui_list - time one step of the creation of a table under its own name in the url to html time of the time re
+                port
     \-- table_with_related_columns
         \-- ui_list - show the values related to the given phrase as a table with one column per phrase used most
     \-- prior_names
@@ -11221,6 +11239,9 @@
         \-- system_page - @param db_object|type_object|combine_named|sandbox_list|null $dbo the object of the page
     \-- calculator_json
         \-- system_page - the calculator page that the browser builds from the phraseData answer of the page
+    \-- api_status_script
+        \-- system_page - @return string the html code that loads the script of the status lines of a slow api call with
+                 its texts,
     \-- process_catch_fields
         \-- system_page - the input fields of a process catch page or of one of its tabs; a placeholder with the name of
     \-- process_catch_tab

@@ -1044,6 +1044,11 @@
   ],
   "sources": [
     {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
       "name": "Robins (1985) negative income tax experiments",
       "description": "Robins, P. K. (1985): A Comparison of the Labor Supply Findings from the Four Negative Income Tax Experiments. Cited by the concept paper section 5 together with Widerquist (2004) for an average labour supply reduction of about 5 percent."
     },

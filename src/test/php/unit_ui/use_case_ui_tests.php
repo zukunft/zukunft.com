@@ -33,6 +33,7 @@
 namespace Zukunft\ZukunftCom\test\php\unit_ui;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
@@ -48,6 +49,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\ref\source as source_ui;
@@ -91,6 +93,7 @@ use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_results;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\create\test_words;
@@ -750,6 +753,18 @@ class use_case_ui_tests
         $test_name = '... or only as part of a longer unit';
         $part_hint = 'in ' . $row_unit . '/kWp';
         $t->assert_false($test_name, $list->hint_names_units($part_hint, [$unit_val], $row_fmts, $msg));
+        // the derived symbol of a unit joins its parts also by the times sign and puts a derived part in brackets
+        // e.g. "CHF/(kW⋅h)" (phrase::unit_part_text)
+        $test_name = '... or only as part of a product';
+        $times_hint = 'in ' . $row_unit . chars::UNIT_TIMES . 'h';
+        $t->assert_false($test_name, $list->hint_names_units($times_hint, [$unit_val], $row_fmts, $msg));
+        $test_name = '... or only as the bracket part of a quotient';
+        $bracket_hint = 'in CHF' . chars::DIV . '(' . $row_unit . ')';
+        $t->assert_false($test_name, $list->hint_names_units($bracket_hint, [$unit_val], $row_fmts, $msg));
+        // negative: a unit in brackets of a text is named on its own
+        $test_name = '... but a row whose hint names it in the brackets of a text';
+        $text_bracket_hint = 'the cost (' . $row_unit . ')';
+        $t->assert_true($test_name, $list->hint_names_units($text_bracket_hint, [$unit_val], $row_fmts, $msg));
         // negative: a share shows its percent symbol as part of the number, so a row of shares has no unit to leave out
         $test_name = '... and a row of shares only';
         $t->assert_false($test_name, $list->hint_names_units($unit_hint, [null, $pct_val], $row_fmts, $msg));
@@ -815,6 +830,22 @@ class use_case_ui_tests
         $test_name = '... but if the hint names it only behind a number';
         $opd_html = $list->row_units_html([$long_unit => $euro_url], '{result:cost:1} ' . $long_unit, false);
         $t->assert_text_contains($test_name, $opd_html, $long_unit);
+        // the page of a unit carries the logged-in user like every link, also in the plan that calculator.js writes again
+        $test_name = 'the page of the unit of a row carries the logged-in user';
+        $usr_keep = $ui_sys->usr ?? null;
+        $ui_sys->usr = new user_ui($t->usr_dev->api_json());
+        [, $usr_units] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_ROW, [$unit_val], [[]], true, '', '', $msg);
+        $usr_par = url_var::ADD . url_var::USER . url_var::EQ . $t->usr_dev->id();
+        $t->assert_text_contains($test_name, implode(' ', $usr_units), $usr_par);
+        // negative: the page of a user without login, which is an ip only user, has no user in the link
+        $test_name = '... but not without a logged-in user';
+        $ui_sys->usr = new user_ui(new test_users()->user_ip()->api_json());
+        [, $anon_units] = $list->row_unit_places(triples::CALCULATOR_UNIT_IN_ROW, [$unit_val], [[]], true, '', '', $msg);
+        $t->assert_text_not_contains($test_name, implode(' ', $anon_units), url_var::ADD . url_var::USER . url_var::EQ);
+        // the user of the request cache cannot be null, so a run without one keeps the ip only user, whose urls are the same
+        if ($usr_keep !== null) {
+            $ui_sys->usr = $usr_keep;
+        }
         // a qualified percent unit has a symbol that names the stored ratio
         $test_name = '... and the symbol of a qualified percent unit e.g. share (ratio)';
         $ui_sys->phr_lst = $t_phr->list_share_symbol_cache_ui();
@@ -1022,6 +1053,13 @@ class use_case_ui_tests
         $test_name = '... with the script of the calculator page before them, which builds the page preview';
         $t->assert_text_contains($test_name, $editor_html,
             $html->script_src(files::CALCULATOR_JSON_SCRIPT) . $html->script_src(files::FORMULA_EDITOR_SCRIPT));
+        // a slow api call of a script shows its status lines, which the script of the status reads before the others
+        $api_status_html = new system_page()->api_status_script();
+        $test_name = '... with the script of the status of a slow api call before them';
+        $t->assert_text_contains($test_name, $editor_html, $api_status_html . $html->script_src(files::CALCULATOR_JSON_SCRIPT));
+        $test_name = '... and its translated seconds';
+        $t->assert_text_contains($test_name, $api_status_html,
+            $html->script_data(system_page::API_STATUS_TEXTS_ID, [msg_id::PAGE_LOADING_SECONDS->value => $mtr->txt(msg_id::PAGE_LOADING_SECONDS)]));
         $test_name = '... and the settings of the calculator page';
         $t->assert_text_contains($test_name, $editor_html, 'id="' . system_page::CALC_PAGE_SETTINGS_ID . '"');
         // negative: a save of the preview would store its inputs as a case of the page
@@ -1040,6 +1078,8 @@ class use_case_ui_tests
         $test_name = 'the table editor of a phrase loads the editor script';
         $tbl_editor_html = new system_page()->table_editor($wrd, $msg, $dto);
         $t->assert_text_contains($test_name, $tbl_editor_html, $html->script_src(files::TABLE_EDITOR_SCRIPT));
+        $test_name = '... after the script of the status of a slow api call';
+        $t->assert_text_contains($test_name, $tbl_editor_html, $api_status_html . $html->script_src(files::TABLE_EDITOR_SCRIPT));
         $test_name = '... into its host with the style of the editor';
         $t->assert_text_contains($test_name, $tbl_editor_html, $html->div('', '', system_page::TABLE_EDITOR_HOST_ID));
         $test_name = '... with the phrase data as the seed of the script';
@@ -1061,6 +1101,8 @@ class use_case_ui_tests
         $test_name = 'the formula editor of a phrase loads the editor script';
         $frm_editor_html = $this->render($t_cmp->component_formula_editor(), $wrd, $msk, $dto, $msg);
         $t->assert_text_contains($test_name, $frm_editor_html, $html->script_src(files::FORMULA_EDITOR_SCRIPT));
+        $test_name = '... after the script of the status of a slow api call';
+        $t->assert_text_contains($test_name, $frm_editor_html, $api_status_html . $html->script_src(files::FORMULA_EDITOR_SCRIPT));
         $test_name = '... into its host with the style of the editor';
         $t->assert_text_contains($test_name, $frm_editor_html, $html->div('', styles::FORMULA_EDITOR, system_page::FORMULA_EDITOR_HOST_ID));
         $test_name = '... with the phrase data as the seed of the script';
@@ -1076,6 +1118,26 @@ class use_case_ui_tests
         $t->assert($test_name, $frm_selector_html, $html->div('', styles::FORMULA_EDITOR, system_page::FORMULA_SELECTOR_HOST_ID));
         $test_name = '... without a second editor script';
         $t->assert_text_not_contains($test_name, $frm_selector_html, $html->script_src(files::FORMULA_EDITOR_SCRIPT));
+        // negative: a host without a script calls no api, so it loads no script of the status of a slow api call
+        $test_name = '... and without the script of the status of a slow api call';
+        $t->assert_text_not_contains($test_name, $frm_selector_html, $html->script_src(files::API_STATUS_SCRIPT));
+        // the script of the status uses the same names as the php code, so that it finds the status lines of the api
+        $status_js = file_get_contents(paths::SCRIPT_RES . basename(files::API_STATUS_SCRIPT));
+        $test_name = 'the script of the status of a slow api call asks with the header of the api';
+        $t->assert_text_contains($test_name, $status_js, '"' . api::STATUS_HEADER . '"');
+        $test_name = '... and finds the status lines by their start';
+        $t->assert_text_contains($test_name, $status_js, "'" . rest_call::STATUS_START . "'");
+        $test_name = '... and reads the step and the seconds by their json fields';
+        $t->assert_text_contains($test_name, $status_js, '"' . json_fields::API_STATUS_STEP . '"');
+        $test_name = '... and its translated seconds by their html id';
+        $t->assert_text_contains($test_name, $status_js, '"' . system_page::API_STATUS_TEXTS_ID . '"');
+        // the pdf of the calculator editor comes after the status lines of its steps, so it is read without them
+        $editor_js = file_get_contents(paths::SCRIPT_RES . basename(files::CALCULATOR_EDITOR_SCRIPT));
+        $test_name = 'the calculator editor reads its pdf after the status lines of its steps';
+        $t->assert_text_contains($test_name, $editor_js, 'apiStatus.answerBytes(resp');
+        // negative: the whole answer as the pdf would keep the status lines in the file
+        $test_name = '... and not the whole answer as the pdf';
+        $t->assert_text_not_contains($test_name, $editor_js, 'resp.blob()');
         $test_name = '... and nothing for a component without a phrase';
         $t->assert($test_name, $this->render($t_cmp->component_formula_selector(), new word_ui(), $msk, $dto, $msg), '');
         $test_name = 'the formula result compare of a phrase is the host that the formula editor script fills';
@@ -2235,13 +2297,26 @@ class use_case_ui_tests
         $test_name = '... and reaches the calculator script by the number format';
         $cfg_keep = $ui_sys->cfg;
         $ui_sys->cfg = $cfg_high;
-        $script_fmt = new ui_list()->calculator_number_format();
+        $script_fmt = new ui_list()->calculator_number_format($msg);
         $ui_sys->cfg = $cfg_keep;
         $script_high_round = $script_fmt[ui_list::CALC_HIGH_ROUND] ?? null;
         $t->assert($test_name, $script_high_round, shared_config::DEFAULT_HIGH_ROUND + 1);
         // negative: without a config value, also if the pod sets other numbers, the shared config const is used
         $test_name = '... but without a config value the shared config const';
         $t->assert($test_name, $cfg_digits->high_round(), shared_config::DEFAULT_HIGH_ROUND);
+
+        // the scripts lower the digits of a chemical formula of a text that they write like the server page e.g. CO2
+        $test_name = 'the calculator scripts get the chemical formulas of the system phrases';
+        $phr_sys_keep = $ui_sys->typ_lst_cache->phr_sys;
+        $ui_sys->typ_lst_cache->phr_sys = $t_phr->list_chemical_formula_cache_ui();
+        $chm_fmt = new ui_list()->calculator_number_format($msg);
+        $t->assert($test_name, $chm_fmt[ui_list::CALC_CHEMICAL_FORMULAS] ?? [], [word_names::CO2]);
+        // negative: without a chemical formula the number format stays as it is
+        $test_name = '... but none if the system has none';
+        $ui_sys->typ_lst_cache->phr_sys = new phrase_list_ui();
+        $no_chm_fmt = new ui_list()->calculator_number_format($msg);
+        $t->assert_key_not_exists($test_name, ui_list::CALC_CHEMICAL_FORMULAS, $no_chm_fmt);
+        $ui_sys->typ_lst_cache->phr_sys = $phr_sys_keep;
 
         $t->subheader($ts . 'calculator page title');
         // the calculator page is named by the calculator label of the page phrase instead of the view name

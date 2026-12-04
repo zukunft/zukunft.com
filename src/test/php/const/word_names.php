@@ -448,6 +448,10 @@ class word_names
     const int RATIO_ID = 411;
     const int CURRENCY_ID = 493;
     const string US = 'US';
+    // the words of the test import file travel_scoring_value_list.json, selected by the name only
+    // because the file is test data that the initial load imports after the pinned seed data
+    const string SCORE = 'Score';
+    const string UNITED_KINGDOM = 'United Kingdom';
 
 
     const array WORDS_SCALING = array(self::MIO, self::MIO_SHORT);

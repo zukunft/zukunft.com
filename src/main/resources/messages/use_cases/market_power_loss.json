@@ -994,6 +994,7 @@
         "market power loss 2026",
         "market power loss demand elasticity"
       ],
+      "source": "Harberger (1954) Monopoly and Resource Allocation",
       "description": "unit elasticity as in Harberger (1954), who takes it as about as high as one can reasonably allow for",
       "number": 1
     },

@@ -49,6 +49,7 @@ include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -73,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -149,6 +151,8 @@ class import_tests
     const string CSV_STOCK_PRICE = 'stock price';
     // the phrases of a value of another use case that the export of the format phrase can have, e.g. of the ABB page
     const array CSV_OTHER_VALUE = ['field step', 'price'];
+    // the id of the plain unit of the measure xbrli:shares in test_files::IMPORT_XBRL_UNIT_XML
+    const string XBRL_UNIT_SHARES = 'Shares';
     // the triples of the divide units of test_files::IMPORT_XBRL_UNIT_XML: the per triple of the measures and the
     // times triple of a product of measures e.g. CHF per share and year
     const array XBRL_UNIT_TRIPLES = [
@@ -557,15 +561,49 @@ class import_tests
         $t->assert($test_name, $dto->value_list()->count(), 4, $t::TIMEOUT_LIMIT_FILE);
 
         // the compact "value-list" field shares a context and source for many values that
-        // differ only by one phrase and the number; each of the 1653 "values" entries (across
-        // 10 lists) is expanded to one value and added to the 7 plain values of the same file
+        // differ only by one phrase and the number; each of the 9223 "values" entries (across
+        // 55 lists) is expanded to one value and added to the 7 plain values of the same file
         $test_name = 'JSON import value-list count';
         $msg = new user_message($t->usr_dev);
         $json_str = file_get_contents(test_files::IMPORT_TRAVEL_SCORING_VALUE_LIST);
         $json_array = json_decode($json_str, true);
         $dto = $imp->get_data_object($json_array, $msg);
-        // expanding the 1653 compact value-list entries to single values is import-heavy, so an import timeout is used
-        $t->assert($test_name, $dto->value_list()->count(), 1660, $t::TIMEOUT_LIMIT_IMPORT);
+        // expanding the 9223 compact value-list entries to single values is import-heavy, so an import timeout is used
+        $t->assert($test_name, $dto->value_list()->count(), 9230, $t::TIMEOUT_LIMIT_IMPORT);
+
+        // the travel scoring value list holds each index from 2019 to its latest edition, so a
+        // travel score can use the latest number of each country (see docs/llm/json_values.md)
+        $val_lst = $dto->value_list();
+        $test_name = 'the value list holds the Democracy Index of its latest edition';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::DEMOCRACY_INDEX, word_names::YEAR_2025]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_DI_CH_2025);
+        $test_name = '... and the Global Peace Index of its latest edition';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::GLOBAL_PEACE_INDEX, word_names::YEAR_2026]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_GPI_CH_2026);
+        $test_name = '... and the GDP per capita of the latest year with actual IMF data';
+        $val = $val_lst->get_by_names([words::CH, triple_names::NOMINAL_PER_CAPITA, word_names::YEAR_2025]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_GDP_CH_2025);
+        // the 2019 "Used Score" of the United Kingdom includes a personal adjustment of -1.5,
+        // so the plain score of the publisher is a value of its own
+        $test_name = 'the 2019 Democracy Index score of the United Kingdom is the one of the publisher';
+        $val = $val_lst->get_by_names([word_names::UNITED_KINGDOM, word_names::SCORE, triple_names::DEMOCRACY_INDEX, word_names::YEAR_2019]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_DI_UK_2019);
+        // the 2019 Global Peace Index of Switzerland was once the score of the Czech Republic
+        $test_name = 'the 2019 Global Peace Index of Switzerland is the score of the report';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::GLOBAL_PEACE_INDEX, word_names::YEAR_2019]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_GPI_CH_2019);
+        // negative: a year after the latest edition has no value, because a number is never guessed
+        $test_name = 'the value list has no Democracy Index of an edition not yet published';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::DEMOCRACY_INDEX, word_names::YEAR_2026]);
+        $t->assert_null($test_name, $val?->number());
+        $test_name = '... and no GDP per capita of a year that the IMF only projects';
+        $val = $val_lst->get_by_names([words::CH, triple_names::NOMINAL_PER_CAPITA, word_names::YEAR_2026]);
+        $t->assert_null($test_name, $val?->number());
 
         // beside the list of single entry objects a value-list may give its values as one map of
         // the entity to the number, which is the format that convert_wikipedia_table creates
@@ -1559,7 +1597,11 @@ class import_tests
         $unit_xml = file_get_contents(test_files::IMPORT_XBRL_UNIT_XML);
         $unit_txt = $conv_xbrl->convert_facts($unit_xml, test_base::TEST_TIMESTAMP, $unit_msg);
         $unit_json = json_decode($unit_txt, true);
-        $t->assert($test_name, $unit_json[json_fields::TRIPLES], self::XBRL_UNIT_TRIPLES);
+        // only the per and times triples, because a concept name of several words adds its kind of triples too,
+        // e.g. common stock shares authorized
+        $unit_trp = array_values(array_filter($unit_json[json_fields::TRIPLES],
+            fn(array $trp) => in_array($trp[json_fields::EX_VERB], [verbs::PER_NAME, verbs::TIMES_NAME])));
+        $t->assert($test_name, $unit_trp, self::XBRL_UNIT_TRIPLES);
         $test_name = '... and the value of the fact in USD per share names the triple';
         $val_names = $unit_json[json_fields::VALUES][0][json_fields::WORDS];
         $t->assert_contains($test_name, $val_names, triple_names::USD_PER_SHARE);
@@ -1567,6 +1609,13 @@ class import_tests
         $test_name = '... but the plain unit "' . word_names::PURE . '" stays a word';
         $wrd_names = array_column($unit_json[json_fields::WORDS], json_fields::NAME);
         $t->assert_contains($test_name, $wrd_names, word_names::PURE);
+        // the plain unit of a measure that a divide unit names by a word is that word, so one measure is one phrase
+        $test_name = '... and the plain unit "' . self::XBRL_UNIT_SHARES . '" is the word "' . word_names::SHARE . '" of the divide units';
+        $val_words = array_merge(...array_column($unit_json[json_fields::VALUES], json_fields::WORDS));
+        $t->assert_contains($test_name, $val_words, word_names::SHARE);
+        // negative: not a second word of the unit id for the same measure
+        $test_name = '... and not a word "' . self::XBRL_UNIT_SHARES . '"';
+        $t->assert_contains_not($test_name, $wrd_names, self::XBRL_UNIT_SHARES);
 
         $t->subheader($ts . 'time estimate');
 

@@ -94,6 +94,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
+include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -122,6 +123,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use DateTime;
@@ -173,7 +175,10 @@ class phrase_data
      */
     private function phrase_vars(phrase $phr, phrase_data_walks $walk, bool $incl_res, user_message $msg): array
     {
+        global $sys;
         $usr = $msg->usr;
+        // each part is counted under its own time type, so that a slow page names the part that takes the time
+        $sys->times->switch(system_time_type::PHRASE_DATA_WALK);
         $this->debug_step('start ' . $walk->name . ' walk of ' . $phr->dsp_id(), 1);
         $kwd_ids = $this->keyword_ids($msg);
         $this->debug_step('keywords loaded', count($kwd_ids));
@@ -183,6 +188,7 @@ class phrase_data
         $val_phr_lst = $this->value_phrases($phr, $phr_lst, $walk, $msg);
         // a row is often a word with values of plain words only e.g. LISP, shares and original
         $val_phr_lst->merge($row_lst);
+        $this->next_time_step(system_time_type::PHRASE_DATA_VALUES);
         $val_lst = new value_list($usr);
         $val_lst->load_by_phr_lst($val_phr_lst, $msg, true);
         $val_lst->filter_readable_by($usr);
@@ -195,6 +201,7 @@ class phrase_data
         // phrases of a result and of its context; only the results of the requested phrase,
         // because e.g. a walked unit or a use case value with a stored result of the same phrases
         // would add the results of other pages
+        $this->next_time_step(system_time_type::PHRASE_DATA_RESULTS);
         $res_lst = new result_list($usr);
         if ($incl_res) {
             $res_phr_lst = new phrase_list($usr);
@@ -210,6 +217,7 @@ class phrase_data
             $this->debug_step('results loaded', $res_lst->count());
         }
         // the data is collected by the phrase ids and loaded once per step
+        $this->next_time_step(system_time_type::PHRASE_DATA_PHRASES);
         $ids = array_merge(
             $phr_lst->id_lst(),
             $this->value_phrase_ids($val_lst, $msg),
@@ -237,6 +245,7 @@ class phrase_data
         $trp_lst->filter_readable_by($usr);
         $this->debug_step('phrases completed, full triples', $trp_lst->count());
 
+        $this->next_time_step(system_time_type::PHRASE_DATA_EXPORT);
         $vars = $this->header($phr, $msg);
         $vars[json_fields::WORDS] = $this->with_ids($phr_lst->words()->lst(), $msg);
         $this->debug_step('words exported', count($vars[json_fields::WORDS]));
@@ -252,7 +261,22 @@ class phrase_data
             $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg);
             $this->debug_step('results exported', count($vars[json_fields::RESULTS]));
         }
+        $sys->times->switch();
         return $vars;
+    }
+
+    /**
+     * count the time of the next part of the phrase data under its own time type instead of the part before;
+     * the database steps within a part are counted for themselves
+     *
+     * @param string $typ the time type of the next part e.g. system_time_type::PHRASE_DATA_VALUES
+     * @return void
+     */
+    private function next_time_step(string $typ): void
+    {
+        global $sys;
+        $sys->times->switch();
+        $sys->times->switch($typ);
     }
 
 

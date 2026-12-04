@@ -108,6 +108,13 @@ class system_time_type extends type_object
     const string API_FILTER = "api_filter";
     // the read and the write of the cached answer of an api request
     const string API_CACHE = "api_cache";
+    // the parts of the phrase data of a page without their database steps (see cfg/export/phrase_data::phrase_vars):
+    // the walk to the phrases, the values, the results, the completion of the phrases and the json of the answer
+    const string PHRASE_DATA_WALK = "phrase_data_walk";
+    const string PHRASE_DATA_VALUES = "phrase_data_values";
+    const string PHRASE_DATA_RESULTS = "phrase_data_results";
+    const string PHRASE_DATA_PHRASES = "phrase_data_phrases";
+    const string PHRASE_DATA_EXPORT = "phrase_data_export";
 
 
     /*

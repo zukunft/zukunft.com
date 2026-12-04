@@ -690,6 +690,13 @@ class triple_names
     const string PUBLIC_SECTOR = 'public sector';
     // the page phrase of the use case npp_ch_vote.json, selected by the name only
     const string NEW_NPP_VOTE = 'new NPP vote 2027';
+    // the cost of the reserve of a new plant in npp_ch_vote.json, an assumption that names the source of its cost
+    const string RESERVE_COST = 'reserve cost';
+    // the indices of the test import file travel_scoring_value_list.json, selected by the name only
+    const string DEMOCRACY_INDEX = 'Democracy Index';
+    const string GLOBAL_PEACE_INDEX = 'Global Peace Index';
+    // the phrase that only the GDP per capita blocks of travel_scoring_value_list.json have
+    const string NOMINAL_PER_CAPITA = 'In nominal per capita';
     // the beneficiary whose allocation the use case portfolio_split_calculator.json models
     const string FIRST_CHILD_PORTFOLIO = 'first child portfolio';
     const string FIRST_CHILD_PORTFOLIO_INSTANCE = 'first child portfolio instance';

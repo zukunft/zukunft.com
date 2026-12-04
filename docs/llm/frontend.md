@@ -563,6 +563,50 @@ redirected post as a get without its body, so a change is lost without a
 message. The slash makes the call independent of the web server, so no install
 needs a rewrite rule.
 
+### A slow api call tells what it is doing
+
+An api call that has no result after the `behaviour > response time > target` seconds of
+`config.yaml` (1 second) sends a status message with the step it is working on and the
+seconds so far, e.g. "calculating the results: 120 of 480 (3 s)", and sends the next one
+after each further target period until the result is ready; never more often than
+`response time > min`, so that the shown status does not flicker. The client shows the
+last status to the user: the html frontend like the report frame (`frontend::report_step`),
+the calculator page and its editors below their buttons. So the user always sees that the
+request is still running and where the time goes.
+
+- The steps are the execution steps that the timing of a request already names, the same
+  ones that a slow answer adds to its json (`behaviour > response time > api`), so the status
+  needs no extra step names and a slow call shows the same steps in the status, in the
+  answer and in the time log.
+- A status message carries no data: the result is only in the final answer, so a client
+  that does not read the status messages, e.g. a test or another pod, gets the same result.
+- A call that is fast enough sends no status message, so a normal answer stays as it is.
+- A client gets the status messages only if it asks for them with the header `api::STATUS_HEADER`;
+  the php frontend asks only while its loading text is shown (`rest_call::api_call`), so a test
+  or another client gets the answer alone.
+- A status message is one line of json before the answer, e.g.
+  `{"api_status":{"step":"db_read","sec":3}}`, sent by `api_status::send` on each switch of the
+  time category (`system_time_list::on_switch`, set by `application::start_status`). The first
+  status message also sends the headers of the answer (`api::ANSWER_HEADERS`), so a slow answer
+  with status messages has the http code 200 also for an error, which its json names.
+- The client shows each status message when it arrives and reads the answer after them
+  (`rest_call::status_split`); a status message is shown also if its step is the same as before,
+  so that the seconds count on.
+- In the javascript pages `api_status.js` does the same (`apiStatus.headers`, `apiStatus.answerText`);
+  `system_page::api_status_script` loads it with its translated seconds before the scripts of a
+  page that call the api. It asks only the own pod, because to another pod the header would need a
+  preflight that the api does not answer. The calculator editor shows the status in its notice,
+  the table editor in its notice, the formula editor on its save button or as a toast and the
+  calculator page behind the field of a new case.
+- The pdf of the calculator editor (`http/calculator_pdf.php`) sends the same status lines before
+  the pdf, one at the end of a step of the pdf (`data_object::on_step`, e.g. `pdf html conversion`)
+  if the last line is one target period ago; the first sends the headers of the pdf. The editor
+  reads the pdf as bytes after them (`apiStatus.answerBytes`) and shows the step behind
+  "creating the pdf". `api_status` is shared, because the backend and the html frontend use it.
+- A status message is never sent into a collected output (`ob_start`), and a single long call
+  without a switch of the time category within it, e.g. one long database query, shows its
+  status message only at the next switch.
+
 The type preload of this bootstrap (and of `application::start_api`) uses the
 **cached types json**: `type_lists::load_cached` fills all type lists with one
 read of the `db_cache` `types` entry — the same api message that

@@ -183,6 +183,24 @@ class ui_list extends ui_base
     const string STEP_SENSITIVITY_CHANGES = 'sensitivity changes';
     const string STEP_SENSITIVITY_TEXT = 'sensitivity text';
     const string STEP_SENSITIVITY_VERDICT = 'sensitivity verdict';
+    // the parts of a calculator page (system_page::calculation_result), so that a slow page shows which part takes
+    // the time; the steps above within a part are booked for themselves and not for the part
+    const string STEP_CALC_INPUT = 'calculator input';
+    const string STEP_CALC_NUMBERS = 'calculator numbers';
+    const string STEP_CALC_TABLE = 'calculator table';
+    const string STEP_CALC_SENSITIVITY = 'calculator sensitivity table';
+    const string STEP_CALC_VERDICT = 'calculator verdict';
+    const string STEP_CALC_PAGE_CHECK = 'calculator page check';
+    const string STEP_CALC_DIAGRAMS = 'calculator diagrams';
+    const string STEP_CALC_DETAILS = 'calculator detail tables';
+    const string STEP_CALC_NOTES = 'calculator notes';
+    const string STEP_CALC_SOURCES = 'calculator sources';
+    const string STEP_CALC_SCRIPT = 'calculator script';
+    // the parts of the pdf of the calculator editor (calculator_definition_report::writer) besides the page itself
+    const string STEP_PDF_CACHE = 'pdf page cache';
+    const string STEP_PDF_LEAD = 'pdf lead and arguments';
+    const string STEP_PDF_HTML = 'pdf html conversion';
+    const string STEP_PDF_SETUP = 'pdf setup';
 
     // put between the html id of a number and the count of a cell that shows the number again,
     // e.g. the year of a detail table, so that every cell id is unique on a page
@@ -227,9 +245,10 @@ class ui_list extends ui_base
     // "{result:EPS 2027 estimate:2} CHF", whose unit is the unit of that operand and does not name the unit of the row;
     // %s is the quoted unit, the same as calculator_json.js HINT_OPERAND_PATTERN
     const string CALC_HINT_OPERAND_PATTERN = '/\{[^{}]*\}(?:\s*%s)?/u';
-    // the unit as a whole term of a hint, not as part of a word or a longer unit e.g. "kWh" of "kWh/kWp";
-    // %s is the quoted unit, the same as calculator_json.js HINT_UNIT_PATTERN
-    const string CALC_HINT_UNIT_PATTERN = '/(?<![\p{L}\p{N}\/·])%s(?![\p{L}\p{N}\/·])/u';
+    // the unit as a whole term of a hint, not as part of a word or a longer unit e.g. "kWh" of "kWh/kWp", "kW" of
+    // "kW⋅h" or of "CHF/(kW)", whose parts are joined by chars::DIV, UNIT_DIVISOR_JOIN or UNIT_TIMES and a derived part
+    // is in brackets (phrase::unit_part_text); %s is the quoted unit, the same as calculator_json.js HINT_UNIT_PATTERN
+    const string CALC_HINT_UNIT_PATTERN = '/(?<![\p{L}\p{N}\/·⋅])(?<![\/·⋅]\()%s(?![\p{L}\p{N}\/·⋅])(?!\)[\/·⋅])/u';
     // the html id and the keys of the calculation data of a calculator page, which the browser
     // script reads to repeat the calculation (see calculator_script and calculator.js)
     const string CALC_DATA_ID = 'calc-data';
@@ -287,6 +306,8 @@ class ui_list extends ui_base
     const array CALC_FIELD_PROPERTIES = [triples::FIELD_LIMIT_DOWN, triples::FIELD_LIMIT_UP, triples::FIELD_STEP, words::CONFIDENCE, triples::CALCULATOR_DECIMALS, triples::CALCULATOR_RESULT_WIDTH];
     const string CALC_POSITIVE = 'positive';
     const string CALC_NEGATIVE = 'negative';
+    // the names of the chemical formulas e.g. "CO2", whose digits the scripts write as subscript (view_exe)
+    const string CALC_CHEMICAL_FORMULAS = 'chemical_formulas';
 
     // per html id of a number how often a calculator cell of this renderer has shown it (see calculator_cell_id)
     private array $cell_counts = [];
@@ -1648,7 +1669,7 @@ class ui_list extends ui_base
      * @param callable $step the function of the step
      * @return mixed the result of the step
      */
-    private function html_step(string $name, callable $step): mixed
+    function html_step(string $name, callable $step): mixed
     {
         global $ui_sys;
         if ($ui_sys instanceof data_object) {
@@ -6695,7 +6716,8 @@ class ui_list extends ui_base
     private function unit_url(sandbox_value $val, number_format $fmt, user_message $msg): string
     {
         $unit = $val->is_percent($msg) ? null : ($fmt->unit ?? $this->unit_phrase_of($val, $msg));
-        return $unit?->phrase_page_url() ?? '';
+        // with the user like html_base::ref, because calculator.js writes the link of the plan again; '' stays ''
+        return new html_base()->url_with_user($unit?->phrase_page_url() ?? '');
     }
 
     /**
@@ -6825,7 +6847,7 @@ class ui_list extends ui_base
             self::CALC_INPUTS => $inp_plan,
             self::CALC_FIELDS => $fld_plan,
             self::CALC_CELLS => $this->cell_plan,
-            self::CALC_FORMAT => $this->calculator_number_format(),
+            self::CALC_FORMAT => $this->calculator_number_format($msg),
         ];
         foreach ([self::CALC_WARNINGS => $wrn_plan, self::CALC_CHECKS => $this->check_plan, self::CALC_DIAGRAMS => $this->diagram_plan] as $key => $part) {
             if ($part != []) {
@@ -6838,12 +6860,13 @@ class ui_list extends ui_base
     /**
      * @return array the number format of the user for the calculator scripts: the decimal point,
      *               the thousand separator, the separator before the unit, the decimals of a share,
-     *               the decimals of a split of shares and the styles of a positive and a negative number
+     *               the decimals of a split of shares, the styles of a positive and a negative number and the
+     *               chemical formulas whose digits the scripts lower like the server page (view_exe)
      */
-    function calculator_number_format(): array
+    function calculator_number_format(user_message $msg): array
     {
         global $ui_sys;
-        return [
+        $result = [
             // without a loaded config the format of the page cells, the shared defaults
             self::CALC_DEC_POINT => $ui_sys?->cfg?->dec_point() ?? shared_config::DEFAULT_DEC_POINT,
             self::CALC_THOUSAND_SEP => $ui_sys?->cfg?->thousand_sep() ?? shared_config::DEFAULT_THOUSAND_SEP,
@@ -6858,6 +6881,12 @@ class ui_list extends ui_base
             self::CALC_POSITIVE => styles::CALC_POSITIVE,
             self::CALC_NEGATIVE => styles::CALC_NEGATIVE,
         ];
+        // only with a chemical formula, so that the format of a system without one stays as it is
+        $chm_names = $ui_sys?->typ_lst_cache?->phr_sys?->chemical_formula_names($msg) ?? [];
+        if ($chm_names != []) {
+            $result[self::CALC_CHEMICAL_FORMULAS] = $chm_names;
+        }
+        return $result;
     }
 
     /**

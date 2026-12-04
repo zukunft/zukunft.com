@@ -4679,6 +4679,7 @@
         "assumed"
       ],
       "number": "8.3",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025"
     },
     {
@@ -5530,7 +5531,8 @@
         "USD",
         "assumed"
       ],
-      "number": "3.75"
+      "number": "3.75",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -5567,7 +5569,9 @@
         "CHF",
         "assumed"
       ],
-      "number": "77"
+      "number": "77",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
+      "description": "the mean of the nine targets, 693 / 9 = 77"
     },
     {
       "words": [
@@ -5663,6 +5667,7 @@
         "assumed"
       ],
       "number": "88",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "the UBS target"
     },
     {
@@ -5710,6 +5715,7 @@
         "assumed"
       ],
       "number": "57",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "the Jefferies target"
     },
     {

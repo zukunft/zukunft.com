@@ -2497,6 +2497,21 @@
     {
       "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
       "url": "https://www.bafu.admin.ch/dam/bafu/de/dokumente/klima/fachinfo-daten/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf.download.pdf/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf"
+    },
+    {
+      "name": "BFE electricity balance 2025",
+      "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizitätsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %); monthly net photovoltaic production in GWh 2024: 123, 270, 440, 615, 740, 771, 920, 882, 548, 328, 196, 128 (total 5'961) and 2025: 200, 274, 647, 950, 1'004, 1'189, 1'063, 1'049, 689, 450, 269, 164 (total 7'948).",
+      "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"
+    },
+    {
+      "name": "ElCom consumption profiles 2027",
+      "description": "Eidgenössische Elektrizitätskommission ElCom (May 2026). Wegleitung zur Tarifdeklaration für die Tarife 2027, section 7.3.2 (p. 6), the consumption profiles of typical Swiss households for the tariff comparison: H4 4'500 kWh per year for a 5-room apartment with electric cooker and tumble dryer without electric boiler; H5 7'500 kWh for a 5-room single family house with electric boiler.",
+      "url": "https://www.elcom.admin.ch/dam/de/sd-web/r2cyvoFjFaT1/Wegleitung%20zur%20Tarifdeklaration%20f%C3%BCr%20Tarife%202027%20-%20DE.pdf"
+    },
+    {
+      "name": "Swissolar storage fact sheet 2022",
+      "description": "Swissolar (December 2022). Merkblatt Photovoltaik Nr. 13: Planung und Installation von stationären Batteriespeichern. Table p. 4 for a lithium iron phosphate battery: system efficiency 90 to 95 percent, cycle life 4'000, calendar life at least 80 percent capacity after 10 years; p. 6: 250 full cycles per year for the economic comparison; p. 11: more than 3'650 cycles and a cell lifetime of about 10 years.",
+      "url": "https://www.swissolar.ch/01_wissen/fachwissen/photovoltaik/merkblaetter/21013d_merkblatt_pv_speicher.pdf"
     }
   ],
   "values": [
@@ -2529,7 +2544,8 @@
         "assumed"
       ],
       "number": "4500",
-      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car"
+      "source": "ElCom consumption profiles 2027",
+      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment"
     },
     {
       "words": [
@@ -2899,7 +2915,8 @@
         "assumed"
       ],
       "number": "0.9",
-      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses"
+      "source": "Swissolar storage fact sheet 2022",
+      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
     },
     {
       "words": [
@@ -2997,7 +3014,8 @@
         "assumed"
       ],
       "number": "0.025",
-      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1"
+      "source": "BFE electricity balance 2025",
+      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025"
     },
     {
       "words": [
@@ -3009,7 +3027,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.045"
+      "number": "0.045",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3021,7 +3040,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.08"
+      "number": "0.08",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3033,7 +3053,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.11"
+      "number": "0.11",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3045,7 +3066,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.125"
+      "number": "0.125",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3057,7 +3079,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.13"
+      "number": "0.13",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3069,7 +3092,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.135"
+      "number": "0.135",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3081,7 +3105,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.12"
+      "number": "0.12",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3093,7 +3118,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.1"
+      "number": "0.1",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3105,7 +3131,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.07"
+      "number": "0.07",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3117,7 +3144,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.035"
+      "number": "0.035",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3129,7 +3157,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.025"
+      "number": "0.025",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
