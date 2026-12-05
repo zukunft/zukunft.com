@@ -546,7 +546,7 @@ or `results_big` with the text key of its phrases (see `result::table_type`).
 
 ```json
 {
-  "context": [ "status quo harm weight", "exposure duration", "DALY", "year", "adult" ],
+  "context": [ "status quo harm weight", "exposure duration", "status quo", "DALY", "year", "adult", "assumed" ],
   "formula": "status quo harm per person formula",
   "words":   [ "status quo harm per person", "DALY", "adult" ],
   "number":  "0.08",

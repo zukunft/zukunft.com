@@ -279,6 +279,9 @@
       "name": "union"
     },
     {
+      "name": "political"
+    },
+    {
       "name": "coal"
     },
     {
@@ -725,8 +728,15 @@
       "description": "the country in which a good has been produced"
     },
     {
-      "name": "European Union",
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
       "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe"
     },
@@ -1816,8 +1826,9 @@
         "tonne CO2-eq per tonne",
         "assumed"
       ],
-      "number": "8",
-      "description": "the direct emission incl. the anode and the PFC emission of the other countries"
+      "number": "2.4",
+      "source": "CBAM default values transitional period 2023",
+      "description": "the direct emission of 2.36 of unwrought aluminium 7601 incl. the anode and the PFC emission (p. 19), rounded; the indirect 8.14 of the electricity, which gives the total of 10.49, is not counted, because CBAM counts no indirect emission for aluminium"
     },
     {
       "words": [

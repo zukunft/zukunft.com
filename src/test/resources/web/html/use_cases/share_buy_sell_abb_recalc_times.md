@@ -8,12 +8,12 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 98 | 686 |
-| load until the test script (ms) | 36.26 | 160.16 |
-| - calc page build (ms) |  | 59.90 |
-| test call of the page load (ms) | 72.06 | 260.72 |
-| test call of the edits (ms) | 407.44 | 534.08 |
-| test call of the parts of an edit (ms) | 128.26 | 233.99 |
+| html size (kB) | 98 | 688 |
+| load until the test script (ms) | 99.96 | 83.12 |
+| - calc page build (ms) |  | 49.38 |
+| test call of the page load (ms) | 121.99 | 102.34 |
+| test call of the edits (ms) | 413.07 | 404.47 |
+| test call of the parts of an edit (ms) | 69.79 | 212.50 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,17 +21,17 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Share price | 2.38 | 21.60 | 9.1 |
-| Earnings per share 2027 (estimate) | 2.23 | 17.43 | 7.8 |
-| Margin of safety (decision threshold) | 1.85 | 15.61 | 8.4 |
-| Fair EV/EBITA multiple | 1.97 | 15.51 | 7.9 |
-| Required return (discount rate) | 2.09 | 15.39 | 7.4 |
-| Free cash flow 2026 | 2.03 | 15.29 | 7.5 |
-| Cash flow growth over the next ten years | 2.08 | 15.18 | 7.3 |
-| Analyst consensus target | 1.93 | 15.11 | 7.8 |
-| Fair price-earnings ratio | 2.12 | 14.85 | 7.0 |
-| Earnings per share 2026 (estimate) | 1.81 | 14.78 | 8.2 |
-| mean | 2.05 | 16.07 | 7.8 |
+| Share price | 2.02 | 14.06 | 7.0 |
+| Fair price-earnings ratio | 1.92 | 12.89 | 6.7 |
+| Free cash flow 2026 | 1.73 | 12.67 | 7.3 |
+| Earnings per share 2027 (estimate) | 1.79 | 12.47 | 7.0 |
+| Cash flow growth over the next ten years | 1.77 | 12.03 | 6.8 |
+| Analyst consensus target | 1.75 | 11.82 | 6.8 |
+| Fair EV/EBITA multiple | 1.75 | 11.77 | 6.7 |
+| Required return (discount rate) | 1.70 | 11.73 | 6.9 |
+| Earnings per share 2026 (estimate) | 1.54 | 11.50 | 7.4 |
+| Margin of safety (decision threshold) | 1.57 | 11.31 | 7.2 |
+| mean | 1.75 | 12.23 | 7.0 |
 
 ## Most time consuming parts of the generated page by an edit of Share price
 
@@ -39,25 +39,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 28.98 |
-| calc recalculate | step | 2.00 | 2.90 |
-| calc read only fields | step | 2.00 | 1.20 |
-| calc warnings | step | 2.00 | 0.12 |
+| calc result panel | step | 2.00 | 24.80 |
+| calc recalculate | step | 2.00 | 2.94 |
+| calc read only fields | step | 2.00 | 1.10 |
+| calc warnings | step | 2.00 | 0.14 |
 
 The functions and the html by their own time without the functions that they call (10 of 132):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 2.90 |
-| property | function | 3890.00 | 2.58 |
-| allKinds | function | 64.00 | 2.04 |
-| sorted | function | 1114.00 | 1.98 |
-| hasAll | function | 8774.00 | 1.94 |
-| lowerChemicalDigits | function | 2.00 | 1.62 |
-| set outerHTML | html | 4.00 | 1.30 |
-| subItems | function | 1050.00 | 1.22 |
-| hasType | function | 3710.00 | 1.16 |
-| triplesFrom | function | 5396.00 | 1.14 |
+| decimalsOf | function | 98.00 | 2.66 |
+| property | function | 3890.00 | 1.96 |
+| allKinds | function | 64.00 | 1.84 |
+| sorted | function | 1114.00 | 1.76 |
+| hasAll | function | 8774.00 | 1.48 |
+| lowerChemicalDigits | function | 2.00 | 1.46 |
+| set outerHTML | html | 4.00 | 1.24 |
+| hasFlag | function | 742.00 | 1.16 |
+| hasType | function | 3710.00 | 0.94 |
+| triplesFrom | function | 5396.00 | 0.92 |
 
 ## Most time consuming parts of the sample by an edit of Share price
 
@@ -65,6 +65,6 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.30 |
+| set innerHTML | html | 38.00 | 0.23 |
 
 ## Measured fields of only one page (0)

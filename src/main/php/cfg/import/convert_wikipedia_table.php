@@ -35,10 +35,12 @@ namespace Zukunft\ZukunftCom\main\php\cfg\import;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_IMPORT . 'known_phrases.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -48,6 +50,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -78,10 +81,19 @@ class convert_wikipedia_table
     const string LINK_LONG_MAKER = "[[";
     const string LINK_LONG_MAKER_END = "]]";
     const string ITEM_IGNORE_MAKER = "rowspan";
+    // a cell that fills its column also in the rows below it e.g. rowspan="2", because these rows do not repeat it
+    const string ROWSPAN = '/' . self::ITEM_IGNORE_MAKER . '\s*=\s*"?(\d+)/';
+    // the flag templates of wikipedia whose name is no ISO 3166 code e.g. {{ETM}} of Timor-Leste, with the ISO code
+    const array FLAG_TO_ISO = ['ETM' => 'TLS'];
     const string SORT_MAKER = "sort";
     // a column name that ends with a year or a range of years in round brackets e.g. "Growth rate (2019–2022)", whose
     // years are phrases of their own (split_name)
     const string YEARS_IN_BRACKETS = '/^(.*\S)\s*\((\d{4})(?:\s*[–-]\s*(\d{4}))?\)$/u';
+    // the mark of a footnote of the wikipedia table at the end of a cell e.g. "Total[lower-alpha 2]", which is no part
+    // of the name
+    const string FOOTNOTE = '/\s*\[lower-alpha \d+\]$/u';
+    // the key of wikitable2json for the wikipedia page that a cell links to e.g. {"link": "Bolivia"}
+    const string WIKI_LINK = 'link';
 
     /**
      * convert a wikipedia table to a zukunft.com json string
@@ -92,10 +104,11 @@ class convert_wikipedia_table
      * @param string $timestamp
      * @param array $context a list of phrases that describes the context of the table
      * @param string $row_name_in
-     * @param int $col_of_row_name
+     * @param int $col_of_row_name the position of the column with the row name, counted like the header e.g. 2 for the country after the region and the rank
      * @param string $col_name_in
      * @param string $col_type
-     * @param int $col_start
+     * @param int $col_start the position of the last header column before the value columns e.g. 3 for the regime type
+     * @param array $source the source of every value of the table with its name, description and url, or empty if none is known
      * @return string
      */
     function convert(
@@ -107,7 +120,8 @@ class convert_wikipedia_table
         int    $col_of_row_name,
         string $col_name_in,
         string $col_type,
-        int    $col_start
+        int    $col_start,
+        array  $source = []
     ): string
     {
         $table = $this->wikipedia_table_to_array($wiki_tbl);
@@ -145,8 +159,11 @@ class convert_wikipedia_table
         foreach ($rows as $row_in) {
             $val_row = [];
             $context_row = $context;
-            $context_row[] = $row_in[1];
+            $context_row[] = $row_in[$col_of_row_name];
             $val_row[json_fields::CONTEXT] = $context_row;
+            if ($source != []) {
+                $val_row[json_fields::SOURCE_NAME] = $source[json_fields::NAME];
+            }
             $i = 0;
             $val_row_items = [];
             foreach ($row_in as $item) {
@@ -159,11 +176,18 @@ class convert_wikipedia_table
             $val_list[] = $val_row;
         }
 
-        // build the json
+        // build the json with the phrases of the main data
+        [$word_list, $triples] = $this->with_known_phrases($word_list, []);
         $json = $this->header($usr, $timestamp);
         $json[json_fields::SELECTION] = $context;
         $json[json_fields::WORD_LIST] = $word_list;
         $json[json_fields::WORDS] = $words;
+        if ($triples != []) {
+            $json[json_fields::TRIPLES] = $triples;
+        }
+        if ($source != []) {
+            $json[json_fields::SOURCES] = [$source];
+        }
         $json[json_fields::VALUE_LIST] = $val_list;
 
         return json_encode($json);
@@ -188,6 +212,7 @@ class convert_wikipedia_table
      * @param string $row_name_out name for the row entry in the target json
      * @param string $col_name_wiki column name used to select the row name
      * @param string $col_name_out
+     * @param array $source the source of every value of the table with its name, description and url, or empty if none is known
      * @return string
      */
     function convert_wiki_json(
@@ -201,7 +226,8 @@ class convert_wikipedia_table
         string       $row_name_wiki = '',
         string       $row_name_out = '',
         string       $col_name_wiki = '',
-        string       $col_name_out = ''
+        string       $col_name_out = '',
+        array        $source = []
     ): string
     {
         // create context for assumptions
@@ -246,7 +272,7 @@ class convert_wikipedia_table
         }
 
         // select the target table
-        $wiki_table = $wiki_json[$table_nbr];
+        $wiki_table = $this->without_footnotes($wiki_json[$table_nbr]);
 
         // get the header row
         $header_row = array_shift($wiki_table);
@@ -297,6 +323,9 @@ class convert_wikipedia_table
                         }
                         $value[json_fields::WORDS] = $val_words;
                         $value[json_fields::NUMBER] = $this->get_value($wiki_row[$i]);
+                        if ($source != []) {
+                            $value[json_fields::SOURCE_NAME] = $source[json_fields::NAME];
+                        }
                         $values[] = $value;
                     } else {
                         $word_entry = $wiki_row[$i];
@@ -339,9 +368,7 @@ class convert_wikipedia_table
                             } else {
                                 $trp[json_fields::EX_TO] = $col_names[$i];
                             }
-                            if ($trp[json_fields::EX_FROM] != '' and $trp[json_fields::EX_TO]) {
-                                $triples[] = $trp;
-                            }
+                            $triples = $this->with_triple($triples, $trp);
 
                             // create other assumed relations
                             if (in_array($col_names[$i], $list_of_symbols)) {
@@ -349,9 +376,7 @@ class convert_wikipedia_table
                                 $trp[json_fields::EX_FROM] = $phr_name;
                                 $trp[json_fields::EX_VERB] = verbs::SYMBOL_NAME;
                                 $trp[json_fields::EX_TO] = $row_key;
-                                if ($trp[json_fields::EX_FROM] != '' and $trp[json_fields::EX_TO]) {
-                                    $triples[] = $trp;
-                                }
+                                $triples = $this->with_triple($triples, $trp);
                             }
                         }
                     }
@@ -368,30 +393,25 @@ class convert_wikipedia_table
                 $trp[json_fields::EX_FROM] = $row_key;
                 $trp[json_fields::EX_VERB] = verbs::IS_NAME;
                 $trp[json_fields::EX_TO] = $row_name_out;
-                if ($trp[json_fields::EX_FROM] != '' and $trp[json_fields::EX_TO]) {
-                    $triples[] = $trp;
-                }
+                $triples = $this->with_triple($triples, $trp);
 
                 $trp = [];
                 $trp[json_fields::EX_FROM] = $wiki_row[$pos_col];
                 $trp[json_fields::EX_VERB] = verbs::IS_NAME;
                 $trp[json_fields::EX_TO] = $context_array[1] . ' ' . $col_name_out;
-                if ($trp[json_fields::EX_FROM] != '' and $trp[json_fields::EX_TO]) {
-                    $triples[] = $trp;
-                }
+                $triples = $this->with_triple($triples, $trp);
 
                 $trp = [];
                 $trp[json_fields::EX_FROM] = $wiki_row[$pos_col];
                 $trp[json_fields::EX_VERB] = verbs::SYMBOL_NAME;
                 $trp[json_fields::EX_TO] = $row_key;
-                if ($trp[json_fields::EX_FROM] != '' and $trp[json_fields::EX_TO]) {
-                    $triples[] = $trp;
-                }
+                $triples = $this->with_triple($triples, $trp);
             }
 
         }
 
-        // create the json based on the word list
+        // create the json based on the word list with the phrases of the main data
+        [$word_lst, $triples] = $this->with_known_phrases($word_lst, $triples);
         $words = $this->word_names_to_array($word_lst);
 
         if (count($words) > 0) {
@@ -400,10 +420,51 @@ class convert_wikipedia_table
         if (count($triples) > 0) {
             $json[json_fields::TRIPLES] = $triples;
         }
+        if ($source != [] and count($values) > 0) {
+            $json[json_fields::SOURCES] = [$source];
+        }
         if (count($values) > 0) {
             $json[json_fields::VALUES] = $values;
         }
         return json_encode($json);
+    }
+
+    /**
+     * @param array $wiki_table the rows of a wikitable2json table, each cell a text or an array with the text first
+     * @return array the same rows with the footnote mark removed from each text e.g. "Total" of "Total[lower-alpha 2]",
+     *               so that the words, the triples and the values name the same phrase
+     */
+    private function without_footnotes(array $wiki_table): array
+    {
+        foreach ($wiki_table as $row_pos => $wiki_row) {
+            foreach ($wiki_row as $col_pos => $cell) {
+                if (is_array($cell)) {
+                    if (is_string($cell[0] ?? null)) {
+                        $wiki_table[$row_pos][$col_pos][0] = preg_replace(self::FOOTNOTE, '', $cell[0]);
+                    }
+                } elseif (is_string($cell)) {
+                    $wiki_table[$row_pos][$col_pos] = preg_replace(self::FOOTNOTE, '', $cell);
+                }
+            }
+        }
+        return $wiki_table;
+    }
+
+    /**
+     * @param array $triples the triples of the table so far
+     * @param array $trp a triple of a row e.g. {CHF is symbol for Swiss franc}
+     * @return array the triples with the new one, which is left out if a part is empty, if it links a phrase to
+     *               itself e.g. {Total is symbol for Total} or if the table has the same link already e.g. because the
+     *               ISO code and the symbol of the Swiss franc are both CHF
+     */
+    private function with_triple(array $triples, array $trp): array
+    {
+        $from = $trp[json_fields::EX_FROM];
+        $to = $trp[json_fields::EX_TO];
+        if ($from != '' and $to != '' and $from !== $to and !in_array($trp, $triples, true)) {
+            $triples[] = $trp;
+        }
+        return $triples;
     }
 
     /**
@@ -426,6 +487,69 @@ class convert_wikipedia_table
     }
 
     /**
+     * use the phrases of the main data (known_phrases): a name of the table that the main data defines as a triple
+     * e.g. "South Africa" is declared as that triple before the triples of the table, and a triple of the table with
+     * the link of the main data gets its name e.g. "ETH (Ethiopia)"
+     *
+     * @param array $word_lst the names of the words of the table e.g. "South Africa"
+     * @param array $triples the triples of the table e.g. {South Africa is a country}
+     * @return array the names of the words and the triples of the table with the phrases of the main data
+     */
+    private function with_known_phrases(array $word_lst, array $triples): array
+    {
+        $knw = known_phrases::main_data();
+        $words = [];
+        $known_wrd = [];
+        $known_trp = [];
+        foreach ($word_lst as $entry) {
+            $trp = $this->known_triple($knw, $entry);
+            if ($trp == []) {
+                $words[] = $entry;
+            } else {
+                $knw->declare($trp, $known_wrd, $known_trp);
+            }
+        }
+        foreach ($triples as $pos => $trp) {
+            $name = $this->known_link_name($knw, $trp);
+            if ($name != '') {
+                $triples[$pos] = [json_fields::NAME => $name] + $trp;
+            }
+        }
+        return [array_merge($words, array_column($known_wrd, json_fields::NAME)), array_merge($known_trp, $triples)];
+    }
+
+    /**
+     * @param known_phrases $knw the phrases of the main data
+     * @param string|array $entry a name of the word list e.g. "South Africa" or a name with its type
+     * @return array the triple of the main data with exactly this name, because the values of the table name the
+     *               phrase as the table writes it
+     */
+    private function known_triple(known_phrases $knw, string|array $entry): array
+    {
+        $result = [];
+        if (is_string($entry) and $knw->name_of($entry) == $entry) {
+            $result = $knw->triple($entry);
+        }
+        return $result;
+    }
+
+    /**
+     * @param known_phrases $knw the phrases of the main data
+     * @param array $trp a triple of the table without a name e.g. {ETH is symbol for Ethiopia}
+     * @return string the name that the main data gives the link of the triple e.g. "ETH (Ethiopia)" or an empty string
+     */
+    private function known_link_name(known_phrases $knw, array $trp): string
+    {
+        $from = $trp[json_fields::EX_FROM];
+        $to = $trp[json_fields::EX_TO];
+        $result = '';
+        if (is_string($from) and is_string($to)) {
+            $result = $knw->triple_name($from, $trp[json_fields::EX_VERB], $to);
+        }
+        return $result;
+    }
+
+    /**
      * create array for the json based on the word list
      * @param array $word_lst
      * @return array
@@ -442,19 +566,25 @@ class convert_wikipedia_table
                 foreach ($word_entry as $word_part) {
                     if (is_array($word_part)) {
                         foreach ($word_part as $key => $word_part_par) {
-                            $word[$key] = $word_part_par;
+                            if ($key == self::WIKI_LINK) {
+                                // the page that the cell links to is the wikipedia reference of the word
+                                $word[json_fields::REFS] = [[
+                                    json_fields::NAME => str_replace(' ', '_', $word_part_par),
+                                    json_fields::TYPE_NAME => ref_types::WIKIPEDIA,
+                                ]];
+                            } else {
+                                $word[$key] = $word_part_par;
+                            }
                         }
                     } else {
-                        // TODO Prio 2 base this on the ontology / context
-                        $word_name = str_replace('[lower-alpha 2]', '', $word_part);
+                        $word_name = $word_part;
                         $word[json_fields::NAME] = $word_name;
                     }
                 }
             } else {
                 if ($word_entry != '') {
                     if (!in_array($word_entry, $words_in_list)) {
-                        // TODO Prio 2 base this on the ontology / context
-                        $word_name = str_replace('[lower-alpha 2]', '', $word_entry);
+                        $word_name = $word_entry;
                         $word[json_fields::NAME] = $word_name;
                     }
                 }
@@ -566,13 +696,14 @@ class convert_wikipedia_table
                     $tbl_str = $lib->str_right_of($tbl_str, self::ROW_END);
                 }
 
-                // get the data rows
+                // get the data rows, each cell at the position of its column in the header
+                $spans = [];
                 while ($tbl_str != '') {
                     $data_row = $lib->str_left_of($tbl_str, self::ROW_END);
                     if ($data_row == self::ROW_MAKER) {
                         // new row
                         if (count($row_in) > 0) {
-                            $rows[] = $row_in;
+                            $rows[] = $this->with_spanned_cells($row_in, $spans);
                             $row_in = [];
                         }
                         $tbl_str = $lib->str_right_of($tbl_str, self::ROW_END);
@@ -585,34 +716,18 @@ class convert_wikipedia_table
                             $row_remaining = $row_entry;
                             while (str_contains($row_remaining, self::COL_MAKER_INNER)) {
                                 $row_entry = $lib->str_left_of($row_entry, self::COL_MAKER_INNER);
-                                if (strpos($row_entry, self::ITEM_IGNORE_MAKER) > 0) {
-                                    $row_entry = '';
-                                } else {
-                                    // get the cell text
-                                    $row_entry = $this->wikipedia_cell_to_string_or_array($row_entry);
-                                }
-                                if ($row_entry != '') {
-                                    $row_in[] = $row_entry;
-                                }
+                                $row_in = $this->add_cell($row_in, $row_entry, $spans);
                                 $row_remaining = $lib->str_right_of($row_remaining, self::COL_MAKER_INNER);
                             }
                         } else {
-                            if (strpos($row_entry, self::ITEM_IGNORE_MAKER) > 0) {
-                                $row_entry = '';
-                            } else {
-                                // get the cell text
-                                $row_entry = $this->wikipedia_cell_to_string_or_array($row_entry);
-                            }
-                            if ($row_entry != '') {
-                                $row_in[] = $row_entry;
-                            }
+                            $row_in = $this->add_cell($row_in, $row_entry, $spans);
                         }
                         $tbl_str = $lib->str_right_of($tbl_str, self::ROW_END);
                     }
                 }
                 // last row
                 if (count($row_in) > 0) {
-                    $rows[] = $row_in;
+                    $rows[] = $this->with_spanned_cells($row_in, $spans);
                 }
             }
         }
@@ -621,6 +736,73 @@ class convert_wikipedia_table
         $table[] = $rows;
 
         return $table;
+    }
+
+    /**
+     * add a cell to a row after the cells that a rowspan cell of a row above fills
+     *
+     * @param array $row_in the cells of the row so far
+     * @param string $cell_text the wikipedia text of the cell e.g. style="text-align:left;" rowspan="2"| North America
+     * @param array $spans the rowspan cells by their column position, each with the number of rows below that it still fills
+     * @return array the cells of the row with the new cell, which is left out if it has no text
+     */
+    private function add_cell(array $row_in, string $cell_text, array &$spans): array
+    {
+        $row_in = $this->with_spanned_cells($row_in, $spans);
+        $cell = $this->wikipedia_cell_to_string_or_array($cell_text);
+        if ($cell != '') {
+            $rows_below = $this->rows_below($cell_text);
+            if ($rows_below > 0) {
+                $spans[count($row_in)] = [$cell, $rows_below];
+            }
+            $row_in[] = $cell;
+        }
+        return $row_in;
+    }
+
+    /**
+     * @param array $row_in the cells of the row so far
+     * @param array $spans the rowspan cells by their column position, each with the number of rows below that it still fills
+     * @return array the row with the rowspan cells of the rows above that fill the next columns
+     */
+    private function with_spanned_cells(array $row_in, array &$spans): array
+    {
+        $pos = count($row_in);
+        while (key_exists($pos, $spans)) {
+            $row_in[] = $spans[$pos][0];
+            $spans[$pos][1]--;
+            if ($spans[$pos][1] == 0) {
+                unset($spans[$pos]);
+            }
+            $pos++;
+        }
+        return $row_in;
+    }
+
+    /**
+     * @param string $cell_text the wikipedia text of the cell e.g. style="text-align:left;" rowspan="2"| North America
+     * @return int the number of rows below that the cell fills e.g. 1 for rowspan="2" or 0 for a cell without rowspan
+     */
+    private function rows_below(string $cell_text): int
+    {
+        $result = 0;
+        if (preg_match(self::ROWSPAN, $cell_text, $found)) {
+            $result = (int)$found[1] - 1;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $template the name of a wikipedia template e.g. "ETM" of the flag template {{ETM}}
+     * @return string the ISO 3166 code of a flag template whose name is no ISO code e.g. "TLS" or else the name itself
+     */
+    private function flag_to_iso_code(string $template): string
+    {
+        $result = $template;
+        if (key_exists($template, self::FLAG_TO_ISO)) {
+            $result = self::FLAG_TO_ISO[$template];
+        }
+        return $result;
     }
 
     /**
@@ -686,7 +868,7 @@ class convert_wikipedia_table
                     $link_text = $lib->str_right_of($link_text, self::COL_MAKER);
                 }
             }
-            $result .= $link_text;
+            $result .= $this->flag_to_iso_code($link_text);
             $remaining = $lib->str_right_of($remaining, self::LINK_LONG_MAKER_END);
         }
         $result .= $remaining;

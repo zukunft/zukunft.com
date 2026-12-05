@@ -426,6 +426,8 @@ class files
     CONST string MATH_FUNCTION_REPORT_JS = test_paths::UTILS . 'math_function_report.js';
     CONST string DOCS_JSON_FINDINGS = test_paths::DOCS . 'json_findings' . self::MD;
     CONST string DOCS_PINNED_ID_FINDINGS = test_paths::DOCS . 'pinned_id_findings' . self::MD;
+    // the timeouts of the last saved test run, written by bin/test_timeouts.php
+    CONST string DOCS_TEST_TIMEOUTS = test_paths::DOCS . 'test_timeouts' . self::MD;
     CONST string DOCS_TRANSLATION_FINDINGS = test_paths::DOCS . 'translation_findings' . self::MD;
 
 

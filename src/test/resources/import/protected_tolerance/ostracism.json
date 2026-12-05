@@ -1,215 +1,681 @@
 {
   "pod": "zukunft.com dataset",
-  "dataset": "fermi_ostracism_modern_revival",
   "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2026-10-10",
-  "description": "Ostracism revived in a modern democracy: historical parameters of the Athenian institution, the state of modern research, a Fermi estimation of why the deterrence hypothesis (banishment risk reduces the supply of prominence-seekers) is a research gap, and a Fermi estimation of the gross and net behavioral effects of a modern ostracism with a communication ban.",
-  "based_on_dialogue": "Claude chat 2026-10-09/10, Timon <-> Claude (Fable 5)",
+  "description": "Ostracism revived in a modern democracy: historical parameters of the Athenian institution, the state of modern research, a Fermi estimation of why the deterrence hypothesis (banishment risk reduces the supply of prominence-seekers) is a research gap, and a Fermi estimation of the gross and net behavioral effects of a modern ostracism with a communication ban. Dataset fermi_ostracism_modern_revival. Open questions: (1) Empirical test design: recall-election jurisdictions as natural experiment - does candidate entry or incumbent rhetoric differ where recall exists? Nearest feasible proxy for the deterrence hypothesis. (2) Does the gross deterrence effect (0.4) select against the cautious and in favor of the reckless (counterpoint: selection shift)? (3) Measured value needed: actual size of the recall-election empirical literature, to replace the assumed 20 studies per institution. (4) Authors of src_jebo_ostracism to be verified before any reuse.",
 
   "words": [
     {
-      "name": "ostracism (institution)",
-      "description": "The Athenian political procedure (ostrakophoria): annual popular vote that could expel one citizen for ten years without accusation, trial or loss of property. Distinct from 'ostracism (social psychology)'.",
-      "parent": "political institution"
+      "name": "ostracism"
     },
     {
-      "name": "ostracism (social psychology)",
-      "description": "Interpersonal or workplace exclusion as studied in social psychology (Williams tradition). Dominates the modern research literature under the keyword 'ostracism'; a different construct from the political institution.",
-      "parent": "psychological construct"
+      "name": "institution"
     },
     {
-      "name": "neo-ostracism",
-      "description": "Malkopoulou's proposal: a revived, modernized ostracism as a participatory mechanism of democratic self-defence (temporary exclusion by public vote instead of judicial party bans).",
-      "parent": "ostracism (institution)"
+      "name": "political"
     },
     {
-      "name": "communication-ban variant",
-      "description": "Design variant from this dialogue: instead of physical exile, the ostracized person is barred from public communication and office for the exclusion period, so that internet reach does not neutralize the measure.",
-      "parent": "neo-ostracism"
+      "name": "psychological"
     },
     {
-      "name": "quorum 6000 (participation reading)",
-      "description": "Reading A of the Athenian 6000 threshold: at least 6000 ballots had to be cast in total for the ostracism to be valid.",
-      "parent": "ostracism (institution)"
+      "name": "construct"
     },
     {
-      "name": "quorum 6000 (against-one-person reading)",
-      "description": "Reading B of the Athenian 6000 threshold: at least 6000 votes had to name the same person. The sources (Plutarch vs. Philochoros) support different readings; both are kept as separate words instead of a free-text note.",
-      "parent": "ostracism (institution)"
+      "name": "neo",
+      "description": "prefix: a new or revived form of the part that follows"
     },
     {
-      "name": "prominence seeker",
-      "description": "A person actively investing in national-level public visibility (politics, media, platforms). Unit of the deterrence Fermi estimation.",
-      "parent": "population segment"
+      "name": "communication"
     },
     {
-      "name": "top-tier exposure group",
-      "description": "The subset of prominence seekers with realistic annual risk of being named in an ostracism vote (most visible / most polarizing).",
-      "parent": "prominence seeker"
+      "name": "ban"
     },
     {
-      "name": "idle candidate",
-      "description": "In the Galasso/Nannicini/Nunnari experiments: the candidate who neither attacks nor is attacked; beneficiary of the attention-redistribution (spillover) effect.",
-      "parent": "political candidate"
+      "name": "quorum"
     },
     {
-      "name": "attention substitution",
-      "description": "Mechanism: visibility vacated by a removed or deterred figure is largely captured by replacement figures instead of disappearing. Limits the net effect of ostracism on total prominence-seeking.",
-      "parent": "mechanism"
+      "name": "6000"
+    },
+    {
+      "name": "participation"
+    },
+    {
+      "name": "reading"
+    },
+    {
+      "name": "person"
+    },
+    {
+      "name": "one"
+    },
+    {
+      "name": "against",
+      "description": "prefix: directed at the part that follows"
+    },
+    {
+      "name": "prominence"
+    },
+    {
+      "name": "seeker"
+    },
+    {
+      "name": "population"
+    },
+    {
+      "name": "segment"
+    },
+    {
+      "name": "exposure"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "tier"
+    },
+    {
+      "name": "top"
+    },
+    {
+      "name": "candidate"
+    },
+    {
+      "name": "idle"
+    },
+    {
+      "name": "attention"
+    },
+    {
+      "name": "substitution"
+    },
+    {
+      "name": "mechanism"
     },
     {
       "name": "Switzerland",
-      "description": "Reference polity for the effect estimation (population about 9 million, direct-democratic instruments, cantonal recall rights).",
-      "parent": "country"
+      "description": "Reference polity for the effect estimation (population about 9 million, direct-democratic instruments, cantonal recall rights)."
+    },
+    {
+      "name": "country"
+    },
+    {
+      "name": "first"
+    },
+    {
+      "name": "last"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "years",
+      "description": "duration in calendar years.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "exclusion"
+    },
+    {
+      "name": "duration"
+    },
+    {
+      "name": "votes",
+      "description": "number of cast votes.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "ostracized"
+    },
+    {
+      "name": "persons",
+      "description": "number of persons.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "modern"
+    },
+    {
+      "name": "jurisdictions",
+      "description": "number of jurisdictions.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "vote"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "relative"
+    },
+    {
+      "name": "experiment"
+    },
+    {
+      "name": "field"
+    },
+    {
+      "name": "survey"
+    },
+    {
+      "name": "campaign"
+    },
+    {
+      "name": "positive"
+    },
+    {
+      "name": "negative"
+    },
+    {
+      "name": "neutral"
+    },
+    {
+      "name": "aggressive"
+    },
+    {
+      "name": "point"
+    },
+    {
+      "name": "percentage"
+    },
+    {
+      "name": "percent",
+      "type": "percent"
+    },
+    {
+      "name": "removal"
+    },
+    {
+      "name": "implemented"
+    },
+    {
+      "name": "studies"
+    },
+    {
+      "name": "empirical"
+    },
+    {
+      "name": "national"
+    },
+    {
+      "name": "career"
+    },
+    {
+      "name": "exposed"
+    },
+    {
+      "name": "risk"
+    },
+    {
+      "name": "aversion"
+    },
+    {
+      "name": "multiplier"
+    },
+    {
+      "name": "fraction",
+      "description": "share of a whole, 0 to 1."
+    },
+    {
+      "name": "deterrence"
+    },
+    {
+      "name": "hypothesis"
+    },
+    {
+      "name": "research"
+    },
+    {
+      "name": "gap"
+    },
+    {
+      "name": "implementation"
+    },
+    {
+      "name": "missing"
+    },
+    {
+      "name": "split"
+    },
+    {
+      "name": "disciplinary"
+    },
+    {
+      "name": "redistribution"
+    },
+    {
+      "name": "martyr"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "power"
+    },
+    {
+      "name": "concentration"
+    },
+    {
+      "name": "ICCPR",
+      "description": "International Covenant on Civil and Political Rights."
+    },
+    {
+      "name": "minimum",
+      "description": "lower bound of a range."
+    },
+    {
+      "name": "maximum",
+      "description": "upper bound of a range."
+    },
+    {
+      "name": "confidence",
+      "description": "subjective probability (0 to 1) that a value or claim tagged assumed is true."
+    },
+    {
+      "name": "assumed",
+      "description": "a conjecture or estimate from the dialogue, not directly measured."
     }
   ],
 
-  "values": [
+  "triples": [
     {
-      "name": "athens first attested ostracism year",
-      "value": -487,
-      "unit": "year",
-      "description": "Hipparchos son of Charmos, 487 BC.",
-      "source_ref": "historical consensus"
+      "name": "political institution",
+      "from": "institution",
+      "verb": "kind of",
+      "to": "political"
     },
     {
-      "name": "athens last ostracism year",
-      "value": -417,
-      "min": -417,
-      "max": -415,
-      "unit": "year",
-      "description": "Hyperbolos; dating disputed between 417 and 415 BC.",
-      "source_ref": "historical consensus"
+      "name": "ostracism (institution)",
+      "from": "ostracism",
+      "verb": "is a",
+      "to": "political institution",
+      "description": "The Athenian political procedure (ostrakophoria): annual popular vote that could expel one citizen for ten years without accusation, trial or loss of property. Distinct from 'ostracism (social psychology)'."
     },
     {
-      "name": "athens exclusion duration",
-      "value": 10,
-      "unit": "year",
-      "description": "Property and citizenship retained; no formal accusation required.",
-      "source_ref": "historical consensus"
+      "name": "psychological construct",
+      "from": "construct",
+      "verb": "kind of",
+      "to": "psychological"
     },
     {
-      "name": "athens vote threshold",
-      "value": 6000,
-      "unit": "votes",
-      "description": "See words 'quorum 6000 (participation reading)' and 'quorum 6000 (against-one-person reading)' for the two source traditions.",
-      "source_ref": "historical consensus"
+      "name": "ostracism (social psychology)",
+      "from": "ostracism",
+      "verb": "is a",
+      "to": "psychological construct",
+      "description": "Interpersonal or workplace exclusion as studied in social psychology (Williams tradition). Dominates the modern research literature under the keyword 'ostracism'; a different construct from the political institution."
     },
     {
-      "name": "athens attested ostracized individuals",
-      "value": 13,
-      "min": 11,
-      "max": 15,
-      "unit": "persons",
-      "description": "Securely to plausibly attested ostracisms over the roughly 70-year practice period; scholarly counts vary.",
-      "source_ref": "historical consensus"
+      "name": "neo-ostracism",
+      "from": "ostracism (institution)",
+      "verb": "kind of",
+      "to": "neo",
+      "description": "Malkopoulou's proposal: a revived, modernized ostracism as a participatory mechanism of democratic self-defence (temporary exclusion by public vote instead of judicial party bans)."
     },
     {
-      "name": "modern implementations of political ostracism",
-      "value": 0,
-      "unit": "jurisdictions",
-      "description": "No contemporary democracy operates an ostracism-type institution (temporary exclusion of one named person by general popular vote without accusation). Recall elections and impeachment are related but distinct (they target office-holders for cause or performance).",
-      "source_ref": "src_cordis"
+      "name": "communication-ban",
+      "from": "ban",
+      "verb": "of",
+      "to": "communication"
     },
     {
-      "name": "idle-candidate vote share gain, field experiment",
-      "value": 3.7,
-      "unit": "percentage points",
-      "description": "Increase in the idle candidate's vote share when the incumbent was attacked by the other challenger; Italian mayoral race, randomized canvassing.",
-      "source_ref": "src_galasso2021"
+      "name": "communication-ban variant",
+      "from": "neo-ostracism",
+      "verb": "with",
+      "to": "communication-ban",
+      "description": "Design variant from this dialogue: instead of physical exile, the ostracized person is barred from public communication and office for the exclusion period, so that internet reach does not neutralize the measure."
     },
     {
-      "name": "idle-candidate relative gain, field experiment",
-      "value": 13,
-      "unit": "percent",
-      "description": "The 3.7 pp gain relative to the idle candidate's average vote share.",
-      "source_ref": "src_galasso2021"
+      "name": "quorum 6000",
+      "from": "quorum",
+      "verb": "of",
+      "to": "6000"
     },
     {
-      "name": "idle-candidate share, survey experiment, positive campaign",
-      "value": 35.9,
-      "unit": "percent",
-      "source_ref": "src_galasso2021"
+      "from": "quorum 6000",
+      "verb": "is part of",
+      "to": "ostracism (institution)"
     },
     {
-      "name": "idle-candidate share, survey experiment, negative neutral campaign",
-      "value": 53,
-      "unit": "percent",
-      "source_ref": "src_galasso2021"
+      "name": "participation reading",
+      "from": "reading",
+      "verb": "of",
+      "to": "participation"
     },
     {
-      "name": "idle-candidate share, survey experiment, negative aggressive campaign",
-      "value": 54.4,
-      "unit": "percent",
-      "source_ref": "src_galasso2021"
+      "name": "quorum 6000 (participation reading)",
+      "from": "quorum 6000",
+      "verb": "is a",
+      "to": "participation reading",
+      "description": "Reading A of the Athenian 6000 threshold: at least 6000 ballots had to be cast in total for the ostracism to be valid."
     },
     {
-      "name": "empirical studies per implemented removal institution",
-      "value": 20,
-      "min": 5,
-      "max": 100,
-      "unit": "studies",
-      "type": "assumed",
-      "confidence": 0.4,
-      "description": "Order-of-magnitude rate at which an actually implemented negative-selection institution (e.g. US recall elections) accumulates empirical studies. Anchored on the recall literature size."
+      "name": "one person",
+      "from": "person",
+      "verb": "kind of",
+      "to": "one"
     },
     {
-      "name": "prominence seekers, national level, Switzerland",
-      "value": 5000,
-      "min": 2000,
-      "max": 15000,
-      "unit": "persons",
-      "type": "assumed",
-      "confidence": 0.3,
-      "description": "National and cantonal politicians plus media figures and platform creators actively investing in national visibility."
+      "name": "against-one-person",
+      "from": "one person",
+      "verb": "kind of",
+      "to": "against"
     },
     {
-      "name": "top-tier exposure group size",
-      "value": 50,
-      "min": 20,
-      "max": 200,
-      "unit": "persons",
-      "type": "assumed",
-      "confidence": 0.4,
-      "description": "Persons with realistic annual risk of being named; the risk is heavily concentrated at the top of the visibility distribution."
+      "name": "against-one-person reading",
+      "from": "reading",
+      "verb": "of",
+      "to": "against-one-person"
     },
     {
-      "name": "ostracisms per year",
-      "value": 1,
-      "unit": "persons per year",
-      "description": "Design parameter from the dialogue: exactly one person per year, as in Athens.",
-      "type": "assumed",
-      "confidence": 0.9
+      "name": "quorum 6000 (against-one-person reading)",
+      "from": "quorum 6000",
+      "verb": "is a",
+      "to": "against-one-person reading",
+      "description": "Reading B of the Athenian 6000 threshold: at least 6000 votes had to name the same person. The sources (Plutarch vs. Philochoros) support different readings; both are kept as separate phrases instead of a free-text note."
     },
     {
-      "name": "exposed career length",
-      "value": 10,
-      "min": 5,
-      "max": 20,
-      "unit": "years",
-      "type": "assumed",
-      "confidence": 0.5,
-      "description": "Years a top-tier figure typically stays in the exposure group."
+      "name": "prominence seeker",
+      "from": "seeker",
+      "verb": "of",
+      "to": "prominence",
+      "description": "A person actively investing in national-level public visibility (politics, media, platforms). Unit of the deterrence Fermi estimation."
+    },
+    {
+      "name": "population segment",
+      "from": "segment",
+      "verb": "of",
+      "to": "population"
+    },
+    {
+      "from": "prominence seeker",
+      "verb": "is a",
+      "to": "population segment"
+    },
+    {
+      "name": "top-tier",
+      "from": "tier",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "exposure group",
+      "from": "group",
+      "verb": "of",
+      "to": "exposure"
+    },
+    {
+      "name": "top-tier exposure group",
+      "from": "exposure group",
+      "verb": "kind of",
+      "to": "top-tier",
+      "description": "The subset of prominence seekers with realistic annual risk of being named in an ostracism vote (most visible / most polarizing)."
+    },
+    {
+      "from": "top-tier exposure group",
+      "verb": "is part of",
+      "to": "prominence seeker"
+    },
+    {
+      "name": "political candidate",
+      "from": "candidate",
+      "verb": "kind of",
+      "to": "political"
+    },
+    {
+      "name": "idle candidate",
+      "from": "candidate",
+      "verb": "kind of",
+      "to": "idle",
+      "description": "In the Galasso/Nannicini/Nunnari experiments: the candidate who neither attacks nor is attacked; beneficiary of the attention-redistribution (spillover) effect."
+    },
+    {
+      "from": "idle candidate",
+      "verb": "is a",
+      "to": "political candidate"
+    },
+    {
+      "name": "attention substitution",
+      "from": "substitution",
+      "verb": "of",
+      "to": "attention",
+      "description": "Mechanism: visibility vacated by a removed or deterred figure is largely captured by replacement figures instead of disappearing. Limits the net effect of ostracism on total prominence-seeking."
+    },
+    {
+      "from": "attention substitution",
+      "verb": "is a",
+      "to": "mechanism"
+    },
+    {
+      "from": "Switzerland",
+      "verb": "is a",
+      "to": "country"
+    },
+    {
+      "name": "exclusion duration",
+      "from": "duration",
+      "verb": "of",
+      "to": "exclusion"
+    },
+    {
+      "name": "vote share",
+      "from": "share",
+      "verb": "of",
+      "to": "vote"
+    },
+    {
+      "name": "vote share gain",
+      "from": "gain",
+      "verb": "of",
+      "to": "vote share"
+    },
+    {
+      "name": "relative gain",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "relative"
+    },
+    {
+      "name": "field experiment",
+      "from": "experiment",
+      "verb": "kind of",
+      "to": "field"
+    },
+    {
+      "name": "survey experiment",
+      "from": "experiment",
+      "verb": "kind of",
+      "to": "survey"
+    },
+    {
+      "name": "positive campaign",
+      "from": "campaign",
+      "verb": "kind of",
+      "to": "positive"
+    },
+    {
+      "name": "negative campaign",
+      "from": "campaign",
+      "verb": "kind of",
+      "to": "negative"
+    },
+    {
+      "name": "negative neutral campaign",
+      "from": "negative campaign",
+      "verb": "kind of",
+      "to": "neutral"
+    },
+    {
+      "name": "negative aggressive campaign",
+      "from": "negative campaign",
+      "verb": "kind of",
+      "to": "aggressive"
+    },
+    {
+      "name": "percentage point",
+      "from": "point",
+      "verb": "kind of",
+      "to": "percentage",
+      "type": "measure_unit"
+    },
+    {
+      "name": "removal institution",
+      "from": "institution",
+      "verb": "of",
+      "to": "removal"
+    },
+    {
+      "name": "implemented removal institution",
+      "from": "removal institution",
+      "verb": "kind of",
+      "to": "implemented"
+    },
+    {
+      "name": "empirical studies",
+      "from": "studies",
+      "verb": "kind of",
+      "to": "empirical"
+    },
+    {
+      "name": "persons per year",
+      "from": "persons",
+      "verb": "per",
+      "to": "year",
+      "type": "measure_unit"
+    },
+    {
+      "name": "exposed career",
+      "from": "career",
+      "verb": "kind of",
+      "to": "exposed"
+    },
+    {
+      "name": "risk aversion",
+      "from": "aversion",
+      "verb": "of",
+      "to": "risk"
     },
     {
       "name": "risk aversion multiplier",
-      "value": 2,
-      "min": 1,
-      "max": 4,
-      "unit": "dimensionless",
-      "type": "assumed",
-      "confidence": 0.3,
-      "description": "Behavioral weight: a 10-year communication ban is a catastrophic, non-insurable career loss, so decision weight exceeds the raw probability (loss aversion)."
+      "from": "multiplier",
+      "verb": "of",
+      "to": "risk aversion"
     },
     {
-      "name": "attention substitution fraction",
-      "value": 0.8,
-      "min": 0.5,
-      "max": 0.95,
-      "unit": "fraction",
-      "type": "assumed",
-      "confidence": 0.3,
-      "description": "Share of vacated attention captured by replacement figures. Anchored qualitatively on the strong idle-candidate spillover in src_galasso2021 and on the attention-concentration findings in the attention_scarcity dataset: audience demand for focal figures persists even when a specific figure is removed."
+      "name": "deterrence hypothesis",
+      "from": "hypothesis",
+      "verb": "of",
+      "to": "deterrence",
+      "description": "Banishment risk reduces the supply of prominence-seekers."
+    },
+    {
+      "name": "research gap",
+      "from": "gap",
+      "verb": "of",
+      "to": "research"
+    },
+    {
+      "name": "missing implementation",
+      "from": "implementation",
+      "verb": "kind of",
+      "to": "missing"
+    },
+    {
+      "name": "disciplinary split",
+      "from": "split",
+      "verb": "kind of",
+      "to": "disciplinary"
+    },
+    {
+      "name": "attention redistribution",
+      "from": "redistribution",
+      "verb": "of",
+      "to": "attention"
+    },
+    {
+      "name": "martyr effect",
+      "from": "effect",
+      "verb": "of",
+      "to": "martyr"
+    },
+    {
+      "name": "power concentration",
+      "from": "concentration",
+      "verb": "of",
+      "to": "power"
+    },
+    {
+      "name": "research gap exists",
+      "from": "deterrence hypothesis",
+      "verb": "has a",
+      "to": "research gap",
+      "description": "No empirical study tests whether a banishment-type risk reduces the number of people seeking political or media prominence. Basis: targeted searches 2026-10-10 found political theory on ostracism revival (src_malkopoulou2017, src_salamanca2023, src_cordis, src_johnson2010) and adjacent empirics (negative campaigning, public-goods experiments), but no study of the deterrence-of-prominence hypothesis."
+    },
+    {
+      "name": "gap reason 1: no implementation, no data",
+      "from": "missing implementation",
+      "verb": "can cause",
+      "to": "research gap",
+      "description": "Empirical political science follows implemented institutions; with 0 modern implementations there is no observational or quasi-experimental data on political ostracism."
+    },
+    {
+      "name": "gap reason 2: keyword occupied",
+      "from": "ostracism (social psychology)",
+      "verb": "can cause",
+      "to": "research gap",
+      "description": "The keyword 'ostracism' is dominated by social-psychology research on interpersonal exclusion, which lowers the visibility of the institutional question in literature searches and citation networks."
+    },
+    {
+      "name": "gap reason 3: disciplinary split",
+      "from": "disciplinary split",
+      "verb": "can cause",
+      "to": "research gap",
+      "description": "The hypothesis requires linking normative institutional design (political theory) with the psychology and economics of fame-seeking (behavioral science); these communities rarely co-author."
+    },
+    {
+      "name": "dialogue hypothesis: strong deterrence",
+      "from": "communication-ban variant",
+      "verb": "reduces",
+      "to": "prominence seeker",
+      "description": "A credible ostracism with a temporary communication ban would strongly reduce the number of people who want to become prominent (Timon's hypothesis). Basis: supported at the individual top-tier level by the gross deterrence estimate (0.4); weakened at the system level by attention substitution (net 0.08)."
+    },
+    {
+      "name": "dialogue hypothesis: redistribution is the goal",
+      "from": "neo-ostracism",
+      "verb": "enables",
+      "to": "attention redistribution",
+      "description": "Strategic coordination of ostracism votes redistributes attention more evenly, which is the intended effect rather than a failure mode (Timon's reframing of the Hyperbolos objection). Basis: consistent with the idle-candidate spillover evidence in src_galasso2021: removing or damaging focal figures measurably shifts support to less polarizing third parties."
+    },
+    {
+      "name": "dialogue hypothesis: silence prevents martyrdom",
+      "from": "communication-ban variant",
+      "verb": "reduces",
+      "to": "martyr effect",
+      "description": "A ten-year communication ban prevents the martyr effect because the narrative cannot be sustained without the person's own presence (Timon). Basis: plausible; residual risk is narrative carriage by successors."
+    },
+    {
+      "name": "counterpoint: enforcement cost",
+      "from": "communication-ban variant",
+      "verb": "can cause",
+      "to": "power concentration",
+      "description": "Enforcing a genuine communication ban in the internet era requires surveillance of the person and their network (ghostwriters, proxies, quotation by third parties); this enforcement infrastructure is itself a power concentration (Claude)."
+    },
+    {
+      "name": "counterpoint: selection shift",
+      "from": "communication-ban variant",
+      "verb": "influences",
+      "to": "prominence seeker",
+      "description": "A career-ending tail risk shifts the composition of prominence seekers toward the risk-tolerant and those with little to lose, not necessarily toward the moderate (Claude)."
+    },
+    {
+      "name": "legal constraint",
+      "from": "ICCPR",
+      "verb": "limits",
+      "to": "communication-ban variant",
+      "description": "Physical exile of own nationals conflicts with ICCPR Art. 12(4); a communication ban additionally engages freedom of expression (Swiss Const. Art. 16, ECHR Art. 10, ICCPR Art. 19). The ICCPR provides no denunciation clause per the Human Rights Committee, so a constitutional carve-out would mean an open treaty breach."
     }
   ],
 
@@ -217,212 +683,613 @@
     {
       "name": "expected empirical ostracism studies",
       "expression": "modern implementations of political ostracism * empirical studies per implemented removal institution",
-      "result": 0,
-      "unit": "studies",
-      "description": "0 implementations x 20 studies per institution = 0 expected empirical studies. Core of the research-gap explanation: the empirical literature tracks implemented institutions, and ostracism has none."
+      "description": "0 implementations x 20 studies per institution = 0 expected empirical studies. Core of the research-gap explanation: the empirical literature tracks implemented institutions, and ostracism has none. Expected result: 0 studies."
     },
     {
       "name": "annual naming risk, top tier",
       "expression": "ostracisms per year / top-tier exposure group size",
-      "result": 0.02,
-      "min": 0.005,
-      "max": 0.05,
-      "unit": "probability per year"
+      "description": "Expected result: 0.02 probability per year, range 0.005 to 0.05."
     },
     {
       "name": "career naming risk, top tier",
       "expression": "annual naming risk, top tier * exposed career length",
-      "result": 0.2,
-      "min": 0.05,
-      "max": 0.5,
-      "unit": "probability",
-      "description": "Linear approximation of cumulative risk over the exposed career; acceptable for small annual probabilities."
+      "description": "Linear approximation of cumulative risk over the exposed career; acceptable for small annual probabilities. Expected result: 0.2 probability, range 0.05 to 0.5."
     },
     {
       "name": "gross deterrence fraction, top tier",
       "expression": "career naming risk, top tier * risk aversion multiplier",
-      "result": 0.4,
-      "min": 0.1,
-      "max": 0.7,
-      "unit": "fraction",
-      "description": "Fraction of top-tier aspirants expected to abandon or substantially moderate prominence-seeking when a credible ostracism with communication ban exists. Supports the dialogue hypothesis at the top tier."
+      "description": "Fraction of top-tier aspirants expected to abandon or substantially moderate prominence-seeking when a credible ostracism with communication ban exists. Supports the dialogue hypothesis at the top tier. Expected result: 0.4 fraction, range 0.1 to 0.7."
     },
     {
       "name": "attention retained after substitution",
       "expression": "1 - attention substitution fraction",
-      "result": 0.2,
-      "min": 0.05,
-      "max": 0.5,
-      "unit": "fraction"
+      "description": "Expected result: 0.2 fraction, range 0.05 to 0.5."
     },
     {
       "name": "net reduction in prominence-seeking supply",
       "expression": "gross deterrence fraction, top tier * attention retained after substitution",
-      "result": 0.08,
-      "min": 0.01,
-      "max": 0.35,
-      "unit": "fraction",
-      "description": "Net system-level effect after replacement figures fill vacated attention. The gross effect on individuals is large; the net effect on total prominence is roughly 5 to 10 times smaller because of attention substitution."
-    }
-  ],
-
-  "claims": [
-    {
-      "name": "research gap exists",
-      "statement": "No empirical study tests whether a banishment-type risk reduces the number of people seeking political or media prominence.",
-      "type": "assumed",
-      "confidence": 0.8,
-      "basis": "Targeted searches 2026-10-10 found political theory on ostracism revival (src_malkopoulou2017, src_salamanca2023, src_cordis, src_johnson2010) and adjacent empirics (negative campaigning, public-goods experiments), but no study of the deterrence-of-prominence hypothesis."
-    },
-    {
-      "name": "gap reason 1: no implementation, no data",
-      "statement": "Empirical political science follows implemented institutions; with 0 modern implementations there is no observational or quasi-experimental data on political ostracism.",
-      "type": "assumed",
-      "confidence": 0.9
-    },
-    {
-      "name": "gap reason 2: keyword occupied",
-      "statement": "The keyword 'ostracism' is dominated by social-psychology research on interpersonal exclusion, which lowers the visibility of the institutional question in literature searches and citation networks.",
-      "type": "assumed",
-      "confidence": 0.7
-    },
-    {
-      "name": "gap reason 3: disciplinary split",
-      "statement": "The hypothesis requires linking normative institutional design (political theory) with the psychology and economics of fame-seeking (behavioral science); these communities rarely co-author.",
-      "type": "assumed",
-      "confidence": 0.6
-    },
-    {
-      "name": "dialogue hypothesis: strong deterrence",
-      "statement": "A credible ostracism with a temporary communication ban would strongly reduce the number of people who want to become prominent (Timon's hypothesis).",
-      "type": "assumed",
-      "confidence": 0.5,
-      "basis": "Supported at the individual top-tier level by the gross deterrence estimate (0.4); weakened at the system level by attention substitution (net 0.08)."
-    },
-    {
-      "name": "dialogue hypothesis: redistribution is the goal",
-      "statement": "Strategic coordination of ostracism votes redistributes attention more evenly, which is the intended effect rather than a failure mode (Timon's reframing of the Hyperbolos objection).",
-      "type": "assumed",
-      "confidence": 0.6,
-      "basis": "Consistent with the idle-candidate spillover evidence in src_galasso2021: removing or damaging focal figures measurably shifts support to less polarizing third parties."
-    },
-    {
-      "name": "dialogue hypothesis: silence prevents martyrdom",
-      "statement": "A ten-year communication ban prevents the martyr effect because the narrative cannot be sustained without the person's own presence (Timon).",
-      "type": "assumed",
-      "confidence": 0.6,
-      "basis": "Plausible; residual risk is narrative carriage by successors."
-    },
-    {
-      "name": "counterpoint: enforcement cost",
-      "statement": "Enforcing a genuine communication ban in the internet era requires surveillance of the person and their network (ghostwriters, proxies, quotation by third parties); this enforcement infrastructure is itself a power concentration (Claude).",
-      "type": "assumed",
-      "confidence": 0.7
-    },
-    {
-      "name": "counterpoint: selection shift",
-      "statement": "A career-ending tail risk shifts the composition of prominence seekers toward the risk-tolerant and those with little to lose, not necessarily toward the moderate (Claude).",
-      "type": "assumed",
-      "confidence": 0.5
-    },
-    {
-      "name": "legal constraint",
-      "statement": "Physical exile of own nationals conflicts with ICCPR Art. 12(4); a communication ban additionally engages freedom of expression (Swiss Const. Art. 16, ECHR Art. 10, ICCPR Art. 19). The ICCPR provides no denunciation clause per the Human Rights Committee, so a constitutional carve-out would mean an open treaty breach.",
-      "type": "assumed",
-      "confidence": 0.7
+      "description": "Net system-level effect after replacement figures fill vacated attention. The gross effect on individuals is large; the net effect on total prominence is roughly 5 to 10 times smaller because of attention substitution. Expected result: 0.08 fraction, range 0.01 to 0.35."
     }
   ],
 
   "sources": [
     {
-      "id": "src_galasso2021",
+      "name": "historical consensus",
+      "description": "Historical parameters of the Athenian ostracism given in the dialogue as historical consensus, without a single cited publication."
+    },
+    {
+      "name": "dialogue 2026-10-10",
+      "description": "Claude chat 2026-10-09/10, Timon <-> Claude (Fable 5); source of the assumed values and claims of this file."
+    },
+    {
+      "name": "src_galasso2021",
       "author": "Galasso, Vincenzo; Nannicini, Tommaso; Nunnari, Salvatore",
-      "title": "Positive Spillovers from Negative Campaigning",
-      "journal": "American Journal of Political Science",
-      "year": 2021,
       "doi": "10.1111/ajps.12610",
-      "doi_verified": true,
-      "reliability": "high",
-      "note": "Field experiment (Italian mayoral race) plus survey experiment; source of the spillover values."
+      "description": "Positive Spillovers from Negative Campaigning. American Journal of Political Science, 2021. Field experiment (Italian mayoral race) plus survey experiment; source of the spillover values. Reliability: high."
     },
     {
-      "id": "src_malkopoulou2017",
+      "name": "src_malkopoulou2017",
       "author": "Malkopoulou, Anthoula",
-      "title": "Ostracism and Democratic Self-Defense in Athens",
-      "journal": "Constellations",
-      "volume": "24(4)",
-      "pages": "623-636",
-      "year": 2017,
       "doi": null,
-      "doi_verified": false,
-      "reliability": "high",
-      "note": "Volume/issue/pages taken from a citing article; DOI not directly verified. Core theoretical case for neo-ostracism as democratic self-defence."
+      "description": "Ostracism and Democratic Self-Defense in Athens. Constellations 24(4), 623-636, 2017. Volume/issue/pages taken from a citing article; DOI not directly verified. Core theoretical case for neo-ostracism as democratic self-defence. Reliability: high."
     },
     {
-      "id": "src_salamanca2023",
+      "name": "src_salamanca2023",
       "author": "Salamanca, E.",
-      "title": "Pruning of the People: Ostracism and the Transformation of the Political Community",
-      "journal": "Philosophies",
-      "volume": "8",
-      "article": "81",
-      "year": 2023,
       "doi": null,
-      "doi_verified": false,
-      "reliability": "high",
-      "note": "Journal and article number verified via Princeton OAR copy; argues ostracism-adjacent modern measures (bans, impeachment) lack the shared civic element of the original."
+      "description": "Pruning of the People: Ostracism and the Transformation of the Political Community. Philosophies 8, article 81, 2023. Journal and article number verified via Princeton OAR copy; argues ostracism-adjacent modern measures (bans, impeachment) lack the shared civic element of the original. Reliability: high."
     },
     {
-      "id": "src_cordis",
+      "name": "src_cordis",
       "author": "Malkopoulou, Anthoula (project PI)",
-      "title": "Negative representation: ostracism, recall elections, negative voting (Marie Curie project 625351)",
       "url": "https://cordis.europa.eu/project/id/625351",
-      "year": 2014,
       "doi": null,
-      "doi_verified": false,
-      "reliability": "medium",
-      "note": "EU project comparing the three negative-representation institutions; documents that only recall is implemented today."
+      "description": "Negative representation: ostracism, recall elections, negative voting (Marie Curie project 625351), 2014. EU project comparing the three negative-representation institutions; documents that only recall is implemented today. Reliability: medium."
     },
     {
-      "id": "src_jebo_ostracism",
+      "name": "src_jebo_ostracism",
       "author": null,
-      "title": "Ostracism and the provision of a public good: experimental evidence",
-      "journal": "Journal of Economic Behavior and Organization",
-      "volume": "73(3)",
-      "pages": "387-395",
-      "year": 2010,
       "doi": null,
-      "doi_verified": false,
-      "reliability": "medium",
-      "note": "Authors not verified (citation found secondhand). Closest experimental analogue: exclusion threat raises cooperation in public-goods games, i.e. ostracism risk changes behavior ex ante - but in small groups, not for prominence-seeking."
+      "description": "Ostracism and the provision of a public good: experimental evidence. Journal of Economic Behavior and Organization 73(3), 387-395, 2010. Authors not verified (citation found secondhand). Closest experimental analogue: exclusion threat raises cooperation in public-goods games, i.e. ostracism risk changes behavior ex ante - but in small groups, not for prominence-seeking. Reliability: medium."
     },
     {
-      "id": "src_johnson2010",
+      "name": "src_johnson2010",
       "author": "Johnson, Paul",
-      "title": "For true democracy, bring back ostracism",
-      "journal": "The Spectator",
-      "year": 2010,
       "doi": null,
-      "doi_verified": false,
-      "reliability": "low",
-      "note": "Opinion piece; documents the safety-valve argument and the idea of annulment by subsequent popular vote."
+      "description": "For true democracy, bring back ostracism. The Spectator, 2010. Opinion piece; documents the safety-valve argument and the idea of annulment by subsequent popular vote. Reliability: low."
     },
     {
-      "id": "src_wtw2025",
+      "name": "src_wtw2025",
       "author": "WTW (Willis Towers Watson)",
-      "title": "Political Risk Index H1 2025: Mapping political polarization around the world",
       "url": "https://willistowerswatson.turtl.co/story/political-risk-index-h1-2025-gated/page/4/5",
-      "year": 2025,
       "doi": null,
-      "doi_verified": false,
-      "reliability": "medium",
-      "note": "Gated; only the title could be verified on 2026-10-10, content not checked. Referenced by Timon as evidence that reduced polarization is urgently needed."
+      "description": "Political Risk Index H1 2025: Mapping political polarization around the world, 2025. Gated; only the title could be verified on 2026-10-10, content not checked. Referenced by Timon as evidence that reduced polarization is urgently needed. Reliability: medium."
     }
   ],
 
-  "open_questions": [
-    "Empirical test design: recall-election jurisdictions as natural experiment - does candidate entry or incumbent rhetoric differ where recall exists? Nearest feasible proxy for the deterrence hypothesis.",
-    "Does the gross deterrence effect (0.4) select against the cautious and in favor of the reckless (counterpoint: selection shift)?",
-    "Measured value needed: actual size of the recall-election empirical literature, to replace the assumed 20 studies per institution.",
-    "Authors of src_jebo_ostracism to be verified before any reuse."
+  "values": [
+    {
+      "name": "athens first attested ostracism year",
+      "words": [
+        "ostracism (institution)",
+        "first",
+        "year"
+      ],
+      "number": -487,
+      "description": "Hipparchos son of Charmos, 487 BC.",
+      "source": "historical consensus"
+    },
+    {
+      "name": "athens last ostracism year",
+      "words": [
+        "ostracism (institution)",
+        "last",
+        "year"
+      ],
+      "number": -417,
+      "description": "Hyperbolos; dating disputed between 417 and 415 BC.",
+      "source": "historical consensus"
+    },
+    {
+      "words": [
+        "ostracism (institution)",
+        "last",
+        "year",
+        "minimum"
+      ],
+      "number": -417,
+      "source": "historical consensus"
+    },
+    {
+      "words": [
+        "ostracism (institution)",
+        "last",
+        "year",
+        "maximum"
+      ],
+      "number": -415,
+      "source": "historical consensus"
+    },
+    {
+      "name": "athens exclusion duration",
+      "words": [
+        "ostracism (institution)",
+        "exclusion duration",
+        "years"
+      ],
+      "number": 10,
+      "description": "Property and citizenship retained; no formal accusation required.",
+      "source": "historical consensus"
+    },
+    {
+      "name": "athens vote threshold",
+      "words": [
+        "ostracism (institution)",
+        "quorum",
+        "votes"
+      ],
+      "number": 6000,
+      "description": "See 'quorum 6000 (participation reading)' and 'quorum 6000 (against-one-person reading)' for the two source traditions.",
+      "source": "historical consensus"
+    },
+    {
+      "name": "athens attested ostracized individuals",
+      "words": [
+        "ostracism (institution)",
+        "ostracized",
+        "persons"
+      ],
+      "number": 13,
+      "description": "Securely to plausibly attested ostracisms over the roughly 70-year practice period; scholarly counts vary.",
+      "source": "historical consensus"
+    },
+    {
+      "words": [
+        "ostracism (institution)",
+        "ostracized",
+        "persons",
+        "minimum"
+      ],
+      "number": 11,
+      "source": "historical consensus"
+    },
+    {
+      "words": [
+        "ostracism (institution)",
+        "ostracized",
+        "persons",
+        "maximum"
+      ],
+      "number": 15,
+      "source": "historical consensus"
+    },
+    {
+      "name": "modern implementations of political ostracism",
+      "words": [
+        "ostracism (institution)",
+        "modern",
+        "jurisdictions"
+      ],
+      "number": 0,
+      "description": "No contemporary democracy operates an ostracism-type institution (temporary exclusion of one named person by general popular vote without accusation). Recall elections and impeachment are related but distinct (they target office-holders for cause or performance).",
+      "source": "src_cordis"
+    },
+    {
+      "name": "idle-candidate vote share gain, field experiment",
+      "words": [
+        "idle candidate",
+        "vote share gain",
+        "field experiment",
+        "percentage point"
+      ],
+      "number": 3.7,
+      "description": "Increase in the idle candidate's vote share when the incumbent was attacked by the other challenger; Italian mayoral race, randomized canvassing.",
+      "source": "src_galasso2021"
+    },
+    {
+      "name": "idle-candidate relative gain, field experiment",
+      "words": [
+        "idle candidate",
+        "relative gain",
+        "field experiment",
+        "percent"
+      ],
+      "number": 0.13,
+      "description": "The 3.7 pp gain relative to the idle candidate's average vote share.",
+      "source": "src_galasso2021"
+    },
+    {
+      "name": "idle-candidate share, survey experiment, positive campaign",
+      "words": [
+        "idle candidate",
+        "vote share",
+        "survey experiment",
+        "positive campaign",
+        "percent"
+      ],
+      "number": 0.359,
+      "source": "src_galasso2021"
+    },
+    {
+      "name": "idle-candidate share, survey experiment, negative neutral campaign",
+      "words": [
+        "idle candidate",
+        "vote share",
+        "survey experiment",
+        "negative neutral campaign",
+        "percent"
+      ],
+      "number": 0.53,
+      "source": "src_galasso2021"
+    },
+    {
+      "name": "idle-candidate share, survey experiment, negative aggressive campaign",
+      "words": [
+        "idle candidate",
+        "vote share",
+        "survey experiment",
+        "negative aggressive campaign",
+        "percent"
+      ],
+      "number": 0.544,
+      "source": "src_galasso2021"
+    },
+    {
+      "name": "empirical studies per implemented removal institution",
+      "words": [
+        "implemented removal institution",
+        "empirical studies",
+        "assumed"
+      ],
+      "number": 20,
+      "description": "Order-of-magnitude rate at which an actually implemented negative-selection institution (e.g. US recall elections) accumulates empirical studies. Anchored on the recall literature size.",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "implemented removal institution",
+        "empirical studies",
+        "minimum",
+        "assumed"
+      ],
+      "number": 5,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "implemented removal institution",
+        "empirical studies",
+        "maximum",
+        "assumed"
+      ],
+      "number": 100,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "implemented removal institution",
+        "empirical studies",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.4,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "name": "prominence seekers, national level, Switzerland",
+      "words": [
+        "prominence seeker",
+        "national",
+        "Switzerland",
+        "persons",
+        "assumed"
+      ],
+      "number": 5000,
+      "description": "National and cantonal politicians plus media figures and platform creators actively investing in national visibility.",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "prominence seeker",
+        "national",
+        "Switzerland",
+        "persons",
+        "minimum",
+        "assumed"
+      ],
+      "number": 2000,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "prominence seeker",
+        "national",
+        "Switzerland",
+        "persons",
+        "maximum",
+        "assumed"
+      ],
+      "number": 15000,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "prominence seeker",
+        "national",
+        "Switzerland",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.3,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "name": "top-tier exposure group size",
+      "words": [
+        "top-tier exposure group",
+        "persons",
+        "assumed"
+      ],
+      "number": 50,
+      "description": "Persons with realistic annual risk of being named; the risk is heavily concentrated at the top of the visibility distribution.",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "top-tier exposure group",
+        "persons",
+        "minimum",
+        "assumed"
+      ],
+      "number": 20,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "top-tier exposure group",
+        "persons",
+        "maximum",
+        "assumed"
+      ],
+      "number": 200,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "top-tier exposure group",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.4,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "name": "ostracisms per year",
+      "words": [
+        "ostracism (institution)",
+        "persons per year",
+        "assumed"
+      ],
+      "number": 1,
+      "description": "Design parameter from the dialogue: exactly one person per year, as in Athens.",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "ostracism (institution)",
+        "persons per year",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.9,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "name": "exposed career length",
+      "words": [
+        "exposed career",
+        "years",
+        "assumed"
+      ],
+      "number": 10,
+      "description": "Years a top-tier figure typically stays in the exposure group.",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "exposed career",
+        "years",
+        "minimum",
+        "assumed"
+      ],
+      "number": 5,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "exposed career",
+        "years",
+        "maximum",
+        "assumed"
+      ],
+      "number": 20,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "exposed career",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.5,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "name": "risk aversion multiplier",
+      "words": [
+        "risk aversion multiplier",
+        "assumed"
+      ],
+      "number": 2,
+      "description": "Behavioral weight: a 10-year communication ban is a catastrophic, non-insurable career loss, so decision weight exceeds the raw probability (loss aversion).",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "risk aversion multiplier",
+        "minimum",
+        "assumed"
+      ],
+      "number": 1,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "risk aversion multiplier",
+        "maximum",
+        "assumed"
+      ],
+      "number": 4,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "risk aversion multiplier",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.3,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "name": "attention substitution fraction",
+      "words": [
+        "attention substitution",
+        "fraction",
+        "assumed"
+      ],
+      "number": 0.8,
+      "description": "Share of vacated attention captured by replacement figures. Anchored qualitatively on the strong idle-candidate spillover in src_galasso2021 and on the attention-concentration findings in the attention_scarcity dataset: audience demand for focal figures persists even when a specific figure is removed.",
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "attention substitution",
+        "fraction",
+        "minimum",
+        "assumed"
+      ],
+      "number": 0.5,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "attention substitution",
+        "fraction",
+        "maximum",
+        "assumed"
+      ],
+      "number": 0.95,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "attention substitution",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.3,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "research gap exists",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.8,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "gap reason 1: no implementation, no data",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.9,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "gap reason 2: keyword occupied",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.7,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "gap reason 3: disciplinary split",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.6,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "dialogue hypothesis: strong deterrence",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.5,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "dialogue hypothesis: redistribution is the goal",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.6,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "dialogue hypothesis: silence prevents martyrdom",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.6,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "counterpoint: enforcement cost",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.7,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "counterpoint: selection shift",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.5,
+      "source": "dialogue 2026-10-10"
+    },
+    {
+      "words": [
+        "legal constraint",
+        "confidence",
+        "assumed"
+      ],
+      "number": 0.7,
+      "source": "dialogue 2026-10-10"
+    }
   ]
 }

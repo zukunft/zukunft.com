@@ -18,6 +18,16 @@
       "name": "Rp"
     },
     {
+      "name": "Rappen",
+      "description": "the hundredth part of a Swiss franc"
+    },
+    {
+      "name": "rupiah"
+    },
+    {
+      "name": "Indonesian"
+    },
+    {
       "name": "kW"
     },
     {
@@ -68,6 +78,10 @@
     },
     {
       "name": "2024",
+      "type": "time"
+    },
+    {
+      "name": "2025",
       "type": "time"
     },
     {
@@ -375,6 +389,13 @@
       "name": "ETH"
     },
     {
+      "name": "Eidgenössische Technische Hochschule",
+      "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne"
+    },
+    {
+      "name": "Ethiopia"
+    },
+    {
       "name": "Zurich"
     },
     {
@@ -601,7 +622,38 @@
       "type": "measure_unit"
     },
     {
+      "name": "Indonesian rupiah",
+      "from": "rupiah",
+      "verb": "kind of",
+      "to": "Indonesian"
+    },
+    {
+      "name": "Rp (Swiss Rappen)",
+      "description": "Rp as the symbol for the Swiss Rappen",
       "from": "Rp",
+      "verb": "is symbol for",
+      "to": "Rappen"
+    },
+    {
+      "name": "Rp (Indonesian rupiah)",
+      "description": "Rp as the symbol for the Indonesian rupiah",
+      "from": "Rp",
+      "verb": "is symbol for",
+      "to": "Indonesian rupiah"
+    },
+    {
+      "from": "Rp",
+      "verb": "can be symbol for",
+      "to": "Rp (Swiss Rappen)"
+    },
+    {
+      "from": "Rp",
+      "verb": "can be symbol for",
+      "to": "Rp (Indonesian rupiah)"
+    },
+    {
+      "name": "Rp per kWh",
+      "from": "Rappen",
       "verb": "per",
       "to": "kWh",
       "type": "measure_unit"
@@ -879,6 +931,13 @@
       "to": "levelised"
     },
     {
+      "name": "NPP lifetime",
+      "description": "the economic lifetime of a new nuclear power plant, the years over which its investment is recovered",
+      "from": "lifetime",
+      "verb": "of",
+      "to": "new NPP"
+    },
+    {
       "name": "market price",
       "description": "the wholesale price a plant earns per MWh",
       "from": "price",
@@ -1043,6 +1102,30 @@
       "to": "renewable alternative"
     },
     {
+      "name": "ETH (Ethiopia)",
+      "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
+      "from": "ETH",
+      "verb": "is symbol for",
+      "to": "Ethiopia"
+    },
+    {
+      "name": "ETH (university)",
+      "description": "ETH as the abbreviation of the Eidgenössische Technische Hochschule",
+      "from": "ETH",
+      "verb": "is symbol for",
+      "to": "Eidgenössische Technische Hochschule"
+    },
+    {
+      "from": "ETH",
+      "verb": "can be symbol for",
+      "to": "ETH (Ethiopia)"
+    },
+    {
+      "from": "ETH",
+      "verb": "can be symbol for",
+      "to": "ETH (university)"
+    },
+    {
       "name": "ETH Zurich",
       "description": "the Swiss Federal Institute of Technology in Zurich",
       "refs": [
@@ -1051,7 +1134,7 @@
           "type": "wikipedia"
         }
       ],
-      "from": "ETH",
+      "from": "Eidgenössische Technische Hochschule",
       "verb": "of",
       "to": "Zurich"
     },
@@ -1493,7 +1576,7 @@
       "name": "new NPP assumption lifetime",
       "from": "new NPP assumptions",
       "verb": "has a",
-      "to": "lifetime"
+      "to": "NPP lifetime"
     },
     {
       "name": "new NPP assumption lifetime order",
@@ -1869,7 +1952,7 @@
     {"name": "new NPP preset Academies", "from": "new NPP presets", "verb": "has a", "to": "Academies pessimistic scenario"},
     {"name": "new NPP preset Academies order", "from": "new NPP preset Academies", "verb": "is follower of", "to": "new NPP preset ETH high"},
     {"name": "new NPP preset Academies label", "description": "Academies pessimistic", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP preset Academies hint", "description": "Swiss Academies: 43 billion CHF for one EPR incl. financing, 17 years construction as in Olkiluoto", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP preset Academies hint", "description": "Swiss Academies: 43 billion CHF for one EPR incl. financing, 17 years construction as in Flamanville 3", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator hint"},
 
     {"name": "new NPP input overnight construction cost tag", "description": "measured range 5'000-12'000", "from": "new NPP input overnight construction cost", "verb": "has a", "to": "calculator tag"},
     {"name": "new NPP input WACC tag", "description": "measured 5-9 %", "from": "new NPP input WACC", "verb": "has a", "to": "calculator tag"},
@@ -1929,7 +2012,7 @@
     {"name": "field system cost", "from": "system cost", "verb": "can be", "to": "number with limits"},
     {"name": "field security value", "from": "security value", "verb": "can be", "to": "number with limits"},
     {"name": "field capacity factor", "from": "capacity factor", "verb": "can be", "to": "number with limits"},
-    {"name": "field lifetime", "from": "lifetime", "verb": "can be", "to": "number with limits"},
+    {"name": "field NPP lifetime", "from": "NPP lifetime", "verb": "can be", "to": "number with limits"},
     {"name": "field operating cost", "from": "operating cost", "verb": "can be", "to": "number with limits"},
     {"name": "field interest-during-construction factor", "from": "interest-during-construction factor", "verb": "can be", "to": "number with limits"},
     {"name": "field electricity demand", "from": "electricity demand", "verb": "can be", "to": "number with limits"},
@@ -2188,7 +2271,7 @@
     {"name": "field PV lifetime", "from": "PV lifetime", "verb": "can be", "to": "number with limits"},
     {"name": "new NPP assumption wind lifetime", "from": "new NPP assumptions", "verb": "has a", "to": "wind lifetime"},
     {"name": "new NPP assumption wind lifetime label", "description": "Lifetime of onshore wind", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP assumption wind lifetime hint", "description": "Wind turbines usually run 20 to 25 years; the PSI study gives no lifetime for wind", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP assumption wind lifetime hint", "description": "Wind turbines usually run 20 to 25 years; PSI: 20 years for the Swiss reference turbine {source:PSI electricity generation costs 2017}", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator hint"},
     {"name": "new NPP assumption wind lifetime slider", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator slider"},
     {"name": "new NPP assumption wind lifetime order", "from": "new NPP assumption wind lifetime", "verb": "is follower of", "to": "new NPP assumption PV lifetime"},
     {"name": "field wind lifetime", "from": "wind lifetime", "verb": "can be", "to": "number with limits"},
@@ -2236,11 +2319,11 @@
     },
     {
       "name": "annuity factor formula",
-      "expression": "\"annuity factor\" = \"WACC\" / (1 - (1 + \"WACC\") ^ (0 - \"lifetime\"))",
+      "expression": "\"annuity factor\" = \"WACC\" / (1 - (1 + \"WACC\") ^ (0 - \"NPP lifetime\"))",
       "latex": "a = \\frac{r}{1 - (1 + r)^{-n}}",
       "assigned": [
         "WACC",
-        "lifetime"
+        "NPP lifetime"
       ],
       "description": "the share of the investment to recover every year"
     },
@@ -2413,7 +2496,7 @@
     },
     {
       "name": "Fraunhofer ISE LCOE 2024 via Faktenfackel",
-      "description": "Fraunhofer ISE (July 2024), Stromgestehungskosten erneuerbare Energien, as cited by the fact check site Faktenfackel (July 2026): new nuclear 13.6 to 49.0, onshore wind 4.3 to 9.2, ground-mounted PV 4.1 to 5.0 EUR cent per kWh in Germany. Secondary citation; reliability medium.",
+      "description": "Fraunhofer ISE (July 2024), Stromgestehungskosten erneuerbare Energien, as cited by the fact check site Faktenfackel (July 2026): new nuclear 13.6 to 49.0, onshore wind 4.3 to 9.2, ground-mounted PV 4.1 to 6.9 EUR cent per kWh in Germany; Faktenfackel shows 4.1 to 5 for ground-mounted PV, but 5.0 is the upper end of the 3.1 to 5.0 that the study projects for 2045. Secondary citation; reliability medium.",
       "url": "https://faktenfackel.de/faktenchecks/politik/energie/akw-fast-gratis-manera"
     },
     {
@@ -2508,7 +2591,7 @@
     {
       "words": [
         "new NPP",
-        "lifetime",
+        "NPP lifetime",
         "year (duration unit)"
       ],
       "number": "60",
@@ -3219,7 +3302,7 @@
     {
       "words": [
         "Leibstadt",
-        "2026",
+        "2025",
         "levelised cost",
         "Rp per kWh"
       ],
@@ -3330,8 +3413,9 @@
         "maximum",
         "Rp per kWh"
       ],
-      "number": "5.0",
-      "source": "Fraunhofer ISE LCOE 2024 via Faktenfackel"
+      "number": "6.9",
+      "source": "Fraunhofer ISE LCOE 2024 via Faktenfackel",
+      "description": "ground-mounted, Germany, EUR cent treated as Rp"
     },
     {
       "words": [
@@ -3385,7 +3469,7 @@
       ],
       "number": "80",
       "source": "BAK economiesuisse study 2026",
-      "description": "the level of the BAK base case of the calc-validation chain, between the Swiss ranges of large rooftop PV (50 to 120) and small rooftop PV (60 to 130) and the German PV cost (41 to 50); the calculator calculates its renewable levelised cost from the cost of the technologies"
+      "description": "the level of the BAK base case of the calc-validation chain, between the Swiss ranges of large rooftop PV (50 to 120) and small rooftop PV (60 to 130) and the German PV cost (41 to 69); the calculator calculates its renewable levelised cost from the cost of the technologies"
     },
     {
       "words": [
@@ -3581,7 +3665,7 @@
     {"words": ["new NPP vote 2027", "security value", "assumed", "CHF per MWh"], "number": "0"},
     {"words": ["new NPP vote 2027", "security value", "assumed", "confidence", "percent"], "number": "0.3"},
     {"words": ["new NPP vote 2027", "capacity factor", "percent"], "number": "0.85", "source": "BAK economiesuisse study 2026"},
-    {"words": ["new NPP vote 2027", "lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
+    {"words": ["new NPP vote 2027", "NPP lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
     {"words": ["new NPP vote 2027", "operating cost", "CHF per MWh"], "number": "39.3", "source": "BAK economiesuisse study 2026"},
     {"words": ["new NPP vote 2027", "interest-during-construction factor", "assumed", "percent"], "number": "0.4"},
     {"words": ["new NPP vote 2027", "interest-during-construction factor", "assumed", "confidence", "percent"], "number": "0.6"},
@@ -3623,9 +3707,9 @@
     {"words": ["capacity factor", "field limit down"], "number": "0.6"},
     {"words": ["capacity factor", "field limit up"], "number": "0.95"},
     {"words": ["capacity factor", "field step"], "number": "0.01"},
-    {"words": ["lifetime", "field limit down"], "number": "30"},
-    {"words": ["lifetime", "field limit up"], "number": "80"},
-    {"words": ["lifetime", "field step"], "number": "5"},
+    {"words": ["NPP lifetime", "field limit down"], "number": "30"},
+    {"words": ["NPP lifetime", "field limit up"], "number": "80"},
+    {"words": ["NPP lifetime", "field step"], "number": "5"},
     {"words": ["operating cost", "field limit down"], "number": "20"},
     {"words": ["operating cost", "field limit up"], "number": "70"},
     {"words": ["operating cost", "field step"], "number": "0.1"},
@@ -3674,7 +3758,7 @@
     {"words": ["BAK base case", "construction time", "year (duration unit)"], "number": "10", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "capacity factor", "percent"], "number": "0.85", "source": "BAK economiesuisse study 2026"},
-    {"words": ["BAK base case", "lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
+    {"words": ["BAK base case", "NPP lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "operating cost", "CHF per MWh"], "number": "39.3", "source": "BAK economiesuisse study 2026"},
     {"words": ["ETH high scenario", "overnight construction cost", "CHF per kW"], "number": "12000", "source": "ETH PSI white paper 2026"},
     {"words": ["ETH high scenario", "WACC", "percent", "assumed"], "number": "0.05", "source": "ETH PSI white paper 2026", "description": "the de-risked WACC variant of the white paper (table 1, p. 11), which it combines with every cost variant; its key findings (p. 4) pair the high cost of 12000 CHF per kW with the private investor rate of 8 percent"},
@@ -4131,7 +4215,7 @@
     {"context": ["new NPP vote 2027", "overnight construction cost", "CHF per kW", "capacity", "GW", "WACC", "percent", "construction time", "year (duration unit)", "interest-during-construction factor", "assumed"], "formula": "interest during construction formula", "words": ["new NPP vote 2027", "interest during construction", "million", "CHF"], "number": "2877.2760"},
     {"context": ["new NPP vote 2027", "overnight construction cost", "CHF per kW", "capacity", "GW", "interest during construction", "million", "CHF"], "formula": "investment formula", "words": ["new NPP vote 2027", "investment", "million", "CHF"], "number": "17263.6560"},
     {"context": ["new NPP vote 2027", "investment", "million", "CHF"], "formula": "investment in billion formula", "words": ["new NPP vote 2027", "investment in billion", "billion", "CHF"], "number": "17.2637"},
-    {"context": ["new NPP vote 2027", "WACC", "percent", "lifetime", "year (duration unit)"], "formula": "annuity factor formula", "words": ["new NPP vote 2027", "annuity factor", "percent"], "number": "0.052828"},
+    {"context": ["new NPP vote 2027", "WACC", "percent", "NPP lifetime", "year (duration unit)"], "formula": "annuity factor formula", "words": ["new NPP vote 2027", "annuity factor", "percent"], "number": "0.052828"},
     {"context": ["new NPP vote 2027", "investment", "million", "CHF", "annuity factor", "percent", "annual production", "TWh"], "formula": "capital cost formula", "words": ["new NPP vote 2027", "capital cost", "CHF per MWh"], "number": "75.1426"},
     {"context": ["new NPP vote 2027", "capital cost", "operating cost", "CHF per MWh"], "formula": "levelised cost formula", "words": ["new NPP vote 2027", "levelised cost", "CHF per MWh"], "number": "114.4426"},
     {"context": ["new NPP vote 2027", "annual production", "TWh", "levelised cost", "market price", "CHF per MWh"], "formula": "subsidy need formula", "words": ["new NPP vote 2027", "subsidy need", "million", "CHF per year"], "number": "612.2210"},

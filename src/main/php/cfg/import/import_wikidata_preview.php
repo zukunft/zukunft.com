@@ -441,12 +441,13 @@ class import_wikidata_preview
 
     /**
      * @param array $imports the import json of each property of the entity (see import_wikidata::convert)
-     * @return array one import json with each word and triple only once and the values of all properties
+     * @return array one import json with each word, triple and source only once and the values of all properties
      */
     private function merged(array $imports): array
     {
         $words = [];
         $triples = [];
+        $sources = [];
         $values = [];
         foreach ($imports as $import) {
             foreach ($import[json_fields::WORDS] ?? [] as $word) {
@@ -455,15 +456,22 @@ class import_wikidata_preview
             foreach ($import[json_fields::TRIPLES] ?? [] as $triple) {
                 $triples[$this->triple_name($triple)] = $triple;
             }
+            foreach ($import[json_fields::SOURCES] ?? [] as $source) {
+                $sources[$source[json_fields::NAME]] = $source;
+            }
             $values = array_merge($values, $import[json_fields::VALUES] ?? []);
         }
-        return [
+        $result = [
             json_fields::VERSION => def::PRG_VERSION,
             json_fields::DATA_VERSION => def::DATA_VERSION_INIT,
             json_fields::WORDS => array_values($words),
             json_fields::TRIPLES => array_values($triples),
-            json_fields::VALUES => $values,
         ];
+        if ($sources != []) {
+            $result[json_fields::SOURCES] = array_values($sources);
+        }
+        $result[json_fields::VALUES] = $values;
+        return $result;
     }
 
     /**
@@ -547,10 +555,10 @@ class import_wikidata_preview
             $words[] = [json_fields::NAME => self::CONFLICT_WORD];
         }
         $import[json_fields::WORDS] = $words;
-        $import[json_fields::VALUES] = array_map(fn($val) => $this->with_source($val), $to_import);
-        // the import json declares the source of its values like every phrase it uses, by name, because the seed has it
-        if ($to_import != []) {
-            $import[json_fields::SOURCES] = [[json_fields::NAME => sources::WIKIDATA]];
+        // each value keeps the source wikidata of the converter, so without a value no source is declared
+        $import[json_fields::VALUES] = $to_import;
+        if ($to_import == []) {
+            unset($import[json_fields::SOURCES]);
         }
         return [
             json_fields::NAME => $name,
@@ -693,14 +701,5 @@ class import_wikidata_preview
             }
         }
         return $result;
-    }
-
-    /**
-     * @param array $val_json a value of the import json
-     * @return array the value with the source wikidata, so that the import writes where the number comes from
-     */
-    private function with_source(array $val_json): array
-    {
-        return $val_json + [json_fields::SOURCE_NAME => sources::WIKIDATA];
     }
 }

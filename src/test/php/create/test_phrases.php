@@ -1460,6 +1460,23 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the global problems with the potential loss that the add view asks for and the potential
+     *         gain that it offers for a new global problem (editor_views.json)
+     */
+    function list_global_problems_add_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_problem_loss()->phrase());
+        $lst->add($t_trp->global_problem_gain()->phrase());
+        $lst->add($t_trp->add_mandatory()->phrase());
+        $lst->add($t_trp->add_suggested()->phrase());
+        $lst->add($t_trp->global_problem_loss_mandatory()->phrase());
+        $lst->add($t_trp->global_problem_gain_suggested()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list_ui the start page definitions with every problem of solution_prio.json
      *         linked to "global problem", so that a longer list of the ranking shows more rows,
      *         and with the minor and the marginal columns, so that each column selection shows

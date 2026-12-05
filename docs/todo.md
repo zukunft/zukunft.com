@@ -7,27 +7,26 @@ A proper issue ticket should be created for these TODOs notes:
     TODO Release 0.0.3
     TODO target approche to finish frontend: small commits and final solution
 
-    TODO add new ch npp (AKW) example as test on smartvote for initiatives
-    TODO add on results a latex formula tooltip with the calculation
-    TODO add job dashboard to normal users 
-    TODO the admin dashboard the x most changed user settings
-    TODO add default ranking 
-    TODO add more related phrases, values and results to the results shown on the start page
-    TODO add a FAQ to the main page with 'Will this not be replaced by LLM AI'?
-    TODO add a short welcome text to the frontpage that explains the what it can be used for with a very few words;methon the difference to an internet search and KI
-    TODO allow to search for more than one word
-    TODO in a value list by default the words and the number should be one link with one tooltip; for advanced user the link should be seperated
-    TODO in a value list e.g. http://localhost/http/view.php?m=3&id=3343&u=11 if the phrases are part of a 'is follower of' list use the list for sorting; if it is time use a decending list and seperate future from past dates
-    TODO for longer 'is follower of' chain list, use a named sort list with a description
-    TODO use a stundend project to improve the usability
-    TODO create a selector view for e.g. the travel destination and medias
-    
+    TODO link the index.html page as standard homepage e.g. if the user clicks on the logo
+    TODO add a link to https://zenodo.org/records/21315000 on docs/idea_and_intro.md
+    TODO add job dashboard to normal users, so create a view that shows the active jobs of a user in order of start time and the last (use an existing config.yaml value for the numer of entries) finished / closed jobs
+    TODO create and use the translation e.g. for new_ch_npp
 
     ->  launch
 
 
     TODO Release 0.0.4
 
+    TODO allow to search for more than one word
+    TODO add on results a latex formula tooltip with the calculation
+    TODO add default ranking 
+    TODO add more related phrases, values and results to the results shown on the start page
+    TODO for longer 'is follower of' chain list, use a named sort list with a description
+    TODO in a value list by default the words and the number should be one link with one tooltip; for advanced user the link should be seperated
+    TODO in a value list e.g. http://localhost/http/view.php?m=3&id=3343&u=11 if the phrases are part of a 'is follower of' list use the list for sorting; if it is time use a decending list and seperate future from past dates
+    TODO use a stundent project to improve the usability
+    TODO create a selector view for e.g. the travel destination and medias
+    TODO the admin dashboard the x most changed user settings
     TODO try to improve the reaction time by moving the page creation and api request fulfillment to paralell processes so that at least cached pages can be returned even if other processes are running
     TODO if for e.g. http://localhost/http/view.php?m=1&dla=table_chart a version without user specific data exists in cache but not yet a user specific version, return the standard and start a parallel process to create the user page or user overlay
     TODO add CBAM calculator example

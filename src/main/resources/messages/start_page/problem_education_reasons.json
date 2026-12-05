@@ -176,6 +176,9 @@
       "name": "union"
     },
     {
+      "name": "political"
+    },
+    {
       "name": "Germany"
     },
     {
@@ -547,8 +550,15 @@
       ]
     },
     {
-      "name": "European Union",
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
       "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe"
     }

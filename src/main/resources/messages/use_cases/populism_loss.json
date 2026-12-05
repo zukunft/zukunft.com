@@ -468,14 +468,14 @@
     },
     {
       "name": "populism loss more",
-      "description": "How much does populism cost the world economy each year? Funke, Schularick and Trebesch compare the 51 populist presidents and prime ministers in 60 countries since 1900 with the normal years of the same countries: in the 15 years after a populist takes office the real GDP per capita grows by about 1 percentage point per year less {source:Populist Leaders and the Economy (Kiel Working Paper)}. Compounded over the years this growth gap becomes a gap of the GDP level of the country. In 2018 more than 25 % of the 60 countries were ruled by populists; the calculator assumes that the same share of the world GDP is governed by populists and applies the level gap to it. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of populism in trillion EUR per year, the number of the start page table. Change the growth gap, the years and the governed share with the sliders.",
+      "description": "How much does populism cost the world economy each year? Funke, Schularick and Trebesch compare the 51 populist presidents and prime ministers in 60 countries since 1900 with the normal years of the same countries: in the 15 years after a populist takes office the real GDP per capita grows by about 1 percentage point per year less {source:Populist Leaders and the Economy (American Economic Review 2023)}. Compounded over the years this growth gap becomes a gap of the GDP level of the country. In 2018 more than 25 % of the 60 countries were ruled by populists; the calculator assumes that the same share of the world GDP is governed by populists and applies the level gap to it. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of populism in trillion EUR per year, the number of the start page table. Change the growth gap, the years and the governed share with the sliders.",
       "from": "populism loss",
       "verb": "has a",
       "to": "calculator more"
     },
     {
       "name": "populism loss sources",
-      "description": "{source:Populist Leaders and the Economy (Kiel Working Paper)}{source:IMF World Economic Outlook 2024}",
+      "description": "{source:Populist Leaders and the Economy (American Economic Review 2023)}{source:IMF World Economic Outlook 2024}",
       "from": "populism loss",
       "verb": "has a",
       "to": "calculator sources"
@@ -508,7 +508,7 @@
     },
     {
       "name": "populism loss input growth gap hint",
-      "description": "Percentage points of real GDP per capita growth in the 15 years after a populist takes office compared to the normal years, simple OLS over 60 countries since 1945; 0.81 with country and year fixed effects, 0.73 with macroeconomic controls, 0.97 for the first 5 years {source:Populist Leaders and the Economy (Kiel Working Paper)}",
+      "description": "Percentage points of real GDP per capita growth in the 15 years after a populist takes office compared to the normal years, simple OLS over 60 countries since 1945; 0.81 with country and year fixed effects, 0.73 with macroeconomic controls, 0.97 for the first 5 years {source:Populist Leaders and the Economy (American Economic Review 2023)}",
       "from": "populism loss input growth gap",
       "verb": "has a",
       "to": "calculator hint"
@@ -541,7 +541,7 @@
     },
     {
       "name": "populism loss input aftermath hint",
-      "description": "Years over which the growth gap adds up to a gap of the GDP level; the study measures the 5 and the 15 years after a populist takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}",
+      "description": "Years over which the growth gap adds up to a gap of the GDP level; the study measures the 5 and the 15 years after a populist takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}",
       "from": "populism loss input aftermath",
       "verb": "has a",
       "to": "calculator hint"
@@ -573,7 +573,7 @@
     },
     {
       "name": "populism loss input governed share hint",
-      "description": "In 2018 more than 25 % of the 60 countries of the study were ruled by populists, 16 countries from the United States and India to Hungary {source:Populist Leaders and the Economy (Kiel Working Paper)}; the share of the world GDP is assumed to be the same",
+      "description": "In 2018 more than 25 % of the 60 countries of the study were ruled by populists, 16 countries from the United States and India to Hungary {source:Populist Leaders and the Economy (American Economic Review 2023)}; the share of the world GDP is assumed to be the same",
       "from": "populism loss input governed share",
       "verb": "has a",
       "to": "calculator hint"
@@ -884,7 +884,7 @@
     },
     {
       "name": "populism loss note growth gap",
-      "description": "Funke, Schularick and Trebesch identify 51 populist presidents and prime ministers in 60 countries from 1900 to 2020, which cover more than 95 % of the world GDP. In the 15 years after a populist comes to power the real GDP per capita grows by 1.04 percentage points per year less than in the normal years in a simple OLS regression, by 0.81 with country and year fixed effects and by 0.73 with macroeconomic controls; for the first 5 years the gap is 0.97, 1.01 and 0.81 percentage points. Compared to a synthetic doppelganger without a populist the GDP per capita is more than 10 % lower after 15 years {source:Populist Leaders and the Economy (Kiel Working Paper)}, less than the 14.5 % that the compounded 1.04 percentage points give. With the other inputs unchanged the 10 % would give a loss of about 2.8 trillion EUR per year and the 0.81 percentage points of the fixed effects model about 3.2 trillion EUR.",
+      "description": "Funke, Schularick and Trebesch identify 51 populist presidents and prime ministers in 60 countries from 1900 to 2020, which cover more than 95 % of the world GDP. In the 15 years after a populist comes to power the real GDP per capita grows by 1.04 percentage points per year less than in the normal years in a simple OLS regression, by 0.81 with country and year fixed effects and by 0.73 with macroeconomic controls; for the first 5 years the gap is 0.97, 1.01 and 0.81 percentage points. Compared to a synthetic doppelganger without a populist the GDP per capita is more than 10 % lower after 15 years {source:Populist Leaders and the Economy (American Economic Review 2023)}, less than the 14.5 % that the compounded 1.04 percentage points give. With the other inputs unchanged the 10 % would give a loss of about 2.8 trillion EUR per year and the 0.81 percentage points of the fixed effects model about 3.2 trillion EUR.",
       "from": "populism loss notes",
       "verb": "has a",
       "to": "populism loss growth gap"
@@ -948,9 +948,10 @@
   ],
   "sources": [
     {
-      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
-      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
       "type": "PDF"
     },
     {
@@ -1050,7 +1051,7 @@
         "populism loss 2026",
         "populism loss growth gap"
       ],
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "simple OLS of the annual real GDP per capita growth in the 15 years after a populist comes to power against the normal years, 60 countries since 1945 (Table 2); stated positive as the growth that is lost",
       "number": 0.0104
     },
@@ -1060,7 +1061,7 @@
         "populism loss 2026",
         "populism loss aftermath"
       ],
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "the 15-year aftermath of the study, assumed as the years over which the growth gap adds up to the gap of the GDP level",
       "number": 15
     },
@@ -1071,7 +1072,7 @@
         "populism loss 2026",
         "populism loss governed share"
       ],
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "assumed equal to the more than 25 percent of the 60 countries of Funke, Schularick and Trebesch that were ruled by populists in 2018, which is a share of the countries and not of the GDP; with the measured growth gap and the 15 years it gives the 3.63 percent of the start page",
       "number": 0.25
     },

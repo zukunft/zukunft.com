@@ -1,75 +1,84 @@
 {
-  "version": "0.0.1",
-  "name": "attention_scarcity_vs_freedom_of_expression",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "description": "Does freedom of expression logically require a limit on attention, because attention received by a few restricts the effective freedom of expression of everyone else? Dataset of the argument structure (premises, counter-positions) with measured attention-concentration and amplification figures from verified studies. Measured values are untagged (default); conjectures from the dialogue carry the tag 'assumed' with a confidence number 0 to 1. Original request (German): 'muesste Meinungsfreiheit nicht auch gleichzeitig bedeuten, dass es eine Begrenzung der Aufmerksamkeit braucht, denn wenn einzelne Menschen viel Aufmerksamkeit erhalten, schraenkt dies die Meinungsfreiheit der anderen ein' followed by 'ja, gerne ein json vor allem mit studien und zahlen'.",
   "words": [
     {
-      "name": "freedom of expression",
-      "description": "the right to express opinions without state interference; the classical negative liberty protected by Art. 16 of the Swiss Federal Constitution and Art. 10 ECHR."
+      "name": "freedom"
     },
     {
-      "name": "negative freedom",
-      "description": "freedom from interference: nobody may stop you from speaking."
+      "name": "expression"
     },
     {
-      "name": "effective freedom",
-      "description": "positive or effective freedom: the real capacity to be heard, not only to speak."
+      "name": "negative"
     },
     {
-      "name": "right to an audience",
-      "description": "a hypothetical entitlement to be listened to; not part of the classical freedom of expression."
+      "name": "effective"
     },
     {
-      "name": "freedom of information",
-      "description": "the listener-side freedom to receive information from any source of one's choice (Art. 16 para. 3 Swiss Federal Constitution)."
+      "name": "right"
+    },
+    {
+      "name": "audience"
+    },
+    {
+      "name": "information"
     },
     {
       "name": "attention",
       "description": "the finite cognitive resource of an audience; what receivers allocate to messages."
     },
     {
-      "name": "attention scarcity",
-      "description": "the condition that a wealth of information creates a poverty of attention (Simon 1971)."
+      "name": "scarcity"
     },
     {
-      "name": "attention concentration",
-      "description": "the degree to which a small share of speakers receives a large share of total attention."
+      "name": "concentration"
     },
     {
-      "name": "attention cap",
-      "description": "the proposal from the dialogue: an upper limit on the attention a single speaker may receive."
+      "name": "reader"
     },
     {
-      "name": "allocating authority",
-      "description": "an institution that would have to measure and distribute attention if a cap were enforced."
+      "name": "cap"
+    },
+    {
+      "name": "authority"
+    },
+    {
+      "name": "allocating"
     },
     {
       "name": "reach",
       "description": "the number of people a message is actually shown to; distinct from the right to speak (DiResta: free speech is not free reach)."
     },
     {
-      "name": "algorithmic amplification",
-      "description": "increase of a message's reach caused by ranked, personalized feeds relative to a chronological feed."
+      "name": "amplification"
     },
     {
-      "name": "amplification ratio",
-      "description": "reach on ranked timelines divided by reach on chronological timelines minus one, in percent (Huszar 2022); 0% means equal reach, 100% means double reach."
+      "name": "algorithmic"
     },
     {
-      "name": "chronological feed",
-      "description": "a feed showing posts from followed accounts in reverse time order without algorithmic personalization."
+      "name": "ratio"
     },
     {
-      "name": "ranked feed",
-      "description": "a feed ordered by an engagement-optimizing personalization algorithm."
+      "name": "feed"
     },
     {
-      "name": "social influence",
-      "description": "the effect of seeing other people's choices on one's own choices; increases inequality and unpredictability of success (Salganik 2006)."
+      "name": "chronological"
     },
     {
-      "name": "network effect",
-      "description": "the winner-take-all dynamic in which value and audience grow with existing audience size."
+      "name": "ranked"
+    },
+    {
+      "name": "influence"
+    },
+    {
+      "name": "social"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "network"
     },
     {
       "name": "middleware",
@@ -80,24 +89,32 @@
       "description": "competition law that limits abuse of market power without capping success itself."
     },
     {
-      "name": "media concentration law",
-      "description": "rules limiting ownership concentration in the media sector to preserve plurality."
+      "name": "law"
+    },
+    {
+      "name": "media"
     },
     {
       "name": "Fairness Doctrine",
       "description": "US broadcast rule (1949 to 1987) requiring balanced coverage on scarce spectrum; a historical precedent for regulating attention distribution rather than speech."
     },
     {
-      "name": "regulate reach mechanism",
-      "description": "the alternative proposed in the dialogue: regulate the mechanisms that distribute attention (ranking, paid reach, transparency, interoperability) instead of capping attention."
+      "name": "regulation"
     },
     {
-      "name": "libertarian position",
-      "description": "counter-position: reach is simply success with the audience and any regulation is paternalism."
+      "name": "mechanism"
     },
     {
-      "name": "deliberative democracy position",
-      "description": "counter-position (Habermas tradition): a functioning public sphere must not be left to the market; active structuring is legitimate."
+      "name": "position"
+    },
+    {
+      "name": "libertarian"
+    },
+    {
+      "name": "democracy"
+    },
+    {
+      "name": "deliberative"
     },
     {
       "name": "Twitter",
@@ -116,64 +133,79 @@
       "description": "image platform studied in Guess 2023."
     },
     {
-      "name": "elite user",
-      "description": "Twitter accounts of celebrities, media outlets, organizations and bloggers as identified via Twitter lists (Wu 2011)."
+      "name": "user"
     },
     {
-      "name": "ordinary user",
-      "description": "Twitter accounts that are not elite users (Wu 2011)."
+      "name": "elite"
     },
     {
-      "name": "top 10% tweeters",
-      "description": "the ten percent of US adult Twitter users with the most tweets (Pew 2019)."
+      "name": "ordinary"
     },
     {
-      "name": "median US adult Twitter user",
-      "description": "the median user in the Pew 2019 representative sample."
+      "name": "tweeters"
     },
     {
-      "name": "top 3% YouTube channels",
-      "description": "the three percent of channels with the most views in the Baertl 2018 random sample."
+      "name": "10%"
     },
     {
-      "name": "top 10% congress members by followers",
-      "description": "the ten percent of US congressional lawmakers with the most Facebook and Twitter followers (Pew 2020)."
+      "name": "top"
     },
     {
-      "name": "false news",
-      "description": "stories rated false by six fact-checking organizations (Vosoughi 2018)."
+      "name": "adult"
     },
     {
-      "name": "true news",
-      "description": "stories rated true by six fact-checking organizations (Vosoughi 2018)."
+      "name": "US"
     },
     {
-      "name": "mainstream political right",
-      "description": "the largest mainstream right-wing party in each country studied (Huszar 2022)."
+      "name": "median"
     },
     {
-      "name": "mainstream political left",
-      "description": "the largest mainstream left-wing party in each country studied (Huszar 2022)."
+      "name": "channels"
     },
     {
-      "name": "Twitter control group",
-      "description": "randomly chosen users who never received the personalized timeline after 2016 (Huszar 2022)."
+      "name": "3%"
     },
     {
-      "name": "Twitter treatment group",
-      "description": "sample of users who received the personalized ranked timeline (Huszar 2022)."
+      "name": "members"
     },
     {
-      "name": "MusicLab experiment",
-      "description": "artificial online music market with unknown songs in independent and social-influence conditions (Salganik 2006)."
+      "name": "congress"
     },
     {
-      "name": "chronological feed experiment",
-      "description": "field experiment assigning consenting Facebook and Instagram users to reverse-chronological feeds during the 2020 US election (Guess 2023)."
+      "name": "followers"
     },
     {
-      "name": "US Congress",
-      "description": "members of the United States Congress."
+      "name": "news"
+    },
+    {
+      "name": "false"
+    },
+    {
+      "name": "true"
+    },
+    {
+      "name": "political"
+    },
+    {
+      "name": "mainstream"
+    },
+    {
+      "name": "left"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "control"
+    },
+    {
+      "name": "treatment"
+    },
+    {
+      "name": "experiment"
+    },
+    {
+      "name": "MusicLab"
     },
     {
       "name": "count",
@@ -186,53 +218,55 @@
       "type": "percent"
     },
     {
-      "name": "share of consumed URLs",
-      "description": "fraction of all URLs read by ordinary users that originated from a group.",
-      "type": "measure_unit"
+      "name": "share"
     },
     {
-      "name": "share of tweets",
-      "description": "fraction of all tweets produced by a group.",
-      "type": "measure_unit"
+      "name": "URLs"
     },
     {
-      "name": "share of views",
-      "description": "fraction of all video views received by a group.",
-      "type": "measure_unit"
+      "name": "consumed"
     },
     {
-      "name": "share of engagement",
-      "description": "fraction of all audience engagement (likes, shares, comments) received by a group.",
-      "type": "measure_unit"
+      "name": "tweets"
     },
     {
-      "name": "share of population",
-      "description": "fraction of all users that a group represents.",
-      "type": "measure_unit"
+      "name": "views"
     },
     {
-      "name": "tweets per month",
-      "description": "average number of tweets per user per month.",
-      "type": "measure_unit"
+      "name": "engagement"
     },
     {
-      "name": "retweet probability difference",
-      "description": "relative difference in the probability of being retweeted, in percent.",
-      "type": "measure_unit"
+      "name": "population"
     },
     {
-      "name": "time factor to reach 1500 people",
-      "description": "ratio of the time true news needs to reach 1500 people versus false news.",
-      "type": "measure_unit"
+      "name": "month"
     },
     {
-      "name": "cascade reach",
-      "description": "number of people reached by a diffusion cascade.",
-      "type": "measure_unit"
+      "name": "difference"
     },
     {
-      "name": "top 1% cascades",
-      "description": "the largest one percent of rumor cascades."
+      "name": "probability"
+    },
+    {
+      "name": "retweet"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "time"
+    },
+    {
+      "name": "1500"
+    },
+    {
+      "name": "cascade"
+    },
+    {
+      "name": "cascades"
+    },
+    {
+      "name": "1%"
     },
     {
       "name": "minimum",
@@ -259,16 +293,22 @@
       "description": "number of countries studied."
     },
     {
-      "name": "countries with right amplified more",
-      "description": "number of countries where the mainstream right had significantly higher amplification than the mainstream left."
+      "name": "amplified"
     },
     {
-      "name": "daily active accounts",
-      "description": "number of daily active accounts."
+      "name": "accounts"
     },
     {
-      "name": "study duration",
-      "description": "length of the observation period."
+      "name": "active"
+    },
+    {
+      "name": "daily"
+    },
+    {
+      "name": "duration"
+    },
+    {
+      "name": "study"
     },
     {
       "name": "months",
@@ -307,31 +347,542 @@
       "type": "time"
     },
     {
+      "name": "sum"
+    },
+    {
+      "name": "zero"
+    },
+    {
+      "name": "listeners"
+    },
+    {
+      "name": "algorithms"
+    }
+  ],
+  "triples": [
+    {
+      "name": "freedom of expression",
+      "from": "freedom",
+      "verb": "of",
+      "to": "expression",
+      "description": "the right to express opinions without state interference; the classical negative liberty protected by Art. 16 of the Swiss Federal Constitution and Art. 10 ECHR."
+    },
+    {
+      "name": "negative freedom",
+      "from": "freedom",
+      "verb": "kind of",
+      "to": "negative",
+      "description": "freedom from interference: nobody may stop you from speaking."
+    },
+    {
+      "name": "effective freedom",
+      "from": "freedom",
+      "verb": "kind of",
+      "to": "effective",
+      "description": "positive or effective freedom: the real capacity to be heard, not only to speak."
+    },
+    {
+      "name": "right to an audience",
+      "from": "right",
+      "verb": "to",
+      "to": "audience",
+      "description": "a hypothetical entitlement to be listened to; not part of the classical freedom of expression."
+    },
+    {
+      "name": "freedom of information",
+      "from": "freedom",
+      "verb": "of",
+      "to": "information",
+      "description": "the listener-side freedom to receive information from any source of one's choice (Art. 16 para. 3 Swiss Federal Constitution)."
+    },
+    {
+      "name": "attention scarcity",
+      "from": "scarcity",
+      "verb": "of",
+      "to": "attention",
+      "description": "the condition that a wealth of information creates a poverty of attention (Simon 1971)."
+    },
+    {
+      "name": "reader attention",
+      "from": "attention",
+      "verb": "of",
+      "to": "reader"
+    },
+    {
+      "name": "attention concentration",
+      "from": "concentration",
+      "verb": "of",
+      "to": "reader attention",
+      "description": "the degree to which a small share of speakers receives a large share of total attention."
+    },
+    {
+      "name": "attention cap",
+      "from": "cap",
+      "verb": "of",
+      "to": "attention",
+      "description": "the proposal from the dialogue: an upper limit on the attention a single speaker may receive."
+    },
+    {
+      "name": "allocating authority",
+      "from": "authority",
+      "verb": "kind of",
+      "to": "allocating",
+      "description": "an institution that would have to measure and distribute attention if a cap were enforced."
+    },
+    {
+      "name": "algorithmic amplification",
+      "from": "amplification",
+      "verb": "kind of",
+      "to": "algorithmic",
+      "description": "increase of a message's reach caused by ranked, personalized feeds relative to a chronological feed."
+    },
+    {
+      "name": "amplification ratio",
+      "from": "ratio",
+      "verb": "of",
+      "to": "amplification",
+      "description": "reach on ranked timelines divided by reach on chronological timelines minus one, in percent (Huszar 2022); 0% means equal reach, 100% means double reach."
+    },
+    {
+      "name": "chronological feed",
+      "from": "feed",
+      "verb": "kind of",
+      "to": "chronological",
+      "description": "a feed showing posts from followed accounts in reverse time order without algorithmic personalization."
+    },
+    {
+      "name": "ranked feed",
+      "from": "feed",
+      "verb": "kind of",
+      "to": "ranked",
+      "description": "a feed ordered by an engagement-optimizing personalization algorithm."
+    },
+    {
+      "name": "social influence",
+      "from": "influence",
+      "verb": "kind of",
+      "to": "social",
+      "description": "the effect of seeing other people's choices on one's own choices; increases inequality and unpredictability of success (Salganik 2006)."
+    },
+    {
+      "name": "network effect",
+      "from": "effect",
+      "verb": "of",
+      "to": "network",
+      "description": "the winner-take-all dynamic in which value and audience grow with existing audience size."
+    },
+    {
+      "name": "media concentration",
+      "from": "concentration",
+      "verb": "of",
+      "to": "media"
+    },
+    {
+      "name": "media concentration law",
+      "from": "law",
+      "verb": "of",
+      "to": "media concentration",
+      "description": "rules limiting ownership concentration in the media sector to preserve plurality."
+    },
+    {
+      "name": "reach mechanism",
+      "from": "mechanism",
+      "verb": "of",
+      "to": "reach"
+    },
+    {
+      "name": "regulate reach mechanism",
+      "from": "regulation",
+      "verb": "of",
+      "to": "reach mechanism",
+      "description": "the alternative proposed in the dialogue: regulate the mechanisms that distribute attention (ranking, paid reach, transparency, interoperability) instead of capping attention."
+    },
+    {
+      "name": "libertarian position",
+      "from": "position",
+      "verb": "kind of",
+      "to": "libertarian",
+      "description": "counter-position: reach is simply success with the audience and any regulation is paternalism."
+    },
+    {
+      "name": "deliberative democracy",
+      "from": "democracy",
+      "verb": "kind of",
+      "to": "deliberative"
+    },
+    {
+      "name": "deliberative democracy position",
+      "from": "position",
+      "verb": "of",
+      "to": "deliberative democracy",
+      "description": "counter-position (Habermas tradition): a functioning public sphere must not be left to the market; active structuring is legitimate."
+    },
+    {
+      "name": "elite user",
+      "from": "user",
+      "verb": "kind of",
+      "to": "elite",
+      "description": "Twitter accounts of celebrities, media outlets, organizations and bloggers as identified via Twitter lists (Wu 2011)."
+    },
+    {
+      "name": "ordinary user",
+      "from": "user",
+      "verb": "kind of",
+      "to": "ordinary",
+      "description": "Twitter accounts that are not elite users (Wu 2011)."
+    },
+    {
+      "name": "top 10%",
+      "from": "10%",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "top 10% tweeters",
+      "from": "tweeters",
+      "verb": "of",
+      "to": "top 10%",
+      "description": "the ten percent of US adult Twitter users with the most tweets (Pew 2019)."
+    },
+    {
+      "name": "Twitter user",
+      "from": "user",
+      "verb": "of",
+      "to": "Twitter"
+    },
+    {
+      "name": "adult Twitter user",
+      "from": "Twitter user",
+      "verb": "kind of",
+      "to": "adult"
+    },
+    {
+      "name": "US adult Twitter user",
+      "from": "adult Twitter user",
+      "verb": "in",
+      "to": "US"
+    },
+    {
+      "name": "median US adult Twitter user",
+      "from": "US adult Twitter user",
+      "verb": "kind of",
+      "to": "median",
+      "description": "the median user in the Pew 2019 representative sample."
+    },
+    {
+      "name": "YouTube channels",
+      "from": "channels",
+      "verb": "of",
+      "to": "YouTube"
+    },
+    {
+      "name": "top 3%",
+      "from": "3%",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "top 3% YouTube channels",
+      "from": "YouTube channels",
+      "verb": "of",
+      "to": "top 3%",
+      "description": "the three percent of channels with the most views in the Baertl 2018 random sample."
+    },
+    {
+      "name": "congress members",
+      "from": "members",
+      "verb": "of",
+      "to": "congress"
+    },
+    {
+      "name": "top 10% congress members",
+      "from": "congress members",
+      "verb": "of",
+      "to": "top 10%"
+    },
+    {
+      "name": "top 10% congress members by followers",
+      "from": "top 10% congress members",
+      "verb": "is ranked by",
+      "to": "followers",
+      "description": "the ten percent of US congressional lawmakers with the most Facebook and Twitter followers (Pew 2020)."
+    },
+    {
+      "name": "false news",
+      "from": "news",
+      "verb": "kind of",
+      "to": "false",
+      "description": "stories rated false by six fact-checking organizations (Vosoughi 2018)."
+    },
+    {
+      "name": "true news",
+      "from": "news",
+      "verb": "kind of",
+      "to": "true",
+      "description": "stories rated true by six fact-checking organizations (Vosoughi 2018)."
+    },
+    {
+      "name": "political right",
+      "from": "right",
+      "verb": "kind of",
+      "to": "political"
+    },
+    {
+      "name": "mainstream political right",
+      "from": "political right",
+      "verb": "kind of",
+      "to": "mainstream",
+      "description": "the largest mainstream right-wing party in each country studied (Huszar 2022)."
+    },
+    {
+      "name": "political left",
+      "from": "left",
+      "verb": "kind of",
+      "to": "political"
+    },
+    {
+      "name": "mainstream political left",
+      "from": "political left",
+      "verb": "kind of",
+      "to": "mainstream",
+      "description": "the largest mainstream left-wing party in each country studied (Huszar 2022)."
+    },
+    {
+      "name": "control group",
+      "from": "group",
+      "verb": "kind of",
+      "to": "control"
+    },
+    {
+      "name": "Twitter control group",
+      "from": "control group",
+      "verb": "in",
+      "to": "Twitter",
+      "description": "randomly chosen users who never received the personalized timeline after 2016 (Huszar 2022)."
+    },
+    {
+      "name": "treatment group",
+      "from": "group",
+      "verb": "kind of",
+      "to": "treatment"
+    },
+    {
+      "name": "Twitter treatment group",
+      "from": "treatment group",
+      "verb": "in",
+      "to": "Twitter",
+      "description": "sample of users who received the personalized ranked timeline (Huszar 2022)."
+    },
+    {
+      "name": "MusicLab experiment",
+      "from": "experiment",
+      "verb": "of",
+      "to": "MusicLab",
+      "description": "artificial online music market with unknown songs in independent and social-influence conditions (Salganik 2006)."
+    },
+    {
+      "name": "chronological feed experiment",
+      "from": "experiment",
+      "verb": "of",
+      "to": "chronological feed",
+      "description": "field experiment assigning consenting Facebook and Instagram users to reverse-chronological feeds during the 2020 US election (Guess 2023)."
+    },
+    {
+      "name": "consumed URLs",
+      "from": "URLs",
+      "verb": "kind of",
+      "to": "consumed"
+    },
+    {
+      "name": "share of consumed URLs",
+      "from": "share",
+      "verb": "of",
+      "to": "consumed URLs",
+      "description": "fraction of all URLs read by ordinary users that originated from a group.",
+      "type": "measure_non_unit"
+    },
+    {
+      "name": "share of tweets",
+      "from": "share",
+      "verb": "of",
+      "to": "tweets",
+      "description": "fraction of all tweets produced by a group.",
+      "type": "measure_non_unit"
+    },
+    {
+      "name": "share of views",
+      "from": "share",
+      "verb": "of",
+      "to": "views",
+      "description": "fraction of all video views received by a group.",
+      "type": "measure_non_unit"
+    },
+    {
+      "name": "share of engagement",
+      "from": "share",
+      "verb": "of",
+      "to": "engagement",
+      "description": "fraction of all audience engagement (likes, shares, comments) received by a group.",
+      "type": "measure_non_unit"
+    },
+    {
+      "name": "share of population",
+      "from": "share",
+      "verb": "of",
+      "to": "population",
+      "description": "fraction of all users that a group represents.",
+      "type": "measure_non_unit"
+    },
+    {
+      "name": "tweets per month",
+      "from": "tweets",
+      "verb": "per",
+      "to": "month",
+      "description": "average number of tweets per user per month.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "retweet probability",
+      "from": "probability",
+      "verb": "of",
+      "to": "retweet"
+    },
+    {
+      "name": "retweet probability difference",
+      "from": "difference",
+      "verb": "of",
+      "to": "retweet probability",
+      "description": "relative difference in the probability of being retweeted, in percent.",
+      "type": "measure_non_unit"
+    },
+    {
+      "name": "time factor",
+      "from": "factor",
+      "verb": "of",
+      "to": "time"
+    },
+    {
+      "name": "1500 people",
+      "from": "people",
+      "verb": "of",
+      "to": "1500"
+    },
+    {
+      "name": "time factor to reach 1500 people",
+      "from": "time factor",
+      "verb": "to",
+      "to": "1500 people",
+      "description": "ratio of the time true news needs to reach 1500 people versus false news.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "cascade reach",
+      "from": "reach",
+      "verb": "of",
+      "to": "cascade",
+      "description": "number of people reached by a diffusion cascade.",
+      "type": "measure_unit"
+    },
+    {
+      "name": "top 1%",
+      "from": "1%",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "top 1% cascades",
+      "from": "cascades",
+      "verb": "of",
+      "to": "top 1%",
+      "description": "the largest one percent of rumor cascades."
+    },
+    {
+      "name": "amplified mainstream political right",
+      "from": "mainstream political right",
+      "verb": "kind of",
+      "to": "amplified"
+    },
+    {
+      "name": "countries with right amplified more",
+      "from": "countries",
+      "verb": "with",
+      "to": "amplified mainstream political right",
+      "description": "number of countries where the mainstream right had significantly higher amplification than the mainstream left."
+    },
+    {
+      "name": "active accounts",
+      "from": "accounts",
+      "verb": "kind of",
+      "to": "active"
+    },
+    {
+      "name": "daily active accounts",
+      "from": "active accounts",
+      "verb": "kind of",
+      "to": "daily",
+      "description": "number of daily active accounts."
+    },
+    {
+      "name": "study duration",
+      "from": "duration",
+      "verb": "of",
+      "to": "study",
+      "description": "length of the observation period."
+    },
+    {
+      "name": "zero-sum",
+      "from": "sum",
+      "verb": "kind of",
+      "to": "zero"
+    },
+    {
       "name": "attention is approximately zero-sum",
+      "from": "attention",
+      "verb": "can be",
+      "to": "zero-sum",
       "description": "claim: because attention is finite, attention gained by one speaker is lost to others."
     },
     {
       "name": "attention cap restricts listeners more than speakers",
+      "from": "attention cap",
+      "verb": "limits",
+      "to": "listeners",
       "description": "claim: an attention cap would mainly restrict the many who choose to listen, not the one who is listened to."
     },
     {
       "name": "attention cap requires allocating authority",
+      "from": "allocating authority",
+      "verb": "enables",
+      "to": "attention cap",
       "description": "claim: an enforceable cap needs an institution that measures and distributes attention."
     },
     {
+      "name": "both freedoms",
+      "from": "freedom of expression",
+      "verb": "and",
+      "to": "freedom of information"
+    },
+    {
       "name": "regulating reach mechanisms preserves both freedoms",
+      "from": "regulate reach mechanism",
+      "verb": "enables",
+      "to": "both freedoms",
       "description": "claim: regulating ranking, paid reach, transparency and interoperability addresses concentration while preserving speaker and listener freedom."
     },
     {
       "name": "algorithms are the primary cause of concentration",
+      "from": "algorithms",
+      "verb": "can cause",
+      "to": "attention concentration",
       "description": "claim: algorithmic ranking, not audience preference, is the main driver of attention concentration; contested because Wu 2011 predates ranked feeds and Salganik 2006 shows social influence alone creates inequality."
     },
     {
       "name": "middleware reduces concentration",
+      "from": "middleware",
+      "verb": "reduces",
+      "to": "attention concentration",
       "description": "claim: a competitive curation layer would measurably reduce attention concentration."
-    }
-  ],
-  "triples": [
+    },
     {
       "name": "freedom of expression is a negative freedom",
       "from": "freedom of expression",
@@ -457,6 +1008,13 @@
       "to": "YouTube"
     },
     {
+      "name": "US Congress",
+      "from": "congress",
+      "verb": "in",
+      "to": "US",
+      "description": "members of the United States Congress."
+    },
+    {
       "name": "top 10% congress members by followers in US Congress",
       "from": "top 10% congress members by followers",
       "verb": "in",
@@ -577,100 +1135,67 @@
       "name": "dialogue 2026-09-19",
       "description": "German-language dialogue between Timon and Claude on 2026-09-19 about attention limits and freedom of expression; source of all values tagged assumed.",
       "url": null,
-      "doi": null,
-      "doi_verified": false,
-      "year": 2026,
-      "reliability": "dialogue"
+      "doi": null
     },
     {
       "name": "Simon 1971",
-      "description": "Herbert A. Simon, Designing Organizations for an Information-Rich World, in: Martin Greenberger (ed.), Computers, Communications, and the Public Interest, Johns Hopkins Press, Baltimore 1971, pp. 37-72. Book chapter without DOI.",
+      "description": "Herbert A. Simon, Designing Organizations for an Information-Rich World, in: Martin Greenberger (ed.), Computers, Communications, and the Public Interest, Johns Hopkins Press, Baltimore 1971, pp. 37-72. Book chapter without DOI. Reliability: high.",
       "url": null,
-      "doi": null,
-      "doi_verified": false,
-      "year": 1971,
-      "reliability": "high"
+      "doi": null
     },
     {
       "name": "Wu 2011",
-      "description": "Shaomei Wu, Jake M. Hofman, Winter A. Mason, Duncan J. Watts, Who says what to whom on Twitter, Proceedings of the 20th International Conference on World Wide Web (WWW 2011), pp. 705-714.",
+      "description": "Shaomei Wu, Jake M. Hofman, Winter A. Mason, Duncan J. Watts, Who says what to whom on Twitter, Proceedings of the 20th International Conference on World Wide Web (WWW 2011), pp. 705-714. Reliability: high.",
       "url": "https://doi.org/10.1145/1963405.1963504",
-      "doi": "10.1145/1963405.1963504",
-      "doi_verified": true,
-      "year": 2011,
-      "reliability": "high"
+      "doi": "10.1145/1963405.1963504"
     },
     {
       "name": "Salganik 2006",
-      "description": "Matthew J. Salganik, Peter Sheridan Dodds, Duncan J. Watts, Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market, Science 311(5762):854-856.",
+      "description": "Matthew J. Salganik, Peter Sheridan Dodds, Duncan J. Watts, Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market, Science 311(5762):854-856. Reliability: high.",
       "url": "https://doi.org/10.1126/science.1121066",
-      "doi": "10.1126/science.1121066",
-      "doi_verified": true,
-      "year": 2006,
-      "reliability": "high"
+      "doi": "10.1126/science.1121066"
     },
     {
       "name": "Vosoughi 2018",
-      "description": "Soroush Vosoughi, Deb Roy, Sinan Aral, The spread of true and false news online, Science 359(6380):1146-1151.",
+      "description": "Soroush Vosoughi, Deb Roy, Sinan Aral, The spread of true and false news online, Science 359(6380):1146-1151. Reliability: high.",
       "url": "https://doi.org/10.1126/science.aap9559",
-      "doi": "10.1126/science.aap9559",
-      "doi_verified": true,
-      "year": 2018,
-      "reliability": "high"
+      "doi": "10.1126/science.aap9559"
     },
     {
       "name": "Baertl 2018",
-      "description": "Mathias Baertl (umlaut a in the original spelling), YouTube channels, uploads and views: A statistical analysis of the past 10 years, Convergence 24(1):16-32, 2018. Random sample of channels and videos; DOI not verified in this session.",
+      "description": "Mathias Baertl (umlaut a in the original spelling), YouTube channels, uploads and views: A statistical analysis of the past 10 years, Convergence 24(1):16-32, 2018. Random sample of channels and videos; DOI not verified in this session. Reliability: medium.",
       "url": "https://opus.hs-offenburg.de/frontdoor/index/index/year/2018/docId/2616",
-      "doi": null,
-      "doi_verified": false,
-      "year": 2018,
-      "reliability": "medium"
+      "doi": null
     },
     {
       "name": "Pew 2019",
-      "description": "Stefan Wojcik, Adam Hughes, Sizing Up Twitter Users, Pew Research Center, 24 April 2019. Representative survey of 2,791 US adult Twitter users linked to their accounts.",
+      "description": "Stefan Wojcik, Adam Hughes, Sizing Up Twitter Users, Pew Research Center, 24 April 2019. Representative survey of 2,791 US adult Twitter users linked to their accounts. Reliability: high.",
       "url": "https://www.pewresearch.org/internet/2019/04/24/sizing-up-twitter-users/",
-      "doi": null,
-      "doi_verified": false,
-      "year": 2019,
-      "reliability": "high"
+      "doi": null
     },
     {
       "name": "Pew 2020",
-      "description": "Pew Research Center, Congress Soars to New Heights on Social Media, 16 July 2020, and follow-up study on prolific tweeters (data Nov 2019 to Sep 2020): the most active 10% of US adult users produced 92% of tweets.",
+      "description": "Pew Research Center, Congress Soars to New Heights on Social Media, 16 July 2020, and follow-up study on prolific tweeters (data Nov 2019 to Sep 2020): the most active 10% of US adult users produced 92% of tweets. Reliability: high.",
       "url": "https://www.pewresearch.org/internet/2020/07/16/congress-soars-to-new-heights-on-social-media/",
-      "doi": null,
-      "doi_verified": false,
-      "year": 2020,
-      "reliability": "high"
+      "doi": null
     },
     {
       "name": "Huszar 2022",
-      "description": "Ferenc Huszár, Sofia Ira Ktena, Conor O'Brien, Luca Belli, Andrew Schlaikjer, Moritz Hardt, Algorithmic amplification of politics on Twitter, PNAS 119(1):e2025334119. Authors were Twitter employees or consultants.",
+      "description": "Ferenc Huszár, Sofia Ira Ktena, Conor O'Brien, Luca Belli, Andrew Schlaikjer, Moritz Hardt, Algorithmic amplification of politics on Twitter, PNAS 119(1):e2025334119. Authors were Twitter employees or consultants. Reliability: high.",
       "url": "https://doi.org/10.1073/pnas.2025334119",
-      "doi": "10.1073/pnas.2025334119",
-      "doi_verified": true,
-      "year": 2022,
-      "reliability": "high"
+      "doi": "10.1073/pnas.2025334119"
     },
     {
       "name": "Guess 2023",
-      "description": "Andrew M. Guess et al., How do social media feed algorithms affect attitudes and behavior in an election campaign?, Science 381(6656):398-404. Meta collaboration with independent academics.",
+      "description": "Andrew M. Guess et al., How do social media feed algorithms affect attitudes and behavior in an election campaign?, Science 381(6656):398-404. Meta collaboration with independent academics. Reliability: high.",
       "url": "https://doi.org/10.1126/science.abp9364",
-      "doi": "10.1126/science.abp9364",
-      "doi_verified": true,
-      "year": 2023,
-      "reliability": "high"
+      "doi": "10.1126/science.abp9364"
     },
     {
       "name": "Fukuyama 2021",
-      "description": "Francis Fukuyama, Making the Internet Safe for Democracy, Journal of Democracy 32(2):37-44, April 2021.",
+      "description": "Francis Fukuyama, Making the Internet Safe for Democracy, Journal of Democracy 32(2):37-44, April 2021. Reliability: high.",
       "url": "https://doi.org/10.1353/jod.2021.0017",
-      "doi": "10.1353/jod.2021.0017",
-      "doi_verified": true,
-      "year": 2021,
-      "reliability": "high"
+      "doi": "10.1353/jod.2021.0017"
     }
   ],
   "values": [

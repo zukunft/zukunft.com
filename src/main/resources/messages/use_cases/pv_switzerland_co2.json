@@ -28,6 +28,13 @@
       "name": "union"
     },
     {
+      "name": "rounded",
+      "description": "stated with fewer digits than the claim has, e.g. a figure per MJ rounded to three decimals; the reason phrase of a value that differs from a more precise value of the same claim only by the rounding"
+    },
+    {
+      "name": "political"
+    },
+    {
       "name": "electricity",
       "description": "energy from the flow of electric charge"
     },
@@ -125,8 +132,15 @@
       "to": "mayor"
     },
     {
-      "name": "European Union",
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
       "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe"
     },
@@ -273,11 +287,12 @@
         "life cycle",
         "CO2-eq",
         "gram per kWh",
-        "2018"
+        "2018",
+        "rounded"
       ],
       "number": "126",
       "source": "KBOB energy systems 2022",
-      "description": "the average Swiss consumption mix of 2018 incl. the imports per hour (table Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh); exact to about 2 g per kWh"
+      "description": "the average Swiss consumption mix of 2018 incl. the imports per hour (table Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh); exact to about 2 g per kWh, so it differs from the 128 that the BAFU report of Krebs & Frischknecht states for the same mix (use case PV lifetime balance) only by the rounding"
     },
     {
       "words": [
@@ -357,7 +372,8 @@
         "life cycle",
         "CO2-eq",
         "gram per kWh",
-        "2018"
+        "2018",
+        "rounded"
       ],
       "formula": "avoided emission by consumption mix",
       "words": [
@@ -424,7 +440,7 @@
   "view-validation": [
     {
       "url": "mask=PV in Switzerland emission comparison&words=PV in Switzerland",
-      "result": "# PV in Switzerland\n \n| | consumption mix | displacement mix |\n| --- | ---: | ---: |\n| avoided emission in CO2-eq gram per kWh | 79.2 | 939.2 |\n \nThe row is the avoided emission of one kWh of Swiss photovoltaic electricity. The\nconsumption mix column is the classic comparison with the average Swiss consumption\nmix of 2018 (126 - 46.8), the displacement mix column the comparison with the marginal\nEU-28 displacement mix of the FfE concept (986 - 46.8). The PV life cycle emission of\n46.8 gram CO2-eq per kWh is the same in both columns; the two reference mixes are the\nonly difference, so the concept alone changes the benefit by a factor of about twelve.\nWith nuclear power plants as must-run the displacement mix drops to 446, which is\nstill five times the consumption mix.\n"
+      "result": "# PV in Switzerland\n \n| | consumption mix | displacement mix |\n| --- | ---: | ---: |\n| avoided emission in CO2-eq gram per kWh | 79.2 | 939.2 |\n \nThe row is the avoided emission of one kWh of Swiss photovoltaic electricity. The\nconsumption mix column is the classic comparison with the average Swiss consumption\nmix of 2018 (126 - 46.8), the displacement mix column the comparison with the marginal\nEU-28 displacement mix of the FfE concept (986 - 46.8). The PV life cycle emission of\n46.8 gram CO2-eq per kWh is the same in both columns; the two reference mixes are the\nonly difference, so the concept alone changes the benefit by a factor of about twelve.\nWith nuclear power plants as must-run the displacement mix drops to 446, which is\nstill 3.5 times the consumption mix; its avoided emission of 399.2 is still five times\nthe classic one.\n"
     }
   ]
 }

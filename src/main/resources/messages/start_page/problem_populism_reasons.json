@@ -118,6 +118,9 @@
       "name": "union"
     },
     {
+      "name": "political"
+    },
+    {
       "name": "frozen",
       "description": "blocked so that it cannot be paid out until a condition is met"
     },
@@ -404,8 +407,15 @@
       "description": "a democratically elected leader who is not a populist"
     },
     {
-      "name": "European Union",
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
       "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe"
     },
@@ -613,9 +623,10 @@
   ],
   "sources": [
     {
-      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
-      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
       "type": "PDF"
     },
     {
@@ -673,10 +684,10 @@
     }
   ],
   "values": [
-    {"words": ["GDP per capita change due to populism", "15-year", "aftermath", "percent"], "number": "-0.1", "source": "Populist Leaders and the Economy (Kiel Working Paper)", "description": "average of the 51 populist presidents and prime ministers 1900-2020 in 60 countries compared to a synthetic counterfactual without populists"},
-    {"words": ["consumption change due to populism", "15-year", "aftermath", "percent"], "number": "-0.1", "source": "Populist Leaders and the Economy (Kiel Working Paper)", "description": "the GDP per capita and the consumption decline by more than 10 percent compared to a plausible non-populist counterfactual"},
-    {"words": ["debt to GDP ratio change due to populism", "15-year", "aftermath", "percent", "variance high (system)"], "number": "0.1", "source": "Populist Leaders and the Economy (Kiel Working Paper)", "description": "the public debt to GDP ratio is up to ten percentage points higher than in the synthetic doppelganger"},
-    {"words": ["financial globalization change due to populism", "15-year", "aftermath", "index point"], "number": "-5", "source": "Populist Leaders and the Economy (Kiel Working Paper)", "description": "the KOF Financial Globalisation Index declines by about 5 points compared to the synthetic control"},
+    {"words": ["GDP per capita change due to populism", "15-year", "aftermath", "percent"], "number": "-0.1", "source": "Populist Leaders and the Economy (American Economic Review 2023)", "description": "average of the 51 populist presidents and prime ministers 1900-2020 in 60 countries compared to a synthetic counterfactual without populists"},
+    {"words": ["consumption change due to populism", "15-year", "aftermath", "percent"], "number": "-0.1", "source": "Populist Leaders and the Economy (American Economic Review 2023)", "description": "the GDP per capita and the consumption decline by more than 10 percent compared to a plausible non-populist counterfactual"},
+    {"words": ["debt to GDP ratio change due to populism", "15-year", "aftermath", "percent", "variance high (system)"], "number": "0.1", "source": "Populist Leaders and the Economy (American Economic Review 2023)", "description": "the public debt to GDP ratio is up to ten percentage points higher than in the synthetic doppelganger"},
+    {"words": ["financial globalization change due to populism", "15-year", "aftermath", "index point"], "number": "-5", "source": "Populist Leaders and the Economy (American Economic Review 2023)", "description": "the KOF Financial Globalisation Index declines by about 5 points compared to the synthetic control"},
     {"words": ["economic nationalism due to populism", "tariff", "cost", "United States", "2018", "billion", "EUR"], "number": "47.2", "source": "Fajgelbaum et al. (2020)", "description": "the loss of the US buyers of imports; 51 billion USD at the ECB 2023 average of 1.0813 USD per EUR"},
     {"words": ["economic nationalism due to populism", "tariff", "cost", "United States", "2018", "percent", "GDP"], "number": "0.0027", "source": "Fajgelbaum et al. (2020)"},
     {"words": ["economic nationalism due to populism", "real income loss", "United States", "2018", "billion", "EUR"], "number": "6.66", "source": "Fajgelbaum et al. (2020)", "description": "7.2 billion USD at the ECB 2023 average of 1.0813 USD per EUR"},

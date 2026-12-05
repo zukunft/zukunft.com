@@ -284,18 +284,7 @@
       "description": "the substance that is dissolved in a solvent"
     },
     {
-      "name": "concentration",
-      "description": "the amount of a substance in a defined volume or mass",
-      "refs": [
-        {
-          "name": "Concentration",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q3686031",
-          "type": "wikidata"
-        }
-      ]
+      "name": "concentration"
     },
     {
       "name": "molarity",
@@ -480,14 +469,7 @@
       ]
     },
     {
-      "name": "reduction",
-      "description": "the gain of electrons by a species during a reaction",
-      "refs": [
-        {
-          "name": "Redox",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "reduction"
     },
     {
       "name": "electrode",
@@ -772,6 +754,9 @@
       "name": "number"
     },
     {
+      "name": "neutron"
+    },
+    {
       "name": "mass"
     },
     {
@@ -824,13 +809,7 @@
     },
     {
       "name": "reaction",
-      "description": "the act of responding to a stimulus",
-      "refs": [
-        {
-          "name": "Mental_chronometry",
-          "type": "wikipedia"
-        }
-      ]
+      "description": "a change that follows an action or a stimulus, e.g. the transformation of substances into other substances in a chemical reaction or the response of a person to a stimulus"
     },
     {
       "name": "product"
@@ -843,13 +822,7 @@
     },
     {
       "name": "activation",
-      "description": "increase in blood-oxygenation-level-dependent (BOLD) signal",
-      "refs": [
-        {
-          "name": "Blood-oxygen-level-dependent_imaging",
-          "type": "wikipedia"
-        }
-      ]
+      "description": "the process of making something active, e.g. the energy input that starts a chemical reaction or the rise of the activity of a brain region"
     },
     {
       "name": "energy"
@@ -862,6 +835,12 @@
     },
     {
       "name": "enthalpy"
+    },
+    {
+      "name": "temperature"
+    },
+    {
+      "name": "entropy"
     },
     {
       "name": "standard"
@@ -1051,6 +1030,19 @@
         {
           "name": "Q101395",
           "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "neutron number",
+      "description": "the number of neutrons in a nuclide",
+      "from": "number",
+      "verb": "of",
+      "to": "neutron",
+      "refs": [
+        {
+          "name": "Neutron_number",
+          "type": "wikipedia"
         }
       ]
     },
@@ -1582,9 +1574,26 @@
       "to": "hydrogen"
     },
     {
+      "name": "concentration (chemistry)",
+      "description": "the amount of a substance in a defined volume or mass of a mixture; the chemical reading of the ambiguous word 'concentration', displayed as 'concentration' with 'chemistry' shown only in the tooltip",
+      "from": "concentration",
+      "verb": "must be one of",
+      "to": "chemistry",
+      "refs": [
+        {
+          "name": "Concentration",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q3686031",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
       "name": "hydrogen ion concentration",
       "description": "the molar concentration of hydrogen ions in a solution",
-      "from": "concentration",
+      "from": "concentration (chemistry)",
       "verb": "of",
       "to": "hydrogen ion"
     },
@@ -1597,7 +1606,7 @@
     {
       "name": "hydroxide ion concentration",
       "description": "the molar concentration of hydroxide ions in a solution",
-      "from": "concentration",
+      "from": "concentration (chemistry)",
       "verb": "of",
       "to": "hydroxide ion"
     },
@@ -1617,6 +1626,13 @@
           "type": "wikidata"
         }
       ]
+    },
+    {
+      "name": "reduction (redox)",
+      "description": "the gain of electrons by a species during a reaction; the redox reading of the ambiguous word 'reduction', displayed as 'reduction' with 'redox' shown only in the tooltip",
+      "from": "reduction",
+      "verb": "must be one of",
+      "to": "redox"
     },
     {
       "name": "cell potential",
@@ -1970,7 +1986,7 @@
       "to": "analytical chemistry"
     },
     {
-      "from": "concentration",
+      "from": "concentration (chemistry)",
       "verb": "is part of",
       "to": "analytical chemistry"
     },
@@ -2070,7 +2086,7 @@
       "to": "electrochemistry"
     },
     {
-      "from": "reduction",
+      "from": "reduction (redox)",
       "verb": "is part of",
       "to": "electrochemistry"
     },
@@ -2410,7 +2426,7 @@
     {
       "name": "definition of mass number",
       "description": "the number of nucleons in an atomic nucleus, the protons given by the atomic number plus the neutrons, which distinguishes the isotopes of an element",
-      "expression": "\"mass number\" = \"atomic number\" + \"neutron\"",
+      "expression": "\"mass number\" = \"atomic number\" + \"neutron number\"",
       "latex": "A = Z + N",
       "assigned_word": "atomic number"
     }

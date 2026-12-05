@@ -29,6 +29,9 @@
     },
     {
       "name": "apple"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "formulas": [
@@ -56,14 +59,16 @@
       "words": [
         "apple",
         "price",
-        "CHF"
+        "CHF",
+        "assumed"
       ],
       "number": "2"
     },
     {
       "words": [
         "apple",
-        "quantity"
+        "quantity",
+        "assumed"
       ],
       "number": "5"
     },
@@ -71,7 +76,8 @@
       "words": [
         "apple",
         "tax",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "0.2"
     }
@@ -82,7 +88,8 @@
         "apple",
         "price",
         "quantity",
-        "CHF"
+        "CHF",
+        "assumed"
       ],
       "formula": "total formula with the measure",
       "words": [
@@ -98,7 +105,8 @@
         "total",
         "CHF",
         "tax",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "formula": "tax of the total formula",
       "words": [

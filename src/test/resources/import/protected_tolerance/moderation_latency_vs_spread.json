@@ -272,18 +272,10 @@
       ]
     },
     {
-      "name": "fact-check",
-      "description": "the verification of a claim against evidence",
-      "refs": [
-        {
-          "name": "Fact-checking",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q1140116",
-          "type": "wikidata"
-        }
-      ]
+      "name": "check"
+    },
+    {
+      "name": "fact"
     },
     {
       "name": "first",
@@ -318,14 +310,10 @@
       ]
     },
     {
-      "name": "agent-based",
-      "description": "a model in which individual agents act and interact",
-      "refs": [
-        {
-          "name": "Agent-based_model",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "based"
+    },
+    {
+      "name": "agent"
     },
     {
       "name": "intervention",
@@ -558,32 +546,19 @@
       ]
     },
     {
-      "name": "Capitol riot",
-      "description": "the attack on the United States Capitol on 6 January 2021 by supporters of Donald Trump",
-      "refs": [
-        {
-          "name": "January_6_United_States_Capitol_attack",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q104782669",
-          "type": "wikidata"
-        }
-      ]
+      "name": "riot"
     },
     {
-      "name": "Russian invasion of Ukraine",
-      "description": "the full-scale invasion of Ukraine by Russia that began on 24 February 2022",
-      "refs": [
-        {
-          "name": "Russian_invasion_of_Ukraine",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q110999040",
-          "type": "wikidata"
-        }
-      ]
+      "name": "Capitol"
+    },
+    {
+      "name": "invasion"
+    },
+    {
+      "name": "Russian"
+    },
+    {
+      "name": "Ukraine"
     },
     {
       "name": "DSA",
@@ -641,36 +616,28 @@
       "name": "2026"
     },
     {
-      "name": "30min",
-      "description": "delay scenario: intervention 30 minutes after the start of the event"
+      "name": "30"
     },
     {
-      "name": "120min",
-      "description": "delay scenario: intervention 120 minutes after the start of the event"
+      "name": "120"
     },
     {
-      "name": "2h",
-      "description": "delay scenario: expected delay of 2 hours"
+      "name": "2"
     },
     {
-      "name": "4h",
-      "description": "delay scenario: intervention 4 hours after the start of the event"
+      "name": "4"
     },
     {
-      "name": "9h",
-      "description": "delay scenario: expected delay of 9 hours"
+      "name": "9"
     },
     {
-      "name": "36h",
-      "description": "time window of 36 hours after creation"
+      "name": "36"
     },
     {
-      "name": "1d",
-      "description": "delay scenario: expected delay of 1 day"
+      "name": "1"
     },
     {
-      "name": "46d",
-      "description": "delay scenario: expected delay of 46 days"
+      "name": "46"
     },
     {
       "name": "5%",
@@ -735,14 +702,10 @@
       ]
     },
     {
-      "name": "counter-speech",
-      "description": "the response to false or hateful speech with more speech instead of suppression",
-      "refs": [
-        {
-          "name": "Counterspeech",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "speech"
+    },
+    {
+      "name": "counter"
     },
     {
       "name": "suppression",
@@ -979,6 +942,145 @@
       "verb": "of",
       "to": "post",
       "description": "the removal of a post by its own author"
+    },
+    {
+      "name": "fact-check",
+      "from": "check",
+      "verb": "of",
+      "to": "fact",
+      "description": "the verification of a claim against evidence",
+      "refs": [
+        {
+          "name": "Fact-checking",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1140116",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "agent-based",
+      "from": "based",
+      "verb": "kind of",
+      "to": "agent",
+      "description": "a model in which individual agents act and interact",
+      "refs": [
+        {
+          "name": "Agent-based_model",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Capitol riot",
+      "from": "riot",
+      "verb": "of",
+      "to": "Capitol",
+      "description": "the attack on the United States Capitol on 6 January 2021 by supporters of Donald Trump",
+      "refs": [
+        {
+          "name": "January_6_United_States_Capitol_attack",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q104782669",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Russian invasion",
+      "from": "invasion",
+      "verb": "kind of",
+      "to": "Russian"
+    },
+    {
+      "name": "Russian invasion of Ukraine",
+      "from": "Russian invasion",
+      "verb": "of",
+      "to": "Ukraine",
+      "description": "the full-scale invasion of Ukraine by Russia that began on 24 February 2022",
+      "refs": [
+        {
+          "name": "Russian_invasion_of_Ukraine",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q110999040",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "30min",
+      "from": "minute",
+      "verb": "of",
+      "to": "30",
+      "description": "delay scenario: intervention 30 minutes after the start of the event"
+    },
+    {
+      "name": "120min",
+      "from": "minute",
+      "verb": "of",
+      "to": "120",
+      "description": "delay scenario: intervention 120 minutes after the start of the event"
+    },
+    {
+      "name": "2h",
+      "from": "hour",
+      "verb": "of",
+      "to": "2",
+      "description": "delay scenario: expected delay of 2 hours"
+    },
+    {
+      "name": "4h",
+      "from": "hour",
+      "verb": "of",
+      "to": "4",
+      "description": "delay scenario: intervention 4 hours after the start of the event"
+    },
+    {
+      "name": "9h",
+      "from": "hour",
+      "verb": "of",
+      "to": "9",
+      "description": "delay scenario: expected delay of 9 hours"
+    },
+    {
+      "name": "36h",
+      "from": "hour",
+      "verb": "of",
+      "to": "36",
+      "description": "time window of 36 hours after creation"
+    },
+    {
+      "name": "1d",
+      "from": "day",
+      "verb": "of",
+      "to": "1",
+      "description": "delay scenario: expected delay of 1 day"
+    },
+    {
+      "name": "46d",
+      "from": "day",
+      "verb": "of",
+      "to": "46",
+      "description": "delay scenario: expected delay of 46 days"
+    },
+    {
+      "name": "counter-speech",
+      "from": "speech",
+      "verb": "kind of",
+      "to": "counter",
+      "description": "the response to false or hateful speech with more speech instead of suppression",
+      "refs": [
+        {
+          "name": "Counterspeech",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "name": "fact-check comment",
@@ -1328,27 +1430,23 @@
     },
     {
       "name": "Truong 2025",
-      "description": "Truong B.T., Kim S., Nogara G., Verdolotti E., Samieyan Sahneh E., Saurwein F., Just N., Luceri L., Giordano S., Menczer F. (2025). Audit of takedown delays across social media reveals failure to reduce exposure to illegal content. arXiv:2502.08841. Audit of statements of reasons in the DSA transparency database for 2024 on five platforms plus the agent-based model SimSoM calibrated to the measured delays. Preprint.",
-      "url": "https://arxiv.org/abs/2502.08841",
-      "reliability": "medium"
+      "description": "Truong B.T., Kim S., Nogara G., Verdolotti E., Samieyan Sahneh E., Saurwein F., Just N., Luceri L., Giordano S., Menczer F. (2025). Audit of takedown delays across social media reveals failure to reduce exposure to illegal content. arXiv:2502.08841. Audit of statements of reasons in the DSA transparency database for 2024 on five platforms plus the agent-based model SimSoM calibrated to the measured delays. Preprint. Reliability: medium.",
+      "url": "https://arxiv.org/abs/2502.08841"
     },
     {
       "name": "Goldstein 2023",
-      "description": "Goldstein I., Edelson L., Nguyen M.-K., Goga O., McCoy D., Lauinger T. (2023). Understanding the (in)effectiveness of content moderation: a case study of Facebook in the context of the U.S. Capitol riot. arXiv:2301.02737. Removed posts of US news publishers on Facebook around 6 January 2021 and the engagement they had gathered before removal. Preprint.",
-      "url": "https://arxiv.org/abs/2301.02737",
-      "reliability": "medium"
+      "description": "Goldstein I., Edelson L., Nguyen M.-K., Goga O., McCoy D., Lauinger T. (2023). Understanding the (in)effectiveness of content moderation: a case study of Facebook in the context of the U.S. Capitol riot. arXiv:2301.02737. Removed posts of US news publishers on Facebook around 6 January 2021 and the engagement they had gathered before removal. Preprint. Reliability: medium.",
+      "url": "https://arxiv.org/abs/2301.02737"
     },
     {
       "name": "Shahi 2025",
-      "description": "Shahi G.K., Mejova Y. (2025). Too little, too late: moderation of misinformation around the Russo-Ukrainian conflict. arXiv:2502.18500. 500 tweets identified as misinformation by 41 fact-checking organisations, a streaming sample of 543475 of their retweets, and the platform status of the tweets re-queried in May 2024. Preprint.",
-      "url": "https://arxiv.org/abs/2502.18500",
-      "reliability": "medium"
+      "description": "Shahi G.K., Mejova Y. (2025). Too little, too late: moderation of misinformation around the Russo-Ukrainian conflict. arXiv:2502.18500. 500 tweets identified as misinformation by 41 fact-checking organisations, a streaming sample of 543475 of their retweets, and the platform status of the tweets re-queried in May 2024. Preprint. Reliability: medium.",
+      "url": "https://arxiv.org/abs/2502.18500"
     },
     {
       "name": "arXiv 2509.11052",
-      "description": "Fact-checking comments precede community notes to misleading posts on X (2025). arXiv:2509.11052. Language-model pipeline over 2.2 million comments under 1841 community fact-checked misleading posts, comparing the timing of organic fact-checking comments with the creation and display of community notes. Preprint; author list not verified.",
-      "url": "https://arxiv.org/abs/2509.11052",
-      "reliability": "medium"
+      "description": "Fact-checking comments precede community notes to misleading posts on X (2025). arXiv:2509.11052. Language-model pipeline over 2.2 million comments under 1841 community fact-checked misleading posts, comparing the timing of organic fact-checking comments with the creation and display of community notes. Preprint; author list not verified. Reliability: medium.",
+      "url": "https://arxiv.org/abs/2509.11052"
     },
     {
       "name": "Popper 1945",
@@ -1356,8 +1454,7 @@
     },
     {
       "name": "forum dialogue 2026-09",
-      "description": "Dialogue in a newspaper comment forum, September 2026, between the author of this file and another commenter, prompted by the Arte series 'Stimmt das?', episode 'Durfte man früher mehr sagen?' (from minute 20: censorship by disinformation). The commenter holds that freedom of expression outweighs any censorship and that only organised foreign disinformation may justify limits; the author holds that hiding must become as fast and easy as publishing. The assumed values of this file come from that dialogue.",
-      "reliability": "low"
+      "description": "Dialogue in a newspaper comment forum, September 2026, between the author of this file and another commenter, prompted by the Arte series 'Stimmt das?', episode 'Durfte man früher mehr sagen?' (from minute 20: censorship by disinformation). The commenter holds that freedom of expression outweighs any censorship and that only organised foreign disinformation may justify limits; the author holds that hiding must become as fast and easy as publishing. The assumed values of this file come from that dialogue. Reliability: low."
     }
   ],
   "values": [

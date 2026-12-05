@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'refs.php';
+include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'ref_types.php';
@@ -53,6 +54,7 @@ include_once paths::SHARED . 'json_fields.php';
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
@@ -850,7 +852,7 @@ class import_wikidata
     }
 
     /**
-     * build the zukunft.com import json array from the collected words, triples and values
+     * build the zukunft.com import json array from the collected words, triples and values with their source wikidata
      * the import never creates a triple of its own, so the only triples are those of the pod e.g. a currency pair
      * @param array $phrases the new words with their type and wikidata id and the phrases of the pod (see phrase_parts)
      * @param array $values the already created value entries
@@ -873,13 +875,18 @@ class import_wikidata
             }
             $words[] = $word;
         }
-        return [
+        $result = [
             json_fields::VERSION => def::PRG_VERSION,
             json_fields::DATA_VERSION => def::DATA_VERSION_INIT,
             json_fields::WORDS => $words,
             json_fields::TRIPLES => $triples,
-            json_fields::VALUES => $values
         ];
+        // the source of the values by name like every phrase, because the import resolves it within the file only
+        if ($values != []) {
+            $result[json_fields::SOURCES] = [[json_fields::NAME => sources::WIKIDATA]];
+        }
+        $result[json_fields::VALUES] = $values;
+        return $result;
     }
 
     /**
@@ -1031,8 +1038,14 @@ class import_wikidata
                 }
                 $phrases = $this->phrase_parts($criteria, $phrases);
                 $val_words = array_merge($val_words, array_column($criteria, self::PHR_NAME));
+                // the seed source wikidata, because the import cannot yet name the reference of the statement
+                $val_json = [
+                    json_fields::WORDS => $val_words,
+                    json_fields::NUMBER => $number,
+                    json_fields::SOURCE_NAME => sources::WIKIDATA,
+                ];
                 $result = $phrases + [
-                    self::PART_VALUE => [json_fields::WORDS => $val_words, json_fields::NUMBER => $number],
+                    self::PART_VALUE => $val_json,
                     self::PART_VARS => $vars,
                 ];
             }

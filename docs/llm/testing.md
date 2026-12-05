@@ -195,6 +195,24 @@ seconds per first word and per first two words of the section headers and the 25
 markdown to the standard output (`src/test/php/utils/test_timing.php`); it reads only the log, so it
 also works on the log of a `test_part.php` run, and the report is not committed.
 
+To find the slowest tests, `php bin/test_timeouts.php test_run.log` reads the same saved log and writes
+`docs/test_timeouts.md` (`test_files::DOCS_TEST_TIMEOUTS`): every timeout with its section, its seconds, its limit
+and the time categories with their steps, the most seconds over the limit first, then the seconds per time
+category over all timeouts and the number of timeouts per section. The report states the timeouts of the last
+saved run and is generated, so it is never edited by hand. It reads a timeout line in the form that
+`test_base::time_msg` writes, `timeout: <test name>, took 4.5 of max 2 sec, section db_read: 3.1 sec [steps], ...`,
+where the seconds and the limit end the test name, so that a test name that contains " section " is read back
+in full.
+
+To find a wikidata ref that points to an unrelated item, `php bin/wikidata_ref_check.php` reads every import json
+of `src/main/resources/messages/` and asks wikidata (`wbgetentities`, 50 titles or ids per request) for the item of
+the english wikipedia page of each phrase with a wikidata ref: its wikipedia ref, a redirect resolved to its target
+page, or the phrase name if it has no wikipedia ref. It writes every wikidata ref that is not this item, with the
+label and the page of both items, as a markdown list to the standard output
+(`src/test/php/utils/wikidata_ref_check.php`); the report is not committed. It needs no database, only the
+internet; the parsing of an answer and the comparison are unit tested offline with fixed answers
+(`coding_rule_tests::wikidata_ref_check_tests`).
+
 - With every change the LLM activates or adds the tests that are likely to break by the change
   in `a_selected_test::run`, so that the developer can run them right away; the report of the
   change always suggests `test/test_part.php` as the next run, never `test/test.php`, and if

@@ -51,6 +51,11 @@
         }
     ],
     "triples": [],
+    "sources": [
+        {
+            "name": "wikidata"
+        }
+    ],
     "values": [
         {
             "words": [
@@ -59,7 +64,8 @@
                 "2021",
                 "resident population"
             ],
-            "number": "423193"
+            "number": "423193",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -67,7 +73,8 @@
                 "Zurich",
                 "2020"
             ],
-            "number": "420000"
+            "number": "420000",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -75,7 +82,8 @@
                 "Zurich",
                 "10000"
             ],
-            "number": "500000"
+            "number": "500000",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -83,7 +91,8 @@
                 "Zurich",
                 "-500"
             ],
-            "number": "1000"
+            "number": "1000",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -91,7 +100,8 @@
                 "Zurich",
                 "1950"
             ],
-            "number": "390000"
+            "number": "390000",
+            "source": "wikidata"
         }
     ]
 }

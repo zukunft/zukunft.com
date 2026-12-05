@@ -3237,6 +3237,84 @@ class test_triples extends test_objects
     }
 
     /**
+     * @return triple "potential loss of a global problem" - the measure that each global problem has (editor_views.json)
+     */
+    function global_problem_loss(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_LOSS_ID, triple_names::GLOBAL_PROBLEM_LOSS);
+        $trp->set_from($this->global_problem()->phrase());
+        $trp->set_verb($t_vrb->verb_has());
+        $trp->set_to($this->potential_loss()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "potential gain of a global problem" - the measure that each global problem can have (editor_views.json)
+     */
+    function global_problem_gain(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_GAIN_ID, triple_names::GLOBAL_PROBLEM_GAIN);
+        $trp->set_from($this->global_problem()->phrase());
+        $trp->set_verb($t_vrb->verb_has());
+        $trp->set_to($this->potential_gain()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "mandatory add (system)" - the keyword of a phrase that the add view asks for
+     */
+    function add_mandatory(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SYSTEM_ADD_MANDATORY_ID, triple_names::SYSTEM_ADD_MANDATORY);
+        $trp->set_code_id_db(triples::SYSTEM_ADD_MANDATORY_CODE_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple "suggested add (system)" - the keyword of a phrase that the add view offers
+     */
+    function add_suggested(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SYSTEM_ADD_SUGGESTED_ID, triple_names::SYSTEM_ADD_SUGGESTED);
+        $trp->set_code_id_db(triples::SYSTEM_ADD_SUGGESTED_CODE_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple "mandatory potential loss of a global problem" - the add view asks for the potential loss
+     */
+    function global_problem_loss_mandatory(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_LOSS_MANDATORY_ID, triple_names::GLOBAL_PROBLEM_LOSS_MANDATORY);
+        $trp->set_from($this->global_problem_loss()->phrase());
+        $trp->set_verb($t_vrb->verb_can_be());
+        $trp->set_to($this->add_mandatory()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "suggested potential gain of a global problem" - the add view offers the potential gain
+     */
+    function global_problem_gain_suggested(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_GAIN_SUGGESTED_ID, triple_names::GLOBAL_PROBLEM_GAIN_SUGGESTED);
+        $trp->set_from($this->global_problem_gain()->phrase());
+        $trp->set_verb($t_vrb->verb_can_be());
+        $trp->set_to($this->add_suggested()->phrase());
+        return $trp;
+    }
+
+    /**
      * @return triple "gram per kWh", a unit triple typed "measure unit" like its two words, so that
      *                a table header shows it behind the "in" (see pv_switzerland_co2.json)
      */

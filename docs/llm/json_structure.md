@@ -754,6 +754,35 @@ fixed (coded) functionality for the verb — or at least to link it to an existi
 verb's code functionality — so the new predicate behaves consistently across the
 app rather than being a name-only relation.
 
+### Verbs without code
+
+A seeded verb that no code reads stays seeded: it either names a relation that
+the data shows but does not calculate, or it waits for its code. The coding rule
+test `verb_code_read_tests` lists every seeded verb that no php code reads and
+compares the list with `coding_rule_tests::VERBS_WITHOUT_CODE`, so a new verb
+without code and a listed verb that gets its code both show up; a verb counts as
+read if the code names its const or a list of `verbs.php` that the code reads,
+not if only the dummy verb list of the unit tests names it.
+
+These verbs wait for their code, which is why they are seeded although neither
+code nor the main data uses them yet:
+
+| name | code_id | waits for |
+|---|---|---|
+| `is selector for` | `selector` | grouping a selection list to shorten it |
+| `term type needed` | `term_needed` | the formula check that the linked term type is given |
+| `is time jump for` | `time_jump` | the default time period of a formula (`formula_name` "time jump") |
+| `is term jump for` | `term_jump` | the default term jump of a formula |
+| `can be made of` | `can_be_made_of` | the material or composition of a product |
+| `can be packed in` | `can_be_packed_in` | the packaging options of a product |
+| `is used by` | `used_by` | the passive reading of `uses` |
+| `enables` | `enables` | the property renderer (`verbs::PROPERTY_VERBS`) |
+| `is analogous to` | `analogous` | the argument renderer (`verbs::ARGUMENT_VERBS`) |
+| `adds to` | `adds_to` | adding one amount to another to form the total |
+| `aims to trigger` | `aims_to_trigger` | the intended effect of an action |
+| `lowers barrier for` | `lowers_barrier` | making another phrase easier to reach |
+| `is single attempt in` | `single_attempt` | the ensemble rate computed from its attempts |
+
 ### `from`/`verb`/`to` is unique within an import
 
 Two triples must never share the same `from` + `verb` + `to` with different
@@ -919,6 +948,24 @@ the end of the block of related triples.
 
 `test/json_validation.php` reports a forward reference as *"triple uses a phrase
 that is defined later"*.
+
+### Converted data uses the existing phrases
+
+A converter that writes an import json from external data (`import_convert_xbrl`,
+`convert_wikipedia_table`; `convert_csv` only for a triple of exactly the name of a
+row or of the context, e.g. `CHF cash` = `cash` of `CHF`) uses the phrases of the main data
+(`known_phrases::main_data`, all json of `src/main/resources/messages` except the
+XBRL output itself) instead of creating its own:
+
+- a name that the main data defines as a triple is declared as that triple, with
+  the phrases that it links, e.g. `South Africa` = `south` of `Africa` and
+  `low voltage` of a concept name = `low-voltage` = `voltage` kind of `low`;
+- a word that the main data writes with other capitals takes that spelling, e.g.
+  `africa` becomes `Africa`; an all-caps abbreviation never stands for a lower
+  case token, so `fin` stays `fin` and is not `FIN`;
+- a triple whose link the main data names keeps that name, e.g. `ETH` is symbol
+  for `Ethiopia` is `ETH (Ethiopia)`;
+- a name that the main data has exactly as it is stays as it is, e.g. `other`.
 
 ### A system keyword with properties and types: define it by triples, not by code
 
@@ -1197,6 +1244,13 @@ named `l (unit symbol)`, `km (unit symbol)`, `t (unit symbol)`:
 
 The same applies across files: a phrase that is a triple in its home file must
 not be re-declared as a word in a consumer file.
+
+### A word may share its name with a verb
+
+A verb is not a phrase, so a word may have the name of a verb, e.g. the words
+`in`, `on` and `limits` next to the verbs of the same name. The position in the
+triple tells them apart: the verb is always the `verb` of a triple, the word is
+its `from`, its `to` or a name of a value.
 
 ## Sources
 

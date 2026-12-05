@@ -36,6 +36,7 @@ frontend: $app, $ui_unit
 group: $db_grp, $db_rec, $dbo, $dbo_ui, $grp1, $grp2, $grp_2019, $grp_add, $grp_big, $grp_canton, $grp_canton_pct, $grp_ch, $grp_check, $grp_chk, $grp_city, $grp_city_pct, $grp_lst, $grp_map, $grp_no_names, $grp_used, $grp_zh, $obj, $phr_grp, $phr_grp_reload, $result, $unnamed_grp, $val_grp
 import: $csv_imp, $imp_cnt
 job: $calc_request, $dbo, $dbo_ui, $job_closed, $job_db, $job_done, $job_future, $job_high, $job_low, $job_new, $job_newer, $job_older, $job_oldest, $job_upd
+known_phrases: $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
 phrase: $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
 protection_type_list: $lst
@@ -72,10 +73,11 @@ DateTime: $actual_time, $before, $cut_time, $cutoff, $dt, $end_time, $expired, $
 ListOfIdNamedCodeObjects: $del_lst, $gap_lst, $lst, $other_lst
 ListOfIdNamedObjects: $del_lst, $lst, $other_lst
 ListOfIdObjects: $del_lst, $empty_lst, $lst
-RecursiveDirectoryIterator: $dir_iterator
+RecursiveDirectoryIterator: $dir, $dir_iterator
 RecursiveIteratorIterator: $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
+ReflectionMethod: $dummy
 ZipArchive: $zip
 a_selected_test: $t_sel
 all_api_tests: $t_api
@@ -313,6 +315,7 @@ view_tests: $msk
 view_type: $msk_typ
 views: $msk, $msk_c, $msk_const, $views
 wikidata_import: $imp, $imp_ui
+wikidata_ref_check: $chk
 word_dsp: $wrd_pi
 word_list: $added_wrd_lst, $additional_added, $db_lst, $del_wrd_lst, $dest_wrd_lst, $imp_lst, $lst, $lst_long, $new_lst, $no_lst, $parents, $result, $sector_lst, $time_lst, $wrd_lst, $wrd_lst2, $wrd_lst_filter, $wrd_lst_map, $wrd_lst_percent, $wrd_lst_scale, $wrd_lst_time
 xml: $xml_exp, $xml_export

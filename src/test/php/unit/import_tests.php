@@ -39,6 +39,7 @@ include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
 include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_IMPORT . 'import_convert_xbrl.php';
+include_once paths::MODEL_IMPORT . 'known_phrases.php';
 include_once paths::MODEL_IMPORT . 'update_put.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'files.php';
@@ -52,6 +53,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'view_relation_types.php';
 include_once paths::SHARED_TYPES . 'view_styles.php';
@@ -65,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_wikipedia_table;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_convert_xbrl;
+use Zukunft\ZukunftCom\main\php\cfg\import\known_phrases;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -82,6 +85,7 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\view_relation_types;
@@ -149,10 +153,79 @@ class import_tests
     const string CSV_COL_CURRENCY = 'Currency';
     const string CSV_COL_EXCHANGE_RATE = 'Exchange Rate';
     const string CSV_STOCK_PRICE = 'stock price';
+    // a holding of bank_positions_portfolio_split.csv whose name portfolio_split_calculator.json defines as a triple,
+    // with the instrument name of the csv as its description, and a holding that the main data has as a word
+    const array CSV_CASH_CHF = [
+        json_fields::NAME => 'CHF cash',
+        json_fields::EX_FROM => 'cash',
+        json_fields::EX_VERB => verbs::OF_NAME,
+        json_fields::EX_TO => 'CHF',
+        json_fields::DESCRIPTION => 'Cash CHF',
+    ];
+    const string CSV_STOCK_LISP = 'LISP';
     // the phrases of a value of another use case that the export of the format phrase can have, e.g. of the ABB page
     const array CSV_OTHER_VALUE = ['field step', 'price'];
     // the id of the plain unit of the measure xbrli:shares in test_files::IMPORT_XBRL_UNIT_XML
     const string XBRL_UNIT_SHARES = 'Shares';
+    // a triple of the main data with a hyphen in its name, like "low-voltage" of share_buy_sell_abb.json
+    const array KNOWN_LOW_VOLTAGE = [
+        json_fields::NAME => triple_names::LOW_VOLTAGE,
+        json_fields::EX_FROM => 'voltage',
+        json_fields::EX_VERB => verbs::KIND_OF_NAME,
+        json_fields::EX_TO => 'low',
+    ];
+    // the source of the democracy index table of wikipedia, which convert_wikipedia_table gives every row of the table
+    const array DEMOCRACY_INDEX_SOURCE = [
+        json_fields::NAME => 'Democracy Index 2006-2023 (Economist Intelligence Unit)',
+        json_fields::DESCRIPTION => 'Economist Intelligence Unit (February 2024). Democracy Index 2023: Age of conflict. The overall score of 167 countries of the editions 2006 to 2023, as listed by country in the Wikipedia article The Economist Democracy Index.',
+        json_fields::URL => 'https://www.eiu.com/n/campaigns/democracy-index-2023/',
+    ];
+    // the source of the table of the most traded currencies of wikipedia, which convert_wikipedia_table gives every value
+    const array CURRENCY_SHARE_SOURCE = [
+        json_fields::NAME => 'BIS Triennial Central Bank Survey 2022 (most traded currencies)',
+        json_fields::DESCRIPTION => 'Bank for International Settlements (27 October 2022). Triennial Central Bank Survey: OTC foreign exchange turnover in April 2022. The share of each currency in the average daily turnover of April 2019 and April 2022, which sums up to 200%, because each trade has two currencies, as listed in the Wikipedia template Most traded currencies, which adds the growth rate of the share from 2019 to 2022.',
+        json_fields::URL => 'https://www.bis.org/statistics/rpfx22.htm',
+    ];
+    // a wikipedia table whose region cell spans two rows (rowspan), so the second row does not repeat it, and whose
+    // first country has the flag template {{ETM}}, which is no ISO 3166 code
+    const string WIKI_TABLE_ROWSPAN = <<<'WIKI'
+    {| class="wikitable sortable"
+    !Region
+    !country
+    !2023
+    !2022
+    |-
+    |style="text-align:left;" rowspan="2" id="Asia and Australasia"| Asia and Australasia
+    |style="text-align:left;"|{{ETM}}
+    |'''7.06'''
+    |'''7.06'''
+    |-
+    |style="text-align:left;"|{{AUS}}
+    |'''8.66'''
+    |'''8.71'''
+    |}
+    WIKI;
+    // the same table without the region column and without Timor-Leste
+    const string WIKI_TABLE = <<<'WIKI'
+    {| class="wikitable sortable"
+    !country
+    !2023
+    !2022
+    |-
+    |style="text-align:left;"|{{AUS}}
+    |'''8.66'''
+    |'''8.71'''
+    |}
+    WIKI;
+    // the ISO 3166 codes of the countries of the two tables and the Democracy Index of Australia by edition
+    const string WIKI_TLS = 'TLS';
+    const string WIKI_AUS = 'AUS';
+    const array WIKI_AUS_VALUES = [2023 => '8.66', 2022 => '8.71'];
+    // a country of the ISO 3166 table whose cell links to another wikipedia page and one with a footnote mark
+    const string WIKI_BOLIVIA = 'Bolivia, Plurinational State of';
+    const string WIKI_UMI = 'United States Minor Outlying Islands';
+    // the ISO 4217 code and the symbol of the Swiss franc in the table of the most traded currencies
+    const string WIKI_CHF = 'CHF';
     // the triples of the divide units of test_files::IMPORT_XBRL_UNIT_XML: the per triple of the measures and the
     // times triple of a product of measures e.g. CHF per share and year
     const array XBRL_UNIT_TRIPLES = [
@@ -703,7 +776,7 @@ class import_tests
         $json_array = json_decode($json_str, true);
         $dto = $imp->get_data_object($json_array, $msg);
         $test_name = 'JSON import result_calc word count';
-        $t->assert($test_name, $dto->word_list()->count(), 5);
+        $t->assert($test_name, $dto->word_list()->count(), 6);
         $test_name = 'JSON import result_calc value count';
         $t->assert($test_name, $dto->value_list()->count(), 2);
         $test_name = 'JSON import result_calc formula count';
@@ -1322,6 +1395,38 @@ class import_tests
         $wrd_lst->add($t_wrd->word_factor());
         $t->assert_false($test_name, $wrd_lst->has_preload_type());
 
+        $t->subheader($ts . 'known phrases');
+
+        // a converter uses the phrases of the main data instead of creating a phrase of the same name
+        $knw = new known_phrases();
+        $knw->add_json([
+            json_fields::WORDS => [[json_fields::NAME => word_names::AFRICA], [json_fields::NAME => word_names::FIN]],
+            json_fields::TRIPLES => [self::KNOWN_LOW_VOLTAGE]
+        ]);
+        $test_name = 'a lower case token is the proper noun of the main data';
+        $t->assert($test_name, $knw->name_of(strtolower(word_names::AFRICA)), word_names::AFRICA);
+        // negative: an abbreviation in capitals is another word than a lower case token
+        $test_name = '... but not an abbreviation in capitals';
+        $t->assert($test_name, $knw->name_of(strtolower(word_names::FIN)), strtolower(word_names::FIN));
+        $test_name = 'the words of a triple that the main data joins by a hyphen are that triple';
+        $t->assert($test_name, $knw->triple(triple_names::LOW_AND_VOLTAGE), self::KNOWN_LOW_VOLTAGE);
+        // negative: a word of the main data is no triple
+        $test_name = '... but a word is no triple';
+        $t->assert($test_name, $knw->triple(word_names::AFRICA), []);
+        $test_name = 'a triple with the link of the main data gets its name';
+        $low = self::KNOWN_LOW_VOLTAGE;
+        $low_name = $knw->triple_name($low[json_fields::EX_FROM], $low[json_fields::EX_VERB], $low[json_fields::EX_TO]);
+        $t->assert($test_name, $low_name, triple_names::LOW_VOLTAGE);
+        // negative: another link has no name of the main data
+        $test_name = '... but another link has none';
+        $t->assert($test_name, $knw->triple_name($low[json_fields::EX_TO], verbs::OF_NAME, $low[json_fields::EX_FROM]), '');
+        $test_name = 'a triple of the main data is declared with the phrases that it links';
+        $known_wrd = [];
+        $known_trp = [];
+        $declared = $knw->declare(self::KNOWN_LOW_VOLTAGE, $known_wrd, $known_trp);
+        $t->assert($test_name, [$declared, array_column($known_wrd, json_fields::NAME), $known_trp],
+            [triple_names::LOW_VOLTAGE, [$low[json_fields::EX_FROM], $low[json_fields::EX_TO]], [self::KNOWN_LOW_VOLTAGE]]);
+
         $t->subheader($ts . 'convert');
 
         $test_name = 'wikipedia table to zukunft.com JSON string';
@@ -1330,11 +1435,37 @@ class import_tests
         $conv_wiki = new convert_wikipedia_table;
         $conv_str = $conv_wiki->convert($in_table, $t->usr1, test_base::TEST_TIMESTAMP,
             ['Democracy Index'],
-            'country', 1,
-            'year', 'time', 3);
+            'country', 2,
+            'year', 'time', 3, self::DEMOCRACY_INDEX_SOURCE);
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
         $t->assert_json($test_name, $result, $target);
+
+        // a rowspan cell fills its column also in the rows below, so each value keeps the year of its column
+        $test_name = 'a row below a rowspan cell has the values of its years';
+        $conv_str = $conv_wiki->convert(self::WIKI_TABLE_ROWSPAN, $t->usr1, test_base::TEST_TIMESTAMP,
+            [triple_names::DEMOCRACY_INDEX], 'country', 1, 'year', 'time', 1, self::DEMOCRACY_INDEX_SOURCE);
+        $val_lst = json_decode($conv_str, true)[json_fields::VALUE_LIST];
+        $aus_val = $val_lst[1][json_fields::VALUES];
+        $t->assert($test_name, $aus_val, self::WIKI_AUS_VALUES);
+        $test_name = '... the flag template {{ETM}} is the ISO code of Timor-Leste';
+        $tls_context = $val_lst[0][json_fields::CONTEXT];
+        $t->assert($test_name, $tls_context, [triple_names::DEMOCRACY_INDEX, self::WIKI_TLS]);
+        $test_name = '... and each row has the source of the table';
+        $src_name = $val_lst[0][json_fields::SOURCE_NAME];
+        $t->assert($test_name, $src_name, self::DEMOCRACY_INDEX_SOURCE[json_fields::NAME]);
+        // negative: a table without rowspan cell, without a flag template that is no ISO code and without source
+        $test_name = 'a table without rowspan cell has the values of its years too';
+        $conv_str = $conv_wiki->convert(self::WIKI_TABLE, $t->usr1, test_base::TEST_TIMESTAMP,
+            [triple_names::DEMOCRACY_INDEX], 'country', 0, 'year', 'time', 0);
+        $val_lst = json_decode($conv_str, true)[json_fields::VALUE_LIST];
+        $aus_val = $val_lst[0][json_fields::VALUES];
+        $t->assert($test_name, $aus_val, self::WIKI_AUS_VALUES);
+        $test_name = '... a flag template of an ISO code stays that code';
+        $aus_context = $val_lst[0][json_fields::CONTEXT];
+        $t->assert($test_name, $aus_context, [triple_names::DEMOCRACY_INDEX, self::WIKI_AUS]);
+        $test_name = '... and a row has no source if the table has none';
+        $t->assert_key_not_exists($test_name, json_fields::SOURCE_NAME, $val_lst[0]);
 
         $test_name = 'wikipedia table json to zukunft.com JSON';
         $in_table = file_get_contents(test_files::IMPORT_COUNTRY_ISO_WIKI);
@@ -1350,6 +1481,22 @@ class import_tests
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
         $t->assert_json($test_name, $result, $target);
+        // a country that the main data defines as a triple is that triple (known_phrases)
+        $test_name = '... with "' . triple_names::SOUTH_AFRICA . '" as the triple of the main data';
+        $country_trp = array_column($result[json_fields::TRIPLES] ?? [], null, json_fields::NAME);
+        $t->assert($test_name, $country_trp[triple_names::SOUTH_AFRICA][json_fields::EX_VERB] ?? '', verbs::OF_NAME);
+        // negative: not as a word of the same name
+        $test_name = '... and not as a word';
+        $country_wrd = array_column($result[json_fields::WORDS] ?? [], json_fields::NAME);
+        $t->assert_contains_not($test_name, $country_wrd, triple_names::SOUTH_AFRICA);
+        // the page that a cell links to e.g. {"link": "Bolivia"} is the wikipedia reference of the word
+        $test_name = '... with the link of a cell as the wikipedia reference of its word';
+        $country_wrd_obj = array_column($result[json_fields::WORDS] ?? [], null, json_fields::NAME);
+        $t->assert($test_name, $country_wrd_obj[self::WIKI_BOLIVIA][json_fields::REFS] ?? [],
+            [[json_fields::NAME => 'Bolivia', json_fields::TYPE_NAME => ref_types::WIKIPEDIA]]);
+        // the footnote mark of a cell e.g. [lower-alpha 6] is no part of the name
+        $test_name = '... and without the footnote mark of a cell';
+        $t->assert_contains($test_name, $country_wrd, self::WIKI_UMI);
 
         $test_name = 'wikipedia data table json to zukunft.com JSON';
         $in_table = file_get_contents(test_files::IMPORT_CURRENCY_WIKI);
@@ -1357,10 +1504,24 @@ class import_tests
         $context_str = file_get_contents(test_files::IMPORT_CURRENCY_CONTEXT);
         $conv_wiki = new convert_wikipedia_table;
         $conv_str = $conv_wiki->convert_wiki_json(
-            $in_table, $msg, test_base::TEST_TIMESTAMP, $context_str);
+            $in_table, $msg, test_base::TEST_TIMESTAMP, $context_str, source: self::CURRENCY_SHARE_SOURCE);
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
         $t->assert_json($test_name, $result, $target);
+        $test_name = '... and each value has the source of the table';
+        $val_sources = array_unique(array_column($result[json_fields::VALUES] ?? [], json_fields::SOURCE_NAME));
+        $t->assert($test_name, $val_sources, [self::CURRENCY_SHARE_SOURCE[json_fields::NAME]]);
+        // the ISO code and the symbol of the Swiss franc are both CHF, which is one triple
+        $test_name = '... with one triple if the ISO code and the symbol are the same';
+        $chf_trp = array_filter($result[json_fields::TRIPLES] ?? [],
+            fn(array $trp) => $trp[json_fields::EX_FROM] == self::WIKI_CHF
+                and $trp[json_fields::EX_VERB] == verbs::SYMBOL_NAME);
+        $t->assert($test_name, count($chf_trp), 1);
+        // negative: no triple of the total row that links the total to itself
+        $test_name = '... and no triple that links a phrase to itself';
+        $self_trp = array_filter($result[json_fields::TRIPLES] ?? [],
+            fn(array $trp) => $trp[json_fields::EX_FROM] == $trp[json_fields::EX_TO]);
+        $t->assert($test_name, count($self_trp), 0);
         // the years of a column name are phrases of their own (convert_wikipedia_table::split_name); the negative case,
         // a column name with another text in brackets e.g. "English short name  (using title case)", is the unchanged
         // fixture of the country table above
@@ -1494,6 +1655,19 @@ class import_tests
         $split_dto_cnt = $split_dto->value_list()->count();
         $split_json_cnt = count($split_arr[json_fields::VALUES]);
         $t->assert($test_name, $split_dto_cnt, $split_json_cnt, $t::TIMEOUT_LIMIT_IMPORT);
+        // a holding whose name the main data defines as a triple is that triple (known_phrases)
+        $test_name = '... with the holding "' . self::CSV_CASH_CHF[json_fields::NAME] . '" as the triple of the main data';
+        $split_trp = array_column($split_arr[json_fields::TRIPLES], null, json_fields::NAME);
+        $t->assert($test_name, $split_trp[self::CSV_CASH_CHF[json_fields::NAME]] ?? [], self::CSV_CASH_CHF);
+        $test_name = '... and the context "' . triple_names::EXAMPLE_PORTFOLIO_SPLIT . '" too';
+        $t->assert_contains($test_name, array_keys($split_trp), triple_names::EXAMPLE_PORTFOLIO_SPLIT);
+        // negative: not as a word of two words
+        $test_name = '... but not as a word';
+        $split_wrd = array_column($split_arr[json_fields::WORDS], json_fields::NAME);
+        $t->assert_contains_not($test_name, $split_wrd, self::CSV_CASH_CHF[json_fields::NAME]);
+        // negative: a holding that the main data has as a word stays a word
+        $test_name = '... and a holding that the main data has as a word stays a word';
+        $t->assert_contains($test_name, $split_wrd, self::CSV_STOCK_LISP);
         // negative: a position that cannot be converted is left out, and the message names its line in the csv, the
         // position and the reason: an asset class without a kind, a cell that is not a number, an empty cell, an
         // exchange rate of zero and a line with another number of cells than the header e.g. by a comma in a name

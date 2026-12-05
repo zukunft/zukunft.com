@@ -63,9 +63,6 @@
       "name": "liabilities"
     },
     {
-      "name": "non-current"
-    },
-    {
       "name": "total"
     },
     {
@@ -159,6 +156,12 @@
       "from": "assets",
       "verb": "kind of",
       "to": "current"
+    },
+    {
+      "name": "non-current",
+      "from": "current",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-current assets",

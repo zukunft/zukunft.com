@@ -580,7 +580,7 @@
     },
     {
       "name": "one-click hide gain for populism assumption potential loss hint",
-      "description": "Trillion EUR per year, the loss of the populism row of the start page table: 3.6 % of the world GDP of 110 trillion EUR, built on the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}; the loss calculator of populism explains it",
+      "description": "Trillion EUR per year, the loss of the populism row of the start page table: 3.6 % of the world GDP of 110 trillion EUR, built on the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}; the loss calculator of populism explains it",
       "from": "one-click hide gain for populism assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -827,7 +827,7 @@
     },
     {
       "name": "one-click hide gain for populism note literature",
-      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.24 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.38 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
+      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.24 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.38 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
       "from": "one-click hide gain for populism notes",
       "verb": "has a",
       "to": "one-click hide loss reduction"
@@ -887,9 +887,10 @@
       "url": "https://www.imf.org/en/Publications/WEO"
     },
     {
-      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
-      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
       "type": "PDF"
     },
     {

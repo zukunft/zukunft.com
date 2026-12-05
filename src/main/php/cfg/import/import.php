@@ -1928,7 +1928,7 @@ class import
      * @param user_message $msg to report an entry that has neither of the two expected formats
      * @return array a list of [string the entity name, mixed the number] pairs
      */
-    private function value_list_entries(array $values, user_message $msg): array
+    function value_list_entries(array $values, user_message $msg): array
     {
         $result = [];
         if (array_is_list($values)) {

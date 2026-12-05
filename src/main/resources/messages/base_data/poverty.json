@@ -68,6 +68,9 @@
       "name": "union"
     },
     {
+      "name": "political"
+    },
+    {
       "name": "deprivation",
       "description": "the lack of resources or conditions regarded as necessary for an adequate standard of living"
     },
@@ -305,9 +308,8 @@
       "from": "inequality",
       "verb": "influences",
       "to": "poverty",
-      "description": "the weight says how much of the poverty is explained by the inequality; the condition limits the link to a growing population, because a shrinking population changes the poverty for other reasons",
-      "weight": 0.6,
-      "condition": "fertility above replacement (formula)"
+      "description": "a higher inequality of the income raises the poverty at the same average income; the weight says how much of the poverty is explained by the inequality",
+      "weight": 0.6
     },
     {
       "from": "poverty trap",
@@ -316,9 +318,16 @@
       "name": "poverty trap on mobility"
     },
     {
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
       "name": "European Union",
       "description": "a political and economic union of 27 member states located primarily in Europe.",
-      "from": "union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe",
       "refs": [
@@ -445,7 +454,7 @@
     },
     {
       "name": "income ratio (formula)",
-      "description": "a measure of income inequality, how many times more income the richest part of the population receives than the poorest part, e.g. the top 10% compared to the bottom 10%",
+      "description": "a measure of income inequality, how many times more income the richest part of the population receives than the poorest part, here the income quintile share ratio S80/S20 of the top 20% compared to the bottom 20%",
       "expression": "\"income ratio\" = \"top income share\" / \"bottom income share\"",
       "assigned": [
         "European Union"

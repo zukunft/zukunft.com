@@ -239,7 +239,7 @@
     },
     {
       "name": "NOAA Global Monitoring Laboratory 2024",
-      "description": "US NOAA, Mauna Loa annual mean atmospheric CO2: 2023 about 421 ppm, 2024 about 422.7 ppm; pre-industrial level about 280 ppm.",
+      "description": "US NOAA, Mauna Loa annual mean atmospheric CO2: 2023 421.08 ppm, 2024 424.61 ppm; pre-industrial level about 280 ppm.",
       "url": "https://gml.noaa.gov/ccgg/trends/"
     },
     {
@@ -276,7 +276,7 @@
         "2023",
         "parts per million"
       ],
-      "number": "421",
+      "number": "421.08",
       "source": "NOAA Global Monitoring Laboratory 2024"
     },
     {
@@ -286,7 +286,7 @@
         "2024",
         "parts per million"
       ],
-      "number": "422.7",
+      "number": "424.61",
       "source": "NOAA Global Monitoring Laboratory 2024"
     },
     {
@@ -371,8 +371,8 @@
         "2023",
         "parts per million"
       ],
-      "number": "141",
-      "note": "421 - 280"
+      "number": "141.08",
+      "note": "421.08 - 280"
     },
     {
       "context": [
@@ -388,8 +388,8 @@
         "excess CO2 share",
         "percent"
       ],
-      "number": "0.5035714285714286",
-      "note": "(421 - 280) / 280 * 100"
+      "number": "0.5038571428571429",
+      "note": "(421.08 - 280) / 280"
     }
   ]
 }

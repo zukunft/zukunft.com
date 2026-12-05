@@ -66,31 +66,31 @@ class word_names
     const string DIAMETER = 'diameter';
     const int DIAMETER_ID = 16;
     const string FLOW = 'flow';
-    const int FLOW_ID = 97;
+    const int FLOW_ID = 98;
     const string MINUTE = 'minute';
-    const int MINUTE_ID = 100;
+    const int MINUTE_ID = 101;
     const string YEAR_2019 = '2019';
-    const int YEAR_2019_ID = 135;
+    const int YEAR_2019_ID = 136;
     const string YEAR_2020 = '2020';
-    const int YEAR_2020_ID = 136;
+    const int YEAR_2020_ID = 137;
 
     // words from import file scaling.json in order of appearance
     const string MIO = 'million';
-    const int MIO_ID = 224;
+    const int MIO_ID = 225;
     const string MIO_COM = '10⁶';
     // "mio" is the symbol word of "million" and has its own database row
     const string MIO_SHORT = 'mio';
-    const int MIO_SHORT_ID = 365;
+    const int MIO_SHORT_ID = 366;
     const string MIO_SHORT_COM = 'the symbol used in formulas for million';
     const string BILLION = 'billion';
-    const int BILLION_ID = 225;
+    const int BILLION_ID = 226;
     // TODO Prio 2 maybe select the symbols by the triple
     // "x" is the symbol word of "factor" and has its own database row (see scaling.json)
     const string FACTOR_SYMBOL = 'x';
-    const int FACTOR_SYMBOL_ID = 230;
+    const int FACTOR_SYMBOL_ID = 231;
     // "%" is the symbol word of "percent" and has its own database row (see scaling.json)
     const string PERCENT_SYMBOL = '%';
-    const int PERCENT_SYMBOL_ID = 231;
+    const int PERCENT_SYMBOL_ID = 232;
 
     // words from import file time_definition.json in order of appearance
     const string THIS_NAME = 'this'; // the test name for the predefined word 'this'
@@ -98,76 +98,76 @@ class word_names
 
     // words from import file base_phrases.json used for the offline phrase selection
     const string FACT = 'fact';
-    const int FACT_ID = 272;
+    const int FACT_ID = 273;
     const string GOVERNMENT = 'government';
-    const int GOVERNMENT_ID = 274;
+    const int GOVERNMENT_ID = 275;
     const string GROUP = 'group';
-    const int GROUP_ID = 276;
+    const int GROUP_ID = 277;
     const string HAND = 'hand';
-    const int HAND_ID = 277;
+    const int HAND_ID = 278;
     const string LIFE = 'life';
     const int LIFE_ID = 12;
     const string MAN = 'man';
-    const int MAN_ID = 280;
+    const int MAN_ID = 281;
     const string PART = 'part';
-    const int PART_ID = 281;
+    const int PART_ID = 282;
     const string PERSON = 'person';
-    const int PERSON_ID = 282;
+    const int PERSON_ID = 283;
     const string PLACE = 'place';
-    const int PLACE_ID = 283;
+    const int PLACE_ID = 284;
     const string WAY = 'way';
-    const int WAY_ID = 289;
+    const int WAY_ID = 290;
     const string WOMAN = 'woman';
-    const int WOMAN_ID = 290;
+    const int WOMAN_ID = 291;
     const string WORK = 'work';
-    const int WORK_ID = 291;
+    const int WORK_ID = 292;
     const string WORLD = 'world';
-    const int WORLD_ID = 292;
+    const int WORLD_ID = 293;
 
     // words from import file solution_prio.json used for the start page in order of appearance
     const string PROBLEM = 'problem';
-    const int PROBLEM_ID = 286;
+    const int PROBLEM_ID = 287;
     const string GLOBAL = 'global';
-    const int GLOBAL_ID = 275;
+    const int GLOBAL_ID = 276;
     // the phrases of the "global happy time points" formula of solution_prio.json
     const string HUMAN = 'human';
     const int HUMAN_ID = 14;
     const string POPULATION = 'population';
-    const int POPULATION_ID = 362;
+    const int POPULATION_ID = 363;
     const string POTENTIAL = 'potential';
-    const int POTENTIAL_ID = 315;
+    const int POTENTIAL_ID = 316;
     const string SOLUTION = 'solution';
-    const int SOLUTION_ID = 307;
+    const int SOLUTION_ID = 308;
     const string LOSS = 'loss';
-    const int LOSS_ID = 318;
+    const int LOSS_ID = 319;
     const string GAIN = 'gain';
-    const int GAIN_ID = 316;
+    const int GAIN_ID = 317;
     const string CLIMATE = 'climate';
-    const int CLIMATE_ID = 319;
+    const int CLIMATE_ID = 320;
     const string WARMER = 'warmer';
-    const int WARMER_ID = 322;
+    const int WARMER_ID = 323;
     // the two measure words of the unit triple "gram per kWh" (see triple_names::GRAM_PER_KWH)
     const string GRAM = 'gram';
-    const int GRAM_ID = 123;
+    const int GRAM_ID = 124;
     const string KWH = 'kWh';
-    const int KWH_ID = 122;
+    const int KWH_ID = 123;
     // the unit of a warming e.g. the target year warming of climate_change_costs.json
     const string CELSIUS = '°C';
     const string POPULISM = 'populism';
-    const int POPULISM_ID = 326;
+    const int POPULISM_ID = 327;
     const string POPULISM_COM = 'a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.';
     const string HEALTH = 'health';
-    const int HEALTH_ID = 342;
+    const int HEALTH_ID = 343;
     const string HEALTH_COM = 'a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.';
     const string POVERTY = 'poverty';
-    const int POVERTY_ID = 344;
+    const int POVERTY_ID = 345;
     const string POVERTY_COM = 'the state of having insufficient income or resources to meet basic human needs such as food, shelter and clothing.';
     const string EDUCATION = 'education';
-    const int EDUCATION_ID = 346;
+    const int EDUCATION_ID = 347;
     const string EDUCATION_COM = 'process of teaching and learning';
     // the qualifier of a value that is estimated instead of taken from a source
     const string ASSUMED = 'assumed';
-    const int ASSUMED_ID = 405;
+    const int ASSUMED_ID = 406;
     // the unit of the PV capacity of pv_lifetime_balance.json, a phrase of the value that a calculator editor scenario changes
     const string KWP = 'kWp';
     // the parts of the derived unit symbols e.g. kWh/kWp·a of {{kWh per kWp} per year} (phrase::symbol_name); a word of
@@ -195,74 +195,74 @@ class word_names
     const string ISIN_MERCEDES = 'DE0007100000';
     // the words of the variance bound triples e.g. "variance low (system)"
     const string LOW = 'low';
-    const int LOW_ID = 302;
+    const int LOW_ID = 303;
     const string HIGH = 'high';
-    const int HIGH_ID = 303;
+    const int HIGH_ID = 304;
     // the confidence that the range of a value contains the true value
     const string CONFIDENCE = 'confidence';
-    const int CONFIDENCE_ID = 408;
+    const int CONFIDENCE_ID = 409;
     // the problems and solutions of solution_prio.json that are a word, not a triple
     // with the description of the import, which the start page shows as the tooltip
     const string DISINFORMATION = 'disinformation';
-    const int DISINFORMATION_ID = 373;
+    const int DISINFORMATION_ID = 374;
     const string DISINFORMATION_COM = 'false information deliberately spread to deceive or mislead, often to influence opinion or obscure the truth.';
     const string RESEARCH = 'research';
-    const int RESEARCH_ID = 343;
+    const int RESEARCH_ID = 344;
     const string RESEARCH_COM = 'systematic investigation to discover new knowledge';
     const string TAXES = 'taxes';
-    const int TAXES_ID = 345;
+    const int TAXES_ID = 346;
     const string TAXES_COM = 'A tax is a mandatory financial charge imposed on a taxpayer by a governmental organisation to fund government spending and public expenditures.';
     const string SPENDING = 'spending';
-    const int SPENDING_ID = 347;
+    const int SPENDING_ID = 348;
     const string SPENDING_COM = 'an outlay of money for goods or services';
     const string HTP = 'htp';
-    const int HTP_ID = 363;
+    const int HTP_ID = 364;
     const string TRILLION = 'trillion';
-    const int TRILLION_ID = 364;
+    const int TRILLION_ID = 365;
     const string USD = 'USD';
     const int USD_ID = 542;
     // the chart types of solution_prio.json and the tiers they are assigned to (see triples::SYSTEM_CHART_TYPE)
     const string DEFAULT = 'default';
-    const int DEFAULT_ID = 295;
+    const int DEFAULT_ID = 296;
     const string MAYOR = 'mayor';
-    const int MAYOR_ID = 351;
+    const int MAYOR_ID = 352;
     const string MINOR = 'minor';
-    const int MINOR_ID = 353;
+    const int MINOR_ID = 354;
     const string ALTERNATIVE = 'alternative';
-    const int ALTERNATIVE_ID = 460;
+    const int ALTERNATIVE_ID = 461;
     // the reason column of the start page ranking (see triple_names::COLUMN_REASON)
     const string REASON = 'reason';
-    const int REASON_ID = 468;
+    const int REASON_ID = 469;
 
     // words from import file company.json used for the start page in order of appearance
     const string SALES = 'sales';
-    const int SALES_ID = 700;
+    const int SALES_ID = 696;
     const string CASH = 'cash';
-    const int CASH_ID = 701;
+    const int CASH_ID = 697;
     const string STATEMENT = 'statement';
-    const int STATEMENT_ID = 702;
+    const int STATEMENT_ID = 698;
     const string PARTS = 'parts';
-    const int PARTS_ID = 704;
+    const int PARTS_ID = 700;
     const string INCOME = 'income';
-    const int INCOME_ID = 395;
+    const int INCOME_ID = 396;
     const string TAX = 'tax';
-    const int TAX_ID = 398;
+    const int TAX_ID = 399;
 
     // words from import file country.json used for the start page in order of appearance
     const string GERMANY = 'Germany';
     const string CANTON = 'canton';
-    const int CANTON_ID = 267;
+    const int CANTON_ID = 268;
     const string CITY = 'city';
-    const int CITY_ID = 269;
+    const int CITY_ID = 270;
     // a city that the pod does not have, which the add word suggestions workflow adds and removes again
     const string HAMBURG = 'Hamburg';
     const string ZH = 'Zurich';
-    const int ZH_ID = 294;
+    const int ZH_ID = 295;
     const string BE = 'Bern';
-    const int BE_ID = 266;
+    const int BE_ID = 267;
     const string GE = 'Geneva';
-    const int GE_ID = 273;
-    const int INHABITANT_ID = 278;
+    const int GE_ID = 274;
+    const int INHABITANT_ID = 279;
     // the id of the word expected in the check table test without a database, so it follows no seed row
     const int EXPECTED_TEST_ID = 9901;
     // TODO Prio 2 add test to search for words in all language forms e.g. plural
@@ -279,26 +279,26 @@ class word_names
     // the unit of the original quantity of a holding of the split walk e.g. LISP original shares
     const string SHARES = 'shares';
     const string YEAR_2013 = '2013';
-    const int YEAR_2013_ID = 475;
+    const int YEAR_2013_ID = 476;
     const string YEAR_2014 = '2014';
-    const int YEAR_2014_ID = 476;
+    const int YEAR_2014_ID = 477;
     const string YEAR_2015 = '2015';
-    const int YEAR_2015_ID = 477;
+    const int YEAR_2015_ID = 478;
     const string YEAR_2016 = '2016';
-    const int YEAR_2016_ID = 478;
+    const int YEAR_2016_ID = 479;
     const string YEAR_2017 = '2017';
-    const int YEAR_2017_ID = 479;
+    const int YEAR_2017_ID = 480;
     const string YEAR_2018 = '2018';
-    const int YEAR_2018_ID = 480;
+    const int YEAR_2018_ID = 481;
 
     // words from import test file companies.json used for the start page in order of appearance
     const string COMPANY = 'company';
     const string COMPANY_COM = 'legal entity made up of an association of people for the purpose of carrying on a commercial or industrial enterprise';
-    const int COMPANY_ID = 270;
+    const int COMPANY_ID = 271;
     const string ABB = 'ABB';
-    const int ABB_ID = 698;
+    const int ABB_ID = 694;
     const string VESTAS = 'Vestas';
-    const int VESTAS_ID = 699;
+    const int VESTAS_ID = 695;
 
     const string TEXT = 'text';
     const string HTML = 'html';
@@ -315,7 +315,7 @@ class word_names
     const string PROFIT = 'profit';
     const string GROSS = 'gross';
     const string COST = 'cost';
-    const int COST_ID = 406;
+    const int COST_ID = 407;
     const string REVENUE = 'revenue';
     // the parts of the concepts that the base setup defines as a triple, so that the XBRL import
     // re-declares the triple instead of joining the two tokens with "and" (import_convert_xbrl::CONCEPT_TRIPLES)
@@ -362,37 +362,37 @@ class word_names
     const string PI_SYMBOL_COM = 'Symbol for the ratio of the circumference of a circle to its diameter';
     const string PI_COM = 'ratio of the circumference of a circle to its diameter';
     const string HOUR = 'hour';
-    const int HOUR_ID = 101;
+    const int HOUR_ID = 102;
     const string YEAR_2020_COM = 'the year 2020';
     const string YEAR_2021 = '2021';
-    const int YEAR_2021_ID = 766;
+    const int YEAR_2021_ID = 751;
     const string YEAR_2022 = '2022';
     const int YEAR_2022_ID = 540;
     const string YEAR_2023 = '2023';
-    const int YEAR_2023_ID = 765;
+    const int YEAR_2023_ID = 750;
     const string YEAR_2024 = '2024';
-    const int YEAR_2024_ID = 372;
+    const int YEAR_2024_ID = 373;
     const string YEAR_2025 = '2025';
-    const int YEAR_2025_ID = 764;
+    const int YEAR_2025_ID = 749;
     const string YEAR_2026 = '2026';
-    const int YEAR_2026_ID = 763;
+    const int YEAR_2026_ID = 748;
     const string YEAR_2027 = '2027';
-    const int YEAR_2027_ID = 762;
+    const int YEAR_2027_ID = 747;
     const string YEAR_2028 = '2028';
-    const int YEAR_2028_ID = 761;
+    const int YEAR_2028_ID = 746;
     const string YEAR_2029 = '2029';
-    const int YEAR_2029_ID = 760;
+    const int YEAR_2029_ID = 745;
     const string YEAR_2030 = '2030';
-    const int YEAR_2030_ID = 759;
+    const int YEAR_2030_ID = 744;
     const string LIGHT = 'light';
     const int LIGHT_ID = 84;
     const string SPEED = 'speed';
     const int SPEED_ID = 85;
     const string METRE = 'metre';
     const int METRE_ID = 25;
-    // the is a parents of the metre in units.json: metre is a SI base unit is a Physical constant
+    // the is a parents of the metre in units.json: metre is a SI base unit is a base unit
     const string SI_BASE_UNIT = 'SI base unit';
-    const string PHYSICAL_CONSTANT = 'Physical constant';
+    const string BASE_UNIT = 'base unit';
     // linked to the metre by can be in the triple square metre, so no is a parent of the metre
     const string SQUARE = 'square';
     // the unit symbol of the metre, which scaling.json uses as a symbol of million too
@@ -406,36 +406,36 @@ class word_names
     const string KG_COM = 'The kilogram is the SI base unit of mass.';
     // the larger mass unit that a column of large kg numbers is shown in (see number_format)
     const string TONNE = 'tonne';
-    const int TONNE_ID = 125;
+    const int TONNE_ID = 126;
     const string HYPERFINE = 'hyperfine';
-    const int HYPERFINE_ID = 127;
+    const int HYPERFINE_ID = 128;
     const string TRANSITION = 'transition';
-    const int TRANSITION_ID = 128;
+    const int TRANSITION_ID = 129;
     const string FREQUENCY = 'frequency';
-    const int FREQUENCY_ID = 129;
+    const int FREQUENCY_ID = 130;
     const string HZ = 'Hz';
     const int HZ_ID = 40;
     const string HZ_COM = 'Is a symbol for hertz, which is the unit of frequency in the International System of Units (SI), often described as being equivalent to one event (or cycle) per second';
     const string DEFINITION = 'definition';
-    const int DEFINITION_ID = 131;
+    const int DEFINITION_ID = 132;
     const string YEAR_1983 = '1983';
-    const int YEAR_1983_ID = 134;
+    const int YEAR_1983_ID = 135;
     const string YEAR_1967 = '1967';
-    const int YEAR_1967_ID = 132;
-    const int THIS_ID = 260;
-    const int PRIOR_ID = 262;
+    const int YEAR_1967_ID = 133;
+    const int THIS_ID = 261;
+    const int PRIOR_ID = 263;
     const string EUR = 'EUR';
-    const int EUR_ID = 368;
+    const int EUR_ID = 369;
     // a currency of the portfolio split page whose rate is stated per 100 units (fx_rate_convention.json)
     const string DKK = 'DKK';
     // what is measured, typed "measure non unit", so that it heads no row of a value table
     const string GDP = 'GDP';
-    const int GDP_ID = 370;
+    const int GDP_ID = 371;
     // the time span of a share of the GDP e.g. the annual loss that a problem causes
     const string ANNUAL = 'annual';
-    const int ANNUAL_ID = 369;
+    const int ANNUAL_ID = 370;
     const string EURO = 'Euro';
-    const int EURO_ID = 530;
+    const int EURO_ID = 531;
     const string EURO_COM = 'The euro (symbol: €; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.';
     const string DOLLAR = '$';
     const int DOLLAR_ID = 544;
@@ -443,15 +443,27 @@ class word_names
     const int EURO_SIGN_ID = 546;
     // the words of the share unit of use_cases/pv_lifetime_balance.json
     const string SHARE = 'share';
-    const int SHARE_ID = 397;
+    const int SHARE_ID = 398;
     const string RATIO = 'ratio';
-    const int RATIO_ID = 411;
-    const int CURRENCY_ID = 493;
+    const int RATIO_ID = 412;
+    const int CURRENCY_ID = 494;
     const string US = 'US';
     // the words of the test import file travel_scoring_value_list.json, selected by the name only
     // because the file is test data that the initial load imports after the pinned seed data
     const string SCORE = 'Score';
     const string UNITED_KINGDOM = 'United Kingdom';
+    // the words with several meanings, which the data names only by a meaning e.g. "union (political)", selected by the
+    // name only, and the phrases of a test triple that names one of them itself
+    const string UNION = 'union';
+    const string MULTIPLE = 'multiple';
+    const string ETH = 'ETH';
+    const string RP = 'Rp';
+    const string EUROPE = 'Europe';
+    const string POLITICAL = 'political';
+    // a proper noun of the main data, which a converter writes as it is also if its source writes it in lower case
+    const string AFRICA = 'Africa';
+    // an abbreviation of the main data in capitals, which is never the same word as a lower case token e.g. of XBRL
+    const string FIN = 'FIN';
 
 
     const array WORDS_SCALING = array(self::MIO, self::MIO_SHORT);

@@ -51,6 +51,11 @@
             "type": "measure_unit"
         }
     ],
+    "sources": [
+        {
+            "name": "wikidata"
+        }
+    ],
     "values": [
         {
             "words": [
@@ -58,21 +63,24 @@
                 "USD per EUR",
                 "2016"
             ],
-            "number": "1.1"
+            "number": "1.1",
+            "source": "wikidata"
         },
         {
             "words": [
                 "price",
                 "USD per EUR"
             ],
-            "number": "1.1"
+            "number": "1.1",
+            "source": "wikidata"
         },
         {
             "words": [
                 "price",
                 "US dollar"
             ],
-            "number": "1"
+            "number": "1",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -81,7 +89,8 @@
                 "2016",
                 "resident population"
             ],
-            "number": "1.1"
+            "number": "1.1",
+            "source": "wikidata"
         }
     ]
 }

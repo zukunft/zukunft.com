@@ -108,11 +108,8 @@ def build_document(rows):
         {"name": "V-Dem Country-Year Full+Others",
          "type": "dataset",
          "publisher": "Varieties of Democracy (V-Dem) Institute, University of Gothenburg",
-         "variable": "v2cacamps (Political polarization)",
-         "codebook": "https://www.v-dem.net/documents/70/codebook_v16.pdf",
-         "dataset": "https://www.v-dem.net/data/the-v-dem-dataset/",
-         "scale": "original ordinal 0..4 (higher = more polarized); _osp rescales the measurement-model estimate back onto this scale",
-         "verified": "extracted directly from the provided CSV sample, not cited from memory"},
+         "description": "variable v2cacamps (Political polarization); codebook https://www.v-dem.net/documents/70/codebook_v16.pdf; scale: original ordinal 0..4 (higher = more polarized); _osp rescales the measurement-model estimate back onto this scale; verified: extracted directly from the provided CSV sample, not cited from memory",
+         "url": "https://www.v-dem.net/data/the-v-dem-dataset/"},
     ]
 
     time_series = []

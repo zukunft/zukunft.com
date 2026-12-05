@@ -58,7 +58,7 @@
       "name": "Migros"
     },
     {
-      "name": "Cooperative"
+      "name": "cooperative"
     },
     {
       "name": "currency"
@@ -94,7 +94,7 @@
       "name": "scaling"
     },
     {
-      "name": "Revenues"
+      "name": "revenue"
     },
     {
       "name": "balance"
@@ -126,19 +126,19 @@
       "description": "person working for an organisation in return for payment"
     },
     {
-      "name": "Energy"
+      "name": "energy"
     },
     {
-      "name": "Brand"
+      "name": "brand"
     },
     {
       "name": "Nestle"
     },
     {
-      "name": "Other"
+      "name": "other"
     },
     {
-      "name": "Selling"
+      "name": "selling"
     },
     {
       "name": "expenses"
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "name": "General"
+      "name": "general"
     },
     {
       "name": "administrative"
@@ -179,7 +179,7 @@
       "name": "net"
     },
     {
-      "name": "Cost"
+      "name": "cost"
     },
     {
       "name": "reported"
@@ -191,16 +191,13 @@
       "name": "sold"
     },
     {
-      "name": "Distribution"
+      "name": "distribution"
     },
     {
       "name": "costs"
     },
     {
-      "name": "Research"
-    },
-    {
-      "name": "Profit"
+      "name": "research"
     },
     {
       "name": "loss"
@@ -226,10 +223,10 @@
       "name": "investments"
     },
     {
-      "name": "Financial"
+      "name": "financial"
     },
     {
-      "name": "Interest"
+      "name": "interest"
     },
     {
       "name": "income"
@@ -239,29 +236,26 @@
       "description": "compulsory financial charge to public authority"
     },
     {
-      "name": "Share"
+      "name": "share"
     },
     {
       "name": "price",
       "description": "amount of money required to buy something"
     },
     {
-      "name": "Number"
+      "name": "number"
     },
     {
       "name": "shares"
     },
     {
-      "name": "Target"
+      "name": "target"
     },
     {
-      "name": "Earning"
+      "name": "earnings"
     },
     {
-      "name": "Ratio"
-    },
-    {
-      "name": "Income"
+      "name": "ratio"
     },
     {
       "name": "associates"
@@ -287,13 +281,10 @@
       "name": "interests"
     },
     {
-      "name": "Prepared"
+      "name": "prepared"
     },
     {
       "name": "dishes"
-    },
-    {
-      "name": "Operating"
     },
     {
       "name": "profit",
@@ -451,10 +442,10 @@
       "to": "canton"
     },
     {
-      "name": "Migros (Cooperative)",
+      "name": "Migros (cooperative)",
       "from": "Migros",
       "verb": "is a",
-      "to": "Cooperative"
+      "to": "cooperative"
     },
     {
       "name": "CHF (currency)",
@@ -757,16 +748,16 @@
       "to": "employee"
     },
     {
-      "name": "company uses Energy",
+      "name": "company uses energy",
       "from": "company",
       "verb": "uses",
-      "to": "Energy"
+      "to": "energy"
     },
     {
-      "name": "Nestlé uses Brand",
+      "name": "Nestlé uses brand",
       "from": "Nestlé",
       "verb": "uses",
-      "to": "Brand"
+      "to": "brand"
     },
     {
       "name": "Nestle is alias of Nestlé",
@@ -775,28 +766,28 @@
       "to": "Nestlé"
     },
     {
-      "name": "Other revenues",
-      "from": "Revenues",
+      "name": "other revenue",
+      "from": "revenue",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
-      "name": "Selling expenses",
+      "name": "selling expenses",
       "from": "expenses",
       "verb": "kind of",
-      "to": "Selling"
+      "to": "selling"
     },
     {
-      "name": "General administrative",
+      "name": "general administrative",
       "from": "administrative",
       "verb": "kind of",
-      "to": "General"
+      "to": "general"
     },
     {
-      "name": "General administrative expenses",
+      "name": "general administrative expenses",
       "from": "expenses",
       "verb": "of",
-      "to": "General administrative"
+      "to": "general administrative"
     },
     {
       "name": "operating expense",
@@ -806,10 +797,10 @@
       "to": "operating"
     },
     {
-      "name": "Other operating expense",
+      "name": "other operating expense",
       "from": "operating expense",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
       "name": "trading expense",
@@ -818,10 +809,10 @@
       "to": "trading"
     },
     {
-      "name": "Other trading expense",
+      "name": "other trading expense",
       "from": "trading expense",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
       "name": "trading income",
@@ -830,10 +821,10 @@
       "to": "trading"
     },
     {
-      "name": "Other trading income",
+      "name": "other trading income",
       "from": "trading income",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
       "name": "trading expenses",
@@ -842,10 +833,10 @@
       "to": "trading"
     },
     {
-      "name": "Other trading expenses",
+      "name": "other trading expenses",
       "from": "trading expenses",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
       "name": "operating net",
@@ -854,20 +845,20 @@
       "to": "operating"
     },
     {
-      "name": "Other operating net",
+      "name": "other operating net",
       "from": "operating net",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
-      "name": "Cost of sales",
-      "from": "Cost",
+      "name": "cost of sales",
+      "from": "cost",
       "verb": "of",
       "to": "sales"
     },
     {
-      "name": "Cost of sales (reported)",
-      "from": "Cost of sales",
+      "name": "cost of sales (reported)",
+      "from": "cost of sales",
       "verb": "kind of",
       "to": "reported"
     },
@@ -878,22 +869,22 @@
       "to": "sold"
     },
     {
-      "name": "Cost of goods sold",
-      "from": "Cost",
+      "name": "cost of goods sold",
+      "from": "cost",
       "verb": "of",
       "to": "goods sold"
     },
     {
-      "name": "Distribution costs",
+      "name": "distribution costs",
       "from": "costs",
       "verb": "of",
-      "to": "Distribution"
+      "to": "distribution"
     },
     {
-      "name": "Research costs",
+      "name": "research costs",
       "from": "costs",
       "verb": "of",
-      "to": "Research"
+      "to": "research"
     },
     {
       "name": "equity method",
@@ -908,20 +899,20 @@
       "to": "equity method"
     },
     {
-      "name": "Profit/loss",
-      "from": "Profit",
+      "name": "profit/loss",
+      "from": "profit",
       "verb": "and",
       "to": "loss"
     },
     {
-      "name": "Profit/loss on equity method investments",
-      "from": "Profit/loss",
+      "name": "profit/loss on equity method investments",
+      "from": "profit/loss",
       "verb": "on",
       "to": "equity method investments"
     },
     {
-      "name": "Profit/loss on equity method investments, net",
-      "from": "Profit/loss on equity method investments",
+      "name": "profit/loss on equity method investments, net",
+      "from": "profit/loss on equity method investments",
       "verb": "kind of",
       "to": "net"
     },
@@ -935,73 +926,91 @@
       "name": "financial income/expense",
       "from": "income/expense",
       "verb": "kind of",
-      "to": "Financial"
+      "to": "financial"
     },
     {
-      "name": "Other financial income/expense",
+      "name": "other financial income/expense",
       "from": "financial income/expense",
       "verb": "kind of",
-      "to": "Other"
+      "to": "other"
     },
     {
-      "name": "Other financial income/expense, net",
-      "from": "Other financial income/expense",
+      "name": "other financial income/expense, net",
+      "from": "other financial income/expense",
       "verb": "kind of",
       "to": "net"
     },
     {
-      "name": "Financial income",
+      "name": "financial income",
       "from": "income",
       "verb": "of",
-      "to": "Financial"
+      "to": "financial"
     },
     {
-      "name": "Financial expense",
+      "name": "financial expense",
       "from": "expense",
       "verb": "of",
-      "to": "Financial"
+      "to": "financial"
     },
     {
-      "name": "Interest income",
+      "name": "interest income",
       "from": "income",
       "verb": "of",
-      "to": "Interest"
+      "to": "interest"
     },
     {
-      "name": "Interest expense",
+      "name": "interest expense",
       "from": "expense",
       "verb": "of",
-      "to": "Interest"
+      "to": "interest"
     },
     {
-      "name": "Share price",
+      "name": "share (equity)",
+      "description": "one unit of ownership in a company, which the share price, the earnings per share and the number of shares count in",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity",
+      "refs": [
+        {
+          "name": "Share_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11692",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "share price",
       "from": "price",
       "verb": "of",
-      "to": "Share"
+      "to": "share (equity)"
     },
     {
-      "name": "Number of shares",
-      "from": "Number",
+      "name": "number of shares",
+      "from": "number",
       "verb": "of",
-      "to": "shares"
+      "to": "share (equity)",
+      "description": "the count of shares of common stock outstanding"
     },
     {
-      "name": "Price Earning",
-      "from": "Earning",
+      "name": "price-earnings",
+      "from": "price",
       "verb": "and",
-      "to": "price"
+      "to": "earnings"
     },
     {
-      "name": "Price Earning Ratio",
-      "from": "Ratio",
+      "name": "price-earnings ratio",
+      "from": "ratio",
       "verb": "of",
-      "to": "Price Earning"
+      "to": "price-earnings"
     },
     {
-      "name": "Target Price Earning Ratio",
-      "from": "Price Earning Ratio",
+      "name": "target price-earnings ratio",
+      "from": "price-earnings ratio",
       "verb": "kind of",
-      "to": "Target"
+      "to": "target"
     },
     {
       "name": "joint ventures",
@@ -1016,8 +1025,8 @@
       "to": "joint ventures"
     },
     {
-      "name": "Income from associates and joint ventures",
-      "from": "Income",
+      "name": "income from associates and joint ventures",
+      "from": "income",
       "verb": "of",
       "to": "associates and joint ventures"
     },
@@ -1040,32 +1049,32 @@
       "to": "non-controlling interests"
     },
     {
-      "name": "Profit attributable to non-controlling interests",
-      "from": "Profit",
+      "name": "profit attributable to non-controlling interests",
+      "from": "profit",
       "verb": "kind of",
       "to": "attributable to non-controlling interests"
     },
     {
-      "name": "Prepared dishes",
+      "name": "prepared dishes",
       "from": "dishes",
       "verb": "kind of",
-      "to": "Prepared"
+      "to": "prepared"
     },
     {
-      "name": "Operating profit",
+      "name": "operating profit",
       "from": "profit",
       "verb": "kind of",
-      "to": "Operating"
+      "to": "operating"
     },
     {
-      "name": "Operating profit (reported)",
-      "from": "Operating profit",
+      "name": "operating profit (reported)",
+      "from": "operating profit",
       "verb": "kind of",
       "to": "reported"
     },
     {
       "name": "main ratio",
-      "from": "Ratio",
+      "from": "ratio",
       "verb": "kind of",
       "to": "main"
     },
@@ -1079,87 +1088,81 @@
   ],
   "formulas": [
     {
-      "name": "yearly increase",
-      "description": "the relative change of a value from one year to the previous year as a percent, e.g. the growth of the sales of a company",
-      "expression": "\"percent\" = ( \"is a\" \"year\" - \"prior\" \"year\" ) / \"prior\" \"year\"",
-      "assigned_word": "sales"
-    },
-    {
-      "name": "Operating income",
-      "description": "the income of a company from its core business, taken from the reported revenues",
-      "expression": "=\"Revenues\"",
+      "name": "operating income",
+      "description": "the income of a company from its core business, taken from the reported revenue",
+      "expression": "=\"revenue\"",
       "assigned_word": "company"
     },
     {
-      "name": "Operating expenses",
+      "name": "operating expenses",
       "description": "the costs of running the core business of a company, the selling, the general administrative and the other operating expenses added up",
-      "expression": "=\"Selling expenses\" + \"General administrative expenses\" + \"Other operating expense\"",
+      "expression": "=\"selling expenses\" + \"general administrative expenses\" + \"other operating expense\"",
       "assigned_word": "company"
     },
     {
-      "name": "Other trading net",
-      "description": "the net result of the trading activities outside the main sales, the other trading income and expenses and the other revenues added up",
-      "expression": "= \"Other trading income\" + \"Other trading expenses\" + \"Other revenues\"",
+      "name": "other trading net",
+      "description": "the net result of the trading activities outside the main sales, the other trading income and expenses and the other revenue added up",
+      "expression": "= \"other trading income\" + \"other trading expenses\" + \"other revenue\"",
       "assigned_word": "company"
     },
     {
-      "name": "Cost of sales formula",
+      "name": "cost of sales formula",
       "description": "the direct cost of the sold products, the reported cost of sales plus the cost of goods sold, which companies report under either of the two names",
-      "expression": "= \"Cost of sales (reported)\" + \"Cost of goods sold\"",
+      "expression": "= \"cost of sales (reported)\" + \"cost of goods sold\"",
       "assigned_word": "company"
     },
     {
-      "name": "Operating Profit",
+      "name": "operating profit formula",
       "description": "the profit of the core business before interest and taxes, the sales and the other trading and operating results minus the cost of sales, the distribution, research and administration costs",
-      "expression": "= \"sales\" + \"Other trading net\" + \"Other operating net\" + \"Cost of sales formula\" + \"Distribution costs\" + \"Research costs\"",
+      "expression": "= \"sales\" + \"other trading net\" + \"other operating net\" + \"cost of sales formula\" + \"distribution costs\" + \"research costs\"",
       "assigned_word": "company"
     },
     {
-      "name": "Financial income/expense, net",
+      "name": "financial income/expense, net",
       "description": "the net result of the financial activities of a company, the income from equity method investments and the other financial income and expenses added up",
-      "expression": "=\"Profit/loss on equity method investments, net\" + \"Other financial income/expense, net\" + \"Financial income\" + \"Financial expense\"",
+      "expression": "=\"profit/loss on equity method investments, net\" + \"other financial income/expense, net\" + \"financial income\" + \"financial expense\"",
       "assigned_word": "company"
     },
     {
-      "name": "Interest income/expense, net",
+      "name": "interest income/expense, net",
       "description": "the net interest result of a company, the interest earned on its money plus the interest paid on its debts, which is reported as a negative number",
-      "expression": "=\"Interest income\" + \"Interest expense\"",
+      "expression": "=\"interest income\" + \"interest expense\"",
       "assigned_word": "company"
     },
     {
-      "name": "Profit before income taxes",
+      "name": "profit before income taxes",
       "description": "the profit of a company before the income taxes are deducted, the operating profit and income minus the operating expenses plus the financial and the interest results",
-      "expression": "=\"Operating Profit\" + \"Operating expenses\"  + \"Operating income\" + \"Financial income/expense, net\" + \"Interest income/expense, net\"",
+      "expression": "=\"operating profit formula\" + \"operating expenses\"  + \"operating income\" + \"financial income/expense, net\" + \"interest income/expense, net\"",
       "assigned_word": "company"
     },
     {
-      "name": "Net profit",
+      "name": "net profit",
       "description": "the profit of a company after taxes, the profit before income taxes plus the income taxes reported as a negative number plus the income from associates and joint ventures",
-      "expression": "=\"Profit before income taxes\" + \"income taxes\" + \"Income from associates and joint ventures\"",
+      "expression": "=\"profit before income taxes\" + \"income taxes\" + \"income from associates and joint ventures\"",
       "assigned_word": "company"
     },
     {
-      "name": "Profit attributable to shareholders",
+      "name": "profit attributable to shareholders",
       "description": "the part of the net profit that belongs to the shareholders of the parent company, after the share of the minority owners of the subsidiaries is deducted",
-      "expression": "=\"Net profit\" - \"Profit attributable to non-controlling interests\"",
+      "expression": "=\"net profit\" - \"profit attributable to non-controlling interests\"",
       "assigned_word": "company"
     },
     {
-      "name": "Earnings per share",
+      "name": "earnings per share formula",
       "description": "the profit that belongs to one share, the profit attributable to the shareholders divided by the number of shares",
-      "expression": "= \"Profit attributable to shareholders\" / \"Number of shares\"",
+      "expression": "= \"profit attributable to shareholders\" / \"number of shares\"",
       "assigned_word": "company"
     },
     {
-      "name": "Price Earning ratio",
+      "name": "price-earnings ratio formula",
       "description": "how many years of the current earnings per share the market pays for one share, the share price divided by the earnings per share, a common valuation measure",
-      "expression": "= \"Share price\" / \"Earnings per share\"",
+      "expression": "= \"share price\" / \"earnings per share formula\"",
       "assigned_word": "company"
     },
     {
-      "name": "Target Price",
-      "description": "the share price that would result from the earnings per share at the price earning ratio that is expected for the company",
-      "expression": "= \"Earnings per share\" * \"Target Price Earning Ratio\"",
+      "name": "target price formula",
+      "description": "the share price that would result from the earnings per share at the price-earnings ratio that is expected for the company",
+      "expression": "= \"earnings per share formula\" * \"target price-earnings ratio\"",
       "assigned_word": "company"
     },
     {
@@ -1193,16 +1196,19 @@
     {
       "words": [
         "Nestlé",
-        "sales",
-        "2014"
+        "research costs",
+        "CHF",
+        "million",
+        "2015"
       ],
       "number": "-1678",
-      "source": "Nestlé Financial Statement 2016"
+      "source": "Nestlé Financial Statement 2016",
+      "description": "the research and development costs of 2015 in the consolidated income statement of 2016, reported as a negative number"
     },
     {
       "words": [
         "Nestlé",
-        "Prepared dishes",
+        "prepared dishes",
         "sales",
         "CHF",
         "million",
@@ -1214,7 +1220,7 @@
     },
     {
       "words": [
-        "Target Price Earning Ratio"
+        "target price-earnings ratio"
       ],
       "number": "15",
       "share": "personal",

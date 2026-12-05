@@ -93,9 +93,9 @@
     },
     {
       "name": "low voltage products",
-      "from": "products",
-      "verb": "of",
-      "to": "low-voltage",
+      "from": "low-voltage",
+      "verb": "kind of",
+      "to": "products",
       "description": "ABB business division (until 2014) for low-voltage switchgear, breakers and control products"
     },
     {

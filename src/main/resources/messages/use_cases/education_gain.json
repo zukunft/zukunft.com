@@ -6,7 +6,7 @@
   "selection": [
     "spending gain for education 2026"
   ],
-  "description": "Use case: the gain calculator of the row education of the start page ranking with its solution spending, a higher and better targeted public spending on education, as shown by the system view 'Calculator' for the phrase 'spending gain for education 2026'. The page takes the potential loss of education of the start page table, 0.55 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the learning poverty that can be avoided by 2030 (the World Bank target to cut it by at least half), the share of this reduction that needs additional money and not only a better use of the existing budgets, and the probability that the spending rises to the needed level and goes to cost-effective approaches in every low and middle income country. With the default drivers the loss reduction is the 5 percent of the start page and the potential gain 0.0275 trillion EUR per year, the 0.03 of the table.",
+  "description": "Use case: the gain calculator of the row education of the start page ranking with its solution spending, a higher and better targeted public spending on education, as shown by the system view 'Calculator' for the phrase 'spending gain for education 2026'. The page takes the potential loss of education of the start page table, 0.55 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the learning poverty that can be avoided by 2030 (the World Bank target to cut it by at least half), the share of this reduction that needs additional money and not only a better use of the existing budgets, and the probability that the spending rises to the needed level and goes to cost-effective approaches in every low and middle income country. With the default drivers the loss reduction is the 10 percent of the start page and the potential gain 0.055 trillion EUR per year, the 0.06 of the table.",
   "words": [
     {
       "name": "zukunft.com"
@@ -574,7 +574,7 @@
     },
     {
       "name": "spending gain for education input fulfillment probability hint",
-      "description": "Probability that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches; assumed at one in five, because two thirds of the low and lower-middle income countries cut their public education spending after the onset of the pandemic {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}",
+      "description": "Probability that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches; assumed at two in five, below even odds because two thirds of the low and lower-middle income countries cut their public education spending after the onset of the pandemic {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}",
       "from": "spending gain for education input fulfillment probability",
       "verb": "has a",
       "to": "calculator hint"
@@ -639,7 +639,7 @@
     },
     {
       "name": "spending gain for education headline hint",
-      "description": "A higher and better targeted education spending avoids {result:spending gain for education loss reduction:1} % of the potential loss of education of {result:spending gain for education potential loss:2} trillion EUR per year, a potential gain of {result:spending gain for education potential gain:4} trillion EUR per year: {result:spending gain for education avoidable share:0} % of the learning poverty is avoidable, {result:spending gain for education funding share:0} % of that needs additional money, and the spending is in place with a probability of {result:spending gain for education fulfillment probability:0} %. With the default drivers the gain is 0.0275 trillion EUR per year, the 0.03 trillion EUR per year of the start page table.",
+      "description": "A higher and better targeted education spending avoids {result:spending gain for education loss reduction:1} % of the potential loss of education of {result:spending gain for education potential loss:2} trillion EUR per year, a potential gain of {result:spending gain for education potential gain:4} trillion EUR per year: {result:spending gain for education avoidable share:0} % of the learning poverty is avoidable, {result:spending gain for education funding share:0} % of that needs additional money, and the spending is in place with a probability of {result:spending gain for education fulfillment probability:0} %. With the default drivers the gain is 0.055 trillion EUR per year, the 0.06 trillion EUR per year of the start page table.",
       "from": "spending gain for education headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -878,7 +878,7 @@
     },
     {
       "name": "spending gain for education note learning poverty",
-      "description": "The start page sets the loss reduction of the education spending equal to an assumed fall of the learning poverty by 5 %. This page keeps the 5 % only as the default result and builds it from the three drivers above: one half avoidable times one half that needs additional money times a probability of one in five that the spending is in place. The learning poverty has risen since the target was set: from 57 % before the pandemic to an estimated 70 % of the ten year olds in low and middle income countries {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, so the avoidable share is a share of a larger rate. The money gap is about USD 97 billion, about 0.09 trillion EUR, per year {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, more than the 0.03 trillion EUR of yearly gain counted here, because the gain of a child who learns to read shows in the earnings of a whole working life, while this page counts only the yearly share of the loss.",
+      "description": "The start page sets the loss reduction of the education spending equal to an assumed fall of the learning poverty by 10 %, at least the loss reduction of structured pedagogy, the biggest of its parts. This page keeps the 10 % only as the default result and builds it from the three drivers above: one half avoidable times one half that needs additional money times a probability of two in five that the spending is in place. The learning poverty has risen since the target was set: from 57 % before the pandemic to an estimated 70 % of the ten year olds in low and middle income countries {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, so the avoidable share is a share of a larger rate. The money gap is about USD 97 billion, about 0.09 trillion EUR, per year {source:UNESCO GEM (2023) Can countries afford their national SDG 4 benchmarks}, more than the 0.06 trillion EUR of yearly gain counted here, because the gain of a child who learns to read shows in the earnings of a whole working life, while this page counts only the yearly share of the loss.",
       "from": "spending gain for education notes",
       "verb": "has a",
       "to": "learning poverty"
@@ -1103,8 +1103,8 @@
         "spending gain for education 2026",
         "spending gain for education fulfillment probability"
       ],
-      "description": "a probability of one in five that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches, because two thirds of these countries cut their education spending after the onset of the pandemic",
-      "number": 0.2
+      "description": "a probability of two in five that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches, below even odds because two thirds of these countries cut their education spending after the onset of the pandemic",
+      "number": 0.4
     },
     {
       "words": [
@@ -1171,8 +1171,8 @@
         "spending gain for education loss reduction",
         "percent"
       ],
-      "number": "0.05",
-      "note": "0.25 * 0.2"
+      "number": "0.1",
+      "note": "0.25 * 0.4"
     },
     {
       "context": [
@@ -1191,8 +1191,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.0275",
-      "note": "0.55 * 0.05"
+      "number": "0.055",
+      "note": "0.55 * 0.1"
     }
   ]
 }

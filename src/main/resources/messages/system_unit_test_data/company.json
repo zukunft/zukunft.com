@@ -48,10 +48,21 @@
       "description": "probability of obtaining the observed result under the null hypothesis"
     },
     {
-      "name": "Equity"
+      "name": "equity",
+      "description": "difference between the value of the assets/interest and the cost of the liabilities of something owned",
+      "refs": [
+        {
+          "name": "Equity_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q827451",
+          "type": "wikidata"
+        }
+      ]
     },
     {
-      "name": "Share"
+      "name": "share"
     },
     {
       "name": "ABB",
@@ -83,7 +94,7 @@
       "name": "statement"
     },
     {
-      "name": "Earnings"
+      "name": "earnings"
     },
     {
       "name": "price",
@@ -213,23 +224,40 @@
       "to": "income"
     },
     {
-      "name": "Share price",
+      "name": "share (equity)",
+      "description": "one unit of ownership in a company, which the share price, the earnings per share and the number of shares count in",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity",
+      "refs": [
+        {
+          "name": "Share_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11692",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "share price",
       "from": "price",
       "verb": "of",
-      "to": "Share"
+      "to": "share (equity)"
     }
   ],
   "formulas": [
     {
       "name": "PE Ratio",
       "description": "the price earning ratio of a share, the share price divided by the earnings per share, a sample of a simple ratio calculation for the system tests",
-      "expression": "= \"Share price\" / \"Earnings\"",
-      "assigned_word": "Share"
+      "expression": "= \"share price\" / \"earnings\"",
+      "assigned_word": "share (equity)"
     },
     {
       "name": "scale pence to Pound",
       "description": "to convert amounts in pence to pounds sterling and the other way round, e.g. a share price quoted in pence on the London stock exchange",
-      "expression": "\"Pound (sterling)\" = \"pence\" * 100",
+      "expression": "\"Pound (sterling)\" = \"pence\" / 100",
       "assigned_word": "pence"
     }
   ],

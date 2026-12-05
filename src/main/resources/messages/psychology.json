@@ -293,7 +293,7 @@
       "description": "consequence that will strengthen an organism's future behavior whenever that behavior is preceded by a specific antecedent stimulus",
       "refs": [
         {
-          "name": "Reinforcement",
+          "name": "Reinforcement_(psychology)",
           "type": "wikipedia"
         },
         {
@@ -511,7 +511,7 @@
     },
     {
       "name": "schizophrenia",
-      "description": "psychotic disorder characterized by emotional responsiveness and disintegration of thought process",
+      "description": "psychotic disorder characterized by poor (blunted) emotional responsiveness and disintegration of thought process",
       "refs": [
         {
           "name": "Schizophrenia",
@@ -710,14 +710,14 @@
     },
     {
       "name": "sensation",
-      "description": "physiological capacity of organisms that provides data for perception",
+      "description": "the detection of external or internal stimulation by the body",
       "refs": [
         {
           "name": "Sensation_(psychology)",
           "type": "wikipedia"
         },
         {
-          "name": "Q173253",
+          "name": "Q3955369",
           "type": "wikidata"
         }
       ]
@@ -751,18 +751,7 @@
       ]
     },
     {
-      "name": "stress",
-      "description": "psychological feeling of strain and pressure, that could increase the risk of strokes, heart attacks, ulcers, and mental illnesses such as depression and aggravation of a pre-existing condition",
-      "refs": [
-        {
-          "name": "Stress_(psychology)",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q3500368",
-          "type": "wikidata"
-        }
-      ]
+      "name": "stress"
     },
     {
       "name": "coping",
@@ -1008,10 +997,10 @@
       "name": "trait"
     },
     {
-      "name": "Big"
+      "name": "big"
     },
     {
-      "name": "Five"
+      "name": "five"
     },
     {
       "name": "traits"
@@ -1278,7 +1267,7 @@
     },
     {
       "name": "short-term memory",
-      "description": "the memory process that deals with the storage, retrieval and modification of information received a short time (up to about 30 minutes) ago. see Wikipedia: Short-term memory (Q18599)",
+      "description": "the capacity for holding a small amount of information in an active, readily available state for a short interval; without rehearsal it lasts only seconds (about 15 to 30 seconds). see Wikipedia: Short-term memory (Q18599)",
       "from": "memory",
       "verb": "kind of",
       "to": "short-term"
@@ -1415,9 +1404,9 @@
     },
     {
       "name": "Big Five",
-      "from": "Five",
+      "from": "five",
       "verb": "kind of",
-      "to": "Big"
+      "to": "big"
     },
     {
       "name": "personality traits",
@@ -1466,10 +1455,27 @@
       "to": "post"
     },
     {
+      "name": "stress (psychology)",
+      "description": "psychological feeling of strain and pressure, that could increase the risk of strokes, heart attacks, ulcers, and mental illnesses such as depression and aggravation of a pre-existing condition; the psychology reading of the ambiguous word 'stress', displayed as 'stress' with 'psychology' shown only in the tooltip",
+      "from": "stress",
+      "verb": "must be one of",
+      "to": "psychology",
+      "refs": [
+        {
+          "name": "Stress_(psychology)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q3500368",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
       "name": "stress disorder",
       "from": "disorder",
       "verb": "of",
-      "to": "stress"
+      "to": "stress (psychology)"
     },
     {
       "name": "post-traumatic stress disorder",
@@ -1526,8 +1532,21 @@
       "to": "just-noticeable"
     },
     {
-      "name": "Weber-Fechner",
+      "name": "Weber (psychology)",
+      "description": "Ernst Heinrich Weber, German physician and one of the founders of experimental psychology, after whom the Weber fraction and the Weber-Fechner law are named; the psychology reading of the ambiguous word 'Weber', displayed as 'Weber' with 'psychology' shown only in the tooltip",
       "from": "Weber",
+      "verb": "must be one of",
+      "to": "psychology",
+      "refs": [
+        {
+          "name": "Ernst_Heinrich_Weber",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Weber-Fechner",
+      "from": "Weber (psychology)",
       "verb": "and",
       "to": "Fechner"
     },
@@ -1609,7 +1628,7 @@
       "description": "the constant ratio of the just-noticeable difference to the magnitude of the original stimulus",
       "from": "fraction",
       "verb": "of",
-      "to": "Weber"
+      "to": "Weber (psychology)"
     },
     {
       "name": "stimulus intensity",
@@ -2189,7 +2208,7 @@
       "to": "psychometrics"
     },
     {
-      "from": "stress",
+      "from": "stress (psychology)",
       "verb": "is part of",
       "to": "health psychology"
     },

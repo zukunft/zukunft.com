@@ -576,6 +576,9 @@
       "name": "verdict"
     },
     {
+      "name": "sources"
+    },
+    {
       "name": "assumed"
     },
     {
@@ -1074,7 +1077,7 @@
     },
     {
       "name": "sliding scale",
-      "from": "sliding",
+      "from": "scale",
       "verb": "kind of",
       "to": "sliding",
       "description": "the ESTV burden by income class that the page turns into normal-rate spending"
@@ -1401,6 +1404,12 @@
       "to": "scale"
     },
     {
+      "name": "calculator sources",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
       "name": "yes verdict",
       "from": "calculator verdict",
       "verb": "can be",
@@ -1431,7 +1440,14 @@
       "from": "AHV financing vote",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The Swiss electorate decides on the federal decree on the additional financing of the AHV by an increase of the value added tax. The 13th AHV pension, accepted by 58 % of the voters in March 2024, is paid for the first time in December 2026 to 2.6 million pensioners whatever the outcome; it costs 4.2 billion CHF in 2026 and more than 5 billion CHF a year from 2035. Parliament decided in June 2026 to cover part of it by raising the normal VAT rate by 0.4 percentage points from 8.1 to 8.5 %, the hotel rate from 3.8 to 4.0 % and leaving the reduced rate of 2.6 % on food, medicines, books and newspapers unchanged; the Federal Council had asked for 0.7 points and the Council of States for 0.4 points plus 0.2 points of payroll contributions, a cut of the federal contribution was rejected by both chambers [1][4]. A VAT change amends the constitution, so the people and the cantons vote. The increase would apply from 2028 at the earliest and bring the AHV about 1.4 billion CHF a year from 2029, with the federal contribution roughly half of the cost of the 13th pension [1][2]. The Federal Council, the National Council (108 to 85) and the Council of States (28 to 13), the SP, the Greens, the Centre, the GLP, the EVP and the unions' federation SGB say yes; the FDP, the SVP, the employers, the trades and the public service union VPOD say no; the first polls put the opponents slightly ahead [6][8][9][10]. Below are the arguments of both sides with their numbers, then a calculator: say what you spend and earn, say how a no would be paid for instead, and see whether the VAT or the alternative costs your household more - and what that suggests for your vote."
+      "description": "The Swiss electorate decides on the federal decree on the additional financing of the AHV by an increase of the value added tax. The 13th AHV pension, accepted by 58 % of the voters in March 2024, is paid for the first time in December 2026 to 2.6 million pensioners whatever the outcome; it costs 4.2 billion CHF in 2026 and more than 5 billion CHF a year from 2035. Parliament decided in June 2026 to cover part of it by raising the normal VAT rate by 0.4 percentage points from 8.1 to 8.5 %, the hotel rate from 3.8 to 4.0 % and leaving the reduced rate of 2.6 % on food, medicines, books and newspapers unchanged; the Federal Council had asked for 0.7 points and the Council of States for 0.4 points plus 0.2 points of payroll contributions, a cut of the federal contribution was rejected by both chambers {source:BSV vote page 13th AHV pension}{source:Parliament Q&A financing 13th AHV pension June 2026}. A VAT change amends the constitution, so the people and the cantons vote. The increase would apply from 2028 at the earliest and bring the AHV about 1.4 billion CHF a year from 2029, with the federal contribution roughly half of the cost of the 13th pension {source:BSV vote page 13th AHV pension}{source:BSV financial perspectives July 2026}. The Federal Council, the National Council (108 to 85) and the Council of States (28 to 13), the SP, the Greens, the Centre, the GLP, the EVP and the unions' federation SGB say yes; the FDP, the SVP, the employers, the trades and the public service union VPOD say no; the first polls put the opponents slightly ahead {source:SRF overview financing 13th AHV pension}{source:Blick yes alliance presentation}{source:20 Minuten VPOD says no}{source:watson YouGov poll October 2026}. Below are the arguments of both sides with their numbers, then a calculator: say what you spend and earn, say how a no would be paid for instead, and see whether the VAT or the alternative costs your household more - and what that suggests for your vote."
+    },
+    {
+      "name": "AHV financing vote sources",
+      "from": "AHV financing vote",
+      "verb": "has a",
+      "to": "calculator sources",
+      "description": "{source:BSV vote page 13th AHV pension}{source:BSV financial perspectives July 2026}{source:Federal Council recommendation 5 October 2026}{source:Parliament Q&A financing 13th AHV pension June 2026}{source:blue News ESTV household burden}{source:SRF overview financing 13th AHV pension}{source:cash FDP campaign launch}{source:Blick yes alliance presentation}{source:20 Minuten VPOD says no}{source:watson YouGov poll October 2026}{source:compenswiss result 2025}{source:Parliament National Council debate September 2025}{source:20 Minuten Federal Council arguments}{source:BFS household scenarios 2025-2055}{source:swissinfo final vote and social partners}{source:Blick shopping tourism}{source:Blick Ecoplan payroll incidence 2024}"
     },
     {
       "name": "AHV financing vote model limits",
@@ -1477,7 +1493,7 @@
       "from": "AHV financing vote input normal-rate spending",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Clothes, furniture, electronics, restaurants, hairdresser, cars, fuel; not rent, premiums, food or medicines. ESTV: 7 CHF a month of extra VAT below 4'600 CHF of income, 13 CHF in the middle class, 15 CHF on average, 28 CHF above 13'400 CHF, i.e. about 1'900 to 7'600 CHF of normal-rate spending [5]"
+      "description": "Clothes, furniture, electronics, restaurants, hairdresser, cars, fuel; not rent, premiums, food or medicines. ESTV: 7 CHF a month of extra VAT below 4'600 CHF of income, 13 CHF in the middle class, 15 CHF on average, 28 CHF above 13'400 CHF, i.e. about 1'900 to 7'600 CHF of normal-rate spending {source:blue News ESTV household burden}"
     },
     {
       "name": "AHV financing vote input normal-rate spending tag",
@@ -1504,7 +1520,7 @@
       "from": "AHV financing vote input wage",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Gross wages of all earners in the household; the ESTV average household has 9'900 CHF of income including pensions [5]; 0 for a retired household"
+      "description": "Gross wages of all earners in the household; the ESTV average household has 9'900 CHF of income including pensions {source:blue News ESTV household burden}; 0 for a retired household"
     },
     {
       "name": "AHV financing vote input wage tag",
@@ -1537,7 +1553,7 @@
       "from": "AHV financing vote input VAT increase",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The decree: 0.4 points from 8.1 to 8.5 %; the Federal Council had proposed 0.7 [1][4]"
+      "description": "The decree: 0.4 points from 8.1 to 8.5 %; the Federal Council had proposed 0.7 {source:BSV vote page 13th AHV pension}{source:Parliament Q&A financing 13th AHV pension June 2026}"
     },
     {
       "name": "AHV financing vote input VAT increase tag",
@@ -1570,7 +1586,7 @@
       "from": "AHV financing vote input payroll share",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The Council of States wanted 0.2 points of payroll contributions, SP, Greens and VPOD prefer them, FDP and SVP reject them as well; the AHV 2030 scenarios combine VAT and payroll [4][12]"
+      "description": "The Council of States wanted 0.2 points of payroll contributions, SP, Greens and VPOD prefer them, FDP and SVP reject them as well; the AHV 2030 scenarios combine VAT and payroll {source:Parliament Q&A financing 13th AHV pension June 2026}{source:Parliament National Council debate September 2025}"
     },
     {
       "name": "AHV financing vote input payroll share tag",
@@ -1603,7 +1619,7 @@
       "from": "AHV financing vote input federal share",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The FDP's answer: savings elsewhere in the 90 billion CHF federal budget [5][7]; what neither share covers stays unfunded and is taken from the AHV fund"
+      "description": "The FDP's answer: savings elsewhere in the 90 billion CHF federal budget {source:blue News ESTV household burden}{source:cash FDP campaign launch}; what neither share covers stays unfunded and is taken from the AHV fund"
     },
     {
       "name": "AHV financing vote input federal share tag",
@@ -1636,7 +1652,7 @@
       "from": "AHV financing vote input unfunded weight",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "1: a franc missing in the fund has to be raised later from your household by the next reform; 0: the fund's reserves can carry it and the missing francs cost you nothing (VPOD) [9]"
+      "description": "1: a franc missing in the fund has to be raised later from your household by the next reform; 0: the fund's reserves can carry it and the missing francs cost you nothing (VPOD) {source:20 Minuten VPOD says no}"
     },
     {
       "name": "AHV financing vote input unfunded weight tag",
@@ -1675,7 +1691,7 @@
       "from": "AHV financing vote input pass-through",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The ESTV assumes that firms pass the increase on in full; retailers under price pressure may absorb part of it [5]"
+      "description": "The ESTV assumes that firms pass the increase on in full; retailers under price pressure may absorb part of it {source:blue News ESTV household burden}"
     },
     {
       "name": "AHV financing vote input pass-through tag",
@@ -1708,7 +1724,7 @@
       "from": "AHV financing vote assumption VAT yield",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "BSV: 0.4 points bring about 1.4 billion CHF a year from 2029, about 1 billion in the first year 2028 [1][4]"
+      "description": "BSV: 0.4 points bring about 1.4 billion CHF a year from 2029, about 1 billion in the first year 2028 {source:BSV vote page 13th AHV pension}{source:Parliament Q&A financing 13th AHV pension June 2026}"
     },
     {
       "name": "AHV financing vote assumption VAT yield tag",
@@ -1735,7 +1751,7 @@
       "from": "AHV financing vote assumption payroll yield",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Contributions were 70 % of the AHV's 55 billion CHF of revenue in 2025 at a rate of 8.7 %, i.e. about 4.4 billion CHF per point [1]"
+      "description": "Contributions were 70 % of the AHV's 55 billion CHF of revenue in 2025 at a rate of 8.7 %, i.e. about 4.4 billion CHF per point {source:BSV vote page 13th AHV pension}"
     },
     {
       "name": "AHV financing vote assumption payroll yield tag",
@@ -1801,7 +1817,7 @@
       "from": "AHV financing vote assumption household count",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "BFS household scenarios: about 4 million in 2025, 4.5 million in 2045 [14]"
+      "description": "BFS household scenarios: about 4 million in 2025, 4.5 million in 2035 {source:BFS household scenarios 2025-2055}"
     },
     {
       "name": "AHV financing vote assumption household count tag",
@@ -1867,7 +1883,7 @@
       "from": "AHV financing vote assumption indirect cost",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Lower growth, shopping tourism, lost jobs: BAK Economics for the FDP sees output 3.6 billion CHF lower after ten years, about 90 CHF per household and year; the FDP's 545 CHF include the direct VAT [7]"
+      "description": "Lower growth, shopping tourism, lost jobs: BAK Economics for the FDP sees output 3.6 billion CHF lower after ten years, about 90 CHF per household and year; the FDP's 545 CHF include the direct VAT {source:cash FDP campaign launch}"
     },
     {
       "name": "AHV financing vote assumption indirect cost tag",
@@ -1900,7 +1916,7 @@
       "from": "AHV financing vote assumption 13th AHV pension",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "4.2 billion CHF in 2026, about 4.5 in 2030 and 5.4 in 2040 [4]"
+      "description": "4.2 billion CHF in 2026, about 4.5 in 2030 and 5.4 in 2040 {source:Parliament Q&A financing 13th AHV pension June 2026}"
     },
     {
       "name": "AHV financing vote assumption 13th AHV pension tag",
@@ -1933,7 +1949,7 @@
       "from": "AHV financing vote assumption federal contribution",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Fixed by law; the Federal Council's cut to 19.5 % was rejected, so the Confederation pays over 900 million CHF of the 13th pension in 2030 [1][4]"
+      "description": "Fixed by law; the Federal Council's cut to 19.5 % was rejected, so the Confederation pays over 900 million CHF of the 13th pension in 2030 {source:BSV vote page 13th AHV pension}{source:Parliament Q&A financing 13th AHV pension June 2026}"
     },
     {
       "name": "AHV financing vote assumption federal contribution tag",
@@ -1966,7 +1982,7 @@
       "from": "AHV financing vote assumption pay-as-you-go deficit",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "BSV reference scenario of July 2026, prices of 2025: 1.3 billion CHF in 2026, 2.7 in 2030, 4.9 in 2035 [2]"
+      "description": "BSV reference scenario of July 2026, prices of 2025: 1.3 billion CHF in 2026, 2.7 in 2030, 4.9 in 2035 {source:BSV financial perspectives July 2026}"
     },
     {
       "name": "AHV financing vote assumption pay-as-you-go deficit tag",
@@ -1999,7 +2015,7 @@
       "from": "AHV financing vote assumption no scenario",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "BSV: about 50 %; the law wants the fund as a rule not to fall below 100 % [1][11]"
+      "description": "BSV: about 50 %; the law wants the fund as a rule not to fall below 100 % {source:BSV vote page 13th AHV pension}{source:compenswiss result 2025}"
     },
     {
       "name": "AHV financing vote assumption no scenario tag",
@@ -2032,7 +2048,7 @@
       "from": "AHV financing vote assumption yes scenario",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "BSV: just under 70 % [1]"
+      "description": "BSV: just under 70 % {source:BSV vote page 13th AHV pension}"
     },
     {
       "name": "AHV financing vote assumption yes scenario tag",
@@ -2065,7 +2081,7 @@
       "from": "AHV financing vote assumption expenditure",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "About 53 billion CHF in 2025 including the pay-as-you-go surplus of 1.8 billion [1][11]; grows with the number of pensioners and the wages"
+      "description": "About 53 billion CHF in 2025 including the pay-as-you-go surplus of 1.8 billion {source:BSV vote page 13th AHV pension}{source:compenswiss result 2025}; grows with the number of pensioners and the wages"
     },
     {
       "name": "AHV financing vote assumption expenditure tag",
@@ -2098,7 +2114,7 @@
       "from": "AHV financing vote assumption delay",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Counted from 2028: the reform AHV 2030 reaches Parliament in spring 2027, a new VAT needs another popular vote; the 0.4 points took two years from the message to the vote [1]"
+      "description": "Counted from 2028: the reform AHV 2030 reaches Parliament in spring 2027, a new VAT needs another popular vote; the 0.4 points took two years from the message to the vote {source:BSV vote page 13th AHV pension}"
     },
     {
       "name": "AHV financing vote assumption delay tag",
@@ -2131,7 +2147,7 @@
       "from": "AHV financing vote assumption 13th AHV pension received",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "Up to 2'520 CHF for a single person and 3'780 CHF for a couple, paid in any case; only shifts the bottom line, not the difference [1]"
+      "description": "Up to 2'520 CHF for a single person and 3'780 CHF for a couple, paid in any case; only shifts the bottom line, not the difference {source:BSV vote page 13th AHV pension}"
     },
     {
       "name": "AHV financing vote assumption 13th AHV pension received tag",
@@ -2164,7 +2180,7 @@
       "from": "AHV financing vote assumption consumption share",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "ESTV: pensioner households pay 7 to 25 CHF a month against 15 on average [5]; only used for the generation row"
+      "description": "ESTV: pensioner households pay 7 to 25 CHF a month against 15 on average {source:blue News ESTV household burden}; only used for the generation row"
     },
     {
       "name": "AHV financing vote assumption consumption share tag",
@@ -2535,7 +2551,7 @@
       "from": "yes verdict",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The VAT increase costs your household {yes cost} CHF a year; the way a no would be paid for instead ({payroll share} % payroll contributions, {federal share} % federal savings and {unfunded share} % left unfunded) costs {no cost} CHF. The VAT path is {difference} CHF a year cheaper for you, and it covers {coverage yes} % of the 13th pension against {coverage no} % on the no path."
+      "description": "The VAT increase costs your household {result:yes cost:0} CHF a year; the way a no would be paid for instead ({result:payroll share:0} % payroll contributions, {result:federal share:0} % federal savings and {result:unfunded part:0} % left unfunded) costs {result:no cost:0} CHF. The VAT path minus the no path makes {result:cost difference:0} CHF a year, so the VAT is the cheaper way for you, and it covers at least as much of the 13th pension as the no path (row Coverage of the 13th pension)."
     },
     {
       "name": "no verdict label",
@@ -2549,7 +2565,7 @@
       "from": "no verdict",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The VAT increase costs your household {yes cost} CHF a year; the way a no would be paid for instead ({payroll share} % payroll contributions, {federal share} % federal savings and {unfunded share} % left unfunded) costs {no cost} CHF. The no path is {difference} CHF a year cheaper for you; it covers {coverage no} % of the 13th pension against {coverage yes} % with the VAT."
+      "description": "The VAT increase costs your household {result:yes cost:0} CHF a year; the way a no would be paid for instead ({result:payroll share:0} % payroll contributions, {result:federal share:0} % federal savings and {result:unfunded part:0} % left unfunded) costs {result:no cost:0} CHF. The VAT path costs you {result:cost difference:0} CHF a year more than the no path; the no path covers at most as much of the 13th pension as the VAT (row Coverage of the 13th pension)."
     },
     {
       "name": "open verdict label",
@@ -2563,7 +2579,7 @@
       "from": "open verdict",
       "verb": "has a",
       "to": "calculator hint",
-      "description": "The difference of {difference} CHF a year is within your threshold of {threshold} CHF: the cost argument does not settle the vote; weigh the fairness between generations, the stability of the AHV, the purchasing power of other households and the chances of a reform instead. The break-even spending is {break-even spending} CHF a month."
+      "description": "The difference of {result:cost difference:0} CHF a year is within your threshold of {result:decision threshold:0} CHF: the cost argument does not settle the vote; weigh the fairness between generations, the stability of the AHV, the purchasing power of other households and the chances of a reform instead. The break-even spending is {result:break-even spending:0} CHF a month."
     },
     {
       "name": "AHV financing vote result columns",
@@ -3257,7 +3273,7 @@
       "from": "vote argument",
       "verb": "supports",
       "to": "pro argument",
-      "description": "Without new revenue the AHV's pay-as-you-go deficit grows from more than 1 billion CHF in 2026 to almost 5 billion CHF in 2035; the VAT halves the deficit of 2030 from 2.7 to 1.2 billion CHF and keeps the fund at about 70 % of a year's expenditure in 2035 instead of 50 %. [1][2]"
+      "description": "Without new revenue the AHV's pay-as-you-go deficit grows from more than 1 billion CHF in 2026 to almost 5 billion CHF in 2035; the VAT halves the deficit of 2030 from 2.7 to 1.2 billion CHF and keeps the fund at about 70 % of a year's expenditure in 2035 instead of 50 %. {source:BSV vote page 13th AHV pension}{source:BSV financial perspectives July 2026}"
     },
     {
       "name": "vote argument label",
@@ -3276,7 +3292,7 @@
       "from": "generation argument",
       "verb": "supports",
       "to": "pro argument",
-      "description": "Payroll contributions would fall on the working population alone; the VAT reaches consumption, so pensioner households contribute 7 to 25 CHF a month, and tourists pay too. The Federal Council calls it the fairest base. [5][13]"
+      "description": "Payroll contributions would fall on the working population alone; the VAT reaches consumption, so pensioner households contribute 7 to 25 CHF a month, and tourists pay too. The Federal Council calls it the fairest base. {source:blue News ESTV household burden}{source:20 Minuten Federal Council arguments}"
     },
     {
       "name": "generation argument label",
@@ -3301,7 +3317,7 @@
       "from": "moderation argument",
       "verb": "supports",
       "to": "pro argument",
-      "description": "The Federal Tax Administration puts the extra VAT at 15 CHF a month for the average household, 7 CHF below 4'600 CHF of income and 28 CHF above 13'400 CHF; food, medicines and women's hygiene products stay at 2.6 %. [5]"
+      "description": "The Federal Tax Administration puts the extra VAT at 15 CHF a month for the average household, 7 CHF below 4'600 CHF of income and 28 CHF above 13'400 CHF; food, medicines and women's hygiene products stay at 2.6 %. {source:blue News ESTV household burden}"
     },
     {
       "name": "moderation argument label",
@@ -3326,7 +3342,7 @@
       "from": "redistribution argument",
       "verb": "supports",
       "to": "pro argument",
-      "description": "Nine of ten people get more out of the AHV than they pay in; high earners consume more and so pay more VAT, but never receive more than the maximum pension of 2'520 CHF a month. [5][8]"
+      "description": "Nine of ten people get more out of the AHV than they pay in; high earners consume more and so pay more VAT, but never receive more than the maximum pension of 2'520 CHF a month. {source:blue News ESTV household burden}{source:Blick yes alliance presentation}"
     },
     {
       "name": "redistribution argument label",
@@ -3351,7 +3367,7 @@
       "from": "retirement age argument",
       "verb": "supports",
       "to": "pro argument",
-      "description": "The 4 to 5 billion CHF a year stay unfunded either way; the SGB warns that the opponents aim at a higher retirement age for all, the next reform AHV 2030 reaches Parliament in spring 2027. [1][8]"
+      "description": "The 4 to 5 billion CHF a year stay unfunded either way; the SGB warns that the opponents aim at a higher retirement age for all, the next reform AHV 2030 reaches Parliament in spring 2027. {source:BSV vote page 13th AHV pension}{source:Blick yes alliance presentation}"
     },
     {
       "name": "retirement age argument label",
@@ -3376,7 +3392,7 @@
       "from": "compromise argument",
       "verb": "supports",
       "to": "pro argument",
-      "description": "Parliament settled on the minimum after two years: no payroll contributions, no cut of the federal contribution, 0.4 instead of 0.7 points; a cheap tax to collect that Switzerland has used for the AHV since 1999. [4][6]"
+      "description": "Parliament settled on the minimum after two years: no payroll contributions, no cut of the federal contribution, 0.4 instead of 0.7 points; a cheap tax to collect that Switzerland has used for the AHV since 1999. {source:Parliament Q&A financing 13th AHV pension June 2026}{source:SRF overview financing 13th AHV pension}"
     },
     {
       "name": "compromise argument label",
@@ -3401,7 +3417,7 @@
       "from": "reform argument",
       "verb": "supports",
       "to": "contra argument",
-      "description": "The most convincing argument in the polls: the gaps of the AHV should be closed by structural reform, not by taxes and levies. The FDP's model: if the fund falls below 90 %, the VAT rises by 0.5 points and the reference age by six months; the Confederation's 90 billion CHF a year must suffice. [5][10][12]"
+      "description": "The most convincing argument in the polls: the gaps of the AHV should be closed by structural reform, not by taxes and levies. The FDP's model: if the fund falls below 90 %, the VAT rises by 0.5 points and the reference age by six months; the Confederation's 90 billion CHF a year must suffice. {source:blue News ESTV household burden}{source:watson YouGov poll October 2026}{source:Parliament National Council debate September 2025}"
     },
     {
       "name": "reform argument label",
@@ -3420,7 +3436,7 @@
       "from": "coverage argument",
       "verb": "supports",
       "to": "contra argument",
-      "description": "The 1.4 to 1.5 billion CHF cover a third of the 4.2 to 5.4 billion CHF, the increase is unlimited in time and not tied to any reform; the FDP speaks of a \"VAT swindle\" and salami tactics, the AHV 2030 scenarios already contain the next increase. [4][7]"
+      "description": "The 1.4 to 1.5 billion CHF cover a third of the 4.2 to 5.4 billion CHF, the increase is unlimited in time and not tied to any reform; the FDP speaks of a \"VAT swindle\" and salami tactics, the AHV 2030 scenarios already contain the next increase. {source:Parliament Q&A financing 13th AHV pension June 2026}{source:cash FDP campaign launch}"
     },
     {
       "name": "coverage argument label",
@@ -3445,7 +3461,7 @@
       "from": "purchasing power argument",
       "verb": "supports",
       "to": "contra argument",
-      "description": "Households already carry rising premiums, rents and prices; BAK Economics for the FDP puts the cost at 545 CHF per household and year and the loss of output at 3.6 billion CHF after ten years, with retail, restaurants and SMEs hit hardest and shopping tourism of more than 10 billion CHF a year growing. [7][16]"
+      "description": "Households already carry rising premiums, rents and prices; BAK Economics for the FDP puts the cost at 545 CHF per household and year and the loss of output at 3.6 billion CHF after ten years, with retail, restaurants and SMEs hit hardest and shopping tourism of more than 10 billion CHF a year growing. {source:cash FDP campaign launch}{source:Blick shopping tourism}"
     },
     {
       "name": "purchasing power argument label",
@@ -3470,7 +3486,7 @@
       "from": "regressivity argument",
       "verb": "supports",
       "to": "contra argument",
-      "description": "Low-income households spend a larger share of their income, so the VAT weighs more on them; the public service union VPOD and the left wing wanted payroll contributions, which rise with the wage. [6][9][12]"
+      "description": "Low-income households spend a larger share of their income, so the VAT weighs more on them; the public service union VPOD and the left wing wanted payroll contributions, which rise with the wage. {source:SRF overview financing 13th AHV pension}{source:20 Minuten VPOD says no}{source:Parliament National Council debate September 2025}"
     },
     {
       "name": "regressivity argument label",
@@ -3495,7 +3511,7 @@
       "from": "fund argument",
       "verb": "supports",
       "to": "contra argument",
-      "description": "The fund holds about 45 billion CHF, earned 6.3 % in 2025 and made more than 10 billion CHF in two years; the VPOD calls it a record and sees no urgency. [9][11]"
+      "description": "The fund holds about 45 billion CHF, earned 6.3 % in 2025 and made more than 10 billion CHF in two years; the VPOD calls it a record and sees no urgency. {source:20 Minuten VPOD says no}{source:compenswiss result 2025}"
     },
     {
       "name": "fund argument label",
@@ -3520,7 +3536,7 @@
       "from": "farmers argument",
       "verb": "supports",
       "to": "contra argument",
-      "description": "Many farms do not settle VAT and bear the higher input cost themselves; the employers' association warns of the undesired macroeconomic effects of a permanent VAT increase. [5][15]"
+      "description": "Many farms do not settle VAT and bear the higher input cost themselves; the employers' association warns of the undesired macroeconomic effects of a permanent VAT increase. {source:blue News ESTV household burden}{source:swissinfo final vote and social partners}"
     },
     {
       "name": "farmers argument label",
@@ -3724,7 +3740,7 @@
     {
       "name": "coverage yes formula",
       "description": "the share of the 13th pension that is paid for on the yes path: the federal contribution plus the extra VAT revenue, divided by the cost of the 13th pension",
-      "expression": "\"pension coverage\",\"yes scenario\" = ( \"federal contribution to the 13th pension\" + \"extra VAT revenue\" ) / \"13th AHV pension\",\"cost\"",
+      "expression": "\"13th pension coverage\",\"yes scenario\" =( \"federal contribution to the 13th pension\" + \"extra VAT revenue\" ) / \"13th AHV pension\",\"cost\"",
       "assigned": [
         "federal contribution to the 13th pension",
         "extra VAT revenue"
@@ -3733,7 +3749,7 @@
     {
       "name": "coverage no formula",
       "description": "the share of the 13th pension that is paid for on the no path: the federal contribution plus the replacement revenue, divided by the cost of the 13th pension",
-      "expression": "\"pension coverage\",\"no scenario\" = ( \"federal contribution to the 13th pension\" + \"payroll revenue\" + \"federal savings\" ) / \"13th AHV pension\",\"cost\"",
+      "expression": "\"13th pension coverage\",\"no scenario\" =( \"federal contribution to the 13th pension\" + \"payroll revenue\" + \"federal savings\" ) / \"13th AHV pension\",\"cost\"",
       "assigned": [
         "federal contribution to the 13th pension",
         "payroll revenue",
@@ -3908,7 +3924,7 @@
       ],
       "number": "4050",
       "source": "blue News ESTV household burden",
-      "description": "the first input of the page: the spending of the ESTV average household at the normal rate, derived from its 15 CHF a month of extra VAT: 15 times 108.1 divided by 0.4 divided by 12 equals about 4'050"
+      "description": "the first input of the page: the spending of the ESTV average household at the normal rate, derived from its 15 CHF a month of extra VAT: 15 times 108.1 divided by 0.4 equals about 4'050"
     },
     {
       "words": [

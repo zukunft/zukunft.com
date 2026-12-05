@@ -9,8 +9,11 @@
   ],
   "words": [
     {
-      "name": "100ml",
-      "type": "scaled_measure"
+      "name": "100"
+    },
+    {
+      "name": "ml",
+      "type": "measure_unit"
     },
     {
       "name": "gram",
@@ -61,6 +64,13 @@
     }
   ],
   "triples": [
+    {
+      "name": "100ml",
+      "from": "100",
+      "verb": "times",
+      "to": "ml",
+      "type": "scaled_measure"
+    },
     {
       "name": "sauce hollandaise",
       "from": "sauce",

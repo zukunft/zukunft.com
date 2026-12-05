@@ -210,6 +210,9 @@
       "name": "union"
     },
     {
+      "name": "political"
+    },
+    {
       "name": "Netherlands",
       "description": "a country in north-western Europe on the North Sea",
       "refs": [
@@ -311,8 +314,15 @@
       "to": "black-box"
     },
     {
-      "name": "European Union",
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
       "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe"
     },

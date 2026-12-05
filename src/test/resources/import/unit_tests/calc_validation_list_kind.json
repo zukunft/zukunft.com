@@ -37,6 +37,9 @@
     {
       "name": "kg",
       "type": "measure_unit"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
@@ -75,7 +78,8 @@
         "fruit basket",
         "apple",
         "weight",
-        "kg"
+        "kg",
+        "assumed"
       ],
       "number": "2"
     },
@@ -84,7 +88,8 @@
         "fruit basket",
         "pear",
         "weight",
-        "kg"
+        "kg",
+        "assumed"
       ],
       "number": "3"
     },
@@ -93,7 +98,8 @@
         "fruit basket",
         "cherry",
         "weight",
-        "kg"
+        "kg",
+        "assumed"
       ],
       "number": "0.5"
     },
@@ -102,7 +108,8 @@
         "fruit basket",
         "lid",
         "weight",
-        "kg"
+        "kg",
+        "assumed"
       ],
       "number": "1"
     }

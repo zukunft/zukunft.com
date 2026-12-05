@@ -8,7 +8,10 @@
   ],
   "words": [
     {
-      "name": "fruit basket"
+      "name": "fruit"
+    },
+    {
+      "name": "basket"
     },
     {
       "name": "apple"
@@ -25,6 +28,17 @@
     {
       "name": "kg",
       "type": "measure_unit"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "fruit basket",
+      "from": "basket",
+      "verb": "of",
+      "to": "fruit"
     }
   ],
   "formulas": [
@@ -47,7 +61,8 @@
         "fruit basket",
         "apple",
         "weight",
-        "kg"
+        "kg",
+        "assumed"
       ],
       "number": "2"
     }
@@ -58,7 +73,8 @@
         "fruit basket",
         "apple",
         "weight",
-        "kg"
+        "kg",
+        "assumed"
       ],
       "formula": "weight of the pear",
       "words": [

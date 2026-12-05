@@ -1,82 +1,12 @@
 # pending - list of planned llm prompts with prio 1
 
-## data review
+## update the ids of the hand made samples by the test
 
-### atom words of the split joined words
-
-the split of the joined words into triples left these points of the data:
-- `union` of math.json is the set union, but European Union = {Europe of union} uses it as a political union; the same
-  for `multiple` (more than one in problem_citizen_participation_solutions.json, a valuation multiple in
-  share_buy_sell_abb.json), `self` and `round` (conformity_mri_berns.json describes a self rating and a round of a
-  procedure, used for self-consumption and round-trip) and `ETH` (the ISO code of Ethiopia, used for ETH Zurich): each
-  needs the `must be one of` qualifier triples of docs/llm/json_structure.md
-- the words `in` and `on` (feed-in, lock-in, in-house, on-carriage) have the names of the verbs in and on, like the
-  existing word `limits`
-- the XBRL fileset has the lower case words africa, america, europe, european, off and non, and wind_investment.json
-  the word North, next to Africa, America, Europe, off, non and north of the main data
-- the converter of the wikipedia country list (import/wikipedia/country-ISO-3166.json) still writes South Africa and
-  South Sudan as words, while the main country-ISO-3166.json has them as triples
-- the symbol Rp stands for the Indonesian rupiah in currencies.json and for the Swiss Rappen in npp_ch_vote.json
-- the test import import/ABB_2013.json names {products of low-voltage} "low voltage products", which the XBRL
-  fileset uses for {low voltage kind of products}
-
-## add system triples for add views
-
-see /docs/llm/coding.md and to reduce the number of re-pin needed try to add all system triples needed and do:
-
-add system triples to be able to define mandatory and suggested phrases, values and formulas for a new phrase.
-E.g. if a new global problem is added it should be possible to define via triples that the potential loss also needs to be added
-
-add system triple to switch on and off a add button to a table e.g. to add a global problem to http://localhost/http/view.php?m=1&dla=table_chart&dls=20
-
-suggest other system triples that might be useful 
-
-review:
-- the start table of http://localhost/http/view.php?m=1&dla=table_chart&dls=20 is the component type CALC_SHEET of the start view (views::START_ID): ui_list::start_list, value_list::table_by_related_columns, value_list::table_html; its rows are the child phrases of "global problem" (ui_list::start_page_phrase, phrase_list::child_phrases), its columns the "column (system)" tiers; dla=table_chart is table_forms::TABLE_AND_CHART and dls the row limit
-- the table has no add button; phrase::btn_add and db_object::btn_add exist, only the old value_list::dsp_table uses them
-- a table option is already a system triple: "<table phrase> has a <keyword (system)>" with the keywords of src/main/php/shared/const/triples.php e.g. SYSTEM_ROW_FROZEN 'frozen row (system)'; today only script/table_editor.js reads such a flag, no php renderer
-- nothing defines mandatory or suggested phrases, values or formulas yet; the closest are the field properties of process_catch_fields.json ("field suggestion", "field limit up"), read by ui_list::field_property
-- the add word view already writes several triples in one save with numbered url rows (url_var::TRIPLE_ROW, system_form::form_triple_rows, phrase::save_triple_rows, docs/llm/log/2026-11-20_add_word_suggest.md)
-- the verbs "term type needed" and "is selector for" are seeded, but no code reads them -> create a test case for this
-- the system triples are seeded with the existing verbs, so that their code needs no re-pin: the keywords 'add row (system)', 'delete row (system)', 'mandatory add (system)' and 'suggested add (system)' (editor_views.json, triples::ADD_VIEW_KEYWORDS) with their use for the global problems ("global problem add row", "global problem delete row", "mandatory potential loss of a global problem" = {{global problem has a potential loss} can be mandatory add (system)}, "suggested potential gain of a global problem"), and 'calculator panel right' (calculator_keywords.json); triple_read_tests checks them, no other code reads them yet
-
-### mandatory and suggested phrases, values and formulas of a new phrase
-
-target: "mandatory potential loss of a global problem" makes the add view ask for the potential loss of each new global problem; "suggested potential gain of a global problem" offers it as an optional row; the json_validation lists a child of global problem in the main data without a mandatory value
-
-suggested code changes:
-1. a phrase_list function that returns the mandatory and the suggested phrases of a parent: the to side of each "<parent> has a <phrase>" triple that can be triples::SYSTEM_ADD_MANDATORY or SYSTEM_ADD_SUGGESTED
-2. the meaning of the target: a measure phrase (potential loss) asks for a value of the new phrase with that measure, the unit and scaling taken from a value of a sibling (another global problem); any other phrase asks for a triple from the new phrase to the target, the verb taken from the link of a sibling; a formula needs nothing new, because a formula assigned to the parent phrase is calculated for each child (to verify in formula_link)
-3. web, in the javascript add view: after the new word is saved with its triple to the parent phrase, the view asks for one row per mandatory phrase (required) and offers one per suggested phrase (can be removed), and saves the triples and values of the rows
-4. json_validation: a new check "child without a mandatory value": for each mandatory triple of the main data, every child of the parent phrase needs a value with the target phrase; the start page data is the first test case
-5. tests first: the phrase_list function with a parent that has a mandatory and a suggested phrase and, negative, a parent without; the json_validation check with a child that has the value and one that has not
-
-### other system triples that might be useful
-
-- 'delete row (system)' (seeded) - the counterpart of the add button: a delete button per row, only for the rows that the user has added; use: "global problem delete row"
-- 'field limit down' and 'field limit up' - refuse an impossible number in the add view e.g. a negative potential loss; today only for process catch fields (ui_list::field_property), use: "potential loss has a field limit down" with the value 0
-- 'suggests' to a calculator page phrase - offers a new global problem a copy of the calculator of a sibling with its own numbers (phrase_list::calculator_url); use: "global problem suggests global problem calculator"
-- 'needs' to 'source' - a value of the measure is saved only with a source, the json_validation rule "value without a valid source" as data for the add view; use: "potential loss needs source"
-- 'is ranked by' (exists) - puts a new row at the place of its value instead of at the end; use: "global problem is ranked by potential loss"
-- 'calculator panel right' (seeded) - to move the panel in the calculator views where the user can enter the assumptions from the left side to the right side of the result box; the calculator renderers and the calculator editor do not read it yet
-
-#### Questions to the developer
-
-1. two new verbs "needs" and "suggests", or the existing "has a" with the keywords "mandatory (system)" and "suggested (system)" as a qualifier triple? the verbs are recommended, because "has a" and "can have" are already used for calculator hints and adjectives, so a plain link could not tell a mandatory phrase from any other -> use existing if possible
-2. does a needs triple block the save of a new phrase, or only mark the phrase as incomplete with a warning? recommended: required in the add view and the json_validation check, but no block in the backend, because an import may add the value after the phrase -> need and suggested block for easy adding and yes, first the word is added and after that the triples and values which probably can be done by the javascript
-3. who may add a row to the start table: every user in their own sandbox, or only an admin (see the moderated row suggestion)? -> every user in their own sandbox
-4. should the add button send the user to the add word view (no_js) or wait for the js add view of "## create JavaScript based add, edit and del views"? -> wait
-
-### add button of a table switched by a system triple
-
-target: "global problem add row" = {global problem has a add row (system)} shows an add button below the last row of every table whose rows are the children of global problem; without the triple no button is shown
-
-suggested code changes:
-1. value_list::table_html: if the row parent phrase has the add row triple (phrase_list lookup of the loaded triples, no extra db read), one last row with phrase::btn_add, whose url opens the add word view with the triple row "<new word> is a global problem" already filled (url_var::TRIPLE_ROW); the parent phrase is handed down from ui_list::start_list
-2. script/table_editor.js reads the same flag for the js tables
-3. tests first: a ui test that the start table shows the add button with the flag and, negative, none without it
-
-this covers "### add button to table" of "## add entry to table", which can be deleted when this task is done
+if `AUTO_UPDATE_TEST_FILES` is true, the test that reads a hand made sample with database ids, like
+`src/test/resources/api/phrase_data/phrase_data_pv_install.json`, updates the ids of the sample to the current ids
+of the database and keeps everything else of the sample as it is, so that an id shift does not make the sample name
+another system phrase (e.g. `kWh` 122 = `l` and `year` 105 = `month` after the id shift of 2026-12-05); see also
+"ID check"
 
 ## create a calculator for the top 5 global problems
 
@@ -134,6 +64,168 @@ and finally show the translated page if the url has something link =de
 
 if done remove this prompt from pending.md
 
+### review of the language prompt (2026-12-05)
+
+findings of the review of the prompt above against the code; the plan below is built on them
+
+1. the json sample is not valid json (`[ "de": { { ... } } ]` is a list with a key and an object in an object); the
+   translations are an object keyed by the language: `"translations": {"de": {"name": "Problem", "description": "Ein
+   Problem ist ..."}}`
+2. the key cannot be the wikimedia code (the field is `wikimedia_code`, not `wikipedia_code`): it is not unique, e.g.
+   `en` and `en_us` both have `en` in `languages.csv`; the key is the `code_id` of the language (`de`, `en_us`), which
+   is also the value of the url var `q` (`url_var::LANGUAGE`) and of `languages::DEFAULT` / `languages::TRANSLATE`
+3. "json_structure.md" is `docs/llm/json_structure.md` (the import rules); `docs/json_structure.md` is the json of the
+   calculator editor, which gets the translations only with the phrase data (task "language 8")
+4. the existing reads do not filter the language: `sql_creator::set_user_join` joins `user_words u ON s.word_id =
+   u.word_id AND u.user_id = $1`, and so do the db views `user_phrases`, `user_prime_phrases`, `user_terms` and
+   `user_prime_terms`; the first translation row of a user would give a second row to every load of that object, so
+   the existing reads must read the default language first (task "language 1"); this changes 122 sql fixtures
+   (41 `user_words`, 52 `user_triples`, 36 `user_views`, postgres and mysql)
+5. no code is duplicated for the `*_lan` statements: the user join is built in one place
+   (`sql_creator::set_user_join`), so one language switch of the sql creator builds every `*_lan` statement; only the
+   fixtures are added, one per statement that a translated page uses, and the English statements keep their names
+6. not every field of a user row is language specific: `excluded`, `phrase_type_id`, `view_id`, `share_type_id`,
+   `protect_id`, `usage` and `impact` must be the same in every language, so a row of another language carries only
+   the text fields (name, plural, description) and the other fields stay null and are read from the default language
+7. the change log has no language: `changes` names table, field, row and user, so a German name change could not be
+   told from an English one (top rule 4); `changes` needs a `language_id` (null = the default language)
+8. the uniqueness of a name holds per language: a translated name must be unique within the terms (word, triple,
+   formula, verb) of its language, so the import and the save check it in the language of the name
+9. only `user_words`, `user_triples` and `user_views` have `language_id` in their primary key; the texts of
+   `user_formulas`, `user_sources`, `user_components`, `user_groups`, `user_refs`, `user_formula_links`,
+   `user_view_relations` and `user_term_views` have no language yet, and the verbs have no user table at all; the
+   generated name of a triple (`<from> <verb> <to>`) needs the translated verb
+10. the url var exists: `?q=de` (`url_var::LANGUAGE`, the code id); `frontend.php` reads it only for the page cache
+    key and the api parameter `rest_ctrl::LANGUAGE` is unused, so no load knows the language of the request yet
+11. adding translations to `solution_prio.json` adds no object, so no id shifts; the generated export baselines of
+    that file change
+12. the prompt is larger than one commit: a `###` task of this file is one commit with one error free `test/test.php`,
+    so the plan is split into the tasks below; each gets its own log file in `docs/llm/log/` when it is started
+
+#### the standard translation
+
+a sandbox object has the standard in its own table (`words`) and the deviation of a user in the user table
+(`user_words`); the standard of another language needs a place too. Options:
+
+- A (recommended): the row of the **owner** of the object in the user table (`user_words` with `user_id` =
+  `words.user_id` and the language) is the standard translation; no new table and no artificial user, the same
+  principle as for the default language (the owner's version is the standard); the import of the seed (system user)
+  and of a use case (its owner) writes the standard; a change of the owner (`sandbox::take_ownership`) moves the
+  translation rows of the old owner to the new owner
+- B: a translation user (a new user `code_id`) whose rows are the standard; needs no owner join, but an artificial
+  user that owns texts it has not written, and the uniqueness of a standard name can only be checked in the code
+- C: a standard translation table per object (`word_translations`, ...); a unique index on language and name is
+  possible, but one new table per object with texts, and the prompt asks for `user_words`
+
+#### Questions to the developer
+
+1. the standard translation: A (owner row, recommended), B or C?
+2. the language of the request: a field of the user message set at the entry point next to `$msg->usr`
+   (recommended, because every load already gets `$msg`) or a new parameter of the load functions?
+3. `changes.language_id` (null = default language) for the log of a translation: ok? (a new db field goes into the
+   setup sql and `db_upgrade_0_0_4`, without a version raise)
+4. `solution_prio.json`: translate all 185 words and 194 triples into German, or a sample (e.g. the words of the
+   first problem) first?
+5. the verbs: a table `verb_translations` (verb_id, language_id and the name fields, imported from `translations`
+   in `verbs.json`) or the ui translation files `translations/de.yaml` keyed by the verb code_id? A verb without code
+   id cannot use the yaml, so the table is recommended
+6. a name without translation is shown in English: mark it (e.g. a grey superscript like the value quality mark) or
+   show it plain?
+
+### language 1: the existing reads read the default language
+
+no change of a result; prepares that a user table may hold a row of another language
+
+- `sql_creator::set_user_join`: for a user table with `language::FLD_ID` in its key (`word_db`, `triple_db`,
+  `view_db` `FLD_LST_MUST_BUT_USER_CAN_CHANGE`) add `AND u.language_id = ` `languages::DEFAULT_ID`; the same for
+  the user joins of `set_join_usr_fields` and the second to fourth join
+- the db views `user_phrases`, `user_prime_phrases`, `user_terms`, `user_prime_terms`: `WHERE language_id =` the
+  default id, in the postgres and mysql setup sql and in `db_upgrade_0_0_4`
+- the user row checks (`sandbox::has_usr_cfg`, `del_usr_cfg_if_not_needed`, `load_sql_user_changes`) read and delete
+  the row of the default language only
+- tests: the 122 sql fixtures are rewritten by the unit tests (`AUTO_UPDATE_TEST_FILES`) and reviewed by the
+  developer; one unit test per changed builder that the statement names the language; the write tests unchanged
+
+### language 2: the load of a word in a language
+
+- `sql_creator::set_language(int $lan_id)`: for a language other than the default it adds two joins, the text row of
+  the user `ul` (`ul.user_id` = the user, `ul.language_id` = the language) and of the owner `ol` (`ol.user_id =
+  s.user_id`, same language), and reads each text field as the first of `ul`, `ol`, `u`, `s` that is set; the other
+  fields as today from `u` and `s`; the statement name gets the suffix `_lan` and the language is a parameter, so
+  one statement serves every language
+- `word::load_sql_by_id`, `sandbox_named::load_sql_by_name`, the word list loads by ids and by names, the phrase and
+  term list loads that a page uses: call `set_language` with the language of the request
+- the language of the request on `$msg` (question 2), set from `rest_ctrl::LANGUAGE` at the api entry point
+- tests first: the fixtures `word_by_id_lan.sql`, `word_by_name_lan.sql`, ... (postgres and mysql); positive: a
+  non-default language builds the `_lan` statement; negative: the default language builds the unchanged statement
+
+### language 3: import and save the translations of a word
+
+- `json_fields::TRANSLATIONS = 'translations'`; `json_validation` allows it as soon as a mapper reads it
+- a new class `cfg/language/translation.php` (language, name, plural, description) and `translation_list`, a member
+  of `sandbox_named`, because every named object can be translated
+- `sandbox_named::import_mapper` reads the translations (name, description), `word::import_mapper` the plural; the
+  language from the type cache (`$sys->typ_lst->lan`, no db read); an unknown code is a new `msg_id` that names the
+  code, the object and the known codes; the default language as a translation is reported as well
+- `sandbox::save` saves the translations after the object: one prepared insert, update and delete per field set with
+  `sql_type::LOG` and the language in the change log (question 3); the owner writes the standard row (question 1),
+  another user their own row; a row equal to the standard translation is not needed and removed like an unneeded
+  user row today
+- the check that a translated name is unique within the terms of its language, with `load_sql_by_name` of task 2
+- `docs/llm/json_structure.md`: a section "Translations" in "Words" with the format, the key and who writes the
+  standard
+- tests first: unit (`import_mapper` with a valid, an unknown and the default code; the insert, update and delete
+  fixtures with the language); read (a word imported with `de` is loaded in German, the English load unchanged, the
+  own translation of usr2 not seen by usr1); write (add, change and remove a translation, the change log with the
+  language, the owner row is the standard)
+
+### language 4: the German translations of solution_prio.json
+
+- the translations of question 4 in `src/main/resources/messages/solution_prio.json`, each with name and the
+  description of the German Wikipedia lead where a `refs` Wikipedia link exists
+- no id shift; the export baselines of the file change
+
+### language 5: the export with the translations
+
+- `sandbox_named::export_json` writes `translations` with each language that has a row the exporting user sees (their
+  own row, else the standard), `word::export_json` adds the plural
+- `openapi/zukunft_com_api.yaml`: the `translations` object and the `language` parameter
+- tests first: the round trip import, export and compare of a file with translations; negative: an object without
+  translation exports no `translations` key
+
+### language 6: triples and views
+
+- the same as tasks 2, 3 and 5 for `triple` and `view` (their user tables have the language already)
+- the generated name of a triple in a language from the translated from, verb and to; until task 7 the verb stays
+  English, which the log of this task names as a gap
+
+### language 7: the other objects with texts
+
+- `language_id` in the key of `user_formulas`, `user_sources`, `user_components`, `user_groups`, `user_refs`,
+  `user_formula_links`, `user_view_relations`, `user_term_views` (setup sql and `db_upgrade_0_0_4`), then tasks 1, 2,
+  3 and 5 for each
+- the verbs as decided in question 5
+- the formula text in a language: the stored `ref_text` uses ids, so the text shown is built from the translated
+  names; the parser of a formula typed in a language resolves the names in that language
+
+### language 8: phrase data and the calculator editor in a language
+
+- `phrase_data::export_json` in the language of the request (the names and descriptions of every phrase, formula
+  and source); `docs/json_structure.md` names the language of the data
+- the calculator editor shows the translated names; `update_put` resolves a name in the language of the request
+- tests: the phrase data of the example PV installation in German; write: a name changed in the German editor is
+  saved as the translation (owner: the standard, other user: their own row) and the English name is unchanged
+
+### language 9: a page in the language of the url
+
+- the frontend passes `q` (`url_var::LANGUAGE`) as `rest_ctrl::LANGUAGE` to every api call (`rest_call`), the api
+  entry point sets the language of the request (task 2)
+- the backend caches that hold names (e.g. the term cache) are keyed by the language, the page cache is already
+  (`frontend.php`)
+- the ui texts of `$mtr` follow the same `q`
+- tests: a use case page with `?q=de` as a new snapshot next to the English one; negative: without `q` the English
+  snapshot is unchanged
+
 **next prompt**
 
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
@@ -154,11 +246,34 @@ do the same 'no_js' for all other edit and del views
 
 create a js version of the add word and triple view that e.g. reloads the from and to phrases based on the typed pattern
 
-use the mandatory and suggested field triples for phrases, values and formulas to request the related triples, values and formulas
+use the mandatory and suggested field triples for phrases, values and formulas to request the related triples, values and formulas:
+- the phrases come from web phrase_list::add_view_phrases e.g. the potential loss of a new global problem
+- a measure phrase (potential loss) asks for a value of the new phrase with that measure, the unit and scaling taken from a value of a sibling (another global problem); any other phrase asks for a triple from the new phrase to the target, the verb taken from the link of a sibling; a formula needs nothing new, because a formula assigned to the parent phrase is calculated for each child (to verify in formula_link)
+- first the new word is saved with its triple to the parent phrase, then the javascript saves the triples and values of the rows: one required row per mandatory phrase and one per suggested phrase that the user can remove; the backend does not block a phrase without them, because an import may add the value after the phrase
+- every user adds a row in their own sandbox
 
 ### add button to table
 
-optional add a button at the end of a table that allowes to add an entry to the table e.g. a global problem with the potential loss 
+waits for the js add view of "### create js views", whose url the button opens
+
+target: "global problem add row" = {global problem has a add row (system)} shows an add button below the last row of every table whose rows are the children of global problem, which opens the add view of a global problem with its potential loss; without the triple no button is shown
+
+where:
+- the start table of http://localhost/http/view.php?m=1&dla=table_chart&dls=20 is the component type CALC_SHEET of the start view (views::START_ID): ui_list::start_list, value_list::table_by_related_columns, value_list::table_html; its rows are the child phrases of "global problem" (ui_list::start_page_phrase, phrase_list::child_phrases); dla=table_chart is table_forms::TABLE_AND_CHART and dls the row limit
+- phrase::btn_add and db_object::btn_add exist, only the old value_list::dsp_table uses them
+- the keywords 'add row (system)' and 'delete row (system)' and their use "global problem add row" and "global problem delete row" are seeded (editor_views.json, triples::ADD_VIEW_KEYWORDS); script/table_editor.js reads the other table flags such as triples::SYSTEM_ROW_FROZEN
+
+suggested code changes:
+1. value_list::table_html: if the row parent phrase has the add row triple (phrase_list lookup of the loaded triples, no extra db read), one last row with phrase::btn_add, whose url opens the add view with the triple row "<new word> is a global problem" already filled (url_var::TRIPLE_ROW); the parent phrase is handed down from ui_list::start_list
+2. script/table_editor.js reads the same flag for the js tables
+3. tests first: a ui test that the start table shows the add button with the flag and, negative, none without it
+
+other system triples that the add view might use:
+- 'delete row (system)' (seeded) - the counterpart of the add button: a delete button per row, only for the rows that the user has added; use: "global problem delete row"
+- 'field limit down' and 'field limit up' - refuse an impossible number in the add view e.g. a negative potential loss; so far only for process catch fields (ui_list::field_property), use: "potential loss has a field limit down" with the value 0
+- 'suggests' to a calculator page phrase - offers a new global problem a copy of the calculator of a sibling with its own numbers (phrase_list::calculator_url); use: "global problem suggests global problem calculator"
+- 'needs' to 'source' - a value of the measure is saved only with a source, the json_validation rule "value without a valid source" as data for the add view; use: "potential loss needs source"
+- 'is ranked by' (exists) - puts a new row at the place of its value instead of at the end; use: "global problem is ranked by potential loss"
 
 if done remove this prompt from pending.md
 
@@ -313,6 +428,13 @@ if done remove this prompt from pending.md
 
 include files like phrase_data_pv_install.json in the re-pin id check and if  AUTO_RE_PIN_OBJECT_ID is true update the id
 
+the definition pdf test of `phrase_data_ui_tests` reads this sample together with the system phrases of the pod
+(`calculator_definition_report::page_cache`), so a sample id that is the id of another system phrase breaks the
+page e.g. `kWh` 122 = `l` and `year` 105 = `month` after the id shift of 2026-12-05; on 2026-12-05 the system words
+and triples of the sample and every sample id that hit another system phrase were set by hand to the current ids
+(`unit/word/list.csv`, `unit/triple/list.csv`); the ids of the other phrases still differ from
+`phrase_data_pv_install_actual.json`
+
 ## Calculator editor
 
 ### pdf creation parameter
@@ -374,6 +496,10 @@ asks the developer the rename of point 3 of "base on json" first.
     embedded data; point 2 follows from point 5 and is checked by the lead
 
 ## calculator
+
+### calculator panel right
+
+the seeded keyword 'calculator panel right' (calculator_keywords.json, triples::CALCULATOR_PANEL_RIGHT) moves the panel of a calculator view where the user enters the assumptions from the left side to the right side of the result box; the calculator renderers and the calculator editor read it
 
 ### differences between the evaluators
 

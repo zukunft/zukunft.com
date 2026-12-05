@@ -14,22 +14,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### units.json
 
-- [error] the ref of `are` is Q35852 (hectare, the same id as `hectare`) → Q185078
-- [error] the refs of `unit` are Identity_element / Q185813, but the description is the unit of measurement →
-  Unit_of_measurement / Q47574
-- [error] the triple `SI base unit` `is a` `Physical constant`: a base unit is no physical constant → remove it, or link
-  the 7 defining constants to an own "SI defining constant" triple
-- [error] `angular velocity` = `velocity` `per` `angle` and `angular acceleration` = `acceleration` `per` `angle` read as
-  velocity divided by angle (see cross-file)
-- [error] `mol−1` = `mole` `per` `one` is mol, not mol⁻¹, and the Avogadro value uses it → `one` `per` `mole`
-- [error] the triple `distance` `is a` `mechanics SI derived unit`: distance is a quantity and the metre a base unit →
-  remove it
-- [error] `scale km to 100 km` is `"per 100 km" = "km" * 100`, which scales a distance (5 km → 500) → `"per 100 km" =
-  "per km" * 100`, assigned to `per km`; the latex too
-- [error] `definition of joule` is assigned to its result `joule` → `kg` / `metre` / `second (time)`
-- [error] 22 symbol words described "Is a symbol for X" have no symbol triple: Hz, rad, sr, N, Pa, C, V, Wb, T, F, Ω,
-  S, H, °C, lm, lx, Bq, Gy, Sv, kat, m2, m3, so e.g. the values in Hz and C are not linked to hertz / coulomb and the
-  `m2` result of `scale are to m2` not to `square metre` → `<symbol> (unit symbol)` triples like those of J, W and kg
 - [warning] the 22 named derived units (hertz … katal) have no `is a` link to `named SI derived unit`, while every base
   unit has its `is a` `SI base unit` triple
 - [warning] `scale km to metre` is assigned to `kilometre`, but its input is `km`; the conversions mix symbols and names
@@ -54,20 +38,12 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### time_definition.json
 
-- [error] `scale by factor` uses `"one"`, which the file does not declare → add `{"name": "one"}` like `scaling.json`
 - [warning] the word `Now` is upper case and no proper noun → `now`, and the expressions of this / next / prior
 
 ### solution_prio.json
 
-- [error] `avoided potential loss` and `reward ratio (formula)` are assigned to their results (`reward`, `reward ratio`)
-  → `potential loss` (and `loss reduction` / `initial effort`)
-- [error] this file is the home of words that carry the meaning of another file: `reduction` (redox), `concentration`
-  (chemical), `column` (structural pillar), `information` (conformity study), `left` ("left side of the brain"), `main`
-  ("isolated from interactions"), `source` (currency conversion side) → generic descriptions here, the specific senses
-  as qualifier triples in `chemistry.json`, `engineering.json` and `conformity_mri_berns.json`
-- [error] the source `Populist Leaders and the Economy (Kiel Working Paper)` cites "American Economic Review, 113 (2)",
-  but it is 113 (12): 3249-88, 2023, doi 10.1257/aer.20202045; the name says working paper, the description the journal
-  → align them
+- [warning] the 36 results with notes like "2.2 * 0.04 / 15.0" may still use the old loss reductions → compare them with
+  the calc-validation of the problem files
 - [warning] the 36 results cover only 12 problems: `global warming` (rank 3 of the view-validation, reward ratio ≈ 0.53)
   has no reward ratio results → add its 3 rows
 - [warning] the description of the component `table problem ranking by potential loss` is outdated: it says only the
@@ -87,8 +63,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### base_phrases.json
 
-- [error] `group` "the social source of external information, i.e. the four peer actors" is the meaning of the
-  conformity study in a base file, while the calculator row group uses the word → a generic description
 - [warning] `global` "here more a something that effects all people on earth (wikipedia does not really match)" (ref
   Globalization) and `global problem` "here more a personal issue" contradict each other → clean descriptions
 - [warning] `colour mode` uses the placeholder verb `not set` → a real verb
@@ -97,9 +71,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### system_views.json
 
-- [error] the links of `Add triple with details` and `Change triple` use the styles `col-md-3` / `col-md-1`, which are
-  not in `db_code_links/view_styles.csv`, and `component_link::set_style` looks them up by code_id, so the width is lost
-  → add the rows or use existing styles
 - [warning] the views `System log`, `Phrase (default)` and `Term (default)` have no component → the title and `system
   body not yet available` like the other placeholder views
 - [warning] wrong descriptions: `Change source` "Rename a triple…", `Change view relation` "between a component and a
@@ -144,21 +115,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### math.json
 
-- [error] wikidata refs that point to unrelated items: `perimeter` Q173817 (= radius, correct Q28474), `cylinder`
-  Q41509 (= mole, correct Q34132), `sine` Q44432 (= heat), `cosine` Q160282 (= a village), `quadratic formula`
-  Q1140004, `Euler's formula` Q213052, `difference of squares` Q1148453, `Pythagorean identity` Q775737, `law of sines`
-  Q174122 (no item), `law of cosines` Q11036 (no label), `z score` Q1503443 → the Q-id of the own wikipedia sitelink
-- [error] `standard form of a line`, `definition of law of sines`, `definition of probability`, `definition of
-  complement`, `definition of union`, the integrals, `combinations`, `definition of compound interest` and the
-  arithmetic / geometric sums use `"A"`, `"C"` and `"S"`, which the file does not define; `"C"` has four meanings here
-  (integration constant, triangle angle, line coefficient, combinations) → add the words and `is symbol for` triples
-- [error] `definition of percent change` is `("new" - "old") / "old" * 100` → drop the `* 100`
-- [error] math is the home of the words `c` and `h`, but their descriptions and refs are the speed of light and the
-  Planck constant, while math uses them as plain variables (triangle side, coefficient, constant; step of the
-  derivative) → neutral descriptions, and `is symbol for` triples to `speed of light` / `Planck constant` (`units.json`)
-- [error] formulas assigned to their own result: `degrees to radians`, `definition of mean`, `definition of percent
-  change`, `definition of arc length`, `definition of sector area`, the sine / cosine / tangent ratios → assign the
-  inputs (e.g. `degree`, `radius`, `opposite` / `hypotenuse`)
 - [warning] 26 of the 28 `kind of` triples put the modifier first (`simple` kind of `interest`), against
   `{head kind of qualifier}` of `json_structure.md` (see cross-file)
 - [warning] `fundamental theorem of calculus` = `fundamental` kind of `theorem` loses "of calculus" → `{fundamental
@@ -183,41 +139,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### physics.json
 
-- [error] wikidata refs that point to unrelated items, e.g. persons: `Ampère` Q189746, `Coulomb` Q187336, `Ohm` Q57089,
-  `Hooke` Q170509, `Bernoulli` Q133682, `Snell` Q310145, `deBroglie` Q9013, `Stefan` Q57068, `Wien` Q57303,
-  `Heisenberg` Q40026, `Schrödinger` Q9021 (= Max Planck, correct Q9130); constants: `G` Q17285, `kB` Q172579, `R`
-  Q11722, `NA` Q170804 (= weber, correct Q6203), `ε0` Q322457, `ke` Q1108569, `σ` Q1199549, `permeability` Q3027075;
-  triples: `internal energy` Q179199, `moment of inertia` Q165794, `Newton's second law` Q41581, `Newton's law of
-  gravitation` Q11412 (= gravity, correct Q134465), `Coulomb's law` Q83067, `Ohm's law` Q170971, `Snell's law` Q170301,
-  `Bernoulli's equation` Q188737, `Stefan-Boltzmann law` Q5982 (correct Q704747), `Wien's displacement law` Q1051221,
-  `Planck-Einstein relation` Q1751386, `de Broglie relation` Q11378 (matter wave Q193907), `Lorentz force` Q849919,
-  `Ampère's law` Q193462, `Gauss's law` Q83233, `Heisenberg uncertainty principle` Q131286, `first law of
-  thermodynamics` Q165980, `second law of thermodynamics` Q170164, `specific heat` Q487005, `electric field` Q11408 (=
-  magnetic field, correct Q46221), `electric potential` Q55435, `ideal gas law` Q175854 (correct Q191785) → all from the
-  wikipedia sitelinks
-- [error] values on the wrong concept: `["g"] = 9.80665` goes to `g`, whose home `units.json` is the symbol for gram;
-  `["R"] = 8.314462618` to `R`, whose home `currencies.json` is the South African rand → named phrases (`standard
-  gravity`, `gas constant`) with `is symbol for` / `can be symbol for` triples
-- [error] unit symbols of `units.json` used as variables without `is symbol for` triples: `F` (farad) as force, `V`
-  (volt) as voltage, `T` (tesla) as temperature, `N` (newton) as particle count, `W` (watt) as work, `m` (metre) as
-  mass, `L` (leu) as angular momentum → one `is symbol for` triple per meaning and `can be symbol for` from the symbol
-- [error] one phrase with several meanings in the formulas: `η` (friction coefficient, Carnot efficiency,
-  magnification, Lorentz factor, decay constant), `I` (current, moment of inertia), `L` (angular momentum, length,
-  inductance), `T` (temperature, period), `Q` (heat, charge), `n` (moles, refractive index, turns per length, quantum
-  number), `ρ` (density, resistivity), `f` (frequency, focal length), `α` (angular acceleration, expansion
-  coefficient), `E` (energy, electric field) → one phrase per meaning
-- [error] indexed variables collapsed into one phrase: `Carnot efficiency` `1 - ("T"/"T")` is always 0, `Doppler effect
-  sound` divides by `("v" - "v")`, circular: `average velocity from endpoints`, `resistors in series` / `in parallel`,
-  `capacitors in series` / `in parallel`, `time dilation`, `length contraction`, `radioactive decay`; `definition of
-  Snell's law` is a tautology; m1·m2 and q1·q2 are written m·m / q·q → indexed operands like `math.json`
-- [error] wrong operands: `definition of specific heat` uses `"c"` (speed of light) as the specific heat capacity;
-  `friction force` is `"η" * "newton"` (the unit word for the normal force); `definition of Faraday's law` uses `"Δp"`
-  instead of ΔΦ; `inductance EMF` uses `"Δv"` instead of ΔI
-- [error] `Pi` (5 formulas) and `celsius` (`Celsius to Kelvin`) are used but not defined in the file → re-declare them
-  name-only
-- [error] formula names that clash with phrases of the shared namespace: `weight` (word of the start page files),
-  `magnification` (word of `biology.json`), `half-life` (triple of `chemistry.json`) → rename e.g. `weight (formula)`
-- [error] `angular velocity` = `velocity` `per` `angle` (see cross-file) → `angular` kind of `velocity`
 - [warning] 20 of 21 `kind of` triples put the modifier first (see cross-file)
 - [warning] the home descriptions of `field` ("magnetic field strength of the MRI scanner", MRI ref) and `phase` ("one
   distinguishable segment of a procedure") come from the MRI data → physics descriptions here, qualifier triples for the
@@ -244,13 +165,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### chemistry.json
 
-- [error] chemistry is the home of `reaction` ("the act of responding to a stimulus", ref Mental_chronometry) and
-  `activation` ("increase in BOLD signal") with the MRI meanings, but uses them for `chemical reaction` and `activation
-  energy` → chemical descriptions and `must be one of` qualifiers for the MRI meanings
-- [error] `definition of mass number` = `"atomic number" + "neutron"` adds the particle, not the count, and `neutron` is
-  not defined in the file → a `neutron number` phrase
-- [error] `definition of Gibbs free energy` uses `temperature` and `entropy`, which the file does not define →
-  re-declare them name-only
 - [warning] `standard molar volume` 0.02241396954 is described as "at standard temperature and pressure, about 22.4 litre
   per mole", but IUPAC STP (100 kPa) gives 22.711 L/mol; the number is for 101.325 kPa and in m³/mol → name the
   conditions and the unit
@@ -264,15 +178,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### engineering.json
 
-- [error] engineering is the home of `stress` with the psychological description and ref, but it is the base of
-  `mechanical stress` and `shear stress` → a mechanical description, `must be one of` qualifiers, `shear stress` built on
-  `mechanical stress`
-- [error] the formula `Ohm's law` clashes with the triple `Ohm's law` of `physics.json` (shared namespace) and repeats
-  the physics formula `definition of Ohm's law` → drop it
-- [error] `electrical power` (`"power" = "voltage" * "current"`) is assigned to `power factor` and repeats the physics
-  formula `electric power` → assign it to `current` / `voltage` or drop it
-- [error] `voltage`, `resistance`, `area`, `density`, `velocity`, `length`, `energy` and `capacitance` are used in
-  formulas but not defined in the file → re-declare them name-only
 - [warning] formulas assigned to their own result: `definition of mechanical stress`, `definition of Young's modulus`,
   `definition of the factor of safety`, `definition of the Reynolds number` → assign the inputs
 - [warning] `tensile strength` and `ultimate strength` share the description and the ref (Q76005) → merge them or make
@@ -285,15 +190,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### accounting.json
 
-- [error] `current` (home `physics.json`: electric current) is used for short-term in `current asset`, `current
-  liability` and `current ratio` → `must be one of` qualifiers
-- [error] `share` (home `solution_prio.json`: proportion of a whole) is used as an equity share in `share capital` and
-  `earnings per share`, while `number of shares` uses the word `shares` → a qualifier triple for the equity share
-- [error] the upper case words `Financial`, `Reporting`, `International` and `Standards` are sentence case copies
-  (`Financial` next to `financial` in the same file) → lower case words, upper case only in the name of the triple
-  `International Financial Reporting Standards`
-- [error] `gross profit` is described as "sum of all earnings before taxes. see Wikipedia: Gross income", which
-  contradicts its formula (revenue - COGS) → fix the description (Q2125835)
 - [warning] `earnings before interest and taxes` = `earnings` kind of `interest and taxes` says the opposite of "before"
   → model "before" explicitly or a word `EBIT`
 - [warning] `accrual` describes the accumulation of interest, `accumulated depreciation` the depreciation itself,
@@ -305,16 +201,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### biology.json
 
-- [error] the formulas `definition of body mass index`, `definition of cardiac output`, `definition of population growth
-  rate`, `definition of magnification` and `definition of net primary production` are assigned to their own result →
-  assign the inputs: [`body mass`, height], [`heart rate`, `stroke volume`], [`birth rate`, `death rate`], [`image
-  size`, `object size`], [`gross primary production`, the respiration operand]
-- [error] `Hardy-Weinberg allele frequencies` / `Hardy-Weinberg genotype frequencies` use the operands `p` and `q`,
-  which the file does not define; the first imported `p` is the p-value of `system_unit_test_data/company.json` →
-  qualified phrases e.g. `p (allele frequency)` / `q (allele frequency)` via `must be one of`, or dominant / recessive
-  allele frequency triples
-- [error] values[0] `normal human body temperature` 37 has no unit → add the degree Celsius phrase of `units.json`;
-  both values carry `"share": "public"` → omit it (the default)
 - [warning] `definition of body mass index` uses the physics words `mass` and `height`, although the file defines the
   triple `body mass` → use `body mass` and declare a height phrase
 - [warning] `definition of net primary production` subtracts `cellular respiration`, the generic process; NPP = GPP
@@ -335,13 +221,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### economics.json
 
-- [error] values[1..10] carry the word `economics textbook example`, which is also the source name; the illustrative
-  numbers are not measured; the money values (price 20, fixed cost 300, variable cost 500, cost of goods sold 600, cost
-  15, future value 1050) have no currency and the interest rate 0.05 no `percent` → rename the source or the phrase, add
-  `assumed` and the units
-- [error] the description of `markup` "ratio of the cost of a good or service and its selling price" contradicts the
-  formula `definition of markup` `(price - cost) / cost` → "the amount by which the selling price exceeds the cost, as a
-  share of the cost"
 - [warning] `equation of exchange` uses `price` (one good) as the P of MV = PY, which is the price level → a `price
   level` phrase, or `"money supply" * "velocity of money" = "gross domestic product"` (nominal)
 - [warning] `definition of real interest rate` subtracts `inflation`, the phenomenon → an `inflation rate` phrase
@@ -365,16 +244,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### geology.json
 
-- [error] `definition of moment magnitude` uses -10.7, which holds for the seismic moment in dyne·cm; for N·m it is
-  `( 2 / 3 ) * ( log("seismic moment") - 9.1 )` (IASPEI, Hanks & Kanamori 1979) and no unit is stated → use the SI
-  form or give `seismic moment` the dyne·cm unit
-- [error] the values density of continental crust 2700, oceanic crust 3000, mantle 3300, water 1000 and the
-  geothermal gradient 0.025 have no unit → kg/m³ and K/m
-- [error] `geology.json` is the home of the word `head`, but its description is "anterior portion of the caudate
-  nucleus" (from `conformity_mri_berns.json`), so `hydraulic head` gets a brain anatomy text → no or a hydraulic
-  description here and a qualifier triple for the caudate meaning in the conformity file
-- [error] the triple `permeability (geology)` reads "permeability is a kind of geology"; `physics.json` owns
-  `permeability` (magnetic) → the `must be one of` qualifier pattern of `json_structure.md`
 - [warning] values[2] `density of mantle` 3300 is the uppermost mantle only (whole mantle ≈ 4500 kg/m³) → qualify it as
   upper mantle
 - [warning] the atoms `S` and `P` of `S wave` / `P wave`: `S` is the symbol for siemens of `units.json`, `P` the bare
@@ -388,14 +257,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### meteorology.json
 
-- [error] `definition of relative humidity` uses `* 100` for a percent result → drop it and assign the result to
-  `percent`
-- [error] standard atmospheric pressure 101325, angular velocity of Earth 0.00007292115, dry adiabatic lapse rate
-  0.0098, environmental lapse rate 0.0065 and solar constant 1361 have no unit → Pa, rad/s, K/m, K/m, W/m²
-- [error] the description of the triple `dynamic meteorology` is a copy of `meteorology` with Q25261 (= meteorology) →
-  "the study of the motions of the atmosphere of meteorological importance"
-- [error] `relative humidity` and `specific humidity` are both "amount of water vapor in the air" with Q180600 (=
-  humidity) → own definitions (vapour pressure / saturation vapour pressure; vapour mass / moist air mass)
 - [warning] `definition of environmental lapse rate` gives a negative number where the temperature falls with height,
   but values[3] stores +0.0065 → `- "temperature difference" / "height difference"`, latex too
 - [warning] the Magnus constant 6.112 of `definition of saturation vapor pressure` gives hPa, while pressures are
@@ -417,12 +278,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### psychology.json
 
-- [error] the description of `short-term memory` "(up to about 30 minutes)" is wrong: without rehearsal it lasts
-  seconds (≈ 15-30 s, Peterson & Peterson 1959) → fix the duration
-- [error] `schizophrenia` "characterized by emotional responsiveness" inverts the symptom → "poor (blunted) emotional
-  responsiveness"
-- [error] the word `Weber` has its home in `units.json` (the SI unit of magnetic flux), but `Weber fraction` and
-  `Weber-Fechner law` name Ernst Heinrich Weber → a qualifier triple e.g. `Weber (psychologist)` via `must be one of`
 - [warning] values[0] `intelligence quotient` 100 "by definition" is the mean of the norm group only → add `mean`
 - [warning] the description of `sensory memory` "bodily experienced sensations from the past" is wrong → "the very
   brief retention of sensory impressions after the stimulus ends"
@@ -446,10 +301,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### sociology.json
 
-- [error] `doubling time by the rule of 70` is `70 / "population growth rate"`, but rates are stored as decimals, so 2 %
-  gives 3500 instead of 35 years → `70 / ( "population growth rate" * 100 )` like the rule of 72 of economics
-- [error] values[2] `world life expectancy` 73 has no year, no unit and a generic source → e.g. 73.2 years at birth for
-  2023, UN World Population Prospects 2024
 - [warning] values[0] `replacement fertility rate` 2.1 has the source `by definition`, but it is derived from the
   mortality and the sex ratio at birth (≈ 2.1 only with low mortality) → a real source and the unit children per woman
 - [warning] `definition of dependency ratio` and `definition of sex ratio` use `* 100` → store the ratio, result
@@ -471,13 +322,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### base_data/education.json, health.json, population.json, populism.json, GDP.json
 
-- [error] `education.json`: the illustrative values (`student`, `learned` / `recalled`, `item` 50 / 17, `tutored score` /
-  `classroom score` / `standard deviation` 80 / 50 / 15, `trained performance` / `transfer performance` 0.8 / 0.6) are
-  credited to papers that state no such numbers (Barnett & Ceci 2002 has none; the 34 % of Ebbinghaus are relearning
-  savings) → `assumed`, the paper in the description
-- [error] `health.json`: `chronic disease` incidence 0.005 / duration 10 and `treatment` life year 10 / utility 0.7 are
-  illustrative (the file says so) but credited to Rothman 2008 and Weinstein & Stason 1977 → `assumed`; the duration
-  lacks `year`, the incidence "per year"
 - [warning] `health.json`: `world, life expectancy, 2021, year` 71.3, WHO World Health Statistics 2024 says 71.4, so
   the health gap is 9.5
 - [warning] `population.json`: `replacement fertility` 2.1 is used for the world, but it ranges from 2.1 to almost 3.5 by
@@ -490,14 +334,8 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### base_data/global_warming.json, poverty.json
 
-- [error] `Earth, CO2, 2024, parts per million` 422.7 is the global mean, but the source is the Mauna Loa annual mean
-  (2023 421.08, 2024 424.61), so `increase` gives +0.4 % instead of +0.84 % → 424.61 or the global series for both years
 - [warning] `Earth, emission, 2023, tonne` 37.4e9 is the GCB 2024 projection for 2024 (GCB 2023: 36.8 Gt for 2023),
   and `emission` does not say of what → 36.8e9 and a `fossil CO2 emission` qualifier
-- [error] the description of `income ratio (formula)` says "top 10% compared to the bottom 10%", but S80/S20 and the
-  triple descriptions mean 20 % → fix it
-- [error] the triple `inequality influences poverty` has the condition `fertility above replacement (formula)`, which
-  only `population.json` defines, and an unclear description → define it here or drop it
 - [warning] `European Union, median income, 2023, USD` 20000 is a round number in the wrong currency (Eurostat: EUR /
   PPS), and the shares 0.4 / 0.08 give S80/S20 = 5 against 4.7 of Eurostat → the published numbers
 - [warning] `international poverty line, consumption, USD` 2.15 lacks "per person per day", "2017 PPP" and a year; the
@@ -505,29 +343,14 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### base_data/zurich.json, zh_canton.json, zh_city.json
 
-- [error] `zh_canton.json`: `cantonal tax multiplier` 2025 1.19 is the multiplier of the city; the canton has 98 % for
-  2024/25 and 95 % from 2026 → 0.98
-- [error] `zh_canton.json`: `cantonal profit tax rate` 2026 0.06, but the voters rejected the cut from 7 to 6 % on 18
-  May 2025 → 0.07
-- [error] `housing vacancy rate` 2025: canton 0.0018 against 0.48 % (1 June 2025) → 0.0048; city 0.0006 against 0.10 %
-  → 0.001
-- [error] `zh_canton.json`: `foreign nationals count formula` `"foreign" = "population" * "percent" / 100` divides a
-  decimal percent by 100, uses the unit `percent` as operand and is assigned to `foreign population share`, which is no
-  operand → `"foreign count" = "population" * "foreign population share"`
-- [error] `Gini coefficient` 32.4 (canton) and 33.8 (city) on a 0-100 scale, while `poverty.json` uses 0.62 → 0.324 /
-  0.338
-- [error] values without entity: `population density, inhabitant, square kilometre, 2024` 934 (and its result),
-  `cantonal council seats total, 2023-2027` 180, `executive councillors total, Regierungsrat` 7 (canton); `density`
-  4965, the PISA scores 508 / 483 / 503 (national, without `Switzerland`), `seats in municipal parliament` 125,
-  `legislative period length` 4 (city); 80 of 95 canton values and 76 of 92 city values use the loose `Zurich` +
-  `canton` / `city` although `Zurich (canton)` / `Zurich (city)` exist (extends the item of `pending_prio_2.md`)
-- [error] about 30 triple links do not express their name, e.g. `settlement share of area` (area kind of rank), `rented
-  dwellings share` (apartment kind of rent), `public road network length` (road kind of kilometre), `research
-  expenditure share` (research kind of GDP), `area rank of Zurich (canton)`, and in the city file `number of bus lines`
-  (bus kind of track), `average download speed`, `ETH Zurich QS world rank`, `share of women among city employees`;
-  about 30 named "… of Zurich (canton)" triples are never used → rebuild them from atoms
-- [error] `zh_city.json`: `Zurich global financial centre rank, GFCI 36` 3, but in GFCI 36 (Sept 2024) Zurich was
-  about 17th and Hong Kong 3rd
+- [error] triples whose link does not express their name, left after the rebuild of the triples used by a value: `AAA
+  credit rating` (rating of Zurich (canton)), `median monthly salary`, `average household size`, `patent applications
+  per 10 000` (a city triple used with `Zurich region`), `doctors per 1000 inhabitants`, `homicide rate per 100 000`,
+  `infant mortality per 1000 live births`, `life expectancy at birth` (no `life`), `CO₂ emissions per capita`, `real
+  GDP growth`, `debt to revenue ratio`, `gender pay gap`, `number of acute care beds`, `owner‑occupied dwellings share`,
+  `tertiary education attainment 25–64`, `apartment price per m²`, `median rent per m²`, `annual tourist overnight
+  stays`, `number of hotel beds`, `number of parking spaces`, `year of accession to Confederation` → rebuild them from
+  atoms
 - [warning] `zh_city.json`: `population growth per year, 2020-2024` 0.035 is the total growth (≈ 0.9 % a year); the city
   population mixes definitions (436'551 for 2024 BFS, 452'421 for 2025 Stadt Zürich); the area is 87.93 km² here and
   91.88 km² in `zurich.json` (without / with lake) → qualify the definitions
@@ -540,20 +363,12 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 - [warning] non-ASCII chars in names: dates like `2024‑12‑31` with U+2011 in the canton file and a plain hyphen in the
   city file (two phrases for one date), `full‑time`, `owner‑occupied…`, `per 10 000` (U+202F), en dashes in `2023–2027`,
   `0–19` → plain ASCII
-- [error] `zurich.json`: the word `measured` (qualifier of an official measurement) is unused and against the rule
-  "never a measured qualifier" → delete it
 - [warning] `zurich.json`: `GDP per capita (formula)` divides the GDP of 2022 by the population of 2025 (98'152 CHF,
   without year; the canton file states 104'620 CHF for 2022) → the population of 2022; the result `Zurich (city) share of
   Zurich (canton)`, `percent` 0.278 names neither population nor 2025, and the triple named "share" is `is part of`
 
 ### base_data/abb-2013-xbrl_fileset-20131231.json (converter)
 
-- [error] 9 appended values (sales per division, sales, cost of revenue, gross profit) list `2013` twice and use
-  `million`, the other 2396 values are unscaled; cost of revenue 2013 is both 29'856 million and 29'856'000'000, and the
-  gross profit 11'992 is a value and the calc result
-- [error] the formula `ABB total sales 2013` has free text as expression ("ABB sales 2013 = sum of ABB sales 2013 per
-  sector"), the 6 division values sum to 47'324 instead of 41'848 (the intersegment elimination -5'476 is missing), and
-  the `ABB … 2013` formula names break the "most general name" rule
 - [warning] 71 `kind of` triples have a function word as qualifier from truncated concept names (`net cash provided by`,
   `cash equivalents at`, `… from designated or`), 11 a bare digit (`fair value inputs level 1`, `curtailments 1`), 50
   names with a year are built one word per triple (`business acquisitions 2011` → … → `… baldor electric company`)
@@ -567,58 +382,31 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### system_unit_test_data/companies.json, company.json
 
-- [error] `companies.json`: `Nestlé, sales, 2014` -1678 is negative, without currency or scaling, and 2014 is not in the
-  cited statement of 2016
-- [error] `companies.json`: the formula `yearly increase` uses the verb `"is a"` where `"this"` belongs and repeats the
-  system `increase` → delete it
-- [error] case duplicates in `companies.json`: `income` / `Income`, `profit` / `Profit`, `operating` / `Operating`, the
-  formula `Operating Profit` / the triple `Operating profit`, the formula `Price Earning ratio` / the triple `Price
-  Earning Ratio`; 20 sentence case common nouns (Cost, Revenues, Target, Number of shares, …) → lower case, reuse the
-  accounting phrases
 - [warning] `Profit before income taxes` adds `"Operating Profit" + "Operating expenses" + "Operating income" + …`,
   which counts the revenue twice, while the description says "minus the operating expenses"
 - [warning] `Vestas SA` is a Danish A/S → `Vestas (company)`; the Migros source url contains a literal `jcr...9877...`;
   the two Nestlé sources share one url; `Target Price Earning Ratio` 15 cites "my estimates" → `assumed` and a company
   qualifier
-- [error] `company.json`: `scale pence to Pound` `"Pound (sterling)" = "pence" * 100` is inverted → `"pence" / 100`
 - [warning] `company.json`: the word `p` has the p-value description but is used for `p is symbol for pence`; typo
   "main rations" in `company with ratios`; `Euro`, `Denomination`, `Equity`, `Share`, `Earnings` upper case
 
 ### system_unit_test_data/country.json, currencies.json, currency.json
 
-- [error] `country.json`: `city population` and `suburb population` use the html entity `&sum;` instead of `sum( … )`
 - [warning] `country.json`: `ZU is an acronym for Zurich`, but the canton abbreviation is ZH
-- [error] `currencies.json`: `Growth rate (2019–2022)` lost the sign of all 17 currencies whose share shrank (Euro 32.3 →
-  30.5 stored as 5.5 instead of -5.6, Russian ruble 81.8 instead of -81.8, Turkish lira, Argentine peso, Hong Kong
-  dollar, Japanese yen, …) → negative numbers
-- [error] `Proportion of daily volume April 2019/2022` (88.5 …, `total` 200) and the growth rates are stored × 100
-  without `percent`, and the time is in the phrase name → decimals with `percent`, `April 2022` as an own phrase
-- [error] one currency under two names in one value set (`Yen` / `Pound (sterling)` for the turnover, `Japanese yen` /
-  `Sterling` for the proportions); case duplicates `Sterling` / `sterling`, `Yen` / `yen`, `Other` / `other`, `Total` /
-  `total`; `total` is declared a currency, an ISO 4217 code and a symbol with `total is symbol for total` → delete them
 - [warning] `real` has the GDP meaning ("adjusted for inflation") but builds `Brazilian real` → `must be one of`
   qualifiers
-- [error] `currency.json`: `bid-ask spread percent` and `rate percent change` end with `* 100` and the `percent change`
-  description prescribes "× 100" → drop it
 - [warning] `currency.json`: `yearly average turnover by month sum` uses `&sum;`, and the sum of 12 monthly averages /
   12 is the average month (its description says "average daily turnover"); typos `bid-ask spread absolut`, `primary
   ranked by yearly turnover`
 
 ### system_unit_test_data/democracy_index_table.json, wind_investment.json, zurich_htp_impact.json
 
-- [error] every year column of `democracy_index_table.json` is one EIU edition too late (the 2023 column is the edition
-  of 2022: CAN 8.88, real 2023 8.69; RUS 2.28 vs 2.22; the 2008 column is the 2006 edition), the word `2006` is unused
-  and the 2023 values are missing → relabel the columns
-- [error] `ETM` is no ISO 3166 code for Timor-Leste (`TLS`), and none of the 167 rows has a source → EIU
-- [error] `wind_investment.json`: values without measure: `investment, costs, 2022` 3.6, `Wind Turbine, German North Sea
-  Coast, electricity` 4.38, `Investment duration, assumed` 18, `Vestas, Outstanding, Share` 3.03 (about 1.01 billion
-  shares since the split of 2021)
-- [error] the formula `Euro per tonne` computes tonnes per euro, and its description says "emissions avoided per euro"
+- [warning] the converted `currency-convert.json` has the words `Proportion of daily volume April 2019` / `… 2022`,
+  because `currencies.json` no longer declares these triples → let the converter split a "<month> <year>" column name
+  like it splits "(2019–2022)"
 - [warning] `wind_investment.json`: case duplicates `Investment` / `investment`, `Production` / `production`, `Plant` /
   `plant`, `year` / `years`, unused Kilo … Tera; `cP, Betz` holds the power coefficient 0.476 of the turbine, not the
   Betz limit 0.593; typo "show is a investment"
-- [error] `zurich_htp_impact.json`: the impact factors 0.05 / 0.02 / 0.10 / 0.0003 are credited to the World Happiness
-  Report, which has no such factors → `assumed`; both formulas are assigned to their own result
 - [warning] `city of Zurich` / `canton of Zurich` repeat `Zurich (city)` / `Zurich (canton)` with other populations
   2025 (443'037 / 1'620'020 vs 452'421 / 1'628'081 of `zurich.json`); the `value-list` repeats all 8 values
 
@@ -626,16 +414,9 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### patterns of the problem files
 
-- [error] `["<problem>","person year per billion USD","factor","assumed"]` 0.054545 of all twelve `_solutions.json`
-  files makes every initial effort about 10^4 - 10^6 too low: it maps the 3 person years of the `public CBAM
-  calculation` (`problem_global_warming.json`) onto the 55 billion USD of the whole carbon border tariff, so 1 billion
-  USD ≈ 20 person days (universal health coverage 1000 bn USD → 54.5 person years, `labor transition support` 100 bn →
-  5.5, `school construction` 60 bn → 3.3; at 0.05 - 0.15 million USD per person year it would be 7'000 - 20'000 person
-  years per billion USD) → recalibrate on a labour cost per person year and derive the results per part again
-- [error] `["<problem>","person year per trillion EUR","factor","assumed"]` of the problem files and `["<problem>","person
-  year per billion USD","factor","assumed"]` of the `_solutions.json` files write a number with a unit as `factor`
-  (`json_values.md`: a number with a unit is no factor), and neither `per` triple has a type → drop `factor`, type both
-  triples `measure_unit` and adapt the operands and contexts of the two effort formulas
+- [warning] the twelve `_solutions.json` files use 10000 person years per billion USD (100000 USD per person year), but
+  the climate solution efforts of `problem_global_warming.json` still rest on the CBAM derived 0.054545 and the whole
+  solution efforts (`person year per trillion EUR`) are unchanged → derive them from the same labour cost
 - [warning] the formula `initial effort of a solution` of every `problem_<x>.json` is assigned to `person year`, a
   phrase of its result, and `initial effort of a solution part` of every `_solutions.json` to `initial effort`, the
   operand and the result → `person year per trillion EUR` resp. `person year per billion USD`, in the home file of the
@@ -685,34 +466,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### global warming
 
-- [error] `public CBAM calculation, loss reduction` 0.7273 of `problem_global_warming.json` = 1.6 / 2.2, back-solved
-  from the old gain of the table, contradicts the `carbon border tariff` of the same file, the whole it is part of
-  (potential 5 - 9 Gt, probability 0.4 - 0.7, centre 3.85 Gt = 6.5 % of the 59 Gt; 72.73 % needs about 43 Gt per year);
-  the description treats "under a price" as "damage avoided" → derive it from the tariff chain or label it an upper
-  scenario
-- [error] calc-validation[0] stores 0.02, the formula gives 0.020471 (+2.4 %), which passes only by the absolute 0.01
-  tolerance, and [1] - [8] build on the rounded number, so the backend gets 2.2528 trillion EUR instead of 2.2, a gain of
-  327.55 instead of 320.01 and an effort of 3.07 instead of 3 → store 0.020471 and regenerate the chain, or adjust the
-  coverage input
-- [error] `results[0..3]` are stale: the reward ratio uses the old 8 % loss reduction ("2.2 * 0.08 / 3", while
-  calc-validation[8] gives 0.533), results[0] uses the context `percent`, `htp` (now the triple `percent htp`) and a
-  `global human population` value the file lacks → delete the results block; the 36 results of `solution_prio.json`
-  with notes like "2.2 * 0.04 / 15.0" are probably as stale
-- [error] values[249] and calc-validation[504] `speed limit (climate solution), expected return, minimum` store 0.0,
-  but 0.02 × 0.2 = 0.004, on which the range factor 0.1905 and the score 0.4 already rest → 0.004
-- [error] formulas assigned to their result: `avoided potential loss`, `reward ratio (formula)`, `initial effort of a
-  solution`, `global happy time points`; `person years per billion USD by the carbon border tariff` is assigned to `USD`,
-  neither operand nor result → the input phrases (`loss reduction`, `potential loss`, `initial effort`)
-- [error] 138 confidence values (`<solution>, reduction potential|initial effort|fulfillment probability, confidence`,
-  e.g. values[34]) have no `percent`, no `assumed` and no source → `[…, "confidence", "percent", "assumed"]` like the
-  solutions file
-- [error] the exchange rate 1.09 of `problem_global_warming_solutions.json` values[3] is called the rounded average of
-  2025, but the ECB average 2025 is 1.13, and the reasons and the problem file use 1.0813 for the same Rennert SCC, so
-  there are two EUR SCCs (169.7 vs 171.1) → 1.13 or reuse 1.0813
-- [error] results with assumed inputs are tagged `calculated` instead of `assumed` in
-  `problem_global_warming_solutions.json` (e.g. [3] effective year, [4] coal potential, all gains), and `gain per effort
-  formula` selects its operand by the quality word (`"potential gain","calculated"`) → `assumed`, no quality word in
-  operands and contexts
 - [warning] `problem_global_warming_solutions.json` defines the 46 solutions of `problem_global_warming.json` again
   under other names (building retrofit, heat pump, public transit, bicycle traffic, CO2 price, climate allowance, climate
   tariff, reforestation, wetland restoration, humus formation, CCS/CCU, air travel, CO2 standard, supply chain law,
@@ -777,8 +530,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### citizen participation
 
-- [error] `["solidarity compass","citizen participation","assumed"]` = 10 has no measure, no description and no formula
-  uses it → the measure (e.g. `position count`) and the reasoning, or delete it
 - [warning] the triple `infant mortality per 1000 live births` has the key `mortality per birth`, so infant, 1000 and
   live are only in its name, and no `measure_unit` type → build it from atoms and type it
 - [info] the file description says "a percentage point difference also as the decimal ratio", but `life satisfaction
@@ -797,14 +548,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### education
 
-- [error] the start page solution is the bare word `spending` (in every result, the gain share, the range factors, the
-  triple `education solution` `is part of` `spending` and the description), while `education spending` ("the solution
-  shown for education on the start page") is only used by the -0.05 input, and `loss reduction by education spending`
-  is assigned to `spending`, a phrase of its result → `education spending` throughout, also in `solution_prio.json`
-  (`spending is a solution`) and `problem_main_reasons.json` (`spending (education solution)`)
-- [error] three parts gain more than their whole: structured pedagogy 25.17, targeted instruction 20.02 and preschool
-  15.44 billion htp (loss reductions 8.8 / 7 / 5.4 %) against `education spending` 14.3 (5 %); the parts sum to 76.5 %
-  and 218.7 billion htp → raise the -0.05 of the whole or scale the potentials of the parts
 - [warning] the description of the annual share 0.004998 calls it the World Bank present value of the earnings lost by
   the learning poor cohort over 40 years, but the 21 trillion USD are the COVID-19 school closure loss of the current
   generation, and 19.42 trillion EUR / 40 = 0.486 trillion EUR = 0.44 % of 110.05, not 0.4998 % → say "tuned" or fix
@@ -830,15 +573,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### health
 
-- [error] the triple `health solution` `is part of` `taxes` of `problem_health_solutions.json` links the generic word
-  `taxes` instead of the triple `health taxes`, so the results of `problem_health.json` are `["health","taxes",…]` and
-  the ranking shows the solution as "taxes"; poverty has the same deviation (`["poverty","research",…]` although
-  `poverty research` exists) → re-declare `health taxes` verbatim and use it in both files
-- [error] `road safety (health solution)` reduction potential has the source `WHO 2023`, which is the Global report on
-  hypertension; the 1.19 million road deaths are from the WHO Global status report on road safety 2023 → add that source
-- [error] `["GDP loss due to ill health","non-communicable disease","world","2011-2030","annual","percent","GDP"]` 0.05
-  of `problem_health_reasons.json` is an own division and wrong: 47 trillion USD = 75 % of the GDP of 2010, 75 % / 20
-  years = 3.75 % → 0.0375 or drop it
 - [warning] `health percent GDP annual` 0.04998 of `problem_health.json`, while the reasons file states 15 % of the
   world GDP per year (McKinsey 2020) → the McKinsey number as a second value with a reason phrase
 - [warning] `health welfare weight factor` 0.7741935 is below 1, against the `welfare damage share` formula ("htp counts
@@ -851,8 +585,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### market power
 
-- [error] `["mortgage market share","percent"]` 0.22 does not name UBS or Switzerland, `["search engine","market
-  share","assumed","percent"]` 0.91 not Switzerland → add them
 - [warning] `market power percent GDP annual` 0.014539 is 5 - 10 times below the sourced numbers of the reasons file
   (7.5 % consumption, Edmond, Midrigan & Xu; 15 % TFP, Baqaee & Farhi 2020) → the study value as a second value with the
   reason phrase `United States`
@@ -865,12 +597,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### populism
 
-- [error] the source `Populist Leaders and the Economy (Kiel Working Paper)` of the three populism files is pasted web
-  text ("Journal Article\n…") without authors and with the wrong issue (see `solution_prio.json`) → "Funke, Schularick &
-  Trebesch (2023), AER 113(12), 3249-88", doi 10.1257/aer.20202045
-- [error] `one-click hide (populism solution)` reduction potential 0.16 is described as "the largest share of all
-  populism solutions", but `reducing economic inequality` has 0.2 → "the largest loss reduction" (0.096) or fix the
-  number
 - [warning] the loss reduction of one-click hide is 1.0 in `problem_populism.json` (0.0104, with the Kiel source) and
   0.16 × 0.6 = 0.096 in `problem_populism_solutions.json` → align them; the source does not support the 100 % offset
 - [warning] the description of `populism percent GDP annual` derives "about -14 % in level" from -1.04 % over 15 years,
@@ -890,8 +616,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### proprietary software
 
-- [error] `open-source preference` 0.15 and `desktop migration` 0.18 are both "the biggest share of the compared
-  solutions" → fix the description of open-source preference
 - [warning] `licence spending … public sector annual billion EUR assumed` 10 has no description and looks too low: the
   reasons file has 0.48 bn EUR for the Microsoft licences of the German federal government alone (2025), which scales to
   about 11 bn for one vendor and one government level → raise it or describe the scope
@@ -940,34 +664,14 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### fermi and forum estimates, theses_complex_simple.json
 
-- [error] values[34..42] of `fermi_internet_pro_contra.json` store numbers as strings with a percent sign (`"54%"`) →
-  `"0.54"` plus `percent`
-- [error] calc-validation[25..29] of `fermi_internet_pro_contra.json` use undefined formulas (`DNR 2026 …`) and
-  non-numbers (`"54% vs 51%"`, `"-12pp"`) → value descriptions
-- [error] only [10] and [18] of the 30 calc-validations of `fermi_internet_pro_contra.json` reproduce, because the
-  contexts lack the qualifiers of the inputs ([0] `factor`, [1] `status quo` / `assumed`, [3] `DALY` / `year` /
-  `normative` / `assumed`, …); the claim "reproduced by check.py" is false, and no test catches it because the file is
-  in FULL_LOAD_FILES only (see cross-file); [23] uses the triples `overblocking probability` / `overblocking harm`, but
-  values[32] / [33] the loose words, and [17] multiplies by `effect`, which has no value
 - [warning] `fermi_internet_pro_contra.json`: `assumed` plus a source that does not state the number (model harm weight
   0.2 from a mouse study, runaway probability 0.05 from heise, 50000 CHF/DALY with the generic WHO GHO url); DNR [37]
   12 % "only social media" is tagged `main source` and collides with [36] 30 %, [39] 52 % is for 18-24 year olds without
   an age phrase; [7] CHF ÷ CHF per DALY gives DALY, but the result is stored as `HTP`
-- [error] calc-validation[1] of `forum_outreach_estimate.json` needs `qualified collaborator per hour`, which no value or
-  earlier entry gives, and the claim that the intermediates "round to 0.00" is wrong (the check is |diff| < 0.01) → add
-  entries for per post (0.0002) and per hour (0.0024) before [1]
 - [warning] `reader per post` 200 is not `assumed`, although its source (15'000 comments a day) says nothing about
   readers; `post rate` 12 and `substantive reply rate` 0.005 carry `assumed` and the observation source
-- [error] `forum_reaction_estimate.json` has no observed count values, so all 6 calc-validations miss an operand; the
-  forecasts of the notes (8/4/2/3/5/2) contradict the stored ones (2/1/–/–/1/0.01) and astonished / frown are missing
-- [error] the words `2026-06-20` and `2026-07-25` are typed `measure_unit` → `time`
 - [warning] placeholder refs in the seed data (`…/example-thread/…`, `https://REPLACE-with-real-post-url#…`), the post
   `2026-06-20` is described as "made on 19 June 2026", footnote marks "[3][4]" in the `Die Zeit` description
-- [error] no calc-validation of `theses_complex_simple.json` reproduces (the contexts lack `world` / `assumed` / `HTP` /
-  `year`), and even with full contexts [5] 1043380 vs 1043379.27, [6] 602395 vs 602396.31, [7] needs an s_komplex of
-  0.30 that no value states, values[7] 75894674 vs 75894664; the view-validation "All numbers reproduced" is false
-- [error] values[2], [5..7], [28..32] of `theses_complex_simple.json` repeat the calc-validation results with the source
-  "zukunft.com Fermi assumption" and without `assumed` → delete them
 - [warning] "zukunft.com Fermi assumption" is no source; the channel shares 0.32 / 0.27 / 0.20 / 0.15 cite studies
   that state no shares; the evidence variants (0.0658037, 0.263215) are the centre × 0.76; values[12..15] repeat
   values[16..19]; values[20] centre 0.0658 sits next to values[10] centre 0.0866; `world` has the refs of World
@@ -979,22 +683,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### ahv_vat_vote.json
 
-- [error] the triples `yes verdict hint`, `no verdict hint` and `open verdict hint` use row hint placeholders
-  (`{yes cost}`, `{payroll share}`, `{difference}`, `{threshold}`, …), but the verdict box (`ui_list::calculator_text`)
-  only replaces `{num:|source:|result:…}`, so the page shows the braces; `{unfunded share}`, `{coverage yes}` and
-  `{coverage no}` are no phrases of the file → `{result:yes cost:0}`, `{result:cost difference:0}`, … like npp / abb
-- [error] every hint and argument cites sources as literal `[1]` … `[16]` in file order, but the page numbers the
-  sources itself (`calculator_source_ids`) and appends the ref of each field to a hint without text placeholder, which
-  gives doubled and wrong refs; the calculator editor (`renameSourceRefs`) does not see them → `{source:<name>}` and a
-  `calculator sources` triple like npp / abb / climate; the source `Federal Council recommendation 5 October 2026` is
-  never cited
-- [error] the result phrase `"pension coverage"` of `coverage yes formula` / `coverage no formula` is not defined; the
-  triple is `13th pension coverage`, which the calc-validation uses → `"13th pension coverage","yes scenario" = …`
-- [error] the triple `sliding scale` links `sliding` kind of `sliding` → `scale` kind of `sliding`
-- [error] `AHV financing vote assumption household count hint` says "4.5 million in 2045", the BFS source and value #19
-  about 4.5 million in 2035 (4.7 in 2045) → "2035"
-- [error] the description of `example household, normal-rate spending` "15 times 108.1 divided by 0.4 divided by 12
-  equals about 4'050" gives 338; the 15 CHF are per month already → drop "divided by 12"
 - [warning] `Switzerland, household count, 2030, million` 4.1: the cited BFS numbers (4.0 m in 2025, almost 4.5 m in
   2035) give about 4.2 for 2030, and 4.1 feeds `federal cut share` 240 → 4.2 or explain
 - [warning] "3.6 billion CHF lower after ten years, about 90 CHF per household and year" (`…assumption indirect cost
@@ -1015,14 +703,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### npp_ch_vote.json
 
-- [error] `PV, levelised cost, 2024, maximum, Rp per kWh` 5.0 and "ground-mounted PV 4.1 to 5.0": Fraunhofer ISE 2024
-  gives 4.1 - 6.9 ct/kWh, 3.1 - 5.0 is its projection for 2045 → 6.9, also "German PV cost (41 to 50)" of value #82
-- [error] `Leibstadt, 2026, levelised cost, Rp per kWh` 4.9 is the production cost of 2025 by its description and
-  source → `2025`
-- [error] `new NPP preset Academies hint` "17 years construction as in Olkiluoto": the value says Flamanville 3 (17 y),
-  Olkiluoto 3 took 18 y → "as in Flamanville 3"
-- [error] `new NPP assumption wind lifetime hint` "the PSI study gives no lifetime for wind" contradicts the source of
-  the value (PSI 2017: 20 years, section 8.5.5.3) → rewrite with `{source:PSI electricity generation costs 2017}`
 - [warning] `existing NPP, Switzerland, electricity, share, percent` 0.36 "share of the Swiss electricity production
   today": the BFE balance of the file gives 27.2 % (2025), 36.2 % is the winter 2024/25 share → `winter` or 0.27
 - [warning] `new NPP input system cost hint` and `new NPP assumption import price hint` name only BAK, while the values
@@ -1099,9 +779,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### cbam_calculator.json
 
-- [error] `unwrought aluminium, default embedded emission` 8, "the direct emission incl. the anode and the PFC
-  emission": the cited default values give 2.36 direct, 8.14 indirect, 10.49 total for 7601; 8 is the indirect part,
-  which CBAM does not count for aluminium → about 2.4 or relabel
 - [warning] `example CBAM import, specific embedded emission` 2 rounds the total 2.07 of pig iron 7201, but the file
   counts indirect emission only for cement, fertilisers and electricity; the direct default is 1.90 → 1.9 and the worked
   example chain (embedded emission 1900, obligation ≈ 406.7)
@@ -1166,11 +843,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### PV, FX and sample files
 
-- [error] the view-validation of `pv_switzerland_co2.json` says the displacement mix with nuclear as must-run "drops to
-  446, which is still five times the consumption mix", but 446 / 126 = 3.5; only the avoided emission (399.2 vs 79.2) is
-  five times → "3.5 times the consumption mix" or "five times the avoided emission"
-- [error] `base currency priority` of `fx_rate_convention.json` ranks NOK 8, SEK 9, DKK 10, but the cited OpenGamma
-  Strata file lists `DKK/NOK` and `DKK/SEK` → DKK 8, NOK 9, SEK 10, and the Strata source also on DKK
 - [warning] the value 446 (`variance low (system)`) and the FfE source say "includes nuclear as must-run, so that they
   are part of the displaced generation", which contradicts itself → 446 is the case with nuclear counted as displaceable
 - [warning] the triples `St. Gallen` (`Gallen` `is a` `Sankt`) and `St. Moritz` of `pv_yield_switzerland.json` say
@@ -1214,9 +886,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### re-declarations and types
 
-- [error] `hour` (type `time` in `units.json`) is re-declared as `measure_unit` in `zh_city.json` and
-  `forum_outreach_estimate.json`, `month` in `zh_canton.json`, which silently changes the type (the known
-  `sandbox_typed::diff_msg` gap) → name-only re-declarations
 - [warning] `i` is the summation index of `math_propagation_of_uncertainty.json` (home), `math.json` types it
   `constant` (imaginary unit) → `i (imaginary unit)`
 - [warning] other descriptions than the home file: `CO2-eq` (`problem_global_warming_solutions.json` /
@@ -1240,18 +909,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### the same value in several files
 
-- [error] `[lifetime, field step]` is 5 in `npp_ch_vote.json` and 1 in `pv_lifetime_balance.json`, and the NPP file
-  also sets `field limit down` 30 / `field limit up` 80 on the shared `lifetime`, so its import changes the input field
-  of the PV page → a page specific lifetime phrase
-- [error] `zh_city.json` and `zh_canton.json` have three groups with other numbers (canton life expectancy 2023 female
-  86.1 / 86.2, male 82.3 / 82.4, infant mortality 2.1 / 2.0), the later import overwrites them → the canton values only
-  in `zh_canton.json` as `Zurich (canton)`
-- [error] `[2024, person, population, world]` is 8.08e9 in `populism.json` (DataReportal) and 8.16e9 in
-  `population.json` and `poverty.json`; the later import overwrites it, so the internet share 0.662 of populism no
-  longer reproduces (0.656) → remove it from `populism.json`
-- [error] `[2018, CO2-eq, Switzerland, consumption mix, electricity, gram per kWh, life cycle]` is 126 in
-  `pv_switzerland_co2.json` (KBOB) and 128 in `pv_lifetime_balance.json` (Krebs & Frischknecht); the second import
-  changes the results of the first → a second value needs a reason phrase
 - [warning] the Rennert social cost of carbon in two encodings: `[…, world, 2020, EUR per tonne CO2]` 171.1 with
   `variance low/high (system)` (reasons) and `[…, USD per tonne, 2020, mean]` 185 with bare `low` / `high` 44 / 413
   (solutions) → one encoding
@@ -1313,9 +970,10 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### data model, refs and descriptions
 
-- [error] `angular velocity` is `velocity` `per` `angle` in `units.json` (home), `physics.json` and `meteorology.json`,
-  and `angular acceleration` `acceleration` `per` `angle` in `units.json`, but both are per time → e.g. `angular` kind of
-  `velocity` in `units.json`, repeated verbatim
+- [warning] `php bin/wikidata_ref_check.php`: `global warming` has Q7942 (enwiki "Global warming") with the wikipedia
+  ref `Climate_change` (Q125928) in `solution_prio.json`, `problem_global_warming_solutions.json`,
+  `climate_change_costs.json` and `global_warming_gain.json`, and `quality` of `theses_complex_simple.json` Q1207505
+  (philosophy) with `Quality_(business)` → decide the pair and use it in every file
 - [warning] the typo `mayor` (major) of `solution_prio.json` is also in `table_editor_sample.json`,
   `pv_switzerland_co2.json`, `portfolio_split_calculator.json`, `theses_complex_simple.json` and 41 php lines → the
   rename needs the code consts too
@@ -1334,10 +992,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   triples), `meteorology.json` (≈ 50), `psychology.json` (≈ 40); the wikidata import cannot use them
 - [info] the source `by definition` has no description in `economics.json` and one in `meteorology.json`,
   `psychology.json` and `sociology.json`
-- [error] more than 45 wikidata refs of `math.json` and `physics.json` point to unrelated items and look generated, not
-  looked up (about 300 of 401 ids checked; `chemistry.json` and `engineering.json` are fine; about 40 math word ids, 35
-  physics word ids and the Q-ids in the `accounting.json` descriptions are unchecked) → a coded check of every wikidata
-  ref against its enwiki sitelink (wbgetentities `sites=enwiki&titles=`)
 - [warning] `json_structure.md` contradicts itself on `kind of`: l.438-443 and l.881-887 prescribe `{head kind of
   qualifier}` (e.g. `life` kind of `half`), but l.765 builds `second law` as `second` kind of `law`, and the verb
   description in `verbs.json` is ambiguous; math and physics follow l.765, chemistry, engineering and accounting l.438

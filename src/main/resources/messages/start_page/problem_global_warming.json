@@ -24,8 +24,7 @@
       "name": "emissions"
     },
     {
-      "name": "reduction",
-      "description": "the gain of electrons by a species during a reaction"
+      "name": "reduction"
     },
     {
       "name": "carbon"
@@ -1292,7 +1291,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "billion USD",
@@ -1303,7 +1303,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "billion USD"
+      "to": "billion USD",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -1415,21 +1416,28 @@
       "name": "global happy time points",
       "description": "convert a share of the global welfare given in percent into happy time points by multiplying it with the number of humans on earth, so that a percent loss or gain can be compared with absolute welfare numbers",
       "expression": "\"htp\" = \"htp\",\"percent\" * \"global\",\"human\",\"population\"",
-      "assigned_word": "htp"
+      "assigned_word": "population"
     },
     {
       "name": "avoided potential loss",
       "description": "the reward of a solution in trillion EUR, the potential loss of the problem multiplied by the share of the loss that the solution is expected to avoid",
       "expression": "\"reward\",\"trillion\",\"EUR\" = \"potential loss\",\"trillion\",\"EUR\" * \"loss reduction\",\"percent\"",
       "latex": "R = L_{pot} \\cdot r",
-      "assigned_word": "reward"
+      "assigned": [
+        "potential loss",
+        "loss reduction"
+      ]
     },
     {
       "name": "reward ratio (formula)",
       "description": "the avoided loss per person year of effort, the potential loss multiplied by the expected loss reduction and divided by the effort needed, to rank the solutions by their leverage",
       "expression": "\"reward ratio\",\"trillion\",\"EUR per person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"loss reduction\",\"percent\" / \"initial effort\",\"person year\"",
       "latex": "\\rho = \\frac{L_{pot} \\cdot r}{E_{init}}",
-      "assigned_word": "reward ratio"
+      "assigned": [
+        "potential loss",
+        "loss reduction",
+        "initial effort"
+      ]
     },
     {
       "name": "probability range low",
@@ -1469,9 +1477,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss",
@@ -1524,15 +1532,16 @@
     },
     {
       "name": "person years per billion USD by the carbon border tariff",
-      "expression": "\"person year per billion USD\",\"factor\" = \"initial effort\",\"person year\" / ( ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 )",
+      "expression": "\"person year per billion USD\" = \"initial effort\",\"person year\" / ( ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 )",
       "assigned": [
-        "USD"
+        "public CBAM calculation",
+        "carbon border tariff"
       ],
       "description": "the conversion of an initial effort in billion USD into person years, calibrated on the carbon border tariff, whose effort in person years is the initial effort of the solution public CBAM calculation in problem_global_warming.json and whose effort in billion USD is the middle of its range in this file"
     },
     {
       "name": "initial effort of a climate solution",
-      "expression": "\"initial effort\",\"person year\" = ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 * \"person year per billion USD\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 * \"person year per billion USD\"",
       "assigned": [
         "initial effort"
       ],
@@ -1540,7 +1549,7 @@
     },
     {
       "name": "initial effort of a climate solution low",
-      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"minimum\" * \"person year per billion USD\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"minimum\" * \"person year per billion USD\"",
       "assigned": [
         "initial effort"
       ],
@@ -1548,7 +1557,7 @@
     },
     {
       "name": "initial effort of a climate solution high",
-      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"maximum\" * \"person year per billion USD\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"maximum\" * \"person year per billion USD\"",
       "assigned": [
         "initial effort"
       ],
@@ -1660,7 +1669,7 @@
         "assumed"
       ],
       "number": "0.7273",
-      "description": "the share of the potential loss of 2.2 trillion EUR that the public CBAM calculation avoids, so that its gain is 1.6 trillion EUR; assumed, because a public calculation of the embedded emissions lets a carbon price reach most of the 72 percent of the global emissions that no direct carbon price covers yet (carbon price coverage of 28 percent), which is far more than the 8 percent leakage that the carbon tariff alone avoids (Branger & Quirion (2014b): 14 percent leakage without and 6 percent with a carbon tariff)"
+      "description": "the share of the potential loss of 2.2 trillion EUR that the public CBAM calculation avoids, so that its gain is 1.6 trillion EUR; an assumed upper scenario, not derived from the carbon border tariff of this file: it assumes that a public calculation of the embedded emissions lets a carbon price reach most of the 72 percent of the global emissions that no direct carbon price covers yet (carbon price coverage of 28 percent) and that the priced emissions are avoided, while a price only makes the emissions cost something; the carbon border tariff, the whole that the public CBAM calculation is part of, gives with its reduction potential of 5 to 9 Gt CO2-eq per year and its fulfillment probability of 0.4 to 0.7 an expected 3.85 Gt, which is 6.5 percent of the 59 Gt of 2019, and 72.73 percent would need about 43 Gt per year; the 8 percent leakage that the carbon tariff alone avoids (Branger & Quirion (2014b): 14 percent leakage without and 6 percent with a carbon tariff) is the lower end"
     },
     {
       "words": [
@@ -1766,8 +1775,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.5",
-      "description": "the share of the annual damage of global warming that the observed annual costs of these three reasons (lost labour income, heat deaths and extreme weather) cover; the other half are the reasons that are projections and no annual cost of today yet (sea level rise, crop yields, ecosystems, migration, tipping points), see problem_global_warming_reasons.json; with 50 percent the observed costs of 1.126 trillion EUR imply an annual damage of 2 percent of the world GDP"
+      "number": "0.51178",
+      "description": "the share of the annual damage of global warming that the observed annual costs of these three reasons (lost labour income, heat deaths and extreme weather) cover; the other half are the reasons that are projections and no annual cost of today yet (sea level rise, crop yields, ecosystems, migration, tipping points), see problem_global_warming_reasons.json; assumed at about half, set to 51.178 percent so that the observed costs of 1.126 trillion EUR imply exactly the annual damage of 2 percent of the world GDP that the start page ranking uses (with a round 50 percent it would be 2.047 percent)"
     },
     {
       "words": [
@@ -1934,7 +1943,6 @@
       "words": [
         "global warming",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "1.3636",
@@ -1988,7 +1996,9 @@
       "words": [
         "coal phase-out (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -2014,7 +2024,9 @@
       "words": [
         "coal phase-out (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2040,7 +2052,9 @@
       "words": [
         "coal phase-out (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2102,7 +2116,9 @@
       "words": [
         "methane reduction (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.8
     },
@@ -2128,7 +2144,9 @@
       "words": [
         "methane reduction (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2154,7 +2172,9 @@
       "words": [
         "methane reduction (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2216,7 +2236,9 @@
       "words": [
         "energy efficiency (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -2242,7 +2264,9 @@
       "words": [
         "energy efficiency (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2268,7 +2292,9 @@
       "words": [
         "energy efficiency (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2330,7 +2356,9 @@
       "words": [
         "building renovation",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -2356,7 +2384,9 @@
       "words": [
         "building renovation",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2382,7 +2412,9 @@
       "words": [
         "building renovation",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2444,7 +2476,9 @@
       "words": [
         "heat pumps",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -2470,7 +2504,9 @@
       "words": [
         "heat pumps",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2496,7 +2532,9 @@
       "words": [
         "heat pumps",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2558,7 +2596,9 @@
       "words": [
         "district heating (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -2584,7 +2624,9 @@
       "words": [
         "district heating (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2610,7 +2652,9 @@
       "words": [
         "district heating (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2672,7 +2716,9 @@
       "words": [
         "solar energy (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -2698,7 +2744,9 @@
       "words": [
         "solar energy (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2724,7 +2772,9 @@
       "words": [
         "solar energy (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2786,7 +2836,9 @@
       "words": [
         "wind energy (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -2812,7 +2864,9 @@
       "words": [
         "wind energy (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2838,7 +2892,9 @@
       "words": [
         "wind energy (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2900,7 +2956,9 @@
       "words": [
         "hydropower (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -2926,7 +2984,9 @@
       "words": [
         "hydropower (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -2952,7 +3012,9 @@
       "words": [
         "hydropower (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3014,7 +3076,9 @@
       "words": [
         "nuclear energy (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -3040,7 +3104,9 @@
       "words": [
         "nuclear energy (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3066,7 +3132,9 @@
       "words": [
         "nuclear energy (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3128,7 +3196,9 @@
       "words": [
         "geothermal energy (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -3154,7 +3224,9 @@
       "words": [
         "geothermal energy (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3180,7 +3252,9 @@
       "words": [
         "geothermal energy (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3242,7 +3316,9 @@
       "words": [
         "energy storage (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -3268,7 +3344,9 @@
       "words": [
         "energy storage (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3294,7 +3372,9 @@
       "words": [
         "energy storage (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3356,7 +3436,9 @@
       "words": [
         "grid expansion (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -3382,7 +3464,9 @@
       "words": [
         "grid expansion (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3408,7 +3492,9 @@
       "words": [
         "grid expansion (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3470,7 +3556,9 @@
       "words": [
         "electrification (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -3496,7 +3584,9 @@
       "words": [
         "electrification (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3522,7 +3612,9 @@
       "words": [
         "electrification (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3584,7 +3676,9 @@
       "words": [
         "public transport",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -3610,7 +3704,9 @@
       "words": [
         "public transport",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3636,7 +3732,9 @@
       "words": [
         "public transport",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3698,7 +3796,9 @@
       "words": [
         "cycling",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -3724,7 +3824,9 @@
       "words": [
         "cycling",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3750,7 +3852,9 @@
       "words": [
         "cycling",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3812,7 +3916,9 @@
       "words": [
         "speed limit (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -3838,7 +3944,9 @@
       "words": [
         "speed limit (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3864,7 +3972,9 @@
       "words": [
         "speed limit (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3875,7 +3985,7 @@
         "minimum",
         "assumed"
       ],
-      "number": 0.0
+      "number": 0.004
     },
     {
       "words": [
@@ -3926,7 +4036,9 @@
       "words": [
         "carbon price",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3952,7 +4064,9 @@
       "words": [
         "carbon price",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -3978,7 +4092,9 @@
       "words": [
         "carbon price",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4040,7 +4156,9 @@
       "words": [
         "climate dividend",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4066,7 +4184,9 @@
       "words": [
         "climate dividend",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4092,7 +4212,9 @@
       "words": [
         "climate dividend",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4155,7 +4277,9 @@
       "words": [
         "carbon border tariff",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4181,7 +4305,9 @@
       "words": [
         "carbon border tariff",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4207,7 +4333,9 @@
       "words": [
         "carbon border tariff",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4269,7 +4397,9 @@
       "words": [
         "emissions trading (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -4295,7 +4425,9 @@
       "words": [
         "emissions trading (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4321,7 +4453,9 @@
       "words": [
         "emissions trading (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4383,7 +4517,9 @@
       "words": [
         "electric mobility (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -4409,7 +4545,9 @@
       "words": [
         "electric mobility (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4435,7 +4573,9 @@
       "words": [
         "electric mobility (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4497,7 +4637,9 @@
       "words": [
         "freight transport (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -4523,7 +4665,9 @@
       "words": [
         "freight transport (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4549,7 +4693,9 @@
       "words": [
         "freight transport (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4611,7 +4757,9 @@
       "words": [
         "circular economy (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -4637,7 +4785,9 @@
       "words": [
         "circular economy (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4663,7 +4813,9 @@
       "words": [
         "circular economy (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4725,7 +4877,9 @@
       "words": [
         "recycling (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -4751,7 +4905,9 @@
       "words": [
         "recycling (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4777,7 +4933,9 @@
       "words": [
         "recycling (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4839,7 +4997,9 @@
       "words": [
         "material efficiency (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -4865,7 +5025,9 @@
       "words": [
         "material efficiency (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4891,7 +5053,9 @@
       "words": [
         "material efficiency (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4953,7 +5117,9 @@
       "words": [
         "sufficiency (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -4979,7 +5145,9 @@
       "words": [
         "sufficiency (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5005,7 +5173,9 @@
       "words": [
         "sufficiency (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5067,7 +5237,9 @@
       "words": [
         "afforestation",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -5093,7 +5265,9 @@
       "words": [
         "afforestation",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5119,7 +5293,9 @@
       "words": [
         "afforestation",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5181,7 +5357,9 @@
       "words": [
         "peatland rewetting",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -5207,7 +5385,9 @@
       "words": [
         "peatland rewetting",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5233,7 +5413,9 @@
       "words": [
         "peatland rewetting",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5295,7 +5477,9 @@
       "words": [
         "soil carbon buildup",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -5321,7 +5505,9 @@
       "words": [
         "soil carbon buildup",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5347,7 +5533,9 @@
       "words": [
         "soil carbon buildup",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5409,7 +5597,9 @@
       "words": [
         "carbon capture and storage",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -5435,7 +5625,9 @@
       "words": [
         "carbon capture and storage",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5461,7 +5653,9 @@
       "words": [
         "carbon capture and storage",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5523,7 +5717,9 @@
       "words": [
         "carbon capture and utilization",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -5549,7 +5745,9 @@
       "words": [
         "carbon capture and utilization",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5575,7 +5773,9 @@
       "words": [
         "carbon capture and utilization",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5637,7 +5837,9 @@
       "words": [
         "green hydrogen (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -5663,7 +5865,9 @@
       "words": [
         "green hydrogen (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5689,7 +5893,9 @@
       "words": [
         "green hydrogen (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5751,7 +5957,9 @@
       "words": [
         "sustainable agriculture (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.6
     },
@@ -5777,7 +5985,9 @@
       "words": [
         "sustainable agriculture (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5803,7 +6013,9 @@
       "words": [
         "sustainable agriculture (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5865,7 +6077,9 @@
       "words": [
         "reduced meat consumption (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -5891,7 +6105,9 @@
       "words": [
         "reduced meat consumption (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5917,7 +6133,9 @@
       "words": [
         "reduced meat consumption (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -5979,7 +6197,9 @@
       "words": [
         "food waste reduction",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.7
     },
@@ -6005,7 +6225,9 @@
       "words": [
         "food waste reduction",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6031,7 +6253,9 @@
       "words": [
         "food waste reduction",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6093,7 +6317,9 @@
       "words": [
         "aviation emission reduction",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -6119,7 +6345,9 @@
       "words": [
         "aviation emission reduction",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6145,7 +6373,9 @@
       "words": [
         "aviation emission reduction",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6207,7 +6437,9 @@
       "words": [
         "emission standards",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.5
     },
@@ -6233,7 +6465,9 @@
       "words": [
         "emission standards",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6259,7 +6493,9 @@
       "words": [
         "emission standards",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6321,7 +6557,9 @@
       "words": [
         "research (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.3
     },
@@ -6347,7 +6585,9 @@
       "words": [
         "research (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6373,7 +6613,9 @@
       "words": [
         "research (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6435,7 +6677,9 @@
       "words": [
         "innovation (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.3
     },
@@ -6461,7 +6705,9 @@
       "words": [
         "innovation (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6487,7 +6733,9 @@
       "words": [
         "innovation (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6549,7 +6797,9 @@
       "words": [
         "climate finance (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6575,7 +6825,9 @@
       "words": [
         "climate finance (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6601,7 +6853,9 @@
       "words": [
         "climate finance (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6663,7 +6917,9 @@
       "words": [
         "supply chain laws",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6689,7 +6945,9 @@
       "words": [
         "supply chain laws",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6715,7 +6973,9 @@
       "words": [
         "supply chain laws",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6785,7 +7045,9 @@
       "words": [
         "fossil subsidy removal",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.8
     },
@@ -6811,7 +7073,9 @@
       "words": [
         "fossil subsidy removal",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6837,7 +7101,9 @@
       "words": [
         "fossil subsidy removal",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6899,7 +7165,9 @@
       "words": [
         "education (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.3
     },
@@ -6925,7 +7193,9 @@
       "words": [
         "education (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -6951,7 +7221,9 @@
       "words": [
         "education (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -7013,7 +7285,9 @@
       "words": [
         "digitalization (climate solution)",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -7039,7 +7313,9 @@
       "words": [
         "digitalization (climate solution)",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -7065,7 +7341,9 @@
       "words": [
         "digitalization (climate solution)",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -7127,7 +7405,9 @@
       "words": [
         "international agreements",
         "reduction potential",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -7153,7 +7433,9 @@
       "words": [
         "international agreements",
         "initial effort",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -7179,7 +7461,9 @@
       "words": [
         "international agreements",
         "fulfillment probability",
-        "confidence"
+        "confidence",
+        "percent",
+        "assumed"
       ],
       "number": 0.4
     },
@@ -9226,78 +9510,6 @@
       "description": "the ratio of the upper to the central loss reduction of international agreements (0.05932 / 0.02797)"
     }
   ],
-  "results": [
-    {
-      "context": [
-        "global warming",
-        "potential loss",
-        "percent",
-        "htp"
-      ],
-      "formula": "global happy time points",
-      "words": [
-        "global warming",
-        "potential loss",
-        "htp"
-      ],
-      "number": "31.5"
-    },
-    {
-      "context": [
-        "global warming",
-        "potential loss",
-        "loss reduction",
-        "initial effort"
-      ],
-      "formula": "reward ratio (formula)",
-      "words": [
-        "global warming",
-        "reward ratio",
-        "trillion",
-        "EUR per person year"
-      ],
-      "number": "0.059",
-      "note": "2.2 * 0.08 / 3"
-    },
-    {
-      "context": [
-        "global warming",
-        "potential loss",
-        "loss reduction",
-        "initial effort",
-        "variance low (system)"
-      ],
-      "formula": "reward ratio (formula)",
-      "words": [
-        "global warming",
-        "reward ratio",
-        "trillion",
-        "EUR per person year",
-        "variance low (system)"
-      ],
-      "number": "0.0038",
-      "note": "0.88 * 0.032 / 7.5"
-    },
-    {
-      "context": [
-        "global warming",
-        "potential loss",
-        "loss reduction",
-        "initial effort",
-        "variance high (system)"
-      ],
-      "formula": "reward ratio (formula)",
-      "words": [
-        "global warming",
-        "reward ratio",
-        "trillion",
-        "EUR per person year",
-        "variance high (system)"
-      ],
-      "number": "0.9167",
-      "note": "5.5 * 0.2 / 1.2"
-    }
-  ],
   "calc-validation": [
     {
       "context": [
@@ -9328,7 +9540,7 @@
         "assumed"
       ],
       "number": "0.02",
-      "note": "( 222 + 772.2 + 132.2 ) billion EUR / 110047.109 billion EUR / 50 percent coverage = 0.020471, stated as 0.02 so that the start page ranking keeps the round 2 percent; the share of the world GDP that the warming costs per year today; the long run share of the potential loss column is far higher, because it states the loss at the end of the warming and not the loss already realised per year"
+      "note": "( 222 + 772.2 + 132.2 ) billion EUR / 110047.109 billion EUR / 51.178 percent coverage = 0.02; the share of the world GDP that the warming costs per year today; the long run share of the potential loss column is far higher, because it states the loss at the end of the warming and not the loss already realised per year"
     },
     {
       "context": [
@@ -9401,7 +9613,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",
@@ -9823,7 +10034,6 @@
       ],
       "words": [
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "number": 0.054545,
@@ -9975,7 +10185,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -9993,7 +10202,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10012,7 +10220,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10169,7 +10376,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10187,7 +10393,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10206,7 +10411,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10363,7 +10567,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10381,7 +10584,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10400,7 +10602,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10557,7 +10758,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10575,7 +10775,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10594,7 +10793,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10751,7 +10949,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10769,7 +10966,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10788,7 +10984,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10945,7 +11140,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10963,7 +11157,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -10982,7 +11175,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11139,7 +11331,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11157,7 +11348,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11176,7 +11366,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11333,7 +11522,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11351,7 +11539,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11370,7 +11557,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11527,7 +11713,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11545,7 +11730,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11564,7 +11748,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11721,7 +11904,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11739,7 +11921,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11758,7 +11939,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11915,7 +12095,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11933,7 +12112,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -11952,7 +12130,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12109,7 +12286,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12127,7 +12303,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12146,7 +12321,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12303,7 +12477,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12321,7 +12494,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12340,7 +12512,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12497,7 +12668,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12515,7 +12685,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12534,7 +12703,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12691,7 +12859,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12709,7 +12876,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12728,7 +12894,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12885,7 +13050,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12903,7 +13067,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -12922,7 +13085,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13079,7 +13241,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13097,7 +13258,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13116,7 +13276,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13273,7 +13432,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13291,7 +13449,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13310,7 +13467,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13467,7 +13623,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13485,7 +13640,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13504,7 +13658,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13661,7 +13814,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13679,7 +13831,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13698,7 +13849,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13855,7 +14005,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13873,7 +14022,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -13892,7 +14040,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14049,7 +14196,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14067,7 +14213,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14086,7 +14231,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14243,7 +14387,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14261,7 +14404,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14280,7 +14422,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14437,7 +14578,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14455,7 +14595,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14474,7 +14613,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14631,7 +14769,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14649,7 +14786,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14668,7 +14804,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14825,7 +14960,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14843,7 +14977,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -14862,7 +14995,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15019,7 +15151,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15037,7 +15168,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15056,7 +15186,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15213,7 +15342,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15231,7 +15359,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15250,7 +15377,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15407,7 +15533,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15425,7 +15550,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15444,7 +15568,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15601,7 +15724,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15619,7 +15741,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15638,7 +15759,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15795,7 +15915,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15813,7 +15932,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15832,7 +15950,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -15989,7 +16106,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16007,7 +16123,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16026,7 +16141,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16183,7 +16297,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16201,7 +16314,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16220,7 +16332,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16377,7 +16488,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16395,7 +16505,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16414,7 +16523,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16571,7 +16679,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16589,7 +16696,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16608,7 +16714,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16765,7 +16870,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16783,7 +16887,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16802,7 +16905,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16959,7 +17061,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16977,7 +17078,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -16996,7 +17096,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17153,7 +17252,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17171,7 +17269,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17190,7 +17287,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17347,7 +17443,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17365,7 +17460,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17384,7 +17478,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17541,7 +17634,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17559,7 +17651,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17578,7 +17669,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17735,7 +17825,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17753,7 +17842,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17772,7 +17860,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17929,7 +18016,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17947,7 +18033,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -17966,7 +18051,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18123,7 +18207,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18141,7 +18224,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18160,7 +18242,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18317,7 +18398,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18335,7 +18415,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18354,7 +18433,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18511,7 +18589,6 @@
         "minimum",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18529,7 +18606,6 @@
         "initial effort",
         "minimum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -18548,7 +18624,6 @@
         "initial effort",
         "maximum",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "words": [
@@ -19085,7 +19160,7 @@
         "minimum",
         "assumed"
       ],
-      "number": 0.0
+      "number": 0.004
     },
     {
       "formula": "expected return formula",

@@ -8,11 +8,11 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 550 | 825 |
-| load until the test script (ms) | 97.16 | 2811.18 |
-| test call of the page load (ms) | 113.21 | 2846.33 |
-| test call of the edits (ms) | 84.05 | 754.83 |
-| test call of the parts of an edit (ms) |  | 351.74 |
+| html size (kB) | 550 | 829 |
+| load until the test script (ms) | 105.78 | 2810.64 |
+| test call of the page load (ms) | 135.78 | 2836.03 |
+| test call of the edits (ms) | 94.16 | 919.51 |
+| test call of the parts of an edit (ms) |  | 338.80 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 48.56 |
-| calc recalculate | step | 2.00 | 6.46 |
-| calc read only fields | step | 2.00 | 0.26 |
+| calc result panel | step | 2.00 | 46.70 |
+| calc recalculate | step | 2.00 | 6.18 |
+| calc read only fields | step | 2.00 | 0.24 |
 | calc warnings | step | 2.00 | 0.08 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| allKinds | function | 240.00 | 5.46 |
-| decimalsOf | function | 490.00 | 5.38 |
-| isPercent | function | 8608.00 | 2.86 |
-| hasType | function | 21132.00 | 2.70 |
-| unitOf | function | 1152.00 | 2.68 |
-| sorted | function | 1740.00 | 2.24 |
-| property | function | 4914.00 | 1.92 |
-| generalEntry | function | 24.00 | 1.68 |
+| decimalsOf | function | 490.00 | 5.56 |
+| allKinds | function | 240.00 | 5.18 |
+| unitOf | function | 1152.00 | 2.80 |
+| hasType | function | 21194.00 | 2.38 |
+| sorted | function | 1740.00 | 2.22 |
+| isPercent | function | 8608.00 | 1.98 |
+| scaledUnit | function | 1328.00 | 1.92 |
+| hasAll | function | 14690.00 | 1.58 |
 | calculated | function | 890.00 | 1.58 |
-| lowerChemicalDigits | function | 2.00 | 1.58 |
+| generalEntry | function | 24.00 | 1.54 |
 
 ## Most time consuming parts of the sample
 

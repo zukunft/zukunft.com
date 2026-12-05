@@ -46,4 +46,4 @@ SELECT formula_link_update_log_0000100_user
         'minute'::text,
         1::bigint,
         2::smallint,
-        100::bigint);
+        101::bigint);

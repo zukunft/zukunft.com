@@ -1692,6 +1692,32 @@ class lib_tests
         $result = $lib->explain_missing($test_result, $test_target);
         $t->assert($test_name, $result, '');
 
+        // a target entry that the result has with another value is reported with its key
+        $test_name = 'explain_missing other value';
+        $test_result = ['a' => '1', 'b' => '3'];
+        $test_target = ['a' => '1', 'b' => '2'];
+        $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, 'b: 2 is not 3');
+
+        // a nested target entry is reported with the key of the nesting entry
+        $test_name = 'explain_missing nested entry';
+        $test_result = ['a' => ['x' => '1']];
+        $test_target = ['a' => ['x' => '1', 'y' => '2']];
+        $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, 'a: y//+2//');
+
+        // negative: a nested result with more than the target misses nothing
+        $test_name = 'explain_missing nested nothing';
+        $test_result = ['a' => ['x' => '1', 'y' => '2']];
+        $test_target = ['a' => ['x' => '1']];
+        $result = $lib->explain_missing($test_result, $test_target);
+        $t->assert($test_name, $result, '');
+
+        // negative: the diff of two lists that differ only in the order is still empty
+        $test_name = 'diff_msg of a list in another order';
+        $result = $lib->diff_msg(['b', 'a'], ['a', 'b']);
+        $t->assert($test_name, $result, '');
+
         // a result that is the same as the not expected value is reported
         $test_name = 'not_msg same';
         $result = $lib->not_msg('a', 'a');
@@ -1992,7 +2018,7 @@ class lib_tests
         $json_text = file_get_contents(test_files::IMPORT_WIKI_DEMOCRACY);
         $json_array = json_decode($json_text, true);
         $result = $lib->count_recursive($json_array, 3);
-        $t->assert("count_recursive - count level 0", $result, 179);
+        $t->assert("count_recursive - count level 0", $result, 180);
 
         // recursive diff
         $result = json_encode($lib->array_recursive_diff(

@@ -479,6 +479,8 @@ class test_base
     const int TIMEOUT_LIMIT_LOGIN = 1;    // time limit for the admin login curl; kept short because a login that the pod does not accept (e.g. no session support in the test env) should fail fast instead of blocking every dependent test for the full curl timeout
     const int TIMEOUT_LIMIT_IMPORT = 12;    // time limit for complex import tests in seconds
     const float TIMEOUT_TEST_INIT = 0.7;  // time limit to switch to a new test (maily to reset the timer)
+    // the test name of the timeout of a section switch, which test_timing::timeouts reads back
+    const string SWITCH_NAME = 'in switch from previous test';
     // TODO Prio 1 reduce!
     const float TIMEOUT_LOCALHOST = 1;  // max seconds that it should take to generate a view on localhost
     const int TIMEOUT_LIMIT_REST = 5;  // max seconds for a REST api call over http including the connection warmup of the first call and the config loading
@@ -692,9 +694,7 @@ class test_base
         // so a long timeout is used to avoid a false timeout
         $exe_max_time = test_base::TIMEOUT_LIMIT_LONG;
         if ($this->is_timeout($since_start, $exe_max_time)) {
-            $msg = $this->time_msg('in switch from previous test', $since_start, $exe_max_time);
-            $msg .= $this->duration_text($since_start);
-            $log_txt->echo_log($msg);
+            $log_txt->echo_log($this->time_msg(self::SWITCH_NAME, $since_start, $exe_max_time));
         }
         $this->section_start($new_start_time);
     }
@@ -732,7 +732,9 @@ class test_base
     {
         $msg = '';
         if ($this->is_timeout($duration, $exe_max_time)) {
-            $msg .= $this->timeout_msg() . $test_name . ' ' . $this->timeout_explain($duration);
+            // the seconds and the limit end the test name, so that test_timing::timeouts can read the name back
+            $msg .= $this->timeout_msg() . $test_name . $this->limit_text($duration, $exe_max_time);
+            $msg .= $this->timeout_explain($duration);
             $this->timeout_counter++;
         } else {
             $msg .= $this->ok_msg($test_name);
@@ -751,10 +753,25 @@ class test_base
         return $msg;
     }
 
+    /**
+     * @param float $expected the seconds of the test
+     * @return string the time categories of the test e.g. ", section db_read: 3.1 sec", empty if none is measured
+     */
     private function timeout_explain(float $expected): string
     {
         global $sys;
-        return $sys->times->section_report($expected);
+        $report = $sys?->times?->section_report($expected) ?? '';
+        return $report == '' ? '' : ', ' . $report;
+    }
+
+    /**
+     * @param float $duration the seconds of the test
+     * @param float $exe_max_time the seconds that the test may take
+     * @return string the seconds and the limit of a timeout e.g. ", took 4.5 of max 2 sec"
+     */
+    private function limit_text(float $duration, float $exe_max_time): string
+    {
+        return ', took ' . round($duration, 4) . ' of max ' . round($exe_max_time, 4) . ' sec';
     }
 
     private function ok_msg(string $test_name): string
@@ -1477,11 +1494,10 @@ class test_base
         } else {
             $needles = $needle;
         }
-        // the array keys are not relevant if only a few elements should be checked
-        $found = array_intersect($haystack, $needles);
-        // a needle that the haystack holds several times is contained once
-        $haystack = array_values(array_unique($found));
-        return $this->assert($msg, $haystack, $needles, $exe_max_time, $comment, $test_type);
+        // the needles that the haystack holds, each once and with the key of the needle, so that the
+        // diff names the needles that are missing and not the last positions of the needle list
+        $found = array_intersect($needles, $haystack);
+        return $this->assert($msg, $found, $needles, $exe_max_time, $comment, $test_type);
     }
 
     /**
@@ -6780,9 +6796,12 @@ class test_base
             // TODO Prio 3 create a ticket after version 0.1 where hopefully more than one developer is working on the project
         }
 
-        // show the execution time
-        if ($final_msg != '') {
+        // show the execution time, which a timeout line names already after the test name
+        $is_timeout_line = ($test_result and $this->is_timeout($since_start, $exe_max_time));
+        if ($final_msg != '' and !$is_timeout_line) {
             $final_msg .= $this->duration_text($since_start);
+        }
+        if ($final_msg != '') {
             $log_txt->echo_log($final_msg);
         }
         $this->total_tests++;

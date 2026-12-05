@@ -39,7 +39,7 @@
       "name": "Apr"
     },
     {
-      "id": 173,
+      "id": 240,
       "name": "April"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Aug"
     },
     {
-      "id": 177,
+      "id": 244,
       "name": "August"
     },
     {
@@ -58,7 +58,7 @@
       "name": "Dec"
     },
     {
-      "id": 181,
+      "id": 248,
       "name": "December"
     },
     {
@@ -67,19 +67,19 @@
       "description": "the continent west of Asia, north of Africa and east of the Atlantic Ocean"
     },
     {
-      "id": 183,
+      "id": 250,
       "name": "Feb"
     },
     {
-      "id": 171,
+      "id": 238,
       "name": "February"
     },
     {
-      "id": 182,
+      "id": 249,
       "name": "Jan"
     },
     {
-      "id": 170,
+      "id": 237,
       "name": "January"
     },
     {
@@ -87,7 +87,7 @@
       "name": "Jul"
     },
     {
-      "id": 176,
+      "id": 243,
       "name": "July"
     },
     {
@@ -95,19 +95,19 @@
       "name": "Jun"
     },
     {
-      "id": 175,
+      "id": 242,
       "name": "June"
     },
     {
-      "id": 184,
+      "id": 251,
       "name": "Mar"
     },
     {
-      "id": 172,
+      "id": 239,
       "name": "March"
     },
     {
-      "id": 174,
+      "id": 241,
       "name": "May"
     },
     {
@@ -115,7 +115,7 @@
       "name": "Nov"
     },
     {
-      "id": 180,
+      "id": 247,
       "name": "November"
     },
     {
@@ -123,7 +123,7 @@
       "name": "Oct"
     },
     {
-      "id": 179,
+      "id": 246,
       "name": "October"
     },
     {
@@ -136,7 +136,7 @@
       "name": "Sep"
     },
     {
-      "id": 178,
+      "id": 245,
       "name": "September"
     },
     {
@@ -216,7 +216,7 @@
     {
       "id": 282,
       "name": "column",
-      "description": "a vertical structural element that carries compressive loads"
+      "description": "a vertical arrangement e.g. the column of a table or a pillar of a building"
     },
     {
       "id": 341,
@@ -238,7 +238,7 @@
       "name": "cycle"
     },
     {
-      "id": 102,
+      "id": 103,
       "name": "day",
       "description": "A day is a unit of time equal to 24 hours, approximately the period of one rotation of the Earth about its own axis."
     },
@@ -306,7 +306,7 @@
       "description": "a good or service produced in one country and sold into another country."
     },
     {
-      "id": 163,
+      "id": 230,
       "name": "factor",
       "description": "how many times bigger one number is than the number it is compared with"
     },
@@ -314,7 +314,7 @@
       "name": "g"
     },
     {
-      "id": 123,
+      "id": 124,
       "name": "gram",
       "description": "The gram is a unit of mass in the International System of Units (SI) equal to one thousandth of a kilogram."
     },
@@ -330,7 +330,7 @@
     {
       "id": 210,
       "name": "group",
-      "description": "the social source of external information, i.e. the four peer actors"
+      "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table"
     },
     {
       "id": 882,
@@ -361,7 +361,7 @@
       "description": "Expansion and modernization of hydroelectric generation, limited by sites, ecology and drought risk. Translation of the German keyword 'Wasserkraft'."
     },
     {
-      "id": 725,
+      "id": 798,
       "name": "import",
       "description": "a good or service brought into one country from another."
     },
@@ -382,7 +382,7 @@
       "name": "ion"
     },
     {
-      "id": 122,
+      "id": 123,
       "name": "kWh",
       "description": "A kilowatt-hour is a non-SI unit of energy equal to 3.6 megajoules in SI units, which is the energy delivered by one kilowatt of power for one hour."
     },
@@ -413,7 +413,7 @@
       "description": "Life, sometimes referred to as biota, is a quality that distinguishes matter that has biological processes, such as signaling and self-sustaining processes, from matter that does not."
     },
     {
-      "id": 822,
+      "id": 899,
       "name": "lifetime",
       "description": "the years a system is operated before it is dismantled"
     },
@@ -443,7 +443,7 @@
       "description": "the combination of generation technologies behind one kWh of electricity, weighted by their share"
     },
     {
-      "id": 104,
+      "id": 105,
       "name": "month",
       "description": "A month is a unit of time, used with calendars, that is approximately as long as a natural orbital period of the Moon, roughly 30 days."
     },
@@ -472,7 +472,7 @@
       "description": "the time until the saving has repaid the initial cost; for emissions the operating years until the avoided emission equals the embodied emission"
     },
     {
-      "id": 160,
+      "id": 227,
       "name": "percent",
       "description": "A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100."
     },
@@ -481,7 +481,7 @@
       "name": "photovoltaic"
     },
     {
-      "id": 732,
+      "id": 805,
       "name": "phrase",
       "description": "a word or a triple, which selects or stores a value"
     },
@@ -554,14 +554,14 @@
       "description": "A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole."
     },
     {
-      "id": 742,
+      "id": 815,
       "name": "table"
     },
     {
       "name": "trip"
     },
     {
-      "id": 744,
+      "id": 460,
       "name": "type"
     },
     {
@@ -573,7 +573,7 @@
       "name": "use"
     },
     {
-      "id": 747,
+      "id": 819,
       "name": "value"
     },
     {
@@ -581,7 +581,7 @@
       "name": "west"
     },
     {
-      "id": 105,
+      "id": 106,
       "name": "year",
       "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days."
     },
@@ -590,7 +590,7 @@
       "name": "yield"
     },
     {
-      "id": 227,
+      "id": 294,
       "name": "zukunft.com",
       "description": "the name of this system, used to mark its internal keywords"
     }
@@ -699,7 +699,7 @@
       "to": "month"
     },
     {
-      "id": 119,
+      "id": 177,
       "name": "April is follower of March",
       "from": "April",
       "verb": "is follower of",
@@ -713,14 +713,14 @@
       "to": "August"
     },
     {
-      "id": 112,
+      "id": 170,
       "name": "August (month)",
       "from": "August",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 123,
+      "id": 181,
       "name": "August is follower of July",
       "from": "August",
       "verb": "is follower of",
@@ -741,7 +741,7 @@
       "to": "month"
     },
     {
-      "id": 127,
+      "id": 185,
       "name": "December is follower of November",
       "from": "December",
       "verb": "is follower of",
@@ -769,35 +769,35 @@
       "to": "January"
     },
     {
-      "id": 128,
+      "id": 186,
       "name": "Jan is an acronym for January",
       "from": "Jan",
       "verb": "is an acronym for",
       "to": "January"
     },
     {
-      "id": 105,
+      "id": 163,
       "name": "January (month)",
       "from": "January",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 133,
+      "id": 191,
       "name": "Jul is an acronym for July",
       "from": "Jul",
       "verb": "is an acronym for",
       "to": "July"
     },
     {
-      "id": 111,
+      "id": 169,
       "name": "July (month)",
       "from": "July",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 122,
+      "id": 180,
       "name": "July is follower of June",
       "from": "July",
       "verb": "is follower of",
@@ -818,7 +818,7 @@
       "to": "month"
     },
     {
-      "id": 121,
+      "id": 179,
       "name": "June is follower of May",
       "from": "June",
       "verb": "is follower of",
@@ -853,7 +853,7 @@
       "to": "month"
     },
     {
-      "id": 120,
+      "id": 178,
       "name": "May is follower of April",
       "from": "May",
       "verb": "is follower of",
@@ -867,14 +867,14 @@
       "to": "November"
     },
     {
-      "id": 115,
+      "id": 173,
       "name": "November (month)",
       "from": "November",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 126,
+      "id": 184,
       "name": "November is follower of October",
       "from": "November",
       "verb": "is follower of",
@@ -888,14 +888,14 @@
       "to": "October"
     },
     {
-      "id": 114,
+      "id": 172,
       "name": "October (month)",
       "from": "October",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 125,
+      "id": 183,
       "name": "October is follower of September",
       "from": "October",
       "verb": "is follower of",
@@ -1868,14 +1868,14 @@
       "to": "September"
     },
     {
-      "id": 113,
+      "id": 171,
       "name": "September (month)",
       "from": "September",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 124,
+      "id": 182,
       "name": "September is follower of August",
       "from": "September",
       "verb": "is follower of",

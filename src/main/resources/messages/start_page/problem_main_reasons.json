@@ -970,8 +970,15 @@
       "to": "poverty"
     },
     {
-      "name": "research (poverty solution)",
+      "name": "poverty research",
+      "description": "research into which measures actually lift people above the extreme poverty line; the solution shown for poverty on the start page",
       "from": "research",
+      "verb": "of",
+      "to": "poverty"
+    },
+    {
+      "name": "poverty research (poverty solution)",
+      "from": "poverty research",
       "verb": "is a",
       "to": "poverty solution"
     },
@@ -1074,8 +1081,15 @@
       "to": "health"
     },
     {
-      "name": "taxes (health solution)",
+      "name": "health taxes",
+      "description": "health insurance contributions linked to the economic capacity, so that the healthcare expenditure does not exceed a certain share of the household income (concept paper section 8)",
       "from": "taxes",
+      "verb": "of",
+      "to": "health"
+    },
+    {
+      "name": "health taxes (health solution)",
+      "from": "health taxes",
       "verb": "is a",
       "to": "health solution"
     },
@@ -1148,8 +1162,15 @@
       "to": "education"
     },
     {
-      "name": "spending (education solution)",
+      "name": "education spending",
+      "description": "the public spending on education; the solution shown for education on the start page",
       "from": "spending",
+      "verb": "of",
+      "to": "education"
+    },
+    {
+      "name": "education spending (education solution)",
+      "from": "education spending",
       "verb": "is a",
       "to": "education solution"
     },

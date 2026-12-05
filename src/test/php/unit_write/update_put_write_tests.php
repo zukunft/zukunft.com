@@ -2009,11 +2009,18 @@ class update_put_write_tests
 
     /**
      * @param string $filename the path of the update put message e.g. test_files::UPDATE_PUT_ADD
-     * @return array the update put message
+     * @return array the update put message or an empty array if the file is no json
      */
     private function message(string $filename): array
     {
-        return json_decode(file_get_contents($filename), true);
+        $json = json_decode(file_get_contents($filename), true);
+        // e.g. the text of a scenario that has not ended in the headless browser, written by the auto update
+        if (!is_array($json)) {
+            log_err('the update put message ' . $filename . ' is no json (' . json_last_error_msg()
+                . '), so run use_case_ui_tests again to recreate it from its calculator editor scenario');
+            $json = [];
+        }
+        return $json;
     }
 
     /**

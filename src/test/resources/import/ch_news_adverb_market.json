@@ -23,14 +23,8 @@
       ]
     },
     {
-      "name": "CH Media",
-      "description": "Swiss media company founded on 1 October 2018 as a joint venture of AZ Medien and the regional media of the NZZ media group.",
-      "refs": [
-        {
-          "name": "CH_Media",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "CH",
+      "description": "the two-letter country code of Switzerland (ISO 3166-1 alpha-2), from Confoederatio Helvetica"
     },
     {
       "name": "Switzerland"
@@ -385,6 +379,19 @@
       "verb": "of",
       "to": "NZZ",
       "description": "the company NZZ as reported since 2019, after its regional media were transferred to CH Media on 1 October 2018; CH Media is an equity participation and no longer consolidated."
+    },
+    {
+      "name": "CH Media",
+      "from": "media",
+      "verb": "of",
+      "to": "CH",
+      "description": "Swiss media company founded on 1 October 2018 as a joint venture of AZ Medien and the regional media of the NZZ media group.",
+      "refs": [
+        {
+          "name": "CH_Media",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "from": "regional media",

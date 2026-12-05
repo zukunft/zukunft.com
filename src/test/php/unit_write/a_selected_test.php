@@ -395,6 +395,7 @@ class a_selected_test extends all_unit_tests
         //new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
+        // and the phrases that the add view asks for or offers for a new global problem
         new phrase_list_tests()->run($this);
         //new group_tests()->run($this);
         //new group_list_tests()->run($this);
@@ -408,7 +409,8 @@ class a_selected_test extends all_unit_tests
         //new value_list_tests()->run($this);
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
-        //new formula_calc_tests()->run($this);
+        // the city population formula with sum( instead of the html entity of country.json
+        new formula_calc_tests()->run($this);
         //new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
@@ -430,7 +432,8 @@ class a_selected_test extends all_unit_tests
         //new component_link_list_tests()->run($this);
         // the code id of the keyword calculator editable
         new import_tests()->run($this);
-        //new wikidata_tests()->run($this);
+        // every converted wikidata value names the source wikidata
+        new wikidata_tests()->run($this);
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
         //new base_ui_tests()->run($this);
@@ -614,6 +617,8 @@ class a_selected_test extends all_unit_tests
             // the start view e.g. /http/view.php?m=1&dla=table_chart with the explanation of the global problems from
             // the config of the database below its title
             $msk_tests->run_start($this);
+            // the gain per effort of the climate solutions with the ECB 2023 exchange rate 1.0813
+            $msk_tests->run_global_warming_solutions_csv($this);
             // the view of the triple 15-year, which was a word before the split of the joined words
             // not named $cfg, because the global backend config $cfg is declared in this function above
             $msk_ctx = $msk_tests->context($this);
@@ -685,7 +690,8 @@ class a_selected_test extends all_unit_tests
             // the keywords of the add view and their use for a new global problem
             new triple_read_tests()->run($this);
             //new triple_list_read_tests()->run($this);
-            //new phrase_read_tests()->run($this);
+            // the metre is a SI base unit and a base unit, no physical constant
+            new phrase_read_tests()->run($this);
             // the phrases starting with "mathemat" without a leftover test triple
             //new phrase_list_read_tests()->run($this);
             //new group_read_tests()->run($this);
@@ -708,7 +714,8 @@ class a_selected_test extends all_unit_tests
             //new component_list_read_tests()->run($this);
             //new source_read_tests()->run($this);
             //new ref_read_tests()->run($this);
-            //new wikidata_read_tests()->run($this);
+            // the unit targets of the wikidata import with the source wikidata
+            new wikidata_read_tests()->run($this);
             //new language_read_tests()->run($this);
             //new change_log_read_tests()->run($this);
             //new sys_log_read_tests()->run($this);
@@ -904,7 +911,8 @@ class a_selected_test extends all_unit_tests
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
             // which also renews the XBRL json of the db setup
             new xbrl_write_tests()->run($this);
-            //new wikidata_write_tests()->run($this);
+            // regenerates refresh_Q72.json, refresh_Q4917.json and import_Q4917.json with the source wikidata
+            new wikidata_write_tests()->run($this);
             //new update_put_write_tests()->run($this);
             //run_export_test($this);
             //run_permission_test($this);

@@ -102,7 +102,7 @@ class element_list_tests
         $trm_lst = $t_trm->term_list_time();
         $elm_lst = $frm->elements($msg, $trm_lst);
         $result = $elm_lst->dsp_id();
-        $target = '"minute" (element_id 1/100) for user 3 (zukunft.com system test)';
+        $target = '"minute" (element_id 1/' . word_names::MINUTE_ID . ') for user 3 (zukunft.com system test)';
         $t->assert($test_name, $result, $target);
 
         $test_name = 'element list reports a term id that is not a number';

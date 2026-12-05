@@ -2913,7 +2913,7 @@ class use_case_ui_tests
             ];
             foreach ($saved as $scenario => $test_name) {
                 $put = $this->scenario_message($brw, $page, $scenario);
-                $t->assert_file($test_name, $put,
+                $this->assert_scenario_file($t, $test_name, $put,
                     test_paths::WEB_CALCULATOR_EDITOR_RES . test_files::UI_PUT_PREFIX . $scenario . test_files::JSON,
                     test_files::JSON);
             }
@@ -3132,7 +3132,7 @@ class use_case_ui_tests
             ];
             foreach ($saved as $scenario => $test_name) {
                 $put = $this->scenario_message($brw, $page, $scenario);
-                $t->assert_file($test_name, $put,
+                $this->assert_scenario_file($t, $test_name, $put,
                     test_paths::WEB_CALCULATOR_EDITOR_RES . test_files::UI_PUT_PREFIX . $scenario . test_files::JSON,
                     test_files::JSON);
             }
@@ -3257,7 +3257,7 @@ class use_case_ui_tests
             ];
             foreach ($saved as $scenario => $test_name) {
                 $put = $this->scenario_message($brw, $page, $scenario);
-                $t->assert_file($test_name, $put,
+                $this->assert_scenario_file($t, $test_name, $put,
                     $res_path . test_files::UI_PUT_PREFIX . $scenario . test_files::JSON, test_files::JSON);
             }
             // the scenarios that export the table as csv
@@ -3267,7 +3267,7 @@ class use_case_ui_tests
             ];
             foreach ($exported as $scenario => $test_name) {
                 $csv = $this->scenario_message($brw, $page, $scenario);
-                $t->assert_file($test_name, $csv, $res_path . $scenario . test_files::CSV);
+                $this->assert_scenario_file($t, $test_name, $csv, $res_path . $scenario . test_files::CSV);
             }
             // negative: the scenarios that end without a change send nothing
             $unchanged = [
@@ -3362,6 +3362,33 @@ class use_case_ui_tests
             }
         }
         return $result;
+    }
+
+    /**
+     * compare the result of a scenario with its baseline file, but never let the auto update write the text of a
+     * scenario that has not ended into the baseline, because a later test reads the file as the message of the editor
+     *
+     * @param test_cleanup $t the test environment that reports the result
+     * @param string $test_name the description of the test
+     * @param string $result the result of scenario_message
+     * @param string $file_path the path of the baseline file of the scenario
+     * @param string $file_type the file extension const e.g. test_files::JSON that selects the normalization
+     * @return bool true if the result matches the baseline
+     */
+    private function assert_scenario_file(
+        test_cleanup $t,
+        string $test_name,
+        string $result,
+        string $file_path,
+        string $file_type = ''
+    ): bool
+    {
+        if ($result == self::SCENARIO_NOT_ENDED) {
+            $ok = $t->assert($test_name, $result, $t->path_file($file_path));
+        } else {
+            $ok = $t->assert_file($test_name, $result, $file_path, $file_type);
+        }
+        return $ok;
     }
 
     /**

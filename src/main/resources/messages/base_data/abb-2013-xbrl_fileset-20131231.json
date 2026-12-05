@@ -22,9 +22,6 @@
             "type": "measure_unit"
         },
         {
-            "name": "million"
-        },
-        {
             "name": "sector"
         },
         {
@@ -37,10 +34,10 @@
             "name": "motion"
         },
         {
-            "name": "low"
+            "name": "voltage"
         },
         {
-            "name": "voltage"
+            "name": "low"
         },
         {
             "name": "products"
@@ -604,6 +601,9 @@
             "name": "outstanding"
         },
         {
+            "name": "share"
+        },
+        {
             "name": "incremental"
         },
         {
@@ -620,9 +620,6 @@
         },
         {
             "name": "issuable"
-        },
-        {
-            "name": "share"
         },
         {
             "name": "increase"
@@ -1261,7 +1258,7 @@
             "name": "vesting"
         },
         {
-            "name": "may"
+            "name": "May"
         },
         {
             "name": "2016"
@@ -1372,7 +1369,7 @@
             "name": "outside"
         },
         {
-            "name": "switzerland"
+            "name": "Switzerland"
         },
         {
             "name": "ch"
@@ -1423,7 +1420,7 @@
             "name": "central"
         },
         {
-            "name": "europe"
+            "name": "Europe"
         },
         {
             "name": "ownership"
@@ -1639,19 +1636,22 @@
             "name": "capacity"
         },
         {
-            "name": "euro"
+            "name": "Euro"
         },
         {
             "name": "denominated"
         },
         {
-            "name": "swedish"
-        },
-        {
             "name": "krona"
         },
         {
+            "name": "Swedish"
+        },
+        {
             "name": "dollar"
+        },
+        {
+            "name": "US"
         },
         {
             "name": "basis"
@@ -1930,13 +1930,13 @@
             "name": "20132012"
         },
         {
-            "name": "june"
+            "name": "June"
         },
         {
             "name": "2015"
         },
         {
-            "name": "march"
+            "name": "March"
         },
         {
             "name": "2014"
@@ -2077,7 +2077,7 @@
             "name": "esap"
         },
         {
-            "name": "november"
+            "name": "November"
         },
         {
             "name": "2017"
@@ -2104,10 +2104,10 @@
             "name": "severance"
         },
         {
-            "name": "americas"
+            "name": "Americas"
         },
         {
-            "name": "asia"
+            "name": "Asia"
         },
         {
             "name": "middle"
@@ -2116,7 +2116,7 @@
             "name": "east"
         },
         {
-            "name": "africa"
+            "name": "Africa"
         },
         {
             "name": "entity"
@@ -2149,7 +2149,7 @@
             "name": "south"
         },
         {
-            "name": "america"
+            "name": "America"
         },
         {
             "name": "which"
@@ -2165,6 +2165,9 @@
         },
         {
             "name": "bought"
+        },
+        {
+            "name": "calculated"
         }
     ],
     "triples": [
@@ -2185,14 +2188,14 @@
             "to": "sector"
         },
         {
-            "name": "low voltage",
-            "from": "low",
-            "verb": "and",
-            "to": "voltage"
+            "name": "low-voltage",
+            "from": "voltage",
+            "verb": "kind of",
+            "to": "low"
         },
         {
             "name": "low voltage products",
-            "from": "low voltage",
+            "from": "low-voltage",
             "verb": "kind of",
             "to": "products"
         },
@@ -2442,9 +2445,16 @@
             "to": "diluted"
         },
         {
+            "name": "share (equity)",
+            "from": "share",
+            "verb": "must be one of",
+            "to": "equity"
+        },
+        {
+            "name": "number of shares",
             "from": "number",
             "verb": "of",
-            "to": "shares"
+            "to": "share (equity)"
         },
         {
             "from": "attributable",
@@ -2462,9 +2472,10 @@
             "to": "contingently"
         },
         {
+            "name": "earnings per share",
             "from": "earnings",
             "verb": "per",
-            "to": "share"
+            "to": "share (equity)"
         },
         {
             "from": "operations",
@@ -2772,6 +2783,7 @@
             "to": "cost"
         },
         {
+            "name": "cost of sales",
             "from": "cost",
             "verb": "of",
             "to": "sales"
@@ -3438,7 +3450,7 @@
             "to": "income"
         },
         {
-            "name": "profit loss",
+            "name": "profit/loss",
             "from": "profit",
             "verb": "and",
             "to": "loss",
@@ -4619,14 +4631,14 @@
             "to": "2"
         },
         {
-            "name": "short term",
-            "from": "short",
-            "verb": "and",
-            "to": "term"
+            "name": "short-term",
+            "from": "term",
+            "verb": "kind of",
+            "to": "short"
         },
         {
             "name": "short term loans",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "loans"
         },
@@ -4656,14 +4668,14 @@
             "description": "abb:ShortTermLoansGrantedFairValueDisclosure"
         },
         {
-            "name": "long term",
-            "from": "long",
-            "verb": "and",
-            "to": "term"
+            "name": "long-term",
+            "from": "term",
+            "verb": "kind of",
+            "to": "long"
         },
         {
             "name": "long term loans",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "loans"
         },
@@ -4742,7 +4754,7 @@
         },
         {
             "name": "short term debt",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "debt"
         },
@@ -4791,7 +4803,7 @@
         },
         {
             "name": "long term debt",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "debt"
         },
@@ -5275,7 +5287,7 @@
             "name": "mip launch 2012 vesting may",
             "from": "mip launch 2012 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2012 vesting may 2016",
@@ -5287,7 +5299,7 @@
             "name": "expiring may",
             "from": "expiring",
             "verb": "and",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "expiring may 2019",
@@ -5382,7 +5394,7 @@
         },
         {
             "name": "long term incentive",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "incentive"
         },
@@ -5439,10 +5451,10 @@
             "to": "sold"
         },
         {
+            "name": "cost of goods sold",
             "from": "cost",
             "verb": "of",
-            "to": "goods sold",
-            "description": "us-gaap:CostOfGoodsSold"
+            "to": "goods sold"
         },
         {
             "name": "employee related liabilities noncurrent",
@@ -5765,7 +5777,7 @@
         },
         {
             "name": "short term investments",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "investments"
         },
@@ -6206,7 +6218,7 @@
             "name": "outside switzerland",
             "from": "outside",
             "verb": "and",
-            "to": "switzerland"
+            "to": "Switzerland"
         },
         {
             "name": "property plant",
@@ -6644,7 +6656,7 @@
             "name": "central europe",
             "from": "central",
             "verb": "and",
-            "to": "europe"
+            "to": "Europe"
         },
         {
             "name": "equity method investment",
@@ -9234,7 +9246,7 @@
         },
         {
             "name": "long term contracts",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "contracts"
         },
@@ -9884,7 +9896,7 @@
         },
         {
             "name": "short term borrowings",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "borrowings",
             "description": "us-gaap:ShortTermBorrowings"
@@ -10028,7 +10040,7 @@
         },
         {
             "name": "euro denominated",
-            "from": "euro",
+            "from": "Euro",
             "verb": "and",
             "to": "denominated"
         },
@@ -10045,14 +10057,14 @@
             "to": "paper"
         },
         {
-            "name": "swedish krona",
-            "from": "swedish",
-            "verb": "and",
-            "to": "krona"
+            "name": "Swedish krona",
+            "from": "krona",
+            "verb": "kind of",
+            "to": "Swedish"
         },
         {
             "name": "swedish krona denominated",
-            "from": "swedish krona",
+            "from": "Swedish krona",
             "verb": "kind of",
             "to": "denominated"
         },
@@ -10069,14 +10081,14 @@
             "to": "paper"
         },
         {
-            "name": "us dollar",
-            "from": "us",
-            "verb": "and",
-            "to": "dollar"
+            "name": "US dollar",
+            "from": "dollar",
+            "verb": "of",
+            "to": "US"
         },
         {
             "name": "us dollar denominated",
-            "from": "us dollar",
+            "from": "US dollar",
             "verb": "kind of",
             "to": "denominated"
         },
@@ -11617,7 +11629,7 @@
             "name": "northern europe",
             "from": "northern",
             "verb": "and",
-            "to": "europe"
+            "to": "Europe"
         },
         {
             "from": "increase decrease",
@@ -14511,7 +14523,7 @@
         },
         {
             "name": "long term return",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "return"
         },
@@ -14847,7 +14859,7 @@
         },
         {
             "name": "june 2016",
-            "from": "june",
+            "from": "June",
             "verb": "and",
             "to": "2016"
         },
@@ -14855,7 +14867,7 @@
             "name": "june 2016 may",
             "from": "june 2016",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "june 2016 may 2015",
@@ -14865,7 +14877,7 @@
         },
         {
             "name": "march 2014",
-            "from": "march",
+            "from": "March",
             "verb": "and",
             "to": "2014"
         },
@@ -17115,7 +17127,7 @@
             "name": "mip launch 2008 vesting may",
             "from": "mip launch 2008 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2008 vesting may 2011",
@@ -17150,7 +17162,7 @@
             "name": "mip launch 2009 vesting may",
             "from": "mip launch 2009 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2009 vesting may 2012",
@@ -17185,7 +17197,7 @@
             "name": "mip launch 2010 vesting may",
             "from": "mip launch 2010 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2010 vesting may 2013",
@@ -17212,7 +17224,7 @@
         },
         {
             "name": "november 2012",
-            "from": "november",
+            "from": "November",
             "verb": "and",
             "to": "2012"
         },
@@ -17266,7 +17278,7 @@
             "name": "mip launch 2011 vesting may",
             "from": "mip launch 2011 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2011 vesting may 2014",
@@ -17325,7 +17337,7 @@
             "name": "share capital",
             "from": "capital",
             "verb": "of",
-            "to": "share"
+            "to": "share (equity)"
         },
         {
             "name": "capital reserve",
@@ -18703,9 +18715,10 @@
             "to": "east"
         },
         {
+            "name": "middle east and africa",
             "from": "middle east",
             "verb": "and",
-            "to": "africa"
+            "to": "Africa"
         },
         {
             "name": "entity central",
@@ -18903,7 +18916,7 @@
             "name": "south america",
             "from": "south",
             "verb": "and",
-            "to": "america"
+            "to": "America"
         },
         {
             "from": "central europe",
@@ -19404,11 +19417,7 @@
     ],
     "formulas": [
         {
-            "name": "ABB total sales 2013",
-            "expression": "ABB sales 2013 = sum of ABB sales 2013 per sector"
-        },
-        {
-            "name": "ABB gross profit 2013",
+            "name": "gross profit (formula)",
             "expression": "\"gross profit\" = \"sales\" - \"cost of revenue\"",
             "assigned": [
                 "sales",
@@ -19429,11 +19438,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "discrete automation and motion",
-                "2013"
+                "discrete automation and motion"
             ],
-            "number": "9915",
+            "number": "9915000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19442,11 +19449,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "low voltage products",
-                "2013"
+                "low voltage products"
             ],
-            "number": "7729",
+            "number": "7729000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19455,11 +19460,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "process automation",
-                "2013"
+                "process automation"
             ],
-            "number": "8497",
+            "number": "8497000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19468,11 +19471,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "power products",
-                "2013"
+                "power products"
             ],
-            "number": "11032",
+            "number": "11032000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19481,11 +19482,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "power systems",
-                "2013"
+                "power systems"
             ],
-            "number": "8375",
+            "number": "8375000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19494,11 +19493,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "corporate and other",
-                "2013"
+                "corporate and other"
             ],
-            "number": "1776",
+            "number": "1776000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19506,35 +19503,9 @@
                 "ABB",
                 "sales",
                 "2013",
-                "USD",
-                "million",
-                "2013"
+                "USD"
             ],
-            "number": "41848",
-            "source": "ABB XBRL files for 2013"
-        },
-        {
-            "words": [
-                "ABB",
-                "cost of revenue",
-                "2013",
-                "USD",
-                "million",
-                "2013"
-            ],
-            "number": "29856",
-            "source": "ABB XBRL files for 2013"
-        },
-        {
-            "words": [
-                "ABB",
-                "gross profit",
-                "2013",
-                "USD",
-                "million",
-                "2013"
-            ],
-            "number": "11992",
+            "number": "41848000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19950,7 +19921,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "retained earnings",
                 "USD",
                 "2011"
@@ -19961,7 +19932,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "parent",
                 "USD",
                 "2011"
@@ -19972,7 +19943,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "noncontrolling interest",
                 "USD",
                 "2011"
@@ -20534,7 +20505,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "retained earnings",
                 "USD",
                 "2012"
@@ -20545,7 +20516,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "parent",
                 "USD",
                 "2012"
@@ -20556,7 +20527,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "noncontrolling interest",
                 "USD",
                 "2012"
@@ -21033,7 +21004,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "retained earnings",
                 "USD",
                 "2013"
@@ -21044,7 +21015,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "parent",
                 "USD",
                 "2013"
@@ -21055,7 +21026,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "noncontrolling interest",
                 "USD",
                 "2013"
@@ -23107,7 +23078,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "accumulated defined benefit plans adjustment",
                 "reclassification out of accumulated other comprehensive income",
                 "USD",
@@ -43661,7 +43632,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "europe",
+                "Europe",
                 "USD",
                 "2013"
             ],
@@ -43672,7 +43643,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "americas",
+                "Americas",
                 "USD",
                 "2013"
             ],
@@ -43683,7 +43654,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "asia",
+                "Asia",
                 "USD",
                 "2013"
             ],
@@ -43705,7 +43676,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "europe",
+                "Europe",
                 "USD",
                 "2013"
             ],
@@ -43716,7 +43687,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "europe",
+                "Europe",
                 "USD",
                 "2012"
             ],
@@ -43727,7 +43698,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "americas",
+                "Americas",
                 "USD",
                 "2012"
             ],
@@ -43738,7 +43709,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "asia",
+                "Asia",
                 "USD",
                 "2012"
             ],
@@ -43760,7 +43731,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "americas",
+                "Americas",
                 "USD",
                 "2013"
             ],
@@ -43771,7 +43742,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "europe",
+                "Europe",
                 "USD",
                 "2011"
             ],
@@ -43782,7 +43753,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "americas",
+                "Americas",
                 "USD",
                 "2011"
             ],
@@ -43793,7 +43764,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "asia",
+                "Asia",
                 "USD",
                 "2011"
             ],
@@ -43815,7 +43786,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "asia",
+                "Asia",
                 "USD",
                 "2013"
             ],
@@ -43826,7 +43797,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "asia",
+                "Asia",
                 "USD",
                 "2012"
             ],
@@ -43848,7 +43819,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "europe",
+                "Europe",
                 "USD",
                 "2012"
             ],
@@ -43859,7 +43830,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "americas",
+                "Americas",
                 "USD",
                 "2012"
             ],
@@ -43962,7 +43933,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "USD",
                 "2013"
             ],
@@ -43972,7 +43943,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "USD",
                 "2012"
             ],
@@ -43982,7 +43953,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "USD",
                 "2011"
             ],
@@ -45335,7 +45306,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "accumulated net gain loss from designated or qualifying cash flow hedges",
                 "reclassification out of accumulated other comprehensive income",
                 "USD",
@@ -45704,19 +45675,18 @@
                 "ABB",
                 "2013",
                 "USD",
-                "million",
                 "sales",
                 "cost of revenue"
             ],
-            "formula": "ABB gross profit 2013",
+            "formula": "gross profit (formula)",
             "words": [
                 "ABB",
                 "gross profit",
                 "2013",
                 "USD",
-                "million"
+                "calculated"
             ],
-            "number": "11992"
+            "number": "11992000000"
         }
     ],
     "views": []

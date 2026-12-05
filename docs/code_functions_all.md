@@ -2586,6 +2586,8 @@
     \-- save_per_sec - section for function save_per_sec is expected to be save in /import/import.php
     \-- end - section for function end not yet defined that it should be use to apply the time of the parent process for
              continuous timestamp reporting in /import/import.php
+    \-- value_list_entries - section for function value_list_entries not yet defined that it should be use to apply the 
+            time of the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object_yaml - section for function get_data_object_yaml is expected to be set and get in /import/import
             .php
     \-- yaml_data_object_map_triple - section for function yaml_data_object_map_triple not yet defined that it should be
@@ -2681,6 +2683,15 @@
             _wikidata_preview.php
     \-- import_of_entity - section for function import_of_entity not yet defined that it should be preview in /import/im
             port_wikidata_preview.php
+\-- known_phrases
+    \-- add_files - section for function add_files not yet defined that it should be load in /import/known_phrases.php
+    \-- add_json - section for function add_json not yet defined that it should be load in /import/known_phrases.php
+    \-- name_of - section for function name_of not yet defined that it should be get in /import/known_phrases.php
+    \-- has - section for function has not yet defined that it should be get in /import/known_phrases.php
+    \-- triple - section for function triple not yet defined that it should be get in /import/known_phrases.php
+    \-- triple_name - section for function triple_name not yet defined that it should be get in /import/known_phrases.ph
+            p
+    \-- declare - section for function declare not yet defined that it should be get in /import/known_phrases.php
 \-- update_put
     \-- api_json - section for function api_json not yet defined that it should be put in /import/update_put.php
     \-- put - section for function put not yet defined that it should be put in /import/update_put.php
@@ -4962,6 +4973,12 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- add_files
+        \-- known_phrases - add the words and triples of the json files in the folder and its sub folders,
+                 sorted by their path, so that the
+    \-- add_json
+        \-- known_phrases - add the words and triples of an import json; a triple of the same key as a word wins,
+                 because it says more
     \-- load_sql_by_user
         \-- change - create an SQL statement to retrieve a change long entry by the changing user
     \-- load_by_user_sql
@@ -5949,6 +5966,18 @@
     \-- has_row
         \-- sql_message - @return bool true if the message is linked to a valid database row of just a database row has 
                 been created
+    \-- name_of
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "africa"
+    \-- has
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "middle east"
+    \-- triple
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "low voltage"
+    \-- triple_name
+        \-- known_phrases - @param string $from the name of the from phrase of a triple of the converted data e.g. "volt
+                age"
+    \-- declare
+        \-- known_phrases - add the triple of the main data and the phrases that it links to the words and triples of an
+                 import json, so that
 \-- debug
     \-- dsp_id
         \-- sql_par - combine two sql and the related parameters to one sql statement
@@ -6504,6 +6533,8 @@
         \-- import - @param string $key the json name of the section e.g. "views"
     \-- end
         \-- import - calc the import times and show the result to the user
+    \-- value_list_entries
+        \-- import - get the entity and the number of every entry of the "values" of one compact value-list,
     \-- get_data_object_yaml
         \-- import - create a data object based on a yaml zukunft.com import array
     \-- yaml_data_object_map_triple
@@ -8363,6 +8394,8 @@
     \-- child_links - section for function child_links not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- row_names - section for function row_names not yet defined that it should be related in /phrase/phrase_list.php
+    \-- add_view_phrases - section for function add_view_phrases not yet defined that it should be related in /phrase/ph
+            rase_list.php
     \-- parents_all - section for function parents_all not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- sub_types - section for function sub_types not yet defined that it should be related in /phrase/phrase_list.php
@@ -11398,6 +11431,8 @@
         \-- phrase_list - the triples of this list that link a phrase to the given phrase, because a number of a row
     \-- row_names
         \-- phrase_list - @param phrase $phr the phrase of a table e.g. "populism solution"
+    \-- add_view_phrases
+        \-- phrase_list - the phrases that the add view asks for or offers for a new child of the given phrase, set by
     \-- parents_all
         \-- phrase_list - the given phrase and every phrase above it in this list: the sides that a triple is built
     \-- sub_types

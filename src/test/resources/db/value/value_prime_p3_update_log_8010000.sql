@@ -39,8 +39,8 @@ SELECT value_prime_p3_update_log_8010000
         'zukunft.com system test'::text,
         3::bigint,
         'zukunft.com system test partner'::text,
-        1262738604167::bigint,
-        294::smallint,
-        278::smallint,
-        135::smallint,
+        1267033637000::bigint,
+        295::smallint,
+        279::smallint,
+        136::smallint,
         0::smallint);

@@ -48,6 +48,11 @@
         }
     ],
     "triples": [],
+    "sources": [
+        {
+            "name": "wikidata"
+        }
+    ],
     "values": [
         {
             "words": [
@@ -55,7 +60,8 @@
                 "Zurich",
                 "1900"
             ],
-            "number": "150703"
+            "number": "150703",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -64,7 +70,8 @@
                 "2021",
                 "resident population"
             ],
-            "number": "423193"
+            "number": "423193",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -73,7 +80,8 @@
                 "2021",
                 "population present"
             ],
-            "number": "436332"
+            "number": "436332",
+            "source": "wikidata"
         }
     ]
 }

@@ -1,6 +1,7 @@
 {
-  "version": "0.0.1",
-  "description": "Internalized sexual stigma, identity conflict and hostility toward LGBTQ persons: evidence for and against the hypothesis discussed on 2026-08-29. Hypothesis (paraphrased from the German dialogue): conservative or heteronormative socialization, combined with a non-heterosexual orientation that contradicts the internalized norms, produces an inner conflict and psychological distress; the affected person then devalues or harms people who embody the unwanted part of the self, which may bring relief, protect self-esteem or restore group membership. The dialogue reformulated this as a largely unconscious chain (identity conflict -> threat to self-image and group membership -> shame and self-rejection -> stronger identification with the normative group -> demonstrative devaluation of LGBTQ persons -> temporary relief) and derived two testable predictions: the strength of the conflict between orientation and internalized norms should predict demonstrative devaluation, and the decisive predictor is homophobia combined with identity conflict rather than homophobia alone. Sourced findings are tagged 'measured value'; conjectures from the dialogue are tagged 'assumed value' with a confidence number. All DOIs were verified on 2026-08-29. Three sources were added beyond the dialogue (Adams 1996, MacInnis 2013, Weinstein 2012) because they test the popular attraction-based account directly.",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "description": "Internalized sexual stigma, identity conflict and hostility toward LGBTQ persons: evidence for and against the hypothesis discussed on 2026-08-29. Hypothesis (paraphrased from the German dialogue): conservative or heteronormative socialization, combined with a non-heterosexual orientation that contradicts the internalized norms, produces an inner conflict and psychological distress; the affected person then devalues or harms people who embody the unwanted part of the self, which may bring relief, protect self-esteem or restore group membership. The dialogue reformulated this as a largely unconscious chain (identity conflict -> threat to self-image and group membership -> shame and self-rejection -> stronger identification with the normative group -> demonstrative devaluation of LGBTQ persons -> temporary relief) and derived two testable predictions: the strength of the conflict between orientation and internalized norms should predict demonstrative devaluation, and the decisive predictor is homophobia combined with identity conflict rather than homophobia alone. Sourced findings carry their source; conjectures from the dialogue are tagged 'assumed value' with a confidence number. All DOIs were verified on 2026-08-29. Three sources were added beyond the dialogue (Adams 1996, MacInnis 2013, Weinstein 2012) because they test the popular attraction-based account directly.",
   "words": [
     {
       "name": "orientation",
@@ -82,8 +83,10 @@
       "description": "the disposition to submit to an authority and to enforce its norms"
     },
     {
-      "name": "right-wing",
-      "description": "of the conservative side of the political axis"
+      "name": "right"
+    },
+    {
+      "name": "wing"
     },
     {
       "name": "norm"
@@ -117,8 +120,8 @@
       "description": "behaviour meant to harm another person"
     },
     {
-      "name": "anti-gay",
-      "description": "directed against gay persons"
+      "name": "anti",
+      "description": "against"
     },
     {
       "name": "devaluation",
@@ -182,8 +185,7 @@
       "description": "the pull toward another person"
     },
     {
-      "name": "same-sex",
-      "description": "directed at persons of the same sex"
+      "name": "same"
     },
     {
       "name": "repressed",
@@ -193,8 +195,7 @@
       "name": "account"
     },
     {
-      "name": "attraction-based",
-      "description": "explained by an attraction of the person"
+      "name": "based"
     },
     {
       "name": "formation"
@@ -211,8 +212,8 @@
       "description": "a difference between two measures of the same thing"
     },
     {
-      "name": "implicit-explicit",
-      "description": "between the implicit and the stated measure"
+      "name": "explicit",
+      "description": "stated by the person when asked directly"
     },
     {
       "name": "support"
@@ -346,6 +347,41 @@
     }
   ],
   "triples": [
+    {
+      "name": "right-wing",
+      "from": "wing",
+      "verb": "kind of",
+      "to": "right",
+      "description": "of the conservative side of the political axis"
+    },
+    {
+      "name": "anti-gay",
+      "from": "gay",
+      "verb": "kind of",
+      "to": "anti",
+      "description": "directed against gay persons"
+    },
+    {
+      "name": "same-sex",
+      "from": "sex",
+      "verb": "kind of",
+      "to": "same",
+      "description": "directed at persons of the same sex"
+    },
+    {
+      "name": "attraction-based",
+      "from": "based",
+      "verb": "on",
+      "to": "attraction",
+      "description": "explained by an attraction of the person"
+    },
+    {
+      "name": "implicit-explicit",
+      "from": "implicit",
+      "verb": "and",
+      "to": "explicit",
+      "description": "between the implicit and the stated measure"
+    },
     {
       "name": "sexual orientation",
       "from": "orientation",
@@ -739,13 +775,6 @@
       "description": "minimum probability of death from intragroup conflict at which ingroup derogation evolves in the Wu 2016 simulation."
     },
     {
-      "name": "measured value",
-      "from": "measured",
-      "verb": "of",
-      "to": "value",
-      "description": "a value taken from a verified source."
-    },
-    {
       "name": "assumed value",
       "from": "assumed",
       "verb": "of",
@@ -1063,8 +1092,7 @@
       "words": [
         "sexual stigma influences internalized sexual stigma",
         "gay man",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "86",
       "source": "Rowen 2002"
@@ -1072,8 +1100,7 @@
     {
       "words": [
         "internal conflict",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "324",
       "source": "Padilla 2025"
@@ -1081,8 +1108,7 @@
     {
       "words": [
         "internalized sexual stigma",
-        "item",
-        "measured value"
+        "item"
       ],
       "number": "8",
       "source": "Padilla 2025"
@@ -1091,8 +1117,7 @@
       "words": [
         "internal conflict",
         "disclosure conflict",
-        "factor correlation",
-        "measured value"
+        "factor correlation"
       ],
       "number": "0.70",
       "source": "Padilla 2025"
@@ -1101,8 +1126,7 @@
       "words": [
         "conservative values influences homophobia",
         "heterosexual sample",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "310",
       "source": "Warriner 2013"
@@ -1111,8 +1135,7 @@
       "words": [
         "conservative values influences homophobia",
         "gay man",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "30",
       "source": "Warriner 2013"
@@ -1121,8 +1144,7 @@
       "words": [
         "conservative values influences homophobia",
         "lesbian",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "30",
       "source": "Warriner 2013"
@@ -1131,8 +1153,7 @@
       "words": [
         "homophobia influences anti-gay aggression",
         "homophobic group",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "26",
       "source": "Bernat 2001"
@@ -1141,8 +1162,7 @@
       "words": [
         "homophobia influences anti-gay aggression",
         "nonhomophobic group",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "26",
       "source": "Bernat 2001"
@@ -1151,8 +1171,7 @@
       "words": [
         "male role norms influences anti-gay aggression",
         "heterosexual man",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "150",
       "source": "Parrott 2009"
@@ -1160,8 +1179,7 @@
     {
       "words": [
         "self-esteem threat influences outgroup derogation",
-        "experiment",
-        "measured value"
+        "experiment"
       ],
       "number": "2",
       "source": "Shapiro 2010"
@@ -1169,8 +1187,7 @@
     {
       "words": [
         "intragroup aggression influences ingroup derogation",
-        "study",
-        "measured value"
+        "study"
       ],
       "number": "5",
       "source": "Wu 2016"
@@ -1179,8 +1196,7 @@
       "words": [
         "intragroup aggression influences ingroup derogation",
         "death chance threshold",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": "10",
       "source": "Wu 2016"
@@ -1188,8 +1204,7 @@
     {
       "words": [
         "parental autonomy support influences implicit-explicit discrepancy",
-        "study",
-        "measured value"
+        "study"
       ],
       "number": "4",
       "source": "Weinstein 2012"
@@ -1198,8 +1213,7 @@
       "words": [
         "homophobia influences genital arousal",
         "homophobic group",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "35",
       "source": "Adams 1996"
@@ -1208,8 +1222,7 @@
       "words": [
         "homophobia influences genital arousal",
         "nonhomophobic group",
-        "participant",
-        "measured value"
+        "participant"
       ],
       "number": "29",
       "source": "Adams 1996"

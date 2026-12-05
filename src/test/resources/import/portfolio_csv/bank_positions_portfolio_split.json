@@ -8,7 +8,13 @@
     ],
     "words": [
         {
-            "name": "example portfolio split"
+            "name": "split"
+        },
+        {
+            "name": "portfolio"
+        },
+        {
+            "name": "example"
         },
         {
             "name": "LISP",
@@ -163,44 +169,16 @@
             "name": "USD"
         },
         {
-            "name": "GBP cash",
-            "description": "Cash GBP"
-        },
-        {
             "name": "cash"
         },
         {
             "name": "GBP"
         },
         {
-            "name": "CHF cash",
-            "description": "Cash CHF"
-        },
-        {
-            "name": "EUR cash",
-            "description": "Cash EUR"
-        },
-        {
-            "name": "USD cash",
-            "description": "Cash USD"
-        },
-        {
-            "name": "DKK cash",
-            "description": "Cash DKK"
-        },
-        {
             "name": "DKK"
         },
         {
-            "name": "SEK cash",
-            "description": "Cash SEK"
-        },
-        {
             "name": "SEK"
-        },
-        {
-            "name": "JPY cash",
-            "description": "Cash JPY"
         },
         {
             "name": "JPY"
@@ -403,6 +381,67 @@
             "to": "SEK",
             "type": "measure_unit",
             "description": "the unit of the exchange rate: CHF per unit of SEK"
+        },
+        {
+            "name": "portfolio split",
+            "from": "split",
+            "verb": "of",
+            "to": "portfolio"
+        },
+        {
+            "name": "example portfolio split",
+            "from": "portfolio split",
+            "verb": "kind of",
+            "to": "example"
+        },
+        {
+            "name": "GBP cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "GBP",
+            "description": "Cash GBP"
+        },
+        {
+            "name": "CHF cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "CHF",
+            "description": "Cash CHF"
+        },
+        {
+            "name": "EUR cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "EUR",
+            "description": "Cash EUR"
+        },
+        {
+            "name": "USD cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "USD",
+            "description": "Cash USD"
+        },
+        {
+            "name": "DKK cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "DKK",
+            "description": "Cash DKK"
+        },
+        {
+            "name": "SEK cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "SEK",
+            "description": "Cash SEK"
+        },
+        {
+            "name": "JPY cash",
+            "from": "cash",
+            "verb": "of",
+            "to": "JPY",
+            "description": "Cash JPY"
         },
         {
             "from": "LISP",

@@ -241,7 +241,8 @@
       "name": "enterprise"
     },
     {
-      "name": "multiple"
+      "name": "multiple",
+      "description": "more than one, or in valuation the factor that turns a measure such as earnings into a value, so the data uses the triple of the meaning"
     },
     {
       "name": "consensus"
@@ -709,14 +710,36 @@
       "view": "Calculator"
     },
     {
+      "name": "share (equity)",
+      "description": "one unit of ownership in a company, which the share price, the earnings per share and the number of shares count in",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity",
+      "refs": [
+        {
+          "name": "Share_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11692",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "earnings per share",
       "from": "earnings",
       "verb": "per",
-      "to": "share",
+      "to": "share (equity)",
       "description": "the net income attributable to the shareholders divided by the weighted number of shares",
       "refs": [
         {
           "name": "Earnings_per_share",
           "type": "wikipedia"
+        },
+        {
+          "name": "Q1134378",
+          "type": "wikidata"
         }
       ]
     },
@@ -1025,8 +1048,15 @@
       "description": "the price a valuation method or an analyst expects the share to be worth"
     },
     {
-      "name": "earnings multiple",
+      "name": "multiple (valuation)",
+      "description": "the factor that turns a measure such as earnings or EBITA into a value of a company",
       "from": "multiple",
+      "verb": "must be one of",
+      "to": "valuation"
+    },
+    {
+      "name": "earnings multiple",
+      "from": "multiple (valuation)",
       "verb": "of",
       "to": "earnings",
       "description": "the valuation method that multiplies the earnings per share by a fair price-earnings ratio"
@@ -1046,7 +1076,7 @@
     },
     {
       "name": "enterprise value multiple",
-      "from": "multiple",
+      "from": "multiple (valuation)",
       "verb": "of",
       "to": "enterprise value",
       "description": "the valuation method that multiplies the EBITA by a fair EV/EBITA and subtracts the net debt"

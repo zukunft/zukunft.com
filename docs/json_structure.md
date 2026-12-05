@@ -334,7 +334,10 @@ The templates:
 - the words and triples that the templates use are declared like in any import json and copied into the result:
   each declaration that the result uses, the declarations that it uses in turn, and every declared triple between
   two phrases of the result, e.g. `stock is a holding`; a cell that the definition does not declare is a word with
-  its name only, the cell of the row name column with the cell of the row description column as its description
+  its name only, the cell of the row name column with the cell of the row description column as its description;
+  a cell or a context phrase that the main data defines as a triple of exactly that name is that triple with the
+  phrases that it links (`known_phrases`), e.g. `CHF cash` = `cash` of `CHF` with `Cash CHF` of the row description
+  column as its description
 
 `convert_csv` (`src/main/php/cfg/import/convert_csv.php`) converts a csv by the decoded definition json and the name
 of the format phrase. What a format cannot say, because it is a calculation and not a fact of the csv, is not

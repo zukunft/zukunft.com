@@ -167,13 +167,13 @@ class formula_names
     const string PARTS_IN_PERCENT_FROM_DB = '"' . words::PERCENT . '"="parts""' . verbs::OF_NAME . '"/"total"';
     // the potential loss of a problem in money from its annual share of the world GDP (problem_*.json)
     const string ANNUAL_DAMAGE = 'annual damage in money';
-    const int ANNUAL_DAMAGE_ID = 134;
+    const int ANNUAL_DAMAGE_ID = 132;
     const string ANNUAL_DAMAGE_EXP = '"' . triple_names::POTENTIAL_LOSS . '","' . word_names::TRILLION . '","' . word_names::EUR . '"'
         . ' = "' . word_names::WORLD . '","' . word_names::GDP . '","' . word_names::TRILLION . '","' . word_names::EUR . '"'
         . ' * "' . words::PCT . '","' . word_names::GDP . '","' . word_names::ANNUAL . '"';
     const string CITY_POPULATION = 'city population';
     const int CITY_POPULATION_ID = 52;
-    const string CITY_POPULATION_EXP = '"total" = &sum; ( "inhabitants" "of all" "city" )';
+    const string CITY_POPULATION_EXP = '"total" = sum( "inhabitants" "of all" "city" )';
 
     // persevered formula names for unit and integration tests
     const string SYSTEM_TEST_ADD = 'System Test Formula'; // to test adding a new formula to the database and using the increase formula

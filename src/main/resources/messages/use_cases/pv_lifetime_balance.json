@@ -558,7 +558,6 @@
     },
     {
       "name": "CO2-eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
       "from": "equivalent",
       "verb": "of",
       "to": "CO2",

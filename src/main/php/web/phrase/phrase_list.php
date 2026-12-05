@@ -829,6 +829,50 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
+     * the phrases that the add view asks for or offers for a new child of the given phrase, set by
+     * "<<parent> has a <phrase>> can be <keyword>" e.g. the potential loss of a new global problem
+     *
+     * @param phrase $par the parent of the new phrase e.g. "global problem"
+     * @param string $kwd_code_id triples::SYSTEM_ADD_MANDATORY_CODE_ID for the phrases that the add view asks for,
+     *                            triples::SYSTEM_ADD_SUGGESTED_CODE_ID for the ones that the user can skip
+     * @return phrase_list the to side of each such "has a" triple e.g. "potential loss", empty if the parent has none
+     */
+    function add_view_phrases(phrase $par, string $kwd_code_id): phrase_list
+    {
+        $result = new phrase_list();
+        foreach ($this->lst() as $lst_phr) {
+            $has_lnk = $this->add_view_link($lst_phr, $kwd_code_id);
+            $is_of_par = ($has_lnk != null and $has_lnk->get_from()?->name() === $par->name());
+            if ($is_of_par and !$result->has_id($has_lnk->get_to()->id())) {
+                $result->add_phrase($has_lnk->get_to());
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase $phr a phrase of this list e.g. "mandatory potential loss of a global problem"
+     * @param string $kwd_code_id the code id of the add view keyword e.g. triples::SYSTEM_ADD_MANDATORY_CODE_ID
+     * @return phrase|null the "has a" triple that the phrase marks with the keyword e.g. "potential loss of a global
+     *                     problem", null if the phrase is no such mark
+     */
+    private function add_view_link(phrase $phr, string $kwd_code_id): ?phrase
+    {
+        $result = null;
+        $from = $phr->get_from();
+        $to = $phr->get_to();
+        $is_mark = ($phr->get_verb()?->get_code_id() == verbs::CAN_BE and $from != null and $to != null);
+        // the cached phrases, because a side of a triple may carry only its id and name
+        if ($is_mark and $this->cached_phrase($to)->obj()?->code_id == $kwd_code_id) {
+            $lnk = $this->cached_phrase($from);
+            if ($lnk->get_verb()?->get_code_id() == verbs::HAS and $lnk->get_to() != null) {
+                $result = $lnk;
+            }
+        }
+        return $result;
+    }
+
+    /**
      * the given phrase and every phrase above it in this list: the sides that a triple is built
      * from and the "to" side of each triple that links a phrase up, followed to the top, e.g. for
      * "populism solution" its sides "solution" and "populism" and, via "populism is a global

@@ -245,7 +245,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -338,9 +339,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -359,9 +360,10 @@
   ],
   "sources": [
     {
-      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
-      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
       "type": "PDF"
     },
     {
@@ -381,7 +383,7 @@
         "OLS"
       ],
       "number": "-0.0104",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)"
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)"
     },
     {
       "words": [
@@ -395,7 +397,7 @@
         "OLS"
       ],
       "number": "-0.0097",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)"
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)"
     },
     {
       "words": [
@@ -407,7 +409,7 @@
         "assumed"
       ],
       "number": "0.0104",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)"
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)"
     },
     {
       "words": [
@@ -457,7 +459,6 @@
       "words": [
         "populism",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "2",
@@ -710,7 +711,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

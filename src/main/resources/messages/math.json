@@ -142,7 +142,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q173817",
+          "name": "Q28474",
           "type": "wikidata"
         }
       ]
@@ -197,7 +197,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q690505",
+          "name": "Q508490",
           "type": "wikidata"
         }
       ]
@@ -211,7 +211,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q3406",
+          "name": "Q19821",
           "type": "wikidata"
         }
       ]
@@ -242,7 +242,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q42289",
+          "name": "Q45867",
           "type": "wikidata"
         }
       ]
@@ -256,7 +256,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q213364",
+          "name": "Q46303",
           "type": "wikidata"
         }
       ]
@@ -284,7 +284,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q37111",
+          "name": "Q37555",
           "type": "wikidata"
         }
       ]
@@ -311,7 +311,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q41509",
+          "name": "Q34132",
           "type": "wikidata"
         }
       ]
@@ -339,7 +339,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q41710",
+          "name": "Q42344",
           "type": "wikidata"
         }
       ]
@@ -353,7 +353,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q12791",
+          "name": "Q3358290",
           "type": "wikidata"
         }
       ]
@@ -367,7 +367,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q132427",
+          "name": "Q180544",
           "type": "wikidata"
         }
       ]
@@ -381,7 +381,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q188619",
+          "name": "Q104962",
           "type": "wikidata"
         }
       ]
@@ -410,11 +410,11 @@
       "description": "The sine is a trigonometric function defined, for an acute angle in a right-angled triangle, as the ratio of the length of the opposite side to that of the hypotenuse.",
       "refs": [
         {
-          "name": "Sine_and_cosine",
+          "name": "Sine",
           "type": "wikipedia"
         },
         {
-          "name": "Q44432",
+          "name": "Q152415",
           "type": "wikidata"
         }
       ]
@@ -424,11 +424,11 @@
       "description": "The cosine is a trigonometric function defined, for an acute angle in a right-angled triangle, as the ratio of the length of the adjacent side to that of the hypotenuse.",
       "refs": [
         {
-          "name": "Sine_and_cosine",
+          "name": "Cosine",
           "type": "wikipedia"
         },
         {
-          "name": "Q160282",
+          "name": "Q1256164",
           "type": "wikidata"
         }
       ]
@@ -509,7 +509,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q192276",
+          "name": "Q275447",
           "type": "wikidata"
         }
       ]
@@ -635,17 +635,7 @@
     },
     {
       "name": "c",
-      "description": "c is the speed of light in vacuum, a universal physical constant exactly equal to 299792458 m/s.",
-      "refs": [
-        {
-          "name": "Speed_of_light",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q2111",
-          "type": "wikidata"
-        }
-      ]
+      "description": "a variable used in formulas e.g. the third side of a triangle, a coefficient or a constant; in physics the symbol for the speed of light"
     },
     {
       "name": "d"
@@ -664,17 +654,7 @@
     },
     {
       "name": "h",
-      "description": "h is the Planck constant, a fundamental physical constant that relates the energy carried by a photon to its frequency.",
-      "refs": [
-        {
-          "name": "Planck_constant",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q122894",
-          "type": "wikidata"
-        }
-      ]
+      "description": "a variable used in formulas e.g. the step of the difference quotient of a derivative; in physics the symbol for the Planck constant"
     },
     {
       "name": "s"
@@ -706,7 +686,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q207476",
+          "name": "Q41299",
           "type": "wikidata"
         }
       ]
@@ -777,7 +757,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q7197",
+          "name": "Q7604",
           "type": "wikidata"
         }
       ]
@@ -791,7 +771,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170534",
+          "name": "Q161853",
           "type": "wikidata"
         }
       ]
@@ -829,7 +809,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170406",
+          "name": "Q170198",
           "type": "wikidata"
         }
       ]
@@ -882,7 +862,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q30207",
+          "name": "Q29175",
           "type": "wikidata"
         }
       ]
@@ -910,7 +890,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q246639",
+          "name": "Q177239",
           "type": "wikidata"
         }
       ]
@@ -967,7 +947,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1949963",
+          "name": "Q12483",
           "type": "wikidata"
         }
       ]
@@ -981,7 +961,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170749",
+          "name": "Q2796622",
           "type": "wikidata"
         }
       ]
@@ -1032,7 +1012,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q209981",
+          "name": "Q202805",
           "type": "wikidata"
         }
       ]
@@ -1061,11 +1041,11 @@
       "description": "In finance and economics, interest is payment from a borrower or deposit-taking financial institution to a lender or depositor of an amount above repayment of the principal sum.",
       "refs": [
         {
-          "name": "Interest",
+          "name": "Interest_(economics)",
           "type": "wikipedia"
         },
         {
-          "name": "Q179179",
+          "name": "Q170924",
           "type": "wikidata"
         }
       ]
@@ -1165,7 +1145,7 @@
     },
     {
       "name": "union",
-      "description": "in set theory and probability, the set of outcomes in either of two events",
+      "description": "the joining of two or more things into one, used e.g. for sets in probability and for states in politics, so the data uses the triple of the meaning",
       "refs": [
         {
           "name": "Union_(set_theory)",
@@ -1263,6 +1243,39 @@
     },
     {
       "name": "golden"
+    },
+    {
+      "name": "A"
+    },
+    {
+      "name": "C"
+    },
+    {
+      "name": "S"
+    },
+    {
+      "name": "amount"
+    },
+    {
+      "name": "coefficient"
+    },
+    {
+      "name": "ampere"
+    },
+    {
+      "name": "coulomb"
+    },
+    {
+      "name": "siemens"
+    },
+    {
+      "name": "speed"
+    },
+    {
+      "name": "light"
+    },
+    {
+      "name": "Planck"
     }
   ],
   "triples": [
@@ -1323,7 +1336,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1140004",
+          "name": "Q15909572",
           "type": "wikidata"
         }
       ]
@@ -1374,7 +1387,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q213052",
+          "name": "Q184871",
           "type": "wikidata"
         }
       ]
@@ -1408,7 +1421,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1148453",
+          "name": "Q1017274",
           "type": "wikidata"
         }
       ]
@@ -1542,7 +1555,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q775737",
+          "name": "Q2039117",
           "type": "wikidata"
         }
       ]
@@ -1571,7 +1584,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q174122",
+          "name": "Q170181",
           "type": "wikidata"
         }
       ]
@@ -1588,7 +1601,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q11036",
+          "name": "Q164321",
           "type": "wikidata"
         }
       ]
@@ -1605,7 +1618,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q199542",
+          "name": "Q170008",
           "type": "wikidata"
         }
       ]
@@ -1622,7 +1635,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q12482",
+          "name": "Q173523",
           "type": "wikidata"
         }
       ]
@@ -1669,7 +1682,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1138505",
+          "name": "Q1190543",
           "type": "wikidata"
         }
       ]
@@ -1686,7 +1699,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q853742",
+          "name": "Q466720",
           "type": "wikidata"
         }
       ]
@@ -1703,7 +1716,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1404036",
+          "name": "Q531392",
           "type": "wikidata"
         }
       ]
@@ -1720,7 +1733,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q622865",
+          "name": "Q207455",
           "type": "wikidata"
         }
       ]
@@ -1737,7 +1750,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q207017",
+          "name": "Q1217677",
           "type": "wikidata"
         }
       ]
@@ -1754,7 +1767,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q186475",
+          "name": "Q273328",
           "type": "wikidata"
         }
       ]
@@ -1787,7 +1800,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1503443",
+          "name": "Q1050272",
           "type": "wikidata"
         }
       ]
@@ -1826,8 +1839,15 @@
       ]
     },
     {
-      "name": "union of events",
+      "name": "union (probability)",
+      "description": "in set theory and probability, the set of outcomes in either of two events",
       "from": "union",
+      "verb": "must be one of",
+      "to": "probability"
+    },
+    {
+      "name": "union of events",
+      "from": "union (probability)",
       "verb": "of",
       "to": "event"
     },
@@ -1856,7 +1876,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q319400",
+          "name": "Q959606",
           "type": "wikidata"
         }
       ]
@@ -2529,7 +2549,103 @@
       "from": "sector",
       "verb": "must be one of",
       "to": "geometry"
-    }
+    },
+    {
+      "name": "speed of light",
+      "from": "speed",
+      "verb": "of",
+      "to": "light"
+    },
+    {
+      "name": "Planck constant",
+      "from": "constant",
+      "verb": "of",
+      "to": "Planck"
+    },
+    {
+      "name": "c (speed of light)",
+      "description": "c as the symbol for the speed of light in vacuum",
+      "from": "c",
+      "verb": "is symbol for",
+      "to": "speed of light"
+    },
+    {
+      "name": "h (Planck constant)",
+      "description": "h as the symbol for the Planck constant",
+      "from": "h",
+      "verb": "is symbol for",
+      "to": "Planck constant"
+    },
+    {"name": "A (unit symbol)", "from": "A", "verb": "is symbol for", "to": "ampere"},
+    {"name": "C (unit symbol)", "from": "C", "verb": "is symbol for", "to": "coulomb"},
+    {"name": "S (unit symbol)", "from": "S", "verb": "is symbol for", "to": "siemens"},
+    {
+      "name": "A (coefficient)",
+      "description": "A as the symbol for a coefficient of an equation, e.g. of x in the standard form of a line",
+      "from": "A",
+      "verb": "is symbol for",
+      "to": "coefficient"
+    },
+    {
+      "name": "A (angle)",
+      "description": "A as the symbol for the angle of a triangle opposite to the side a",
+      "from": "A",
+      "verb": "is symbol for",
+      "to": "angle"
+    },
+    {
+      "name": "A (event)",
+      "description": "A as the symbol for an event in probability",
+      "from": "A",
+      "verb": "is symbol for",
+      "to": "event"
+    },
+    {
+      "name": "A (amount)",
+      "description": "A as the symbol for the final amount of an investment including the interest",
+      "from": "A",
+      "verb": "is symbol for",
+      "to": "amount"
+    },
+    {
+      "name": "C (constant)",
+      "description": "C as the symbol for a constant, e.g. the constant of integration or the constant term of the standard form of a line",
+      "from": "C",
+      "verb": "is symbol for",
+      "to": "constant"
+    },
+    {
+      "name": "C (angle)",
+      "description": "C as the symbol for the angle of a triangle opposite to the side c",
+      "from": "C",
+      "verb": "is symbol for",
+      "to": "angle"
+    },
+    {
+      "name": "C (combination)",
+      "description": "C as the symbol for the number of combinations, e.g. C(n, r)",
+      "from": "C",
+      "verb": "is symbol for",
+      "to": "combination"
+    },
+    {
+      "name": "S (sum)",
+      "description": "S as the symbol for the sum of a sequence",
+      "from": "S",
+      "verb": "is symbol for",
+      "to": "sum"
+    },
+    {"from": "A", "verb": "can be symbol for", "to": "A (unit symbol)"},
+    {"from": "A", "verb": "can be symbol for", "to": "A (coefficient)"},
+    {"from": "A", "verb": "can be symbol for", "to": "A (angle)"},
+    {"from": "A", "verb": "can be symbol for", "to": "A (event)"},
+    {"from": "A", "verb": "can be symbol for", "to": "A (amount)"},
+    {"from": "C", "verb": "can be symbol for", "to": "C (unit symbol)"},
+    {"from": "C", "verb": "can be symbol for", "to": "C (constant)"},
+    {"from": "C", "verb": "can be symbol for", "to": "C (angle)"},
+    {"from": "C", "verb": "can be symbol for", "to": "C (combination)"},
+    {"from": "S", "verb": "can be symbol for", "to": "S (unit symbol)"},
+    {"from": "S", "verb": "can be symbol for", "to": "S (sum)"}
   ],
   "formulas": [
     {
@@ -2761,14 +2877,14 @@
       "description": "the length of a part of a circle boundary, the radius multiplied by the angle of the arc in radians",
       "expression": "\"arc length\" = \"radius\" * \"theta\"",
       "latex": "s = r \\theta",
-      "assigned_word": "arc length"
+      "assigned": ["radius", "theta"]
     },
     {
       "name": "definition of sector area",
       "description": "the area of a slice of a circle, half the square of the radius multiplied by the angle of the slice in radians",
       "expression": "\"sector area\" = (1/2) * \"radius\"^2 * \"theta\"",
       "latex": "A = \\tfrac{1}{2} r^2 \\theta",
-      "assigned_word": "sector area"
+      "assigned": ["radius", "theta"]
     },
     {
       "name": "ellipse area",
@@ -2866,21 +2982,21 @@
       "description": "the sine of an angle in a right triangle, the side opposite the angle divided by the hypotenuse",
       "expression": "\"sine\"(\"theta\") = \"opposite\" / \"hypotenuse\"",
       "latex": "\\sin\\theta = \\text{opp}/\\text{hyp}",
-      "assigned_word": "sine"
+      "assigned": ["opposite", "hypotenuse"]
     },
     {
       "name": "cosine ratio",
       "description": "the cosine of an angle in a right triangle, the side adjacent to the angle divided by the hypotenuse",
       "expression": "\"cosine\"(\"theta\") = \"adjacent\" / \"hypotenuse\"",
       "latex": "\\cos\\theta = \\text{adj}/\\text{hyp}",
-      "assigned_word": "cosine"
+      "assigned": ["adjacent", "hypotenuse"]
     },
     {
       "name": "tangent ratio",
       "description": "the tangent of an angle, the sine divided by the cosine, which in a right triangle is the opposite side divided by the adjacent side",
       "expression": "\"tangent\"(\"theta\") = \"sine\"(\"theta\") / \"cosine\"(\"theta\")",
       "latex": "\\tan\\theta = \\sin\\theta / \\cos\\theta",
-      "assigned_word": "tangent"
+      "assigned": ["sine", "cosine"]
     },
     {
       "name": "definition of Pythagorean identity",
@@ -2957,7 +3073,7 @@
       "description": "convert an angle in degrees to radians, the natural angle unit of the trigonometric functions, where a full circle of 360 degrees is two pi",
       "expression": "\"radian\" = \"degree\" * \"Pi\" / 180",
       "latex": "\\text{rad} = \\text{deg} \\cdot \\pi/180",
-      "assigned_word": "radian"
+      "assigned_word": "degree"
     },
     {
       "name": "definition of Euler's formula",
@@ -3153,7 +3269,7 @@
       "description": "the arithmetic average of n values, their sum divided by their number, the most common measure of the centre of a data set",
       "expression": "\"mean\" = (1/\"n\") * sum(\"x\"_\"i\", \"i\"=1..\"n\")",
       "latex": "\\bar{x} = \\frac{1}{n}\\sum x_i",
-      "assigned_word": "mean"
+      "assigned_word": "x"
     },
     {
       "name": "definition of variance",
@@ -3221,9 +3337,9 @@
     {
       "name": "definition of percent change",
       "description": "the change of a value relative to its old value in percent, e.g. a price rise from 80 to 100 is a change of 25 percent",
-      "expression": "\"percent change\" = (\"new\" - \"old\") / \"old\" * 100",
-      "latex": "\\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100\\%",
-      "assigned_word": "percent change"
+      "expression": "\"percent change\" = (\"new\" - \"old\") / \"old\"",
+      "latex": "\\frac{\\text{new} - \\text{old}}{\\text{old}}",
+      "assigned": ["new", "old"]
     },
     {
       "name": "definition of simple interest",

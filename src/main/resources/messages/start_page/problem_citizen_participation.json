@@ -221,7 +221,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -313,9 +314,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -369,10 +370,12 @@
     {
       "words": [
         "solidarity compass",
+        "position count",
         "citizen participation",
         "assumed"
       ],
-      "number": "10"
+      "number": "10",
+      "description": "the number of positions a voter can express with the solidarity compass, which shows per initiative who benefits, who bears the costs and which trade-offs are involved: assumed between the 2 positions of a referendum and the assumed 20 of the argument level voting of fluid democracy, because the compass explains the trade-offs but the vote stays yes or no; no source states it and no formula uses it yet"
     },
     {
       "words": [
@@ -433,7 +436,6 @@
       "words": [
         "citizen participation",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "33.333333",
@@ -682,7 +684,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

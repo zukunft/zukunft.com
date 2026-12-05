@@ -9,7 +9,7 @@
     "education",
     "statistics"
   ],
-  "description": "Most relevant base data around learning and the cognitive science of education, drawn from published studies: learning outcomes, cognitive development, metacognition, working memory, knowledge retention, transfer of learning, Bloom's taxonomy, constructivism and Vygotsky's zone of proximal development (ZPD). The formulas reproduce three relationships in the calc-validation block: knowledge retention as recalled over learned items (Ebbinghaus forgetting curve), the effect size as the standardised mean difference that gives Bloom's two-sigma tutoring advantage (Bloom 1984), and transfer efficiency as transfer over trained performance (Barnett and Ceci 2002). Base words owned by other files (learning, score, transfer, point, percent, efficiency) are re-declared name-only so the import does not overwrite their canonical description; the education-specific words carry a Wikipedia ref plus the cleaned first sentence of the lead as the description.",
+  "description": "Most relevant base data around learning and the cognitive science of education, drawn from published studies: learning outcomes, cognitive development, metacognition, working memory, knowledge retention, transfer of learning, Bloom's taxonomy, constructivism and Vygotsky's zone of proximal development (ZPD). The formulas reproduce three relationships in the calc-validation block with illustrative numbers that are marked assumed, because the cited papers state no such numbers: knowledge retention as recalled over learned items (Ebbinghaus forgetting curve), the effect size as the standardised mean difference that gives Bloom's two-sigma tutoring advantage (Bloom 1984), and transfer efficiency as transfer over trained performance (Barnett and Ceci 2002). Base words owned by other files (learning, score, transfer, point, percent, efficiency) are re-declared name-only so the import does not overwrite their canonical description; the education-specific words carry a Wikipedia ref plus the cleaned first sentence of the lead as the description.",
   "words": [
     {
       "name": "knowledge",
@@ -213,6 +213,9 @@
     },
     {
       "name": "standard"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
@@ -409,7 +412,7 @@
   "sources": [
     {
       "name": "Ebbinghaus 1885 Murre Dros 2015",
-      "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, replicated by Murre JMJ and Dros J (2015) PLoS ONE 10:e0120644: about 34 percent of learned material is retained one day after learning.",
+      "description": "Ebbinghaus H (1885) Ueber das Gedaechtnis, replicated by Murre JMJ and Dros J (2015) PLoS ONE 10:e0120644: relearning a list one day after learning it saves about 34 percent of the original learning time (savings, not the share of the items recalled).",
       "doi": "10.1371/journal.pone.0120644"
     },
     {
@@ -433,64 +436,71 @@
       "words": [
         "student",
         "learned",
-        "item"
+        "item",
+        "assumed"
       ],
       "number": "50",
-      "source": "Ebbinghaus 1885 Murre Dros 2015"
+      "description": "an illustrative list of 50 learned items; the retention of 17 / 50 = 0.34 mirrors the relearning savings of about 34 percent one day after learning that Ebbinghaus (1885) found and Murre & Dros (2015, PLoS ONE 10:e0120644) replicated, which is a saving of learning time and not a share of recalled items"
     },
     {
       "words": [
         "student",
         "recalled",
-        "item"
+        "item",
+        "assumed"
       ],
       "number": "17",
-      "source": "Ebbinghaus 1885 Murre Dros 2015"
+      "description": "an illustrative number of recalled items, chosen so that the retention mirrors the relearning savings of about 34 percent one day after learning of Ebbinghaus (1885) and Murre & Dros (2015)"
     },
     {
       "words": [
         "student",
         "tutored score",
-        "point"
+        "point",
+        "assumed"
       ],
       "number": "80",
-      "source": "Bloom 1984 two sigma"
+      "description": "an illustrative test score of one-to-one tutored students, chosen to show the two sigma advantage that Bloom (1984, Educational Researcher 13(6):4-16) reports; the paper states the effect in standard deviations, not these scores"
     },
     {
       "words": [
         "student",
         "classroom score",
-        "point"
+        "point",
+        "assumed"
       ],
       "number": "50",
-      "source": "Bloom 1984 two sigma"
+      "description": "an illustrative test score of students taught in a conventional class, the reference of the two sigma advantage of Bloom (1984)"
     },
     {
       "words": [
         "student",
         "standard deviation",
-        "point"
+        "point",
+        "assumed"
       ],
       "number": "15",
-      "source": "Bloom 1984 two sigma"
+      "description": "an illustrative standard deviation of the test scores, chosen so that the tutored score is two standard deviations above the classroom score as Bloom (1984) reports"
     },
     {
       "words": [
         "student",
         "trained performance",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "0.8",
-      "source": "Barnett Ceci 2002"
+      "description": "an illustrative performance on the trained task; Barnett & Ceci (2002, Psychological Bulletin 128:612-637) give a taxonomy of far transfer but state no such number"
     },
     {
       "words": [
         "student",
         "transfer performance",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "0.6",
-      "source": "Barnett Ceci 2002"
+      "description": "an illustrative performance on a transfer task; Barnett & Ceci (2002) give a taxonomy of far transfer but state no such number"
     },
     {
       "words": [
@@ -533,16 +543,18 @@
         "student",
         "recalled",
         "learned",
-        "item"
+        "item",
+        "assumed"
       ],
       "formula": "knowledge retention (formula)",
       "words": [
         "student",
         "knowledge retention",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "0.34",
-      "note": "17 / 50 * 100"
+      "note": "17 / 50"
     },
     {
       "context": [
@@ -550,12 +562,14 @@
         "tutored score",
         "classroom score",
         "standard deviation",
-        "point"
+        "point",
+        "assumed"
       ],
       "formula": "effect size (formula)",
       "words": [
         "student",
-        "effect size"
+        "effect size",
+        "assumed"
       ],
       "number": "2",
       "note": "(80 - 50) / 15"
@@ -565,16 +579,18 @@
         "student",
         "transfer performance",
         "trained performance",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "formula": "transfer efficiency (formula)",
       "words": [
         "student",
         "transfer efficiency",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "0.75",
-      "note": "60 / 80 * 100"
+      "note": "0.6 / 0.8"
     }
   ]
 }

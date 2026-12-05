@@ -1266,9 +1266,9 @@ class system_views_read_tests
         $eur_col = 'gain per effort in billion EUR per person year';
         $htp_col = 'gain per effort in million htp per person year';
         foreach ([
-                     ['circular economy', 89.11, 3.56],
-                     ['digitalization', 29.7, 1.19],
-                     ['coal phase-out', 594.63, 23.75],
+                     ['circular economy', 89.82, 3.56],
+                     ['digitalization', 29.94, 1.19],
+                     ['coal phase-out', 599.42, 23.75],
                  ] as [$row, $eur, $htp]) {
             $test_name = 'the gain per effort of ' . $row . ' in EUR uses the calculated gain';
             $t->assert($test_name, round((float)($export[$row][$eur_col] ?? 0), 2), $eur);
@@ -1278,7 +1278,7 @@ class system_views_read_tests
         // problem_global_warming.json states its numbers for "<solution> (climate solution)", so
         // a row of this table has one number per fact and the effort of this table
         $test_name = 'a solution of both files has one potential gain';
-        $t->assert($test_name, round((float)($export['circular economy']['potential gain in trillion EUR'] ?? 0), 6), 4.455275);
+        $t->assert($test_name, round((float)($export['circular economy']['potential gain in trillion EUR'] ?? 0), 6), 4.491122);
         $test_name = '... and the initial effort of this table';
         $t->assert($test_name, $export['circular economy']['initial effort in person year'] ?? '', '50');
         // negative: the older gain of the same solution is no second number of the cell

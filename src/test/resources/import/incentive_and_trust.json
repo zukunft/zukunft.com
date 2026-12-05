@@ -43,24 +43,10 @@
       ]
     },
     {
-      "name": "casa-particular",
-      "description": "private family lodging offered to travellers in Cuba, legalised as a form of private enterprise.",
-      "refs": [
-        {
-          "name": "Casa_particular",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "casa"
     },
     {
-      "name": "common-pool",
-      "description": "a resource whose size or characteristics make it costly to exclude potential beneficiaries from obtaining benefits from its use.",
-      "refs": [
-        {
-          "name": "Common-pool_resource",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "common"
     },
     {
       "name": "commons",
@@ -241,7 +227,7 @@
       ]
     },
     {
-      "name": "long-term"
+      "name": "long"
     },
     {
       "name": "low"
@@ -294,6 +280,9 @@
       "name": "orientation"
     },
     {
+      "name": "particular"
+    },
+    {
       "name": "phosphate",
       "refs": [
         {
@@ -301,6 +290,9 @@
           "type": "wikipedia"
         }
       ]
+    },
+    {
+      "name": "pool"
     },
     {
       "name": "preference",
@@ -381,6 +373,9 @@
       "name": "supported"
     },
     {
+      "name": "term"
+    },
+    {
       "name": "time",
       "refs": [
         {
@@ -423,6 +418,38 @@
     }
   ],
   "triples": [
+    {
+      "name": "casa-particular",
+      "from": "casa",
+      "verb": "kind of",
+      "to": "particular",
+      "description": "private family lodging offered to travellers in Cuba, legalised as a form of private enterprise.",
+      "refs": [
+        {
+          "name": "Casa_particular",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "common-pool",
+      "from": "pool",
+      "verb": "kind of",
+      "to": "common",
+      "description": "a resource whose size or characteristics make it costly to exclude potential beneficiaries from obtaining benefits from its use.",
+      "refs": [
+        {
+          "name": "Common-pool_resource",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "long-term",
+      "from": "term",
+      "verb": "kind of",
+      "to": "long"
+    },
     {
       "name": "intrinsic motivation",
       "from": "motivation",

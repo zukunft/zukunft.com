@@ -2642,6 +2642,8 @@
       "to": "ISO 3166 Alpha-3 code"
     },
     {
+      "name": "ETH (Ethiopia)",
+      "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
       "from": "ETH",
       "verb": "is symbol for",
       "to": "Ethiopia"

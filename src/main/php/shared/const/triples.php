@@ -156,7 +156,7 @@ class triples
     const string START_DELAY = 'start delay';
     const string STORAGE_SIZE = 'storage size';
     const string SYSTEM_CONFIG = 'system configuration';
-    const int SYSTEM_CONFIG_ID = 177;
+    const int SYSTEM_CONFIG_ID = 198;
     // the keys of config.yaml above all settings, which are also phrases of each config value
     const array CONFIG_ROOT = [words::THIS_SYSTEM, self::SYSTEM_CONFIG];
     // the settings of the pod below this path can only be changed by an admin (see value_base::is_pod_setting_denied)
@@ -832,8 +832,8 @@ class triples
         // not proposed, because no renderer reads it yet (docs/llm/pending.md)
         self::CALCULATOR_PANEL_RIGHT => self::CALCULATOR_PANEL_RIGHT_CODE_ID,
     ];
-    // the add and the delete button of a table and the phrases that the add view asks for or offers for a new row;
-    // no code reads them yet, the add view waits for its javascript version (docs/llm/pending.md)
+    // the add and the delete button of a table and the phrases that the add view asks for or offers for a new row
+    // (web phrase_list::add_view_phrases); the buttons and the add view wait for its javascript version (docs/llm/pending.md)
     const array ADD_VIEW_KEYWORDS = [
         self::SYSTEM_ROW_ADD => self::SYSTEM_ROW_ADD_CODE_ID,
         self::SYSTEM_ROW_DELETE => self::SYSTEM_ROW_DELETE_CODE_ID,

@@ -952,9 +952,9 @@
         "Norwegian krone",
         "assumed"
       ],
-      "number": "8",
+      "number": "9",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and NOK/SEK against each other"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK"
     },
     {
       "words": [
@@ -962,9 +962,9 @@
         "Swedish krona",
         "assumed"
       ],
-      "number": "9",
+      "number": "10",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK and NOK/SEK"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK"
     },
     {
       "words": [
@@ -972,8 +972,9 @@
         "Danish krone",
         "assumed"
       ],
-      "number": "10",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK; the order against SEK and NOK is the least certain"
+      "number": "8",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies"
     },
     {
       "words": [

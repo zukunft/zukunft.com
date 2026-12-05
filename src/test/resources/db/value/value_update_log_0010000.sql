@@ -16,4 +16,4 @@ SELECT value_update_log_0010000
         ($1);
 
 SELECT value_update_log_0010000
-       ('06+1U+1W+22+24+2K+2T+'::text);
+       ('07+1V+1X+23+25+2L+2U+'::text);

@@ -1,41 +1,10 @@
 # pending prio 2
 
-## timeout report of a test run
+## concept
 
-target: `php bin/test_timeouts.php test_run.log` reads the saved log of a `test/test.php` (or `test_part.php`)
-run and writes `docs/test_timeouts.md` with every timeout of the run, so that the slowest tests and the time
-category that takes the time are found without reading the whole log. It reads only the log and needs no
-database, like `bin/test_timing.php`.
+add to docs/concept_paper_long_en.md that the fluid democracy can be used also for small groups e.g. cities, districts and even single families
 
-review:
-- a timeout is one log line `timeout: <test name> section db_read: 32.66 sec [steps], not_specified: 6.85 sec, ...
-  -> measured 45.1 / unmeasured 2.3` (`test_base::time_msg`, `system_time_list::section_report`)
-- the line has neither the seconds of the test nor its limit, and the test name has no end mark, so a test name
-  that contains " section " cannot be told apart from the time report
-- `src/test/php/utils/test_timing.php` already splits a log line into its runtime and text (`line_parts`) and the
-  log into its sections (`sections`); its tests are in `coding_rule_tests`
-- the report is generated, so it is never edited by hand; `docs/pinned_id_findings.md` is the example of a
-  generated report in `docs/`
-
-suggested:
-1. tests first in `coding_rule_tests` next to the `test_timing` tests, with a log text written in the test:
-   - positive: a timeout line gives its section, test name, seconds, limit and the seconds per time category with
-     its steps; the report lists the timeouts sorted by the seconds over the limit, the sum per time category over
-     all timeouts and the number of timeouts per section
-   - negative: an `ok` line, a failed test (`ERROR ...`), a progress line and a section header whose text contains
-     "timeout" give no timeout; a log without a timeout gives a report with "no timeouts"; a test name that contains
-     " section " keeps its full name
-2. `test_base::time_msg` writes the seconds and the limit after the test name with a fixed end mark, e.g.
-   `timeout: <test name>, took 45.2 of max 2 sec, section db_read: ...`, the same way as `duration_text` of an
-   error, so that the name, the times and the categories can be read back exactly
-3. `test_timing` gets `timeouts(string $log): array` (per timeout: section, runtime of the line, name, seconds, limit,
-   time categories with their steps) and `timeouts_md(string $log): string` (the tables of step 1), reusing
-   `line_parts` and `sections`; the parse patterns are consts of the class
-4. `bin/test_timeouts.php` is a thin entry like `bin/test_timing.php`: refuses a web request, checks the log path
-   argument and writes the report to `test_files::DOCS_TEST_TIMEOUTS` (`docs/test_timeouts.md`, a new const next
-   to `DOCS_PINNED_ID_FINDINGS`)
-5. `docs/llm/testing.md` next to the `bin/test_timing.php` paragraph: the usage and that the report states the
-   timeouts of the last saved run
+include the LateX for https://zenodo.org/records/21315000 in the repository and sync the text with docs/concept_paper_long_en.md
 
 ## calculator views
 
@@ -739,6 +708,16 @@ differences of the PV calculator page to its sample that no `pv_lifetime_balance
 - the sample always shows the lifetime column in tonnes, whereas the generated page switches to tonnes only from 10'000 kg, so small values entered by hand can show different units
 - `calculator.js` of the server page does not update the numbers in a row sub text when an input changes, whereas `calculator_json.js` and the sample do
 - the sample no longer shows the midpoint of 350–440 in the option of the production mix, so the midpoint is only in the description of the value in `pv_lifetime_balance.json`
+
+a source number of a calculator field hint is always shown in the style of a source number (`<span class="ref">`):
+- `ui_list::calculator_hint` appends the source number of the field value as plain text, whereas
+  `ui_list::calculator_text` writes the number of a `{source:…}` placeholder in the ref span; e.g. on the NPP vote page
+  (`npp_ch_vote.html`) the hint of "Grid, metering and levies per kWh" shows `[6]` in the ref span and the hint of
+  "Energy tariff 2050 without new plants" shows `[6]` as plain text
+- improve the check: `html_page_diff` compares only the text of a hint and the hand made sample writes every source
+  number as plain text, so no `*_diff.md` report shows a source number without its style; add a check that reports
+  every source number of a generated use case page outside the ref span (e.g. in `coding_rule_tests`, like
+  `html_no_empty_link_tests`)
 
 PV in Switzerland
 

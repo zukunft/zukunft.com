@@ -9,7 +9,7 @@
     "social media",
     "statistics"
   ],
-  "description": "Most relevant base data around populism, disinformation and the documented risks of social media and the internet, drawn from published science: the share of the world population using the internet and social media (DataReportal 2024) derived by formula and reproduced in the calc-validation block, the finding that false news is about 70 percent more likely to be retweeted than the truth (Vosoughi, Roy and Aral, Science 2018), and the 230 percent rise in the usage of 'brain rot' (Oxford Word of the Year 2024). The concept triples capture studied relations (social media can cause disinformation, brain rot and polarization; disinformation can cause ignorance and influences populism) using the directed 'can cause' and 'influences' verbs. Base words owned by other files (world, population, percent, person, share) are re-declared name-only so the import does not overwrite their canonical description; the topic-specific words carry a Wikipedia ref plus the cleaned first sentence of the lead as the description.",
+  "description": "Most relevant base data around populism, disinformation and the documented risks of social media and the internet, drawn from published science: the share of the world population using the internet and social media (users of DataReportal 2024 over the world population 2024 of the UN World Population Prospects 2024, the same number as in population.json and poverty.json) derived by formula and reproduced in the calc-validation block, the finding that false news is about 70 percent more likely to be retweeted than the truth (Vosoughi, Roy and Aral, Science 2018), and the 230 percent rise in the usage of 'brain rot' (Oxford Word of the Year 2024). The concept triples capture studied relations (social media can cause disinformation, brain rot and polarization; disinformation can cause ignorance and influences populism) using the directed 'can cause' and 'influences' verbs. Base words owned by other files (world, population, percent, person, share) are re-declared name-only so the import does not overwrite their canonical description; the topic-specific words carry a Wikipedia ref plus the cleaned first sentence of the lead as the description.",
   "words": [
     {
       "name": "populism",
@@ -267,6 +267,10 @@
       "name": "Oxford Word of the Year 2024",
       "description": "Oxford University Press (2024). 'Brain rot' named Oxford Word of the Year 2024; its usage rose 230 percent between 2023 and 2024.",
       "url": "https://corp.oup.com/word-of-the-year/"
+    },
+    {
+      "name": "UN World Population Prospects 2024",
+      "url": "https://population.un.org/wpp/"
     }
   ],
   "values": [
@@ -297,8 +301,8 @@
         "2024",
         "person"
       ],
-      "number": "8080000000",
-      "source": "DataReportal Digital 2024"
+      "number": "8160000000",
+      "source": "UN World Population Prospects 2024"
     },
     {
       "words": [
@@ -351,10 +355,11 @@
       "words": [
         "world",
         "internet share",
+        "2024",
         "percent"
       ],
-      "number": "0.6621287128712871",
-      "note": "5350000000 / 8080000000 * 100"
+      "number": "0.6556372549019608",
+      "note": "5350000000 / 8160000000"
     },
     {
       "context": [
@@ -368,10 +373,11 @@
       "words": [
         "world",
         "social media share",
+        "2024",
         "percent"
       ],
-      "number": "0.6237623762376238",
-      "note": "5040000000 / 8080000000 * 100"
+      "number": "0.6176470588235294",
+      "note": "5040000000 / 8160000000"
     }
   ]
 }

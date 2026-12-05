@@ -14,6 +14,9 @@ PWh
 pH
 TWh
 
+# a unit symbol of a mass of an element, written as one symbol by convention
+GtC
+
 # a postal code is an external key
 1012JS
 6211CN
@@ -27,6 +30,24 @@ TreasuryUS27
 
 # a currency symbol is an external key
 S/
+
+# a variable id of a dataset is an external key
+v2cacamps
+
+# the official name of a country that starts with an article
+The Gambia
+
+# a product or a dataset name is an external proper noun
+Big Mac
+One Million Posts Corpus
+
+# a variable symbol of a formula
+eA
+eB
+
+# an ordinal number of a percentile
+95th
+99th
 
 # an acronym written with a slash
 P/E

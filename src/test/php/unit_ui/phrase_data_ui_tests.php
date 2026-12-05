@@ -623,9 +623,11 @@ class phrase_data_ui_tests
         $t->subheader($ts . 'calculator definition report');
         $msg = new user_message();
         $pv_json = json_decode(file_get_contents(test_files::PHRASE_DATA_PV_INSTALL), true);
-        $def_pdf = new calculator_definition_report()->pdf($pv_json, new DateTime(self::PDF_TIME), $msg);
+        $def_writer = new calculator_definition_report()->writer($pv_json, new DateTime(self::PDF_TIME), $msg);
+        $def_pdf = $def_writer->output();
         $test_name = 'the definition pdf of the calculator editor has portrait pages';
-        $t->assert_text_contains($test_name, $def_pdf, self::PDF_PORTRAIT_BOX);
+        // the time of the whole calculator page, like the editor pdf of the NPP vote in system_views_read_tests
+        $t->assert_text_contains($test_name, $def_pdf, self::PDF_PORTRAIT_BOX, $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... the logo';
         $t->assert_text_contains($test_name, $def_pdf, '/DCTDecode');
         $test_name = '... the page title of the editor field';
@@ -633,12 +635,14 @@ class phrase_data_ui_tests
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string($field_name));
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string(self::PV_PAGE_TITLE));
         $test_name = '... the number of an input field with its unit';
+        // the text first, so that a failure shows the readable text of the pdf and not only its glyph ids
+        $t->assert_text_contains($test_name, $def_writer->plain_text(), self::PV_FIELD_NUMBER);
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string(self::PV_FIELD_NUMBER));
         // the box of the rates as a line per rate, because the pdf shows the numbers and no input
         $test_name = '... each rate of the box of the exchange rates';
         $ps_json = json_decode(file_get_contents(test_files::PHRASE_DATA_PORTFOLIO_SPLIT), true);
         $ps_pdf = new calculator_definition_report()->pdf($ps_json, new DateTime(self::PDF_TIME), $msg);
-        $t->assert_text_contains($test_name, $ps_pdf, $this->pdf_string(self::REPORT_RATE_LINE));
+        $t->assert_text_contains($test_name, $ps_pdf, $this->pdf_string(self::REPORT_RATE_LINE), $t::TIMEOUT_LIMIT_IMPORT);
         $test_name = '... the sources numbered like the references of the page';
         $source_start = calculator_report::NUMBER_START . '1' . calculator_report::NUMBER_END . self::PV_SOURCE_START;
         $t->assert_text_contains($test_name, $def_pdf, $this->pdf_string_start($source_start));
