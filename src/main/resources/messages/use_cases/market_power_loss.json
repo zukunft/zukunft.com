@@ -1,0 +1,1080 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "market power loss 2026",
+      "description": "the page phrase of the loss calculator of market power, which finds the lists and the texts of the page through market power loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the market power row of the start page: the deadweight loss of the markups as a Harberger triangle, half of the elasticity of demand times the square of the share by which the prices are above the prices without market power, applied to the share of the world economy with these markups and to the world GDP. With the default inputs it reproduces the 1.6 trillion EUR per year of the start page, 110.05 trillion EUR times 1.45 percent.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "power"
+    },
+    {
+      "name": "market"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "deadweight"
+    },
+    {
+      "name": "markup"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "elasticity"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "scope"
+    },
+    {
+      "name": "price"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "market power",
+      "description": "the ability of a market dominant company to prevent competition, dictate prices and shift profits to low tax jurisdictions (concept paper section 7)",
+      "from": "power",
+      "verb": "of",
+      "to": "market",
+      "refs": [
+        {
+          "name": "Market_power",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "deadweight loss",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "deadweight"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "market power loss",
+      "description": "the potential loss of market power, the deadweight loss of the prices above the cost; the base phrase of the loss calculator with its lists and texts",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "market power"
+    },
+    {
+      "name": "market power loss 2026",
+      "description": "the page phrase of the loss calculator of market power, which finds the lists and the texts of the page through market power loss",
+      "from": "market power loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "market power loss calculator",
+      "description": "the loss calculator makes the market power row of the start page more precise by the deadweight loss of the markups",
+      "from": "market power loss 2026",
+      "verb": "refines",
+      "to": "market power"
+    },
+    {
+      "name": "market power loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the market power row of the start page and not its potential gain",
+      "from": "market power loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "market power loss markup",
+      "description": "the aggregate markup of the firms, the price over the marginal cost weighted by the sales",
+      "from": "markup",
+      "verb": "of",
+      "to": "market power loss"
+    },
+    {
+      "name": "market power loss base markup",
+      "description": "the markup without excess market power, which only pays the fixed costs; the loss calculator counts only the markup above it as market power",
+      "from": "market power loss markup",
+      "verb": "kind of",
+      "to": "base"
+    },
+    {
+      "name": "market power loss demand elasticity",
+      "description": "the price elasticity of demand in the markets with market power: the percent by which the sold quantity falls if the price rises by one percent",
+      "from": "elasticity",
+      "verb": "of",
+      "to": "market power loss"
+    },
+    {
+      "name": "market power loss scope",
+      "description": "the share of the world GDP whose prices carry the markup",
+      "from": "scope",
+      "verb": "of",
+      "to": "market power loss"
+    },
+    {
+      "name": "market power loss price distortion",
+      "description": "the share by which the price is above the price without excess market power: the markup divided by the base markup minus one, the price divergence r of Harberger",
+      "from": "price",
+      "verb": "of",
+      "to": "market power loss"
+    },
+    {
+      "name": "market power loss share",
+      "description": "the potential loss of market power as share of the world GDP",
+      "from": "share",
+      "verb": "of",
+      "to": "market power loss"
+    },
+    {
+      "name": "market power loss per year",
+      "description": "the potential loss of market power in one year: the loss share times the world GDP",
+      "from": "market power loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field market power loss markup",
+      "from": "market power loss markup",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field market power loss base markup",
+      "from": "market power loss base markup",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field market power loss demand elasticity",
+      "from": "market power loss demand elasticity",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field market power loss scope",
+      "from": "market power loss scope",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "market power loss label",
+      "description": "Potential loss of market power",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss hint",
+      "description": "Market power lets firms set their prices above the marginal cost, so less is sold than the buyers would pay the cost for. This lost value is the deadweight loss that the page estimates from the rise of the global markup. With the default inputs it gives the 1.6 trillion EUR per year of the market power row of the start page: 1.45 % of the world GDP of 110.05 trillion EUR.",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss more",
+      "description": "The price of a firm is its marginal cost times its markup. The global markup of the listed firms has risen from close to 1.15 in 1980 to 1.61 in 2016 {source:De Loecker & Eeckhout (2020) Global Market Power}, driven by the firms with the highest markups while the median markup is unchanged {source:De Loecker, Eeckhout & Unger (2020)}. The page counts only the rise above the markup without market power: the price is then the markup divided by the base markup minus one above the price without market power. Following Harberger, the loss of a price that is the share r above the cost is half of r squared times the elasticity of demand times the sales {source:Harberger (1954) Monopoly and Resource Allocation}; applied to the share of the world economy with these markups and to the world GDP {source:IMF World Economic Outlook 2024} it gives the potential loss per year. The triangle leaves out the misallocation of labour and capital between firms with different markups, which the general equilibrium studies find much larger {source:Baqaee & Farhi (2020)}{source:Edmond, Midrigan & Xu (2018)}; set the share of the economy or the elasticity higher to see their range.",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "market power loss inputs",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "market power loss input markup",
+      "from": "market power loss inputs",
+      "verb": "has a",
+      "to": "market power loss markup"
+    },
+    {
+      "name": "market power loss input markup label",
+      "description": "Aggregate markup",
+      "from": "market power loss input markup",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss input markup hint",
+      "description": "Price over marginal cost of the listed firms of 134 countries, weighted by their sales: 1.61 in 2016 {source:De Loecker & Eeckhout (2020) Global Market Power}",
+      "from": "market power loss input markup",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss input markup slider",
+      "from": "market power loss input markup",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market power loss input base markup",
+      "from": "market power loss inputs",
+      "verb": "has a",
+      "to": "market power loss base markup"
+    },
+    {
+      "name": "market power loss input base markup label",
+      "description": "Markup without market power",
+      "from": "market power loss input base markup",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss input base markup hint",
+      "description": "The global markup of 1980, close to 1.15 {source:De Loecker & Eeckhout (2020) Global Market Power}; a markup above 1 also pays the fixed costs, so the page counts only the rise above this level as market power",
+      "from": "market power loss input base markup",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss input base markup slider",
+      "from": "market power loss input base markup",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market power loss input base markup order",
+      "from": "market power loss input base markup",
+      "verb": "is follower of",
+      "to": "market power loss input markup"
+    },
+    {
+      "name": "market power loss input demand elasticity",
+      "from": "market power loss inputs",
+      "verb": "has a",
+      "to": "market power loss demand elasticity"
+    },
+    {
+      "name": "market power loss input demand elasticity label",
+      "description": "Price elasticity of demand",
+      "from": "market power loss input demand elasticity",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss input demand elasticity hint",
+      "description": "The percent by which the sold quantity falls if the price rises by one percent; Harberger took unity as about as high as one can reasonably allow for {source:Harberger (1954) Monopoly and Resource Allocation}",
+      "from": "market power loss input demand elasticity",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss input demand elasticity slider",
+      "from": "market power loss input demand elasticity",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market power loss input demand elasticity order",
+      "from": "market power loss input demand elasticity",
+      "verb": "is follower of",
+      "to": "market power loss input base markup"
+    },
+    {
+      "name": "market power loss input scope",
+      "from": "market power loss inputs",
+      "verb": "has a",
+      "to": "market power loss scope"
+    },
+    {
+      "name": "market power loss input scope label",
+      "description": "Share of the world economy with these markups",
+      "from": "market power loss input scope",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss input scope hint",
+      "description": "The markups are measured for listed firms, and their rise comes from the firms with the highest markups {source:De Loecker, Eeckhout & Unger (2020)}; assumed so that the default gives the 1.6 trillion EUR per year of the start page",
+      "from": "market power loss input scope",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss input scope slider",
+      "from": "market power loss input scope",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market power loss input scope order",
+      "from": "market power loss input scope",
+      "verb": "is follower of",
+      "to": "market power loss input demand elasticity"
+    },
+    {
+      "name": "market power loss assumptions",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "market power loss assumption world GDP",
+      "from": "market power loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "market power loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "market power loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss assumption world GDP hint",
+      "description": "Trillion EUR as on the start page; the IMF states the 110'047 billion in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "market power loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss columns",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "market power loss columns label",
+      "description": "Deadweight loss of the markups",
+      "from": "market power loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss column world",
+      "from": "market power loss columns",
+      "verb": "has a",
+      "to": "world"
+    },
+    {
+      "name": "market power loss column world label",
+      "description": "World",
+      "from": "market power loss column world",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss row groups",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "market power loss rows deadweight loss",
+      "from": "market power loss row groups",
+      "verb": "has a",
+      "to": "deadweight loss"
+    },
+    {
+      "name": "market power loss rows deadweight loss label",
+      "description": "Harberger triangle",
+      "from": "market power loss rows deadweight loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss row price distortion",
+      "from": "market power loss rows deadweight loss",
+      "verb": "has a",
+      "to": "market power loss price distortion"
+    },
+    {
+      "name": "market power loss row price distortion label",
+      "description": "Price above the level without market power",
+      "from": "market power loss row price distortion",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss row price distortion hint",
+      "description": "markup divided by the markup without market power, minus one",
+      "from": "market power loss row price distortion",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss row share",
+      "from": "market power loss rows deadweight loss",
+      "verb": "has a",
+      "to": "market power loss share"
+    },
+    {
+      "name": "market power loss row share label",
+      "description": "Loss in percent of the world GDP",
+      "from": "market power loss row share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss row share hint",
+      "description": "half of the elasticity times the square of the price above the level times the share of the economy with these markups",
+      "from": "market power loss row share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss row share order",
+      "from": "market power loss row share",
+      "verb": "is follower of",
+      "to": "market power loss row price distortion"
+    },
+    {
+      "name": "market power loss row per year",
+      "from": "market power loss rows deadweight loss",
+      "verb": "has a",
+      "to": "market power loss per year"
+    },
+    {
+      "name": "market power loss row per year label",
+      "description": "Potential loss per year",
+      "from": "market power loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss row per year hint",
+      "description": "trillion EUR: the world GDP times the loss share; with the default inputs 1.6 = 110.05 times 1.45 %, the number of the market power row of the start page",
+      "from": "market power loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market power loss row per year highlight",
+      "from": "market power loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "market power loss row per year order",
+      "from": "market power loss row per year",
+      "verb": "is follower of",
+      "to": "market power loss row share"
+    },
+    {
+      "name": "market power loss detail tables",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "market power loss detail tables label",
+      "description": "Notes and sources",
+      "from": "market power loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss notes",
+      "from": "market power loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "market power loss notes label",
+      "description": "Notes",
+      "from": "market power loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss note estimates",
+      "description": "Harberger found that removing the resource misallocations of the US manufacturing of the late 1920s would improve the consumer welfare by a little more than a tenth of a percent of the national income, with an elasticity of unity {source:Harberger (1954) Monopoly and Resource Allocation}. The markups of today are much higher, and the studies that also count the misallocation of labour and capital between firms with different markups find far larger losses for the United States: removing it would raise the aggregate TFP by about 15 percent {source:Baqaee & Farhi (2020)}, and the consumers would gain 7.5 percent of their consumption, 18.6 percent with the higher Compustat markup {source:Edmond, Midrigan & Xu (2018)}. The 1.45 % of the world GDP of the start page is an assumption between these estimates.",
+      "from": "market power loss notes",
+      "verb": "has a",
+      "to": "deadweight loss"
+    },
+    {
+      "name": "market power loss note estimates label",
+      "description": "Why the estimates differ",
+      "from": "market power loss note estimates",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss note model limits",
+      "description": "one Harberger triangle with a linear demand and a constant marginal cost for the whole share of the economy with these markups; one aggregate markup of listed firms for all these markets; the markup of 1980 is taken as the markup without market power, although the fixed costs that a markup also pays may have grown since; no misallocation between firms, no rent seeking, no wage markdown of the employers and no lower investment (see the reasons of market power); the world GDP of 2024, which the IMF states in US dollars, is used as EUR like on the start page",
+      "from": "market power loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "market power loss note model limits label",
+      "description": "Model limits",
+      "from": "market power loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market power loss note model limits order",
+      "from": "market power loss note model limits",
+      "verb": "is follower of",
+      "to": "market power loss note estimates"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "market power loss price distortion formula",
+      "description": "the share by which the price is above the price without market power: the markup divided by the markup without market power minus one; never below zero",
+      "expression": "\"market power loss price distortion\",\"percent\" = max( \"market power loss markup\" / \"market power loss base markup\" - 1 ; 0 )",
+      "assigned": [
+        "market power loss base markup",
+        "market power loss markup"
+      ]
+    },
+    {
+      "name": "market power loss share formula",
+      "description": "Harberger triangle: the loss of a price that is the share r above the cost is half of r squared times the elasticity of demand times the sales, here the share of the world GDP with these markups",
+      "expression": "\"market power loss share\",\"percent\" = 0.5 * \"market power loss demand elasticity\" * \"market power loss price distortion\" * \"market power loss price distortion\" * \"market power loss scope\"",
+      "assigned": [
+        "market power loss demand elasticity",
+        "market power loss scope"
+      ]
+    },
+    {
+      "name": "market power loss per year formula",
+      "description": "the loss share times the world GDP gives the potential loss of market power per year",
+      "expression": "\"market power loss per year\",\"trillion\",\"EUR\" = \"world GDP\" * \"market power loss share\"",
+      "assigned_word": "market power loss share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "De Loecker & Eeckhout (2020) Global Market Power",
+      "description": "De Loecker, J., Eeckhout, J. (2020): Global Market Power. Working paper of 13 May 2020 (first circulated as NBER Working Paper 24768, June 2018), not peer reviewed. Financial statements of over 70'000 firms in 134 countries: the aggregate global markup rises from close to 1.15 in 1980 to around 1.6 in 2016; Table 1 states the markup of 2016 of the global aggregate 1.61, the United States 1.84, Germany 1.35, France 1.51, the United Kingdom 1.68, Switzerland 2.72, Japan 1.33 and China 1.40.",
+      "url": "https://crei.cat/wp-content/uploads/2020/10/GLOBAL.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "De Loecker, Eeckhout & Unger (2020)",
+      "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Firm-level data of the US economy since 1955: the aggregate (sales-weighted) markup rises from 21 percent above the marginal cost in 1980 to 61 percent above the marginal cost in 2016, driven by the upper tail while the median markup is unchanged; the average profit rate rises from close to 1 percent in 1980 to around 8 percent in 2016.",
+      "doi": "10.1093/qje/qjz041"
+    },
+    {
+      "name": "Harberger (1954) Monopoly and Resource Allocation",
+      "description": "Harberger, A. C. (1954): Monopoly and Resource Allocation. American Economic Review 44(2), Papers and Proceedings, 77-87; reprinted in Competition Policy International 5(2), 2009. The welfare loss of prices that diverge from the cost by the share r is half of r squared times the sales, times the elasticity of demand if it is not unity; an elasticity of unity is taken as about as high as one can reasonably allow for. Removing the resource misallocations of the US manufacturing of the late 1920s would improve the consumer welfare by a little more than a tenth of a percent of the national income.",
+      "url": "https://www.competitionpolicyinternational.com/file/view/6163",
+      "type": "PDF"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "Baqaee & Farhi (2020)",
+      "description": "Baqaee, D. R., Farhi, E. (2020): Productivity and Misallocation in General Equilibrium. Quarterly Journal of Economics 135(1), 105-163. Abstract: eliminating the misallocation resulting from the large and dispersed markups estimated in the US data would raise the aggregate TFP by about 15 percent, two orders of magnitude more than the 0.1 percent estimate of Harberger (1954); the authors state that these numbers should be interpreted with care since the data is imperfect and requires substantial imputation. Figure taken from the abstract of the NBER Working Paper 24007, revised October 2020.",
+      "doi": "10.1093/qje/qjz030"
+    },
+    {
+      "name": "Edmond, Midrigan & Xu (2018)",
+      "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800, July 2018; published in the Journal of Political Economy 131(7), 1619-1675 (2023), whose figures may differ. Model calibrated to the US data: in the benchmark with an aggregate markup of 1.15 the representative consumer would gain 7.5 percent in consumption-equivalent terms from the removal of all markup distortions; with the cost-weighted Compustat markup of 1.25 the gain is 18.6 percent, which the authors see as an upper bound.",
+      "doi": "10.3386/w24800"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "market power loss markup"
+      ],
+      "number": 3
+    },
+    {
+      "words": [
+        "field limit down",
+        "market power loss markup"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field step",
+        "market power loss markup"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "market power loss base markup"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "field limit down",
+        "market power loss base markup"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field step",
+        "market power loss base markup"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "market power loss demand elasticity"
+      ],
+      "number": 3
+    },
+    {
+      "words": [
+        "field limit down",
+        "market power loss demand elasticity"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "field step",
+        "market power loss demand elasticity"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "field limit up",
+        "market power loss scope"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "market power loss scope"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "market power loss scope"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "market power loss price distortion"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "market power loss share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "market power loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "factor",
+        "market power loss 2026",
+        "market power loss markup"
+      ],
+      "source": "De Loecker & Eeckhout (2020) Global Market Power",
+      "description": "the aggregate global markup of 2016, the price over the marginal cost (Table 1)",
+      "number": 1.61
+    },
+    {
+      "words": [
+        "factor",
+        "market power loss 2026",
+        "market power loss base markup"
+      ],
+      "source": "De Loecker & Eeckhout (2020) Global Market Power",
+      "description": "the aggregate global markup of 1980, close to 1.15; that it is the markup without excess market power is the assumption of the loss calculator",
+      "number": 1.15
+    },
+    {
+      "words": [
+        "assumed",
+        "market power loss 2026",
+        "market power loss demand elasticity"
+      ],
+      "source": "Harberger (1954) Monopoly and Resource Allocation",
+      "description": "unit elasticity as in Harberger (1954), who takes it as about as high as one can reasonably allow for",
+      "number": 1
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "market power loss 2026",
+        "market power loss scope"
+      ],
+      "description": "no source states the share of the world GDP whose prices carry the global markup of the listed firms; tuned so that the default inputs reproduce the 1.6 trillion EUR per year of the market power row of the start page",
+      "number": 0.1817
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "world GDP",
+        "market power loss 2026"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "market power loss 2026",
+        "factor",
+        "market power loss base markup",
+        "market power loss markup"
+      ],
+      "formula": "market power loss price distortion formula",
+      "words": [
+        "market power loss 2026",
+        "market power loss price distortion",
+        "percent"
+      ],
+      "number": "0.4",
+      "note": "max( 1.61 / 1.15 - 1 ; 0 )"
+    },
+    {
+      "context": [
+        "market power loss 2026",
+        "assumed",
+        "market power loss demand elasticity",
+        "market power loss price distortion",
+        "market power loss scope",
+        "percent"
+      ],
+      "formula": "market power loss share formula",
+      "words": [
+        "market power loss 2026",
+        "market power loss share",
+        "percent"
+      ],
+      "number": "0.014536",
+      "note": "0.5 * 1 * 0.4 * 0.4 * 0.1817"
+    },
+    {
+      "context": [
+        "market power loss 2026",
+        "2024",
+        "EUR",
+        "market power loss share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "market power loss per year formula",
+      "words": [
+        "market power loss 2026",
+        "market power loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "1.599645",
+      "note": "110.047109 * 0.014536"
+    }
+  ]
+}

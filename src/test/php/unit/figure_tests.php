@@ -76,15 +76,19 @@ class figure_tests
 
         $t->subheader($ts . 'sql statement');
 
-        // if the user has changed the formula, that related figure is not standard anymore
-        /*
-        $frm = new formula($usr);
-        $frm->usr_cfg_id = 1;
-        $fig = new figure($usr);
-        $fig->obj = $frm;
-        $result = $fig->is_std();
-        $t->assert('figure->is_std if formula is changed by the user', $result, false);
-        */
+        $t->subheader($ts . 'standard');
+
+        // a number without a row of its user gives a standard result (result::save)
+        $test_name = 'a value without a row of the user is the standard number';
+        $std_fig = $t_fig->figure_value($msg);
+        $std_is_std = $std_fig->is_std();
+        $t->assert_true($test_name, $std_is_std);
+        // negative: a value of the user gives a result of the user
+        $test_name = '... but not a value of the user';
+        $usr_fig = $t_fig->figure_value($msg);
+        $usr_fig->obj()->usr_cfg_id = $t->usr1->id();
+        $usr_is_std = $usr_fig->is_std();
+        $t->assert_false($test_name, $usr_is_std);
 
 
         $t->subheader($ts . 'set and get');

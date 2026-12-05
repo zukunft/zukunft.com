@@ -86,7 +86,7 @@ class phrase_read_tests
         $phr = new phrase($t->usr1);
         $phr->load_by_name(word_names::METRE, $msg);
         $anc_names = $phr->formula_ancestors($msg)->names();
-        $t->assert_contains($test_name, $anc_names, [word_names::SI_BASE_UNIT, word_names::PHYSICAL_CONSTANT]);
+        $t->assert_contains($test_name, $anc_names, [word_names::SI_BASE_UNIT, word_names::BASE_UNIT]);
         // negative: a phrase linked by another verb e.g. square of square metre is no ancestor,
         // because over all verbs the walk would reach most of the graph and the loop limit
         $test_name = '... but not the phrases linked by another verb';

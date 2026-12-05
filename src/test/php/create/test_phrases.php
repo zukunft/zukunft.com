@@ -863,6 +863,80 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list the quotients {{kWh per kWp} per year}, {CHF per MWh} and {CHF per kilowatt hour}, the
+     *                     product {kilowatt times hour} and their parts, but no symbol triple
+     */
+    function list_unit_parts_cache(): phrase_list
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = new phrase_list($this->env->usr1);
+        $lst->add($t_wrd->word_kwh()->phrase());
+        $lst->add($t_wrd->word_kwp()->phrase());
+        $lst->add($t_wrd->word_year()->phrase());
+        $lst->add($t_wrd->word_chf()->phrase());
+        $lst->add($t_wrd->word_mwh()->phrase());
+        $lst->add($t_wrd->word_kilowatt()->phrase());
+        $lst->add($t_wrd->word_hour()->phrase());
+        $lst->add($t_trp->kwh_per_kwp()->phrase());
+        $lst->add($t_trp->kwh_per_kwp_year()->phrase());
+        $lst->add($t_trp->chf_per_mwh()->phrase());
+        $lst->add($t_trp->kilowatt_hour()->phrase());
+        $lst->add($t_trp->chf_per_kilowatt_hour()->phrase());
+        return $lst;
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the derived unit symbols, which knows only the symbol "a" of year
+     */
+    function list_unit_part_symbol_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_year_symbol()->phrase());
+        $lst->add($t_trp->year_symbol()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $related true for the second meaning "year (duration unit)" of the symbol "a", which qualifies year,
+     *                      false for the unrelated second meaning kilowatt
+     * @return phrase_list_ui the request cache of the derived unit symbols, in which "a" has a second meaning
+     */
+    function list_unit_part_ambiguous_symbol_cache_ui(bool $related): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_year_symbol()->phrase());
+        $lst->add($t_trp->year_symbol()->phrase());
+        if ($related) {
+            $lst->add($t_wrd->word_duration_unit()->phrase());
+            $lst->add($t_trp->year_duration_unit()->phrase());
+            $lst->add($t_trp->year_duration_unit_symbol()->phrase());
+        } else {
+            $lst->add($t_trp->kilowatt_a_symbol()->phrase());
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache that knows the own symbols "kWh/kWp·a" and "kWh" of a quotient and of
+     *                        a product, but not the symbol "a" of year
+     */
+    function list_unit_own_symbol_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_unit_parts_cache();
+        $lst->add($t_wrd->word_kwh_per_kwp_year_symbol()->phrase());
+        $lst->add($t_trp->kwh_per_kwp_year_symbol()->phrase());
+        $lst->add($t_trp->kwh_symbol()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list the unit, percent and scaling words of the system phrases with the hidden scaling
      *                     word "one" and the word "mathematics" without a type to test which phrase is a unit
      */
@@ -884,6 +958,17 @@ class test_phrases
     function list_units_cache_ui(): phrase_list_ui
     {
         return $this->ui_list($this->list_units_cache());
+    }
+
+    /**
+     * @return phrase_list_ui the frontend cache of the unit, percent and scaling words with the chemical formula "CO2"
+     */
+    function list_chemical_formula_cache_ui(): phrase_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $lst = $this->list_units_cache();
+        $lst->add($t_wrd->word_co2()->phrase());
+        return $this->ui_list($lst);
     }
 
     function phrase_list_zh_mio(): phrase_list
@@ -1375,6 +1460,23 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the global problems with the potential loss that the add view asks for and the potential
+     *         gain that it offers for a new global problem (editor_views.json)
+     */
+    function list_global_problems_add_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_problem_loss()->phrase());
+        $lst->add($t_trp->global_problem_gain()->phrase());
+        $lst->add($t_trp->add_mandatory()->phrase());
+        $lst->add($t_trp->add_suggested()->phrase());
+        $lst->add($t_trp->global_problem_loss_mandatory()->phrase());
+        $lst->add($t_trp->global_problem_gain_suggested()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
      * @return phrase_list_ui the start page definitions with every problem of solution_prio.json
      *         linked to "global problem", so that a longer list of the ranking shows more rows,
      *         and with the minor and the marginal columns, so that each column selection shows
@@ -1419,6 +1521,54 @@ class test_phrases
         $lst->add($t_trp->climate_gas_emissions_global_warming_reason()->phrase());
         $lst->add($t_trp->heat_mortality_global_warming_reason()->phrase());
         return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $with_calculator false if the phrase that refines global warming has no calculator view
+     * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
+     * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
+     *         only "global warming", so that the cost calculator explains every number of the row of
+     *         global warming that no other calculator explains better
+     */
+    function list_global_warming_calculator_ui(bool $with_calculator = true, bool $with_gain = false): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_warming_cost_calculator($with_calculator)->phrase());
+        if ($with_gain) {
+            $this->add_gain_calculator($lst);
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
+     * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
+     *         "global warming" and "potential loss" like climate_change_costs.json, so that the cost
+     *         calculator explains only the loss of global warming
+     */
+    function list_global_warming_loss_calculator_ui(bool $with_gain = false): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        $lst->add($t_trp->global_warming_cost_calculator()->phrase());
+        $lst->add($t_trp->global_warming_cost_calculator_loss()->phrase());
+        if ($with_gain) {
+            $this->add_gain_calculator($lst);
+        }
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @param phrase_list $lst the list that gets the links of the gain calculator of global warming,
+     *                         which refines "global warming" and "potential gain"
+     * @return void
+     */
+    private function add_gain_calculator(phrase_list $lst): void
+    {
+        $t_trp = new test_triples($this->env);
+        $lst->add($t_trp->cbam_gain_calculator_problem()->phrase());
+        $lst->add($t_trp->cbam_gain_calculator_gain()->phrase());
     }
 
     /**
@@ -1895,6 +2045,15 @@ class test_phrases
     }
 
     /**
+     * @return phrase_list_ui the request cache of the unit place test: the calculator input test with the unit settings
+     *         of a row, its row group and the page
+     */
+    function list_calculator_unit_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_unit());
+    }
+
+    /**
      * @return phrase_list_ui the request cache of the check table test: the calculator input test with the check group
      */
     function list_calculator_check_ui(): phrase_list_ui
@@ -1917,6 +2076,14 @@ class test_phrases
     function list_calculator_fields_ui(): phrase_list_ui
     {
         return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_fields());
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the field type test with an own tag of the read only field
+     */
+    function list_calculator_read_only_tag_ui(): phrase_list_ui
+    {
+        return $this->calculator_input_ui(new test_triples($this->env)->calculator_zh_read_only_tag());
     }
 
     /**

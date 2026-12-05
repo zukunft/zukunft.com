@@ -27,4 +27,4 @@ SELECT value_text_update_log_0210000
         350,
         'old db text sample value',
         'zukunft.com',
-        '0f-2V+2Z+2e+');
+        '14-2R+2V+2a+');

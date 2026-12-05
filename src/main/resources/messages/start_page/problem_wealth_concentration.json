@@ -12,8 +12,7 @@
       "name": "wealth"
     },
     {
-      "name": "concentration",
-      "description": "the amount of a substance in a defined volume or mass"
+      "name": "concentration"
     },
     {
       "name": "tax",
@@ -233,7 +232,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -325,9 +325,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -439,7 +439,6 @@
       "words": [
         "wealth concentration",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "3.571429",
@@ -687,7 +686,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

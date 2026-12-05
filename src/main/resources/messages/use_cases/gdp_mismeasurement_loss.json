@@ -1,0 +1,1194 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "GDP mismeasurement loss 2026",
+      "description": "the page phrase of the loss calculator of GDP mismeasurement, which finds the lists and the texts of the page through GDP mismeasurement loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the GDP mismeasurement row of the start page: 0.25 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.23 % that the GDP mismeasurement costs. The value that the GDP does not count correctly, the unpaid care work (ILO 2018) and the depletion of the natural capital (World Bank), is added up as a share of the world GDP; the assumed part of this unseen value that a policy steering by the GDP wastes each year gives the share of the world GDP lost, times the world GDP the loss in trillion EUR per year; the care work share, the depletion share and the wasted part are inputs with a slider.",
+  "words": [
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "mismeasurement"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "work"
+    },
+    {
+      "name": "care"
+    },
+    {
+      "name": "depletion"
+    },
+    {
+      "name": "capital"
+    },
+    {
+      "name": "natural"
+    },
+    {
+      "name": "misallocation"
+    },
+    {
+      "name": "good"
+    },
+    {
+      "name": "free"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "GDP mismeasurement",
+      "description": "gross domestic product measures the market production and not the benefit, so free goods count as zero and unrepaired damage does not reduce it (concept paper section 11)",
+      "from": "mismeasurement",
+      "verb": "of",
+      "to": "GDP"
+    },
+    {
+      "name": "care work",
+      "from": "work",
+      "verb": "kind of",
+      "to": "care",
+      "description": "the direct care of children, of the elderly and of the sick, and the indirect care work such as cooking and cleaning"
+    },
+    {
+      "name": "natural capital",
+      "from": "capital",
+      "verb": "kind of",
+      "to": "natural",
+      "description": "the stocks of nature that yield goods and services, e.g. forests, fish stocks, farmland, fossil fuels and minerals"
+    },
+    {
+      "name": "natural capital depletion",
+      "from": "depletion",
+      "verb": "of",
+      "to": "natural capital",
+      "description": "the value of the natural capital used up in a year, which the GDP and the GNI do not deduct"
+    },
+    {
+      "name": "free good",
+      "from": "good",
+      "verb": "can be",
+      "to": "free"
+    },
+    {
+      "name": "GDP mismeasurement loss",
+      "description": "the world GDP lost per year because the policy steers by a GDP that does not count the unpaid care work and does not deduct the depletion of the natural capital; the base phrase of the loss calculator of GDP mismeasurement with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "GDP mismeasurement"
+    },
+    {
+      "name": "GDP mismeasurement loss 2026",
+      "description": "the page phrase of the loss calculator of GDP mismeasurement, which finds the lists and the texts of the page through GDP mismeasurement loss",
+      "from": "GDP mismeasurement loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "GDP mismeasurement loss calculator",
+      "description": "the loss calculator makes the GDP mismeasurement row of the start page more precise by the potential loss of GDP mismeasurement",
+      "from": "GDP mismeasurement loss 2026",
+      "verb": "refines",
+      "to": "GDP mismeasurement"
+    },
+    {
+      "name": "GDP mismeasurement loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the GDP mismeasurement row of the start page and not its potential gain",
+      "from": "GDP mismeasurement loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "GDP mismeasurement loss care work share",
+      "description": "the value of the unpaid care work as share of the world GDP, valued at an hourly minimum wage; the GDP does not count it",
+      "from": "care work",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss depletion share",
+      "description": "the value of the natural capital used up in a year as share of the world GDP; the GDP counts the extraction as income without deducting the loss of the asset",
+      "from": "natural capital depletion",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss unseen share",
+      "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the depletion of the natural capital",
+      "from": "GDP mismeasurement",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss misallocation share",
+      "description": "the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year, e.g. by too little care infrastructure or by subsidising the depletion of the natural capital",
+      "from": "GDP mismeasurement",
+      "verb": "can cause",
+      "to": "misallocation"
+    },
+    {
+      "name": "GDP mismeasurement loss GDP share",
+      "description": "the GDP mismeasurement loss as share of the world GDP: the value that the GDP does not count correctly times the part of it that the wrong steering wastes",
+      "from": "GDP mismeasurement loss",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss per year",
+      "description": "the potential loss of GDP mismeasurement in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "from": "GDP mismeasurement loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field GDP mismeasurement loss care work share",
+      "from": "GDP mismeasurement loss care work share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field GDP mismeasurement loss depletion share",
+      "from": "GDP mismeasurement loss depletion share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field GDP mismeasurement loss misallocation share",
+      "from": "GDP mismeasurement loss misallocation share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "GDP mismeasurement loss label",
+      "description": "Potential loss of GDP mismeasurement",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss hint",
+      "description": "The GDP mismeasurement row of the start page shows a potential loss of 0.25 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.23 % that the GDP mismeasurement costs. This page shows how the 0.23 % are built and lets you change the drivers.",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss more",
+      "description": "What does it cost the world that the policy steers by the GDP? The GDP counts the market production and not the benefit. It leaves out the unpaid care work, which valued at an hourly minimum wage is worth 9 % of the global GDP {source:ILO (2018) Care work and care jobs}, and it does not deduct the natural capital used up in a year, 1.52 % of the world GNI in 2021 {source:World Bank WDI Adjusted savings natural resources depletion}. A policy that steers by the GDP does not see this value and wastes a part of it each year, e.g. by too little care infrastructure or by subsidising the extraction of resources. The calculator adds up the unseen value as share of the world GDP, takes the assumed part of it that the wrong steering wastes each year and multiplies the result with the world GDP of 2024 {source:IMF World Economic Outlook 2024}: the potential loss of GDP mismeasurement in trillion EUR per year, the number of the start page table. Change the shares with the sliders.",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "GDP mismeasurement loss sources",
+      "description": "{source:ILO (2018) Care work and care jobs}{source:World Bank WDI Adjusted savings natural resources depletion}{source:IMF World Economic Outlook 2024}{source:Brynjolfsson et al. (2019) GDP-B}",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "GDP mismeasurement loss inputs",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "GDP mismeasurement loss inputs label",
+      "description": "Your assumptions",
+      "from": "GDP mismeasurement loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss input care work share",
+      "from": "GDP mismeasurement loss inputs",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss care work share"
+    },
+    {
+      "name": "GDP mismeasurement loss input care work share label",
+      "description": "Unpaid care work in percent of the world GDP",
+      "from": "GDP mismeasurement loss input care work share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss input care work share hint",
+      "description": "16.4 billion hours of unpaid care work per day in 64 countries with two thirds of the working age population, valued at an hourly minimum wage, are 9 % of the global GDP or 11 trillion USD at the purchasing power parity of 2011 {source:ILO (2018) Care work and care jobs}",
+      "from": "GDP mismeasurement loss input care work share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss input care work share slider",
+      "from": "GDP mismeasurement loss input care work share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "GDP mismeasurement loss input depletion share",
+      "from": "GDP mismeasurement loss inputs",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss depletion share"
+    },
+    {
+      "name": "GDP mismeasurement loss input depletion share label",
+      "description": "Natural capital used up in percent of the world GDP",
+      "from": "GDP mismeasurement loss input depletion share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss input depletion share hint",
+      "description": "The net forest, energy and mineral depletion of the world in 2021 is 1.52 % of the world GNI {source:World Bank WDI Adjusted savings natural resources depletion}; for the whole world the GNI equals the GDP up to the statistical discrepancy",
+      "from": "GDP mismeasurement loss input depletion share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss input depletion share slider",
+      "from": "GDP mismeasurement loss input depletion share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "GDP mismeasurement loss input depletion share order",
+      "from": "GDP mismeasurement loss input depletion share",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss input care work share"
+    },
+    {
+      "name": "GDP mismeasurement loss input misallocation share",
+      "from": "GDP mismeasurement loss inputs",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss misallocation share"
+    },
+    {
+      "name": "GDP mismeasurement loss input misallocation share label",
+      "description": "Part of the unseen value wasted per year by steering by the GDP",
+      "from": "GDP mismeasurement loss input misallocation share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss input misallocation share hint",
+      "description": "Assumed: no study measures how much of the value that the GDP does not count is lost by the wrong steering; 2.16 % reproduce the 0.23 % of the world GDP of the start page",
+      "from": "GDP mismeasurement loss input misallocation share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss input misallocation share slider",
+      "from": "GDP mismeasurement loss input misallocation share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "GDP mismeasurement loss input misallocation share order",
+      "from": "GDP mismeasurement loss input misallocation share",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss input depletion share"
+    },
+    {
+      "name": "GDP mismeasurement loss assumptions",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "GDP mismeasurement loss assumptions label",
+      "description": "Assumptions",
+      "from": "GDP mismeasurement loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss assumption world GDP",
+      "from": "GDP mismeasurement loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "GDP mismeasurement loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss assumption world GDP hint",
+      "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "GDP mismeasurement loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss headline",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "GDP mismeasurement loss headline label",
+      "description": "Potential loss of GDP mismeasurement per year",
+      "from": "GDP mismeasurement loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss headline hint",
+      "description": "The GDP does not count the unpaid care work of {result:GDP mismeasurement loss care work share:1} % of the world GDP and does not deduct the natural capital used up of {result:GDP mismeasurement loss depletion share:2} %, together {result:GDP mismeasurement loss unseen share:1} % of the world GDP. If a policy that steers by the GDP wastes {result:GDP mismeasurement loss misallocation share:2} % of this unseen value each year, the world loses {result:GDP mismeasurement loss GDP share:2} % of its GDP or {result:GDP mismeasurement loss per year:2} trillion EUR per year. The start page table shows 0.25 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.23 %.",
+      "from": "GDP mismeasurement loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss headline per year",
+      "from": "GDP mismeasurement loss headline",
+      "verb": "with",
+      "to": "GDP mismeasurement loss per year"
+    },
+    {
+      "name": "GDP mismeasurement loss headline per year label",
+      "description": "Trillion EUR per year",
+      "from": "GDP mismeasurement loss headline per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss headline GDP share",
+      "from": "GDP mismeasurement loss headline",
+      "verb": "with",
+      "to": "GDP mismeasurement loss GDP share"
+    },
+    {
+      "name": "GDP mismeasurement loss headline GDP share label",
+      "description": "Share of the world GDP",
+      "from": "GDP mismeasurement loss headline GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss headline GDP share order",
+      "from": "GDP mismeasurement loss headline GDP share",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss headline per year"
+    },
+    {
+      "name": "GDP mismeasurement loss headline unseen share",
+      "from": "GDP mismeasurement loss headline",
+      "verb": "with",
+      "to": "GDP mismeasurement loss unseen share"
+    },
+    {
+      "name": "GDP mismeasurement loss headline unseen share label",
+      "description": "Value the GDP does not count",
+      "from": "GDP mismeasurement loss headline unseen share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss headline unseen share order",
+      "from": "GDP mismeasurement loss headline unseen share",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss headline GDP share"
+    },
+    {
+      "name": "GDP mismeasurement loss columns",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "GDP mismeasurement loss columns label",
+      "description": "How the loss is built",
+      "from": "GDP mismeasurement loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss column value",
+      "from": "GDP mismeasurement loss columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "GDP mismeasurement loss column value label",
+      "description": "Your case",
+      "from": "GDP mismeasurement loss column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss row groups",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "GDP mismeasurement loss rows share",
+      "from": "GDP mismeasurement loss row groups",
+      "verb": "has a",
+      "to": "share"
+    },
+    {
+      "name": "GDP mismeasurement loss rows share label",
+      "description": "Share of the GDP",
+      "from": "GDP mismeasurement loss rows share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss row unseen share",
+      "from": "GDP mismeasurement loss rows share",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss unseen share"
+    },
+    {
+      "name": "GDP mismeasurement loss row unseen share label",
+      "description": "Value the GDP does not count",
+      "from": "GDP mismeasurement loss row unseen share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss row unseen share hint",
+      "description": "the unpaid care work plus the natural capital used up, in percent of the world GDP",
+      "from": "GDP mismeasurement loss row unseen share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss row GDP share",
+      "from": "GDP mismeasurement loss rows share",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss GDP share"
+    },
+    {
+      "name": "GDP mismeasurement loss row GDP share label",
+      "description": "Share of the world GDP lost per year",
+      "from": "GDP mismeasurement loss row GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss row GDP share hint",
+      "description": "the value the GDP does not count times the part of it that the steering by the GDP wastes",
+      "from": "GDP mismeasurement loss row GDP share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss row GDP share order",
+      "from": "GDP mismeasurement loss row GDP share",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss row unseen share"
+    },
+    {
+      "name": "GDP mismeasurement loss rows loss",
+      "from": "GDP mismeasurement loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "GDP mismeasurement loss rows loss label",
+      "description": "Loss in money",
+      "from": "GDP mismeasurement loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss rows loss order",
+      "from": "GDP mismeasurement loss rows loss",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss rows share"
+    },
+    {
+      "name": "GDP mismeasurement loss row world GDP",
+      "from": "GDP mismeasurement loss rows loss",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss row world GDP label",
+      "description": "World GDP 2024",
+      "from": "GDP mismeasurement loss row world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss row world GDP hint",
+      "description": "trillion EUR",
+      "from": "GDP mismeasurement loss row world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss row per year",
+      "from": "GDP mismeasurement loss rows loss",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss per year"
+    },
+    {
+      "name": "GDP mismeasurement loss row per year label",
+      "description": "Potential loss of GDP mismeasurement",
+      "from": "GDP mismeasurement loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss row per year hint",
+      "description": "trillion EUR per year; the start page table shows 0.25, the world GDP of 110.05 trillion EUR times 0.23 %",
+      "from": "GDP mismeasurement loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss row per year highlight",
+      "from": "GDP mismeasurement loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "GDP mismeasurement loss row per year order",
+      "from": "GDP mismeasurement loss row per year",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss row world GDP"
+    },
+    {
+      "name": "GDP mismeasurement loss detail tables",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "GDP mismeasurement loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "GDP mismeasurement loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss notes",
+      "from": "GDP mismeasurement loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "GDP mismeasurement loss notes label",
+      "description": "Notes",
+      "from": "GDP mismeasurement loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss note depletion share",
+      "description": "The natural capital used up in a year is a real loss of wealth that the GDP counts as income: 1.52 % of the world GNI in 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, about 1.7 trillion EUR per year at the world GDP of 2024. If the whole depletion were counted as the loss, the potential loss would be almost seven times the number of the start page; the calculator counts only the part that the steering by the GDP wastes, because a part of the extraction would also happen with a correct measure.",
+      "from": "GDP mismeasurement loss notes",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss depletion share"
+    },
+    {
+      "name": "GDP mismeasurement loss note depletion share label",
+      "description": "The depletion as upper bound",
+      "from": "GDP mismeasurement loss note depletion share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss note free good",
+      "description": "The key figure of the start page row: if the free digital goods are valued by the willingness of the users to accept a compensation, one single free service, Facebook, would have raised the measured US growth by 0.05 to 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}. The free goods are not part of the unseen value of this calculator, because no study states their value for the world as share of the GDP; they would raise the unseen value and with it the loss.",
+      "from": "GDP mismeasurement loss notes",
+      "verb": "has a",
+      "to": "free good"
+    },
+    {
+      "name": "GDP mismeasurement loss note free good label",
+      "description": "Free digital goods",
+      "from": "GDP mismeasurement loss note free good",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss note free good order",
+      "from": "GDP mismeasurement loss note free good",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss note depletion share"
+    },
+    {
+      "name": "GDP mismeasurement loss note model limits",
+      "description": "the unpaid care work is valued at an hourly minimum wage in USD at the purchasing power parity of 2011 and its share is applied to the world GDP of 2024 at market exchange rates; the depletion is a share of the GNI and not of the GDP; the two shares are simply added, although a policy can steer wrongly on the one and correctly on the other; the part of the unseen value that the steering by the GDP wastes is assumed and tuned to the number of the start page, no study measures it; the free digital goods, the informal economy and the air pollution damage that the GDP also misses are not counted",
+      "from": "GDP mismeasurement loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "GDP mismeasurement loss note model limits label",
+      "description": "Model limits",
+      "from": "GDP mismeasurement loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss note model limits order",
+      "from": "GDP mismeasurement loss note model limits",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss note free good"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "GDP mismeasurement loss unseen share formula",
+      "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the natural capital used up",
+      "expression": "\"GDP mismeasurement loss unseen share\",\"percent\" = \"GDP mismeasurement loss care work share\" + \"GDP mismeasurement loss depletion share\"",
+      "latex": "\\text{GDP mismeasurement loss unseen share} = \\text{GDP mismeasurement loss care work share} + \\text{GDP mismeasurement loss depletion share}",
+      "assigned": [
+        "GDP mismeasurement loss care work share",
+        "GDP mismeasurement loss depletion share"
+      ]
+    },
+    {
+      "name": "GDP mismeasurement loss GDP share formula",
+      "description": "the share of the world GDP lost per year: the value that the GDP does not count correctly times the part of it that the steering by the GDP wastes",
+      "expression": "\"GDP mismeasurement loss GDP share\",\"percent\" = \"GDP mismeasurement loss unseen share\" * \"GDP mismeasurement loss misallocation share\"",
+      "latex": "\\text{GDP mismeasurement loss GDP share} = \\text{GDP mismeasurement loss unseen share} \\cdot \\text{GDP mismeasurement loss misallocation share}",
+      "assigned": [
+        "GDP mismeasurement loss misallocation share",
+        "GDP mismeasurement loss unseen share"
+      ]
+    },
+    {
+      "name": "GDP mismeasurement loss per year formula",
+      "description": "the potential loss of GDP mismeasurement in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "expression": "\"GDP mismeasurement loss per year\",\"trillion\",\"EUR\" = \"GDP mismeasurement loss GDP share\" * \"world GDP\"",
+      "latex": "\\text{GDP mismeasurement loss per year} = \\text{GDP mismeasurement loss GDP share} \\cdot \\text{world GDP}",
+      "assigned_word": "GDP mismeasurement loss GDP share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "ILO (2018) Care work and care jobs",
+      "description": "Addati, L., Cattaneo, U., Esquivel, V., Valarino, I. (2018): Care work and care jobs for the future of decent work. International Labour Office, Geneva; press release of 28 June 2018. Data of 64 countries with two thirds of the working age population: 16.4 billion hours per day are spent in unpaid care work; valued at an hourly minimum wage it would amount to 9 percent of the global GDP or USD 11 trillion (purchasing power parity of 2011); women perform 76.2 percent of the total hours of unpaid care work.",
+      "url": "https://www.ilo.org/resource/news/ilo-calls-urgent-action-prevent-looming-global-care-crisis"
+    },
+    {
+      "name": "World Bank WDI Adjusted savings natural resources depletion",
+      "description": "World Bank, World Development Indicators, indicator NY.ADJ.DRES.GN.ZS Adjusted savings: natural resources depletion (percent of GNI), the sum of the net forest depletion, the energy depletion and the mineral depletion, based on The Changing Wealth of Nations; retrieved via the API on 2026-10-08 (last updated 2026-07-13): 2021 world 1.52257977127271, United States 0.81519312438195, Nigeria 2.74097887116957, DR Congo 33.0940322255891 percent of GNI.",
+      "url": "https://data.worldbank.org/indicator/NY.ADJ.DRES.GN.ZS"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "Brynjolfsson et al. (2019) GDP-B",
+      "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. & Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695.",
+      "url": "https://ssrn.com/abstract=3356697",
+      "type": "PDF"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "GDP mismeasurement loss care work share"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "field limit down",
+        "GDP mismeasurement loss care work share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "GDP mismeasurement loss care work share"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "field limit up",
+        "GDP mismeasurement loss depletion share"
+      ],
+      "number": 0.05
+    },
+    {
+      "words": [
+        "field limit down",
+        "GDP mismeasurement loss depletion share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "GDP mismeasurement loss depletion share"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "field limit up",
+        "GDP mismeasurement loss misallocation share"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "field limit down",
+        "GDP mismeasurement loss misallocation share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "GDP mismeasurement loss misallocation share"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "GDP mismeasurement loss unseen share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "GDP mismeasurement loss GDP share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "GDP mismeasurement loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "percent",
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss care work share"
+      ],
+      "source": "ILO (2018) Care work and care jobs",
+      "description": "the unpaid care work of 64 countries with two thirds of the working age population valued at an hourly minimum wage, 9 percent of the global GDP or 11 trillion USD at the purchasing power parity of 2011",
+      "number": 0.09
+    },
+    {
+      "words": [
+        "percent",
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss depletion share"
+      ],
+      "source": "World Bank WDI Adjusted savings natural resources depletion",
+      "description": "the natural resources depletion of the world in 2021 in percent of the GNI, the sum of the net forest, the energy and the mineral depletion; used as share of the world GDP",
+      "number": 0.0152257977127271
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss misallocation share"
+      ],
+      "description": "the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year; no study measures it, tuned so that with the measured care work and depletion shares it gives the 0.23 percent of the world GDP of the start page",
+      "number": 0.0216
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "GDP mismeasurement loss 2026",
+        "world GDP"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss care work share",
+        "GDP mismeasurement loss depletion share",
+        "percent"
+      ],
+      "formula": "GDP mismeasurement loss unseen share formula",
+      "words": [
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss unseen share",
+        "percent"
+      ],
+      "number": "0.105226",
+      "note": "0.09 + 0.015226"
+    },
+    {
+      "context": [
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss misallocation share",
+        "GDP mismeasurement loss unseen share",
+        "assumed",
+        "percent"
+      ],
+      "formula": "GDP mismeasurement loss GDP share formula",
+      "words": [
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss GDP share",
+        "percent"
+      ],
+      "number": "0.002273",
+      "note": "0.105226 * 0.0216"
+    },
+    {
+      "context": [
+        "GDP mismeasurement loss 2026",
+        "2024",
+        "EUR",
+        "GDP mismeasurement loss GDP share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "GDP mismeasurement loss per year formula",
+      "words": [
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.250137",
+      "note": "0.002273 * 110.047109"
+    }
+  ]
+}

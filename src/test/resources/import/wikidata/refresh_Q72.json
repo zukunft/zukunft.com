@@ -605,6 +605,11 @@
             "to": "city"
         }
     ],
+    "sources": [
+        {
+            "name": "wikidata"
+        }
+    ],
     "values": [
         {
             "words": [
@@ -612,7 +617,8 @@
                 "Zurich (city)",
                 "1408"
             ],
-            "number": "5675"
+            "number": "5675",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -620,7 +626,8 @@
                 "Zurich (city)",
                 "1467"
             ],
-            "number": "4750"
+            "number": "4750",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -628,7 +635,8 @@
                 "Zurich (city)",
                 "1529"
             ],
-            "number": "5080"
+            "number": "5080",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -636,7 +644,8 @@
                 "Zurich (city)",
                 "1637"
             ],
-            "number": "8621"
+            "number": "8621",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -644,7 +653,8 @@
                 "Zurich (city)",
                 "1671"
             ],
-            "number": "9590"
+            "number": "9590",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -652,7 +662,8 @@
                 "Zurich (city)",
                 "1682"
             ],
-            "number": "11110"
+            "number": "11110",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -660,7 +671,8 @@
                 "Zurich (city)",
                 "1762"
             ],
-            "number": "11452"
+            "number": "11452",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -668,7 +680,8 @@
                 "Zurich (city)",
                 "1792"
             ],
-            "number": "10734"
+            "number": "10734",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -676,7 +689,8 @@
                 "Zurich (city)",
                 "1812"
             ],
-            "number": "9715"
+            "number": "9715",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -684,7 +698,8 @@
                 "Zurich (city)",
                 "1836"
             ],
-            "number": "14243"
+            "number": "14243",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -692,7 +707,8 @@
                 "Zurich (city)",
                 "1850"
             ],
-            "number": "17040"
+            "number": "17040",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -700,7 +716,8 @@
                 "Zurich (city)",
                 "1860"
             ],
-            "number": "19758"
+            "number": "19758",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -708,7 +725,8 @@
                 "Zurich (city)",
                 "1870"
             ],
-            "number": "20760"
+            "number": "20760",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -716,7 +734,8 @@
                 "Zurich (city)",
                 "1880"
             ],
-            "number": "24453"
+            "number": "24453",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -724,7 +743,8 @@
                 "Zurich (city)",
                 "1888"
             ],
-            "number": "27644"
+            "number": "27644",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -732,7 +752,8 @@
                 "Zurich (city)",
                 "1894"
             ],
-            "number": "121057"
+            "number": "121057",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -740,7 +761,8 @@
                 "Zurich (city)",
                 "1900"
             ],
-            "number": "150703"
+            "number": "150703",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -749,7 +771,8 @@
                 "2021",
                 "resident population"
             ],
-            "number": "423193"
+            "number": "423193",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -758,7 +781,8 @@
                 "2020",
                 "resident population"
             ],
-            "number": "421878"
+            "number": "421878",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -767,7 +791,8 @@
                 "2019",
                 "resident population"
             ],
-            "number": "420217"
+            "number": "420217",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -776,7 +801,8 @@
                 "2018",
                 "resident population"
             ],
-            "number": "415367"
+            "number": "415367",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -785,7 +811,8 @@
                 "2017",
                 "resident population"
             ],
-            "number": "409241"
+            "number": "409241",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -794,7 +821,8 @@
                 "2016",
                 "resident population"
             ],
-            "number": "402762"
+            "number": "402762",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -803,7 +831,8 @@
                 "2015",
                 "resident population"
             ],
-            "number": "396955"
+            "number": "396955",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -812,7 +841,8 @@
                 "2014",
                 "resident population"
             ],
-            "number": "391359"
+            "number": "391359",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -821,7 +851,8 @@
                 "2013",
                 "resident population"
             ],
-            "number": "384786"
+            "number": "384786",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -830,7 +861,8 @@
                 "2012",
                 "resident population"
             ],
-            "number": "380777"
+            "number": "380777",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -839,7 +871,8 @@
                 "2011",
                 "resident population"
             ],
-            "number": "376990"
+            "number": "376990",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -848,7 +881,8 @@
                 "2010",
                 "resident population"
             ],
-            "number": "371633"
+            "number": "371633",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -857,7 +891,8 @@
                 "2009",
                 "resident population"
             ],
-            "number": "368677"
+            "number": "368677",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -866,7 +901,8 @@
                 "2008",
                 "resident population"
             ],
-            "number": "365132"
+            "number": "365132",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -875,7 +911,8 @@
                 "2007",
                 "resident population"
             ],
-            "number": "358540"
+            "number": "358540",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -884,7 +921,8 @@
                 "2006",
                 "resident population"
             ],
-            "number": "350125"
+            "number": "350125",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -893,7 +931,8 @@
                 "2005",
                 "resident population"
             ],
-            "number": "347517"
+            "number": "347517",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -902,7 +941,8 @@
                 "2004",
                 "resident population"
             ],
-            "number": "345236"
+            "number": "345236",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -911,7 +951,8 @@
                 "2003",
                 "resident population"
             ],
-            "number": "342853"
+            "number": "342853",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -920,7 +961,8 @@
                 "2002",
                 "resident population"
             ],
-            "number": "342116"
+            "number": "342116",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -929,7 +971,8 @@
                 "2001",
                 "resident population"
             ],
-            "number": "340197"
+            "number": "340197",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -938,7 +981,8 @@
                 "2000",
                 "resident population"
             ],
-            "number": "337900"
+            "number": "337900",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -947,7 +991,8 @@
                 "1999",
                 "resident population"
             ],
-            "number": "336822"
+            "number": "336822",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -956,7 +1001,8 @@
                 "1998",
                 "resident population"
             ],
-            "number": "336821"
+            "number": "336821",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -965,7 +1011,8 @@
                 "1997",
                 "resident population"
             ],
-            "number": "338594"
+            "number": "338594",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -974,7 +1021,8 @@
                 "1996",
                 "resident population"
             ],
-            "number": "341250"
+            "number": "341250",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -983,7 +1031,8 @@
                 "1995",
                 "resident population"
             ],
-            "number": "343869"
+            "number": "343869",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -992,7 +1041,8 @@
                 "1994",
                 "resident population"
             ],
-            "number": "342872"
+            "number": "342872",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1001,7 +1051,8 @@
                 "1993",
                 "resident population"
             ],
-            "number": "343045"
+            "number": "343045",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1010,7 +1061,8 @@
                 "1992",
                 "resident population"
             ],
-            "number": "345235"
+            "number": "345235",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1019,7 +1071,8 @@
                 "1991",
                 "resident population"
             ],
-            "number": "343267"
+            "number": "343267",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1028,7 +1081,8 @@
                 "1990",
                 "resident population"
             ],
-            "number": "341276"
+            "number": "341276",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1037,7 +1091,8 @@
                 "1989",
                 "resident population"
             ],
-            "number": "342861"
+            "number": "342861",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1046,7 +1101,8 @@
                 "1988",
                 "resident population"
             ],
-            "number": "345159"
+            "number": "345159",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1055,7 +1111,8 @@
                 "1987",
                 "resident population"
             ],
-            "number": "346879"
+            "number": "346879",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1064,7 +1121,8 @@
                 "1986",
                 "resident population"
             ],
-            "number": "349549"
+            "number": "349549",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1073,7 +1131,8 @@
                 "1985",
                 "resident population"
             ],
-            "number": "351545"
+            "number": "351545",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1082,7 +1141,8 @@
                 "1984",
                 "resident population"
             ],
-            "number": "354525"
+            "number": "354525",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1091,7 +1151,8 @@
                 "1983",
                 "resident population"
             ],
-            "number": "356665"
+            "number": "356665",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1100,7 +1161,8 @@
                 "1982",
                 "resident population"
             ],
-            "number": "363449"
+            "number": "363449",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1109,7 +1171,8 @@
                 "1981",
                 "resident population"
             ],
-            "number": "366040"
+            "number": "366040",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1118,7 +1181,8 @@
                 "2022",
                 "population present"
             ],
-            "number": "443037"
+            "number": "443037",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1127,7 +1191,8 @@
                 "2021",
                 "population present"
             ],
-            "number": "436332"
+            "number": "436332",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1136,7 +1201,8 @@
                 "2020",
                 "population present"
             ],
-            "number": "434736"
+            "number": "434736",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1145,7 +1211,8 @@
                 "2019",
                 "population present"
             ],
-            "number": "434008"
+            "number": "434008",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1154,7 +1221,8 @@
                 "2018",
                 "population present"
             ],
-            "number": "428737"
+            "number": "428737",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1163,7 +1231,8 @@
                 "2017",
                 "population present"
             ],
-            "number": "423310"
+            "number": "423310",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1172,7 +1241,8 @@
                 "2016",
                 "population present"
             ],
-            "number": "415682"
+            "number": "415682",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1181,7 +1251,8 @@
                 "2015",
                 "population present"
             ],
-            "number": "410404"
+            "number": "410404",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1190,7 +1261,8 @@
                 "2014",
                 "population present"
             ],
-            "number": "404783"
+            "number": "404783",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1199,7 +1271,8 @@
                 "2013",
                 "population present"
             ],
-            "number": "398575"
+            "number": "398575",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1208,7 +1281,8 @@
                 "2012",
                 "population present"
             ],
-            "number": "394012"
+            "number": "394012",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1217,7 +1291,8 @@
                 "2011",
                 "population present"
             ],
-            "number": "390082"
+            "number": "390082",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1226,7 +1301,8 @@
                 "2010",
                 "population present"
             ],
-            "number": "385468"
+            "number": "385468",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1235,7 +1311,8 @@
                 "2009",
                 "population present"
             ],
-            "number": "382906"
+            "number": "382906",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1244,7 +1321,8 @@
                 "2008",
                 "population present"
             ],
-            "number": "380499"
+            "number": "380499",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1253,7 +1331,8 @@
                 "2007",
                 "population present"
             ],
-            "number": "376815"
+            "number": "376815",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1262,7 +1341,8 @@
                 "2006",
                 "population present"
             ],
-            "number": "370062"
+            "number": "370062",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1271,7 +1351,8 @@
                 "2005",
                 "population present"
             ],
-            "number": "366809"
+            "number": "366809",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1280,7 +1361,8 @@
                 "2004",
                 "population present"
             ],
-            "number": "364977"
+            "number": "364977",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1289,7 +1371,8 @@
                 "2003",
                 "population present"
             ],
-            "number": "364528"
+            "number": "364528",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1298,7 +1381,8 @@
                 "2002",
                 "population present"
             ],
-            "number": "364558"
+            "number": "364558",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1307,7 +1391,8 @@
                 "2001",
                 "population present"
             ],
-            "number": "362042"
+            "number": "362042",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1316,7 +1401,8 @@
                 "2000",
                 "population present"
             ],
-            "number": "360980"
+            "number": "360980",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1325,7 +1411,8 @@
                 "1999",
                 "population present"
             ],
-            "number": "360704"
+            "number": "360704",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1334,7 +1421,8 @@
                 "1998",
                 "population present"
             ],
-            "number": "359073"
+            "number": "359073",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1343,7 +1431,8 @@
                 "1997",
                 "population present"
             ],
-            "number": "358594"
+            "number": "358594",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1352,7 +1441,8 @@
                 "1996",
                 "population present"
             ],
-            "number": "359648"
+            "number": "359648",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1361,7 +1451,8 @@
                 "1995",
                 "population present"
             ],
-            "number": "360826"
+            "number": "360826",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1370,7 +1461,8 @@
                 "1994",
                 "population present"
             ],
-            "number": "360848"
+            "number": "360848",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1379,7 +1471,8 @@
                 "1993",
                 "population present"
             ],
-            "number": "360898"
+            "number": "360898",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1388,7 +1481,8 @@
                 "1992",
                 "population present"
             ],
-            "number": "361488"
+            "number": "361488",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1397,7 +1491,8 @@
                 "1991",
                 "population present"
             ],
-            "number": "360875"
+            "number": "360875",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1406,7 +1501,8 @@
                 "1990",
                 "population present"
             ],
-            "number": "356352"
+            "number": "356352",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1415,7 +1511,8 @@
                 "1989",
                 "population present"
             ],
-            "number": "355901"
+            "number": "355901",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1424,7 +1521,8 @@
                 "1988",
                 "population present"
             ],
-            "number": "357360"
+            "number": "357360",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1433,7 +1531,8 @@
                 "1987",
                 "population present"
             ],
-            "number": "358042"
+            "number": "358042",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1442,7 +1541,8 @@
                 "1986",
                 "population present"
             ],
-            "number": "358873"
+            "number": "358873",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1451,7 +1551,8 @@
                 "1985",
                 "population present"
             ],
-            "number": "359084"
+            "number": "359084",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1460,7 +1561,8 @@
                 "1984",
                 "population present"
             ],
-            "number": "361493"
+            "number": "361493",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1469,7 +1571,8 @@
                 "1983",
                 "population present"
             ],
-            "number": "363652"
+            "number": "363652",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1478,7 +1581,8 @@
                 "1982",
                 "population present"
             ],
-            "number": "366340"
+            "number": "366340",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1487,7 +1591,8 @@
                 "1981",
                 "population present"
             ],
-            "number": "368171"
+            "number": "368171",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1496,7 +1601,8 @@
                 "1980",
                 "population present"
             ],
-            "number": "370618"
+            "number": "370618",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1505,7 +1611,8 @@
                 "1979",
                 "population present"
             ],
-            "number": "374221"
+            "number": "374221",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1514,7 +1621,8 @@
                 "1978",
                 "population present"
             ],
-            "number": "376447"
+            "number": "376447",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1523,7 +1631,8 @@
                 "1977",
                 "population present"
             ],
-            "number": "379635"
+            "number": "379635",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1532,7 +1641,8 @@
                 "1976",
                 "population present"
             ],
-            "number": "382999"
+            "number": "382999",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1541,7 +1651,8 @@
                 "1975",
                 "population present"
             ],
-            "number": "389613"
+            "number": "389613",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1550,7 +1661,8 @@
                 "1974",
                 "population present"
             ],
-            "number": "396261"
+            "number": "396261",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1559,7 +1671,8 @@
                 "1973",
                 "population present"
             ],
-            "number": "401577"
+            "number": "401577",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1568,7 +1681,8 @@
                 "1972",
                 "population present"
             ],
-            "number": "407647"
+            "number": "407647",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1577,7 +1691,8 @@
                 "1971",
                 "population present"
             ],
-            "number": "412169"
+            "number": "412169",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1586,7 +1701,8 @@
                 "1970",
                 "population present"
             ],
-            "number": "417972"
+            "number": "417972",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1595,7 +1711,8 @@
                 "1969",
                 "population present"
             ],
-            "number": "425117"
+            "number": "425117",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1604,7 +1721,8 @@
                 "1968",
                 "population present"
             ],
-            "number": "430155"
+            "number": "430155",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1613,7 +1731,8 @@
                 "1967",
                 "population present"
             ],
-            "number": "430594"
+            "number": "430594",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1622,7 +1741,8 @@
                 "1966",
                 "population present"
             ],
-            "number": "431533"
+            "number": "431533",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1631,7 +1751,8 @@
                 "1965",
                 "population present"
             ],
-            "number": "433865"
+            "number": "433865",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1640,7 +1761,8 @@
                 "1964",
                 "population present"
             ],
-            "number": "437630"
+            "number": "437630",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1649,7 +1771,8 @@
                 "1963",
                 "population present"
             ],
-            "number": "439090"
+            "number": "439090",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1658,7 +1781,8 @@
                 "1962",
                 "population present"
             ],
-            "number": "440180"
+            "number": "440180",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1667,7 +1791,8 @@
                 "1961",
                 "population present"
             ],
-            "number": "439322"
+            "number": "439322",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1676,7 +1801,8 @@
                 "1960",
                 "population present"
             ],
-            "number": "437273"
+            "number": "437273",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1685,7 +1811,8 @@
                 "1959",
                 "population present"
             ],
-            "number": "434080"
+            "number": "434080",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1694,7 +1821,8 @@
                 "1958",
                 "population present"
             ],
-            "number": "431242"
+            "number": "431242",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1703,7 +1831,8 @@
                 "1957",
                 "population present"
             ],
-            "number": "426349"
+            "number": "426349",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1712,7 +1841,8 @@
                 "1956",
                 "population present"
             ],
-            "number": "420489"
+            "number": "420489",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1721,7 +1851,8 @@
                 "1955",
                 "population present"
             ],
-            "number": "417351"
+            "number": "417351",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1730,7 +1861,8 @@
                 "1954",
                 "population present"
             ],
-            "number": "413044"
+            "number": "413044",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1739,7 +1871,8 @@
                 "1953",
                 "population present"
             ],
-            "number": "408544"
+            "number": "408544",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1748,7 +1881,8 @@
                 "1952",
                 "population present"
             ],
-            "number": "403625"
+            "number": "403625",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1757,7 +1891,8 @@
                 "1951",
                 "population present"
             ],
-            "number": "396260"
+            "number": "396260",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1766,7 +1901,8 @@
                 "1950",
                 "population present"
             ],
-            "number": "389573"
+            "number": "389573",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1775,7 +1911,8 @@
                 "1949",
                 "population present"
             ],
-            "number": "386003"
+            "number": "386003",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1784,7 +1921,8 @@
                 "1948",
                 "population present"
             ],
-            "number": "383568"
+            "number": "383568",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1793,7 +1931,8 @@
                 "1947",
                 "population present"
             ],
-            "number": "377087"
+            "number": "377087",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1802,7 +1941,8 @@
                 "1946",
                 "population present"
             ],
-            "number": "367171"
+            "number": "367171",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1811,7 +1951,8 @@
                 "1945",
                 "population present"
             ],
-            "number": "357381"
+            "number": "357381",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1820,7 +1961,8 @@
                 "1944",
                 "population present"
             ],
-            "number": "351679"
+            "number": "351679",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1829,7 +1971,8 @@
                 "1943",
                 "population present"
             ],
-            "number": "345819"
+            "number": "345819",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1838,7 +1981,8 @@
                 "1942",
                 "population present"
             ],
-            "number": "339721"
+            "number": "339721",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1847,7 +1991,8 @@
                 "1941",
                 "population present"
             ],
-            "number": "336531"
+            "number": "336531",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1856,7 +2001,8 @@
                 "1940",
                 "population present"
             ],
-            "number": "334026"
+            "number": "334026",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1865,7 +2011,8 @@
                 "1939",
                 "population present"
             ],
-            "number": "333984"
+            "number": "333984",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1874,7 +2021,8 @@
                 "1938",
                 "population present"
             ],
-            "number": "326979"
+            "number": "326979",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1883,7 +2031,8 @@
                 "1937",
                 "population present"
             ],
-            "number": "318926"
+            "number": "318926",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1892,7 +2041,8 @@
                 "1936",
                 "population present"
             ],
-            "number": "317712"
+            "number": "317712",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1901,7 +2051,8 @@
                 "1935",
                 "population present"
             ],
-            "number": "317157"
+            "number": "317157",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1910,7 +2061,8 @@
                 "1934",
                 "population present"
             ],
-            "number": "315864"
+            "number": "315864",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1919,7 +2071,8 @@
                 "1933",
                 "population present"
             ],
-            "number": "264043"
+            "number": "264043",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1928,7 +2081,8 @@
                 "1932",
                 "population present"
             ],
-            "number": "260694"
+            "number": "260694",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1937,7 +2091,8 @@
                 "1931",
                 "population present"
             ],
-            "number": "257478"
+            "number": "257478",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1946,7 +2101,8 @@
                 "1930",
                 "population present"
             ],
-            "number": "249067"
+            "number": "249067",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1955,7 +2111,8 @@
                 "1929",
                 "population present"
             ],
-            "number": "240202"
+            "number": "240202",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1964,7 +2121,8 @@
                 "1928",
                 "population present"
             ],
-            "number": "230476"
+            "number": "230476",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1973,7 +2131,8 @@
                 "1927",
                 "population present"
             ],
-            "number": "220613"
+            "number": "220613",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1982,7 +2141,8 @@
                 "1926",
                 "population present"
             ],
-            "number": "214959"
+            "number": "214959",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -1991,7 +2151,8 @@
                 "1925",
                 "population present"
             ],
-            "number": "209327"
+            "number": "209327",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2000,7 +2161,8 @@
                 "1924",
                 "population present"
             ],
-            "number": "206719"
+            "number": "206719",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2009,7 +2171,8 @@
                 "1923",
                 "population present"
             ],
-            "number": "204049"
+            "number": "204049",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2018,7 +2181,8 @@
                 "1922",
                 "population present"
             ],
-            "number": "200289"
+            "number": "200289",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2027,7 +2191,8 @@
                 "1921",
                 "population present"
             ],
-            "number": "201242"
+            "number": "201242",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2036,7 +2201,8 @@
                 "1920",
                 "population present"
             ],
-            "number": "206299"
+            "number": "206299",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2045,7 +2211,8 @@
                 "1919",
                 "population present"
             ],
-            "number": "210151"
+            "number": "210151",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2054,7 +2221,8 @@
                 "1918",
                 "population present"
             ],
-            "number": "211421"
+            "number": "211421",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2063,7 +2231,8 @@
                 "1917",
                 "population present"
             ],
-            "number": "213193"
+            "number": "213193",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2072,7 +2241,8 @@
                 "1916",
                 "population present"
             ],
-            "number": "206073"
+            "number": "206073",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2081,7 +2251,8 @@
                 "1915",
                 "population present"
             ],
-            "number": "199726"
+            "number": "199726",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2090,7 +2261,8 @@
                 "1914",
                 "population present"
             ],
-            "number": "195867"
+            "number": "195867",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2099,7 +2271,8 @@
                 "1913",
                 "population present"
             ],
-            "number": "200632"
+            "number": "200632",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2108,7 +2281,8 @@
                 "1912",
                 "population present"
             ],
-            "number": "200462"
+            "number": "200462",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2117,7 +2291,8 @@
                 "1911",
                 "population present"
             ],
-            "number": "195525"
+            "number": "195525",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2126,7 +2301,8 @@
                 "1910",
                 "population present"
             ],
-            "number": "190092"
+            "number": "190092",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2135,7 +2311,8 @@
                 "1909",
                 "population present"
             ],
-            "number": "185041"
+            "number": "185041",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2144,7 +2321,8 @@
                 "1908",
                 "population present"
             ],
-            "number": "180722"
+            "number": "180722",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2153,7 +2331,8 @@
                 "1907",
                 "population present"
             ],
-            "number": "177899"
+            "number": "177899",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2162,7 +2341,8 @@
                 "1906",
                 "population present"
             ],
-            "number": "173283"
+            "number": "173283",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2171,7 +2351,8 @@
                 "1905",
                 "population present"
             ],
-            "number": "168877"
+            "number": "168877",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2180,7 +2361,8 @@
                 "1904",
                 "population present"
             ],
-            "number": "164060"
+            "number": "164060",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2189,7 +2371,8 @@
                 "1903",
                 "population present"
             ],
-            "number": "158719"
+            "number": "158719",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2198,7 +2381,8 @@
                 "1902",
                 "population present"
             ],
-            "number": "153741"
+            "number": "153741",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2207,7 +2391,8 @@
                 "1901",
                 "population present"
             ],
-            "number": "150301"
+            "number": "150301",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2216,7 +2401,8 @@
                 "2023",
                 "population present"
             ],
-            "number": "447082"
+            "number": "447082",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2225,7 +2411,8 @@
                 "2022",
                 "resident population"
             ],
-            "number": "427721"
+            "number": "427721",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2234,7 +2421,8 @@
                 "2024",
                 "population present"
             ],
-            "number": "448664"
+            "number": "448664",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2243,7 +2431,8 @@
                 "2023",
                 "resident population"
             ],
-            "number": "433989"
+            "number": "433989",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2252,7 +2441,8 @@
                 "2025",
                 "population present"
             ],
-            "number": "452421"
+            "number": "452421",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2261,7 +2451,8 @@
                 "2024",
                 "resident population"
             ],
-            "number": "436551"
+            "number": "436551",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -2269,7 +2460,8 @@
                 "Zurich (city)",
                 "2025"
             ],
-            "number": "440935"
+            "number": "440935",
+            "source": "wikidata"
         }
     ]
 }

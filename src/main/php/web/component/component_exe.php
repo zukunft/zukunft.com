@@ -158,6 +158,7 @@ class component_exe extends component
     ): string
     {
         global $mtr;
+        global $ui_sys;
 
         if ($dbo == null) {
             // the $dbo check and the message creation has already been done in the view level
@@ -225,9 +226,11 @@ class component_exe extends component
             // start page - components used for the start page
             component_types::PHRASE_NAME => $base->phrase_name($dbo),
             // TODO Prio 2 use a changeable spreadsheet for the start view; until it exists this
-            // component shows the values of the global problems as a table built from the data
+            // component shows the values of the global problems as a table built from the data,
+            // with the explanation of the config below its title
             //component_type::CALC_SHEET => $this->calc_sheet(),
-            component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr),
+            component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr,
+                $list->start_intro($ui_sys?->cfg?->text_by(ui_list::START_INTRO_NAMES))),
 
             // system form - components that can only be used for internal system forms
             // general form fields
@@ -437,8 +440,9 @@ class component_exe extends component
             component_types::CALCULATOR_TITLE => $page->calculator_title($dbo, $msg, $cfg),
             component_types::CALCULATOR_INPUT => $page->calculator_input(
                 $dbo, $msg, $cfg, $form_name, $adm_dto->view_code_id($msk_id) ?: $msk_id, $url_arr),
-            component_types::CALCULATION_RESULT => $page->calculation_result($dbo, $msg, $cfg),
-            component_types::CALCULATOR_EDITOR => $page->calculator_editor($dbo, $msg, $cfg),
+            // the page of the server fills the cells of the sensitivity, because its script calculator.js does not
+            component_types::CALCULATION_RESULT => $page->calculation_result($dbo, $msg, $cfg, true, $form_name),
+            component_types::CALCULATOR_EDITOR => $page->calculator_editor($dbo, $msg, $cfg, $url_arr),
             component_types::FORMULA_EDITOR => $page->formula_editor($dbo, $msg, $cfg),
             component_types::FORMULA_SELECTOR => $page->formula_editor_selector($dbo, $msg),
             component_types::FORMULA_RESULT_COMPARE => $page->formula_result_compare($dbo, $msg),

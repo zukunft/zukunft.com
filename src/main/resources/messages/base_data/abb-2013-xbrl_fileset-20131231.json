@@ -22,9 +22,6 @@
             "type": "measure_unit"
         },
         {
-            "name": "million"
-        },
-        {
             "name": "sector"
         },
         {
@@ -37,10 +34,10 @@
             "name": "motion"
         },
         {
-            "name": "low"
+            "name": "voltage"
         },
         {
-            "name": "voltage"
+            "name": "low"
         },
         {
             "name": "products"
@@ -604,6 +601,9 @@
             "name": "outstanding"
         },
         {
+            "name": "share"
+        },
+        {
             "name": "incremental"
         },
         {
@@ -620,9 +620,6 @@
         },
         {
             "name": "issuable"
-        },
-        {
-            "name": "share"
         },
         {
             "name": "increase"
@@ -1081,12 +1078,6 @@
             "name": "Pure"
         },
         {
-            "name": "Shares"
-        },
-        {
-            "name": "CHFPerShare"
-        },
-        {
             "name": "CHF"
         },
         {
@@ -1096,7 +1087,7 @@
             "name": "Tonne"
         },
         {
-            "name": "Megawatt-Hour"
+            "name": "MWh"
         },
         {
             "name": "Barrel"
@@ -1117,13 +1108,10 @@
             "name": "Plan"
         },
         {
-            "name": "USDPerShare"
-        },
-        {
             "name": "Component"
         },
         {
-            "name": "EquityBeta"
+            "name": "beta"
         },
         {
             "name": "designated"
@@ -1270,7 +1258,7 @@
             "name": "vesting"
         },
         {
-            "name": "may"
+            "name": "May"
         },
         {
             "name": "2016"
@@ -1381,7 +1369,7 @@
             "name": "outside"
         },
         {
-            "name": "switzerland"
+            "name": "Switzerland"
         },
         {
             "name": "ch"
@@ -1432,7 +1420,7 @@
             "name": "central"
         },
         {
-            "name": "europe"
+            "name": "Europe"
         },
         {
             "name": "ownership"
@@ -1648,19 +1636,22 @@
             "name": "capacity"
         },
         {
-            "name": "euro"
+            "name": "Euro"
         },
         {
             "name": "denominated"
         },
         {
-            "name": "swedish"
-        },
-        {
             "name": "krona"
         },
         {
+            "name": "Swedish"
+        },
+        {
             "name": "dollar"
+        },
+        {
+            "name": "US"
         },
         {
             "name": "basis"
@@ -1939,13 +1930,13 @@
             "name": "20132012"
         },
         {
-            "name": "june"
+            "name": "June"
         },
         {
             "name": "2015"
         },
         {
-            "name": "march"
+            "name": "March"
         },
         {
             "name": "2014"
@@ -2062,9 +2053,6 @@
             "name": "high"
         },
         {
-            "name": "beta"
-        },
-        {
             "name": "premium"
         },
         {
@@ -2089,7 +2077,7 @@
             "name": "esap"
         },
         {
-            "name": "november"
+            "name": "November"
         },
         {
             "name": "2017"
@@ -2116,10 +2104,10 @@
             "name": "severance"
         },
         {
-            "name": "americas"
+            "name": "Americas"
         },
         {
-            "name": "asia"
+            "name": "Asia"
         },
         {
             "name": "middle"
@@ -2128,7 +2116,7 @@
             "name": "east"
         },
         {
-            "name": "africa"
+            "name": "Africa"
         },
         {
             "name": "entity"
@@ -2161,7 +2149,7 @@
             "name": "south"
         },
         {
-            "name": "america"
+            "name": "America"
         },
         {
             "name": "which"
@@ -2177,6 +2165,9 @@
         },
         {
             "name": "bought"
+        },
+        {
+            "name": "calculated"
         }
     ],
     "triples": [
@@ -2197,14 +2188,14 @@
             "to": "sector"
         },
         {
-            "name": "low voltage",
-            "from": "low",
-            "verb": "and",
-            "to": "voltage"
+            "name": "low-voltage",
+            "from": "voltage",
+            "verb": "kind of",
+            "to": "low"
         },
         {
             "name": "low voltage products",
-            "from": "low voltage",
+            "from": "low-voltage",
             "verb": "kind of",
             "to": "products"
         },
@@ -2454,9 +2445,16 @@
             "to": "diluted"
         },
         {
+            "name": "share (equity)",
+            "from": "share",
+            "verb": "must be one of",
+            "to": "equity"
+        },
+        {
+            "name": "number of shares",
             "from": "number",
             "verb": "of",
-            "to": "shares"
+            "to": "share (equity)"
         },
         {
             "from": "attributable",
@@ -2474,9 +2472,10 @@
             "to": "contingently"
         },
         {
+            "name": "earnings per share",
             "from": "earnings",
             "verb": "per",
-            "to": "share"
+            "to": "share (equity)"
         },
         {
             "from": "operations",
@@ -2784,6 +2783,7 @@
             "to": "cost"
         },
         {
+            "name": "cost of sales",
             "from": "cost",
             "verb": "of",
             "to": "sales"
@@ -2917,6 +2917,22 @@
             "from": "receivables",
             "verb": "and",
             "to": "payables"
+        },
+        {
+            "from": "CHF",
+            "verb": "per",
+            "to": "share"
+        },
+        {
+            "from": "USD",
+            "verb": "per",
+            "to": "share"
+        },
+        {
+            "name": "equity beta",
+            "from": "beta",
+            "verb": "kind of",
+            "to": "equity"
         },
         {
             "name": "proceeds from",
@@ -3434,7 +3450,7 @@
             "to": "income"
         },
         {
-            "name": "profit loss",
+            "name": "profit/loss",
             "from": "profit",
             "verb": "and",
             "to": "loss",
@@ -4615,14 +4631,14 @@
             "to": "2"
         },
         {
-            "name": "short term",
-            "from": "short",
-            "verb": "and",
-            "to": "term"
+            "name": "short-term",
+            "from": "term",
+            "verb": "kind of",
+            "to": "short"
         },
         {
             "name": "short term loans",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "loans"
         },
@@ -4652,14 +4668,14 @@
             "description": "abb:ShortTermLoansGrantedFairValueDisclosure"
         },
         {
-            "name": "long term",
-            "from": "long",
-            "verb": "and",
-            "to": "term"
+            "name": "long-term",
+            "from": "term",
+            "verb": "kind of",
+            "to": "long"
         },
         {
             "name": "long term loans",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "loans"
         },
@@ -4738,7 +4754,7 @@
         },
         {
             "name": "short term debt",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "debt"
         },
@@ -4787,7 +4803,7 @@
         },
         {
             "name": "long term debt",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "debt"
         },
@@ -5271,7 +5287,7 @@
             "name": "mip launch 2012 vesting may",
             "from": "mip launch 2012 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2012 vesting may 2016",
@@ -5283,7 +5299,7 @@
             "name": "expiring may",
             "from": "expiring",
             "verb": "and",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "expiring may 2019",
@@ -5378,7 +5394,7 @@
         },
         {
             "name": "long term incentive",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "incentive"
         },
@@ -5435,10 +5451,10 @@
             "to": "sold"
         },
         {
+            "name": "cost of goods sold",
             "from": "cost",
             "verb": "of",
-            "to": "goods sold",
-            "description": "us-gaap:CostOfGoodsSold"
+            "to": "goods sold"
         },
         {
             "name": "employee related liabilities noncurrent",
@@ -5761,7 +5777,7 @@
         },
         {
             "name": "short term investments",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "investments"
         },
@@ -6202,7 +6218,7 @@
             "name": "outside switzerland",
             "from": "outside",
             "verb": "and",
-            "to": "switzerland"
+            "to": "Switzerland"
         },
         {
             "name": "property plant",
@@ -6640,7 +6656,7 @@
             "name": "central europe",
             "from": "central",
             "verb": "and",
-            "to": "europe"
+            "to": "Europe"
         },
         {
             "name": "equity method investment",
@@ -9230,7 +9246,7 @@
         },
         {
             "name": "long term contracts",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "contracts"
         },
@@ -9880,7 +9896,7 @@
         },
         {
             "name": "short term borrowings",
-            "from": "short term",
+            "from": "short-term",
             "verb": "kind of",
             "to": "borrowings",
             "description": "us-gaap:ShortTermBorrowings"
@@ -10024,7 +10040,7 @@
         },
         {
             "name": "euro denominated",
-            "from": "euro",
+            "from": "Euro",
             "verb": "and",
             "to": "denominated"
         },
@@ -10041,14 +10057,14 @@
             "to": "paper"
         },
         {
-            "name": "swedish krona",
-            "from": "swedish",
-            "verb": "and",
-            "to": "krona"
+            "name": "Swedish krona",
+            "from": "krona",
+            "verb": "kind of",
+            "to": "Swedish"
         },
         {
             "name": "swedish krona denominated",
-            "from": "swedish krona",
+            "from": "Swedish krona",
             "verb": "kind of",
             "to": "denominated"
         },
@@ -10065,14 +10081,14 @@
             "to": "paper"
         },
         {
-            "name": "us dollar",
-            "from": "us",
-            "verb": "and",
-            "to": "dollar"
+            "name": "US dollar",
+            "from": "dollar",
+            "verb": "of",
+            "to": "US"
         },
         {
             "name": "us dollar denominated",
-            "from": "us dollar",
+            "from": "US dollar",
             "verb": "kind of",
             "to": "denominated"
         },
@@ -11613,7 +11629,7 @@
             "name": "northern europe",
             "from": "northern",
             "verb": "and",
-            "to": "europe"
+            "to": "Europe"
         },
         {
             "from": "increase decrease",
@@ -14507,7 +14523,7 @@
         },
         {
             "name": "long term return",
-            "from": "long term",
+            "from": "long-term",
             "verb": "kind of",
             "to": "return"
         },
@@ -14843,7 +14859,7 @@
         },
         {
             "name": "june 2016",
-            "from": "june",
+            "from": "June",
             "verb": "and",
             "to": "2016"
         },
@@ -14851,7 +14867,7 @@
             "name": "june 2016 may",
             "from": "june 2016",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "june 2016 may 2015",
@@ -14861,7 +14877,7 @@
         },
         {
             "name": "march 2014",
-            "from": "march",
+            "from": "March",
             "verb": "and",
             "to": "2014"
         },
@@ -17111,7 +17127,7 @@
             "name": "mip launch 2008 vesting may",
             "from": "mip launch 2008 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2008 vesting may 2011",
@@ -17146,7 +17162,7 @@
             "name": "mip launch 2009 vesting may",
             "from": "mip launch 2009 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2009 vesting may 2012",
@@ -17181,7 +17197,7 @@
             "name": "mip launch 2010 vesting may",
             "from": "mip launch 2010 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2010 vesting may 2013",
@@ -17208,7 +17224,7 @@
         },
         {
             "name": "november 2012",
-            "from": "november",
+            "from": "November",
             "verb": "and",
             "to": "2012"
         },
@@ -17262,7 +17278,7 @@
             "name": "mip launch 2011 vesting may",
             "from": "mip launch 2011 vesting",
             "verb": "kind of",
-            "to": "may"
+            "to": "May"
         },
         {
             "name": "mip launch 2011 vesting may 2014",
@@ -17321,7 +17337,7 @@
             "name": "share capital",
             "from": "capital",
             "verb": "of",
-            "to": "share"
+            "to": "share (equity)"
         },
         {
             "name": "capital reserve",
@@ -18699,9 +18715,10 @@
             "to": "east"
         },
         {
+            "name": "middle east and africa",
             "from": "middle east",
             "verb": "and",
-            "to": "africa"
+            "to": "Africa"
         },
         {
             "name": "entity central",
@@ -18899,7 +18916,7 @@
             "name": "south america",
             "from": "south",
             "verb": "and",
-            "to": "america"
+            "to": "America"
         },
         {
             "from": "central europe",
@@ -19400,11 +19417,7 @@
     ],
     "formulas": [
         {
-            "name": "ABB total sales 2013",
-            "expression": "ABB sales 2013 = sum of ABB sales 2013 per sector"
-        },
-        {
-            "name": "ABB gross profit 2013",
+            "name": "gross profit (formula)",
             "expression": "\"gross profit\" = \"sales\" - \"cost of revenue\"",
             "assigned": [
                 "sales",
@@ -19425,11 +19438,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "discrete automation and motion",
-                "2013"
+                "discrete automation and motion"
             ],
-            "number": "9915",
+            "number": "9915000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19438,11 +19449,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "low voltage products",
-                "2013"
+                "low voltage products"
             ],
-            "number": "7729",
+            "number": "7729000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19451,11 +19460,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "process automation",
-                "2013"
+                "process automation"
             ],
-            "number": "8497",
+            "number": "8497000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19464,11 +19471,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "power products",
-                "2013"
+                "power products"
             ],
-            "number": "11032",
+            "number": "11032000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19477,11 +19482,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "power systems",
-                "2013"
+                "power systems"
             ],
-            "number": "8375",
+            "number": "8375000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19490,11 +19493,9 @@
                 "sales",
                 "2013",
                 "USD",
-                "million",
-                "corporate and other",
-                "2013"
+                "corporate and other"
             ],
-            "number": "1776",
+            "number": "1776000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19502,35 +19503,9 @@
                 "ABB",
                 "sales",
                 "2013",
-                "USD",
-                "million",
-                "2013"
+                "USD"
             ],
-            "number": "41848",
-            "source": "ABB XBRL files for 2013"
-        },
-        {
-            "words": [
-                "ABB",
-                "cost of revenue",
-                "2013",
-                "USD",
-                "million",
-                "2013"
-            ],
-            "number": "29856",
-            "source": "ABB XBRL files for 2013"
-        },
-        {
-            "words": [
-                "ABB",
-                "gross profit",
-                "2013",
-                "USD",
-                "million",
-                "2013"
-            ],
-            "number": "11992",
+            "number": "41848000000",
             "source": "ABB XBRL files for 2013"
         },
         {
@@ -19946,7 +19921,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "retained earnings",
                 "USD",
                 "2011"
@@ -19957,7 +19932,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "parent",
                 "USD",
                 "2011"
@@ -19968,7 +19943,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "noncontrolling interest",
                 "USD",
                 "2011"
@@ -20530,7 +20505,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "retained earnings",
                 "USD",
                 "2012"
@@ -20541,7 +20516,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "parent",
                 "USD",
                 "2012"
@@ -20552,7 +20527,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "noncontrolling interest",
                 "USD",
                 "2012"
@@ -21029,7 +21004,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "retained earnings",
                 "USD",
                 "2013"
@@ -21040,7 +21015,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "parent",
                 "USD",
                 "2013"
@@ -21051,7 +21026,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "noncontrolling interest",
                 "USD",
                 "2013"
@@ -22951,7 +22926,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "mip launch 2012 vesting may 2016 and expiring may 2019",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "17400000",
@@ -22962,7 +22937,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding exercise price",
                 "mip launch 2012 vesting may 2016 and expiring may 2019",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "21.50",
@@ -23103,7 +23078,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "accumulated defined benefit plans adjustment",
                 "reclassification out of accumulated other comprehensive income",
                 "USD",
@@ -25031,7 +25006,7 @@
             "words": [
                 "ABB",
                 "common stock shares authorized",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2819000000",
@@ -25041,7 +25016,7 @@
             "words": [
                 "ABB",
                 "call options exercised in period",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "0",
@@ -27387,7 +27362,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "electricity futures",
-                "Megawatt-Hour",
+                "MWh",
                 "2011"
             ],
             "number": "326960",
@@ -27475,7 +27450,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "electricity futures",
-                "Megawatt-Hour",
+                "MWh",
                 "2012"
             ],
             "number": "334445",
@@ -27563,7 +27538,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "electricity futures",
-                "Megawatt-Hour",
+                "MWh",
                 "2013"
             ],
             "number": "279995",
@@ -38669,7 +38644,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "ltip 20132012 and 2011 vesting and expiring in june 2016 may 2015 and march 2014",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1700000",
@@ -38811,7 +38786,7 @@
             "words": [
                 "ABB",
                 "maximum stock issuable from contingent capital stock",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "94000000",
@@ -38821,7 +38796,7 @@
             "words": [
                 "ABB",
                 "treasury stock shares available for share based payment arrangements",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "14000000",
@@ -39008,7 +38983,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option shares outstanding number",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "48500000",
@@ -39019,7 +38994,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option shares grants in period",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "17600000",
@@ -39041,7 +39016,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option shares forfeitures in period",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1000000",
@@ -39052,7 +39027,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option shares expired in period",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "5500000",
@@ -39063,7 +39038,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option shares outstanding number",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "59600000",
@@ -39074,7 +39049,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option vested and expected to vest shares outstanding number",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "56500000",
@@ -39085,7 +39060,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option and other than option shares exercisable number",
                 "warrants and options",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "19100000",
@@ -39096,7 +39071,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options outstanding weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "22.38",
@@ -39107,7 +39082,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options grants in period weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "21.50",
@@ -39129,7 +39104,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options forfeitures in period weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "19.60",
@@ -39140,7 +39115,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options expirations in period weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "26.74",
@@ -39151,7 +39126,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options outstanding weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "21.76",
@@ -39162,7 +39137,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options vested and expected to vest outstanding weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "21.81",
@@ -39173,7 +39148,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options exercisable weighted average exercise price",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "25.07",
@@ -39239,7 +39214,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options grants in period weighted average grant date fair value",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "0.59",
@@ -39250,7 +39225,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options grants in period weighted average grant date fair value",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2011"
             ],
             "number": "0.83",
@@ -39261,7 +39236,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options and other than options grants in period weighted average grant date fair value",
                 "warrants and options",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "0.66",
@@ -39338,7 +39313,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "66800000",
@@ -39349,7 +39324,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "18800000",
@@ -39360,7 +39335,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options exercises in period",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "13600000",
@@ -39371,7 +39346,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options expired in period",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "4300000",
@@ -39382,7 +39357,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "67300000",
@@ -39393,7 +39368,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options exercisable number",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "23300000",
@@ -39470,7 +39445,7 @@
                 "ABB",
                 "number of reporting entitys shares representing each ads",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1",
@@ -39580,7 +39555,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "4400000",
@@ -39591,7 +39566,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options grants in period",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "4700000",
@@ -39602,7 +39577,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options forfeitures in period",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "200000",
@@ -39613,7 +39588,7 @@
                 "ABB",
                 "stock issued during period shares stock options exercised",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "3700000",
@@ -39624,7 +39599,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options not exercised in period",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "500000",
@@ -39635,7 +39610,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "4700000",
@@ -39646,7 +39621,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options vested and expected to vest exercisable number",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "4500000",
@@ -39657,7 +39632,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options outstanding weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "17.08",
@@ -39668,7 +39643,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "22.90",
@@ -39679,7 +39654,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options forfeitures in period weighted average exercise price per share",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "17.08",
@@ -39690,7 +39665,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option exercises in period weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "17.08",
@@ -39701,7 +39676,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options not exercises in period weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "17.08",
@@ -39712,7 +39687,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options outstanding weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "20.82",
@@ -39723,7 +39698,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options vested and expected to vest exercisable weighted average exercise price per share",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "20.82",
@@ -39767,7 +39742,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "17.08",
@@ -39778,7 +39753,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average exercise price",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2011"
             ],
             "number": "15.98",
@@ -39789,7 +39764,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average exercise price",
                 "employee share acquisition plan",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "25.21",
@@ -39800,7 +39775,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average exercise price",
                 "employee share acquisition plan",
-                "USDPerShare",
+                "USD per share",
                 "2012"
             ],
             "number": "18.30",
@@ -39811,7 +39786,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average exercise price",
                 "employee share acquisition plan",
-                "USDPerShare",
+                "USD per share",
                 "2011"
             ],
             "number": "18.10",
@@ -39822,7 +39797,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option grants in period weighted average grant date fair value",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "2.79",
@@ -39833,7 +39808,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option grants in period weighted average grant date fair value",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "1.29",
@@ -39844,7 +39819,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award option grants in period weighted average grant date fair value",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2011"
             ],
             "number": "1.89",
@@ -39979,7 +39954,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options reference price per share",
                 "long term incentive plan 2011 launch",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "22.25",
@@ -39991,7 +39966,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "long term incentive plan",
                 "equity settled awards",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "1600000",
@@ -40003,7 +39978,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "long term incentive plan",
                 "cash settled awards",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "1000000",
@@ -40014,7 +39989,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "long term incentive plan",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2600000",
@@ -40026,7 +40001,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "long term incentive plan",
                 "equity settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1700000",
@@ -40038,7 +40013,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "long term incentive plan",
                 "cash settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1100000",
@@ -40049,7 +40024,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period",
                 "long term incentive plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "900000",
@@ -40060,7 +40035,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested number",
                 "long term incentive plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2800000",
@@ -40072,7 +40047,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period",
                 "long term incentive plan",
                 "equity settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "500000",
@@ -40084,7 +40059,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period",
                 "long term incentive plan",
                 "cash settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "400000",
@@ -40095,7 +40070,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options vested in period",
                 "long term incentive plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "300000",
@@ -40107,7 +40082,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options vested in period",
                 "long term incentive plan",
                 "equity settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "300000",
@@ -40128,7 +40103,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options expirations in period",
                 "long term incentive plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "200000",
@@ -40140,7 +40115,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options expirations in period",
                 "long term incentive plan",
                 "cash settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "200000",
@@ -40151,7 +40126,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options forfeited in period",
                 "long term incentive plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "200000",
@@ -40163,7 +40138,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options forfeited in period",
                 "long term incentive plan",
                 "equity settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "100000",
@@ -40175,7 +40150,7 @@
                 "share based compensation arrangement by share based payment award equity instruments other than options forfeited in period",
                 "long term incentive plan",
                 "cash settled awards",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "100000",
@@ -40186,7 +40161,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "15.72",
@@ -40197,7 +40172,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options nonvested weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "17.65",
@@ -40208,7 +40183,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2012"
             ],
             "number": "15.21",
@@ -40219,7 +40194,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2011"
             ],
             "number": "17.91",
@@ -40230,7 +40205,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options grants in period weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "20.92",
@@ -40241,7 +40216,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options vested in period weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "19.54",
@@ -40252,7 +40227,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options expirations in period weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "4.87",
@@ -40263,7 +40238,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options forfeitures weighted average grant date fair value",
                 "long term incentive plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "16.92",
@@ -40428,7 +40403,7 @@
                 "long term incentive plan",
                 "cash settled awards",
                 "minimum",
-                "EquityBeta",
+                "equity beta",
                 "2012"
             ],
             "number": "0.85",
@@ -40441,7 +40416,7 @@
                 "long term incentive plan",
                 "cash settled awards",
                 "maximum",
-                "EquityBeta",
+                "equity beta",
                 "2012"
             ],
             "number": "1.24",
@@ -40454,7 +40429,7 @@
                 "long term incentive plan",
                 "cash settled awards",
                 "minimum",
-                "EquityBeta",
+                "equity beta",
                 "2013"
             ],
             "number": "0.85",
@@ -40467,7 +40442,7 @@
                 "long term incentive plan",
                 "cash settled awards",
                 "maximum",
-                "EquityBeta",
+                "equity beta",
                 "2013"
             ],
             "number": "1.31",
@@ -40553,7 +40528,7 @@
             "words": [
                 "ABB",
                 "common stock shares authorized",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2819000000",
@@ -40563,7 +40538,7 @@
             "words": [
                 "ABB",
                 "common stock shares issued",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2314743264",
@@ -40603,7 +40578,7 @@
             "words": [
                 "ABB",
                 "stock issued during period shares share based compensation",
-                "Shares",
+                "share",
                 "2011"
             ],
             "number": "6000000",
@@ -40613,7 +40588,7 @@
             "words": [
                 "ABB",
                 "stock issued during period shares share based compensation",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2700000",
@@ -40623,7 +40598,7 @@
             "words": [
                 "ABB",
                 "call options held by bank outstanding",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "9600000",
@@ -40634,7 +40609,7 @@
                 "ABB",
                 "call option strike price",
                 "minimum",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "15.75",
@@ -40645,7 +40620,7 @@
                 "ABB",
                 "call option strike price",
                 "maximum",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "36.40",
@@ -40655,7 +40630,7 @@
             "words": [
                 "ABB",
                 "call options held by bank exercisable outstanding",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1000000",
@@ -40666,7 +40641,7 @@
                 "ABB",
                 "call option exercisable strike price",
                 "minimum",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "15.75",
@@ -40677,7 +40652,7 @@
                 "ABB",
                 "call option exercisable strike price",
                 "maximum",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "36.40",
@@ -40689,7 +40664,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "mip launch 2008 vesting may 2011 and expiring may 2014",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2600000",
@@ -40701,7 +40676,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "mip launch 2009 vesting may 2012 and expiring may 2015",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "4500000",
@@ -40713,7 +40688,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "mip launch 2010 vesting may 2013 and expiring may 2016",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "7300000",
@@ -40725,7 +40700,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "esap vesting and expiring in november 2012",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "4700000",
@@ -40737,7 +40712,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "other share based payment arrangements",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2300000",
@@ -40749,7 +40724,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "mip launch 2011 vesting may 2014 and expiring may 2017",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "8700000",
@@ -40761,7 +40736,7 @@
                 "share based compensation arrangement by share based payment award options outstanding number",
                 "mip launch 2012 vesting may 2015 and expiring may 2018",
                 "maximum",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "16600000",
@@ -40772,7 +40747,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding exercise price",
                 "mip launch 2008 vesting may 2011 and expiring may 2014",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "36.40",
@@ -40783,7 +40758,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding exercise price",
                 "mip launch 2009 vesting may 2012 and expiring may 2015",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "19.00",
@@ -40794,7 +40769,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding exercise price",
                 "mip launch 2010 vesting may 2013 and expiring may 2016",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "22.50",
@@ -40805,7 +40780,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding exercise price",
                 "mip launch 2011 vesting may 2014 and expiring may 2017",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "25.50",
@@ -40816,7 +40791,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award options outstanding exercise price",
                 "mip launch 2012 vesting may 2015 and expiring may 2018",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "16.06",
@@ -40936,7 +40911,7 @@
             "words": [
                 "ABB",
                 "antidilutive securities excluded from computation of earnings per share amount",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "56000000",
@@ -40946,7 +40921,7 @@
             "words": [
                 "ABB",
                 "antidilutive securities excluded from computation of earnings per share amount",
-                "Shares",
+                "share",
                 "2011"
             ],
             "number": "39000000",
@@ -40956,7 +40931,7 @@
             "words": [
                 "ABB",
                 "antidilutive securities excluded from computation of earnings per share amount",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "47000000",
@@ -41026,7 +41001,7 @@
             "words": [
                 "ABB",
                 "weighted average number of shares outstanding basic",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2297000000",
@@ -41036,7 +41011,7 @@
             "words": [
                 "ABB",
                 "weighted average number of shares outstanding basic",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2293000000",
@@ -41076,7 +41051,7 @@
             "words": [
                 "ABB",
                 "weighted average number of shares outstanding basic",
-                "Shares",
+                "share",
                 "2011"
             ],
             "number": "2288000000",
@@ -41086,7 +41061,7 @@
             "words": [
                 "ABB",
                 "income loss from continuing operations per basic share",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "1.23",
@@ -41096,7 +41071,7 @@
             "words": [
                 "ABB",
                 "income loss from continuing operations per basic share",
-                "USDPerShare",
+                "USD per share",
                 "2012"
             ],
             "number": "1.18",
@@ -41106,7 +41081,7 @@
             "words": [
                 "ABB",
                 "income loss from continuing operations per basic share",
-                "USDPerShare",
+                "USD per share",
                 "2011"
             ],
             "number": "1.38",
@@ -41116,7 +41091,7 @@
             "words": [
                 "ABB",
                 "income loss from discontinued operations net of tax per basic share",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "-0.02",
@@ -41126,7 +41101,7 @@
             "words": [
                 "ABB",
                 "earnings per share basic",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "1.21",
@@ -41136,7 +41111,7 @@
             "words": [
                 "ABB",
                 "earnings per share basic",
-                "USDPerShare",
+                "USD per share",
                 "2012"
             ],
             "number": "1.18",
@@ -41146,7 +41121,7 @@
             "words": [
                 "ABB",
                 "earnings per share basic",
-                "USDPerShare",
+                "USD per share",
                 "2011"
             ],
             "number": "1.38",
@@ -41156,7 +41131,7 @@
             "words": [
                 "ABB",
                 "incremental common shares attributable to call options and warrants and contingently issuable shares",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "8000000",
@@ -41166,7 +41141,7 @@
             "words": [
                 "ABB",
                 "incremental common shares attributable to call options and warrants and contingently issuable shares",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2000000",
@@ -41176,7 +41151,7 @@
             "words": [
                 "ABB",
                 "incremental common shares attributable to call options and warrants and contingently issuable shares",
-                "Shares",
+                "share",
                 "2011"
             ],
             "number": "3000000",
@@ -41186,7 +41161,7 @@
             "words": [
                 "ABB",
                 "weighted average number of diluted shares outstanding",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2305000000",
@@ -41196,7 +41171,7 @@
             "words": [
                 "ABB",
                 "weighted average number of diluted shares outstanding",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2295000000",
@@ -41206,7 +41181,7 @@
             "words": [
                 "ABB",
                 "weighted average number of diluted shares outstanding",
-                "Shares",
+                "share",
                 "2011"
             ],
             "number": "2291000000",
@@ -41216,7 +41191,7 @@
             "words": [
                 "ABB",
                 "income loss from continuing operations per diluted share",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "1.23",
@@ -41226,7 +41201,7 @@
             "words": [
                 "ABB",
                 "income loss from continuing operations per diluted share",
-                "USDPerShare",
+                "USD per share",
                 "2012"
             ],
             "number": "1.18",
@@ -41236,7 +41211,7 @@
             "words": [
                 "ABB",
                 "income loss from continuing operations per diluted share",
-                "USDPerShare",
+                "USD per share",
                 "2011"
             ],
             "number": "1.38",
@@ -41246,7 +41221,7 @@
             "words": [
                 "ABB",
                 "income loss from discontinued operations net of tax per diluted share",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "-0.02",
@@ -41256,7 +41231,7 @@
             "words": [
                 "ABB",
                 "earnings per share diluted",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "1.21",
@@ -41266,7 +41241,7 @@
             "words": [
                 "ABB",
                 "earnings per share diluted",
-                "USDPerShare",
+                "USD per share",
                 "2012"
             ],
             "number": "1.18",
@@ -41276,7 +41251,7 @@
             "words": [
                 "ABB",
                 "earnings per share diluted",
-                "USDPerShare",
+                "USD per share",
                 "2011"
             ],
             "number": "1.38",
@@ -43657,7 +43632,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "europe",
+                "Europe",
                 "USD",
                 "2013"
             ],
@@ -43668,7 +43643,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "americas",
+                "Americas",
                 "USD",
                 "2013"
             ],
@@ -43679,7 +43654,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "asia",
+                "Asia",
                 "USD",
                 "2013"
             ],
@@ -43701,7 +43676,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "europe",
+                "Europe",
                 "USD",
                 "2013"
             ],
@@ -43712,7 +43687,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "europe",
+                "Europe",
                 "USD",
                 "2012"
             ],
@@ -43723,7 +43698,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "americas",
+                "Americas",
                 "USD",
                 "2012"
             ],
@@ -43734,7 +43709,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "asia",
+                "Asia",
                 "USD",
                 "2012"
             ],
@@ -43756,7 +43731,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "americas",
+                "Americas",
                 "USD",
                 "2013"
             ],
@@ -43767,7 +43742,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "europe",
+                "Europe",
                 "USD",
                 "2011"
             ],
@@ -43778,7 +43753,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "americas",
+                "Americas",
                 "USD",
                 "2011"
             ],
@@ -43789,7 +43764,7 @@
             "words": [
                 "ABB",
                 "revenues",
-                "asia",
+                "Asia",
                 "USD",
                 "2011"
             ],
@@ -43811,7 +43786,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "asia",
+                "Asia",
                 "USD",
                 "2013"
             ],
@@ -43822,7 +43797,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "asia",
+                "Asia",
                 "USD",
                 "2012"
             ],
@@ -43844,7 +43819,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "europe",
+                "Europe",
                 "USD",
                 "2012"
             ],
@@ -43855,7 +43830,7 @@
             "words": [
                 "ABB",
                 "property plant and equipment net",
-                "americas",
+                "Americas",
                 "USD",
                 "2012"
             ],
@@ -43886,7 +43861,7 @@
             "words": [
                 "ABB",
                 "entity common stock shares outstanding",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "2314743264",
@@ -43958,7 +43933,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "USD",
                 "2013"
             ],
@@ -43968,7 +43943,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "USD",
                 "2012"
             ],
@@ -43978,7 +43953,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "USD",
                 "2011"
             ],
@@ -44499,7 +44474,7 @@
             "words": [
                 "ABB",
                 "common stock shares issued",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "2314743264",
@@ -44509,7 +44484,7 @@
             "words": [
                 "ABB",
                 "treasury stock shares",
-                "Shares",
+                "share",
                 "2012"
             ],
             "number": "18793989",
@@ -44519,7 +44494,7 @@
             "words": [
                 "ABB",
                 "treasury stock shares",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "14093960",
@@ -45065,7 +45040,7 @@
                 "ABB",
                 "share based compensation arrangement by share based payment award equity instruments other than options forfeited in period",
                 "warrant appreciation rights",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "400000",
@@ -45076,7 +45051,7 @@
                 "ABB",
                 "number of reporting entitys shares which exercise price effectively reduced",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "10",
@@ -45087,7 +45062,7 @@
                 "ABB",
                 "number of reporting entitys shares to be delivered bought through exercise of options",
                 "employee share acquisition plan",
-                "Shares",
+                "share",
                 "2013"
             ],
             "number": "1",
@@ -45098,7 +45073,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period effective exercise price reduced",
                 "employee share acquisition plan",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "20.82",
@@ -45109,7 +45084,7 @@
                 "ABB",
                 "share based compensation arrangements by share based payment award options grants in period weighted average effective exercise price reduced",
                 "employee share acquisition plan",
-                "USDPerShare",
+                "USD per share",
                 "2013"
             ],
             "number": "22.92",
@@ -45119,7 +45094,7 @@
             "words": [
                 "ABB",
                 "call option weighted average strike price",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "23.12",
@@ -45129,7 +45104,7 @@
             "words": [
                 "ABB",
                 "call option exercisable weighted average strike price",
-                "CHFPerShare",
+                "CHF per share",
                 "2013"
             ],
             "number": "31.40",
@@ -45331,7 +45306,7 @@
         {
             "words": [
                 "ABB",
-                "profit loss",
+                "profit/loss",
                 "accumulated net gain loss from designated or qualifying cash flow hedges",
                 "reclassification out of accumulated other comprehensive income",
                 "USD",
@@ -45700,19 +45675,18 @@
                 "ABB",
                 "2013",
                 "USD",
-                "million",
                 "sales",
                 "cost of revenue"
             ],
-            "formula": "ABB gross profit 2013",
+            "formula": "gross profit (formula)",
             "words": [
                 "ABB",
                 "gross profit",
                 "2013",
                 "USD",
-                "million"
+                "calculated"
             ],
-            "number": "11992"
+            "number": "11992000000"
         }
     ],
     "views": []

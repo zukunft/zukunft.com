@@ -43,6 +43,7 @@ include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::SHARED_CONST . 'triples.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 
@@ -50,23 +51,41 @@ use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 
 class calculator
 {
 
-    // the phrases and triples of the request cache
+    // the position in a column of self::columns of its phrase, which selects the numbers of the column
+    const int COLUMN_PHRASE = 1;
+    // the position in a column of self::columns of its filter phrase, which also selects the numbers of the column
+    const int COLUMN_FILTER = 2;
+    // the position in a column of self::columns of the flag that it is an instance of a repeated phrase
+    const int COLUMN_REPEATED = 4;
+    // the position in a column of self::columns of the flag that it shows a phrase instead of a number
+    const int COLUMN_IS_PHRASE = 5;
     // the position in a column of self::columns of the flag that it shows the plus sign
     // TODO Prio 2 review
     const int COLUMN_PLUS = 6;
+    // the position in a column of self::columns of the flag that it shows the unit of each number
+    const int COLUMN_UNIT = 7;
+    // the position in a column of self::columns of its column item, which sets the decimals of the column in the result table
+    const int COLUMN_ITEM = 8;
+    // the position in a column of self::columns of the flag that its cells of a stored value are number fields
+    const int COLUMN_EDITABLE = 9;
 
+    // the phrases and triples of the request cache
     private phrase_list $cac;
     // the phrase of the page e.g. example PV installation
     private phrase $phr;
     // the phrase that the page phrase is built from e.g. PV installation or null for a word
     // TODO Prio 1 create a sample for a calculator with a word as base phrase
     private ?phrase $base;
+    // the values of the page, whose numbers make a phrase an instance of a repeated phrase of the page (is_instance),
+    // null e.g. for the columns of a table, which shows no instances of a page
+    private ?value_list $val_lst;
     // per phrase id what has been read once from the request cache, because a page with many rows
     // asks for the same phrases per cell, but the request cache does not change during a page
     private array $cached_by_id = [];
@@ -76,10 +95,12 @@ class calculator
     /**
      * @param phrase $phr the phrase of the page e.g. example PV installation
      * @param phrase_list $cac the phrases and triples of the request cache
+     * @param value_list|null $val_lst the values of the page, so that a case has its own instances e.g. children
      */
-    function __construct(phrase $phr, phrase_list $cac)
+    function __construct(phrase $phr, phrase_list $cac, ?value_list $val_lst = null)
     {
         $this->cac = $cac;
+        $this->val_lst = $val_lst;
         $this->phr = $cac->cached_phrase($phr);
         $base = $this->phr->is_triple() ? $this->phr->get_from() : null;
         $this->base = $base == null ? null : $this->cached($base);
@@ -178,12 +199,24 @@ class calculator
      */
     function cell_phrase(phrase $row, ?phrase $col_phr): ?phrase
     {
+        $cell = $this->cell_item($row, $col_phr);
+        return $cell == null ? null : $this->item_phrase($cell);
+    }
+
+    /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $col_phr the phrase of a column
+     * @return phrase|null the item of the calculator cell list of the row whose filter is the column, with its label
+     *                     and its flags e.g. the forward P/E minus the fair P/E "vs. fair" of the ABB share decision
+     */
+    function cell_item(phrase $row, ?phrase $col_phr): ?phrase
+    {
         $result = null;
         $grp = $this->property($row, triples::CALCULATOR_CELL);
         if ($grp != null and $col_phr != null) {
             foreach ($this->sub_items($grp, verbs::HAS_ID) as $cell) {
                 if ($this->filter($cell)?->name() == $col_phr->name()) {
-                    $result = $this->item_phrase($cell);
+                    $result = $cell;
                 }
             }
         }
@@ -206,11 +239,23 @@ class calculator
     }
 
     /**
-     * @return array the names of the sources that the texts of the page name by a placeholder in the order of the page
+     * @return string the text that names the sources of the page by {source:name} in the order of their numbers
+     *                e.g. the order of a hand made sample, which is not shown, or an empty string if the page has none
+     */
+    function source_order(): string
+    {
+        return $this->own_text($this->phr, triples::CALCULATOR_SOURCES)
+            ?? $this->own_text($this->base, triples::CALCULATOR_SOURCES)
+            ?? '';
+    }
+
+    /**
+     * @return array the names of the sources that the texts of the page name by a placeholder: first in the order of
+     *               the text of the source order, then in the order of the page
      */
     function text_sources(): array
     {
-        $texts = [$this->more()];
+        $texts = [$this->source_order(), $this->more()];
         foreach ([...$this->arguments(true), ...$this->arguments(false)] as $item) {
             $texts[] = $this->item_phrase($item)?->get_description() ?? '';
         }
@@ -484,6 +529,65 @@ class calculator
     }
 
     /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return string the place of the unit of the numbers of the row e.g. triples::CALCULATOR_UNIT_IN_ROW, '' for the default
+     */
+    function unit_place(phrase $row, ?phrase $grp): string
+    {
+        return $this->unit_setting(array_keys(triples::CALCULATOR_UNIT_PLACES), $row, $grp);
+    }
+
+    /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return string the form of the unit of the numbers of the row e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
+     */
+    function unit_form(phrase $row, ?phrase $grp): string
+    {
+        return $this->unit_setting(array_keys(triples::CALCULATOR_UNIT_FORMS), $row, $grp);
+    }
+
+    /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return bool true if the unit of the numbers of the row links to the page of the unit phrase
+     */
+    function has_unit_link(phrase $row, ?phrase $grp): bool
+    {
+        return $this->unit_setting([triples::CALCULATOR_UNIT_LINK], $row, $grp) != '';
+    }
+
+    /**
+     * the unit keyword of the row, else of its row group, else of the page phrase or the phrase it is built from,
+     * so that one triple sets the unit of a whole page and a row can differ
+     *
+     * @param array $keywords the keywords of one setting in the order in which they win e.g. the places of a unit
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return string the first keyword that the nearest of them has, '' if none has one
+     */
+    private function unit_setting(array $keywords, phrase $row, ?phrase $grp): string
+    {
+        $result = '';
+        foreach ([$row, $grp] as $item) {
+            foreach ($keywords as $keyword) {
+                if ($result == '' and $item != null and $this->has_flag($item, $keyword)) {
+                    $result = $keyword;
+                }
+            }
+        }
+        foreach ([$this->phr, $this->base] as $phr) {
+            foreach ($keywords as $keyword) {
+                if ($result == '' and $this->property($phr, $keyword) != null) {
+                    $result = $keyword;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
      * the candidates of the side results of a row: the phrases that the phrase or the filter
      * phrase of the row has a, e.g. the emission payback of net avoided emission; the renderer
      * shows only those with a result for the page phrase and the row phrases
@@ -559,15 +663,27 @@ class calculator
     function options(phrase $phr): array
     {
         $result = [];
-        foreach ($this->sub_items($phr, verbs::HAS_ID) as $opt) {
-            $result[] = [$this->item_phrase($opt), $this->label($opt)];
-        }
-        if ($result == []) {
+        if ($this->options_are_kinds($phr)) {
             foreach ($this->kinds($phr) as $opt) {
                 $result[] = [$opt, $this->phrase_label($opt)];
             }
+        } else {
+            foreach ($this->sub_items($phr, verbs::HAS_ID) as $opt) {
+                $result[] = [$this->item_phrase($opt), $this->label($opt)];
+            }
         }
         return $result;
+    }
+
+    /**
+     * @param phrase $phr the field phrase of a selector e.g. replacement mix
+     * @return bool true if the options are the phrases that are a field phrase e.g. residual mix is a replacement mix,
+     *              so that an option is a number of the field itself, false for the "has a" options e.g. the
+     *              currencies of the portfolio currency, which only select their phrase
+     */
+    function options_are_kinds(phrase $phr): bool
+    {
+        return $this->sub_items($phr, verbs::HAS_ID) == [];
     }
 
     /**
@@ -593,7 +709,8 @@ class calculator
      * @param phrase[] $cols the column items of the table
      * @return array per column its label, its phrase, its filter phrase, its colour style ('' without the colour flag),
      *               if it is an instance of a repeated phrase, if it shows a phrase instead of a number,
-     *               if it shows the plus sign and if it shows the unit of each number
+     *               if it shows the plus sign, if it shows the unit of each number, its column item and if its cells are
+     *               number fields
      */
     function columns(array $cols): array
     {
@@ -612,7 +729,8 @@ class calculator
             foreach (array_values($repeated ? $this->kinds($phr) : [$phr]) as $pos => $col_phr) {
                 $label = $repeated ? ($short[$col_phr->id()] ?? mb_ucfirst($this->phrase_label($col_phr))) : $this->label($col);
                 $result[] = [$label, $col_phr, $flt, $has_colour ? $this->column_colour($repeated, $pos) : '', $repeated, $is_phrase,
-                    $this->has_flag($col, triples::CALCULATOR_SIGNED), $this->has_flag($col, triples::CALCULATOR_COLUMN_UNIT)];
+                    $this->has_flag($col, triples::CALCULATOR_SIGNED), $this->has_flag($col, triples::CALCULATOR_COLUMN_UNIT), $col,
+                    $this->has_flag($col, triples::CALCULATOR_EDITABLE)];
             }
         }
         return $result;
@@ -684,21 +802,48 @@ class calculator
     /**
      * @param phrase $phr e.g. month or replacement mix
      * @return phrase[] the phrases that are a phrase e.g. January to December, in the order of
-     *                  the follower chain and the others sorted by label
+     *                  the follower chain and the others sorted by label; of a repeated phrase only the instances
+     *                  of the page, so that each case has its own e.g. children (calculator_json.js kinds)
      */
     function kinds(phrase $phr): array
     {
         if (!array_key_exists($phr->id(), $this->kinds_by_id)) {
             $result = [];
+            $repeated = $this->is_repeated($phr);
             foreach ($this->cac->lst() as $trp) {
                 if ($trp->is_triple() and $trp->get_verb()?->id() == verbs::IS_ID
                     and $trp->get_to()?->id() == $phr->id() and $trp->get_from() != null) {
-                    $result[] = $this->cached($trp->get_from());
+                    $kind = $this->cached($trp->get_from());
+                    if (!$repeated or $this->is_instance($phr, $kind)) {
+                        $result[] = $kind;
+                    }
                 }
             }
             $this->kinds_by_id[$phr->id()] = $this->sorted($result, false);
         }
         return $this->kinds_by_id[$phr->id()];
+    }
+
+    /**
+     * @param phrase $phr the repeated phrase e.g. child portfolio
+     * @param phrase $ins a phrase that is a repeated phrase e.g. second child portfolio
+     * @return bool true if the page has a number of the instance and of the value phrase of the repeat if it has one
+     *              e.g. the target share of the second child, because the is a triple only says that the phrase can be
+     *              an instance (calculator_json.js isInstance); without the values of the page always true
+     */
+    private function is_instance(phrase $phr, phrase $ins): bool
+    {
+        $result = true;
+        if ($this->val_lst != null) {
+            $has = $this->sub_items($phr, verbs::HAS_ID)[0] ?? null;
+            $val_phr = $this->item_phrase($has) ?? $phr;
+            $names = [$this->phr->name(), $ins->name()];
+            if ($val_phr->id() != $phr->id()) {
+                $names[] = $val_phr->name();
+            }
+            $result = array_any($this->val_lst->lst(), fn($val) => $val->match_all($names));
+        }
+        return $result;
     }
 
     /**

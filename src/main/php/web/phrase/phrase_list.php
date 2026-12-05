@@ -67,6 +67,7 @@ include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
+include_once html_paths::SHARED_TYPES . 'phrase_types.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED . 'api.php';
@@ -95,6 +96,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\web\helper\config;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -710,6 +712,90 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
+     * the phrases with the calculator view that refine a phrase by a triple of this list, e.g.
+     * "global climate change cost 2026" that refines "global warming", so that the links of the
+     * calculators can be loaded with the other phrases that they refine e.g. "potential loss"
+     *
+     * @return phrase_list the calculators, each once
+     */
+    function calculators(): phrase_list
+    {
+        $result = new phrase_list();
+        foreach ($this->lst() as $lnk) {
+            $calc = $lnk->get_from();
+            if ($lnk->is_calculator_refinement() and !$result->has_id($calc->id())) {
+                $result->add_phrase($calc);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the phrases that each calculator of this list refines, e.g. "global climate change cost 2026"
+     * refines "global warming" and "potential loss", read once for a table, so that each number
+     * opens the calculator that explains it best (calculator_url)
+     *
+     * @return array per phrase id of a phrase with the calculator view the ids of the phrases that
+     *               it refines, sorted by the calculator id, so that the pick never depends on the
+     *               order of the api answer
+     */
+    function calculator_refines(): array
+    {
+        $result = [];
+        foreach ($this->lst() as $lnk) {
+            if ($lnk->is_calculator_refinement()) {
+                $calc_id = $lnk->get_from()->id();
+                $refined_id = $lnk->get_to()->id();
+                // a list may hold a triple twice, e.g. once from each of two api calls
+                if (!in_array($refined_id, $result[$calc_id] ?? [])) {
+                    $result[$calc_id][] = $refined_id;
+                }
+            }
+        }
+        ksort($result);
+        return $result;
+    }
+
+    /**
+     * the calculator that explains a number with the phrases of this list best: of the calculators
+     * whose refined phrases are all phrases of the number the one that refines the most, e.g. the
+     * loss calculator of global warming for the potential loss of global warming; so a calculator
+     * that refines only the phrase of a table row explains every number of the row that no other
+     * calculator explains better
+     *
+     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (calculator_refines)
+     * @param array $url_arr the url parameters of the calling page for the back link
+     * @return string the url of the calculator page, '' if no calculator explains the number
+     */
+    function calculator_url(array $calc_refines, array $url_arr = []): string
+    {
+        $calc_id = 0;
+        $most = 0;
+        foreach ($calc_refines as $id => $refined_ids) {
+            if (count($refined_ids) > $most and $this->has_all_ids($refined_ids)) {
+                $calc_id = $id;
+                $most = count($refined_ids);
+            }
+        }
+        $result = '';
+        if ($calc_id != 0) {
+            $html = new html_base();
+            // the calculator is a phrase view, so it is called with the phrase id, which is negative for a triple
+            $result = $html->url_back(views::CALCULATOR_ID, $calc_id, $url_arr);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $ids the phrase ids to check e.g. the phrases that a calculator refines
+     * @return bool true if every given id is the id of a phrase of this list
+     */
+    private function has_all_ids(array $ids): bool
+    {
+        return array_diff($ids, $this->ids()) == [];
+    }
+
+    /**
      * the triples of this list that link a phrase to the given phrase, because a number of a row
      * can name the link instead of the linked phrase, e.g. "civic education (populism solution)"
      * of "populism solution" names the numbers that the solution has only for populism; like
@@ -740,6 +826,50 @@ class phrase_list extends sandbox_list_named
     {
         $link_names = $this->child_links($phr)->names();
         return array_values(array_unique(array_merge($this->child_names($phr), $link_names)));
+    }
+
+    /**
+     * the phrases that the add view asks for or offers for a new child of the given phrase, set by
+     * "<<parent> has a <phrase>> can be <keyword>" e.g. the potential loss of a new global problem
+     *
+     * @param phrase $par the parent of the new phrase e.g. "global problem"
+     * @param string $kwd_code_id triples::SYSTEM_ADD_MANDATORY_CODE_ID for the phrases that the add view asks for,
+     *                            triples::SYSTEM_ADD_SUGGESTED_CODE_ID for the ones that the user can skip
+     * @return phrase_list the to side of each such "has a" triple e.g. "potential loss", empty if the parent has none
+     */
+    function add_view_phrases(phrase $par, string $kwd_code_id): phrase_list
+    {
+        $result = new phrase_list();
+        foreach ($this->lst() as $lst_phr) {
+            $has_lnk = $this->add_view_link($lst_phr, $kwd_code_id);
+            $is_of_par = ($has_lnk != null and $has_lnk->get_from()?->name() === $par->name());
+            if ($is_of_par and !$result->has_id($has_lnk->get_to()->id())) {
+                $result->add_phrase($has_lnk->get_to());
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase $phr a phrase of this list e.g. "mandatory potential loss of a global problem"
+     * @param string $kwd_code_id the code id of the add view keyword e.g. triples::SYSTEM_ADD_MANDATORY_CODE_ID
+     * @return phrase|null the "has a" triple that the phrase marks with the keyword e.g. "potential loss of a global
+     *                     problem", null if the phrase is no such mark
+     */
+    private function add_view_link(phrase $phr, string $kwd_code_id): ?phrase
+    {
+        $result = null;
+        $from = $phr->get_from();
+        $to = $phr->get_to();
+        $is_mark = ($phr->get_verb()?->get_code_id() == verbs::CAN_BE and $from != null and $to != null);
+        // the cached phrases, because a side of a triple may carry only its id and name
+        if ($is_mark and $this->cached_phrase($to)->obj()?->code_id == $kwd_code_id) {
+            $lnk = $this->cached_phrase($from);
+            if ($lnk->get_verb()?->get_code_id() == verbs::HAS and $lnk->get_to() != null) {
+                $result = $lnk;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -1361,12 +1491,32 @@ class phrase_list extends sandbox_list_named
         $result = false;
         foreach ($this->symbol_triples() as $trp) {
             $other = $trp->get_to();
-            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id());
+            $is_other = ($trp->get_from()?->id() == $symbol->id() and $other != null and $other->id() != $phr->id()
+                and !$this->is_qualifier_of($other, $phr, $page_lst) and !$this->is_qualifier_of($phr, $other, $page_lst));
             if ($is_other and $page_lst?->has_id((string)$other->id()) and $this->shortens_more($other, $phr)) {
                 $result = true;
             }
         }
         return $result;
+    }
+
+    /**
+     * a symbol of a phrase and of its qualifier is no ambiguous symbol, because both name the same unit e.g. "a" of year
+     * and of year (duration unit), so that a page with a lifetime in years still shows "CHF/a"
+     *
+     * @param phrase $qualified a phrase that might qualify the other e.g. year (duration unit)
+     * @param phrase $phr the phrase that might be qualified e.g. year
+     * @param phrase_list|null $page_lst the phrases of the page, which know the parts of a triple that the preload of
+     *                                   the symbols knows by its id and name only
+     * @return bool true if the qualified phrase is a triple whose from is the phrase
+     */
+    private function is_qualifier_of(phrase $qualified, phrase $phr, ?phrase_list $page_lst): bool
+    {
+        $cac_phr = $page_lst?->cached_phrase($qualified) ?? $qualified;
+        if ($cac_phr === $qualified) {
+            $cac_phr = $this->cached_phrase($qualified);
+        }
+        return ($cac_phr->is_triple() and $cac_phr->get_from()?->id() == $phr->id());
     }
 
     /**
@@ -1815,7 +1965,12 @@ class phrase_list extends sandbox_list_named
         return $result;
     }
 
-    function name_link_list(?phrase_list $phr_lst_header = null): string
+    /**
+     * @param phrase_list|null $phr_lst_header the phrases already shown e.g. in the table header, which are left out
+     * @param string $url the page that every name opens e.g. the calculator of a table row, '' for the page of each phrase
+     * @return string the html code of the phrase names as links sorted by impact
+     */
+    function name_link_list(?phrase_list $phr_lst_header = null, string $url = ''): string
     {
         $result = '';
         $this->sort_by_impact();
@@ -1828,7 +1983,11 @@ class phrase_list extends sandbox_list_named
             if ($result <> '') {
                 $result .= ', ';
             }
-            $result .= $phr->name_link();
+            if ($url == '') {
+                $result .= $phr->name_link();
+            } else {
+                $result .= $phr->name_link_to($url);
+            }
         }
         return $result;
     }
@@ -1936,6 +2095,20 @@ class phrase_list extends sandbox_list_named
         foreach ($this->lst() as $phr) {
             if (!$phr->is_scaling($msg)) {
                 $result->add($phr, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the names of the chemical formulas of this list e.g. "CO2", whose digits every page lowers
+     */
+    function chemical_formula_names(user_message $msg): array
+    {
+        $result = [];
+        foreach ($this->lst() as $phr) {
+            if ($phr->obj()->is_type(phrase_types::CHEMICAL_FORMULA, $msg)) {
+                $result[] = $phr->name();
             }
         }
         return $result;

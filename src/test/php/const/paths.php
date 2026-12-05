@@ -111,6 +111,7 @@ class paths
     const string IMPORT_XBRL = self::IMPORT . 'xbrl' . DIRECTORY_SEPARATOR;
     const string IMPORT_XBRL_ZIP = self::IMPORT_XBRL . 'zip' . DIRECTORY_SEPARATOR;
     const string UNIT_RES = self::RESOURCE . 'unit' . DIRECTORY_SEPARATOR;
+    const string UNIT_JSON = self::UNIT_RES . 'json' . DIRECTORY_SEPARATOR;
     const string SYSTEM = self::UNIT_RES . 'system' . DIRECTORY_SEPARATOR;
     const string SANDBOX = self::UNIT_RES . 'sandbox' . DIRECTORY_SEPARATOR;
 
@@ -125,6 +126,8 @@ class paths
 
     // resource paths
     const string HTML = self::WEB . 'html' . DIRECTORY_SEPARATOR;
+    // the pdf reports as the developer has checked them e.g. of the portfolio split with three children
+    const string PDF = self::WEB . 'pdf' . DIRECTORY_SEPARATOR;
     // for the snapshots of the url based user workflow tests
     const string WORKFLOW = self::HTML . 'workflow' . DIRECTORY_SEPARATOR;
     // for the snapshots of the url based user workflow write tests (do_it true, change persisted)

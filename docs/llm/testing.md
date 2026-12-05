@@ -195,6 +195,24 @@ seconds per first word and per first two words of the section headers and the 25
 markdown to the standard output (`src/test/php/utils/test_timing.php`); it reads only the log, so it
 also works on the log of a `test_part.php` run, and the report is not committed.
 
+To find the slowest tests, `php bin/test_timeouts.php test_run.log` reads the same saved log and writes
+`docs/test_timeouts.md` (`test_files::DOCS_TEST_TIMEOUTS`): every timeout with its section, its seconds, its limit
+and the time categories with their steps, the most seconds over the limit first, then the seconds per time
+category over all timeouts and the number of timeouts per section. The report states the timeouts of the last
+saved run and is generated, so it is never edited by hand. It reads a timeout line in the form that
+`test_base::time_msg` writes, `timeout: <test name>, took 4.5 of max 2 sec, section db_read: 3.1 sec [steps], ...`,
+where the seconds and the limit end the test name, so that a test name that contains " section " is read back
+in full.
+
+To find a wikidata ref that points to an unrelated item, `php bin/wikidata_ref_check.php` reads every import json
+of `src/main/resources/messages/` and asks wikidata (`wbgetentities`, 50 titles or ids per request) for the item of
+the english wikipedia page of each phrase with a wikidata ref: its wikipedia ref, a redirect resolved to its target
+page, or the phrase name if it has no wikipedia ref. It writes every wikidata ref that is not this item, with the
+label and the page of both items, as a markdown list to the standard output
+(`src/test/php/utils/wikidata_ref_check.php`); the report is not committed. It needs no database, only the
+internet; the parsing of an answer and the comparison are unit tested offline with fixed answers
+(`coding_rule_tests::wikidata_ref_check_tests`).
+
 - With every change the LLM activates or adds the tests that are likely to break by the change
   in `a_selected_test::run`, so that the developer can run them right away; the report of the
   change always suggests `test/test_part.php` as the next run, never `test/test.php`, and if
@@ -227,6 +245,38 @@ also works on the log of a `test_part.php` run, and the report is not committed.
 So the target is to keep the number of changes low: every change has to be
 covered by the selected tests and confirmed by a `test_part.php` run, and a short
 list of changes keeps both the selected run and the next full run short.
+
+## The test log shows a new line every two seconds
+
+The log of a test run gets a new entry at least after twice the `behaviour > response time >
+target` period of `config.yaml` (2 seconds, `test_base::PROGRESS_FACTOR`), so that a step that
+logs its own progress after each target period, e.g. an import, is never interrupted by a
+progress line, like the status of a slow api call
+(`docs/llm/frontend.md` "A slow api call tells what it is doing"), so that the developer always
+sees what the run is doing and never waits without knowing why. A test step that takes
+longer, e.g. the import of the db setup or the snapshots of a long page, writes its progress:
+the step and the seconds so far, never more often than `response time > min`.
+
+- A gap between two log entries that is much longer than the target is a missing progress
+  entry and is fixed with priority, because the developer has no reason to wait longer for the
+  next line.
+- A gap that is much shorter is only an indication of a missing throttle, because a new
+  section or a test result is logged at once.
+- `bin/test_timing.php` reads the same log, so the progress entries also show which part of a
+  slow section takes the time.
+- `test_base::progress` writes the line through `text_log::progress`, which writes only if the test
+  log and the system log (`$sys->log_txt`, which also stamps the lines of an import) have had no
+  line for these seconds. It is checked after each assert ("312 tests, the
+  last ...") and by the listeners that the test sets after each assert: `system_time_list::on_switch`
+  for each backend time category and `data_object::on_step` for the end of each frontend step
+  (`ui_list::html_step`), e.g. "running calculator recalculation, 34.2 sec after ...". Outside the
+  tests both listeners are null.
+- A progress line is never written into a collected output (`ob_start`), e.g. the echoed answer
+  of an api call, because it would change the answer.
+- A single long call without a step within it, e.g. one curl request, one database query or the
+  headless browser, still shows its line only after it has ended; there a step within the call is
+  the fix, not a timer signal, because a signal breaks a waiting `file_get_contents` (see
+  `import::without_note_timer`).
 
 ## Test object creation
 
@@ -944,6 +994,16 @@ file or a grown one shifts few pinned ids, and importing more data on every
 setup keeps the pressure high to speed up the import. A re-baseline is the
 normal follow-up of such a change, done by the reviewer with the sequence
 below, never avoided by leaving data out.
+
+The db setup (`sql_db::setup_db`) imports the seed files one after another, also the
+use case files (`files::USE_CASE_FILES`, `USE_CASE_FILES_APPENDED`, `USE_CASE_FILES_AFTER_XBRL`).
+A parallel import of the initial load is probably not a good idea: the ids come
+from the database sequences, so files imported at the same time take their ids in
+the order in which their inserts happen to arrive, and every pinned id becomes
+volatile. In addition the use case files declare the same phrases, e.g. most
+loss and gain calculators define the triple `potential loss` or `calculator headline`
+with more than the name, so two files in parallel would add or update the same
+phrase at the same time. The import is made faster within one file instead.
 
 The authority for the new ids is `src/test/resources/unit/<class>/list.csv`. That
 file is not hand-maintained: `test_db_load::csv_recreate()` dumps the whole table

@@ -50,6 +50,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
+use Closure;
 use DateTime;
 
 class system_time_list
@@ -85,6 +86,8 @@ class system_time_list
     private string $cur_cat = '';
     // the sections around the current section with the outermost first
     private array $pre_cats = [];
+    // called with the category of each switch, so that the test log can show what a long test does; null outside the tests
+    public ?Closure $on_switch = null;
 
 
     /*
@@ -116,6 +119,9 @@ class system_time_list
             $this->cur_cat = $typ;
             // start time counting
             $this->start($typ);
+        }
+        if ($this->on_switch !== null) {
+            ($this->on_switch)($this->cur_cat);
         }
     }
 

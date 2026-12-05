@@ -1,0 +1,1022 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-11-30 10:30:00",
+  "user": "timon",
+  "selection": [
+    "currency pair",
+    "pip size of quote currency",
+    "quotation unit",
+    "base currency priority"
+  ],
+  "description": "The quotation conventions of the foreign exchange market: (1) the pip, the smallest price step of an exchange rate, which by convention depends only on the quote currency (0.01 for JPY, 0.0001 for most others); (2) the quotation unit, the 1 or 100 units of the foreign currency that a rate is stated for, as published by the SNB for the Swiss franc rates, e.g. CHF per 100 JPY; (3) the major currencies and the base currency priority that decides which currency of a pair is the base currency (EUR, GBP, AUD, NZD, USD, CAD, CHF, then the Scandinavian currencies as an assumption, then JPY). The SNB uses the direct quotation from the Swiss franc point of view, which can differ from the market pair, e.g. the SNB states CHF per 100 JPY while the market quotes CHF/JPY. The currencies and their ISO codes are re-declared name-only or verbatim from currencies.json; no code_id, so a normal user can import the file.",
+  "words": [
+    {
+      "name": "currency"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "quote"
+    },
+    {
+      "name": "size"
+    },
+    {
+      "name": "unit"
+    },
+    {
+      "name": "priority"
+    },
+    {
+      "name": "direct"
+    },
+    {
+      "name": "convention"
+    },
+    {
+      "name": "defined"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "pip",
+      "description": "In foreign exchange markets, a percentage in point (pip) is a unit of change in an exchange rate of a currency pair. It is the smallest whole unit price move that an exchange rate can make by market convention: one unit of the fourth decimal place for most pairs and one unit of the second decimal place for pairs with the Japanese yen as quote currency; some platforms quote one more decimal place, a tenth of a pip.",
+      "refs": [
+        {
+          "name": "Percentage_in_point",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "pair",
+      "description": "two things of the same kind that are used or quoted together, e.g. the two currencies of an exchange rate"
+    },
+    {
+      "name": "quotation",
+      "description": "the statement of a price, e.g. of an exchange rate as the amount of one currency for one or for a fixed number of units of another currency"
+    },
+    {
+      "name": "major",
+      "description": "greater in importance, size or rank than others of the same kind; in the foreign exchange market the major currencies are the most traded ones"
+    },
+    {
+      "name": "SNB",
+      "description": "the Swiss National Bank, the central bank of Switzerland, which is responsible for the monetary policy of the Swiss franc and publishes the official exchange rates of the franc",
+      "refs": [
+        {
+          "name": "Swiss_National_Bank",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Euro"
+    },
+    {
+      "name": "Sterling"
+    },
+    {
+      "name": "dollar"
+    },
+    {
+      "name": "Australian"
+    },
+    {
+      "name": "New Zealand"
+    },
+    {
+      "name": "US"
+    },
+    {
+      "name": "Canadian"
+    },
+    {
+      "name": "franc"
+    },
+    {
+      "name": "Swiss"
+    },
+    {
+      "name": "krone"
+    },
+    {
+      "name": "Norwegian"
+    },
+    {
+      "name": "krona"
+    },
+    {
+      "name": "Swedish"
+    },
+    {
+      "name": "Danish"
+    },
+    {
+      "name": "yen"
+    },
+    {
+      "name": "Japanese"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "GBP"
+    },
+    {
+      "name": "DKK"
+    },
+    {
+      "name": "NOK"
+    },
+    {
+      "name": "CZK"
+    },
+    {
+      "name": "HUF"
+    },
+    {
+      "name": "PLN"
+    },
+    {
+      "name": "RUB"
+    },
+    {
+      "name": "SEK"
+    },
+    {
+      "name": "TRY"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "CAD"
+    },
+    {
+      "name": "ARS"
+    },
+    {
+      "name": "BRL"
+    },
+    {
+      "name": "MXN"
+    },
+    {
+      "name": "ZAR"
+    },
+    {
+      "name": "JPY"
+    },
+    {
+      "name": "AUD"
+    },
+    {
+      "name": "CNY"
+    },
+    {
+      "name": "HKD"
+    },
+    {
+      "name": "KRW"
+    },
+    {
+      "name": "MYR"
+    },
+    {
+      "name": "NZD"
+    },
+    {
+      "name": "SGD"
+    },
+    {
+      "name": "THB"
+    },
+    {
+      "name": "CHF"
+    }
+  ],
+  "triples": [
+    {
+      "name": "Australian dollar",
+      "description": "The Australian dollar (symbol: $ or A$; currency code: AUD) is the official currency of the Commonwealth of Australia, including its external territories, as well as the independent Pacific states of Kiribati, Nauru, and Tuvalu. It is divided into 100 cents and was introduced in 1966, replacing the Australian pound.",
+      "from": "dollar",
+      "verb": "kind of",
+      "to": "Australian",
+      "refs": [
+        {
+          "name": "Australian_dollar",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q259502",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "New Zealand dollar",
+      "description": "The New Zealand dollar (symbol: NZ$; currency code: NZD) is the official currency of New Zealand and several Pacific island states (Cook Islands, Niue, Tokelau, Pitcairn Islands). It is divided into 100 cents and is informally known as the 'Kiwi dollar'. It is issued by the Reserve Bank of New Zealand.",
+      "from": "dollar",
+      "verb": "of",
+      "to": "New Zealand",
+      "refs": [
+        {
+          "name": "New_Zealand_dollar",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1472704",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "US dollar",
+      "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
+      "from": "dollar",
+      "verb": "of",
+      "to": "US",
+      "refs": [
+        {
+          "name": "United_States_dollar",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q4917",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Canadian dollar",
+      "description": "The Canadian dollar (symbol: $ or C$; currency code: CAD) is the official currency of Canada. It is issued by the Bank of Canada and is one of the world's most-traded currencies. The Canadian dollar is divided into 100 cents and is often regarded as a commodity currency due to Canada's substantial natural-resource exports.",
+      "from": "dollar",
+      "verb": "kind of",
+      "to": "Canadian",
+      "refs": [
+        {
+          "name": "Canadian_dollar",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1104069",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Swiss franc",
+      "description": "The Swiss franc (symbol: Fr. or CHF; currency code: CHF) is the official currency and legal tender of Switzerland and Liechtenstein, and is also used in the Italian exclave of Campione d'Italia. Issued by the Swiss National Bank, it is widely regarded as a safe-haven currency due to Switzerland's political stability and low inflation.",
+      "from": "franc",
+      "verb": "kind of",
+      "to": "Swiss",
+      "refs": [
+        {
+          "name": "Swiss_franc",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q25344",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Norwegian krone",
+      "description": "The Norwegian krone (symbol: kr; currency code: NOK) is the official currency of Norway and its dependent territories. It is divided into 100 øre and is issued by Norges Bank, the central bank of Norway. The plural form in Norwegian is kroner.",
+      "from": "krone",
+      "verb": "kind of",
+      "to": "Norwegian",
+      "refs": [
+        {
+          "name": "Norwegian_krone",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q132643",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Swedish krona",
+      "description": "The Swedish krona (symbol: kr; currency code: SEK) is the official currency of Sweden. It is divided into 100 öre and is issued by the Sveriges Riksbank, the central bank of Sweden. The plural form in Swedish is kronor.",
+      "from": "krona",
+      "verb": "kind of",
+      "to": "Swedish",
+      "refs": [
+        {
+          "name": "Swedish_krona",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q122922",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Danish krone",
+      "description": "The Danish krone (symbol: kr; currency code: DKK) is the official currency of Denmark, Greenland, and the Faroe Islands. It is divided into 100 øre and is issued by Danmarks Nationalbank. The krone is pegged to the euro through the European Exchange Rate Mechanism II.",
+      "from": "krone",
+      "verb": "kind of",
+      "to": "Danish",
+      "refs": [
+        {
+          "name": "Danish_krone",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q25417",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Japanese yen",
+      "description": "The Japanese yen (symbol: ¥; currency code: JPY) is the official currency of Japan, issued by the Bank of Japan. It is the third most-traded currency in the world after the US dollar and the euro, and serves as a major global reserve currency.",
+      "from": "yen",
+      "verb": "kind of",
+      "to": "Japanese",
+      "refs": [
+        {
+          "name": "Japanese_yen",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q8146",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "currency pair",
+      "from": "pair",
+      "verb": "of",
+      "to": "currency",
+      "description": "A currency pair is the quotation of the relative value of a currency unit against the unit of another currency in the foreign exchange market, written as base currency / quote currency, e.g. EUR/CHF 0.93 means that one euro is exchanged for 0.93 Swiss francs.",
+      "refs": [
+        {
+          "name": "Currency_pair",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "base currency",
+      "from": "currency",
+      "verb": "can be",
+      "to": "base",
+      "description": "the first currency of a currency pair, also called the transaction currency: the currency of which one unit (or a fixed number of units) is priced in the quote currency, e.g. EUR in EUR/CHF",
+      "refs": [
+        {
+          "name": "Currency_pair",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "quote currency",
+      "from": "currency",
+      "verb": "can be",
+      "to": "quote",
+      "description": "the second currency of a currency pair, also called the counter currency: the currency in which the price of the base currency is stated, e.g. CHF in EUR/CHF",
+      "refs": [
+        {
+          "name": "Currency_pair",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "from": "currency pair",
+      "verb": "has a",
+      "to": "base currency"
+    },
+    {
+      "from": "currency pair",
+      "verb": "has a",
+      "to": "quote currency"
+    },
+    {
+      "name": "pip size",
+      "from": "size",
+      "verb": "of",
+      "to": "pip",
+      "description": "the size of one pip stated in units of the quote currency, e.g. 0.0001 CHF for EUR/CHF or 0.01 JPY for USD/JPY"
+    },
+    {
+      "name": "pip size of quote currency",
+      "from": "pip size",
+      "verb": "of",
+      "to": "quote currency",
+      "description": "the pip size that applies to every currency pair with this currency as quote currency; by convention it depends only on the quote currency: 0.01 for the Japanese yen and 0.0001 for most other currencies"
+    },
+    {
+      "name": "quotation unit",
+      "from": "unit",
+      "verb": "of",
+      "to": "quotation",
+      "description": "the number of units of the foreign currency that an exchange rate is stated for, 1 or 100, e.g. the SNB states the Swiss franc price of 100 Japanese yen so that the rate has enough significant digits; not to be confused with the pip, which is the smallest price step of the rate"
+    },
+    {
+      "name": "direct quotation",
+      "from": "quotation",
+      "verb": "kind of",
+      "to": "direct",
+      "description": "a quotation of an exchange rate as the price of one or of 100 units of a foreign currency in the home currency, e.g. CHF per 100 JPY; it can differ from the market convention of the base currency priority, which quotes CHF/JPY",
+      "refs": [
+        {
+          "name": "Exchange_rate",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "from": "SNB",
+      "verb": "uses",
+      "to": "direct quotation"
+    },
+    {
+      "from": "SNB",
+      "verb": "uses",
+      "to": "quotation unit"
+    },
+    {
+      "name": "major currency",
+      "from": "currency",
+      "verb": "kind of",
+      "to": "major",
+      "description": "one of the most traded currencies of the foreign exchange market: the US dollar, the euro, the Japanese yen, the pound sterling, the Australian dollar, the Canadian dollar and the Swiss franc",
+      "refs": [
+        {
+          "name": "Currency_pair",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "US dollar as major currency",
+      "from": "US dollar",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "Euro as major currency",
+      "from": "Euro",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "Japanese yen as major currency",
+      "from": "Japanese yen",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "Sterling as major currency",
+      "from": "Sterling",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "Australian dollar as major currency",
+      "from": "Australian dollar",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "Canadian dollar as major currency",
+      "from": "Canadian dollar",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "Swiss franc as major currency",
+      "from": "Swiss franc",
+      "verb": "is a",
+      "to": "major currency"
+    },
+    {
+      "name": "base currency priority",
+      "from": "priority",
+      "verb": "of",
+      "to": "base currency",
+      "description": "the market convention that decides which currency of a pair is the base currency: of two currencies the one with the higher priority, i.e. the lower rank number, is the base currency, e.g. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF and CHF/JPY; no standards-setting body defines the order, so it is a convention of the market"
+    },
+    {
+      "from": "base currency priority",
+      "verb": "explains",
+      "to": "base currency"
+    },
+    {
+      "from": "base currency priority",
+      "verb": "is a",
+      "to": "convention"
+    },
+    {
+      "from": "major currency",
+      "verb": "is ranked by",
+      "to": "base currency priority"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: Percentage in point",
+      "description": "Wikipedia article Percentage in point: definition of the pip and its size of 0.0001 for most pairs and 0.01 for pairs quoted in Japanese yen",
+      "url": "https://en.wikipedia.org/wiki/Percentage_in_point"
+    },
+    {
+      "name": "Wikipedia: Currency pair",
+      "description": "Wikipedia article Currency pair: base and quote currency, the list of the major currencies and the established priority ranking of the base currency",
+      "url": "https://en.wikipedia.org/wiki/Currency_pair"
+    },
+    {
+      "name": "SNB data portal: exchange rates devkum",
+      "description": "Swiss National Bank data portal, cube devkum (foreign exchange rates, monthly): the dimension list states the number of foreign currency units that each Swiss franc rate is quoted for, e.g. JPY 100, SEK 100, DKK 100, EUR 1; retrieved 2026-11-30",
+      "url": "https://data.snb.ch/api/cube/devkum/dimensions/en"
+    },
+    {
+      "name": "CMC Markets: Base currency explained",
+      "description": "CMC Markets learning page Base currency explained: common market convention of the base currency EUR, GBP, AUD, NZD, USD, then the others; a broker page, so weaker than an official source",
+      "url": "https://www.cmcmarkets.com/en-au/cfd/learn/cfds-explained/base-currency-explained"
+    },
+    {
+      "name": "OpenGamma Strata currency pair conventions 2020",
+      "description": "OpenGamma Strata, open-source market risk library, CurrencyPair.ini (last changed 11 May 2020): the currency pairs in standard market convention, for the Scandinavian currencies EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK and USD/SEK; a software library, so weaker than an official source",
+      "url": "https://github.com/OpenGamma/Strata/blob/main/modules/basics/src/main/resources/META-INF/com/opengamma/strata/config/base/CurrencyPair.ini"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "pip size of quote currency",
+        "EUR",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "GBP",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "AUD",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "NZD",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "USD",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "CAD",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "CHF",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "NOK",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "SEK",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "DKK",
+        "defined"
+      ],
+      "number": "0.0001",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "pip size of quote currency",
+        "JPY",
+        "defined"
+      ],
+      "number": "0.01",
+      "source": "Wikipedia: Percentage in point"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "EUR"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "GBP"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "DKK"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "NOK"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "CZK"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "HUF"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "PLN"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "RUB"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "SEK"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "TRY"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "USD"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "CAD"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "ARS"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "BRL"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "MXN"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "ZAR"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "JPY"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "AUD"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "CNY"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "HKD"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "KRW"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "MYR"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "NZD"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "SGD"
+      ],
+      "number": "1",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "quotation unit",
+        "SNB",
+        "THB"
+      ],
+      "number": "100",
+      "source": "SNB data portal: exchange rates devkum"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Euro"
+      ],
+      "number": "1",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Sterling"
+      ],
+      "number": "2",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Australian dollar"
+      ],
+      "number": "3",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "New Zealand dollar"
+      ],
+      "number": "4",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. CMC Markets places the New Zealand dollar after the Australian dollar and before the US dollar, e.g. NZD/USD and AUD/NZD",
+      "source": "CMC Markets: Base currency explained"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "US dollar"
+      ],
+      "number": "5",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Canadian dollar"
+      ],
+      "number": "6",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Swiss franc"
+      ],
+      "number": "7",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Norwegian krone",
+        "assumed"
+      ],
+      "number": "9",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Swedish krona",
+        "assumed"
+      ],
+      "number": "10",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Danish krone",
+        "assumed"
+      ],
+      "number": "8",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Japanese yen"
+      ],
+      "number": "11",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "source": "Wikipedia: Currency pair"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Norwegian krone",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.6",
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Swedish krona",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+    },
+    {
+      "words": [
+        "base currency priority",
+        "Danish krone",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4",
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+    }
+  ]
+}

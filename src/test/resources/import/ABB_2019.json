@@ -117,10 +117,13 @@
       "name": "net"
     },
     {
-      "name": "non-operational"
+      "name": "non"
     },
     {
-      "name": "non-order"
+      "name": "operational"
+    },
+    {
+      "name": "order"
     },
     {
       "name": "noncontrolling"
@@ -277,6 +280,12 @@
       ]
     },
     {
+      "name": "non-order",
+      "from": "order",
+      "verb": "kind of",
+      "to": "non"
+    },
+    {
       "name": "non-order related",
       "from": "related",
       "verb": "kind of",
@@ -346,6 +355,12 @@
       "from": "expense",
       "verb": "kind of",
       "to": "interest and finance"
+    },
+    {
+      "name": "non-operational",
+      "from": "operational",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-operational pension",

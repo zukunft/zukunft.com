@@ -87,6 +87,8 @@
     \-- save_calc_result - section for function save_calc_result is expected to be save in /formula/formula.php
     \-- apply_result_phrases - section for function apply_result_phrases not yet defined that it should be calc in /form
             ula/formula.php
+    \-- operand_names - section for function operand_names not yet defined that it should be calc in /formula/formula.ph
+            p
     \-- add_formula_name_phrase - section for function add_formula_name_phrase not yet defined that it should be calc in
              /formula/formula.php
     \-- calc_with - section for function calc_with not yet defined that it should be calc in /formula/formula.php
@@ -349,11 +351,27 @@
     \-- name_linked - section for function name_linked not yet defined that it should be display in /result/result.php
     \-- update_depending - section for function update_depending not yet defined that it should be display in /result/re
             sult.php
-    \-- update - section for function update not yet defined that it should be display in /result/result.php
+    \-- update - section for function update not yet defined that it should be calculate this stored result again and sa
+            ve only its own number, so that e.g. a check result of the import in /result/result.php
+    \-- differs_from_stored - section for function differs_from_stored not yet defined that it should be calculate this 
+            stored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be calculate this stor
+            ed result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- has_source_phrases - section for function has_source_phrases not yet defined that it should be calculate this st
+            ored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- calc_row - section for function calc_row not yet defined that it should be calculate this stored result again an
+            d save only its own number, so that e.g. a check result of the import in /result/result.php
     \-- save_if_updated - section for function save_if_updated is expected to be save in /result/result.php
     \-- save - section for function save is expected to be save in /result/result.php
-    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be save a copy of th
-            is result as the result without time, which is shown if the user asks e.g. for the in /result/result.php
+    \-- sql_delete_user_no_log - section for function sql_delete_user_no_log not yet defined that it should be calculate
+             this stored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
+    \-- row_in_other_table - section for function row_in_other_table not yet defined that it should be calculate this st
+            ored result again and save only its own number,
+             so that e.g. a check result of the import in /result/result.php
     \-- del - section for function del is expected to be del in /result/result.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_multi
 \-- user
@@ -1113,10 +1131,9 @@
     \-- fill_results_with_figures
         \-- formula - replicate the results and fill each with one of the multiple figures
     \-- fill_first_figure
-        \-- formula - fill the first figure into the result, splitting off a standard result if needed
+        \-- formula - fill the first figure into the result
     \-- fill_next_figure
-        \-- formula - clone the master result and fill it with a following figure,
-                 splitting off a standard result if needed
+        \-- formula - clone the master result and fill it with a following figure
     \-- switch_off_incomplete_results
         \-- formula - switch off the results where a needed value is missing
     \-- calc_results
@@ -1143,6 +1160,9 @@
         \-- formula - data save: add the result words to one result and store it
     \-- apply_result_phrases
         \-- formula - calculation (unit testable): apply the result word rules to a result and add the result phrases;
+    \-- operand_names
+        \-- formula - the phrases that the operands of this formula read in the row before or in their own row,
+                 because the source
     \-- add_formula_name_phrase
         \-- formula - data retrieval: add the formula name word (reloaded if needed) to the result phrases
     \-- calc_with
@@ -1882,6 +1902,8 @@
             roup.php
     \-- set_join - section for function set_join is expected to be set and get in /element/element_group.php
     \-- figures - section for function figures not yet defined that it should be display in /element/element_group.php
+    \-- phrase_names - section for function phrase_names not yet defined that it should be display in /element/element_g
+            roup.php
     \-- reads_prior_row - section for function reads_prior_row not yet defined that it should be display in /element/ele
             ment_group.php
     \-- ids - section for function ids not yet defined that it should be debug in /element/element_group.php
@@ -1975,6 +1997,16 @@
             a/figure_list.php
     \-- get_first_id - section for function get_first_id is expected to be set and get in /formula/figure_list.php
     \-- ids_txt - section for function ids_txt not yet defined that it should be debug in /formula/figure_list.php
+\-- formula_cache
+    \-- __construct - section for function __construct is expected to be construct and map in /formula/formula_cache.php
+    \-- formulas_using - section for function formulas_using missing in /formula/formula_cache.php
+    \-- results_of_formula - section for function results_of_formula missing in /formula/formula_cache.php
+    \-- formula - section for function formula missing in /formula/formula_cache.php
+    \-- calc_data - section for function calc_data missing in /formula/formula_cache.php
+    \-- result_phrases - section for function result_phrases missing in /formula/formula_cache.php
+    \-- operand_numbers - section for function operand_numbers missing in /formula/formula_cache.php
+    \-- set_calculated - section for function set_calculated is expected to be set and get in /formula/formula_cache.php
+    \-- is_calculated - section for function is_calculated is expected to be info in /formula/formula_cache.php
 \-- formula_link_list
     \-- load_sql - section for function load_sql is expected to be load sql in /formula/formula_link_list.php
     \-- load_sql_by_frm_id - section for function load_sql_by_frm_id is expected to be load sql in /formula/formula_link
@@ -2514,6 +2546,7 @@
             j,order of section set and get has difference at set_description should be before set_from_api
 \-- convert_csv
     \-- convert - section for function convert not yet defined that it should be convert in /import/convert_csv.php
+    \-- is_template - section for function is_template is expected to be info in /import/convert_csv.php
 \-- convert_wikipedia_table
     \-- convert - section for function convert missing in /import/convert_wikipedia_table.php
     \-- convert_wiki_json - section for function convert_wiki_json missing in /import/convert_wikipedia_table.php
@@ -2553,6 +2586,8 @@
     \-- save_per_sec - section for function save_per_sec is expected to be save in /import/import.php
     \-- end - section for function end not yet defined that it should be use to apply the time of the parent process for
              continuous timestamp reporting in /import/import.php
+    \-- value_list_entries - section for function value_list_entries not yet defined that it should be use to apply the 
+            time of the parent process for continuous timestamp reporting in /import/import.php
     \-- get_data_object_yaml - section for function get_data_object_yaml is expected to be set and get in /import/import
             .php
     \-- yaml_data_object_map_triple - section for function yaml_data_object_map_triple not yet defined that it should be
@@ -2579,6 +2614,7 @@
     \-- extract_concepts - section for function extract_concepts missing in /import/import_convert_xbrl.php
     \-- concept_tokens - section for function concept_tokens missing in /import/import_convert_xbrl.php
     \-- extract_facts - section for function extract_facts missing in /import/import_convert_xbrl.php
+    \-- extract_units - section for function extract_units missing in /import/import_convert_xbrl.php
     \-- build_data - section for function build_data missing in /import/import_convert_xbrl.php
     \-- convert - section for function convert missing in /import/import_convert_xbrl.php
     \-- convert_folder - section for function convert_folder missing in /import/import_convert_xbrl.php
@@ -2647,6 +2683,15 @@
             _wikidata_preview.php
     \-- import_of_entity - section for function import_of_entity not yet defined that it should be preview in /import/im
             port_wikidata_preview.php
+\-- known_phrases
+    \-- add_files - section for function add_files not yet defined that it should be load in /import/known_phrases.php
+    \-- add_json - section for function add_json not yet defined that it should be load in /import/known_phrases.php
+    \-- name_of - section for function name_of not yet defined that it should be get in /import/known_phrases.php
+    \-- has - section for function has not yet defined that it should be get in /import/known_phrases.php
+    \-- triple - section for function triple not yet defined that it should be get in /import/known_phrases.php
+    \-- triple_name - section for function triple_name not yet defined that it should be get in /import/known_phrases.ph
+            p
+    \-- declare - section for function declare not yet defined that it should be get in /import/known_phrases.php
 \-- update_put
     \-- api_json - section for function api_json not yet defined that it should be put in /import/update_put.php
     \-- put - section for function put not yet defined that it should be put in /import/update_put.php
@@ -2783,6 +2828,10 @@
     \-- time_stamp_lines - section for function time_stamp_lines not yet defined that it should be display in /log_text/
             text_log.php
     \-- since_last - section for function since_last not yet defined that it should be display in /log_text/text_log.php
+    \-- since_last_sec - section for function since_last_sec not yet defined that it should be display in /log_text/text
+            _log.php
+    \-- progress - section for function progress not yet defined that it should be display in /log_text/text_log.php
+    \-- time_stamp - section for function time_stamp not yet defined that it should be display in /log_text/text_log.php
 \-- phr_ids
     \-- __construct - section for function __construct is expected to be construct and map in /phrase/phr_ids.php
     \-- count - section for function count missing in /phrase/phr_ids.php
@@ -3953,6 +4002,7 @@
     \-- change_by_user - section for function change_by_user not yet defined that it should be modify in /system/job.php
     \-- apply_change - section for function apply_change not yet defined that it should be modify in /system/job.php
     \-- exe_val_upd - section for function exe_val_upd not yet defined that it should be modify in /system/job.php
+    \-- has_row_id - section for function has_row_id not yet defined that it should be modify in /system/job.php
     \-- exe - section for function exe not yet defined that it should be modify in /system/job.php
     \-- del - section for function del is expected to be del in /system/job.php
     \-- order error - order of section set and get has difference at set_type should be before type_id
@@ -4198,6 +4248,8 @@
             objects in /value/value_base.php
     \-- res_lst_depending - section for function res_lst_depending not yet defined that it should be Select functions in
              /value/value_base.php
+    \-- update_depending - section for function update_depending not yet defined that it should be Select functions in /
+            value/value_base.php
     \-- used - section for function used not yet defined that it should be @param user_message $msg to enrich with probl
             ems and suggested solutions in /value/value_base.php
     \-- not_used - section for function not_used is expected to be sandbox in /value/value_base.php
@@ -4586,6 +4638,7 @@
         \-- sql_type_list - @param array $lst with the initial sql create parameter
         \-- sql_where - 
         \-- export_type_list - @param array $lst with the initial sql create parameter
+        \-- formula_cache - @param user $usr the user of the job, for whom the formulas and the numbers are read
         \-- group_link - 
         \-- import - 
         \-- import_file - 
@@ -4621,13 +4674,33 @@
         \-- element_group - create an array for the api json message
     \-- export_by_phrase_list
         \-- xml - create a xml for export based on a given phrase list
+    \-- formulas_using
+        \-- formula_cache - @param phrase_list $phr_lst the phrases of a changed value or result (result_list::load_depe
+                nding)
+    \-- results_of_formula
+        \-- formula_cache - @param formula $frm a formula that reads a changed phrase (formulas_using)
+    \-- formula
+        \-- formula_cache - @param int $id the id of the formula of a result of the chain
+    \-- calc_data
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::calc_num)
+    \-- result_phrases
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::build_result_
+                list)
+    \-- operand_numbers
+        \-- formula_cache - the candidates of an operand without a number of the exact phrases (element_group::best_figu
+                re)
+    \-- set_calculated
+        \-- formula_cache - @param result $res a result of the chain after its calculation (value_base::update_depending
+                )
+    \-- is_calculated
+        \-- formula_cache - @param value|result $num a candidate of an operand (operand_numbers)
     \-- table_ext_list
         \-- group_id_list - list of the table extension / types where the value or result rows might be found
     \-- row_mapper
         \-- group_link - map the database fields to one db row to this phrase group triple link object
     \-- int2alpha_num
         \-- id - @param int $id a phrase id
-    \-- 14
+    \-- 15
         \-- import_convert_xbrl - build the complete zukunft.com style data array from the extracted facts.
     \-- convert
         \-- convert_wikipedia_table - convert a wikipedia table to a zukunft.com json string
@@ -4900,6 +4973,12 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- add_files
+        \-- known_phrases - add the words and triples of the json files in the folder and its sub folders,
+                 sorted by their path, so that the
+    \-- add_json
+        \-- known_phrases - add the words and triples of an import json; a triple of the same key as a word wins,
+                 because it says more
     \-- load_sql_by_user
         \-- change - create an SQL statement to retrieve a change long entry by the changing user
     \-- load_by_user_sql
@@ -5887,6 +5966,18 @@
     \-- has_row
         \-- sql_message - @return bool true if the message is linked to a valid database row of just a database row has 
                 been created
+    \-- name_of
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "africa"
+    \-- has
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "middle east"
+    \-- triple
+        \-- known_phrases - @param string $name the name of a phrase of the converted data e.g. "low voltage"
+    \-- triple_name
+        \-- known_phrases - @param string $from the name of the from phrase of a triple of the converted data e.g. "volt
+                age"
+    \-- declare
+        \-- known_phrases - add the triple of the main data and the phrases that it links to the words and triples of an
+                 import json, so that
 \-- debug
     \-- dsp_id
         \-- sql_par - combine two sql and the related parameters to one sql statement
@@ -6079,6 +6170,9 @@
     \-- figures
         \-- element_group - get a list of figures related to the formula element group and a context defined by a list o
                 f words
+    \-- phrase_names
+        \-- element_group - @return array the names of the words and triples of this operand without a formula e.g. with
+                out "prior", so
     \-- reads_prior_row
         \-- element_group - @return bool true if the group is an operand with prior next to another phrase e.g. "cumulat
                 ive deviation","prior",
@@ -6092,6 +6186,14 @@
         \-- text_log - put the runtime timestamp in front of every physical line of the given text
     \-- since_last
         \-- text_log - @return string the seconds since the last timestamped line e.g. "0.3540 sec", so that a debug
+    \-- since_last_sec
+        \-- text_log - @return float the seconds since the last timestamped line
+    \-- progress
+        \-- text_log - write a progress line if no line has been written for the given seconds,
+                 so that the log of a long step
+    \-- time_stamp
+        \-- text_log - @return string the runtime timestamp of a new line e.g. "000194.6323 ",
+                 which also marks the time of the last
 \-- filter
     \-- diff
         \-- element_list - get all objects that are not in the given list
@@ -6390,6 +6492,9 @@
         \-- type_list - @param array $code_id_list with the code ids that should be converted
     \-- component_id_list
         \-- type_list - @param array $code_id_list with the code ids that should be converted
+\-- the definition
+    \-- is_template
+        \-- convert_csv - @param array $val a value of the definition
 \-- use to apply the time of the parent process for continuous timestamp reporting
     \-- set_start_time
         \-- import - stop the note timer, so that a finished import never shows its skipped step note
@@ -6428,6 +6533,8 @@
         \-- import - @param string $key the json name of the section e.g. "views"
     \-- end
         \-- import - calc the import times and show the result to the user
+    \-- value_list_entries
+        \-- import - get the entity and the number of every entry of the "values" of one compact value-list,
     \-- get_data_object_yaml
         \-- import - create a data object based on a yaml zukunft.com import array
     \-- yaml_data_object_map_triple
@@ -6752,7 +6859,11 @@
             tor.php
     \-- cell_phrase - section for function cell_phrase not yet defined that it should be lists in /component/execute/cal
             culator.php
+    \-- cell_item - section for function cell_item not yet defined that it should be lists in /component/execute/calcula
+            tor.php
     \-- is_difference - section for function is_difference is expected to be info in /component/execute/calculator.php
+    \-- source_order - section for function source_order not yet defined that it should be lists in /component/execute/c
+            alculator.php
     \-- text_sources - section for function text_sources not yet defined that it should be lists in /component/execute/c
             alculator.php
     \-- table_columns - section for function table_columns not yet defined that it should be lists in /component/execute
@@ -6795,6 +6906,12 @@
             /execute/calculator.php
     \-- has_flag - section for function has_flag not yet defined that it should be texts and flags in /component/execute
             /calculator.php
+    \-- unit_place - section for function unit_place not yet defined that it should be texts and flags in /component/exe
+            cute/calculator.php
+    \-- unit_form - section for function unit_form not yet defined that it should be texts and flags in /component/execu
+            te/calculator.php
+    \-- has_unit_link - section for function has_unit_link not yet defined that it should be texts and flags in /compone
+            nt/execute/calculator.php
     \-- side_results - section for function side_results not yet defined that it should be texts and flags in /component
             /execute/calculator.php
     \-- item_phrase - section for function item_phrase not yet defined that it should be texts and flags in /component/e
@@ -6807,6 +6924,8 @@
             /execute/calculator.php
     \-- options - section for function options not yet defined that it should be texts and flags in /component/execute/c
             alculator.php
+    \-- options_are_kinds - section for function options_are_kinds not yet defined that it should be texts and flags in 
+            /component/execute/calculator.php
     \-- warnings - section for function warnings not yet defined that it should be texts and flags in /component/execute
             /calculator.php
     \-- columns - section for function columns not yet defined that it should be texts and flags in /component/execute/c
@@ -6829,8 +6948,10 @@
             ator.php
 \-- calculator_definition_report
     \-- pdf - section for function pdf missing in /component/execute/calculator_definition_report.php
+    \-- writer - section for function writer missing in /component/execute/calculator_definition_report.php
     \-- page_name - section for function page_name missing in /component/execute/calculator_definition_report.php
     \-- page_cache - section for function page_cache missing in /component/execute/calculator_definition_report.php
+    \-- with_ids - section for function with_ids missing in /component/execute/calculator_definition_report.php
 \-- calculator_report
     \-- pdf - section for function pdf missing in /component/execute/calculator_report.php
     \-- add_footer - section for function add_footer missing in /component/execute/calculator_report.php
@@ -7179,6 +7300,8 @@
             d be process catch in /component/execute/system_page.php
     \-- calculator_json - section for function calculator_json not yet defined that it should be process catch in /compo
             nent/execute/system_page.php
+    \-- api_status_script - section for function api_status_script not yet defined that it should be process catch in /c
+            omponent/execute/system_page.php
     \-- process_catch_fields - section for function process_catch_fields not yet defined that it should be process catch
              in /component/execute/system_page.php
     \-- process_catch_tab - section for function process_catch_tab not yet defined that it should be process catch in /c
@@ -7249,6 +7372,7 @@
     \-- values_by_word - section for function values_by_word missing in /component/execute/ui_list.php
     \-- values_most_relevant - section for function values_most_relevant missing in /component/execute/ui_list.php
     \-- values_in_columns - section for function values_in_columns missing in /component/execute/ui_list.php
+    \-- html_step - section for function html_step missing in /component/execute/ui_list.php
     \-- table_with_related_columns - section for function table_with_related_columns missing in /component/execute/ui_li
             st.php
     \-- prior_names - section for function prior_names missing in /component/execute/ui_list.php
@@ -7258,8 +7382,10 @@
     \-- unit_name - section for function unit_name missing in /component/execute/ui_list.php
     \-- formula_notes - section for function formula_notes missing in /component/execute/ui_list.php
     \-- assumption_fields - section for function assumption_fields missing in /component/execute/ui_list.php
+    \-- calculator_number_names - section for function calculator_number_names missing in /component/execute/ui_list.php
     \-- assumption_tag - section for function assumption_tag missing in /component/execute/ui_list.php
     \-- calculator_fields - section for function calculator_fields missing in /component/execute/ui_list.php
+    \-- calculator_field_hint - section for function calculator_field_hint missing in /component/execute/ui_list.php
     \-- calculator_text - section for function calculator_text missing in /component/execute/ui_list.php
     \-- calculator_arguments - section for function calculator_arguments missing in /component/execute/ui_list.php
     \-- calculator_more - section for function calculator_more missing in /component/execute/ui_list.php
@@ -7267,19 +7393,28 @@
     \-- calculator_sensitivity - section for function calculator_sensitivity missing in /component/execute/ui_list.php
     \-- calculator_sensitivity_filled - section for function calculator_sensitivity_filled missing in /component/execute
             /ui_list.php
+    \-- sensitivity_change - section for function sensitivity_change missing in /component/execute/ui_list.php
     \-- calculator_remove_button - section for function calculator_remove_button missing in /component/execute/ui_list.p
             hp
     \-- calculator_imports - section for function calculator_imports missing in /component/execute/ui_list.php
     \-- calculator_warnings - section for function calculator_warnings missing in /component/execute/ui_list.php
+    \-- read_only_tag_style - section for function read_only_tag_style missing in /component/execute/ui_list.php
     \-- field_decimals - section for function field_decimals missing in /component/execute/ui_list.php
     \-- field_shown - section for function field_shown missing in /component/execute/ui_list.php
     \-- field_unit - section for function field_unit missing in /component/execute/ui_list.php
+    \-- field_unit_text - section for function field_unit_text missing in /component/execute/ui_list.php
     \-- calculator_option_text - section for function calculator_option_text missing in /component/execute/ui_list.php
     \-- calculator_source_ids - section for function calculator_source_ids missing in /component/execute/ui_list.php
     \-- calculator_hint - section for function calculator_hint missing in /component/execute/ui_list.php
     \-- calculator_hint_numbers - section for function calculator_hint_numbers missing in /component/execute/ui_list.php
     \-- calculation_table - section for function calculation_table missing in /component/execute/ui_list.php
+    \-- hint_names_units - section for function hint_names_units missing in /component/execute/ui_list.php
+    \-- row_unit_places - section for function row_unit_places missing in /component/execute/ui_list.php
+    \-- row_units_html - section for function row_units_html missing in /component/execute/ui_list.php
     \-- calculation_table_unit - section for function calculation_table_unit missing in /component/execute/ui_list.php
+    \-- calculator_cell_decimals - section for function calculator_cell_decimals missing in /component/execute/ui_list.p
+            hp
+    \-- calculator_cell_plus - section for function calculator_cell_plus missing in /component/execute/ui_list.php
     \-- result_width - section for function result_width missing in /component/execute/ui_list.php
     \-- calculator_difference - section for function calculator_difference missing in /component/execute/ui_list.php
     \-- calculation_row_context - section for function calculation_row_context missing in /component/execute/ui_list.php
@@ -7287,8 +7422,12 @@
             hp
     \-- calculation_detail_tables - section for function calculation_detail_tables missing in /component/execute/ui_list
             .php
+    \-- calculation_detail_json - section for function calculation_detail_json missing in /component/execute/ui_list.php
+    \-- calculator_csv_line - section for function calculator_csv_line missing in /component/execute/ui_list.php
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
+    \-- calculator_presets - section for function calculator_presets missing in /component/execute/ui_list.php
+    \-- calculator_scenario - section for function calculator_scenario missing in /component/execute/ui_list.php
     \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
     \-- calculator_check - section for function calculator_check missing in /component/execute/ui_list.php
     \-- calculator_check_same - section for function calculator_check_same missing in /component/execute/ui_list.php
@@ -7302,11 +7441,13 @@
     \-- calculator_result - section for function calculator_result missing in /component/execute/ui_list.php
     \-- calculator_cell_text - section for function calculator_cell_text missing in /component/execute/ui_list.php
     \-- calculator_cell_shown - section for function calculator_cell_shown missing in /component/execute/ui_list.php
+    \-- formed_unit - section for function formed_unit missing in /component/execute/ui_list.php
     \-- calculator_script - section for function calculator_script missing in /component/execute/ui_list.php
     \-- calculator_number_format - section for function calculator_number_format missing in /component/execute/ui_list.p
             hp
     \-- calculator_needed_results - section for function calculator_needed_results missing in /component/execute/ui_list
             .php
+    \-- shown_decimals - section for function shown_decimals missing in /component/execute/ui_list.php
     \-- calculator_general_value - section for function calculator_general_value missing in /component/execute/ui_list.p
             hp
     \-- sources_used - section for function sources_used missing in /component/execute/ui_list.php
@@ -7325,6 +7466,7 @@
     \-- phrases_related - section for function phrases_related missing in /component/execute/ui_list.php
     \-- list_sort - section for function list_sort missing in /component/execute/ui_list.php
     \-- start_list - section for function start_list missing in /component/execute/ui_list.php
+    \-- start_intro - section for function start_intro missing in /component/execute/ui_list.php
     \-- add_start_page_data - section for function add_start_page_data missing in /component/execute/ui_list.php
     \-- result_changes - section for function result_changes missing in /component/execute/ui_list.php
 \-- ui_log
@@ -7536,14 +7678,14 @@
             /frontend.php
     \-- calculator_new_links - section for function calculator_new_links not yet defined that it should be execute in /f
             rontend.php
-    \-- calculator_removed_links - section for function calculator_removed_links not yet defined that it should be execu
-            te in /frontend.php
     \-- calculator_saved_new_text - section for function calculator_saved_new_text not yet defined that it should be exe
             cute in /frontend.php
     \-- calculator_added_text - section for function calculator_added_text not yet defined that it should be execute in 
             /frontend.php
     \-- calculator_removed_text - section for function calculator_removed_text not yet defined that it should be execute
              in /frontend.php
+    \-- calculator_excluded_values - section for function calculator_excluded_values not yet defined that it should be e
+            xecute in /frontend.php
     \-- url_to_back_url - section for function url_to_back_url not yet defined that it should be execute in /frontend.ph
             p
     \-- url_with_selected_phrase - section for function url_with_selected_phrase not yet defined that it should be execu
@@ -7587,6 +7729,7 @@
     \-- percent_decimals - section for function percent_decimals not yet defined that it should be interface in /helper/
             config.php
     \-- digits - section for function digits not yet defined that it should be interface in /helper/config.php
+    \-- high_round - section for function high_round not yet defined that it should be interface in /helper/config.php
     \-- dec_point - section for function dec_point not yet defined that it should be interface in /helper/config.php
     \-- thousand_sep - section for function thousand_sep not yet defined that it should be interface in /helper/config.p
             hp
@@ -7823,6 +7966,8 @@
             ml/html_base.php
     \-- sub - section for function sub not yet defined that it should be wrapper for the basic html elements used in /ht
             ml/html_base.php
+    \-- chemical_formula_subscript - section for function chemical_formula_subscript not yet defined that it should be w
+            rapper for the basic html elements used in /html/html_base.php
     \-- url_back - section for function url_back not yet defined that it should be wrapper for internal references used 
             in the html code in /html/html_base.php
     \-- pre_url_part - section for function pre_url_part not yet defined that it should be wrapper for internal referenc
@@ -7983,6 +8128,8 @@
             ents used in zukunft.com in /html/html_base.php
     \-- input_number - section for function input_number not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
+    \-- input_number_cell - section for function input_number_cell not yet defined that it should be base elements - fun
+            ctions for all html elements used in zukunft.com in /html/html_base.php
     \-- number_value - section for function number_value not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
     \-- div_form - section for function div_form not yet defined that it should be base elements - functions for all htm
@@ -8047,6 +8194,8 @@
     \-- button_bs - section for function button_bs not yet defined that it should be internal in /html/html_base.php
     \-- list_item - section for function list_item not yet defined that it should be internal in /html/html_base.php
     \-- details - section for function details not yet defined that it should be internal in /html/html_base.php
+    \-- text_area_read_only - section for function text_area_read_only not yet defined that it should be internal in /ht
+            ml/html_base.php
     \-- definition - section for function definition not yet defined that it should be internal in /html/html_base.php
     \-- mark - section for function mark not yet defined that it should be internal in /html/html_base.php
     \-- search_input - section for function search_input not yet defined that it should be internal in /html/html_base.p
@@ -8086,6 +8235,7 @@
     \-- space - section for function space not yet defined that it should be add in /html/pdf_writer.php
     \-- table - section for function table not yet defined that it should be add in /html/pdf_writer.php
     \-- output - section for function output not yet defined that it should be output in /html/pdf_writer.php
+    \-- plain_text - section for function plain_text not yet defined that it should be output in /html/pdf_writer.php
     \-- text_width - section for function text_width not yet defined that it should be internal in /html/pdf_writer.php
     \-- text_code - section for function text_code not yet defined that it should be internal in /html/pdf_writer.php
 \-- rest_call
@@ -8178,11 +8328,14 @@
     \-- similar - section for function similar not yet defined that it should be related in /phrase/phrase.php
     \-- name_tip - section for function name_tip not yet defined that it should be base in /phrase/phrase.php
     \-- name_link - section for function name_link not yet defined that it should be base in /phrase/phrase.php
+    \-- name_link_to - section for function name_link_to not yet defined that it should be base in /phrase/phrase.php
     \-- name_link_plural - section for function name_link_plural not yet defined that it should be base in /phrase/phras
             e.php
     \-- name_link_with_tip - section for function name_link_with_tip not yet defined that it should be base in /phrase/p
             hrase.php
     \-- own_view_id - section for function own_view_id not yet defined that it should be base in /phrase/phrase.php
+    \-- is_calculator_refinement - section for function is_calculator_refinement is expected to be info in /phrase/phras
+            e.php
     \-- view_id - section for function view_id not yet defined that it should be base in /phrase/phrase.php
     \-- edit_view_id - section for function edit_view_id not yet defined that it should be base in /phrase/phrase.php
     \-- dsp_tbl_cell - section for function dsp_tbl_cell not yet defined that it should be base in /phrase/phrase.php
@@ -8232,9 +8385,17 @@
             se_list.php
     \-- child_phrases - section for function child_phrases not yet defined that it should be related in /phrase/phrase_l
             ist.php
+    \-- calculators - section for function calculators not yet defined that it should be related in /phrase/phrase_list.
+            php
+    \-- calculator_refines - section for function calculator_refines not yet defined that it should be related in /phras
+            e/phrase_list.php
+    \-- calculator_url - section for function calculator_url not yet defined that it should be related in /phrase/phrase
+            _list.php
     \-- child_links - section for function child_links not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- row_names - section for function row_names not yet defined that it should be related in /phrase/phrase_list.php
+    \-- add_view_phrases - section for function add_view_phrases not yet defined that it should be related in /phrase/ph
+            rase_list.php
     \-- parents_all - section for function parents_all not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- sub_types - section for function sub_types not yet defined that it should be related in /phrase/phrase_list.php
@@ -8299,6 +8460,8 @@
             .php
     \-- ex_scaling_list - section for function ex_scaling_list not yet defined that it should be filter in /phrase/phras
             e_list.php
+    \-- chemical_formula_names - section for function chemical_formula_names not yet defined that it should be filter in
+             /phrase/phrase_list.php
     \-- ex_time - section for function ex_time not yet defined that it should be filter in /phrase/phrase_list.php
     \-- info_list - section for function info_list not yet defined that it should be filter in /phrase/phrase_list.php
     \-- ex_info_list - section for function ex_info_list not yet defined that it should be filter in /phrase/phrase_list
@@ -8448,7 +8611,6 @@
     \-- figure - section for function figure not yet defined that it should be cast in /result/result.php
     \-- api_array - section for function api_array not yet defined that it should be interface in /result/result.php
     \-- btn_add - section for function btn_add not yet defined that it should be buttons in /result/result.php
-    \-- explain - section for function explain not yet defined that it should be review in /result/result.php
     \-- order error - order of section display has difference at name should be before display
 \-- result_list
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /result/result_list.php
@@ -9041,7 +9203,6 @@
     \-- phrase_groups - section for function phrase_groups not yet defined that it should be info in /value/value_list.p
             hp
     \-- dsp_table - section for function dsp_table not yet defined that it should be to review in /value/value_list.php
-    \-- html - section for function html not yet defined that it should be to review in /value/value_list.php
     \-- order error - order of section modify has difference at filter should be before add_results,
             order of section display has difference at table should be before list_most_relevant
 \-- verb
@@ -9201,7 +9362,6 @@
     \-- names_linked - section for function names_linked not yet defined that it should be display in /word/triple_list.
             php
     \-- tbl - section for function tbl not yet defined that it should be display in /word/triple_list.php
-    \-- graph - section for function graph not yet defined that it should be display in /word/triple_list.php
     \-- time_lst - section for function time_lst not yet defined that it should be select in /word/triple_list.php
     \-- measure_lst - section for function measure_lst not yet defined that it should be select in /word/triple_list.php
     \-- scaling_lst - section for function scaling_lst not yet defined that it should be select in /word/triple_list.php
@@ -9687,7 +9847,8 @@
     \-- name_link_grouped_by_verb
         \-- phrase_list - html for the parent triples pointing to $phr (excluding the given verbs) grouped by verb:
     \-- name_link_list
-        \-- phrase_list - html for the parent triples pointing to $phr (excluding the given verbs) grouped by verb:
+        \-- phrase_list - @param phrase_list|null $phr_lst_header the phrases already shown e.g. in the table header,
+                 which are left out
     \-- plural
         \-- phrase_list - the plural of each phrase is its own user data, so the list asks every phrase instead of
     \-- headline
@@ -9740,8 +9901,6 @@
         \-- triple_list - @param array $url_arr the url vars of the calling page for the back link
     \-- tbl
         \-- triple_list - show all triples of the list as table row (ex display)
-    \-- graph
-        \-- triple_list - TODO Prio 2 move the relevant parts to other functions
 \-- set and get
     \-- 1
         \-- phrase_list - set the vars of this phrase list frontend object based on the url array
@@ -9990,9 +10149,14 @@
         \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
                 he format of the phraseData api)
         \-- calculator_report - @param word|triple|null $dbo the phrase of the page
+    \-- writer
+        \-- calculator_definition_report - @param array $doc the data of the page as the calculator editor exports it (t
+                he format of the phraseData api)
     \-- page_name
         \-- calculator_definition_report - @param array $doc the data of the page
     \-- page_cache
+        \-- calculator_definition_report - @param array $doc the data of the page as the editor exports it
+    \-- with_ids
         \-- calculator_definition_report - @param array $doc the data of the page as the editor exports it
     \-- add_footer
         \-- calculator_report - add the footer to each page: the pod that creates the pdf on the left,
@@ -10214,6 +10378,9 @@
         \-- ui_list - show the values related to the given object grouped for a quick overview: the newest time period
     \-- values_in_columns
         \-- ui_list - show the values related to the given phrase in up to four columns that are shown side by side
+    \-- html_step
+        \-- ui_list - time one step of the creation of a table under its own name in the url to html time of the time re
+                port
     \-- table_with_related_columns
         \-- ui_list - show the values related to the given phrase as a table with one column per phrase used most
     \-- prior_names
@@ -10230,10 +10397,16 @@
         \-- ui_list - the notes of a page: the descriptions of the formulas that calculate the results of the
     \-- assumption_fields
         \-- ui_list - the assumptions of a page: the values that the calculation of the results of the page uses
+    \-- calculator_number_names
+        \-- ui_list - the phrases of the items whose number a field shows,
+                 so that no assumption field repeats it e.g. the share
     \-- assumption_tag
         \-- ui_list - @param value $val the value used by a result of the page
     \-- calculator_fields
         \-- ui_list - the fields of a calculator list (docs/llm/new_view_sample_pv_balance.md section 3.2): one
+    \-- calculator_field_hint
+        \-- ui_list - @param string $hint the hint of the item e.g. "per unit of currency,
+                 bank report {source:bank report}"
     \-- calculator_text
         \-- ui_list - a text with its placeholders: {num:text} in the style of a number, {source:name} as the number
     \-- calculator_arguments
@@ -10246,7 +10419,10 @@
         \-- ui_list - the sensitivity table with its rows and columns; the numbers need a calculation of the page per ce
                 ll,
     \-- calculator_sensitivity_filled
-        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for a pdf, which has no script:
+        \-- ui_list - the sensitivity table with the numbers of each cell, e.g. for the server page and a pdf,
+                 which have no script
+    \-- sensitivity_change
+        \-- ui_list - @param sandbox_value|null $res the result of the change, null if the page has none
     \-- calculator_remove_button
         \-- ui_list - the button to remove an instance of a repeated field at its place,
                  without a function so far (docs/llm/pending.md)
@@ -10256,12 +10432,17 @@
     \-- calculator_warnings
         \-- ui_list - the warnings of a calculator whose result of the page phrase is above zero e.g. the excess of the 
                 target shares
+    \-- read_only_tag_style
+        \-- ui_list - @param value|result $val the number of the read only field
     \-- field_decimals
         \-- ui_list - @param sandbox_value $val the value that a field shows
     \-- field_shown
         \-- ui_list - @param float|null $num a number of the field e.g. its value or a limit
     \-- field_unit
         \-- ui_list - @param sandbox_value $val the value that a number field shows
+    \-- field_unit_text
+        \-- ui_list - the unit that a number field shows, which can differ from the unit that it saves (field_unit),
+                 because the save
     \-- calculator_option_text
         \-- ui_list - @param string $label the label of the option
     \-- calculator_source_ids
@@ -10273,9 +10454,23 @@
                  which may name phrases e.g. "{PV capacity} × factor {yield factor|number}"
     \-- calculation_table
         \-- ui_list - the main table of a calculation result (docs/llm/new_view_sample_pv_balance.md section
+    \-- hint_names_units
+        \-- ui_list - @param string $hint the hint below the label of a row of the result table e.g. "trillion USD per y
+                ear; ..."
+    \-- row_unit_places
+        \-- ui_list - which cells of a row of the result table show the unit of their number,
+                 by the place that the row sets
+    \-- row_units_html
+        \-- ui_list - @param array $row_units per unit that the row shows below its label the url of the page of its uni
+                t phrase
     \-- calculation_table_unit
         \-- ui_list - @param array $vals per row group,
                  row and column the number of the cell or null (calculation_table_values)
+    \-- calculator_cell_decimals
+        \-- ui_list - the decimals of a cell of the result table: of its row e.g. the P/E of the ABB share decision with
+                 one decimal,
+    \-- calculator_cell_plus
+        \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- result_width
         \-- ui_list - @param phrase $phr the phrase of the calculator page
     \-- calculator_difference
@@ -10286,11 +10481,22 @@
         \-- ui_list - @param calculator $calc the calculator reader of the page
     \-- calculation_detail_tables
         \-- ui_list - the detail tables of a calculation result: per table its label as the heading, the table
+    \-- calculation_detail_json
+        \-- ui_list - the results of a detail table as zukunft.com import json (calculator_json.js detailJson): one valu
+                e per result
+    \-- calculator_csv_line
+        \-- ui_list - @param array $cells the texts of the cells of a csv line
     \-- calculator_buttons
-        \-- ui_list - the buttons of a list or a detail table at their place: the report is a link to the pdf,
-                 which also
+        \-- ui_list - the buttons of a list or a detail table at their place: the report is a link to the pdf and the co
+                py as json and
     \-- calculator_case_field
         \-- ui_list - the field of the name of a case of the page of the server, which only shows the name, because
+    \-- calculator_presets
+        \-- ui_list - the presets of the page of the server as links like buttons: the server page has no script,
+                 so a preset sends
+    \-- calculator_scenario
+        \-- ui_list - a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of 
+                its fields,
     \-- calculator_report_url
         \-- ui_list - @param int $phr_id the phrase id of the page, which is negative for a triple
     \-- calculator_check
@@ -10320,12 +10526,16 @@
         \-- ui_list - @param sandbox_value $val the number of the cell
     \-- calculator_cell_shown
         \-- ui_list - the number rounded like calculator_cell_text, so that the sign of a cell is the sign of its text
+    \-- formed_unit
+        \-- ui_list - @param sandbox_value $val a value or result of the page
     \-- calculator_script
         \-- ui_list - the calculation of a calculator page as data and the script that repeats it in the browser
     \-- calculator_number_format
         \-- ui_list - @return array the number format of the user for the calculator scripts: the decimal point,
     \-- calculator_needed_results
         \-- ui_list - the results that the calculator script calculates: the result of each cell and the results
+    \-- shown_decimals
+        \-- ui_list - @param float $num the number as it is shown e.g. 8.3 in g/kWh
     \-- calculator_general_value
         \-- ui_list - a fact that does not name the page e.g. the Swiss consumption mix of a month in the table of one P
                 V installation;
@@ -10362,6 +10572,9 @@
         \-- list_sort - @param phrase $phr the start phrase to select the rows
     \-- start_list
         \-- ui_list - the table of the start view: the values of the "global problem" phrase with one column per
+    \-- start_intro
+        \-- ui_list - the explanation of the start view below the title of its table e.g. how to adjust the assumptions 
+                of the global
     \-- add_start_page_data
         \-- ui_list - load all data of the start view table into the request cache, so that the creation of the
     \-- result_changes
@@ -10574,7 +10787,8 @@
     \-- forward_url_page
         \-- html_base - @param string $url the complete url that the forward page opens e.g. the url of a pinned view
     \-- start_page
-        \-- html_base - write the font and the colours and the links to the pinned views between the markers of the
+        \-- html_base - write the font and the colours,
+                 the texts of the start page and the links to the pinned views between
     \-- static_page
         \-- html_base - write the font and the colours of config.yaml between the markers in the head of a static
 \-- lists
@@ -10588,11 +10802,16 @@
                  false for those that limit it
     \-- cell_phrase
         \-- calculator - @param phrase $row a row of the result table
+    \-- cell_item
+        \-- calculator - @param phrase $row a row of the result table
     \-- is_difference
         \-- calculator - @param phrase|null $col_phr the phrase of a result column
+    \-- source_order
+        \-- calculator - @return string the text that names the sources of the page by {source:name} in the order of the
+                ir numbers
     \-- text_sources
-        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder in the 
-                order of the page
+        \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder: first 
+                in the order of
     \-- table_columns
         \-- calculator - @return array the names of the own columns of the table of the page phrase in their order,
                  empty if the table uses the columns of all tables
@@ -10641,6 +10860,12 @@
         \-- calculator - @param phrase $item a repeated input item e.g. portfolio split input child portfolio
     \-- has_flag
         \-- calculator - @param phrase $item the item e.g. a row or a row group
+    \-- unit_place
+        \-- calculator - @param phrase $row a row of the result table
+    \-- unit_form
+        \-- calculator - @param phrase $row a row of the result table
+    \-- has_unit_link
+        \-- calculator - @param phrase $row a row of the result table
     \-- side_results
         \-- calculator - the candidates of the side results of a row: the phrases that the phrase or the filter
     \-- item_phrase
@@ -10654,6 +10879,8 @@
                 able
     \-- options
         \-- calculator - the options of a phrase selector (rule 6): the "has a" triples of the field phrase in their
+    \-- options_are_kinds
+        \-- calculator - @param phrase $phr the field phrase of a selector e.g. replacement mix
     \-- warnings
         \-- calculator - @return array per warning of the page its phrase e.g. target share excess and its text,
                  sorted by the text
@@ -10710,6 +10937,8 @@
         \-- html_base - html list item entry
     \-- details
         \-- html_base - a part that the user can open and close without javascript, e.g. a node of a tree
+    \-- text_area_read_only
+        \-- html_base - a text that the user can select and copy but not change, e.g. a table as csv
     \-- definition
         \-- html_base - one row of a description list, e.g. a setting and its value
     \-- mark
@@ -11043,6 +11272,9 @@
         \-- system_page - @param db_object|type_object|combine_named|sandbox_list|null $dbo the object of the page
     \-- calculator_json
         \-- system_page - the calculator page that the browser builds from the phraseData answer of the page
+    \-- api_status_script
+        \-- system_page - @return string the html code that loads the script of the status lines of a slow api call with
+                 its texts,
     \-- process_catch_fields
         \-- system_page - the input fields of a process catch page or of one of its tabs; a placeholder with the name of
     \-- process_catch_tab
@@ -11101,10 +11333,15 @@
                  the
     \-- digits
         \-- config - the full precision tier has no number of digits, because it shows all decimals
+    \-- high_round
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- dec_point
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- thousand_sep
-        \-- config - the full precision tier has no number of digits, because it shows all decimals
+        \-- config - @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % pe
+                r child of
     \-- date_time_format
         \-- config - @return string with the date format as requested by the user
 \-- classifications
@@ -11184,10 +11421,18 @@
         \-- phrase_list - a copy of this list that answers child_names and parent_names from an index of the
     \-- child_phrases
         \-- phrase_list - the phrases that this list links to the given phrase by a triple
+    \-- calculators
+        \-- phrase_list - the phrases with the calculator view that refine a phrase by a triple of this list, e.g.
+    \-- calculator_refines
+        \-- phrase_list - the phrases that each calculator of this list refines, e.g. "global climate change cost 2026"
+    \-- calculator_url
+        \-- phrase_list - the calculator that explains a number with the phrases of this list best: of the calculators
     \-- child_links
         \-- phrase_list - the triples of this list that link a phrase to the given phrase, because a number of a row
     \-- row_names
         \-- phrase_list - @param phrase $phr the phrase of a table e.g. "populism solution"
+    \-- add_view_phrases
+        \-- phrase_list - the phrases that the add view asks for or offers for a new child of the given phrase, set by
     \-- parents_all
         \-- phrase_list - the given phrase and every phrase above it in this list: the sides that a triple is built
     \-- sub_types
@@ -11250,9 +11495,6 @@
     \-- calculator_new_links
         \-- frontend - the is a triples of the instances that the add button of a repeated input has added: each added i
                 nstance sends
-    \-- calculator_removed_links
-        \-- frontend - the is a triples of the instances of the database that the remove button has taken from the page:
-                 each sends the
     \-- calculator_saved_new_text
         \-- frontend - the confirmation of one added number as html,
                  because the number links to the default view of the new value
@@ -11260,7 +11502,10 @@
         \-- frontend - the confirmation of an instance that the add button has added and whose number the save has not a
                 dded, e.g.
     \-- calculator_removed_text
-        \-- frontend - the confirmation of an instance of the database whose is a triple the save has deleted
+        \-- frontend - the confirmation of an instance of the database whose numbers of the page the save has excluded
+    \-- calculator_excluded_values
+        \-- frontend - the numbers of the page of the instances of the database that the remove button has taken from th
+                e page, which
     \-- url_to_back_url
         \-- frontend - the previous page of a url built from its '9'-prefixed back targets, ready to be used directly as
     \-- url_with_selected_phrase
@@ -11456,6 +11701,9 @@
         \-- html_base - @param string $text the superscript text e.g. the exponent "2"
     \-- sub
         \-- html_base - @param string $text the subscript text e.g. the index "i"
+    \-- chemical_formula_subscript
+        \-- html_base - lower the digits of each chemical formula in the texts of a page e.g. CO2-eq to CO<sub>2</sub>-e
+                q, because a
 \-- wrapper for internal references used in the html code
     \-- url_back
         \-- html_base - the url of a view for an object with the calling page as the back part
@@ -11639,6 +11887,8 @@
         \-- html_base - create the HTML code for an input field
     \-- input_number
         \-- html_base - a number input with the limits and the step that the browser enforces, e.g. an input field
+    \-- input_number_cell
+        \-- html_base - a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
     \-- number_value
         \-- html_base - the number as an html attribute needs it; the decimals are a minimum, so that a field or an
     \-- div_form
@@ -11700,6 +11950,9 @@
                  which is the font that a page uses
     \-- output
         \-- pdf_writer - @return string the complete pdf file with at least one page
+    \-- plain_text
+        \-- pdf_writer - the text of the pdf without its layout e.g. for a test resource of which git shows each changed
+                 line;
 \-- add
     \-- image
         \-- pdf_writer - add a jpeg image at the current position, of which a pdf can use the data as it is
@@ -11765,6 +12018,9 @@
         \-- phrase_list - @return phrase_list list of the scaling phrases e.g. billion
     \-- ex_scaling_list
         \-- phrase_list - @return phrase_list list without the scaling phrases e.g. without billion
+    \-- chemical_formula_names
+        \-- phrase_list - @return array the names of the chemical formulas of this list e.g. "CO2",
+                 whose digits every page lowers
     \-- ex_time
         \-- phrase_list - @return phrase_list list without the time phrases e.g. second
     \-- info_list

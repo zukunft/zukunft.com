@@ -34,6 +34,7 @@ the object structure is:
 ├── phrase_data - $phd - all data of one phrase in the import format with the database ids
 ├── xml_serializer - turning an array or object into XML using PHP
 ├── fig_ids - helper class for figure id lists
+├── formula_cache - $frm_cac - what a value update job reads of the formulas once for all results of its chain
 ├── formula_db - the database const for formula tables
 ├── group_db - the database const for group tables
 ├── group_id_list - functions for a list of group ids
@@ -57,6 +58,7 @@ the object structure is:
 ├── import_file - IMPORT a json in the zukunft.com exchange format
 ├── import_wikidata - retrieve and capture wikidata entity data
 ├── import_wikidata_preview - what the wikidata import of a phrase would add to this pod
+├── known_phrases - $knw - the words and triples of the main data that a converter uses as they are
 ├── update_put - $upd - save the changes of an update put message with the database ids
 ├── change_table_field - helper class to create the database view with the log table and field name
 ├── text_log - object to handle standard io logging
@@ -388,6 +390,7 @@ the object structure is:
 │       └── userUi - $usr - functions to create the HTML code to display the user setup and log information
 ├── TranslatorShared - $mtr - translates a message for the user into the user language
 ├── WorkflowShared - $wrk - defines which view to show next
+├── api_statusShared - $sts - the status lines of a slow api call or pdf before its answer
 ├── json_fieldsShared - list of json field names used for the api and im- and export
 ├── libraryShared - $lib - some useful function e.g. for string handling
 ├── api_type_listShared - a list of parameters to configure the api message

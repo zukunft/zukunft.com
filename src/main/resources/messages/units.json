@@ -268,11 +268,11 @@
       "protection": "admin_protection",
       "refs": [
         {
-          "name": "Identity_element",
+          "name": "Unit_of_measurement",
           "type": "wikipedia"
         },
         {
-          "name": "Q185813",
+          "name": "Q47574",
           "type": "wikidata"
         }
       ]
@@ -1147,6 +1147,11 @@
       ]
     },
     {
+      "name": "angular",
+      "description": "relating to a rotation or measured by an angle, e.g. the angular velocity of a rotating body",
+      "protection": "admin_protection"
+    },
+    {
       "name": "velocity",
       "description": "Velocity is the speed in combination with the direction of motion of an object. It is a fundamental concept in kinematics, the branch of classical mechanics that describes the motion of bodies. ",
       "protection": "admin_protection",
@@ -1456,11 +1461,11 @@
       "protection": "admin_protection",
       "refs": [
         {
-          "name": "Hectare#Are",
+          "name": "Are_(unit)",
           "type": "wikipedia"
         },
         {
-          "name": "Q35852",
+          "name": "Q185078",
           "type": "wikidata"
         }
       ]
@@ -1725,7 +1730,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q7197",
+          "name": "Q7604",
           "type": "wikidata"
         }
       ]
@@ -1740,26 +1745,8 @@
       "name": "133"
     },
     {
-      "name": "watt hour",
-      "description": "A watt hour is a unit of energy equal to the energy of one watt of power for one hour, which is 3600 joules.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
       "name": "Wh",
       "description": "Is a symbol for watt hour",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "kilowatt hour",
-      "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "megawatt hour",
-      "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
@@ -1770,32 +1757,14 @@
       "protection": "admin_protection"
     },
     {
-      "name": "gigawatt hour",
-      "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
       "name": "GWh",
       "description": "Is a symbol for gigawatt hour",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
     {
-      "name": "terawatt hour",
-      "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
       "name": "TWh",
       "description": "Is a symbol for terawatt hour",
-      "type": "measure_unit",
-      "protection": "admin_protection"
-    },
-    {
-      "name": "petawatt hour",
-      "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
@@ -1922,6 +1891,12 @@
     {
       "name": "TW",
       "description": "Is a symbol for terawatt",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "petawatt",
+      "description": "A petawatt is a unit of power equal to 1000 terawatts, the power part of the petawatt hour.",
       "type": "measure_unit",
       "protection": "admin_protection"
     },
@@ -2251,7 +2226,7 @@
     {
       "from": "SI base unit",
       "verb": "is a",
-      "to": "Physical constant",
+      "to": "base unit",
       "protection": "admin_protection"
     },
     {
@@ -2384,6 +2359,26 @@
       "verb": "is symbol for",
       "to": "candela"
     },
+    {"name": "Hz (unit symbol)", "from": "Hz", "verb": "is symbol for", "to": "hertz"},
+    {"name": "rad (unit symbol)", "from": "rad", "verb": "is symbol for", "to": "radian"},
+    {"name": "sr (unit symbol)", "from": "sr", "verb": "is symbol for", "to": "steradian"},
+    {"name": "N (unit symbol)", "from": "N", "verb": "is symbol for", "to": "newton"},
+    {"name": "Pa (unit symbol)", "from": "Pa", "verb": "is symbol for", "to": "pascal"},
+    {"name": "C (unit symbol)", "from": "C", "verb": "is symbol for", "to": "coulomb"},
+    {"name": "V (unit symbol)", "from": "V", "verb": "is symbol for", "to": "volt"},
+    {"name": "Wb (unit symbol)", "from": "Wb", "verb": "is symbol for", "to": "Weber"},
+    {"name": "T (unit symbol)", "from": "T", "verb": "is symbol for", "to": "tesla"},
+    {"name": "F (unit symbol)", "from": "F", "verb": "is symbol for", "to": "farad"},
+    {"name": "Ω (unit symbol)", "from": "Ω", "verb": "is symbol for", "to": "ohm"},
+    {"name": "S (unit symbol)", "from": "S", "verb": "is symbol for", "to": "siemens"},
+    {"name": "H (unit symbol)", "from": "H", "verb": "is symbol for", "to": "henry"},
+    {"name": "°C (unit symbol)", "from": "°C", "verb": "is symbol for", "to": "celsius"},
+    {"name": "lm (unit symbol)", "from": "lm", "verb": "is symbol for", "to": "lumen"},
+    {"name": "lx (unit symbol)", "from": "lx", "verb": "is symbol for", "to": "lux"},
+    {"name": "Bq (unit symbol)", "from": "Bq", "verb": "is symbol for", "to": "becquerel"},
+    {"name": "Gy (unit symbol)", "from": "Gy", "verb": "is symbol for", "to": "gray"},
+    {"name": "Sv (unit symbol)", "from": "Sv", "verb": "is symbol for", "to": "sievert"},
+    {"name": "kat (unit symbol)", "from": "kat", "verb": "is symbol for", "to": "katal"},
     {
       "name": "named SI derived unit",
       "description": "SI derived units are derived from the seven SI base units of the International System of Units; 22 of the coherent derived units are assigned special names, such as hertz for frequency and joule for energy.",
@@ -2484,6 +2479,18 @@
           "type": "wikidata"
         }
       ]
+    },
+    {
+      "name": "m2 (unit symbol)",
+      "from": "m2",
+      "verb": "is symbol for",
+      "to": "square metre"
+    },
+    {
+      "name": "m3 (unit symbol)",
+      "from": "m3",
+      "verb": "is symbol for",
+      "to": "cubic metre"
     },
     {
       "name": "cubic metre per second",
@@ -2607,9 +2614,9 @@
     {
       "name": "mol−1",
       "description": "is the unit of the Avogadro constant.",
-      "from": "mole",
+      "from": "one",
       "verb": "per",
-      "to": "one",
+      "to": "mole",
       "protection": "admin_protection"
     },
     {
@@ -2716,8 +2723,8 @@
       "name": "angular velocity",
       "description": "In kinematics, angular velocity is a vector that identifies the plane, direction and angular speed of rotation of a body; its magnitude is the rate at which the object rotates.",
       "from": "velocity",
-      "verb": "per",
-      "to": "angle",
+      "verb": "kind of",
+      "to": "angular",
       "protection": "admin_protection",
       "refs": [
         {
@@ -2734,8 +2741,8 @@
       "name": "angular acceleration",
       "description": "In kinematics, angular acceleration is the rate of change of angular velocity over time, expressed in the SI unit radian per second squared.",
       "from": "acceleration",
-      "verb": "per",
-      "to": "angle",
+      "verb": "kind of",
+      "to": "angular",
       "protection": "admin_protection",
       "refs": [
         {
@@ -2852,11 +2859,6 @@
           "type": "wikidata"
         }
       ]
-    },
-    {
-      "from": "distance",
-      "verb": "is a",
-      "to": "mechanics SI derived unit"
     },
     {
       "name": "per day",
@@ -3021,6 +3023,60 @@
       "type": "measure_divisor",
       "protection": "admin_protection"
     },
+    {
+      "name": "watt hour",
+      "description": "A watt hour is a unit of energy equal to the energy of one watt of power for one hour, which is 3600 joules.",
+      "from": "watt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "kilowatt hour",
+      "description": "A kilowatt hour is a unit of energy equal to 1000 watt hours or 3.6 megajoules, the unit of most electricity bills.",
+      "from": "kilowatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "megawatt hour",
+      "description": "A megawatt hour is a unit of energy equal to 1000 kilowatt hours, e.g. used for the price of electricity on the wholesale market.",
+      "from": "megawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "gigawatt hour",
+      "description": "A gigawatt hour is a unit of energy equal to 1000 megawatt hours, e.g. used for the annual production of a power plant.",
+      "from": "gigawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "terawatt hour",
+      "description": "A terawatt hour is a unit of energy equal to 1000 gigawatt hours, e.g. used for the annual electricity consumption of a country.",
+      "from": "terawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
+    {
+      "name": "petawatt hour",
+      "description": "A petawatt hour is a unit of energy equal to 1000 terawatt hours, e.g. used for the annual energy consumption of the world.",
+      "from": "petawatt",
+      "verb": "times",
+      "to": "hour",
+      "type": "measure_unit",
+      "protection": "admin_protection"
+    },
     {"name": "Wh (unit symbol)", "from": "Wh", "verb": "is symbol for", "to": "watt hour"},
     {"name": "kWh (unit symbol)", "from": "kWh", "verb": "is symbol for", "to": "kilowatt hour"},
     {"name": "MWh (unit symbol)", "from": "MWh", "verb": "is symbol for", "to": "megawatt hour"},
@@ -3149,16 +3205,16 @@
     {
       "name": "scale km to 100 km",
       "description": "to convert a value per kilometre to a value per 100 kilometres and the other way round, e.g. the fuel consumption of a car",
-      "expression": "\"per 100 km\" = \"km\" * 100",
-      "latex": "\\text{per 100 km} = 100 \\cdot \\text{km}",
-      "assigned_word": "kilometre"
+      "expression": "\"per 100 km\" = \"per km\" * 100",
+      "latex": "\\text{per 100 km} = 100 \\cdot \\text{per km}",
+      "assigned_word": "per km"
     },
     {
       "name": "definition of joule",
       "expression": "\"joule\" = ( \"kg\" * \"metre\" * \"metre\" ) / ( \"second (time)\" * \"second (time)\" )",
       "latex": "\\text{J} = \\dfrac{\\text{kg} \\cdot \\text{m}^2}{\\text{s}^2}",
       "description": "the SI definition of the unit joule",
-      "assigned_word": "joule"
+      "assigned": ["kg", "metre", "second (time)"]
     },
     {"name": "scale Wh to kWh", "description": "to convert energies in watt hours to kilowatt hours and the other way round", "expression": "\"kilowatt hour\" = \"watt hour\" / 1000", "latex": "\\text{kWh} = \\text{Wh} / 1000", "assigned_word": "watt hour"},
     {"name": "scale MWh to kWh", "description": "to convert energies in megawatt hours to kilowatt hours and the other way round", "expression": "\"kilowatt hour\" = \"megawatt hour\" * 1000", "latex": "\\text{kWh} = 1000 \\cdot \\text{MWh}", "assigned_word": "megawatt hour"},

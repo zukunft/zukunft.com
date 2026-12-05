@@ -88,7 +88,7 @@
     {
       "name": "CO2",
       "description": "carbon dioxide, the principal anthropogenic greenhouse gas.",
-      "type": "measure_unit",
+      "type": "chemical_formula",
       "refs": [
         {
           "name": "Carbon_dioxide",
@@ -97,15 +97,7 @@
       ]
     },
     {
-      "name": "CO2eq",
-      "description": "carbon-dioxide equivalent, a measure of greenhouse-gas emission expressed as the equivalent mass of CO2.",
-      "type": "measure_unit",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "equivalent"
     },
     {
       "name": "construction",
@@ -899,7 +891,21 @@
       "to": "onshore wind"
     },
     {
-      "from": "CO2eq",
+      "name": "CO2-eq",
+      "description": "carbon-dioxide equivalent, a measure of greenhouse-gas emission expressed as the equivalent mass of CO2.",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2",
+      "type": "measure_unit",
+      "refs": [
+        {
+          "name": "Global_warming_potential",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "from": "CO2-eq",
       "verb": "per",
       "to": "kWh",
       "description": "grams of CO2-equivalent emitted per kilowatt-hour generated."
@@ -1181,7 +1187,7 @@
     {
       "words": [
         "lifecycle greenhouse gas emission of nuclear power",
-        "CO2eq per kWh",
+        "CO2-eq per kWh",
         "gram"
       ],
       "number": "12",
@@ -1190,7 +1196,7 @@
     {
       "words": [
         "lifecycle greenhouse gas emission of solar photovoltaic",
-        "CO2eq per kWh",
+        "CO2-eq per kWh",
         "gram"
       ],
       "number": "48",

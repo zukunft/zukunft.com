@@ -317,14 +317,13 @@ class import
     private function time_stamp(): string
     {
         global $sys;
-        // align the displayed timestamp with the test / script log start so that, when the import is
-        // called from a test run, its lines continue the runtime timestamp of the test instead of
-        // restarting at zero; the internal time counting (progress and estimates) keeps $this->start_time
-        $ref = $this->start_time;
+        // the timestamp of the test / script log, so that, when the import is called from a test run, its lines
+        // continue the runtime timestamp of the test instead of restarting at zero and count as a line of the log
+        // e.g. for its progress; the internal time counting (progress and estimates) keeps $this->start_time
         if (isset($sys->log_txt)) {
-            $ref = $sys->log_txt->start_time();
+            return $sys->log_txt->time_stamp();
         }
-        return sprintf('%08.4f', microtime(true) - $ref) . ' ';
+        return sprintf('%08.4f', microtime(true) - $this->start_time) . ' ';
     }
 
 
@@ -1929,7 +1928,7 @@ class import
      * @param user_message $msg to report an entry that has neither of the two expected formats
      * @return array a list of [string the entity name, mixed the number] pairs
      */
-    private function value_list_entries(array $values, user_message $msg): array
+    function value_list_entries(array $values, user_message $msg): array
     {
         $result = [];
         if (array_is_list($values)) {

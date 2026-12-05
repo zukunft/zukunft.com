@@ -1,0 +1,1230 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    "free software gain for proprietary software 2026"
+  ],
+  "description": "Use case: the gain calculator of the row proprietary software of the start page ranking with its solution free software, the principle public money, public code, as shown by the system view 'Calculator' for the phrase 'free software gain for proprietary software 2026'. The page takes the potential loss of proprietary software of the start page table, 0.1 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the workplaces that switch to free software, the share of the cost of the proprietary software that a switched workplace saves after paying the support and the development of the free software, and the probability that the public sector follows the principle public money, public code. With the default drivers the loss reduction is about the 50 percent of the start page and the potential gain the 0.05 trillion EUR per year of the table.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "software"
+    },
+    {
+      "name": "free"
+    },
+    {
+      "name": "proprietary"
+    },
+    {
+      "name": "licence"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "probability"
+    },
+    {
+      "name": "fulfillment"
+    },
+    {
+      "name": "reach"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "free software",
+      "description": "free, secure and transparent software in the public sector following the principle public money, public code (concept paper section 9)",
+      "from": "software",
+      "verb": "can be",
+      "to": "free",
+      "refs": [
+        {
+          "name": "Free_software",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q341",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "proprietary software",
+      "description": "closed source software in the public sector that causes opacity, missing verifiability, vendor dependency and risks to national security (concept paper section 9)",
+      "from": "software",
+      "verb": "can be",
+      "to": "proprietary",
+      "refs": [
+        {
+          "name": "Proprietary_software",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "licence spending",
+      "from": "spending",
+      "verb": "of",
+      "to": "licence"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "reduction potential",
+      "from": "potential",
+      "verb": "of",
+      "to": "reduction",
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+    },
+    {
+      "name": "fulfillment probability",
+      "from": "probability",
+      "verb": "of",
+      "to": "fulfillment",
+      "description": "Criterion: probability that the reduction potential is actually delivered once the initial setup is done, reflecting political, social and technical execution risk. Dimensionless, 0 to 1. Range spans about one standard deviation."
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "free software gain for proprietary software",
+      "description": "the gain of free software: the part of the potential loss of proprietary software that the principle public money, public code avoids; the base phrase of the gain calculator with its lists and texts",
+      "from": "free software",
+      "verb": "reduces",
+      "to": "proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software 2026",
+      "description": "the page phrase of the gain calculator of the solution free software of the proprietary software row of the start page, which finds the lists and the texts of the page through free software gain for proprietary software",
+      "from": "free software gain for proprietary software",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "proprietary software gain calculator",
+      "description": "the gain calculator makes the proprietary software row of the start page more precise by the gain of its solution free software",
+      "from": "free software gain for proprietary software 2026",
+      "verb": "refines",
+      "to": "proprietary software"
+    },
+    {
+      "name": "proprietary software gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the proprietary software row of the start page and not its potential loss",
+      "from": "free software gain for proprietary software 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "free software gain for proprietary software reach",
+      "description": "the share of the workplaces of the public and the private sector that switch from proprietary software to free software once the principle public money, public code is in place",
+      "from": "reach",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software effect",
+      "description": "the share of the cost of the proprietary software, the licences, the forced upgrades and the vendor dependency, that a switched workplace saves after paying the support, the development and the migration of the free software",
+      "from": "effect",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software fulfillment probability",
+      "description": "the probability that the public sector follows the principle public money, public code, so that the switch reaches the workplaces of the reach",
+      "from": "fulfillment probability",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software reduction potential",
+      "description": "the share of the potential loss of proprietary software that free software avoids once the principle is in place: the reach times the effect",
+      "from": "reduction potential",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software loss reduction",
+      "description": "the share of the potential loss of proprietary software that free software avoids: the reduction potential times the fulfillment probability",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software potential loss",
+      "description": "the potential loss of proprietary software per year of the start page table, the loss that free software reduces",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software potential gain",
+      "description": "the potential gain of free software per year: the potential loss of proprietary software times the loss reduction",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "free software gain for proprietary software"
+    },
+    {
+      "name": "free software gain for proprietary software field reach",
+      "from": "free software gain for proprietary software reach",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "free software gain for proprietary software field effect",
+      "from": "free software gain for proprietary software effect",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "free software gain for proprietary software field fulfillment probability",
+      "from": "free software gain for proprietary software fulfillment probability",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "free software gain for proprietary software field potential loss",
+      "from": "free software gain for proprietary software potential loss",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "free software gain for proprietary software label",
+      "description": "Gain of free software in the public sector",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software hint",
+      "description": "How much of the yearly loss of proprietary software does free software avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software more",
+      "description": "The start page counts the potential loss of proprietary software at about 0.09 % of the world GDP, 0.1 trillion EUR per year: the licence spending of the public sector, extended to the lock-in cost of the wider public and private sector. Its solution is free software under the principle that software paid by the public is published as free software {source:FSFE (2017) Public Money, Public Code}. This page builds the share of the loss that the solution avoids from three drivers. The workplaces have to switch: the state of Schleswig-Holstein runs LibreOffice on nearly 80 % of its workplaces outside the tax administration {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. A switched workplace saves the licences and the forced hardware upgrades, but pays for the support and the development: Munich's migration to LiMux cost 22.8 million EUR against a little over 34 million EUR for Windows 7 and Office 2010 {source:Le Monde Informatique (2012) Munich LiMux cost comparison}. And the public sector has to follow the principle. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "free software gain for proprietary software sources",
+      "description": "{source:FSFE (2017) Public Money, Public Code}{source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}{source:Le Monde Informatique (2012) Munich LiMux cost comparison}{source:IMF World Economic Outlook 2024}",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "free software gain for proprietary software inputs",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "free software gain for proprietary software inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "free software gain for proprietary software inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software input reach",
+      "from": "free software gain for proprietary software inputs",
+      "verb": "has a",
+      "to": "free software gain for proprietary software reach"
+    },
+    {
+      "name": "free software gain for proprietary software input reach label",
+      "description": "Share of the workplaces that switch",
+      "from": "free software gain for proprietary software input reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software input reach hint",
+      "description": "Share of the workplaces of the public and the private sector that switch to free software once the principle is in place; assumed at 80 %, the share that Schleswig-Holstein has reached: LibreOffice runs on nearly 80 % of its workplaces outside the tax administration {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}",
+      "from": "free software gain for proprietary software input reach",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software input reach slider",
+      "from": "free software gain for proprietary software input reach",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "free software gain for proprietary software input effect",
+      "from": "free software gain for proprietary software inputs",
+      "verb": "has a",
+      "to": "free software gain for proprietary software effect"
+    },
+    {
+      "name": "free software gain for proprietary software input effect label",
+      "description": "Net saving per switched workplace",
+      "from": "free software gain for proprietary software input effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software input effect hint",
+      "description": "Share of the cost of the proprietary software that a switched workplace saves after paying the support, the development and the migration of the free software; assumed at 90 %: Schleswig-Holstein saves more than 15 million EUR of licence costs against nine million EUR of one-time investments for the migration and the development {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}, so that the one-time cost is soon paid back",
+      "from": "free software gain for proprietary software input effect",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software input effect slider",
+      "from": "free software gain for proprietary software input effect",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "free software gain for proprietary software input effect order",
+      "from": "free software gain for proprietary software input effect",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software input reach"
+    },
+    {
+      "name": "free software gain for proprietary software input fulfillment probability",
+      "from": "free software gain for proprietary software inputs",
+      "verb": "has a",
+      "to": "free software gain for proprietary software fulfillment probability"
+    },
+    {
+      "name": "free software gain for proprietary software input fulfillment probability label",
+      "description": "Probability that the principle is followed",
+      "from": "free software gain for proprietary software input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software input fulfillment probability hint",
+      "description": "Probability that the public sector follows the principle public money, public code {source:FSFE (2017) Public Money, Public Code}, so that software paid by the public is published as free software; assumed at 70 %, because the switch needs political will against the vendors and own development teams",
+      "from": "free software gain for proprietary software input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software input fulfillment probability slider",
+      "from": "free software gain for proprietary software input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "free software gain for proprietary software input fulfillment probability order",
+      "from": "free software gain for proprietary software input fulfillment probability",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software input effect"
+    },
+    {
+      "name": "free software gain for proprietary software assumptions",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "free software gain for proprietary software assumptions label",
+      "description": "Assumptions",
+      "from": "free software gain for proprietary software assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software assumption potential loss",
+      "from": "free software gain for proprietary software assumptions",
+      "verb": "has a",
+      "to": "free software gain for proprietary software potential loss"
+    },
+    {
+      "name": "free software gain for proprietary software assumption potential loss label",
+      "description": "Potential loss of proprietary software per year",
+      "from": "free software gain for proprietary software assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software assumption potential loss hint",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.09 % of it that proprietary software is assumed to cost per year; its own calculator, proprietary software loss 2026, explains it",
+      "from": "free software gain for proprietary software assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software headline",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "free software gain for proprietary software headline label",
+      "description": "Potential gain of free software",
+      "from": "free software gain for proprietary software headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software headline hint",
+      "description": "Free software avoids {result:free software gain for proprietary software loss reduction:0} % of the potential loss of proprietary software of {result:free software gain for proprietary software potential loss:2} trillion EUR per year, a potential gain of {result:free software gain for proprietary software potential gain:2} trillion EUR per year: {result:free software gain for proprietary software reach:0} % of the workplaces switch, each saves {result:free software gain for proprietary software effect:0} % of the cost, and the principle public money, public code is followed with a probability of {result:free software gain for proprietary software fulfillment probability:0} %. With the default drivers the gain is the 0.05 trillion EUR per year of the start page table.",
+      "from": "free software gain for proprietary software headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software headline gain",
+      "from": "free software gain for proprietary software headline",
+      "verb": "with",
+      "to": "free software gain for proprietary software potential gain"
+    },
+    {
+      "name": "free software gain for proprietary software headline gain label",
+      "description": "Potential gain, trillion EUR per year",
+      "from": "free software gain for proprietary software headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software headline loss reduction",
+      "from": "free software gain for proprietary software headline",
+      "verb": "with",
+      "to": "free software gain for proprietary software loss reduction"
+    },
+    {
+      "name": "free software gain for proprietary software headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "free software gain for proprietary software headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software headline loss reduction order",
+      "from": "free software gain for proprietary software headline loss reduction",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software headline gain"
+    },
+    {
+      "name": "free software gain for proprietary software headline potential loss",
+      "from": "free software gain for proprietary software headline",
+      "verb": "with",
+      "to": "free software gain for proprietary software potential loss"
+    },
+    {
+      "name": "free software gain for proprietary software headline potential loss label",
+      "description": "Potential loss of proprietary software per year",
+      "from": "free software gain for proprietary software headline potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software headline potential loss order",
+      "from": "free software gain for proprietary software headline potential loss",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software headline loss reduction"
+    },
+    {
+      "name": "free software gain for proprietary software columns",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "free software gain for proprietary software columns label",
+      "description": "How the gain is built",
+      "from": "free software gain for proprietary software columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software column annual",
+      "from": "free software gain for proprietary software columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "free software gain for proprietary software column annual label",
+      "description": "Per year",
+      "from": "free software gain for proprietary software column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software row groups",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "free software gain for proprietary software rows loss reduction",
+      "from": "free software gain for proprietary software row groups",
+      "verb": "has a",
+      "to": "loss reduction"
+    },
+    {
+      "name": "free software gain for proprietary software rows loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "free software gain for proprietary software rows loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software row reduction potential",
+      "from": "free software gain for proprietary software rows loss reduction",
+      "verb": "has a",
+      "to": "free software gain for proprietary software reduction potential"
+    },
+    {
+      "name": "free software gain for proprietary software row reduction potential label",
+      "description": "Reduction potential once the principle is in place",
+      "from": "free software gain for proprietary software row reduction potential",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software row reduction potential hint",
+      "description": "{result:free software gain for proprietary software reach:0} % of the workplaces switch times {result:free software gain for proprietary software effect:0} % net saving per workplace",
+      "from": "free software gain for proprietary software row reduction potential",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software row loss reduction",
+      "from": "free software gain for proprietary software rows loss reduction",
+      "verb": "has a",
+      "to": "free software gain for proprietary software loss reduction"
+    },
+    {
+      "name": "free software gain for proprietary software row loss reduction label",
+      "description": "Loss reduction",
+      "from": "free software gain for proprietary software row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software row loss reduction hint",
+      "description": "the reduction potential times the probability of {result:free software gain for proprietary software fulfillment probability:0} % that the principle is followed",
+      "from": "free software gain for proprietary software row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software row loss reduction highlight",
+      "from": "free software gain for proprietary software row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "free software gain for proprietary software row loss reduction order",
+      "from": "free software gain for proprietary software row loss reduction",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software row reduction potential"
+    },
+    {
+      "name": "free software gain for proprietary software rows gain",
+      "from": "free software gain for proprietary software row groups",
+      "verb": "has a",
+      "to": "gain"
+    },
+    {
+      "name": "free software gain for proprietary software rows gain label",
+      "description": "Gain in trillion EUR per year",
+      "from": "free software gain for proprietary software rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software rows gain order",
+      "from": "free software gain for proprietary software rows gain",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software rows loss reduction"
+    },
+    {
+      "name": "free software gain for proprietary software row potential loss",
+      "from": "free software gain for proprietary software rows gain",
+      "verb": "has a",
+      "to": "free software gain for proprietary software potential loss"
+    },
+    {
+      "name": "free software gain for proprietary software row potential loss label",
+      "description": "Potential loss of proprietary software",
+      "from": "free software gain for proprietary software row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software row potential loss hint",
+      "description": "the number of the start page table, explained by its own calculator",
+      "from": "free software gain for proprietary software row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software row potential gain",
+      "from": "free software gain for proprietary software rows gain",
+      "verb": "has a",
+      "to": "free software gain for proprietary software potential gain"
+    },
+    {
+      "name": "free software gain for proprietary software row potential gain label",
+      "description": "Potential gain",
+      "from": "free software gain for proprietary software row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software row potential gain hint",
+      "description": "the potential loss times the loss reduction of {result:free software gain for proprietary software loss reduction:1} %",
+      "from": "free software gain for proprietary software row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "free software gain for proprietary software row potential gain highlight",
+      "from": "free software gain for proprietary software row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "free software gain for proprietary software row potential gain order",
+      "from": "free software gain for proprietary software row potential gain",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software row potential loss"
+    },
+    {
+      "name": "free software gain for proprietary software notes",
+      "from": "free software gain for proprietary software",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "free software gain for proprietary software notes label",
+      "description": "Notes",
+      "from": "free software gain for proprietary software notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software note licence spending",
+      "description": "The start page sets the loss reduction of free software equal to the assumed 50 % by which free software reduces the licence spending. This page keeps the 50 % as the default result and builds it from the three drivers above: 80 % of the workplaces switch, each saves 90 % of the cost and the principle is followed with a probability of 70 %, which gives 50.4 % and a gain that rounds to the 0.05 trillion EUR per year of the table. The Munich comparison shows that even the migration year can be cheaper: LiMux saved 6.8 million EUR of software licences and 4.7 million EUR of hardware upgrades compared to Windows 7 and Office {source:Le Monde Informatique (2012) Munich LiMux cost comparison}.",
+      "from": "free software gain for proprietary software notes",
+      "verb": "has a",
+      "to": "licence spending"
+    },
+    {
+      "name": "free software gain for proprietary software note licence spending label",
+      "description": "Why 50 percent",
+      "from": "free software gain for proprietary software note licence spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software note model limits",
+      "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the workplaces have switched are not counted; the effect is taken from the licence costs and the one-time investments of two German public administrations and applied to the whole loss, also to the lock-in cost of the private sector; the reach of one state is assumed for the world; the 30 compared solutions of proprietary software on the start page, which are parts of the solution free software, are not added, because they act on the same loss",
+      "from": "free software gain for proprietary software notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "free software gain for proprietary software note model limits label",
+      "description": "Model limits",
+      "from": "free software gain for proprietary software note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "free software gain for proprietary software note model limits order",
+      "from": "free software gain for proprietary software note model limits",
+      "verb": "is follower of",
+      "to": "free software gain for proprietary software note licence spending"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "free software gain for proprietary software reduction potential formula",
+      "description": "the share of the potential loss of proprietary software that free software avoids once the principle public money, public code is in place: the share of the workplaces that switch times the net saving of a switched workplace",
+      "expression": "\"free software gain for proprietary software reduction potential\",\"percent\" = \"free software gain for proprietary software reach\" * \"free software gain for proprietary software effect\"",
+      "assigned": [
+        "free software gain for proprietary software effect",
+        "free software gain for proprietary software reach"
+      ]
+    },
+    {
+      "name": "free software gain for proprietary software loss reduction formula",
+      "description": "the share of the potential loss of proprietary software that free software avoids: the reduction potential times the probability that the public sector follows the principle, the same chain as the loss reduction of the compared proprietary software solutions",
+      "expression": "\"free software gain for proprietary software loss reduction\",\"percent\" = \"free software gain for proprietary software reduction potential\" * \"free software gain for proprietary software fulfillment probability\"",
+      "assigned": [
+        "free software gain for proprietary software fulfillment probability",
+        "free software gain for proprietary software reduction potential"
+      ]
+    },
+    {
+      "name": "free software gain for proprietary software potential gain formula",
+      "description": "the potential gain of free software in trillion EUR per year: the potential loss of proprietary software times the loss reduction, so that the gain is never bigger than the loss",
+      "expression": "\"free software gain for proprietary software potential gain\",\"trillion\",\"EUR\" = \"free software gain for proprietary software potential loss\" * \"free software gain for proprietary software loss reduction\"",
+      "assigned": [
+        "free software gain for proprietary software loss reduction",
+        "free software gain for proprietary software potential loss"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "FSFE (2017) Public Money, Public Code",
+      "description": "Free Software Foundation Europe (2017): Public Money, Public Code. Demands that software developed with public funds is released as free software.",
+      "url": "https://publiccode.eu",
+      "type": "api"
+    },
+    {
+      "name": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+      "description": "State government of Schleswig-Holstein, Ministry of Digitalisation (2025): Digitale Souveränität ist möglich und wirtschaftlich, 4 December 2025. The switch to open-source software saves more than 15 million EUR of licence costs, against nine million EUR of one-time investments planned for 2026 for the migration and the development of the open-source solutions; nearly 80 percent of all workplaces outside the tax administration use LibreOffice. heise online (7 December 2025) reports the 15 million EUR as the saving of 2026 alone, with similar amounts in the following years.",
+      "url": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/_startseite/Artikel2025/IV/251204_cds_digitale_souveraenitaet"
+    },
+    {
+      "name": "Le Monde Informatique (2012) Munich LiMux cost comparison",
+      "description": "Elyan, J., IDG NS (2012): Munich économise 11 millions d'euros en passant à Linux. Le Monde Informatique, 27 November 2012. Reports the cost comparison published by the city of Munich for the migration of about 11'000 users: the migration to LiMux and OpenOffice cost 22.8 million EUR, a migration to Windows 7 and Office 2010 would have cost a little over 34 million EUR and one to Windows 7 and OpenOffice 29.9 million EUR; LiMux saved 6.8 million EUR of software licences compared to Microsoft Office on Windows 7 and 4.7 million EUR of hardware upgrades, because LiMux runs on the existing hardware. A study of HP for Microsoft disputed the savings but was never published.",
+      "url": "https://www.lemondeinformatique.fr/actualites/lire-munich-economise-11-millions-d-euros-en-passant-a-linux-51432.html"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "free software gain for proprietary software reach"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "free software gain for proprietary software reach"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "free software gain for proprietary software reach"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "free software gain for proprietary software effect"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "free software gain for proprietary software effect"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "free software gain for proprietary software effect"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "free software gain for proprietary software fulfillment probability"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "free software gain for proprietary software fulfillment probability"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "free software gain for proprietary software fulfillment probability"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "free software gain for proprietary software potential loss"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "free software gain for proprietary software potential loss"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "free software gain for proprietary software potential loss"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "free software gain for proprietary software potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "free software gain for proprietary software potential gain"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software reach"
+      ],
+      "source": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
+      "description": "80 percent of the workplaces of the public and the private sector switch to free software once the principle is in place; the share that the state of Schleswig-Holstein has reached outside its tax administration, assumed for the world",
+      "number": 0.8
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software reach"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software effect"
+      ],
+      "description": "a switched workplace saves 90 percent of the cost of the proprietary software after paying the support, the development and the migration of the free software; no study states this share, the more than 15 million EUR of yearly licence savings against nine million EUR of one-time investments of Schleswig-Holstein show that the one-time cost is soon paid back",
+      "number": 0.9
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software effect"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software fulfillment probability"
+      ],
+      "description": "a probability of 70 percent that the public sector follows the principle public money, public code, because the switch needs political will against the vendors and own development teams",
+      "number": 0.7
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software fulfillment probability"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software potential loss"
+      ],
+      "description": "the potential loss of proprietary software per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.09087 percent that proprietary software costs per year (problem_proprietary_software.json), rounded as the table shows it",
+      "number": 0.1
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software potential loss"
+      ],
+      "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of proprietary software",
+      "number": 0.2
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "free software gain for proprietary software 2026",
+        "assumed",
+        "free software gain for proprietary software effect",
+        "free software gain for proprietary software reach",
+        "percent"
+      ],
+      "formula": "free software gain for proprietary software reduction potential formula",
+      "words": [
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software reduction potential",
+        "percent"
+      ],
+      "number": "0.72",
+      "note": "0.8 * 0.9"
+    },
+    {
+      "context": [
+        "free software gain for proprietary software 2026",
+        "assumed",
+        "free software gain for proprietary software fulfillment probability",
+        "free software gain for proprietary software reduction potential",
+        "percent"
+      ],
+      "formula": "free software gain for proprietary software loss reduction formula",
+      "words": [
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software loss reduction",
+        "percent"
+      ],
+      "number": "0.504",
+      "note": "0.72 * 0.7"
+    },
+    {
+      "context": [
+        "free software gain for proprietary software 2026",
+        "EUR",
+        "assumed",
+        "free software gain for proprietary software loss reduction",
+        "free software gain for proprietary software potential loss",
+        "percent",
+        "trillion"
+      ],
+      "formula": "free software gain for proprietary software potential gain formula",
+      "words": [
+        "free software gain for proprietary software 2026",
+        "free software gain for proprietary software potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.0504",
+      "note": "0.1 * 0.504"
+    }
+  ]
+}

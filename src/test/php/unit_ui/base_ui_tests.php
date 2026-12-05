@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
@@ -46,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\web\system\sys_log as sys_log_ui;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::API_OBJECT . 'controller.php';
+include_once paths::SHARED_HELPER . 'api_status.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'formula_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -62,6 +64,7 @@ include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VERB . 'verb_list.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'table_orders.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -112,6 +115,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -139,6 +143,8 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 class base_ui_tests
 {
+    // the hand-written link to the About page in the footer of the start page index.html
+    const string START_PAGE_ABOUT = 'title="About"';
     // the German translation of the document overview and a document without a translation, for the docs.csv tests
     const string DOC_CONCEPT_DE = 'konzept_de';
     const string DOC_WITHOUT_TRANSLATION = 'install';
@@ -151,6 +157,13 @@ class base_ui_tests
     const string DOC_UPPER_CASE = 'FAQ';
     // a file outside /docs/ that a path of /docs/ reaches by ".."
     const string DOC_OUTSIDE = '..' . DIRECTORY_SEPARATOR . 'README.md';
+    // the start of an api request and the response time target, from which its status lines are timed
+    const float STATUS_START_SEC = 10.0;
+    const float STATUS_AFTER_SEC = 1.0;
+    // a name with the chemical formula CO2, its html with the digit lowered and a joined name without a chemical formula
+    const string CHEMICAL_NAME = word_names::CO2 . '-eq';
+    const string CHEMICAL_HTML = 'CO<sub>2</sub>-eq';
+    const string CHEMICAL_JOINED = word_names::CO2 . 'eq';
 
     function run(test_cleanup $t): void
     {
@@ -543,13 +556,144 @@ class base_ui_tests
         $test_name = 'a pinned view is linked by its name with the tooltip';
         $pin = array_slice($pin_lst, 0, 1, true);
         $pin_fields = reset($pin) ?: [];
-        $markers = $html::THEME_BEGIN . $html::THEME_END . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END;
-        $page_one = $html->start_page($markers, $pin, $msg_ui);
+        $markers = $html::THEME_BEGIN . $html::THEME_END . $html::WELCOME_BEGIN . $html::WELCOME_END
+            . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END . $html::SEARCH_TEXT_BEGIN . $html::SEARCH_TEXT_END
+            . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END;
+        $texts = $t->start_texts();
+        $welcome = $texts[triples::WELCOME_TEXT];
+        $search = $texts[triples::SEARCH_TEXT];
+        $login = $texts[triples::LOGIN_TEXT];
+        // without a database e.g. English and Arabic, which is written from right to left
+        $lan_lst = [languages::DEFAULT => languages::DEFAULT_LOCAL_NAME, languages::REVERSE => languages::REVERSE_LOCAL_NAME];
+        $page_one = $html->start_page($markers, $pin, $texts, $lan_lst, $msg_ui);
         $t->assert_text_contains($test_name, $page_one, '>' . ($pin_fields[words::NAME] ?? '') . '<');
         $t->assert_text_contains($test_name, $page_one, 'title="' . ($pin_fields[words::TOOLTIP] ?? '') . '"');
         // negative: the static page is the same for every user, so a link never names the user
         $test_name = '... and without the user';
         $t->assert_text_not_contains($test_name, $page_one, url_var::USER . url_var::EQ);
+        // e.g. "Global problems" and in the line below "the global issues that …", as a paragraph of its own
+        $test_name = '... and with its tooltip in the line below the link';
+        $pin_line_end = '</a>' . $html->br() . $html->esc($pin_fields[words::TOOLTIP] ?? '') . '</p>';
+        $t->assert_text_contains($test_name, $page_one, $pin_line_end);
+        // negative: no separator between the link and its tooltip
+        $test_name = '... without a separator';
+        $t->assert_text_not_contains($test_name, $page_one, '</a> - ');
+        // negative: a pinned view without a tooltip has no empty line below the link
+        $test_name = '... but without a tooltip only the link';
+        $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
+        $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
+        // the search text of config.yaml above the search field
+        $test_name = 'the start page has the search text of config.yaml';
+        // e.g. a moved yaml key would else check an empty text
+        $t->assert_greater_zero($test_name, strlen($search));
+        $search_html = $html::SEARCH_TEXT_BEGIN
+            . $html->div($html->p($html->esc($search)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
+        $t->assert_text_contains($test_name, $page_one, $search_html);
+        // negative: without a search text no empty block
+        $test_name = '... but without a search text none';
+        $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
+        // the footer links the major languages by their local name behind the icon of the language menu
+        $test_name = 'the footer of the start page has the icon of the language menu';
+        $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
+            . $html::CLASS_LANGUAGE_LINKS . '"><i class="' . icons::GLOBE . '"></i> ');
+        $test_name = '... and a link to each major language by its local name e.g. العربية';
+        $ar_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::REVERSE;
+        $t->assert_text_contains($test_name, $page_one,
+            '<a href="' . htmlspecialchars($ar_url, ENT_QUOTES) . '">' . languages::REVERSE_LOCAL_NAME . '</a>');
+        // negative: without a language no line with the icon alone
+        $test_name = '... but without a language no line';
+        $page_no_lan = $html->start_page($markers, $pin, $texts, [], $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_lan, $html::CLASS_LANGUAGE_LINKS);
+        // the order of the hand-written start page: the welcome text, the pinned views, the search text, the search,
+        // the pinned links of a start page without texts, the login text above the signup and the login button and
+        // in the footer the languages above About
+        $test_name = 'the start page has the welcome text, the pinned views and the search text above the search field';
+        $index_html = file_get_contents(test_files::START_PAGE);
+        $positions = array_map(fn(string $marker) => strpos($index_html, $marker),
+            [$html::WELCOME_BEGIN, $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN,
+                'class="' . $html::CLASS_INPUT_SECTION . '"', $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
+                $html::LANGUAGES_BEGIN, self::START_PAGE_ABOUT]);
+        $sorted = $positions;
+        sort($sorted);
+        // negative: a missing marker has no position, which the sorted list would hide
+        $t->assert($test_name, in_array(false, $positions, true) ? [] : $positions, $sorted);
+        // without the welcome text, the intro link and the search text the start page is shown like the first one:
+        // the pinned views linked in one row below the search field and their tooltip only as the title of the link
+        $test_name = 'a start page without texts links the pinned views in one row below the search field';
+        $no_texts = array_fill_keys($html::START_PINNED_LINE_TEXTS, '') + $texts;
+        $page_no_texts = $html->start_page($markers, $pin, $no_texts, $lan_lst, $msg_ui);
+        $pin_link = $html->ref($pin_fields[words::URL] ?? '', $pin_fields[words::NAME] ?? '',
+            $pin_fields[words::TOOLTIP] ?? '', with_user: false);
+        $t->assert_text_contains($test_name, $page_no_texts, $html::PINNED_LINKS_BEGIN
+            . $html->div($pin_link, $html::CLASS_PINNED_LINKS) . $html::PINNED_LINKS_END);
+        $test_name = '... and none above the search field';
+        $t->assert_text_contains($test_name, $page_no_texts, $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END);
+        // negative: the tooltip is not written below the link
+        $test_name = '... and without the tooltip written';
+        $t->assert_text_not_contains($test_name, $page_no_texts, $pin_line_end);
+        // negative: one text of the three keeps the pinned views with their tooltip above the search field
+        $test_name = '... but with the search text only the pinned views are above it';
+        $page_search_only = $html->start_page($markers, $pin,
+            [triples::WELCOME_TEXT => '', triples::INTRO_LINK => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_contains($test_name, $page_search_only, $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END);
+        $t->assert_text_contains($test_name, $page_search_only, $pin_line_end);
+        // the login text is not one of the three, so it is shown above the signup and the login button as before
+        $test_name = '... and the login text is still shown';
+        $t->assert_text_contains($test_name, $page_no_texts, $html::LOGIN_TEXT_BEGIN . $html->p($html->esc(
+                str_replace($html::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $login))));
+        // the welcome text of config.yaml below the logo, before the links of the pinned views
+        $test_name = 'the start page has the welcome text of config.yaml';
+        // e.g. a moved yaml key would else check an empty text
+        $t->assert_greater_zero($test_name, strlen($welcome));
+        // the start of the welcome text up to the link to the idea, which follows it
+        $welcome_start = strstr($welcome, $html::INTRO_PLACEHOLDER, true);
+        $t->assert_text_contains($test_name, $page_one, $html::WELCOME_BEGIN . '<div class="'
+            . $html::CLASS_WELCOME_SECTION . '"><p>' . $html->esc($welcome_start === false ? $welcome : $welcome_start));
+        // e.g. "… based on structured data. Read why numbers need words …" with the link to docs/idea_and_intro.md
+        $test_name = '... with the link to the idea and introduction of zukunft.com';
+        $intro = $texts[triples::INTRO_LINK];
+        $t->assert_greater_zero($test_name, strlen($intro));
+        $intro_url = new markdown()->doc_url(markdown::DOC_INTRO);
+        $intro_link = '<a href="' . htmlspecialchars($intro_url, ENT_QUOTES) . '">' . $html->esc($intro) . '</a>';
+        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_link);
+        // negative: no placeholder of the link is left on the page
+        $test_name = '... and no placeholder of the link';
+        $t->assert_text_not_contains($test_name, $page_one, $html::INTRO_PLACEHOLDER);
+        // negative: without a text of the link the welcome text has no link and no placeholder
+        $test_name = '... but without the text of the link no link';
+        $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_intro, $intro_url);
+        $t->assert_text_not_contains($test_name, $page_no_intro, $html::INTRO_PLACEHOLDER);
+        // negative: without a welcome text no empty block
+        $test_name = '... but without a welcome text none';
+        $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_welcome, $html::CLASS_WELCOME_SECTION);
+        // the version of version.txt instead of the placeholder, so that a version raise needs no change of a text
+        $test_name = 'the welcome text names the version of version.txt';
+        $t->assert_text_contains($test_name, $page_one, 'version ' . SYSTEM_MINOR_VERSION);
+        $test_name = '... and the login text above the signup and the login button';
+        $login_html = $html::LOGIN_TEXT_BEGIN . $html->p($html->esc(
+                str_replace($html::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $login))) . $html::LOGIN_TEXT_END;
+        $t->assert_text_contains($test_name, $page_one, $login_html);
+        // negative: no placeholder is left on the page
+        $test_name = '... but no placeholder of the version';
+        $t->assert_text_not_contains($test_name, $page_one, $html::VERSION_PLACEHOLDER);
+        // negative: a version written in config.yaml would be outdated by the next version raise
+        $test_name = 'the texts of the start page in config.yaml name the version only by the placeholder';
+        $t->assert_text_not_contains($test_name, implode(' ', $texts), SYSTEM_MINOR_VERSION);
+        // the description of a pinned view e.g. of "Global problems" is shown by its view and not on the start page
+        $test_name = 'the start view shows the description of its pinned view as the explanation above the table';
+        $start_pin = $pin_lst[triples::PINNED_START_VIEW] ?? [];
+        $start_text = $start_pin[words::DESCRIPTION] ?? '';
+        $t->assert($test_name, new ui_list()->start_intro($start_text), '<p>' . $html->esc($start_text) . '</p>');
+        // negative: the start page shows neither the description nor the name in front of it
+        $test_name = '... which the start page does not show';
+        $page_start_pin = $html->start_page($markers, [triples::PINNED_START_VIEW => $start_pin], $texts, $lan_lst, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_start_pin, $html->esc($start_text));
+        $test_name = '... and without a text the start view has no paragraph';
+        $t->assert($test_name, new ui_list()->start_intro(null), '');
         // the static start page has no php head, so the test run writes the font of every page into it
         $test_name = 'the start page has the font of every page';
         $t->assert_text_contains($test_name, $page_one, '--font-page: ' . def::FALLBACK_FONT . ';');
@@ -1091,6 +1235,26 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $html->text_h2('names'), '>names</');
         $test_name = '... without a style class if none is given';
         $t->assert_text_not_contains($test_name, $html->text_h2('names'), html_base::CLASS_HTML . '=');
+
+
+        $t->subheader($ts . 'chemical formula');
+        // a page lowers the digits of a chemical formula also inside a longer name
+        $test_name = 'the digit of CO2 in CO2-eq is lowered';
+        $chm_names = [word_names::CO2];
+        $chm_html = $html->chemical_formula_subscript($html->p(self::CHEMICAL_NAME), $chm_names);
+        $t->assert($test_name, $chm_html, $html->p(self::CHEMICAL_HTML));
+        $test_name = '... but not in the tooltip, which shows no tag';
+        $chm_html = $html->chemical_formula_subscript($html->span(self::CHEMICAL_NAME, '', self::CHEMICAL_NAME), $chm_names);
+        $t->assert($test_name, $chm_html, $html->span(self::CHEMICAL_HTML, '', self::CHEMICAL_NAME));
+        $test_name = '... and not in a text area, whose text the user edits';
+        $txt_area = $html->block(html_base::TEXTAREA, self::CHEMICAL_NAME);
+        $t->assert($test_name, $html->chemical_formula_subscript($txt_area, $chm_names), $txt_area);
+        $test_name = '... and not in a diagram, which shows no html tag';
+        $svg = $html->block(html_base::SVG, $html->block(html_base::SVG, '') . self::CHEMICAL_NAME);
+        $t->assert($test_name, $html->chemical_formula_subscript($svg, $chm_names), $svg);
+        $test_name = '... and not in a joined name';
+        $joined = $html->p(self::CHEMICAL_JOINED);
+        $t->assert($test_name, $html->chemical_formula_subscript($joined, $chm_names), $joined);
 
 
         $t->subheader($ts . 'loading start');
@@ -1791,6 +1955,39 @@ class base_ui_tests
         $t->assert($test_name, controller::json_with_time('{}', $steps), '{}');
         $test_name = 'a json list gets no steps, because it has no field for them';
         $t->assert($test_name, controller::json_with_time('[]', $steps), '[]');
+        // a slow api call sends a status line with its step after each response time target, which the frontend
+        // shows below the loading text and removes, so that the answer is read like the answer of a fast call
+        $sts = new api_status(self::STATUS_START_SEC, self::STATUS_AFTER_SEC);
+        $test_name = 'a slow api call sends a status line after the response time target';
+        $status_line = $sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 1.25);
+        $t->assert_text_contains($test_name, $status_line, rest_call::STATUS_START);
+        $test_name = '... which the frontend shows by its step';
+        $next_line = $sts->line(system_time_type::API_CTRL, self::STATUS_START_SEC + 2.5);
+        [$api_steps, $answer] = rest_call::status_split($status_line . $next_line . $api_json);
+        $t->assert($test_name, $api_steps, [system_time_type::DB_READ, system_time_type::API_CTRL]);
+        $test_name = '... and removes from the answer';
+        $t->assert($test_name, $answer, $api_json);
+        // negative: a status line is sent only once per period, a fast call and a pod without target send none
+        $test_name = '... but only once per response time target';
+        $t->assert($test_name, $sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 2.75), '');
+        $test_name = 'a fast api call sends no status line';
+        $fast_sts = new api_status(self::STATUS_START_SEC, self::STATUS_AFTER_SEC);
+        $t->assert($test_name, $fast_sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 0.5), '');
+        $test_name = '... and without a response time target no call sends one';
+        $off_sts = new api_status(self::STATUS_START_SEC, 0);
+        $t->assert($test_name, $off_sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 10), '');
+        $test_name = 'an answer without a status line stays as it is';
+        $t->assert($test_name, rest_call::status_split($api_json), [[], $api_json]);
+        $test_name = '... and a status line that has not yet arrived completely waits for its end';
+        $part_line = rtrim($status_line, "\n");
+        $t->assert($test_name, rest_call::status_split($part_line), [[], $part_line]);
+        // only a client that asks for them gets the status lines, so that every other client gets the answer alone
+        $test_name = 'the status lines are sent if the client asks for them';
+        $t->assert_true($test_name, api_status::requested([api::STATUS_SERVER_KEY => api::STATUS_REQUESTED]));
+        $test_name = '... by the header that php names with its server key';
+        $t->assert($test_name, 'HTTP_' . strtoupper(str_replace('-', '_', api::STATUS_HEADER)), api::STATUS_SERVER_KEY);
+        $test_name = '... but not without the header';
+        $t->assert_false($test_name, api_status::requested([]));
         // the backend sends the log links of the internal errors of an api request with its answer,
         // which the frontend shows to the user and removes, so that the answer is passed on as created
         $links = ['link of the first error', 'link of the second error'];
@@ -1906,6 +2103,20 @@ class base_ui_tests
         $test_name = 'a timed step without a component around it is booked too';
         $dto_ui->html_step(ui_list::STEP_TABLE_HTML, fn() => null);
         $t->assert($test_name, array_keys($dto_ui->take_html_steps()), [ui_list::STEP_TABLE_HTML]);
+        // the test log shows the steps of a long page creation
+        $test_name = 'the end of a step names it to the listener of the test log';
+        $ended = [];
+        $dto_ui->on_step = function (string $step) use (&$ended): void {
+            $ended[] = $step;
+        };
+        $dto_ui->html_step(ui_list::STEP_TABLE_HTML, fn() => null);
+        $t->assert($test_name, $ended, [ui_list::STEP_TABLE_HTML]);
+        // negative: the start of a step names nothing, because only its end knows its name
+        $test_name = '... but its start names nothing';
+        $ended = [];
+        $dto_ui->start_html_step(microtime(true));
+        $t->assert($test_name, $ended, []);
+        $dto_ui->take_html_steps();
         // negative: the database key of an old link and an integer id are still accepted
         $test_name = 'the database key of an old link is still accepted';
         $url = 'http://localhost' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_DEFAULT_ID

@@ -45,18 +45,11 @@
       "description": "Value as first published, before correction or retraction."
     },
     {
-      "name": "Paris Agreement",
-      "description": "International treaty of 2015 on climate change mitigation, adaptation and finance.",
-      "refs": [
-        {
-          "name": "Paris_Agreement",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q26265569",
-          "type": "wikidata"
-        }
-      ]
+      "name": "Paris",
+      "description": "the capital of France"
+    },
+    {
+      "name": "agreement"
     },
     {
       "name": "percent",
@@ -215,6 +208,23 @@
     }
   ],
   "triples": [
+    {
+      "name": "Paris Agreement",
+      "from": "agreement",
+      "verb": "of",
+      "to": "Paris",
+      "description": "International treaty of 2015 on climate change mitigation, adaptation and finance.",
+      "refs": [
+        {
+          "name": "Paris_Agreement",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q26265569",
+          "type": "wikidata"
+        }
+      ]
+    },
     {
       "name": "climate change",
       "from": "change",

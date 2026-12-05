@@ -98,6 +98,7 @@ use Zukunft\ZukunftCom\main\php\web\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Closure;
 use DateTime;
 
 class data_object
@@ -219,7 +220,9 @@ class data_object
     // per phrase id the contexts within which its results are in the result list (see add_results_within)
     private array $res_ctx_by_phr = [];
     // the children of the list triples of the start page table e.g. every reason that "populism
-    // reason" links, kept out of the phrase list, because it also fills e.g. the phrase selectors
+    // reason" links, and the links to its problems e.g. the calculator that refines global
+    // warming with the links of these calculators e.g. that it also refines potential loss,
+    // kept out of the phrase list, because it also fills e.g. the phrase selectors
     // of later pages; null if not yet loaded (see ui_list::add_start_page_data)
     public ?phrase_list $start_lst_children = null;
     // the view of the page, set by view_exe::show, so that a component can show its name
@@ -293,6 +296,9 @@ class data_object
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
+    // called with the name of each step at its end, so that the test log can show what a long page creation does;
+    // null outside the tests
+    public ?Closure $on_step = null;
 
 
     /*
@@ -961,6 +967,9 @@ class data_object
             if ($outer !== null) {
                 $this->html_step_starts[$outer][2] += $total;
             }
+        }
+        if ($this->on_step !== null) {
+            ($this->on_step)($cmp_typ);
         }
     }
 

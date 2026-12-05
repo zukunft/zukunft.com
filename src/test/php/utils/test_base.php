@@ -427,9 +427,16 @@ class test_base
     const string TEST_TYPE_NOT = 'not';
     // the chars shown before and after an unexpected hit of assert_text_not_contains
     const int NOT_CONTAINS_CONTEXT = 100;
+    // the test log shows a progress line after twice the response time target of config.yaml without a line,
+    // so that a step that logs its own progress after each target period e.g. an import is not interrupted
+    const int PROGRESS_FACTOR = 2;
     // the chars shown of the diff, the actual and the expected part of a failed test, so that a long json does not
     // flood the console; only the display is cut, the test always compares the complete result
     const int ERROR_PART_MAX_CHARS = 2000;
+    // the result of the compare of a binary file e.g. a pdf if all bytes are the same, and the chars shown of both
+    // files from the first differing byte, because a char diff of a large binary file can take hours
+    const string BINARY_SAME = 'the same bytes';
+    const int BINARY_DIFF_CONTEXT = 60;
     const string FILE_EXT = '.sql';
     const string FILE_MYSQL = '_mysql';
 
@@ -472,6 +479,8 @@ class test_base
     const int TIMEOUT_LIMIT_LOGIN = 1;    // time limit for the admin login curl; kept short because a login that the pod does not accept (e.g. no session support in the test env) should fail fast instead of blocking every dependent test for the full curl timeout
     const int TIMEOUT_LIMIT_IMPORT = 12;    // time limit for complex import tests in seconds
     const float TIMEOUT_TEST_INIT = 0.7;  // time limit to switch to a new test (maily to reset the timer)
+    // the test name of the timeout of a section switch, which test_timing::timeouts reads back
+    const string SWITCH_NAME = 'in switch from previous test';
     // TODO Prio 1 reduce!
     const float TIMEOUT_LOCALHOST = 1;  // max seconds that it should take to generate a view on localhost
     const int TIMEOUT_LIMIT_REST = 5;  // max seconds for a REST api call over http including the connection warmup of the first call and the config loading
@@ -497,6 +506,11 @@ class test_base
 
     private float $exe_start_time; // time when the test run has started (end the end time of all tests)
     private float $section_start_time; // time when the test section has been started
+    // the seconds without a test log line after which the log shows what runs: the response time target of config.yaml
+    // times PROGRESS_FACTOR, so that the own progress lines of a step e.g. of an import are not interrupted
+    private float $progress_sec = 0;
+    private int $progress_ob_level = 0; // the output buffers of the test run itself, so that a progress line is never collected
+    private string $last_test_name = ''; // so that a progress line names where the test run is
 
     // the counter of the error for the summery
     private int $error_counter;
@@ -546,6 +560,51 @@ class test_base
         // load the test config
         //$this->format = text_log_format::from($cfg->get_by([words::TEST, triples::OUTPUT_FORMAT]));
         //$this->level = level::from($cfg->get_by([words::TEST, words::LEVEL]));
+        $target_names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        $this->progress_sec = self::PROGRESS_FACTOR * (float)($cfg?->get_by($target_names,
+                def_shared::FALLBACK_RESPONSE_TIME_TARGET) ?? def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        $this->progress_ob_level = ob_get_level();
+        $this->attach_progress();
+    }
+
+    /**
+     * let the backend timing and the frontend steps write a progress line to the test log, so that the log shows
+     * what a long test does; called again by each assert, because a test may replace the frontend cache and the
+     * line names the test object that runs
+     *
+     * @return void
+     */
+    private function attach_progress(): void
+    {
+        global $sys;
+        global $ui_sys;
+        $running = fn(string $step) => $this->progress('running ' . $step . ', '
+            . round(microtime(true) - $this->section_start_time, 1) . ' sec after "' . $this->last_test_name . '"');
+        if ($sys?->times != null) {
+            $sys->times->on_switch = $running;
+        }
+        if ($ui_sys != null) {
+            $ui_sys->on_step = $running;
+        }
+    }
+
+    /**
+     * write a progress line if the test log has had no line for twice the response time target of config.yaml
+     *
+     * @param string $text what runs at the moment
+     * @return bool true if the progress line has been written
+     */
+    function progress(string $text): bool
+    {
+        global $log_txt;
+        global $sys;
+        // never within a collected output e.g. the echoed answer of an api call, which the line would change
+        if (ob_get_level() > $this->progress_ob_level) {
+            return false;
+        }
+        // and not shortly after a line of the system log e.g. the own progress of an import
+        $sys_log = isset($sys->log_txt) ? $sys->log_txt : null;
+        return $log_txt?->progress('progress: ' . $text, $this->progress_sec, $sys_log) ?? false;
     }
 
     function set_users(): void
@@ -635,9 +694,7 @@ class test_base
         // so a long timeout is used to avoid a false timeout
         $exe_max_time = test_base::TIMEOUT_LIMIT_LONG;
         if ($this->is_timeout($since_start, $exe_max_time)) {
-            $msg = $this->time_msg('in switch from previous test', $since_start, $exe_max_time);
-            $msg .= $this->duration_text($since_start);
-            $log_txt->echo_log($msg);
+            $log_txt->echo_log($this->time_msg(self::SWITCH_NAME, $since_start, $exe_max_time));
         }
         $this->section_start($new_start_time);
     }
@@ -675,7 +732,9 @@ class test_base
     {
         $msg = '';
         if ($this->is_timeout($duration, $exe_max_time)) {
-            $msg .= $this->timeout_msg() . $test_name . ' ' . $this->timeout_explain($duration);
+            // the seconds and the limit end the test name, so that test_timing::timeouts can read the name back
+            $msg .= $this->timeout_msg() . $test_name . $this->limit_text($duration, $exe_max_time);
+            $msg .= $this->timeout_explain($duration);
             $this->timeout_counter++;
         } else {
             $msg .= $this->ok_msg($test_name);
@@ -694,10 +753,25 @@ class test_base
         return $msg;
     }
 
+    /**
+     * @param float $expected the seconds of the test
+     * @return string the time categories of the test e.g. ", section db_read: 3.1 sec", empty if none is measured
+     */
     private function timeout_explain(float $expected): string
     {
         global $sys;
-        return $sys->times->section_report($expected);
+        $report = $sys?->times?->section_report($expected) ?? '';
+        return $report == '' ? '' : ', ' . $report;
+    }
+
+    /**
+     * @param float $duration the seconds of the test
+     * @param float $exe_max_time the seconds that the test may take
+     * @return string the seconds and the limit of a timeout e.g. ", took 4.5 of max 2 sec"
+     */
+    private function limit_text(float $duration, float $exe_max_time): string
+    {
+        return ', took ' . round($duration, 4) . ' of max ' . round($exe_max_time, 4) . ' sec';
     }
 
     private function ok_msg(string $test_name): string
@@ -950,6 +1024,28 @@ class test_base
         } else {
             return $this->assert_dsp($msg, false, 'null', $result, '', $exe_max_time);
         }
+    }
+
+    /**
+     * check that the result is not null e.g. that a search has found an object
+     *
+     * @param string $msg (unique) description of the test
+     * @param mixed $result the result of the previously called test
+     * @param string $searched what the test has searched e.g. the name of the object, shown if the result is null
+     * @return bool true is the result is fine
+     */
+    function assert_not_null(
+        string $msg,
+        mixed  $result,
+        string $searched,
+        float  $exe_max_time = self::TIMEOUT_LIMIT
+    ): bool
+    {
+        $ok = true;
+        if ($result === null) {
+            $ok = $this->assert_dsp($msg, false, $searched, 'null', '', $exe_max_time);
+        }
+        return $ok;
     }
 
     /**
@@ -1398,11 +1494,10 @@ class test_base
         } else {
             $needles = $needle;
         }
-        // the array keys are not relevant if only a few elements should be checked
-        $found = array_intersect($haystack, $needles);
-        // a needle that the haystack holds several times is contained once
-        $haystack = array_values(array_unique($found));
-        return $this->assert($msg, $haystack, $needles, $exe_max_time, $comment, $test_type);
+        // the needles that the haystack holds, each once and with the key of the needle, so that the
+        // diff names the needles that are missing and not the last positions of the needle list
+        $found = array_intersect($needles, $haystack);
+        return $this->assert($msg, $found, $needles, $exe_max_time, $comment, $test_type);
     }
 
     /**
@@ -2150,11 +2245,50 @@ class test_base
      */
     private function pinned_views_all(): array
     {
-        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
-        $pin_lst = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW]
-        [words::STARTUP][triples::PINNED_VIEWS] ?? [];
+        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
         unset($pin_lst[words::TOOLTIP_COMMENT]);
         return $pin_lst;
+    }
+
+    /**
+     * @return array the texts of the start page of config.yaml by their key of triples::START_TEXTS e.g. the welcome
+     *               text below the logo, '' for a text that config.yaml does not have
+     */
+    function start_texts(): array
+    {
+        $startup = $this->startup_config();
+        $result = [];
+        foreach (triples::START_TEXTS as $key) {
+            $result[$key] = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
+        }
+        return $result;
+    }
+
+    /**
+     * the major languages for the footer of the start page: every language of the database but a regional variant,
+     * whose code id has a "_" e.g. en_us for US English, in the order of the database
+     *
+     * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     */
+    function start_languages(): array
+    {
+        global $sys;
+        $result = [];
+        foreach ($sys->typ_lst->lan->lst() as $lan) {
+            if ($lan->code_id != null and !str_contains($lan->code_id, '_')) {
+                $result[$lan->code_id] = $lan->local_name ?? $lan->name();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the config.yaml part of the start page with e.g. the pinned views and the welcome text
+     */
+    private function startup_config(): array
+    {
+        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
+        return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
     }
 
     /**
@@ -2250,8 +2384,43 @@ class test_base
         } elseif ($file_type == test_files::JSON) {
             $actual = $lib->trim_json($actual);
             $expected = $lib->trim_json($expected);
+        } elseif ($file_type == test_files::PDF) {
+            $actual = $this->binary_compare_text($actual, $expected);
+            $expected = self::BINARY_SAME;
         }
         return $this->assert($test_name, $actual, $expected, $exe_max_time);
+    }
+
+    /**
+     * compare a binary file e.g. a pdf as a whole, because the char diff of the assert searches the rest of the actual
+     * file for each char that only the expected file has, which takes hours for a large change of a large file;
+     * the details of a changed pdf are shown by git diff, which shows a pdf as text
+     *
+     * @param string $actual the actual bytes e.g. the created pdf
+     * @param string $expected the expected bytes read from the test resource file
+     * @return string BINARY_SAME if all bytes are the same, otherwise the sizes and both parts from the first differing byte
+     */
+    private function binary_compare_text(string $actual, string $expected): string
+    {
+        if ($actual === $expected) {
+            return self::BINARY_SAME;
+        }
+        // the xor of the shorter length is zero up to the first differing byte
+        $pos = strspn($actual ^ $expected, "\0");
+        $actual_part = $this->binary_printable(substr($actual, $pos, self::BINARY_DIFF_CONTEXT));
+        $expected_part = $this->binary_printable(substr($expected, $pos, self::BINARY_DIFF_CONTEXT));
+        return strlen($actual) . ' bytes instead of ' . strlen($expected)
+            . ', first difference at byte ' . $pos
+            . ': "' . $actual_part . '" instead of "' . $expected_part . '"';
+    }
+
+    /**
+     * @param string $bytes a part of a binary file
+     * @return string the part with each char that is not printable ascii shown as a question mark
+     */
+    private function binary_printable(string $bytes): string
+    {
+        return preg_replace('/[^\x20-\x7E]/', '?', $bytes);
     }
 
     /**
@@ -6627,14 +6796,20 @@ class test_base
             // TODO Prio 3 create a ticket after version 0.1 where hopefully more than one developer is working on the project
         }
 
-        // show the execution time
-        if ($final_msg != '') {
+        // show the execution time, which a timeout line names already after the test name
+        $is_timeout_line = ($test_result and $this->is_timeout($since_start, $exe_max_time));
+        if ($final_msg != '' and !$is_timeout_line) {
             $final_msg .= $this->duration_text($since_start);
+        }
+        if ($final_msg != '') {
             $log_txt->echo_log($final_msg);
         }
-        flush();
-
         $this->total_tests++;
+        $this->last_test_name = $test_name;
+        // many fast tests that write no line are shown as one progress line per response time target
+        $this->progress($this->total_tests . ' tests, the last "' . $test_name . '"');
+        $this->attach_progress();
+        flush();
         $this->section_start($new_start_time);
 
         return $test_result;
@@ -6959,6 +7134,43 @@ class test_base
         curl_close($curl);
         $sys->times->switch();
         return $page;
+    }
+
+    /**
+     * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
+     * another page or program that has no session of this pod, to test the session check of a change
+     *
+     * @param string $url the complete url of the entry point with the id e.g. api/word/0
+     * @param string $token the anti csrf token sent in its header, empty to send none
+     * @param bool $with_session false to send the request without the session cookie
+     * @return array the http status code as text e.g. "401", which an assert compares, and the answer
+     */
+    function delete_with_session(string $url, string $token, bool $with_session = true): array
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $headers = [];
+        if ($token != '') {
+            $headers[] = api::CSRF_TOKEN_HEADER . ': ' . $token;
+        }
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        if ($with_session) {
+            curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
+        }
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, rest_ctrl::DELETE);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        $answer = curl_exec($curl);
+        if ($answer === false) {
+            $this->dsp_warning('deleting by ' . $url . ' failed due to ' . curl_error($curl));
+            $answer = '';
+        }
+        $status = (string)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        curl_close($curl);
+        $sys->times->switch();
+        return [$status, $answer];
     }
 
     /**

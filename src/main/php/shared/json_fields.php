@@ -53,6 +53,10 @@ class json_fields
     const string BODY = 'body';
     // the seconds per backend step of a slow api answer, which the frontend may use or ignore (see controller::with_time)
     const string API_TIME = 'api_time';
+    // a status line of a slow api call before its answer: the step that runs and the seconds so far (see api_status)
+    const string API_STATUS = 'api_status';
+    const string API_STATUS_STEP = 'step';
+    const string API_STATUS_SEC = 'sec';
     // only if an internal error has been logged: the log link per error and the answer as a json string
     // (see controller::json_with_internal_errors)
     const string INTERNAL_ERRORS = 'internal_errors';

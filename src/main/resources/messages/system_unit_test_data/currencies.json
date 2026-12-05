@@ -23,7 +23,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1786646",
+          "name": "Q66320",
           "type": "wikidata"
         }
       ]
@@ -64,20 +64,6 @@
         },
         {
           "name": "Q4916",
-          "type": "wikidata"
-        }
-      ]
-    },
-    {
-      "name": "Yen",
-      "description": "The yen (symbol: ¥; currency code: JPY) is the official currency of Japan. It is the third most-traded currency in the foreign exchange market after the United States dollar and the euro, and is widely used as a reserve currency. The yen is divided into 100 sen, though sen are no longer used in everyday transactions.",
-      "refs": [
-        {
-          "name": "Japanese_yen",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q8146",
           "type": "wikidata"
         }
       ]
@@ -177,7 +163,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q201356",
+          "name": "Q249321",
           "type": "wikidata"
         }
       ]
@@ -229,20 +215,6 @@
     {
       "name": "JPY",
       "description": "ISO 4217 alphabetic code for the Japanese yen."
-    },
-    {
-      "name": "Sterling",
-      "description": "Pound sterling (symbol: £; currency code: GBP) is the official currency of the United Kingdom and several British overseas territories and Crown Dependencies. It is the oldest currency still in continuous use and the fourth most-traded currency on the foreign exchange market. One pound is divided into 100 pence.",
-      "refs": [
-        {
-          "name": "Pound_sterling",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q25224",
-          "type": "wikidata"
-        }
-      ]
     },
     {
       "name": "GBP",
@@ -509,14 +481,6 @@
       "description": "Symbol or abbreviation for the Argentine peso."
     },
     {
-      "name": "Other",
-      "description": "Residual category aggregating all currencies not individually itemised in this dataset."
-    },
-    {
-      "name": "Total",
-      "description": "The complete sum across all categories, with no items excluded."
-    },
-    {
       "name": "dollar"
     },
     {
@@ -607,7 +571,12 @@
       "name": "rand"
     },
     {
-      "name": "South Africa"
+      "name": "south",
+      "description": "the direction towards the South Pole; in a place name the southern part of a region"
+    },
+    {
+      "name": "Africa",
+      "description": "the second-largest continent, south of Europe between the Atlantic and the Indian Ocean"
     },
     {
       "name": "real",
@@ -756,11 +725,13 @@
       "name": "exchange"
     },
     {
-      "name": "source",
-      "description": "The origin or starting point of something. In a currency conversion, the source side refers to the currency being converted from."
+      "name": "source"
     },
     {
       "name": "target"
+    },
+    {
+      "name": "conversion"
     }
   ],
   "triples": [
@@ -771,10 +742,17 @@
       "to": "exchange"
     },
     {
+      "name": "source (conversion)",
+      "description": "In a currency conversion, the source side refers to the currency being converted from.",
+      "from": "source",
+      "verb": "must be one of",
+      "to": "conversion"
+    },
+    {
       "name": "source currency",
       "from": "currency",
       "verb": "can be",
-      "to": "source"
+      "to": "source (conversion)"
     },
     {
       "name": "target currency",
@@ -1113,6 +1091,12 @@
           "type": "wikipedia"
         }
       ]
+    },
+    {
+      "name": "South Africa",
+      "from": "south",
+      "verb": "of",
+      "to": "Africa"
     },
     {
       "name": "South African rand",
@@ -1465,6 +1449,7 @@
     },
     {
       "name": "proportion of daily volume",
+      "description": "The share of total foreign exchange daily turnover attributable to a given currency in one month, e.g. April 2022, as reported in the BIS Triennial Central Bank Survey. Because each transaction involves two currencies, the proportions across all currencies sum to 200 percent.",
       "from": "proportion",
       "verb": "of",
       "to": "daily volume"
@@ -1476,24 +1461,10 @@
       "to": "2019"
     },
     {
-      "name": "Proportion of daily volume April 2019",
-      "description": "The share of total foreign exchange daily turnover attributable to a given currency in April 2019, as reported in the BIS Triennial Central Bank Survey. Because each transaction involves two currencies, the proportions across all currencies sum to 200 percent.",
-      "from": "proportion of daily volume",
-      "verb": "of",
-      "to": "April 2019"
-    },
-    {
       "name": "April 2022",
       "from": "April",
       "verb": "of",
       "to": "2022"
-    },
-    {
-      "name": "Proportion of daily volume April 2022",
-      "description": "The share of total foreign exchange daily turnover attributable to a given currency in April 2022, as reported in the BIS Triennial Central Bank Survey. Because each transaction involves two currencies, the proportions across all currencies sum to 200 percent.",
-      "from": "proportion of daily volume",
-      "verb": "of",
-      "to": "April 2022"
     },
     {
       "name": "growth rate",
@@ -1513,12 +1484,6 @@
       "from": "2019",
       "verb": "to",
       "to": "2022"
-    },
-    {
-      "name": "Growth rate (2019–2022)",
-      "from": "growth rate",
-      "verb": "of",
-      "to": "2019 to 2022"
     },
     {
       "name": "average turnover",
@@ -1640,7 +1605,7 @@
       "to": "Japanese yen"
     },
     {
-      "from": "Sterling",
+      "from": "Pound (sterling)",
       "verb": "is a",
       "to": "currency"
     },
@@ -1652,7 +1617,7 @@
     {
       "from": "GBP",
       "verb": "is symbol for",
-      "to": "Sterling"
+      "to": "Pound (sterling)"
     },
     {
       "from": "£",
@@ -1662,7 +1627,7 @@
     {
       "from": "£",
       "verb": "is symbol for",
-      "to": "Sterling"
+      "to": "Pound (sterling)"
     },
     {
       "from": "Renminbi",
@@ -2145,6 +2110,8 @@
       "to": "Symbol or abbreviation"
     },
     {
+      "name": "Rp (Indonesian rupiah)",
+      "description": "Rp as the symbol for the Indonesian rupiah",
       "from": "Rp",
       "verb": "is symbol for",
       "to": "Indonesian rupiah"
@@ -2520,47 +2487,17 @@
       "to": "Argentine peso"
     },
     {
-      "from": "Other",
-      "verb": "is a",
-      "to": "currency"
-    },
-    {
-      "from": "total",
-      "verb": "is a",
-      "to": "currency"
-    },
-    {
-      "from": "total",
-      "verb": "is a",
-      "to": "ISO 4217 code"
-    },
-    {
-      "from": "total",
-      "verb": "is symbol for",
-      "to": "total"
-    },
-    {
-      "from": "total",
-      "verb": "is a",
-      "to": "Symbol or abbreviation"
+      "name": "other currency",
+      "from": "currency",
+      "verb": "kind of",
+      "to": "other",
+      "description": "all currencies that the BIS survey does not list on their own, summed up as one residual row"
     },
     {
       "from": "US-Dollar",
       "verb": "is alias of",
       "to": "US dollar",
       "description": "The new file uses 'US-Dollar' while the original enriched dataset uses 'US dollar'. Both names refer to the same currency (USD)."
-    },
-    {
-      "from": "Sterling",
-      "verb": "is alias of",
-      "to": "Pound (sterling)",
-      "description": "The new file uses 'Sterling' while the original enriched dataset uses 'Pound (sterling)'. Both names refer to the same currency (GBP)."
-    },
-    {
-      "from": "Yen",
-      "verb": "is alias of",
-      "to": "Japanese yen",
-      "description": "'Yen' (used in the original dataset) and 'Japanese yen' (used in the new file) refer to the same currency (JPY)."
     },
     {
       "name": "in EUR",
@@ -2703,7 +2640,7 @@
     },
     {
       "words": [
-        "Yen",
+        "Japanese yen",
         "daily average turnover",
         "total",
         "million",
@@ -2781,7 +2718,7 @@
     },
     {
       "words": [
-        "Other",
+        "other currency",
         "daily average turnover",
         "total",
         "million",
@@ -2795,695 +2732,898 @@
     {
       "words": [
         "US dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 88.3,
+      "number": 0.883,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "US dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 88.5,
+      "number": 0.885,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "US dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Euro",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 32.3,
+      "number": 0.323,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Euro",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 30.5,
+      "number": 0.305,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Euro",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 5.5,
+      "number": -0.055,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Japanese yen",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 16.8,
+      "number": 0.168,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Japanese yen",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 16.7,
+      "number": 0.167,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Japanese yen",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 0.6,
+      "number": -0.006,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
-        "Sterling",
-        "Proportion of daily volume April 2019"
+        "Pound (sterling)",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 12.8,
+      "number": 0.128,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
-        "Sterling",
-        "Proportion of daily volume April 2022"
+        "Pound (sterling)",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 12.9,
+      "number": 0.129,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
-        "Sterling",
-        "Growth rate (2019–2022)"
+        "Pound (sterling)",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 0.7,
+      "number": 0.007,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Renminbi",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 4.3,
+      "number": 0.043,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Renminbi",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 7,
+      "number": 0.07,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Renminbi",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 62.7,
+      "number": 0.627,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Australian dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 6.8,
+      "number": 0.068,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Australian dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 6.4,
+      "number": 0.064,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Australian dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 5.8,
+      "number": -0.058,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Canadian dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 5,
+      "number": 0.05,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Canadian dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 6.2,
+      "number": 0.062,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Canadian dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 24,
+      "number": 0.24,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Swiss franc",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 4.9,
+      "number": 0.049,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Swiss franc",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 5.2,
+      "number": 0.052,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Swiss franc",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 6.1,
+      "number": 0.061,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Hong Kong dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 3.5,
+      "number": 0.035,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Hong Kong dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 2.6,
+      "number": 0.026,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Hong Kong dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 25.7,
+      "number": -0.257,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Singapore dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.8,
+      "number": 0.018,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Singapore dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 2.4,
+      "number": 0.024,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Singapore dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 33.3,
+      "number": 0.333,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Swedish krona",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 2,
+      "number": 0.02,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Swedish krona",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 2.2,
+      "number": 0.022,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Swedish krona",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 10,
+      "number": 0.1,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "South Korean won",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 2,
+      "number": 0.02,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "South Korean won",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 1.9,
+      "number": 0.019,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "South Korean won",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 5,
+      "number": -0.05,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Norwegian krone",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.8,
+      "number": 0.018,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Norwegian krone",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 1.7,
+      "number": 0.017,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Norwegian krone",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 5.5,
+      "number": -0.055,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "New Zealand dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 2.1,
+      "number": 0.021,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "New Zealand dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 1.7,
+      "number": 0.017,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "New Zealand dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 19,
+      "number": -0.19,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Indian rupee",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.7,
+      "number": 0.017,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Indian rupee",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 1.6,
+      "number": 0.016,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Indian rupee",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 5.8,
+      "number": -0.058,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Mexican peso",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.7,
+      "number": 0.017,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Mexican peso",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 1.5,
+      "number": 0.015,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Mexican peso",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 11.7,
+      "number": -0.117,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "New Taiwan dollar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.9,
+      "number": 0.009,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "New Taiwan dollar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 1.1,
+      "number": 0.011,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "New Taiwan dollar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 22.2,
+      "number": 0.222,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "South African rand",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.1,
+      "number": 0.011,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "South African rand",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.01,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "South African rand",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": -0.09,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Brazilian real",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.011,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Brazilian real",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.009,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Brazilian real",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": -0.181,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Danish krone",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.006,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Danish krone",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.007,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Danish krone",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": 0.166,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Polish złoty",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.006,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Polish złoty",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.007,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Polish złoty",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": 0.166,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Thai baht",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.005,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Thai baht",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Thai baht",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": -0.2,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Israeli new shekel",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.003,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Israeli new shekel",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Israeli new shekel",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": 0.333,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Indonesian rupiah",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Indonesian rupiah",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Indonesian rupiah",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": 0,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "Czech koruna",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Czech koruna",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "Czech koruna",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
+      ],
+      "number": 0,
+      "source": "Wikipedia Template:Most traded currencies"
+    },
+    {
+      "words": [
+        "UAE dirham",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
+      ],
+      "number": 0.002,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "UAE dirham",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
+      ],
+      "number": 0.004,
+      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
+    },
+    {
+      "words": [
+        "UAE dirham",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 1,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "South African rand",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 9,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Brazilian real",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 1.1,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Brazilian real",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.9,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Brazilian real",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 18.1,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Danish krone",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.6,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Danish krone",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.7,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Danish krone",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 16.6,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Polish złoty",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.6,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Polish złoty",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.7,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Polish złoty",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 16.6,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Thai baht",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.5,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Thai baht",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Thai baht",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 20,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Israeli new shekel",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.3,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Israeli new shekel",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Israeli new shekel",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 33.3,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Indonesian rupiah",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Indonesian rupiah",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Indonesian rupiah",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 0,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "Czech koruna",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Czech koruna",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "Czech koruna",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 0,
-      "source": "Wikipedia Template:Most traded currencies"
-    },
-    {
-      "words": [
-        "UAE dirham",
-        "Proportion of daily volume April 2019"
-      ],
-      "number": 0.2,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "UAE dirham",
-        "Proportion of daily volume April 2022"
-      ],
-      "number": 0.4,
-      "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
-    },
-    {
-      "words": [
-        "UAE dirham",
-        "Growth rate (2019–2022)"
-      ],
-      "number": 100,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Turkish lira",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.1,
+      "number": 0.011,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Turkish lira",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.4,
+      "number": 0.004,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Turkish lira",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 63.6,
+      "number": -0.636,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Hungarian forint",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.4,
+      "number": 0.004,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Hungarian forint",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.3,
+      "number": 0.003,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Hungarian forint",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 25,
+      "number": -0.25,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Chilean peso",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.3,
+      "number": 0.003,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Chilean peso",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.3,
+      "number": 0.003,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Chilean peso",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3491,23 +3631,30 @@
     {
       "words": [
         "Saudi riyal",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Saudi riyal",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Saudi riyal",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3515,47 +3662,61 @@
     {
       "words": [
         "Philippine peso",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.3,
+      "number": 0.003,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Philippine peso",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Philippine peso",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 33.3,
+      "number": -0.333,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Malaysian ringgit",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Malaysian ringgit",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Malaysian ringgit",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3563,23 +3724,30 @@
     {
       "words": [
         "Colombian peso",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Colombian peso",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Colombian peso",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3587,47 +3755,61 @@
     {
       "words": [
         "Russian ruble",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.1,
+      "number": 0.011,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Russian ruble",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.2,
+      "number": 0.002,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Russian ruble",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 81.8,
+      "number": -0.818,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "Romanian leu",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.1,
+      "number": 0.001,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Romanian leu",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.1,
+      "number": 0.001,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Romanian leu",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3635,23 +3817,30 @@
     {
       "words": [
         "Peruvian sol",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.1,
+      "number": 0.001,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Peruvian sol",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 0.1,
+      "number": 0.001,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Peruvian sol",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3659,7 +3848,9 @@
     {
       "words": [
         "Bahraini dinar",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
       "number": 0,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
@@ -3667,7 +3858,9 @@
     {
       "words": [
         "Bahraini dinar",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
       "number": 0,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
@@ -3675,7 +3868,10 @@
     {
       "words": [
         "Bahraini dinar",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3683,7 +3879,9 @@
     {
       "words": [
         "Bulgarian lev",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
       "number": 0,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
@@ -3691,7 +3889,9 @@
     {
       "words": [
         "Bulgarian lev",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
       "number": 0,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
@@ -3699,7 +3899,10 @@
     {
       "words": [
         "Bulgarian lev",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
       "number": 0,
       "source": "Wikipedia Template:Most traded currencies"
@@ -3707,15 +3910,19 @@
     {
       "words": [
         "Argentine peso",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 0.1,
+      "number": 0.001,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "Argentine peso",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
       "number": 0,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
@@ -3723,49 +3930,63 @@
     {
       "words": [
         "Argentine peso",
-        "Growth rate (2019–2022)"
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 100,
+      "number": -1,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
-        "Other",
-        "Proportion of daily volume April 2019"
+        "other currency",
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 1.8,
+      "number": 0.018,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
-        "Other",
-        "Proportion of daily volume April 2022"
+        "other currency",
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 2.3,
+      "number": 0.023,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
-        "Other",
-        "Growth rate (2019–2022)"
+        "other currency",
+        "proportion of daily volume",
+        "growth rate",
+        "2019 to 2022",
+        "percent"
       ],
-      "number": 27.7,
+      "number": 0.277,
       "source": "Wikipedia Template:Most traded currencies"
     },
     {
       "words": [
         "total",
-        "Proportion of daily volume April 2019"
+        "proportion of daily volume",
+        "April 2019",
+        "percent"
       ],
-      "number": 200,
+      "number": 2,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     },
     {
       "words": [
         "total",
-        "Proportion of daily volume April 2022"
+        "proportion of daily volume",
+        "April 2022",
+        "percent"
       ],
-      "number": 200,
+      "number": 2,
       "source": "BIS Triennial Central Bank Survey 2022: Currency distribution of OTC foreign exchange turnover"
     }
   ],

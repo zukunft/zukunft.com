@@ -47,8 +47,10 @@ include_once paths::SHARED_ENUM . 'user_statuum.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'files.php';
+include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'sources.php';
@@ -78,10 +80,12 @@ include_once test_paths::UTILS . 'test_cleanup.php';
 include_once test_paths::UTILS . 'test_differences.php';
 include_once test_paths::UTILS . 'test_object_overview.php';
 include_once test_paths::UTILS . 'test_timing.php';
+include_once test_paths::UTILS . 'wikidata_ref_check.php';
 include_once test_paths::UNIT_WORKFLOW . 'url_test_base.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'word_names.php';
+include_once test_paths::CONST . 'triple_names.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as files_cfg;
@@ -92,6 +96,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_statuum;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
+use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
@@ -105,6 +110,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
@@ -119,17 +125,22 @@ use Zukunft\ZukunftCom\test\php\utils\code_test_coverage;
 use Zukunft\ZukunftCom\test\php\utils\code_user_message_exceptions;
 use Zukunft\ZukunftCom\test\php\utils\json_validation;
 use Zukunft\ZukunftCom\test\php\utils\math_function_report;
+use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\utils\test_differences;
 use Zukunft\ZukunftCom\test\php\utils\test_object_overview;
 use Zukunft\ZukunftCom\test\php\utils\test_timing;
+use Zukunft\ZukunftCom\test\php\utils\wikidata_ref_check;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\unit_workflow\url_test_base;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
 use ReflectionClass;
 use ReflectionClassConstant;
+use ReflectionMethod;
 
 class coding_rule_tests
 {
@@ -157,6 +168,107 @@ class coding_rule_tests
         . 'except in the system language, which shows the message id itself, and each document of the about page '
         . 'needs a translation with the same headings per level, which src/main/resources/translations/docs.csv names' . "\n\n";
     const string TRANSLATION_FINDINGS_NONE = 'no findings';
+    // word names for the tests of the joined word checks of json_validation
+    const string WORD_HYPHEN = 'smoke-free';
+    const string WORD_HYPHEN_PROPER = 'Guinea-Bissau';
+    const string WORD_HYPHEN_DATE = '2024-12-31';
+    const string WORD_DIGIT_LETTER = 'CO2eq';
+    const string WORD_COMBINED = 'CHFPerShare';
+    const array WORD_COMBINED_PARTS = ['chf', 'per', 'share'];
+    const string WORD_UNIT_SYMBOL = 'kWh';
+    const string WORD_WITH_PREFIX = 'pre-carriage';
+    // a slash, a middle dot and a dot operator join the symbols of a unit, also between upper case parts
+    const array WORD_UNIT_JOINED = ['CHF/MWh', 'kWp·a', 'kW⋅h'];
+    const string WORD_ACRONYM_SLASH = 'P/E';
+    const string WORD_ABBREVIATION = 'St. Gallen';
+    const string WORD_PROPER = 'Burkina Faso';
+    const string WORD_PROPER_COMBINED = 'South Africa';
+    const array WORD_PROPER_COMBINED_PARTS = ['south', 'africa'];
+    const string WORD_PROPER_BRACKET = 'Saint Martin (French part)';
+    const string WORD_PROPER_LOWER_PART = 'Saint Martin french part';
+    const string WORD_ISIN = 'DE000BASF111';
+    const string WORD_ISIN_WRONG_CHECK_DIGIT = 'DE000BASF112';
+    const string WORD_ISIN_COMBINED = 'US02209S1033';
+    const array WORD_ISIN_COMBINED_PARTS = ['us', 's'];
+    // the words with several meanings that the data names only by a meaning (json_word_meaning_tests)
+    const array WORDS_WITH_MEANINGS = [word_names::UNION, word_names::MULTIPLE, word_names::ETH, word_names::RP];
+    // a test log with three timeouts, one with a test name that contains " section ", and lines that are no timeout:
+    // an ok line, a progress line, a failed test and a section header that names a timeout
+    const string TIMEOUT_NAME = 'word load section by id';
+    const string TIMEOUT_API_NAME = 'api get word';
+    const string TIMEOUT_LOG = "000.0000 db read word \n"
+        . "003.0000 ok word load, took 0.01 seconds\n"
+        . "004.0000 progress: running db_read, 3.2 sec after \"timeout: word load\"\n"
+        . "005.0000 timeout: " . self::TIMEOUT_NAME . ", took 4.5 of max 2 sec, section db_read: 3.1 sec"
+        . " [load word: 2.5 sec, others below 0.5 sec: 0.6 sec], not_specified: 1.2 sec -> measured 4.3 / unmeasured 0.2\n"
+        . "006.0000 ERROR add word view: \n"
+        . "006.0000 actual: timeout: inside a failed test, took 9 of max 1 sec\n"
+        . "006.0000 , took 0.1178 seconds\n"
+        . "007.0000 api timeout check \n"
+        . "009.0000 timeout: " . test_base::SWITCH_NAME . ", took 30.5 of max 20 sec\n"
+        . "010.0000 timeout: " . self::TIMEOUT_API_NAME . ", took 3 of max 2 sec, section api: 2.9 sec\n";
+    // the first timeout of TIMEOUT_LOG: section, runtime, test name, seconds, limit and the time categories with steps
+    const array TIMEOUT_EXPECTED = ['db read word', 5.0, self::TIMEOUT_NAME, 4.5, 2.0, [
+        'db_read' => [3.1, ['load word' => 2.5, 'others below 0.5 sec' => 0.6]],
+        'not_specified' => [1.2, []]
+    ]];
+    // a wbgetentities answer with the item of mathematics, a page without item and an id without item
+    const string WIKIDATA_ANSWER = '{"entities":{"-1":{"site":"enwiki","title":"Maths","missing":""},'
+        . '"' . refs::MATH_KEY . '":{"type":"item","id":"' . refs::MATH_KEY . '",'
+        . '"labels":{"en":{"language":"en","value":"' . words::MATH . '"}},'
+        . '"sitelinks":{"enwiki":{"site":"enwiki","title":"' . refs::MATH_WIKIPEDIA_KEY . '","badges":[]}}},'
+        . '"' . refs::CHANGE_NEW_KEY . '":{"id":"' . refs::CHANGE_NEW_KEY . '","missing":""}},"success":1}';
+    // the answer of wikidata to a request with an id that is too big, which fails the whole request
+    const string WIKIDATA_ERROR_ID = 'Q99999999999999';
+    const string WIKIDATA_ERROR_ANSWER = '{"error":{"code":"no-such-entity","id":"' . self::WIKIDATA_ERROR_ID . '"}}';
+    // a wikipedia page that redirects to the page of mathematics and the answer of wikipedia that says so
+    const string WIKIPEDIA_REDIRECT = 'Maths';
+    const string WIKIPEDIA_REDIRECT_ANSWER = '{"batchcomplete":"","query":{"redirects":[{"from":"'
+        . self::WIKIPEDIA_REDIRECT . '","to":"' . refs::MATH_WIKIPEDIA_KEY . '"}],"pages":{}}}';
+    // a wikipedia ref with an underscore and a section, and the page title that wikidata links
+    const string WIKIPEDIA_SLUG = 'mathematical_constant#Pi';
+    const string WIKIPEDIA_TITLE = 'Mathematical constant';
+    // the seeded verbs that no code reads: a verb that is added to verbs.json without code that reads it fails
+    // verb_code_read_tests, and so does a verb of this list as soon as code reads it, so that the list stays exact
+    const array VERBS_WITHOUT_CODE = [
+        // only used by the triples of the data, whose meaning is shown, but not calculated
+        verbs::BETWEEN, verbs::BY_PARTS, verbs::CAN_HAVE, verbs::CAN_GET, verbs::SCALED, verbs::WEIGHTED,
+        verbs::EXPECTED_FROM, verbs::CAN_CAUSE, verbs::INFLUENCE, verbs::REDUCES, verbs::COMPETES, verbs::ISSUE,
+        verbs::EXPLAINS, verbs::EVIDENCE,
+        // neither read by code nor used by the main data, they wait for their code (docs/llm/json_structure.md)
+        verbs::SELECTOR, verbs::TIME_STEP, verbs::TERM_STEP, verbs::ENABLES, verbs::ADDS_TO, verbs::AIMS_TO_TRIGGER,
+        verbs::LOWERS_BARRIER, verbs::USED_BY, verbs::CAN_BE_MADE_OF, verbs::CAN_BE_PACKED_IN, verbs::ANALOGOUS,
+        verbs::SINGLE_ATTEMPT, verbs::TERM_NEED_STEP
+    ];
+    // the potential loss that the add view asks for, a global problem with its potential loss and one without
+    const array MANDATORY_VALUE_SAMPLE = [
+        json_fields::TRIPLES => [
+            [
+                json_fields::NAME => triple_names::GLOBAL_PROBLEM_LOSS,
+                json_fields::EX_FROM => triple_names::GLOBAL_PROBLEM,
+                json_fields::EX_VERB => verbs::HAS_NAME,
+                json_fields::EX_TO => triple_names::POTENTIAL_LOSS
+            ],
+            [
+                json_fields::EX_FROM => triple_names::GLOBAL_PROBLEM_LOSS,
+                json_fields::EX_VERB => verbs::CAN_BE_NAME,
+                json_fields::EX_TO => triples::SYSTEM_ADD_MANDATORY
+            ],
+            [
+                json_fields::EX_FROM => word_names::POPULISM,
+                json_fields::EX_VERB => verbs::IS_NAME,
+                json_fields::EX_TO => triple_names::GLOBAL_PROBLEM
+            ],
+            [
+                json_fields::EX_FROM => word_names::POVERTY,
+                json_fields::EX_VERB => verbs::IS_NAME,
+                json_fields::EX_TO => triple_names::GLOBAL_PROBLEM
+            ]
+        ],
+        json_fields::VALUES => [
+            [json_fields::WORDS => [word_names::POPULISM, triple_names::POTENTIAL_LOSS], json_fields::NUMBER => 1]
+        ]
+    ];
 
     // the text of a stub that a child class must overwrite e.g. 'name not overwritten by ' . $this::class
     const string STUB_MARK = 'not overwritten by';
@@ -363,6 +475,8 @@ class coding_rule_tests
         // negative: only the given number of slowest sections is listed
         $test_name = '... but only the given number of the slowest sections';
         $t->assert_text_not_contains($test_name, $tim_md, '| db read word | 1.0 |');
+        $this->test_timeouts_tests($t);
+        $this->wikidata_ref_check_tests($t);
 
         // the test differences report lists each test call and a test call in a comment as switched off
         $test_name = 'a test call and a commented test call are listed in their order';
@@ -496,6 +610,10 @@ class coding_rule_tests
         // TODO Prio 3 maybe switch it on as a warning
         //$this->json_no_measured_value_tests($t);
         $this->json_value_source_tests($t);
+        $this->json_word_space_tests($t);
+        $this->json_word_join_tests($t);
+        $this->json_word_meaning_tests($t);
+        $this->json_mandatory_value_tests($t);
         $this->json_value_number_type_tests($t);
         $this->json_source_link_tests($t);
         $this->json_view_component_defined_tests($t);
@@ -505,6 +623,7 @@ class coding_rule_tests
 
         $t->subheader($ts . 'verb consistency');
         $this->verb_group_tests($t);
+        $this->verb_code_read_tests($t);
         $this->json_verb_defined_tests($t);
 
         $t->subheader($ts . 'path consts');
@@ -1255,9 +1374,9 @@ class coding_rule_tests
     /**
      * verify that the source check of json_validation lists a measured value without a source
      * and a source that the file does not define, but neither an assumed, modelled or calculated
-     * value, a setting of an input field nor a value with a defined source; the main data is only
-     * listed in docs/json_findings.md and not asserted, because many values still wait for their
-     * source
+     * value, a setting of an input field, a value template of a csv format nor a value with a defined source; asserted
+     * for the use cases, while the other main data is only listed in docs/json_findings.md, because many values still
+     * wait for their source
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1315,6 +1434,18 @@ class coding_rule_tests
         $test_name = '... but a measured value next to the table setting phrases still needs a source';
         $t->assert_false($test_name, in_array(words::YEAR, $chk->source_exempt_phrases()));
 
+        // convert_csv multiplies the number of a value template with a cell and writes it with the source of the csv
+        $test_name = 'a value template of a csv format without a source is not listed';
+        $fmt_arr = json_decode(file_get_contents(files_cfg::BANK_POSITION_CSV_FILE), true);
+        $hits = $chk->value_source_hits($fmt_arr);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a value of the format file that names no column of the csv is no template
+        $test_name = '... but a measured value of the format file still needs a source';
+        $fmt_arr[json_fields::VALUES] = [[json_fields::WORDS => $phr_names, json_fields::NUMBER => 1]];
+        $hits = $chk->value_source_hits($fmt_arr);
+        $missing_key = json_validation::SOURCE_MISSING . ' - ' . json_encode($phr_names, json_validation::SAMPLE_ENCODING);
+        $t->assert($test_name, array_keys($hits), [$missing_key]);
+
         $test_name = 'a value with a source of the file is not listed';
         $val = [json_fields::WORDS => $phr_names, json_fields::SOURCE_NAME => sources::WIKIDATA];
         $src = [json_fields::NAME => sources::WIKIDATA];
@@ -1326,6 +1457,263 @@ class coding_rule_tests
         $src_key = json_validation::SOURCE_NOT_IN_FILE . ' "' . sources::WIKIDATA . '" - '
             . json_encode($phr_names, json_validation::SAMPLE_ENCODING);
         $t->assert($test_name, array_keys($hits), [$src_key]);
+
+        // a use case shows the source of each number, so every measured number names a study of its file
+        $test_name = 'every measured value of a use case names a source of its file';
+        $uc_hits = [];
+        foreach ($chk->json_file_list(files_cfg::USE_CASE_PATH) as $uc_path) {
+            $uc_arr = json_decode(file_get_contents($uc_path), true) ?? [];
+            foreach (array_keys($chk->value_source_hits($uc_arr)) as $hit) {
+                $uc_hits[] = basename($uc_path) . ': ' . $hit;
+            }
+        }
+        $t->assert($test_name, $uc_hits, []);
+        $npp_arr = json_decode(file_get_contents(files_cfg::NPP_CH_VOTE_FILE), true);
+        // an assumed value is exempt from the check, so the study that an assumption rests on is asserted here
+        $test_name = '... and the assumed reserve cost names the source of its cost per kW';
+        $rsv_vals = array_filter($npp_arr[json_fields::VALUES], fn($val) => $val[json_fields::WORDS] ==
+            [triple_names::NEW_NPP_VOTE, triple_names::RESERVE_COST, words::ASSUMED, triple_names::CHF_PER_MWH]);
+        $rsv_src = array_column($rsv_vals, json_fields::SOURCE_NAME);
+        $t->assert($test_name, $chk->value_source_hits([json_fields::SOURCES => $npp_arr[json_fields::SOURCES],
+            json_fields::VALUES => $rsv_vals]), []);
+        $test_name = '... which is one source';
+        $t->assert($test_name, count($rsv_src), 1);
+        // negative: a measured value of the file without its source is listed
+        $test_name = '... but a measured value of the Swiss NPP vote without its source is listed';
+        $npp_vals = array_values(array_filter($npp_arr[json_fields::VALUES], fn($val) => isset($val[json_fields::SOURCE_NAME])
+            and !in_array(words::ASSUMED, $val[json_fields::WORDS])));
+        unset($npp_vals[0][json_fields::SOURCE_NAME]);
+        $t->assert($test_name, count($chk->value_source_hits([json_fields::VALUES => [$npp_vals[0]]])), 1);
+    }
+
+    /**
+     * verify that no word of the main data has a space, because a composition belongs in a triple of the single
+     * words, and that the check of json_validation lists a word with a space or an abbreviation, but neither a proper
+     * noun nor a percent typed word, which stays a word, because a percent typed triple is a ratio unit that is never
+     * shown times 100 (phrase::is_ratio_unit)
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_word_space_tests(test_cleanup $t): void
+    {
+        $test_name = 'no word of the main data has a space';
+        $chk = new json_validation();
+        $names = [];
+        foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
+            $json = json_decode(file_get_contents($file_path), true);
+            $hits = is_array($json) ? $chk->word_space_hits($json) : [];
+            foreach (array_keys($hits) as $name) {
+                $names[] = basename($file_path) . ' - ' . $name;
+            }
+        }
+        $t->assert($test_name, implode(', ', $names), '');
+
+        $test_name = 'a word with a space is listed';
+        $space_name = words::PERCENT . ' ' . words::YEAR;
+        $wrd = [json_fields::NAME => $space_name];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), ['"' . $space_name . '"']);
+        // negative: a percent typed word with a space is not listed
+        $test_name = '... but not a percent typed word';
+        $wrd[json_fields::TYPE_NAME] = phrase_types::PERCENT;
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a name with an abbreviation is listed, because the abbreviation is a word of its own';
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_ABBREVIATION]]]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_ABBREVIATION . '"']);
+        // negative: a proper noun keeps its space
+        $test_name = '... but not a proper noun';
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER]]]);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not a proper noun with a qualifier in brackets';
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_BRACKET]]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a lower case part outside the brackets is a common noun of its own
+        $test_name = 'a proper noun with a lower case part is listed';
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_LOWER_PART]]]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_PROPER_LOWER_PART . '"']);
+
+        $test_name = 'a converter input is no import file, so it is not checked';
+        $wiki_files = $chk->json_file_list(test_paths::IMPORT_WIKIPEDIA);
+        $t->assert_contains_not($test_name, $wiki_files, test_files::IMPORT_CURRENCY_WIKI);
+        // negative: the converted json of the same folder is checked
+        $test_name = '... but the converter output is';
+        $t->assert_contains($test_name, $wiki_files, test_files::IMPORT_CURRENCY_CONVERT);
+    }
+
+    /**
+     * verify that the checks of json_validation list a word that joins other words by a hyphen, a slash or a dot, by a
+     * number followed by letters, by the case of its parts or as a proper noun of known words, but neither a proper
+     * noun with a hyphen, a number nor a name of the exceptions file, and that the main data has no such word
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_word_join_tests(test_cleanup $t): void
+    {
+        $test_name = 'no word of the main data is combined of other words';
+        $chk = new json_validation();
+        $main = [];
+        foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
+            $json = json_decode(file_get_contents($file_path), true);
+            if (is_array($json)) {
+                $main[$file_path] = $json;
+            }
+        }
+        $known = $chk->known_word_names($main);
+        $exceptions = $chk->word_exceptions();
+        $names = [];
+        $joined = [];
+        foreach ($main as $file_path => $json) {
+            foreach (array_keys($chk->word_combined_hits($json, $known, $exceptions)) as $name) {
+                $names[] = basename($file_path) . ' - ' . $name;
+            }
+            foreach (array_keys($chk->word_join_hits($json, $exceptions)) as $name) {
+                $joined[] = basename($file_path) . ' - ' . $name;
+            }
+        }
+        $t->assert($test_name, implode(', ', $names), '');
+        $test_name = 'no word of the main data is joined by a hyphen or a number followed by letters';
+        $t->assert($test_name, implode(', ', $joined), '');
+
+        $test_name = 'a word joined by a hyphen is listed';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_HYPHEN]]], []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_HYPHEN . '"']);
+        // negative: a proper noun and a date keep their hyphen
+        $test_name = '... but not a proper noun with a hyphen';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_HYPHEN_PROPER]]], []);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not a date';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_HYPHEN_DATE]]], []);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a word with a number followed by letters is listed';
+        $digit_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_DIGIT_LETTER]]];
+        $hits = $chk->word_join_hits($digit_json, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_DIGIT_LETTER . '"']);
+        // negative: a name of the exceptions file is not listed
+        $test_name = '... but not if it is a known exception';
+        $hits = $chk->word_join_hits($digit_json, [self::WORD_DIGIT_LETTER]);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not if it is an ISIN, which is an external key';
+        $hits = $chk->word_join_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_ISIN]]], []);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a wrong check digit makes the name no ISIN
+        $test_name = 'a name like an ISIN with a wrong check digit is listed';
+        $wrong_isin_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_ISIN_WRONG_CHECK_DIGIT]]];
+        $hits = $chk->word_join_hits($wrong_isin_json, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_ISIN_WRONG_CHECK_DIGIT . '"']);
+
+        $test_name = 'a word after a prefix is listed, because the prefix is a word of its own';
+        $prefix_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_WITH_PREFIX]]];
+        $hits = $chk->word_join_hits($prefix_json, $exceptions);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_WITH_PREFIX . '"']);
+
+        $test_name = 'a unit joined by a slash or a dot is listed, because it is the symbol of a triple';
+        $unit_words = array_map(fn(string $name) => [json_fields::NAME => $name], self::WORD_UNIT_JOINED);
+        $hits = $chk->word_join_hits([json_fields::WORDS => $unit_words], $exceptions);
+        $expected = array_map(fn(string $name) => '"' . $name . '"', self::WORD_UNIT_JOINED);
+        $t->assert($test_name, array_keys($hits), $expected);
+        // negative: an acronym written with a slash is a name of the exceptions file
+        $test_name = '... but not an acronym of the exceptions file';
+        $acronym_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_ACRONYM_SLASH]]];
+        $hits = $chk->word_join_hits($acronym_json, $exceptions);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a word combined of known words by their case is listed';
+        $combined_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_COMBINED]]];
+        $hits = $chk->word_combined_hits($combined_json, self::WORD_COMBINED_PARTS, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_COMBINED . '"']);
+        // negative: a part that is no known word makes the name no combination
+        $test_name = '... but not if one part is no known word';
+        $some_parts = array_slice(self::WORD_COMBINED_PARTS, 1);
+        $hits = $chk->word_combined_hits($combined_json, $some_parts, []);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not if it is a known exception';
+        $hits = $chk->word_combined_hits($combined_json, self::WORD_COMBINED_PARTS, [self::WORD_COMBINED]);
+        $t->assert($test_name, array_keys($hits), []);
+        $test_name = '... and not if it is an ISIN of known words';
+        $isin_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_ISIN_COMBINED]]];
+        $hits = $chk->word_combined_hits($isin_json, self::WORD_ISIN_COMBINED_PARTS, []);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'a proper noun of known words is listed';
+        $proper_json = [json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_COMBINED]]];
+        $hits = $chk->word_combined_hits($proper_json, self::WORD_PROPER_COMBINED_PARTS, []);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_PROPER_COMBINED . '"']);
+        // negative: a proper noun with a part that is no known word is a name of its own
+        $test_name = '... but not if one part is no known word';
+        $some_parts = array_slice(self::WORD_PROPER_COMBINED_PARTS, 1);
+        $hits = $chk->word_combined_hits($proper_json, $some_parts, []);
+        $t->assert($test_name, array_keys($hits), []);
+
+        $test_name = 'the exceptions file names e.g. the unit symbols';
+        $t->assert_contains($test_name, $exceptions, [self::WORD_UNIT_SYMBOL, self::WORD_ACRONYM_SLASH]);
+    }
+
+    /**
+     * verify that the main data names a word or a symbol with several meanings only by one of its meanings e.g.
+     * "European Union" = {union (political) of Europe}, and that the check lists a triple that names the word itself
+     * (docs/llm/json_structure.md "Disambiguate an ambiguous word" and "An ambiguous symbol")
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_word_meaning_tests(test_cleanup $t): void
+    {
+        $test_name = 'the main data names a word with several meanings only by one of its meanings';
+        $chk = new json_validation();
+        $bare = [];
+        foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
+            $json = json_decode(file_get_contents($file_path), true) ?? [];
+            foreach ($chk->bare_meaning_hits($json, self::WORDS_WITH_MEANINGS) as $hit => $name) {
+                $bare[] = basename($file_path) . ': ' . $hit . ' (' . $name . ')';
+            }
+        }
+        $t->assert($test_name, $bare, []);
+
+        // negative: a triple that links the word itself is listed
+        $test_name = '... and the check lists a triple that links the word itself';
+        $bare_trp = [
+            json_fields::EX_FROM => word_names::UNION,
+            json_fields::EX_VERB => verbs::OF_NAME,
+            json_fields::EX_TO => word_names::EUROPE
+        ];
+        $hits = $chk->bare_meaning_hits([json_fields::TRIPLES => [$bare_trp]], self::WORDS_WITH_MEANINGS);
+        $t->assert($test_name, array_values($hits), [word_names::UNION]);
+        $test_name = '... but not the triple that defines one of its meanings';
+        $meaning_trp = [
+            json_fields::EX_FROM => word_names::UNION,
+            json_fields::EX_VERB => verbs::MUST_BE_ONE_OF_NAME,
+            json_fields::EX_TO => word_names::POLITICAL
+        ];
+        $hits = $chk->bare_meaning_hits([json_fields::TRIPLES => [$meaning_trp]], self::WORDS_WITH_MEANINGS);
+        $t->assert($test_name, $hits, []);
+    }
+
+    /**
+     * verify that each child of a phrase in the main data has a value of each phrase that the add view asks for e.g.
+     * the potential loss of each global problem, and that the check lists a child without it (triples::SYSTEM_ADD_MANDATORY)
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_mandatory_value_tests(test_cleanup $t): void
+    {
+        $test_name = 'each child in the main data has a value of each phrase that the add view asks for';
+        $chk = new json_validation();
+        $json_lst = [];
+        foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
+            $json_lst[] = json_decode(file_get_contents($file_path), true) ?? [];
+        }
+        $t->assert($test_name, $chk->mandatory_value_hits($json_lst), []);
+
+        // negative: the child without the value is listed, but not the child with the value
+        $test_name = '... and the check lists a child without the value';
+        $hits = $chk->mandatory_value_hits([self::MANDATORY_VALUE_SAMPLE]);
+        $t->assert($test_name, $hits, [word_names::POVERTY . ' - ' . triple_names::POTENTIAL_LOSS]);
     }
 
     /**
@@ -1419,6 +1807,223 @@ class coding_rule_tests
 
         $test_name = 'every verb of a verbs.php group is defined in verbs.json';
         $t->assert($test_name, implode(', ', $missing), '');
+    }
+
+    /**
+     * verify that the timeout report of a saved test log (bin/test_timeouts.php) reads each timeout line with its
+     * section, test name, seconds, limit and time categories, and that no other line of the log is taken as a timeout
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @return void
+     */
+    function test_timeouts_tests(test_cleanup $t): void
+    {
+        $tim = new test_timing();
+        $log = self::TIMEOUT_LOG;
+        $test_name = 'a timeout line gives its section, test name, seconds, limit and time categories with their steps';
+        $tmo_lst = $tim->timeouts($log);
+        $t->assert($test_name, $tmo_lst[0] ?? [], self::TIMEOUT_EXPECTED);
+
+        // negative: an ok line, a failed test, a progress line and a header that names a timeout are no timeout
+        $test_name = '... but an ok line, a failed test, a progress line and a section header are no timeout';
+        $names = array_column($tmo_lst, test_timing::TMO_NAME);
+        $t->assert($test_name, $names, [self::TIMEOUT_NAME, test_base::SWITCH_NAME, self::TIMEOUT_API_NAME]);
+        $test_name = '... and a test name that contains " section " keeps its full name';
+        $t->assert($test_name, $names[0] ?? '', self::TIMEOUT_NAME);
+
+        $test_name = 'the timeouts are sorted by the seconds over the limit';
+        $slowest = array_column($tim->slowest($tmo_lst), test_timing::TMO_NAME);
+        $t->assert($test_name, $slowest, [test_base::SWITCH_NAME, self::TIMEOUT_NAME, self::TIMEOUT_API_NAME]);
+        $test_name = 'the seconds are summed per time category over all timeouts';
+        $t->assert($test_name, $tim->category_sums($tmo_lst), ['db_read' => 3.1, 'api' => 2.9, 'not_specified' => 1.2]);
+        $test_name = 'the timeouts are counted per section';
+        $t->assert($test_name, $tim->section_counts($tmo_lst), ['api timeout check' => 2, 'db read word' => 1]);
+        $test_name = 'the report lists the timeouts per section';
+        $t->assert_text_contains($test_name, $tim->timeouts_md($log), '| api timeout check | 2 |');
+
+        // negative: a log without a timeout gives a report that says so
+        $test_name = 'a log without a timeout gives a report with no timeouts';
+        $no_tmo_md = $tim->timeouts_md("000.0000 db read word \n003.0000 ok word load, took 0.01 seconds\n");
+        $t->assert_text_contains($test_name, $no_tmo_md, test_timing::NO_TIMEOUTS);
+    }
+
+    /**
+     * verify that the wikidata ref check (bin/wikidata_ref_check.php) collects the wikidata refs of an import json,
+     * reads the items, the error and the redirects of a fixed answer and builds the request url, all offline
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @return void
+     */
+    function wikidata_ref_check_tests(test_cleanup $t): void
+    {
+        $chk = new wikidata_ref_check();
+        $wiki_ref = [json_fields::NAME => refs::MATH_WIKIPEDIA_KEY, json_fields::TYPE_NAME => ref_types::WIKIPEDIA];
+        $data_ref = [json_fields::NAME => refs::MATH_KEY, json_fields::TYPE_NAME => ref_types::WIKIDATA];
+        $test_name = 'a phrase with a wikidata ref is compared with its wikipedia ref';
+        $json = [json_fields::WORDS => [[json_fields::NAME => words::MATH, json_fields::REFS => [$wiki_ref, $data_ref]]]];
+        $phr_refs = $chk->phrase_refs($json, files_cfg::MATH_FILE);
+        $t->assert($test_name, $phr_refs, [[files_cfg::MATH_FILE, words::MATH, [refs::MATH_KEY], [refs::MATH_WIKIPEDIA_KEY]]]);
+        $test_name = '... and without a wikipedia ref with the page of its name';
+        $json = [json_fields::WORDS => [[json_fields::NAME => words::MATH, json_fields::REFS => [$data_ref]]]];
+        $phr_refs = $chk->phrase_refs($json, files_cfg::MATH_FILE);
+        $t->assert($test_name, $phr_refs, [[files_cfg::MATH_FILE, words::MATH, [refs::MATH_KEY], [words::MATH]]]);
+        // negative: a phrase without a wikidata ref is not checked
+        $test_name = '... but a phrase without a wikidata ref is not checked';
+        $json = [json_fields::WORDS => [[json_fields::NAME => words::MATH, json_fields::REFS => [$wiki_ref]]]];
+        $t->assert($test_name, $chk->phrase_refs($json, files_cfg::MATH_FILE), []);
+
+        $test_name = 'a wikipedia ref is read as the page title that wikidata links';
+        $t->assert($test_name, $chk->title(self::WIKIPEDIA_SLUG), self::WIKIPEDIA_TITLE);
+        $test_name = '... and a phrase name with an upper case first letter';
+        $t->assert($test_name, $chk->title(words::MATH), refs::MATH_WIKIPEDIA_KEY);
+        $test_name = 'a wikidata item id can be asked for';
+        $t->assert_true($test_name, $chk->is_id(refs::MATH_KEY));
+        // negative: a key that is no item id is never sent to wikidata
+        $test_name = '... but not a key that is no item id';
+        $t->assert_false($test_name, $chk->is_id(refs::MATH_WIKIPEDIA_KEY));
+        $test_name = 'the request url names the ids';
+        $url = $chk->url(wikidata_ref_check::FIELD_IDS, [refs::MATH_KEY, refs::PI_KEY]);
+        $t->assert_text_contains($test_name, $url, 'ids=' . refs::MATH_KEY . '%7C' . refs::PI_KEY);
+
+        $test_name = 'a wikidata answer gives the label and the wikipedia page of each item';
+        $items = $chk->items(self::WIKIDATA_ANSWER);
+        $t->assert($test_name, $items, [refs::MATH_KEY => [words::MATH, refs::MATH_WIKIPEDIA_KEY]]);
+        // negative: an error answer gives no item but its id, which the next request leaves out
+        $test_name = '... but an error answer gives no item';
+        $t->assert($test_name, $chk->items(self::WIKIDATA_ERROR_ANSWER), []);
+        $test_name = 'an error answer names the id that has failed the request';
+        $t->assert($test_name, $chk->error_id(self::WIKIDATA_ERROR_ANSWER), self::WIKIDATA_ERROR_ID);
+        $test_name = '... but an answer with items names no failed id';
+        $t->assert($test_name, $chk->error_id(self::WIKIDATA_ANSWER), '');
+        $test_name = 'a wikipedia answer gives the target of each redirect';
+        $rdr = $chk->redirects(self::WIKIPEDIA_REDIRECT_ANSWER);
+        $t->assert($test_name, $rdr, [self::WIKIPEDIA_REDIRECT => refs::MATH_WIKIPEDIA_KEY]);
+        $test_name = '... but an answer without a redirect gives none';
+        $t->assert($test_name, $chk->redirects(self::WIKIDATA_ANSWER), []);
+        $this->wikidata_ref_mismatch_tests($t);
+    }
+
+    /**
+     * verify that the wikidata ref check lists a wikidata ref that is not the item of the wikipedia page of its
+     * phrase and a key that is no item id, but not a ref that matches the page directly or via a redirect
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @return void
+     */
+    function wikidata_ref_mismatch_tests(test_cleanup $t): void
+    {
+        $chk = new wikidata_ref_check();
+        $items = $chk->items(self::WIKIDATA_ANSWER);
+        $phr_ref = [files_cfg::MATH_FILE, words::MATH, [refs::MATH_KEY], [refs::MATH_WIKIPEDIA_KEY]];
+        $test_name = 'a wikidata ref that is the item of the wikipedia page is no mismatch';
+        $t->assert($test_name, $chk->mismatches([$phr_ref], $items, []), []);
+        $test_name = '... and neither if the wikipedia ref redirects to the page of the item';
+        $rdr_ref = [files_cfg::MATH_FILE, words::MATH, [refs::MATH_KEY], [self::WIKIPEDIA_REDIRECT]];
+        $rdr = [self::WIKIPEDIA_REDIRECT => refs::MATH_WIKIPEDIA_KEY];
+        $t->assert($test_name, $chk->mismatches([$rdr_ref], $items, $rdr), []);
+        // negative: a ref to another item and a key that is no item id are listed
+        $test_name = 'a wikidata ref to another item is listed';
+        $other_ref = [files_cfg::MATH_FILE, words::MATH, [refs::PI_KEY], [refs::MATH_WIKIPEDIA_KEY]];
+        $lines = $chk->mismatches([$other_ref], $items, []);
+        $t->assert_text_contains($test_name, implode("\n", $lines), refs::PI_KEY);
+        $test_name = '... and a key that is no wikidata item id';
+        $no_id_ref = [files_cfg::MATH_FILE, words::MATH, [refs::MATH_WIKIPEDIA_KEY], [refs::MATH_WIKIPEDIA_KEY]];
+        $lines = $chk->mismatches([$no_id_ref], $items, []);
+        $t->assert_text_contains($test_name, implode("\n", $lines), wikidata_ref_check::NO_ID);
+        $test_name = 'each page is asked for once with its title';
+        $t->assert($test_name, $chk->titles([$phr_ref, $other_ref, $rdr_ref]), [refs::MATH_WIKIPEDIA_KEY, self::WIKIPEDIA_REDIRECT]);
+        $test_name = 'each item id is asked for once';
+        $t->assert($test_name, $chk->ids([$phr_ref, $other_ref, $rdr_ref]), [refs::MATH_KEY, refs::PI_KEY]);
+        // negative: a key that is no item id would fail the whole request
+        $test_name = '... but not a key that is no item id';
+        $t->assert($test_name, $chk->ids([$no_id_ref]), []);
+        $test_name = 'the report says if all refs match';
+        $t->assert_text_contains($test_name, $chk->md([]), wikidata_ref_check::NO_MISMATCH);
+        $test_name = '... but not if a ref is listed';
+        $t->assert_text_not_contains($test_name, $chk->md($lines), wikidata_ref_check::NO_MISMATCH);
+    }
+
+    /**
+     * verify that the code reads every seeded verb except the ones of VERBS_WITHOUT_CODE, so that a verb that is seeded
+     * for a function, but never coded, is found e.g. "term type needed"; a verb counts as read if the code names its
+     * const or a verbs.php list that contains it, but not if only the dummy verb list of the unit tests names it
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @return void
+     */
+    function verb_code_read_tests(test_cleanup $t): void
+    {
+        $test_name = 'every seeded verb is read by code or listed as a verb without code';
+        $unread = $this->unread_verbs($this->verbs_json()[json_fields::VERBS] ?? [], $this->verb_read_consts());
+        $expected = self::VERBS_WITHOUT_CODE;
+        sort($unread);
+        sort($expected);
+        $t->assert($test_name, $unread, $expected);
+
+        // negative: a verb whose const no code names is listed
+        $test_name = '... and a verb that no code reads is listed';
+        $is_row = [json_fields::NAME => verbs::IS_NAME, json_fields::CODE_ID => verbs::IS];
+        $selector_row = [json_fields::NAME => verbs::SELECTOR_NAME, json_fields::CODE_ID => verbs::SELECTOR];
+        $t->assert($test_name, $this->unread_verbs([$is_row, $selector_row], ['IS']), [verbs::SELECTOR]);
+
+        $test_name = '... but not a verb of a verbs.php list that the code reads';
+        $symbol_row = [json_fields::NAME => verbs::SYMBOL_NAME, json_fields::CODE_ID => verbs::SYMBOL];
+        $t->assert($test_name, $this->unread_verbs([$symbol_row], ['PRELOAD_VERBS']), []);
+    }
+
+    /**
+     * @param array $vrb_lst the verbs of verbs.json
+     * @param array $read_consts the names of the verbs.php consts that the code reads e.g. "IS_ID" or "PRELOAD_VERBS"
+     * @return array the code ids of the verbs whose code id or name is neither a read const nor in a read list
+     */
+    private function unread_verbs(array $vrb_lst, array $read_consts): array
+    {
+        $read_values = [];
+        foreach ($read_consts as $const_name) {
+            // the id of a verb is read by the const of the code id without the suffix e.g. IS_ID by IS
+            $full_name = verbs::class . '::' . preg_replace('/_ID$/', '', $const_name);
+            if (defined($full_name)) {
+                // a list of verbs.php holds code ids or [code id, direction] pairs
+                $const_values = (array)constant($full_name);
+                array_walk_recursive($const_values, function ($val) use (&$read_values) {
+                    $read_values[] = $val;
+                });
+            }
+        }
+        $result = [];
+        foreach ($vrb_lst as $vrb) {
+            $code_id = $vrb[json_fields::CODE_ID] ?? '';
+            $is_read = in_array($code_id, $read_values, true);
+            if (!$is_read and !in_array($vrb[json_fields::NAME] ?? '', $read_values, true)) {
+                $result[] = $code_id;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the names of the verbs.php consts that the main code names e.g. "IS" for verbs::IS, without
+     *               verbs.php itself, whose lists count only if the code reads them, and without the dummy verb list
+     *               of the unit tests, which names every verb
+     */
+    private function verb_read_consts(): array
+    {
+        $dummy = new ReflectionMethod(verb_list::class, 'load_dummy');
+        $vrb_file = realpath(paths::SHARED_TYPES . 'verbs.php');
+        $result = [];
+        foreach ($this->php_file_list(paths::PHP_LIB) as $code_file) {
+            $lines = file($code_file);
+            if (realpath($code_file) == realpath($dummy->getFileName())) {
+                $dummy_len = $dummy->getEndLine() - $dummy->getStartLine() + 1;
+                array_splice($lines, $dummy->getStartLine() - 1, $dummy_len);
+            }
+            // verbs_shared is the name of the shared verbs in the web, which has its own verbs class
+            if (realpath($code_file) != $vrb_file) {
+                preg_match_all('/\bverbs(?:_shared)?::([A-Z][A-Z0-9_]*)/', implode('', $lines), $matches);
+                $result = array_merge($result, $matches[1]);
+            }
+        }
+        return array_values(array_unique($result));
     }
 
     /**

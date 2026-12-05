@@ -84,7 +84,7 @@
     },
     {
       "name": "group",
-      "description": "the social source of external information, i.e. the four peer actors"
+      "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table"
     },
     {
       "name": "hand"
@@ -252,7 +252,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q65117122",
+          "name": "Q2629720",
           "type": "wikidata"
         }
       ]

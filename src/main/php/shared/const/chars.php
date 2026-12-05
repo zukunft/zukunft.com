@@ -76,6 +76,11 @@ class chars
     const string DIV = '/';    //
     const string POW = '^';    // binds stronger than a multiplication and from right to left e.g. 2 ^ 3 ^ 2 is 2 ^ 9
 
+    // the symbol of a product unit e.g. kW⋅h, which is shown and never part of a formula (phrase::symbol_name)
+    const string UNIT_TIMES = '⋅';
+    // the second divisor of a unit symbol e.g. the a of kWh/kWp·a, because a unit symbol has one slash only
+    const string UNIT_DIVISOR_JOIN = '·';
+
     const string AND = '&';   //
     const string OR = '|';    // probably not needed because can and should be solved by triples
 

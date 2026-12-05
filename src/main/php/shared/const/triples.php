@@ -70,6 +70,8 @@ class triples
     const string FUTURE_PERCENT = 'future percent';
     // the start page lists the children of this triple, so the frontend needs its name
     const string GLOBAL_PROBLEM = 'global problem';
+    // config key: the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
+    const string HIGH_ROUND = 'high round';
     const string INCREASE_LIST = 'increase list';
     const string IP_USER = 'ip user';
     const string LINK_LIST = 'link list';
@@ -126,6 +128,18 @@ class triples
     const string PREVIEW_NEGATIVE = 'preview negative';
     // the views linked on the start page (config.yaml system view startup)
     const string PINNED_VIEWS = 'pinned views';
+    // the url name of the pinned view of the start view, whose description the start view shows above its table
+    const string PINNED_START_VIEW = 'problems';
+    // the text below the logo of the start page (config.yaml system view startup)
+    const string WELCOME_TEXT = 'welcome text';
+    // the text above the search field of the start page (config.yaml system view startup)
+    const string SEARCH_TEXT = 'search text';
+    // the text above the signup and the login button of the start page (config.yaml system view startup)
+    const string LOGIN_TEXT = 'login text';
+    // the text of the link to the idea and introduction in the welcome text (config.yaml system view startup)
+    const string INTRO_LINK = 'intro link';
+    // the texts of the start page in the order of the page (html_base::start_page)
+    const array START_TEXTS = [self::WELCOME_TEXT, self::INTRO_LINK, self::SEARCH_TEXT, self::LOGIN_TEXT];
     // the config.yaml keys whose sub keys are names of the data e.g. the url name of a pinned view,
     // which therefore need no word const (see coding_rule_tests::config_yaml_word_triple_tests)
     const array CONFIG_DATA_KEYS = [self::PINNED_VIEWS];
@@ -142,7 +156,7 @@ class triples
     const string START_DELAY = 'start delay';
     const string STORAGE_SIZE = 'storage size';
     const string SYSTEM_CONFIG = 'system configuration';
-    const int SYSTEM_CONFIG_ID = 171;
+    const int SYSTEM_CONFIG_ID = 198;
     // the keys of config.yaml above all settings, which are also phrases of each config value
     const array CONFIG_ROOT = [words::THIS_SYSTEM, self::SYSTEM_CONFIG];
     // the settings of the pod below this path can only be changed by an admin (see value_base::is_pod_setting_denied)
@@ -253,6 +267,18 @@ class triples
     const string SYSTEM_ROW_HIDDEN_USER_CODE_ID = 'system_row_hidden_user';
     const string SYSTEM_ROW_EMPTY = 'empty row (system)';
     const string SYSTEM_ROW_EMPTY_CODE_ID = 'system_row_empty';
+    // the button of a table to add a row, a new child of the row phrase in the sandbox of the user, and the button
+    // to delete a row that the user has added, set by "<table phrase> has a <keyword>"
+    const string SYSTEM_ROW_ADD = 'add row (system)';
+    const string SYSTEM_ROW_ADD_CODE_ID = 'system_row_add';
+    const string SYSTEM_ROW_DELETE = 'delete row (system)';
+    const string SYSTEM_ROW_DELETE_CODE_ID = 'system_row_delete';
+    // a phrase that the add view asks for or offers for each new row, set by "<<table phrase> has a <phrase>> can be
+    // <keyword>" e.g. the potential loss of a new global problem
+    const string SYSTEM_ADD_MANDATORY = 'mandatory add (system)';
+    const string SYSTEM_ADD_MANDATORY_CODE_ID = 'system_add_mandatory';
+    const string SYSTEM_ADD_SUGGESTED = 'suggested add (system)';
+    const string SYSTEM_ADD_SUGGESTED_CODE_ID = 'system_add_suggested';
     const string SYSTEM_HIERARCHY = 'hierarchy (system)';
     const string SYSTEM_HIERARCHY_CODE_ID = 'system_hierarchy';
     const string SYSTEM_HIERARCHY_VERB = 'verb hierarchy (system)';
@@ -598,6 +624,9 @@ class triples
     const string CALCULATOR_SIGNED_CODE_ID = 'system_calculator_signed';
     const string CALCULATOR_NUMBER_NOTE = 'calculator number note';
     const string CALCULATOR_NUMBER_NOTE_CODE_ID = 'system_calculator_number_note';
+    // flag: an added instance of a repeated input gets the source of the first instance
+    const string CALCULATOR_SOURCE = 'calculator source';
+    const string CALCULATOR_SOURCE_CODE_ID = 'system_calculator_source';
     const string CALCULATOR_SECTION = 'calculator section';
     const string CALCULATOR_SECTION_CODE_ID = 'system_calculator_section';
     const string CALCULATOR_ROW_NUMBER = 'calculator row number';
@@ -608,13 +637,65 @@ class triples
     const string CALCULATOR_COLUMN_UNIT_CODE_ID = 'system_calculator_column_unit';
     const string CALCULATOR_PAGE_INDEPENDENT = 'calculator page independent';
     const string CALCULATOR_PAGE_INDEPENDENT_CODE_ID = 'system_calculator_page_independent';
+    // flag: the cells of a detail table column are number fields of the save form e.g. the price of a holding
+    const string CALCULATOR_EDITABLE = 'calculator editable';
+    const string CALCULATOR_EDITABLE_CODE_ID = 'system_calculator_editable';
     // the flags of a detail table and of its columns by their code id
     const array CALCULATOR_DETAIL_FLAGS = [
         self::CALCULATOR_PAGE_INDEPENDENT => self::CALCULATOR_PAGE_INDEPENDENT_CODE_ID,
+        self::CALCULATOR_EDITABLE => self::CALCULATOR_EDITABLE_CODE_ID,
         self::CALCULATOR_SECTION => self::CALCULATOR_SECTION_CODE_ID,
         self::CALCULATOR_ROW_NUMBER => self::CALCULATOR_ROW_NUMBER_CODE_ID,
         self::CALCULATOR_PHRASE_COLUMN => self::CALCULATOR_PHRASE_COLUMN_CODE_ID,
         self::CALCULATOR_COLUMN_UNIT => self::CALCULATOR_COLUMN_UNIT_CODE_ID,
+    ];
+    // the place of the unit of the numbers of a row of the result table, set on the row, its row group or the page
+    // phrase; without one the first header names a unit of the whole table, the hint a unit of the row, else each cell
+    // the unit only below the label of the row and never in a cell
+    const string CALCULATOR_UNIT_IN_ROW = 'calculator unit in row';
+    const string CALCULATOR_UNIT_IN_ROW_CODE_ID = 'system_calculator_unit_in_row';
+    // the unit behind each number, even if the header or the hint names it
+    const string CALCULATOR_UNIT_IN_EACH_CELL = 'calculator unit in each cell';
+    const string CALCULATOR_UNIT_IN_EACH_CELL_CODE_ID = 'system_calculator_unit_in_each_cell';
+    // the unit behind each number if all numbers of the row share it, else the units below the label of the row
+    const string CALCULATOR_UNIT_IN_ALL_CELLS = 'calculator unit in all cells';
+    const string CALCULATOR_UNIT_IN_ALL_CELLS_CODE_ID = 'system_calculator_unit_in_all_cells';
+    // the unit only behind the first or the last number of the row
+    const string CALCULATOR_UNIT_IN_FIRST_CELL = 'calculator unit in first cell';
+    const string CALCULATOR_UNIT_IN_FIRST_CELL_CODE_ID = 'system_calculator_unit_in_first_cell';
+    const string CALCULATOR_UNIT_IN_LAST_CELL = 'calculator unit in last cell';
+    const string CALCULATOR_UNIT_IN_LAST_CELL_CODE_ID = 'system_calculator_unit_in_last_cell';
+    // the form of the unit: by the words e.g. "trillion USD per year", the scaling by its symbol e.g. "tn USD per
+    // year" or both by their symbols e.g. "tn USD/a"; without one the scaling by its word and the unit by its symbol
+    const string CALCULATOR_UNIT_LONG = 'calculator unit long';
+    const string CALCULATOR_UNIT_LONG_CODE_ID = 'system_calculator_unit_long';
+    const string CALCULATOR_UNIT_MIDDLE = 'calculator unit middle';
+    const string CALCULATOR_UNIT_MIDDLE_CODE_ID = 'system_calculator_unit_middle';
+    const string CALCULATOR_UNIT_SHORT = 'calculator unit short';
+    const string CALCULATOR_UNIT_SHORT_CODE_ID = 'system_calculator_unit_short';
+    // flag: the unit links to the page of the unit phrase
+    const string CALCULATOR_UNIT_LINK = 'calculator unit link';
+    const string CALCULATOR_UNIT_LINK_CODE_ID = 'system_calculator_unit_link';
+    // flag: the panel with the assumptions of the page is on the right side of the result box instead of the left
+    const string CALCULATOR_PANEL_RIGHT = 'calculator panel right';
+    const string CALCULATOR_PANEL_RIGHT_CODE_ID = 'system_calculator_panel_right';
+    // the places and the forms of a unit in the order in which they win if a row has more than one
+    const array CALCULATOR_UNIT_PLACES = [
+        self::CALCULATOR_UNIT_IN_ROW => self::CALCULATOR_UNIT_IN_ROW_CODE_ID,
+        self::CALCULATOR_UNIT_IN_EACH_CELL => self::CALCULATOR_UNIT_IN_EACH_CELL_CODE_ID,
+        self::CALCULATOR_UNIT_IN_ALL_CELLS => self::CALCULATOR_UNIT_IN_ALL_CELLS_CODE_ID,
+        self::CALCULATOR_UNIT_IN_FIRST_CELL => self::CALCULATOR_UNIT_IN_FIRST_CELL_CODE_ID,
+        self::CALCULATOR_UNIT_IN_LAST_CELL => self::CALCULATOR_UNIT_IN_LAST_CELL_CODE_ID,
+    ];
+    const array CALCULATOR_UNIT_FORMS = [
+        self::CALCULATOR_UNIT_LONG => self::CALCULATOR_UNIT_LONG_CODE_ID,
+        self::CALCULATOR_UNIT_MIDDLE => self::CALCULATOR_UNIT_MIDDLE_CODE_ID,
+        self::CALCULATOR_UNIT_SHORT => self::CALCULATOR_UNIT_SHORT_CODE_ID,
+    ];
+    const array CALCULATOR_UNIT_FLAGS = [
+        ...self::CALCULATOR_UNIT_PLACES,
+        ...self::CALCULATOR_UNIT_FORMS,
+        self::CALCULATOR_UNIT_LINK => self::CALCULATOR_UNIT_LINK_CODE_ID,
     ];
     const string CALCULATOR_FILE_IMPORT = 'calculator file import';
     const string CALCULATOR_FILE_IMPORT_CODE_ID = 'system_calculator_file_import';
@@ -624,6 +705,9 @@ class triples
     const string CALCULATOR_REPORT_CODE_ID = 'system_calculator_printable_report';
     const string CALCULATOR_COPY = 'calculator copy';
     const string CALCULATOR_COPY_CODE_ID = 'system_calculator_copy';
+    // the own save button of a list, whose fields join a form of their own e.g. "Save FX rates"
+    const string CALCULATOR_SAVE = 'calculator save';
+    const string CALCULATOR_SAVE_CODE_ID = 'system_calculator_save';
     const string CALCULATOR_CASE = 'calculator case';
     const string CALCULATOR_CASE_CODE_ID = 'system_calculator_case';
     // a selector option that walks the "is alternative follower of" order e.g. the bank report order of the holdings
@@ -635,6 +719,7 @@ class triples
         self::CALCULATOR_DOWNLOAD => self::CALCULATOR_DOWNLOAD_CODE_ID,
         self::CALCULATOR_REPORT => self::CALCULATOR_REPORT_CODE_ID,
         self::CALCULATOR_COPY => self::CALCULATOR_COPY_CODE_ID,
+        self::CALCULATOR_SAVE => self::CALCULATOR_SAVE_CODE_ID,
     ];
     const string CALCULATOR_NOTE = 'calculator note';
     const string CALCULATOR_NOTE_CODE_ID = 'system_calculator_note';
@@ -656,6 +741,9 @@ class triples
     const string CALCULATOR_TAG_CODE_ID = 'system_calculator_tag';
     const string CALCULATOR_MORE = 'calculator more';
     const string CALCULATOR_MORE_CODE_ID = 'system_calculator_more';
+    // the text whose source placeholders give the order of the numbers of the sources of a page
+    const string CALCULATOR_SOURCES = 'calculator sources';
+    const string CALCULATOR_SOURCES_CODE_ID = 'system_calculator_sources';
     const string CALCULATOR_ARGUMENT = 'calculator argument';
     const string CALCULATOR_ARGUMENT_CODE_ID = 'system_calculator_argument';
     const string CALCULATOR_VERDICT = 'calculator verdict';
@@ -668,6 +756,10 @@ class triples
     const string CALCULATOR_CELL_CODE_ID = 'system_calculator_cell';
     const string CALCULATOR_SENSITIVITY = 'calculator sensitivity';
     const string CALCULATOR_SENSITIVITY_CODE_ID = 'system_calculator_sensitivity';
+    // the number of units of a foreign currency that an exchange rate is stated for, 1 or 100, e.g. 100 for CHF per
+    // 100 DKK (fx_rate_convention.json); the page data adds it for the currencies of its units (phrase_data) and
+    // "Download FX" writes it as the pip of the csv
+    const string QUOTATION_UNIT = 'quotation unit';
     // the elements of a calculator page for a decision e.g. a vote by their code id
     const array CALCULATOR_PROPOSED = [
         self::CALCULATOR_SLIDER => self::CALCULATOR_SLIDER_CODE_ID,
@@ -715,6 +807,7 @@ class triples
         self::CALCULATOR_HIGHLIGHT => self::CALCULATOR_HIGHLIGHT_CODE_ID,
         self::CALCULATOR_SIGNED => self::CALCULATOR_SIGNED_CODE_ID,
         self::CALCULATOR_NUMBER_NOTE => self::CALCULATOR_NUMBER_NOTE_CODE_ID,
+        self::CALCULATOR_SOURCE => self::CALCULATOR_SOURCE_CODE_ID,
         self::CALCULATOR_WARNING => self::CALCULATOR_WARNING_CODE_ID,
     ];
     // the keywords of the calculator and of the input fields by their code id, which the data of a
@@ -726,13 +819,26 @@ class triples
         ...triples::FIELD_TYPES,
         ...triples::CALCULATOR_FIELD_KINDS,
         ...triples::CALCULATOR_DETAIL_FLAGS,
+        ...triples::CALCULATOR_UNIT_FLAGS,
         ...triples::CALCULATOR_BLOCKS,
         ...triples::CALCULATOR_PROPOSED,
         ...triples::CALCULATOR_BUTTONS,
         self::CALCULATOR_CASE => self::CALCULATOR_CASE_CODE_ID,
+        // not proposed, because the calculator editor cannot change it yet (docs/llm/pending.md)
+        self::CALCULATOR_SOURCES => self::CALCULATOR_SOURCES_CODE_ID,
         self::CALCULATOR_ALTERNATIVE_ORDER => self::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID,
         self::CALCULATOR_DECIMALS => self::CALCULATOR_DECIMALS_CODE_ID,
         self::CALCULATOR_RESULT_WIDTH => self::CALCULATOR_RESULT_WIDTH_CODE_ID,
+        // not proposed, because no renderer reads it yet (docs/llm/pending.md)
+        self::CALCULATOR_PANEL_RIGHT => self::CALCULATOR_PANEL_RIGHT_CODE_ID,
+    ];
+    // the add and the delete button of a table and the phrases that the add view asks for or offers for a new row
+    // (web phrase_list::add_view_phrases); the buttons and the add view wait for its javascript version (docs/llm/pending.md)
+    const array ADD_VIEW_KEYWORDS = [
+        self::SYSTEM_ROW_ADD => self::SYSTEM_ROW_ADD_CODE_ID,
+        self::SYSTEM_ROW_DELETE => self::SYSTEM_ROW_DELETE_CODE_ID,
+        self::SYSTEM_ADD_MANDATORY => self::SYSTEM_ADD_MANDATORY_CODE_ID,
+        self::SYSTEM_ADD_SUGGESTED => self::SYSTEM_ADD_SUGGESTED_CODE_ID,
     ];
     // the keywords of the definition of a table by their code id: the own columns, the own sorting and the
     // parameters of editor_views.json; the phraseData walk stops at them like at the calculator keywords,
@@ -766,6 +872,7 @@ class triples
         self::SYSTEM_ROW_PINNED => self::SYSTEM_ROW_PINNED_CODE_ID,
         self::SYSTEM_ROW_HIDDEN_USER => self::SYSTEM_ROW_HIDDEN_USER_CODE_ID,
         self::SYSTEM_ROW_EMPTY => self::SYSTEM_ROW_EMPTY_CODE_ID,
+        ...triples::ADD_VIEW_KEYWORDS,
         self::SYSTEM_HIERARCHY => self::SYSTEM_HIERARCHY_CODE_ID,
         self::SYSTEM_HIERARCHY_VERB => self::SYSTEM_HIERARCHY_VERB_CODE_ID,
         self::SYSTEM_HIERARCHY_EXPAND => self::SYSTEM_HIERARCHY_EXPAND_CODE_ID,

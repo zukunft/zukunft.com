@@ -68,6 +68,10 @@ class formula_names
     const int SCALE_TO_SEC_ID = 1;
     // the unit conversion of units.json that the number format uses to show kg in tonne
     const string SCALE_TONNE = 'scale tonne to kg';
+    // the unit conversion of units.json that the number format uses to show kWh in MWh e.g. 248.9 MWh of the PV
+    // balance; its unit "megawatt hour" is a triple (megawatt times hour), unlike the word tonne
+    const string SCALE_MWH = 'scale MWh to kWh';
+    const string MEGAWATT_HOUR = 'megawatt hour';
     // the formula of the result row autarky of pv_lifetime_balance.json, which the calculator
     // editor changes; the changed expression leaves out the battery discharge of the original
     const string AUTARKY = 'autarky formula';
@@ -98,6 +102,12 @@ class formula_names
     // the formula of portfolio_split_calculator.json that reads the deviation of the previous row of the split walk
     // with "cumulative deviation","prior" and the count and unit value of its own row
     const string WALK_DEVIATION = 'walk deviation of a child';
+    // the formula of portfolio_split_calculator.json that reads the rounded count of a child and of all children
+    const string WALK_COUNT_CHILD = 'walk count of a child';
+    // the formula of portfolio_split_calculator.json that sums the split counts of all children of a row
+    const string WALK_COUNT_CHILDREN = 'walk count of the children';
+    // the formula of portfolio_split_calculator.json that reads no row before: the shares times the stock price
+    const string STOCK_HOLDING_VALUE = 'stock holding value';
     const string PERCENT = 'percent';
     const string INCREASE = shared_formulas::INCREASE;
     const int INCREASE_ID = shared_formulas::INCREASE_ID;
@@ -157,13 +167,13 @@ class formula_names
     const string PARTS_IN_PERCENT_FROM_DB = '"' . words::PERCENT . '"="parts""' . verbs::OF_NAME . '"/"total"';
     // the potential loss of a problem in money from its annual share of the world GDP (problem_*.json)
     const string ANNUAL_DAMAGE = 'annual damage in money';
-    const int ANNUAL_DAMAGE_ID = 134;
+    const int ANNUAL_DAMAGE_ID = 132;
     const string ANNUAL_DAMAGE_EXP = '"' . triple_names::POTENTIAL_LOSS . '","' . word_names::TRILLION . '","' . word_names::EUR . '"'
         . ' = "' . word_names::WORLD . '","' . word_names::GDP . '","' . word_names::TRILLION . '","' . word_names::EUR . '"'
         . ' * "' . words::PCT . '","' . word_names::GDP . '","' . word_names::ANNUAL . '"';
     const string CITY_POPULATION = 'city population';
     const int CITY_POPULATION_ID = 52;
-    const string CITY_POPULATION_EXP = '"total" = &sum; ( "inhabitants" "of all" "city" )';
+    const string CITY_POPULATION_EXP = '"total" = sum( "inhabitants" "of all" "city" )';
 
     // persevered formula names for unit and integration tests
     const string SYSTEM_TEST_ADD = 'System Test Formula'; // to test adding a new formula to the database and using the increase formula

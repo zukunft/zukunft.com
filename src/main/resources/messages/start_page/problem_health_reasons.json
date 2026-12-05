@@ -19,8 +19,11 @@
       "name": "disease"
     },
     {
-      "name": "non-communicable",
-      "description": "not passed from person to person, e.g. a cardiovascular disease, a cancer, a chronic respiratory disease, diabetes or a mental disorder"
+      "name": "communicable",
+      "description": "able to be passed from one person to another, of a disease"
+    },
+    {
+      "name": "non"
     },
     {
       "name": "cancer",
@@ -132,7 +135,13 @@
       "name": "world"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
+    },
+    {
+      "name": "political"
     },
     {
       "name": "China"
@@ -218,6 +227,13 @@
       "verb": "can be",
       "to": "ill",
       "description": "the poor health of a person or a population caused by a disease, an injury or a mental disorder; used as the cause of the health reasons, because a cost caused by 'health' reads wrongly"
+    },
+    {
+      "name": "non-communicable",
+      "description": "not passed from person to person, e.g. a cardiovascular disease, a cancer, a chronic respiratory disease, diabetes or a mental disorder",
+      "from": "communicable",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-communicable disease",
@@ -481,6 +497,19 @@
       "from": "health reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [
@@ -491,7 +520,7 @@
     },
     {
       "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
-      "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Geneva: World Economic Forum and Harvard School of Public Health. EPIC macroeconomic model, Table 14: the cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders over 2011-2030 is USD 46.7 trillion (of 2010), about 5 percent of the global GDP of 2010 per year; the mental disorders cause USD 16.3 trillion, the cardiovascular diseases USD 15.6 trillion and the cancers USD 8.3 trillion; the executive summary rounds the loss of the mental disorders to USD 16.1 trillion.",
+      "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Geneva: World Economic Forum and Harvard School of Public Health. EPIC macroeconomic model, Table 14: the cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders over 2011-2030 is USD 46.7 trillion (of 2010), about 75 percent of the global GDP of 2010 (USD 63 trillion) or 3.75 percent per year; the mental disorders cause USD 16.3 trillion, the cardiovascular diseases USD 15.6 trillion and the cancers USD 8.3 trillion; the executive summary rounds the loss of the mental disorders to USD 16.1 trillion.",
       "url": "https://www3.weforum.org/docs/WEF_Harvard_HE_GlobalEconomicBurdenNonCommunicableDiseases_2011.pdf",
       "type": "PDF"
     },
@@ -535,7 +564,7 @@
   "values": [
     {"words": ["GDP loss due to ill health", "world", "annual", "percent", "GDP"], "number": "0.15", "source": "McKinsey Global Institute (2020) Prioritizing health", "description": "poor health reduces the global GDP by 15 percent each year"},
     {"words": ["GDP loss due to ill health", "non-communicable disease", "world", "2011-2030", "trillion", "EUR"], "number": "43.19", "source": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases", "description": "cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders; 46.7 trillion USD of 2010 at the ECB 2023 average of 1.0813 USD per EUR"},
-    {"words": ["GDP loss due to ill health", "non-communicable disease", "world", "2011-2030", "annual", "percent", "GDP"], "number": "0.05", "source": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases", "description": "the cumulative output loss divided by the 20 years is about 5 percent of the global GDP of 2010"},
+    {"words": ["GDP loss due to ill health", "non-communicable disease", "world", "2011-2030", "annual", "percent", "GDP"], "number": "0.0375", "source": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases", "description": "the cumulative output loss of about 75 percent of the global GDP of 2010 (63 trillion USD) divided by the 20 years"},
     {"words": ["GDP loss due to ill health", "mental disorder", "world", "2011-2030", "trillion", "EUR"], "number": "15.07", "source": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases", "description": "16.3 trillion USD of 2010 at the ECB 2023 average of 1.0813 USD per EUR; part of the loss of the non-communicable diseases"},
     {"words": ["GDP loss due to ill health", "cancer", "world", "2020-2050", "annual", "percent", "GDP"], "number": "0.0055", "source": "Chen et al. (2023)", "description": "the cost of 25.2 trillion international dollars of 2017 over 2020-2050 as an annual tax on the global GDP"},
     {"words": ["GDP loss due to ill health", "cancer", "world", "2020-2050", "annual", "percent", "GDP", "variance low (system)"], "number": "0.00397", "source": "Chen et al. (2023)", "description": "lower bound of the 95 percent uncertainty interval; 18.2 trillion international dollars of 2017"},

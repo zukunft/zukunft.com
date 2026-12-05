@@ -30,9 +30,9 @@ SELECT value_prime_p3_insert_log_11000_user
         1::smallint,
         295::smallint,
         3.1415926535898::numeric,
-        1284213768327::bigint,
-        299::smallint,
-        283::smallint,
-        135::smallint,
+        1267033637000::bigint,
+        295::smallint,
+        279::smallint,
+        136::smallint,
         0::smallint,
         null::bigint);

@@ -96,7 +96,11 @@ calculator script, so that the results change as soon as an input changes:
   and evaluates only the tokens with the grammar of `shared/calc/arithmetic.php`.
 - The page stays complete without the script: the inputs are a normal form, the
   cells show the numbers of the page calculation, and a browser without javascript
-  shows the same page as before.
+  shows the same page as before. This includes the cells of the sensitivity table
+  (`ui_list::calculator_sensitivity_filled`, one calculation of the page per cell), which
+  `calculator.js` does not calculate again, so it empties them after an input
+  (`styles::CALC_SENSITIVITY`); only the page built in the browser fills them, and only
+  while the table is open.
 - Every cell of a number has a unique html id (a repeated number gets its count
   behind the id), so the script can update each cell and the save can name it.
 
@@ -460,7 +464,30 @@ in *Using a config.yaml setting in a script* in `docs/llm/architecture.md`.
 `/index.html` and the short urls in the docroot (`/pv`, `/nnp`, …) are static
 files, so no request reads the config for them. The pinned views of
 `config.yaml` (`system` → `view` → `startup` → `pinned views`) are keyed by
-their url name, and each has a `url`, a `name` and a `tooltip`. A pinned view
+their url name, and each has a `url`, a `name`, a `tooltip` and optionally a
+`description`, which the start page does not show: the description of the
+pinned view `problems` (`triples::PINNED_START_VIEW`) is the explanation that
+the start view shows above its table (`ui_list::start_intro`), read from the
+config of the database (`ui_list::START_INTRO_NAMES`), so that an admin can
+change it. The start page shows from the top the smaller logo, the
+`welcome text` of `startup`, one paragraph per pinned view with its link and
+its `tooltip` in the line below (e.g. "Global problems" above "the global
+issues …"), the
+`search text` of `startup`, the search field and the `login text` of `startup`
+above the signup and the login button. Without the `welcome text`, the
+`intro link` and the `search text` (`html_base::START_PINNED_LINE_TEXTS`) the
+pinned views are linked in one row below the search field with the `tooltip`
+only as the title of the link. In these texts `{version}`
+(`html_base::VERSION_PLACEHOLDER`) is the version of `version.txt`
+(`SYSTEM_MINOR_VERSION`), so neither `config.yaml` nor `index.html` names a
+version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
+`docs/idea_and_intro.md` (`markdown::DOC_INTRO`) with the `intro link` of
+`startup` as its text. The footer has above About and Privacy Policy the icon
+of the language menu and a link per major language by its local name e.g.
+"العربية", which opens the main script with the language; the major languages
+are those of the database without a regional variant e.g. US English
+(`test_base::start_languages`), and the page loads the icon font for the icon.
+A pinned view
 with an empty `url`, which the import does not save as a value, and with a
 `view name` opens that view, with its `phrase name` if it has one,
 e.g. the view `Calculator` with the triple `example PV installation`,
@@ -472,7 +499,14 @@ and writes the pages with `AUTO_UPDATE_TEST_FILES`; `base_ui_tests` writes the
 other static pages like the forward pages of `api::FORWARD_VIEWS`:
 
 - `html_base::start_page` writes the links between the
-  `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html` and the font and the
+  `PINNED_VIEWS_BEGIN` / `_END` comments of `index.html` or, without texts,
+  between the `PINNED_LINKS_BEGIN` / `_END` comments below the search field,
+  the welcome text
+  between its `WELCOME_BEGIN` / `_END` comments, the search text between its
+  `SEARCH_TEXT_BEGIN` / `_END` comments, the login text between its
+  `LOGIN_TEXT_BEGIN` / `_END` comments (`html_base::START_TEXT_BLOCKS`), the
+  languages between its `LANGUAGES_BEGIN` / `_END` comments and the
+  font and the
   colours of `html_base::theme_style` between its `THEME_BEGIN` / `_END`
   comments; the rest of the page stays hand-written.
 - `html_base::static_page` writes the font and the colours between the same
@@ -528,6 +562,50 @@ with a redirect to the directory (Apache `mod_dir`), and a browser repeats a
 redirected post as a get without its body, so a change is lost without a
 message. The slash makes the call independent of the web server, so no install
 needs a rewrite rule.
+
+### A slow api call tells what it is doing
+
+An api call that has no result after the `behaviour > response time > target` seconds of
+`config.yaml` (1 second) sends a status message with the step it is working on and the
+seconds so far, e.g. "calculating the results: 120 of 480 (3 s)", and sends the next one
+after each further target period until the result is ready; never more often than
+`response time > min`, so that the shown status does not flicker. The client shows the
+last status to the user: the html frontend like the report frame (`frontend::report_step`),
+the calculator page and its editors below their buttons. So the user always sees that the
+request is still running and where the time goes.
+
+- The steps are the execution steps that the timing of a request already names, the same
+  ones that a slow answer adds to its json (`behaviour > response time > api`), so the status
+  needs no extra step names and a slow call shows the same steps in the status, in the
+  answer and in the time log.
+- A status message carries no data: the result is only in the final answer, so a client
+  that does not read the status messages, e.g. a test or another pod, gets the same result.
+- A call that is fast enough sends no status message, so a normal answer stays as it is.
+- A client gets the status messages only if it asks for them with the header `api::STATUS_HEADER`;
+  the php frontend asks only while its loading text is shown (`rest_call::api_call`), so a test
+  or another client gets the answer alone.
+- A status message is one line of json before the answer, e.g.
+  `{"api_status":{"step":"db_read","sec":3}}`, sent by `api_status::send` on each switch of the
+  time category (`system_time_list::on_switch`, set by `application::start_status`). The first
+  status message also sends the headers of the answer (`api::ANSWER_HEADERS`), so a slow answer
+  with status messages has the http code 200 also for an error, which its json names.
+- The client shows each status message when it arrives and reads the answer after them
+  (`rest_call::status_split`); a status message is shown also if its step is the same as before,
+  so that the seconds count on.
+- In the javascript pages `api_status.js` does the same (`apiStatus.headers`, `apiStatus.answerText`);
+  `system_page::api_status_script` loads it with its translated seconds before the scripts of a
+  page that call the api. It asks only the own pod, because to another pod the header would need a
+  preflight that the api does not answer. The calculator editor shows the status in its notice,
+  the table editor in its notice, the formula editor on its save button or as a toast and the
+  calculator page behind the field of a new case.
+- The pdf of the calculator editor (`http/calculator_pdf.php`) sends the same status lines before
+  the pdf, one at the end of a step of the pdf (`data_object::on_step`, e.g. `pdf html conversion`)
+  if the last line is one target period ago; the first sends the headers of the pdf. The editor
+  reads the pdf as bytes after them (`apiStatus.answerBytes`) and shows the step behind
+  "creating the pdf". `api_status` is shared, because the backend and the html frontend use it.
+- A status message is never sent into a collected output (`ob_start`), and a single long call
+  without a switch of the time category within it, e.g. one long database query, shows its
+  status message only at the next switch.
 
 The type preload of this bootstrap (and of `application::start_api`) uses the
 **cached types json**: `type_lists::load_cached` fills all type lists with one

@@ -1,16 +1,16 @@
 phrase_id,phrase_name
--3397,global problem solution
--3396,global problem reason
--334,black-box AI (global problem)
--289,proprietary software (global problem)
--288,GDP mismeasurement (global problem)
--287,citizen participation (global problem)
--286,biased information (global problem)
--285,market power (global problem)
--284,wealth concentration (global problem)
--267,global warming (global problem)
--241,disinformation (global problem)
--211,education can be global problem
--210,poverty (global problem)
--208,health can be a global problem
--207,populism (global problem)
+-3393,global problem solution
+-3392,global problem reason
+-371,black-box AI (global problem)
+-324,proprietary software (global problem)
+-323,GDP mismeasurement (global problem)
+-322,citizen participation (global problem)
+-321,biased information (global problem)
+-320,market power (global problem)
+-319,wealth concentration (global problem)
+-299,global warming (global problem)
+-271,disinformation (global problem)
+-238,education can be global problem
+-237,poverty (global problem)
+-235,health can be a global problem
+-234,populism (global problem)

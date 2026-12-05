@@ -294,8 +294,7 @@
     },
     {
       "name": "millimetre",
-      "type": "measure_unit",
-      "description": "one thousandth of a metre"
+      "type": "measure_unit"
     },
     {
       "name": "index",
@@ -440,8 +439,7 @@
       "type": "measure_unit"
     },
     {
-      "name": "hour",
-      "type": "measure_unit"
+      "name": "hour"
     },
     {
       "name": "million"
@@ -564,7 +562,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q12796",
+          "name": "Q12638",
           "type": "wikidata"
         }
       ]
@@ -618,6 +616,29 @@
     {
       "name": "economy",
       "description": "the system by which the goods and services of a region are produced and traded"
+    },
+    {
+      "name": "national"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "multiplier",
+      "description": "a number by which another number is multiplied, e.g. the tax multiplier in percent of the simple tax"
+    },
+    {
+      "name": "line"
+    },
+    {
+      "name": "primary"
+    },
+    {
+      "name": "speed"
+    },
+    {
+      "name": "Eidgenössische Technische Hochschule",
+      "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne"
     }
   ],
   "triples": [
@@ -661,30 +682,6 @@
       "to": "canton"
     },
     {
-      "name": "area of Zurich (city)",
-      "from": "area",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "elevation of Zurich (city)",
-      "from": "elevation",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "population of Zurich (city)",
-      "from": "population",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "population of Zurich agglomeration",
-      "from": "population",
-      "verb": "of",
-      "to": "agglomeration"
-    },
-    {
       "name": "population density",
       "description": "measurement of population per unit area or unit volume",
       "refs": [
@@ -702,10 +699,22 @@
       "to": "population"
     },
     {
-      "name": "foreign population share",
-      "from": "population",
+      "name": "foreign nationals",
+      "from": "national",
       "verb": "kind of",
-      "to": "foreign"
+      "to": "foreign",
+      "refs": [
+        {
+          "name": "Foreign_national",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "foreign share",
+      "from": "share",
+      "verb": "of",
+      "to": "foreign nationals"
     },
     {
       "name": "median age",
@@ -840,22 +849,10 @@
       "description": "standardised measure of workload"
     },
     {
-      "name": "GDP of Zurich (city)",
-      "from": "gross domestic product",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
       "name": "GDP per capita",
       "from": "GDP",
       "verb": "per",
       "to": "inhabitant"
-    },
-    {
-      "name": "unemployment rate of Zurich (city)",
-      "from": "unemployment",
-      "verb": "of",
-      "to": "Zurich (city)"
     },
     {
       "name": "median monthly salary",
@@ -864,34 +861,10 @@
       "to": "month"
     },
     {
-      "name": "number of companies in Zurich (city)",
-      "from": "company",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of startups in Zurich (city)",
-      "from": "startup",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "Zurich global financial centre rank",
+      "name": "financial centre rank",
       "from": "rank",
       "verb": "of",
       "to": "financial centre"
-    },
-    {
-      "name": "number of dwellings in Zurich (city)",
-      "from": "dwelling",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of apartments in Zurich (city)",
-      "from": "apartment",
-      "verb": "in",
-      "to": "Zurich (city)"
     },
     {
       "name": "median rent per m²",
@@ -912,70 +885,28 @@
       "to": "apartment"
     },
     {
-      "name": "number of second homes",
-      "from": "second home",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
       "name": "public transport punctuality",
       "from": "punctuality",
       "verb": "of",
       "to": "public transport"
     },
     {
-      "name": "number of tram lines",
-      "from": "tram",
-      "verb": "kind of",
-      "to": "track"
+      "name": "tram line",
+      "from": "line",
+      "verb": "of",
+      "to": "tram"
     },
     {
-      "name": "number of bus lines",
-      "from": "bus",
-      "verb": "kind of",
-      "to": "track"
+      "name": "bus line",
+      "from": "line",
+      "verb": "of",
+      "to": "bus"
     },
     {
-      "name": "bicycle network length",
+      "name": "bicycle track",
       "from": "track",
       "verb": "of",
       "to": "bicycle"
-    },
-    {
-      "name": "number of public fountains",
-      "from": "fountain",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of primary schools in Zurich (city)",
-      "from": "school",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of universities in Zurich (city)",
-      "from": "university",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of students in Zurich (city)",
-      "from": "student",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "PISA score average",
-      "from": "PISA",
-      "verb": "kind of",
-      "to": "index"
-    },
-    {
-      "name": "number of hospitals in Zurich (city)",
-      "from": "hospital",
-      "verb": "in",
-      "to": "Zurich (city)"
     },
     {
       "name": "doctors per 1000 inhabitants",
@@ -984,21 +915,9 @@
       "to": "inhabitant"
     },
     {
-      "name": "green space share",
-      "from": "green space",
-      "verb": "kind of",
-      "to": "area"
-    },
-    {
-      "name": "forest share of area",
-      "from": "forest",
-      "verb": "kind of",
-      "to": "area"
-    },
-    {
-      "name": "area of Lake Zurich",
-      "from": "area",
-      "verb": "of",
+      "name": "Lake Zurich",
+      "from": "Zurich",
+      "verb": "is a",
       "to": "lake"
     },
     {
@@ -1008,16 +927,10 @@
       "to": "inhabitant"
     },
     {
-      "name": "city budget total",
-      "from": "budget",
+      "name": "tax multiplier",
+      "from": "multiplier",
       "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "municipal tax multiplier",
-      "from": "tax",
-      "verb": "in",
-      "to": "Zurich (city)"
+      "to": "tax"
     },
     {
       "name": "AAA credit rating",
@@ -1038,28 +951,10 @@
       "to": "inhabitant"
     },
     {
-      "name": "Mercer quality of life rank",
+      "name": "quality of life rank",
       "from": "rank",
       "verb": "of",
       "to": "quality of life"
-    },
-    {
-      "name": "Democracy Index score",
-      "from": "democracy",
-      "verb": "kind of",
-      "to": "index"
-    },
-    {
-      "name": "number of city districts",
-      "from": "district",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "German language share",
-      "from": "German",
-      "verb": "kind of",
-      "to": "language"
     },
     {
       "name": "inbound commuters to Zurich (city)",
@@ -1074,12 +969,6 @@
       "to": "Zurich (city)"
     },
     {
-      "name": "average download speed",
-      "from": "bit per second",
-      "verb": "kind of",
-      "to": "internet"
-    },
-    {
       "name": "annual sunshine duration",
       "from": "sunshine",
       "verb": "per",
@@ -1092,52 +981,22 @@
       "to": "year"
     },
     {
-      "name": "Human Development Index value",
-      "from": "human development index",
+      "name": "service sector",
+      "from": "sector",
       "verb": "kind of",
-      "to": "index"
+      "to": "service"
     },
     {
-      "name": "Gini coefficient of Zurich",
-      "from": "Gini coefficient",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of employees in Zurich (city)",
-      "from": "employee",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "full‑time equivalent jobs in Zurich (city)",
-      "from": "full‑time equivalent",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "services share of employment",
-      "from": "service",
+      "name": "industry sector",
+      "from": "sector",
       "verb": "kind of",
-      "to": "sector"
+      "to": "industry"
     },
     {
-      "name": "industry share of employment",
-      "from": "industry",
+      "name": "agriculture sector",
+      "from": "sector",
       "verb": "kind of",
-      "to": "sector"
-    },
-    {
-      "name": "agriculture share of employment",
-      "from": "agriculture",
-      "verb": "kind of",
-      "to": "sector"
-    },
-    {
-      "name": "number of households in Zurich (city)",
-      "from": "household",
-      "verb": "in",
-      "to": "Zurich (city)"
+      "to": "agriculture"
     },
     {
       "name": "average household size",
@@ -1152,28 +1011,10 @@
       "to": "year"
     },
     {
-      "name": "male population share",
-      "from": "male",
-      "verb": "kind of",
-      "to": "population"
-    },
-    {
-      "name": "female population share",
-      "from": "female",
-      "verb": "kind of",
-      "to": "population"
-    },
-    {
-      "name": "population growth per year",
+      "name": "population growth",
       "from": "growth",
-      "verb": "per",
-      "to": "year"
-    },
-    {
-      "name": "number of nationalities present in Zurich (city)",
-      "from": "nationality",
-      "verb": "in",
-      "to": "Zurich (city)"
+      "verb": "of",
+      "to": "population"
     },
     {
       "name": "Zurich region",
@@ -1188,16 +1029,29 @@
       "to": "parking"
     },
     {
-      "name": "ZVV fare zones covering city",
+      "name": "fare zone",
       "from": "zone",
       "verb": "of",
       "to": "fare"
     },
     {
-      "name": "ETH Zurich QS world rank",
+      "name": "ETH Zurich",
+      "description": "the Swiss Federal Institute of Technology in Zurich",
+      "refs": [
+        {
+          "name": "ETH_Zurich",
+          "type": "wikipedia"
+        }
+      ],
+      "from": "Eidgenössische Technische Hochschule",
+      "verb": "of",
+      "to": "Zurich"
+    },
+    {
+      "name": "university rank",
       "from": "rank",
       "verb": "of",
-      "to": "QS"
+      "to": "university"
     },
     {
       "name": "number of patent applications per 10 000",
@@ -1206,13 +1060,7 @@
       "to": "Zurich (city)"
     },
     {
-      "name": "seats in municipal parliament",
-      "from": "seat",
-      "verb": "in",
-      "to": "Gemeinderat"
-    },
-    {
-      "name": "legislative period length",
+      "name": "legislative period",
       "from": "period",
       "verb": "of",
       "to": "Gemeinderat"
@@ -1224,62 +1072,14 @@
       "to": "agglomeration"
     },
     {
-      "name": "safety index",
-      "from": "safety",
-      "verb": "kind of",
-      "to": "index"
-    },
-    {
       "name": "press freedom rank",
       "from": "rank",
       "verb": "of",
       "to": "freedom"
     },
     {
-      "name": "number of museums",
-      "from": "museum",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of theatres",
-      "from": "theatre",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "number of restaurants",
-      "from": "restaurant",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
       "name": "number of hotel beds",
       "from": "hotel",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "share of renewable electricity",
-      "from": "electricity",
-      "verb": "kind of",
-      "to": "renewable"
-    },
-    {
-      "name": "waste recycling rate",
-      "from": "recycling",
-      "verb": "of",
-      "to": "waste"
-    },
-    {
-      "name": "length of road network",
-      "from": "road",
-      "verb": "in",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "length of tram network",
-      "from": "tram",
       "verb": "in",
       "to": "Zurich (city)"
     },
@@ -1302,16 +1102,10 @@
       "to": "birth"
     },
     {
-      "name": "city employees total",
+      "name": "city employee",
       "from": "employee",
       "verb": "of",
       "to": "city"
-    },
-    {
-      "name": "share of women among city employees",
-      "from": "woman",
-      "verb": "kind of",
-      "to": "employee"
     },
     {
       "name": "drinking water",
@@ -1324,24 +1118,6 @@
       "from": "bit per second",
       "verb": "scaled by",
       "to": "million"
-    },
-    {
-      "name": "median age of Zurich (city)",
-      "from": "median age",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "annual births of Zurich (city)",
-      "from": "annual births",
-      "verb": "of",
-      "to": "Zurich (city)"
-    },
-    {
-      "name": "GDP per capita of Zurich (city)",
-      "from": "GDP per capita",
-      "verb": "of",
-      "to": "Zurich (city)"
     },
     {
       "name": "sector (economy)",
@@ -1373,7 +1149,8 @@
     },
     {
       "name": "Global Financial Centres Index 36",
-      "description": "GFCI 36, 2025"
+      "description": "Z/Yen and China Development Institute, The Global Financial Centres Index 36, 24 September 2024: Zurich 17th with a rating of 722, behind New York, London and Hong Kong",
+      "url": "https://www.longfinance.net/documents/3907/GFCI_36_Report_2024.09.24_v1.1.pdf"
     },
     {
       "name": "BAK Economics 2025",
@@ -1443,8 +1220,7 @@
     {
       "words": [
         "area",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "square kilometre",
         "2024"
       ],
@@ -1454,8 +1230,7 @@
     {
       "words": [
         "elevation",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "metre"
       ],
       "number": "408",
@@ -1463,8 +1238,7 @@
     },
     {
       "words": [
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "population",
         "2024-12-31"
       ],
@@ -1473,8 +1247,7 @@
     },
     {
       "words": [
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "population",
         "2025-12-31"
       ],
@@ -1483,9 +1256,8 @@
     },
     {
       "words": [
-        "Zurich",
-        "agglomeration",
-        "population of Zurich agglomeration",
+        "Zurich agglomeration",
+        "population",
         "2022"
       ],
       "number": "1450000",
@@ -1493,8 +1265,8 @@
     },
     {
       "words": [
-        "density",
-        "population",
+        "Zurich (city)",
+        "population density",
         "inhabitant",
         "square kilometre",
         "2024"
@@ -1504,9 +1276,8 @@
     },
     {
       "words": [
-        "population growth per year",
-        "Zurich",
-        "city",
+        "population growth",
+        "Zurich (city)",
         "2020-2024",
         "percent"
       ],
@@ -1515,10 +1286,8 @@
     },
     {
       "words": [
-        "population",
-        "foreign",
-        "Zurich",
-        "city",
+        "foreign share",
+        "Zurich (city)",
         "2024",
         "percent"
       ],
@@ -1528,8 +1297,7 @@
     {
       "words": [
         "nationality",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "170",
       "source": "Statistik Stadt Zürich 2025"
@@ -1538,8 +1306,7 @@
       "words": [
         "male",
         "population",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024",
         "percent"
       ],
@@ -1550,8 +1317,7 @@
       "words": [
         "female",
         "population",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024",
         "percent"
       ],
@@ -1561,8 +1327,7 @@
     {
       "words": [
         "median age",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "year",
         "2024"
       ],
@@ -1572,8 +1337,7 @@
     {
       "words": [
         "annual births",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025"
       ],
       "number": "4535",
@@ -1582,8 +1346,7 @@
     {
       "words": [
         "household",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024"
       ],
       "number": "228000",
@@ -1592,8 +1355,7 @@
     {
       "words": [
         "average household size",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "inhabitant"
       ],
       "number": "1.9",
@@ -1602,8 +1364,7 @@
     {
       "words": [
         "district",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "12",
       "source": "Wikipedia Zurich"
@@ -1612,8 +1373,7 @@
       "words": [
         "German",
         "language",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "percent"
       ],
       "number": "0.71",
@@ -1622,8 +1382,7 @@
     {
       "words": [
         "gross domestic product",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "billion",
         "Swiss franc",
         "2022"
@@ -1634,8 +1393,7 @@
     {
       "words": [
         "GDP per capita",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "Swiss franc",
         "2024"
       ],
@@ -1644,8 +1402,7 @@
     },
     {
       "words": [
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "gross domestic product",
         "growth",
         "2025",
@@ -1657,8 +1414,7 @@
     {
       "words": [
         "unemployment",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2026-03",
         "percent"
       ],
@@ -1668,8 +1424,7 @@
     {
       "words": [
         "employee",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2023"
       ],
       "number": "545938",
@@ -1679,8 +1434,7 @@
       "words": [
         "equivalent",
         "full‑time",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2023"
       ],
       "number": "442000",
@@ -1688,9 +1442,9 @@
     },
     {
       "words": [
-        "services share of employment",
-        "Zurich",
-        "city",
+        "employment",
+        "service sector",
+        "Zurich (city)",
         "percent"
       ],
       "number": "0.88",
@@ -1698,9 +1452,9 @@
     },
     {
       "words": [
-        "industry share of employment",
-        "Zurich",
-        "city",
+        "employment",
+        "industry sector",
+        "Zurich (city)",
         "percent"
       ],
       "number": "0.115",
@@ -1708,9 +1462,9 @@
     },
     {
       "words": [
-        "agriculture share of employment",
-        "Zurich",
-        "city",
+        "employment",
+        "agriculture sector",
+        "Zurich (city)",
         "percent"
       ],
       "number": "0.005",
@@ -1719,8 +1473,7 @@
     {
       "words": [
         "median monthly salary",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "Swiss franc",
         "2024"
       ],
@@ -1730,8 +1483,7 @@
     {
       "words": [
         "median monthly salary",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "Swiss franc",
         "male",
         "2024"
@@ -1742,8 +1494,7 @@
     {
       "words": [
         "median monthly salary",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "Swiss franc",
         "female",
         "2024"
@@ -1770,8 +1521,7 @@
     {
       "words": [
         "company",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025"
       ],
       "number": "38000",
@@ -1780,8 +1530,7 @@
     {
       "words": [
         "startup",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025"
       ],
       "number": "1400",
@@ -1789,18 +1538,18 @@
     },
     {
       "words": [
-        "Zurich global financial centre rank",
-        "2025",
+        "Zurich (city)",
+        "financial centre rank",
+        "2024",
         "GFCI 36"
       ],
-      "number": "3",
+      "number": "17",
       "source": "Global Financial Centres Index 36"
     },
     {
       "words": [
         "dwelling",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024"
       ],
       "number": "235000",
@@ -1809,8 +1558,7 @@
     {
       "words": [
         "apartment",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024"
       ],
       "number": "218000",
@@ -1819,19 +1567,17 @@
     {
       "words": [
         "housing vacancy rate",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025",
         "percent"
       ],
-      "number": "0.0006",
+      "number": "0.001",
       "source": "Statistik Stadt Zürich 2025"
     },
     {
       "words": [
         "second home",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025-09"
       ],
       "number": "7620",
@@ -1840,8 +1586,7 @@
     {
       "words": [
         "median rent per m²",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "Swiss franc",
         "2025"
       ],
@@ -1851,8 +1596,7 @@
     {
       "words": [
         "apartment price per m²",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "Swiss franc",
         "2025"
       ],
@@ -1861,9 +1605,8 @@
     },
     {
       "words": [
-        "number of tram lines",
-        "Zurich",
-        "city",
+        "tram line",
+        "Zurich (city)",
         "VBZ"
       ],
       "number": "15",
@@ -1871,9 +1614,8 @@
     },
     {
       "words": [
-        "number of bus lines",
-        "Zurich",
-        "city",
+        "bus line",
+        "Zurich (city)",
         "VBZ"
       ],
       "number": "62",
@@ -1881,8 +1623,8 @@
     },
     {
       "words": [
-        "punctuality",
-        "public transport",
+        "Zurich (city)",
+        "public transport punctuality",
         "ZVV",
         "percent"
       ],
@@ -1891,9 +1633,8 @@
     },
     {
       "words": [
-        "bicycle network length",
-        "Zurich",
-        "city",
+        "bicycle track",
+        "Zurich (city)",
         "kilometre",
         "2025"
       ],
@@ -1902,20 +1643,18 @@
     },
     {
       "words": [
-        "number of public fountains",
-        "Zurich",
-        "city",
-        "water",
-        "drinking"
+        "Zurich (city)",
+        "fountain",
+        "drinking water"
       ],
       "number": "1200",
       "source": "Statistik Stadt Zürich 2025"
     },
     {
       "words": [
-        "number of primary schools in Zurich (city)",
-        "Zurich",
-        "city",
+        "Zurich (city)",
+        "primary",
+        "school",
         "2024"
       ],
       "number": "92",
@@ -1924,8 +1663,7 @@
     {
       "words": [
         "university",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "6",
       "source": "Statistik Stadt Zürich 2025"
@@ -1933,8 +1671,7 @@
     {
       "words": [
         "student",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024"
       ],
       "number": "72000",
@@ -1944,8 +1681,7 @@
       "words": [
         "PISA",
         "index",
-        "Zurich",
-        "region",
+        "Zurich region",
         "2022"
       ],
       "number": "498",
@@ -1953,6 +1689,7 @@
     },
     {
       "words": [
+        "Switzerland",
         "PISA",
         "index",
         "mathematics",
@@ -1963,6 +1700,7 @@
     },
     {
       "words": [
+        "Switzerland",
         "PISA",
         "index",
         "reading",
@@ -1973,6 +1711,7 @@
     },
     {
       "words": [
+        "Switzerland",
         "PISA",
         "index",
         "science",
@@ -1984,8 +1723,7 @@
     {
       "words": [
         "hospital",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024"
       ],
       "number": "14",
@@ -1994,8 +1732,7 @@
     {
       "words": [
         "doctors per 1000 inhabitants",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2023"
       ],
       "number": "5.8",
@@ -2005,8 +1742,7 @@
       "words": [
         "green space",
         "area",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "percent"
       ],
       "number": "0.43",
@@ -2016,8 +1752,7 @@
       "words": [
         "forest",
         "area",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "percent"
       ],
       "number": "0.265",
@@ -2025,7 +1760,8 @@
     },
     {
       "words": [
-        "area of Lake Zurich",
+        "Lake Zurich",
+        "area",
         "square kilometre"
       ],
       "number": "88.2",
@@ -2034,8 +1770,7 @@
     {
       "words": [
         "CO₂ emissions per capita",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "tonne",
         "2022"
       ],
@@ -2045,8 +1780,7 @@
     {
       "words": [
         "annual sunshine duration",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "hour",
         "year"
       ],
@@ -2056,8 +1790,7 @@
     {
       "words": [
         "annual precipitation total",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "millimetre",
         "year"
       ],
@@ -2067,8 +1800,7 @@
     {
       "words": [
         "budget",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "billion",
         "Swiss franc",
         "2026"
@@ -2078,9 +1810,8 @@
     },
     {
       "words": [
-        "municipal tax multiplier",
-        "Zurich",
-        "city",
+        "tax multiplier",
+        "Zurich (city)",
         "percent",
         "2026"
       ],
@@ -2090,8 +1821,7 @@
     {
       "words": [
         "AAA credit rating",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "S&P",
         "Fitch",
         "2025"
@@ -2102,8 +1832,7 @@
     {
       "words": [
         "annual tourist overnight stays",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024",
         "million"
       ],
@@ -2113,8 +1842,7 @@
     {
       "words": [
         "homicide rate per 100 000",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2023"
       ],
       "number": "0.5",
@@ -2122,9 +1850,8 @@
     },
     {
       "words": [
-        "Mercer quality of life rank",
-        "Zurich",
-        "city",
+        "quality of life rank",
+        "Zurich (city)",
         "2025"
       ],
       "number": "2",
@@ -2142,10 +1869,8 @@
     },
     {
       "words": [
+        "Switzerland",
         "human development index",
-        "index",
-        "Zurich",
-        "region",
         "2023"
       ],
       "number": "0.970",
@@ -2154,18 +1879,17 @@
     {
       "words": [
         "Gini coefficient",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2022"
       ],
-      "number": "33.8",
+      "number": "0.338",
       "source": "BFS 2024"
     },
     {
       "words": [
-        "average download speed",
-        "Zurich",
-        "city",
+        "internet",
+        "speed",
+        "Zurich (city)",
         "megabit per second",
         "2025"
       ],
@@ -2176,8 +1900,7 @@
       "words": [
         "safety",
         "index",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025",
         "100 point scale"
       ],
@@ -2197,8 +1920,7 @@
     {
       "words": [
         "museum",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "65",
       "source": "Statistik Stadt Zürich 2025"
@@ -2206,8 +1928,7 @@
     {
       "words": [
         "theatre",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "28",
       "source": "Statistik Stadt Zürich 2025"
@@ -2215,8 +1936,7 @@
     {
       "words": [
         "restaurant",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2025"
       ],
       "number": "1900",
@@ -2225,8 +1945,7 @@
     {
       "words": [
         "number of hotel beds",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "2024"
       ],
       "number": "14200",
@@ -2236,8 +1955,7 @@
       "words": [
         "electricity",
         "renewable",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "percent",
         "2024"
       ],
@@ -2248,8 +1966,7 @@
       "words": [
         "recycling",
         "waste",
-        "Zurich",
-        "city",
+        "Zurich (city)",
         "percent",
         "2024"
       ],
@@ -2261,17 +1978,15 @@
         "space",
         "parking",
         "public",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "18500",
       "source": "Statistik Stadt Zürich 2025"
     },
     {
       "words": [
-        "length of road network",
-        "Zurich",
-        "city",
+        "road",
+        "Zurich (city)",
         "kilometre"
       ],
       "number": "610",
@@ -2279,9 +1994,8 @@
     },
     {
       "words": [
-        "length of tram network",
-        "Zurich",
-        "city",
+        "tram",
+        "Zurich (city)",
         "kilometre"
       ],
       "number": "125",
@@ -2289,7 +2003,9 @@
     },
     {
       "words": [
-        "ZVV fare zones covering city"
+        "Zurich (city)",
+        "fare zone",
+        "ZVV"
       ],
       "number": "2",
       "source": "ZVV"
@@ -2297,15 +2013,15 @@
     {
       "words": [
         "annual public transport trips per inhabitant",
-        "Zurich",
-        "city"
+        "Zurich (city)"
       ],
       "number": "680",
       "source": "ZVV"
     },
     {
       "words": [
-        "ETH Zurich QS world rank",
+        "ETH Zurich",
+        "university rank",
         "2025"
       ],
       "number": "7",
@@ -2314,8 +2030,7 @@
     {
       "words": [
         "number of patent applications per 10 000",
-        "Zurich",
-        "region",
+        "Zurich region",
         "2023"
       ],
       "number": "18.4",
@@ -2323,55 +2038,19 @@
     },
     {
       "words": [
-        "life expectancy at birth",
-        "Zurich",
-        "canton",
-        "year",
-        "female",
-        "2023"
-      ],
-      "number": "86.1",
-      "source": "BFS 2024"
-    },
-    {
-      "words": [
-        "life expectancy at birth",
-        "Zurich",
-        "canton",
-        "year",
-        "male",
-        "2023"
-      ],
-      "number": "82.3",
-      "source": "BFS 2024"
-    },
-    {
-      "words": [
-        "infant mortality per 1000 live births",
-        "Zurich",
-        "canton",
-        "2023"
-      ],
-      "number": "2.1",
-      "source": "BFS 2024"
-    },
-    {
-      "words": [
-        "city employees total",
-        "Zurich",
-        "city",
+        "city employee",
+        "Zurich (city)",
         "2025",
-        "equivalent",
-        "full‑time"
+        "full‑time equivalent"
       ],
       "number": "34736",
       "source": "Statistik Stadt Zürich 2025"
     },
     {
       "words": [
-        "share of women among city employees",
-        "Zurich",
-        "city",
+        "city employee",
+        "woman",
+        "Zurich (city)",
         "percent",
         "2025"
       ],
@@ -2380,16 +2059,17 @@
     },
     {
       "words": [
-        "seats in municipal parliament",
-        "Gemeinderat"
+        "Zurich (city)",
+        "Gemeinderat",
+        "seat"
       ],
       "number": "125",
       "source": "Wikipedia Zurich"
     },
     {
       "words": [
-        "legislative period length",
-        "Gemeinderat",
+        "Zurich (city)",
+        "legislative period",
         "year"
       ],
       "number": "4",

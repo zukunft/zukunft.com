@@ -58,6 +58,7 @@ class files
     CONST string SQL = '.sql';
     CONST string TXT = '.txt';
     CONST string MD = '.md';
+    CONST string PDF = '.pdf';
     CONST string PHP = '.php';
     CONST string CSV = '.csv';
     CONST string ZIP = '.zip';
@@ -98,10 +99,19 @@ class files
     CONST string PV_LIFETIME_BALANCE_NO_JS = 'pv_lifetime_balance_no_js';
     // the calculator page of the example PV installation that the browser builds with javascript, next to pv_lifetime_balance_no_js.html
     CONST string PV_LIFETIME_BALANCE_JS = 'pv_lifetime_balance_js';
-    // the hand made target layout of the PV calculator page, which no test changes
+    // the hand made target layout of the PV calculator page, which no test changes; the label of a reference mix names
+    // the triple CO2-eq after the words electricity and Europe like the generated page
     CONST string PV_LIFETIME_BALANCE_SAMPLE = 'pv_lifetime_balance_sample';
     // the end of the name of a hand made target page next to the page that a use case view renders
     CONST string SAMPLE_SUFFIX = '_sample';
+    // the end of the name of the page that the browser builds with javascript, next to the page of the same use case
+    // that the server renders e.g. pv_lifetime_balance_js
+    CONST string JS_PAGE_SUFFIX = '_js';
+    // the script that measures how long a page takes until it shows its results again after a changed field
+    // (utils/recalc_times.php), and the end of the name of its report next to the sample e.g.
+    // portfolio_split_calculator_recalc_times.md
+    CONST string RECALC_TIMES = test_paths::JS . 'recalc_times' . self::JS;
+    CONST string RECALC_TIMES_SUFFIX = '_recalc_times';
     // the differences of pv_lifetime_balance_no_js.html to the sample as a markdown prompt for an llm
     CONST string PV_LIFETIME_BALANCE_DIFF = 'pv_lifetime_balance_diff';
     // the input cases that a headless browser types into the sample and into pv_lifetime_balance_js.html, selected
@@ -130,11 +140,22 @@ class files
     CONST string NPP_CH_VOTE_CASES = test_paths::JS . 'npp_ch_vote_cases' . self::JS;
     // ... and opens the sensitivity table, whose cells the page and the editor preview calculate only while it is open
     CONST string NPP_CH_VOTE_SENSITIVITY_CASES = test_paths::JS . 'npp_ch_vote_sensitivity_cases' . self::JS;
+    // the four presets of the page as cases of the sample and of the page of the browser, reported in
+    // NPP_CASE_DIFF_PREFIX + case name; the base case has the numbers that the page shows without a preset
+    CONST string NPP_CASE_DIFF_PREFIX = self::NPP_CH_VOTE_DIFF . '_';
+    CONST string NPP_CASE_OPTIMISTIC = 'optimistic';
+    CONST string NPP_CASE_BASE = 'base';
+    CONST string NPP_CASE_RECENT = 'recent';
+    CONST string NPP_CASE_PESSIMISTIC = 'pessimistic';
+    CONST array NPP_CASES = [self::NPP_CASE_OPTIMISTIC, self::NPP_CASE_BASE, self::NPP_CASE_RECENT,
+        self::NPP_CASE_PESSIMISTIC];
     // the calculator page of the example portfolio split that the server renders without javascript
     CONST string PORTFOLIO_SPLIT_CALCULATOR_NO_JS ='portfolio_split_calculator_no_js';
     // the same page that the browser builds with javascript from the database
     CONST string PORTFOLIO_SPLIT_CALCULATOR_JS = 'portfolio_split_calculator_js';
     CONST string PORTFOLIO_SPLIT_CALCULATOR_SAMPLE = 'portfolio_split_calculator_sample';
+    // the pdf report of the same page with a third child, as the developer has checked it
+    CONST string PORTFOLIO_SPLIT_REPORT_THREE_CHILDREN = 'portfolio_split_report_three_children';
     // the differences of the page without javascript to the sample as a markdown prompt for an llm
     CONST string PORTFOLIO_SPLIT_CALCULATOR_DIFF = 'portfolio_split_calculator_diff';
     // the input cases of the page that the browser builds, reported in PORTFOLIO_CASE_DIFF_PREFIX + case name
@@ -150,9 +171,55 @@ class files
     CONST string PORTFOLIO_CASE_REMOVE_CHILD = 'remove_child';
     // the second child of the database removed, only for the save vars of the generated page, so not in PORTFOLIO_CASES
     CONST string PORTFOLIO_CASE_REMOVE_SAVED_CHILD = 'remove_saved_child';
+    // the second child of the database removed and added again, only for the save vars of the generated page, so not in
+    // PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_READD_SAVED_CHILD = 'readd_saved_child';
+    // "Save FX rates" after "Add child" and without a change, only for the dialog of a save that loses the changes of
+    // the other form, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_SAVE_FX_AFTER_ADD = 'save_fx_after_add';
+    CONST string PORTFOLIO_CASE_SAVE_FX_UNCHANGED = 'save_fx_unchanged';
+    // "Download FX" without and after a changed rate, only for the csv of the rates, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_DOWNLOAD_FX = 'download_fx';
+    CONST string PORTFOLIO_CASE_DOWNLOAD_FX_CHANGED = 'download_fx_changed';
+    // the csv of the rates of the portfolio split page as "Download FX" builds it from the page, with the currencies,
+    // the pip, the time and the source of each rate
+    CONST string PORTFOLIO_FX_RATES_PIP_CSV = test_paths::EXPORT . test_paths::USE_CASES . 'portfolio_split_fx_rates_pip' . self::CSV;
+    // "Download" without and after a changed price of a holding, only for the csv of the tables, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_DOWNLOAD_TABLES = 'download_tables';
+    CONST string PORTFOLIO_CASE_DOWNLOAD_TABLES_CHANGED = 'download_tables_changed';
+    // the csv of the detail tables of the portfolio split page as "Download" builds it from the page
+    CONST string PORTFOLIO_TABLES_CSV = test_paths::EXPORT . test_paths::USE_CASES . 'portfolio_split_tables' . self::CSV;
+    // a new case name with and without "Add child" and after the remove of the second child, only for the updatePut
+    // message of the case, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_ADD = 'save_case_after_add';
+    CONST string PORTFOLIO_CASE_SAVE_CASE = 'save_case';
+    CONST string PORTFOLIO_CASE_SAVE_CASE_AFTER_REMOVE = 'save_case_after_remove';
+    // a new and the stored price of a holding in its number field of the holdings table, only for the walk calculated
+    // again, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_HOLDING_PRICE = 'holding_price';
+    CONST string PORTFOLIO_CASE_HOLDING_PRICE_SAME = 'holding_price_same';
+    // a bank report as csv and as zukunft.com json that "Import" reads into the number fields of the holdings table,
+    // only for the generated page, so not in PORTFOLIO_CASES
+    CONST string PORTFOLIO_CASE_IMPORT_BANK_CSV = 'import_bank_csv';
+    CONST string PORTFOLIO_CASE_IMPORT_BANK_JSON = 'import_bank_json';
     CONST array PORTFOLIO_CASES = [self::PORTFOLIO_CASE_STANDARD, self::PORTFOLIO_CASE_HIGH, self::PORTFOLIO_CASE_LOW,
         self::PORTFOLIO_CASE_OVER, self::PORTFOLIO_CASE_DIFFER, self::PORTFOLIO_CASE_ADD_CHILD,
         self::PORTFOLIO_CASE_REMOVE_CHILD];
+    // the calculator page of the ABB share decision without javascript and as the browser builds it, next to the hand
+    // made sample; share_buy_sell_abb.html is an older hand made copy of the sample, which no test writes
+    CONST string SHARE_BUY_SELL_ABB_NO_JS = 'share_buy_sell_abb_no_js';
+    CONST string SHARE_BUY_SELL_ABB_JS = 'share_buy_sell_abb_js';
+    CONST string SHARE_BUY_SELL_ABB_SAMPLE = 'share_buy_sell_abb_sample';
+    // the differences of the page without javascript to the sample as a markdown prompt for an llm
+    CONST string SHARE_BUY_SELL_ABB_DIFF = 'share_buy_sell_abb_diff';
+    // the input cases of the sample and the page that the browser builds, reported in SHARE_CASE_DIFF_PREFIX + case name;
+    // the sample fills its sensitivity table by its script, so its diff reads it after a browser has run it
+    CONST string SHARE_BUY_SELL_ABB_CASES = test_paths::JS . 'share_buy_sell_abb_cases' . self::JS;
+    CONST string SHARE_CASE_DIFF_PREFIX = self::SHARE_BUY_SELL_ABB_DIFF . '_';
+    CONST string SHARE_CASE_STANDARD = 'standard';
+    CONST string SHARE_CASE_HIGH = 'high';
+    CONST string SHARE_CASE_LOW = 'low';
+    CONST array SHARE_CASES = [self::SHARE_CASE_STANDARD, self::SHARE_CASE_HIGH, self::SHARE_CASE_LOW];
     // the formula editor of the example PV installation in the use case folder next to the hand made
     // formula_editor_sample.html, because the view test removes every file below views_by_object that it has not written
     CONST string FORMULA_EDITOR = 'formula_editor';
@@ -229,8 +296,17 @@ class files
     // the scenarios that end with the posted request of the PDF tab or the state of its button as their message
     CONST string SCENARIO_PDF_TAB_LABEL = 'pdf_tab_label';
     CONST string SCENARIO_PDF_TAB_OFFLINE = 'pdf_tab_offline';
+    // the scenarios that end with the login link of a refused save, for the session and for another reason
+    CONST string SCENARIO_SAVE_SESSION_REFUSED = 'save_session_refused';
+    CONST string SCENARIO_SAVE_REFUSED = 'save_refused';
     // the scenario that ends with the settings that the clicks on the detail table of the preview show
     CONST string SCENARIO_PREVIEW_DETAIL_PARTS = 'preview_detail_parts';
+    // the scenarios that press Import and choose the json file of a page or a file that is no json
+    CONST string SCENARIO_IMPORT_FILE = 'import_file';
+    CONST string SCENARIO_IMPORT_NO_JSON = 'import_no_json';
+    // the scenario that chooses a file whose names are wrong in any import, and the one of the editor without a pod
+    CONST string SCENARIO_IMPORT_INVALID = 'import_invalid';
+    CONST string SCENARIO_IMPORT_OFFLINE = 'import_offline';
     // the messages of the scenarios that the write test saves and undoes
     CONST string UPDATE_PUT_PV_CAPACITY_LABEL = test_paths::WEB_CALCULATOR_EDITOR_RES . self::UI_PUT_PREFIX . self::SCENARIO_PV_CAPACITY_LABEL . self::JSON;
     CONST string UPDATE_PUT_SOURCE_DESCRIPTION = test_paths::WEB_CALCULATOR_EDITOR_RES . self::UI_PUT_PREFIX . self::SCENARIO_SOURCE_DESCRIPTION . self::JSON;
@@ -350,6 +426,8 @@ class files
     CONST string MATH_FUNCTION_REPORT_JS = test_paths::UTILS . 'math_function_report.js';
     CONST string DOCS_JSON_FINDINGS = test_paths::DOCS . 'json_findings' . self::MD;
     CONST string DOCS_PINNED_ID_FINDINGS = test_paths::DOCS . 'pinned_id_findings' . self::MD;
+    // the timeouts of the last saved test run, written by bin/test_timeouts.php
+    CONST string DOCS_TEST_TIMEOUTS = test_paths::DOCS . 'test_timeouts' . self::MD;
     CONST string DOCS_TRANSLATION_FINDINGS = test_paths::DOCS . 'translation_findings' . self::MD;
 
 
@@ -450,6 +528,8 @@ class files
     CONST string IMPORT_CURRENCY_CONVERT = test_paths::IMPORT_WIKIPEDIA . 'currency-convert' . self::JSON;
     CONST string IMPORT_CURRENCY_WIKI = test_paths::IMPORT_WIKIPEDIA . 'currency-wiki' . self::JSON;
     CONST string IMPORT_CURRENCY_CONTEXT = test_paths::IMPORT_WIKIPEDIA . 'currency-context' . self::JSON;
+    // declares South Africa, South Sudan and North America as the triples {south of Africa},
+    // {south of Sudan} and {north of America} like the main data
     CONST string IMPORT_TRAVEL_SCORING = test_paths::IMPORT . 'travel_scoring' . self::JSON;
     CONST string IMPORT_POPULISM_FERMI_ESTIMATE = test_paths::IMPORT . 'fermi_estimates' . self::JSON;
     CONST string IMPORT_TRUE_COST_BURGER = test_paths::IMPORT . 'true_costs_burger' . self::JSON;
@@ -463,6 +543,7 @@ class files
     CONST string IMPORT_PORTFOLIO_CSV_SAMPLE_JSON = self::IMPORT_PORTFOLIO_CSV_PATH . 'bank_positions_sample' . self::JSON;
     CONST string IMPORT_PORTFOLIO_CSV_SPLIT = self::IMPORT_PORTFOLIO_CSV_PATH . 'bank_positions_portfolio_split' . self::CSV;
     CONST string IMPORT_PORTFOLIO_CSV_SPLIT_JSON = self::IMPORT_PORTFOLIO_CSV_PATH . 'bank_positions_portfolio_split' . self::JSON;
+    // declares Nestlé S.A. as the triple {Nestlé kind of S.A.} like portfolio_split_calculator.json
     CONST string IMPORT_PORTFOLIO_INSTRUMENTS = test_paths::IMPORT . 'portfolio_instruments' . self::JSON;
     CONST string IMPORT_PORTFOLIO_REPORT = test_paths::IMPORT . 'portfolio_report' . self::JSON;
     CONST string IMPORT_PORTFOLIO_SPLIT_PARAMETERS_SAMPLE = test_paths::IMPORT . 'portfolio_split_parameters_sample' . self::JSON;
@@ -470,6 +551,8 @@ class files
     CONST string IMPORT_WIKI_DEMOCRACY = test_paths::IMPORT_WIKIPEDIA . 'democracy_index_table' . self::JSON;
 
     // remaining JSON files in test/resources/import/, in alphabetical order
+    // names {voltage kind of low} "low-voltage" like share_buy_sell_abb.json, because the XBRL fileset
+    // names {low and voltage} "low voltage"
     CONST string IMPORT_ABB_2013 = test_paths::IMPORT . 'ABB_2013' . self::JSON;
     CONST string IMPORT_ABB_2017 = test_paths::IMPORT . 'ABB_2017' . self::JSON;
     CONST string IMPORT_ABB_2019 = test_paths::IMPORT . 'ABB_2019' . self::JSON;
@@ -479,9 +562,11 @@ class files
     CONST string IMPORT_CBAM_BLUEBERRY_PACKED = test_paths::IMPORT . 'CBAM_blueberry_packed' . self::JSON;
     CONST string IMPORT_COSTS_ELECTRICITY_WIKI_DE = test_paths::IMPORT . 'costs_electricity_wiki_de' . self::JSON;
     CONST string IMPORT_COSTS_ELECTRICITY_WIKI_EN = test_paths::IMPORT . 'costs_electricity_wiki_en' . self::JSON;
+    // declares St. Gallen as the triple {Gallen is a Sankt} like pv_yield_switzerland.json
     CONST string IMPORT_COVID_19 = test_paths::IMPORT . 'COVID-19' . self::JSON;
     CONST string IMPORT_ELECTRICITY_PRICES = test_paths::IMPORT . 'electricity_prices' . self::JSON;
     CONST string IMPORT_FERMI_POLARISATION_US = test_paths::IMPORT . 'fermi_polarisation_us' . self::JSON;
+    // declares non-controlling as the triple {controlling kind of non} like companies.json
     CONST string IMPORT_NESN_2019 = test_paths::IMPORT . 'NESN_2019' . self::JSON;
     CONST string IMPORT_PERSONAL_CLIMATE_GAS_EMISSIONS_TIMON = test_paths::IMPORT . 'personal_climate_gas_emissions_timon' . self::JSON;
     CONST string IMPORT_PRO_CONTRA_NPP_CH = test_paths::IMPORT . 'pro_contra_npp_ch' . self::JSON;
@@ -499,10 +584,13 @@ class files
     CONST string IMPORT_ANSER_TRUST_VS_FEAR = test_paths::IMPORT . 'anser_trush_vs_fear' . self::JSON;
     CONST string IMPORT_ATTENTION_DISTRIBUTION_WEALTH_POLITICS_COMMENTS = test_paths::IMPORT . 'attention_distribution_wealth_politics_comments' . self::JSON;
     CONST string IMPORT_ATTENTION_SCARCITY_VS_FREEDOM_OF_EXPRESSION = test_paths::IMPORT . 'attention_scarcity_vs_freedom_of_expression' . self::JSON;
+    CONST string IMPORT_BACKFIRE_EFFECT = test_paths::IMPORT . 'backfire_effect' . self::JSON;
     CONST string IMPORT_CAR_COLOR_INTEREST_RATE_CORRELATION = test_paths::IMPORT . 'car_color_interest_rate_correlation' . self::JSON;
     CONST string IMPORT_CARBON_LEAKAGE_EFFECT = test_paths::IMPORT . 'carbon_leakage_effect' . self::JSON;
+    // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_CBAM_ALU = test_paths::IMPORT . 'CBAM_alu' . self::JSON;
     CONST string IMPORT_CBAM_COSTS = test_paths::IMPORT . 'CBAM_costs' . self::JSON;
+    // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_CBAM_PREREQUISITE = test_paths::IMPORT . 'CBAM_ prerequisite' . self::JSON;
     CONST string IMPORT_CBAM_SETUP = test_paths::IMPORT . 'CBAM_setup' . self::JSON;
     CONST string IMPORT_CH_BANKING_AND_TAX = test_paths::IMPORT . 'ch_banking_and_tax' . self::JSON;
@@ -518,10 +606,12 @@ class files
     CONST string IMPORT_INCENTIVE_AND_TRUST = test_paths::IMPORT . 'incentive_and_trust' . self::JSON;
     CONST string IMPORT_INNER_CONFLICTS = test_paths::IMPORT . 'inner_conflicts' . self::JSON;
     CONST string IMPORT_INTERNET_SOLUTION_PROBLEM_MATRIX = test_paths::IMPORT . 'internet_solution_problem_matrix' . self::JSON;
+    // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_METHANE_CLIMATE_METRICS = test_paths::IMPORT . 'methane_climate_metrics' . self::JSON;
     CONST string IMPORT_NPP_CH_COST_CALC = test_paths::IMPORT . 'npp_ch_cost_calc' . self::JSON;
     CONST string IMPORT_POWER_DEVOLUTION_PARADOX = test_paths::IMPORT . 'power_devolution_paradox' . self::JSON;
     CONST string IMPORT_SWISS_LIVESTOCK_WITHOUT_IMPORT = test_paths::IMPORT . 'swiss_livestock_without_import' . self::JSON;
+    CONST string IMPORT_TAX_EFFECTS = test_paths::IMPORT . 'tax_effects' . self::JSON;
     CONST string IMPORT_TRUE_COSTS_CLIMATE_CHANGE = test_paths::IMPORT . 'true_costs_climate_change' . self::JSON;
     CONST string IMPORT_WHY_ASK_WHY = test_paths::IMPORT . 'why_ask_why' . self::JSON;
     CONST string IMPORT_EDGE_FIXED_GENERATED_NAME = test_paths::IMPORT_EDGE_CASES . 'fixed_generated_name' . self::JSON;
@@ -608,6 +698,8 @@ class files
     CONST string IMPORT_XBRL_SAMPLE_JSON = self::IMPORT_XBRL_ABB_2013_DIR . self::IMPORT_XBRL_SAMPLE_NAME . self::FACTS_JSON_SUFFIX . self::JSON;
     CONST string IMPORT_XBRL_CONFLICT_XML = test_paths::IMPORT_XBRL . 'sample_conflict' . self::XML;
     CONST string IMPORT_XBRL_PERIOD_XML = test_paths::IMPORT_XBRL . 'sample_period' . self::XML;
+    // hand made facts of a divide unit, a divide unit with a product of measures and a plain unit
+    CONST string IMPORT_XBRL_UNIT_XML = test_paths::IMPORT_XBRL . 'sample_unit' . self::XML;
     CONST string IMPORT_XBRL_MISSING_NAME = 'does_not_exist';
 
     CONST string FIXED_DB_CSV = 'list' . self::CSV;
@@ -667,6 +759,8 @@ class files
     CONST string JSON_FORMAT_TEST_WORDS = 'words_compact' . self::JSON;
     CONST string JSON_FORMAT_TEST_VALUE_LIST = 'value_list_compact' . self::JSON;
     CONST string JSON_FORMAT_TEST_LONG_LINE = 'long_line_expanded' . self::JSON;
+    // the word names that json_validation accepts although they join other words e.g. the unit symbol kWh
+    CONST string JSON_WORD_JOIN_EXCEPTIONS = test_paths::UNIT_JSON . 'word_join_exceptions' . self::TXT;
 
     const array TEST_DATA_FILES = [
         self::IMPORT_POPULISM_FERMI_ESTIMATE,
@@ -751,6 +845,8 @@ class files
         self::IMPORT_CUMULATIVE_ANTHROPOGENIC_CO2_SINCE_1850,
         self::IMPORT_CH_BANKING_AND_TAX,
         self::IMPORT_CH_NEWS_ADVERB_MARKET,
+        self::IMPORT_BACKFIRE_EFFECT,
+        self::IMPORT_TAX_EFFECTS,
     ];
 
 

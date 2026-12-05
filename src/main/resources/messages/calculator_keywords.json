@@ -25,6 +25,9 @@
       "description": "whether a number is positive or negative"
     },
     {
+      "name": "source"
+    },
+    {
       "name": "zukunft.com"
     },
     {
@@ -123,6 +126,9 @@
       "name": "copy"
     },
     {
+      "name": "save"
+    },
+    {
       "name": "case"
     },
     {
@@ -143,6 +149,9 @@
     },
     {
       "name": "more"
+    },
+    {
+      "name": "sources"
     },
     {
       "name": "argument"
@@ -167,6 +176,36 @@
     },
     {
       "name": "order"
+    },
+    {
+      "name": "each"
+    },
+    {
+      "name": "all"
+    },
+    {
+      "name": "first"
+    },
+    {
+      "name": "last"
+    },
+    {
+      "name": "long"
+    },
+    {
+      "name": "middle"
+    },
+    {
+      "name": "short"
+    },
+    {
+      "name": "link"
+    },
+    {
+      "name": "panel"
+    },
+    {
+      "name": "right"
     }
   ],
   "triples": [
@@ -257,6 +296,14 @@
       "verb": "has a",
       "to": "sign",
       "code_id": "system_calculator_signed"
+    },
+    {
+      "name": "calculator source",
+      "description": "flag: a number of an instance that the add button of a repeated input with a triple to this keyword adds gets the source of the first instance; without it the number has no source, because a repeated input e.g. the target weight of a child is mostly a direct input of the user",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "source",
+      "code_id": "system_calculator_source"
     },
     {
       "name": "number note",
@@ -350,10 +397,11 @@
     },
     {
       "name": "calculator editable",
-      "description": "PROPOSED NEW ELEMENT: flag: the cells of a detail table column with a triple to this keyword are number fields that join the save form e.g. the quantity, the price and the lot size of the holdings; needs input cells in calculation_detail_tables",
+      "description": "flag: the cells of a detail table column with a triple to this keyword are number fields that join the save form e.g. the quantity, the price and the lot size of the holdings",
       "from": "calculator (system)",
       "verb": "has a",
-      "to": "editable"
+      "to": "editable",
+      "code_id": "system_calculator_editable"
     },
     {
       "name": "calculator phrase column",
@@ -457,6 +505,14 @@
       "code_id": "system_calculator_copy"
     },
     {
+      "name": "calculator save",
+      "description": "button: a triple from the assumptions list to this keyword shows a save button whose label is the label of the triple, e.g. save the exchange rates; the fields of the list join a form of their own, so that this button saves only them and the save of the inputs does not send them",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "save",
+      "code_id": "system_calculator_save"
+    },
+    {
       "name": "calculator case",
       "description": "flag: a triple from the inputs list to this keyword shows the field for the name of a case above the save button of a page that is built from another phrase, so that the user can save the inputs as an own case",
       "from": "calculator (system)",
@@ -479,6 +535,152 @@
       "verb": "has a",
       "to": "column unit",
       "code_id": "system_calculator_column_unit"
+    },
+    {
+      "name": "row unit",
+      "from": "unit",
+      "verb": "of",
+      "to": "row"
+    },
+    {
+      "name": "cell unit",
+      "from": "unit",
+      "verb": "of",
+      "to": "cell"
+    },
+    {
+      "name": "each cell unit",
+      "from": "cell unit",
+      "verb": "kind of",
+      "to": "each"
+    },
+    {
+      "name": "all cells unit",
+      "from": "cell unit",
+      "verb": "kind of",
+      "to": "all"
+    },
+    {
+      "name": "first cell unit",
+      "from": "cell unit",
+      "verb": "kind of",
+      "to": "first"
+    },
+    {
+      "name": "last cell unit",
+      "from": "cell unit",
+      "verb": "kind of",
+      "to": "last"
+    },
+    {
+      "name": "long unit",
+      "from": "unit",
+      "verb": "kind of",
+      "to": "long"
+    },
+    {
+      "name": "middle unit",
+      "from": "unit",
+      "verb": "kind of",
+      "to": "middle"
+    },
+    {
+      "name": "short unit",
+      "from": "unit",
+      "verb": "kind of",
+      "to": "short"
+    },
+    {
+      "name": "unit link",
+      "from": "link",
+      "verb": "of",
+      "to": "unit"
+    },
+    {
+      "name": "calculator unit in row",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit of its numbers only below the label of the row and never in a cell",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "row unit",
+      "code_id": "system_calculator_unit_in_row"
+    },
+    {
+      "name": "calculator unit in each cell",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit behind each number, even if the first header or the hint of the row names it",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "each cell unit",
+      "code_id": "system_calculator_unit_in_each_cell"
+    },
+    {
+      "name": "calculator unit in all cells",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit behind every number if all numbers of the row share one unit, else the units below the label of the row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "all cells unit",
+      "code_id": "system_calculator_unit_in_all_cells"
+    },
+    {
+      "name": "calculator unit in first cell",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit only behind the first number of the row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "first cell unit",
+      "code_id": "system_calculator_unit_in_first_cell"
+    },
+    {
+      "name": "calculator unit in last cell",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit only behind the last number of the row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "last cell unit",
+      "code_id": "system_calculator_unit_in_last_cell"
+    },
+    {
+      "name": "calculator unit long",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword names the scaling and the unit by their words e.g. trillion USD per year",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "long unit",
+      "code_id": "system_calculator_unit_long"
+    },
+    {
+      "name": "calculator unit middle",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword names the scaling by its symbol and the unit by its words e.g. tn USD per year",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "middle unit",
+      "code_id": "system_calculator_unit_middle"
+    },
+    {
+      "name": "calculator unit short",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword names the scaling and the unit by their symbols e.g. tn USD/a; a unit of the verb per without a symbol is the symbols of its parts with a slash",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "short unit",
+      "code_id": "system_calculator_unit_short"
+    },
+    {
+      "name": "calculator unit link",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit as a link to the page of the unit phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "unit link",
+      "code_id": "system_calculator_unit_link"
+    },
+    {
+      "name": "right panel",
+      "from": "panel",
+      "verb": "kind of",
+      "to": "right"
+    },
+    {
+      "name": "calculator panel right",
+      "description": "flag: the page phrase with a triple to this keyword shows the panel with the assumptions on the right side of the result box instead of the left",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "right panel",
+      "code_id": "system_calculator_panel_right"
     },
     {
       "name": "calculator slider",
@@ -511,6 +713,14 @@
       "verb": "has a",
       "to": "more",
       "code_id": "system_calculator_more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources",
+      "code_id": "system_calculator_sources"
     },
     {
       "name": "calculator argument",

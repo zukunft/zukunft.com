@@ -72,7 +72,7 @@
       "name": "investor"
     },
     {
-      "name": "Equity"
+      "name": "equity"
     },
     {
       "name": "Outstanding"
@@ -96,13 +96,16 @@
       "name": "years"
     },
     {
-      "name": "North"
+      "name": "north"
     },
     {
       "name": "million"
     },
     {
-      "name": "CO2-eq"
+      "name": "equivalent"
+    },
+    {
+      "name": "CO2"
     },
     {
       "name": "kilowatt"
@@ -117,7 +120,7 @@
       "name": "kWh"
     },
     {
-      "name": "Share"
+      "name": "share"
     },
     {
       "name": "price",
@@ -128,6 +131,9 @@
     },
     {
       "name": "Euro"
+    },
+    {
+      "name": "EUR"
     },
     {
       "name": "gram"
@@ -277,6 +283,12 @@
   ],
   "triples": [
     {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
       "name": "Wind Turbine",
       "from": "Turbine",
       "verb": "can use",
@@ -286,7 +298,7 @@
       "name": "North Sea",
       "from": "Sea",
       "verb": "kind of",
-      "to": "North"
+      "to": "north"
     },
     {
       "name": "North Sea Coast",
@@ -335,6 +347,7 @@
       "to": "kWh"
     },
     {"from": "gram", "verb": "per", "to": "kWh", "type": "measure_unit", "description": "the unit of the emission intensity of electricity"},
+    {"from": "EUR", "verb": "per", "to": "kWh", "type": "measure_unit"},
     {
       "name": "Power per Wind Turbine",
       "from": "Power",
@@ -438,7 +451,7 @@
     },
     {
       "name": "North Germany",
-      "from": "North",
+      "from": "north",
       "verb": "is part of",
       "to": "Germany"
     },
@@ -506,10 +519,27 @@
       "to": "Power"
     },
     {
-      "name": "Share price",
+      "name": "share (equity)",
+      "description": "one unit of ownership in a company, which the share price, the earnings per share and the number of shares count in",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity",
+      "refs": [
+        {
+          "name": "Share_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11692",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "share price",
       "from": "price",
       "verb": "of",
-      "to": "Share"
+      "to": "share (equity)"
     },
     {
       "name": "balance sheet",
@@ -557,8 +587,8 @@
     },
     {
       "name": "Euro per tonne",
-      "description": "the climate gas emissions avoided per euro invested, the lifetime emissions divided by the investment, to compare the climate effect of investments",
-      "expression": "=\"CO2-eq\" \"climate gas emissions\" * \"lifetime\" /  \"investment\"",
+      "description": "the investment per tonne of climate gas emissions over the lifetime of a power plant, the investment divided by the lifetime emissions, to compare the climate effect of investments",
+      "expression": "=\"investment\" / ( \"CO2-eq\" \"climate gas emissions\" * \"lifetime\" )",
       "assigned_word": "Power Plant"
     }
   ],
@@ -566,6 +596,11 @@
     {
       "name": "Windertrag Rechner Volker Quaschning",
       "url": "https://www.volker-quaschning.de/software/windertrag/index.php"
+    },
+    {
+      "name": "Vestas share capital 28 April 2021",
+      "description": "company announcement of Vestas Wind Systems A/S on the share capital and the number of shares after the share split 1:5",
+      "url": "https://www.vestas.com/en/media/company-news/2021/share-capital-and-total-number-of-voting-rights-as-at-2-c3335292"
     }
   ],
   "values": [
@@ -675,6 +710,8 @@
         "Top Seller",
         "investment",
         "costs",
+        "million",
+        "Euro",
         "2022"
       ],
       "number": "3.6",
@@ -697,10 +734,13 @@
       "words": [
         "Wind Turbine",
         "German North Sea Coast",
-        "electricity"
+        "electricity",
+        "costs",
+        "EUR per kWh"
       ],
-      "number": "4.38",
-      "source": "Windertrag Rechner Volker Quaschning"
+      "number": "0.0493",
+      "source": "Windertrag Rechner Volker Quaschning",
+      "description": "the levelised cost of electricity (Stromgestehungskosten) of 4.93 euro cent per kWh at the default inputs of the calculator: 1200 EUR per kW investment, 3 percent maintenance per year, 20 years and a discount rate of 8 percent"
     },
     {
       "words": [
@@ -752,7 +792,7 @@
     {
       "words": [
         "Vestas",
-        "Equity",
+        "equity",
         "price",
         "DKK",
         "assumed"
@@ -763,14 +803,16 @@
       "words": [
         "Vestas",
         "Outstanding",
-        "Share",
-        "assumed"
+        "share (equity)",
+        "million"
       ],
-      "number": "3.03"
+      "number": "1009.86726",
+      "source": "Vestas share capital 28 April 2021"
     },
     {
       "words": [
         "Investment duration",
+        "years",
         "assumed"
       ],
       "number": "18"

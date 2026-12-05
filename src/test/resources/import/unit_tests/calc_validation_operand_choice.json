@@ -8,7 +8,10 @@
   ],
   "words": [
     {
-      "name": "fruit basket"
+      "name": "fruit"
+    },
+    {
+      "name": "basket"
     },
     {
       "name": "whole"
@@ -32,6 +35,17 @@
     {
       "name": "percent",
       "type": "percent"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "fruit basket",
+      "from": "basket",
+      "verb": "of",
+      "to": "fruit"
     }
   ],
   "formulas": [
@@ -54,7 +68,8 @@
         "fruit basket",
         "whole",
         "share",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "1"
     },
@@ -63,7 +78,8 @@
         "fruit basket",
         "apple",
         "share",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": "0.4"
     },
@@ -72,7 +88,8 @@
         "fruit basket",
         "whole",
         "value",
-        "CHF"
+        "CHF",
+        "assumed"
       ],
       "number": "100"
     }
@@ -84,7 +101,8 @@
         "whole",
         "apple",
         "share",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "formula": "share of the pear",
       "words": [
@@ -103,7 +121,8 @@
         "CHF",
         "pear",
         "share",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "formula": "value of a fruit",
       "words": [

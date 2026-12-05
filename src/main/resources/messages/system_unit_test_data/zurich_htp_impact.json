@@ -27,6 +27,7 @@
     { "name": "weighted", "description": "scaled by a relative weight" },
     { "name": "reach", "description": "the number of people exposed to or affected by something" },
     { "name": "average", "description": "the mean value of a set of numbers" },
+    { "name": "assumed" },
     { "name": "2025", "type": "time" },
     { "name": "2024", "type": "time" },
     { "name": "2023", "type": "time" }
@@ -68,9 +69,9 @@
       "source": "Statistical Office Switzerland"
     },
     {
-      "words": [ "city of Zurich", "impact factor on HTP" ],
+      "words": [ "city of Zurich", "impact factor on HTP", "assumed" ],
       "number": "0.05",
-      "source": "World Happiness Report"
+      "description": "an own estimate of the share of the happy time points of an inhabitant that the city influences; the World Happiness Report gives no such factor"
     },
     {
       "words": [ "canton of Zurich", "person influenced", "2025" ],
@@ -78,9 +79,9 @@
       "source": "canton of Zurich Statistics"
     },
     {
-      "words": [ "canton of Zurich", "impact factor on HTP" ],
+      "words": [ "canton of Zurich", "impact factor on HTP", "assumed" ],
       "number": "0.02",
-      "source": "World Happiness Report"
+      "description": "an own estimate of the share of the happy time points of an inhabitant that the canton influences; the World Happiness Report gives no such factor"
     },
     {
       "words": [ "city of Zurich workplaces", "person influenced", "2023" ],
@@ -88,9 +89,9 @@
       "source": "Statistik Stadt Zuerich STATENT"
     },
     {
-      "words": [ "city of Zurich workplaces", "impact factor on HTP" ],
+      "words": [ "city of Zurich workplaces", "impact factor on HTP", "assumed" ],
       "number": "0.10",
-      "source": "World Happiness Report"
+      "description": "an own estimate of the share of the happy time points of an employed person that the workplace influences; the World Happiness Report gives no such factor"
     },
     {
       "words": [ "Zurich Insurance", "person influenced", "2024" ],
@@ -98,9 +99,9 @@
       "source": "Zurich Insurance Annual Report 2024"
     },
     {
-      "words": [ "Zurich Insurance", "impact factor on HTP" ],
+      "words": [ "Zurich Insurance", "impact factor on HTP", "assumed" ],
       "number": "0.0003",
-      "source": "World Happiness Report"
+      "description": "an own estimate of the share of the happy time points of a customer that the insurance influences; the World Happiness Report gives no such factor"
     }
   ],
   "value-list": [
@@ -114,8 +115,7 @@
       ]
     },
     {
-      "context": [ "impact factor on HTP" ],
-      "source": "World Happiness Report",
+      "context": [ "impact factor on HTP", "assumed" ],
       "values": [
         { "city of Zurich": 0.05 },
         { "canton of Zurich": 0.02 },
@@ -129,13 +129,13 @@
       "name": "impact weighted reach calculation",
       "description": "multiply the number of persons influenced by the impact factor on the happy time points",
       "expression": "\"impact weighted reach\" = \"person influenced\" * \"impact factor on HTP\"",
-      "assigned_word": "impact weighted reach"
+      "assigned_word": "person influenced"
     },
     {
       "name": "average impact weighted reach calculation",
       "description": "mean of the impact weighted reach across the four Zurich entities",
       "expression": "\"average impact weighted reach\" = sum( \"impact weighted reach\" ) / count( \"entity\" )",
-      "assigned_word": "average impact weighted reach"
+      "assigned_word": "impact weighted reach"
     }
   ],
   "results": [

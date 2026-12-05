@@ -4,7 +4,10 @@ Change the generated page portfolio_split_calculator_js.html#high so that it sho
 
 ## Missing in the generated page (0)
 
-## Different (0)
+## Different (2)
+
+- field: Target weight first child, hint: the sample shows "" and the generated page "[2]"
+- field: Target weight second child, hint: the sample shows "" and the generated page "[2]"
 
 ## Only in the generated page (0)
 

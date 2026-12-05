@@ -74,6 +74,9 @@ class xbrl_write_tests
         json_fields::EX_TO => word_names::EXCHANGE,
     ];
 
+    // the fields of the link of a triple, so that two declarations are compared without their description
+    const array LINK_FIELDS = [json_fields::EX_FROM => 0, json_fields::EX_VERB => 1, json_fields::EX_TO => 2];
+
     function run(test_cleanup $t): void
     {
 
@@ -122,6 +125,23 @@ class xbrl_write_tests
         $test_name = 'the import json declares "' . triple_names::CASH_CASH . '"';
         $trp_names = array_keys($trp_by_name);
         $t->assert_contains($test_name, $trp_names, triple_names::CASH_CASH);
+
+        // a phrase of the main data is used as it is, also if the concept name writes it in lower case (known_phrases)
+        $test_name = 'the import json uses the word "' . word_names::AFRICA . '" of the main data';
+        $t->assert_contains($test_name, $wrd_names, word_names::AFRICA);
+        // negative: no second word in lower case for the same phrase
+        $test_name = '... and not a word "' . strtolower(word_names::AFRICA) . '"';
+        $t->assert_contains_not($test_name, $wrd_names, strtolower(word_names::AFRICA));
+        // the triple "low-voltage" of share_buy_sell_abb.json, also if the concept name joins its words
+        $test_name = 'the import json links "' . triple_names::LOW_VOLTAGE_PRODUCTS . '" like the test import of ABB';
+        $abb_json = json_decode(file_get_contents(test_files::IMPORT_ABB_2013), true);
+        $abb_by_name = array_column($abb_json[json_fields::TRIPLES] ?? [], null, json_fields::NAME);
+        $link = fn(array $trp): array => array_intersect_key($trp, self::LINK_FIELDS);
+        $xbrl_link = $link($trp_by_name[triple_names::LOW_VOLTAGE_PRODUCTS] ?? []);
+        $t->assert($test_name, $xbrl_link, $link($abb_by_name[triple_names::LOW_VOLTAGE_PRODUCTS] ?? []));
+        // negative: no triple of the two words that the main data joins by a hyphen
+        $test_name = '... and no triple "' . triple_names::LOW_AND_VOLTAGE . '"';
+        $t->assert_contains_not($test_name, $trp_names, triple_names::LOW_AND_VOLTAGE);
 
         // the database setup has imported the json already (import_file::import_xbrl_data),
         // so a second import as the same system user and without overwriting a filled field reports

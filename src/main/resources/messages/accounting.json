@@ -148,18 +148,12 @@
       ]
     },
     {
-      "name": "write-off",
-      "description": "reduction in recognized value of an entity",
-      "refs": [
-        {
-          "name": "Write-off",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q5551716",
-          "type": "wikidata"
-        }
-      ]
+      "name": "write",
+      "description": "to record something in writing, e.g. to enter an amount in the books"
+    },
+    {
+      "name": "off",
+      "description": "particle: away, removed from"
     },
     {
       "name": "provision",
@@ -423,8 +417,7 @@
       "name": "earnings"
     },
     {
-      "name": "share",
-      "description": "attributable proportion of a whole, 0..1"
+      "name": "share"
     },
     {
       "name": "common"
@@ -572,16 +565,13 @@
       "name": "standard"
     },
     {
-      "name": "International"
+      "name": "international"
     },
     {
-      "name": "Reporting"
+      "name": "reporting"
     },
     {
-      "name": "Standards"
-    },
-    {
-      "name": "Financial"
+      "name": "standards"
     },
     {
       "name": "audit"
@@ -752,10 +742,27 @@
       "description": "accumulated net income (or loss) of the corporation that is retained by the corporation. see Wikipedia: Retained earnings (Q240691)"
     },
     {
+      "name": "share (equity)",
+      "description": "one unit of ownership in a company, which the share price, the earnings per share and the number of shares count in",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity",
+      "refs": [
+        {
+          "name": "Share_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11692",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
       "name": "share capital",
       "from": "capital",
       "verb": "of",
-      "to": "share",
+      "to": "share (equity)",
       "description": "portion of a company's equity that has been obtained by trading stock to a shareholder for cash. see Wikipedia: Share capital (Q330601)"
     },
     {
@@ -794,17 +801,24 @@
       "description": "assets and property that cannot easily be converted into cash, like property, plant or equipment. see Wikipedia: Fixed asset (Q955421)"
     },
     {
+      "name": "current (accounting)",
+      "from": "current",
+      "verb": "must be one of",
+      "to": "accounting",
+      "description": "due or expected to be settled or turned into cash within one year or one operating cycle; the accounting reading of the ambiguous word 'current', displayed as 'current' with 'accounting' shown only in the tooltip"
+    },
+    {
       "name": "current asset",
       "from": "asset",
       "verb": "kind of",
-      "to": "current",
+      "to": "current (accounting)",
       "description": "an asset which can either be converted to cash or used to pay current liabilities within 12 months. see Wikipedia: Current asset (Q730884)"
     },
     {
       "name": "current liability",
       "from": "liability",
       "verb": "kind of",
-      "to": "current",
+      "to": "current (accounting)",
       "description": "all liabilities of the business that are to be settled in cash within the fiscal year or the operating cycle of a given firm. see Wikipedia: Current liability (Q2353682)"
     },
     {
@@ -826,7 +840,7 @@
       "from": "profit",
       "verb": "kind of",
       "to": "gross",
-      "description": "sum of all earnings before taxes. see Wikipedia: Gross income (Q3683077)"
+      "description": "difference between revenue and the cost of goods sold, before deducting overhead, payroll, taxation and interest. see Wikipedia: Gross profit (Q2125835)"
     },
     {
       "name": "operating expense",
@@ -887,8 +901,18 @@
       "name": "earnings per share",
       "from": "earnings",
       "verb": "per",
-      "to": "share",
-      "description": "value of earnings per outstanding share of common stock for a company. see Wikipedia: Earnings per share (Q1134378)"
+      "to": "share (equity)",
+      "description": "the net income attributable to the shareholders divided by the weighted number of shares",
+      "refs": [
+        {
+          "name": "Earnings_per_share",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1134378",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "name": "accrued liability",
@@ -1018,7 +1042,7 @@
       "name": "current ratio",
       "from": "ratio",
       "verb": "kind of",
-      "to": "current",
+      "to": "current (accounting)",
       "description": "liquidity ratio that measures whether or not a firm has enough resources to meet its short-term obligations. see Wikipedia: Current ratio (Q2210989)"
     },
     {
@@ -1077,22 +1101,22 @@
       "description": "the specific accounting discipline followed (IFRS, US GAAP, Chinese AS, France GAAP, Germany GAAP, Russian GAAP, UK GAAP, etc.). see Wikipedia: Accounting standard (Q1779838)"
     },
     {
-      "name": "Financial Reporting",
-      "from": "Reporting",
+      "name": "financial reporting",
+      "from": "reporting",
       "verb": "kind of",
-      "to": "Financial"
+      "to": "financial"
     },
     {
-      "name": "International Financial Reporting",
-      "from": "Financial Reporting",
+      "name": "international financial reporting",
+      "from": "financial reporting",
       "verb": "kind of",
-      "to": "International"
+      "to": "international"
     },
     {
       "name": "International Financial Reporting Standards",
-      "from": "Standards",
+      "from": "standards",
       "verb": "of",
-      "to": "International Financial Reporting",
+      "to": "international financial reporting",
       "description": "accounting standard issued by the IFRS Foundation. see Wikipedia: International Financial Reporting Standards (Q176831)"
     },
     {
@@ -1144,7 +1168,7 @@
       "name": "number of shares",
       "from": "number",
       "verb": "of",
-      "to": "shares",
+      "to": "share (equity)",
       "description": "the count of shares of common stock outstanding"
     },
     {
@@ -1418,6 +1442,23 @@
       "from": "bad debt",
       "verb": "is part of",
       "to": "financial accounting"
+    },
+    {
+      "name": "write-off",
+      "description": "reduction in recognized value of an entity",
+      "from": "write",
+      "verb": "kind of",
+      "to": "off",
+      "refs": [
+        {
+          "name": "Write-off",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q5551716",
+          "type": "wikidata"
+        }
+      ]
     },
     {
       "name": "write-off is part of financial accounting",

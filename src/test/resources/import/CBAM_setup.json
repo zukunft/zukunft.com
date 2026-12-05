@@ -57,7 +57,6 @@
       "type": "measure_unit",
       "refs": [{"name": "Tonne", "type": "wikipedia"}, {"name": "Q25317", "type": "wikidata"}]
     },
-    {"name": "tCO2e", "description": "Is a symbol for tonnes of CO2 equivalent"},
     {"name": "tonne"},
     {"name": "value", "description": "a stored number; reference the provenance qualifier triple, not this bare word"}
   ],
@@ -70,11 +69,11 @@
       "description": "Carbon dioxide equivalent (CO2e), unit for comparing greenhouse gases"
     },
     {
-      "name": "tonne of CO2 equivalent",
+      "name": "tCO2e",
       "from": "t",
       "verb": "of",
       "to": "CO2 equivalent",
-      "description": "tCO2e: standard unit for embedded emissions"
+      "description": "Is a symbol for tonnes of CO2 equivalent, the standard unit for embedded emissions"
     },
     {
       "name": "component of product",

@@ -49,11 +49,13 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
@@ -215,6 +217,24 @@ class phrase_list_tests
         $wrd_only_lst = new phrase_list($t->usr1);
         $wrd_only_lst->add($t_wrd->word()->phrase());
         $t->assert($test_name, $wrd_only_lst->triples()->count(), 0);
+
+        // the preload of the system phrases knows the to of a symbol triple by its id, name and type only, so the
+        // selection by type must not ask for the from, verb and to e.g. of megawatt hour for its formula
+        $test_name = 'the measure units of a phrase list include a triple known by its id, name and type only';
+        $sys_trp = new triple($t->usr1);
+        $sys_trp->set(triple_names::KILOWATT_HOUR_ID, triple_names::KILOWATT_HOUR);
+        $sys_trp->set_type(phrase_type_shared::MEASURE, $msg);
+        $unit_lst = new phrase_list($t->usr1);
+        $unit_lst->add($t_wrd->word_kwh()->phrase());
+        $unit_lst->add($sys_trp->phrase());
+        $unit_lst->add($t_wrd->word_math()->phrase());
+        $unit_names = $unit_lst->get_by_type(phrase_type_shared::MEASURE)->names();
+        $t->assert_contains($test_name, $unit_names, triple_names::KILOWATT_HOUR);
+        $test_name = '... next to a measure word';
+        $t->assert_contains($test_name, $unit_names, word_names::KWH);
+        // negative: a phrase of another type is not selected
+        $test_name = '... but not a word of another type';
+        $t->assert_contains_not($test_name, $unit_names, word_names::MATH);
 
         // a list is loaded if every phrase has an id and a name and every asked id is in the list
         $test_name = 'a list of phrases with id and name is loaded';
@@ -456,6 +476,28 @@ class phrase_list_tests
         $test_name = 'a list with no link to the given phrase returns no child';
         $phr_lst_ui = $t_phr->list_columns_loss_ui();
         $t->assert($test_name, $phr_lst_ui->child_phrases($phr)->names(), []);
+
+
+        $t->subheader($ts . 'add view phrases');
+
+        // "<<parent> has a <phrase>> can be <keyword>" e.g. the add view asks for the potential loss of a new global problem
+        $test_name = 'the add view asks for the potential loss of a new global problem';
+        $phr_lst_ui = $t_phr->list_global_problems_add_ui();
+        $mnd_names = $phr_lst_ui->add_view_phrases($phr, triples::SYSTEM_ADD_MANDATORY_CODE_ID)->names();
+        $t->assert($test_name, $mnd_names, [triple_names::POTENTIAL_LOSS]);
+        $test_name = '... and offers the potential gain';
+        $sug_names = $phr_lst_ui->add_view_phrases($phr, triples::SYSTEM_ADD_SUGGESTED_CODE_ID)->names();
+        $t->assert($test_name, $sug_names, [triple_names::POTENTIAL_GAIN]);
+        // negative: another parent has no phrase that the add view asks for
+        $test_name = 'the add view asks nothing for a new reason';
+        $rsn = $t_wrd->word_reason_ui()->phrase();
+        $rsn_names = $phr_lst_ui->add_view_phrases($rsn, triples::SYSTEM_ADD_MANDATORY_CODE_ID)->names();
+        $t->assert($test_name, $rsn_names, []);
+        // negative: without the keyword triples the add view asks nothing
+        $test_name = 'a list without the keyword triples asks nothing';
+        $no_kwd_lst = $t_phr->list_global_problems_ui();
+        $no_kwd_names = $no_kwd_lst->add_view_phrases($phr, triples::SYSTEM_ADD_MANDATORY_CODE_ID)->names();
+        $t->assert($test_name, $no_kwd_names, []);
 
 
         $t->subheader($ts . 'column list phrases');

@@ -54,7 +54,7 @@
 .wrap details[open] summary{margin-bottom:12px}
 /* the opened walk keeps the spacing of the panel between the table and the copy buttons */
 .wrap details .more{display:grid;gap:18px}
-.fx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;font-size:.85rem}
+.fx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;font-size:.85rem;margin-bottom:16px}
 .tag{font-size:.68rem;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);margin-left:6px;font-weight:400;white-space:nowrap}
 .tag.m{color:var(--accent);border-color:var(--accent)}
 .tag.a{color:var(--sun);border-color:var(--sun)}
@@ -177,14 +177,28 @@
 
       <details>
         <summary>Exchange rates</summary>
+        <!-- placement test only: the selection changes nothing yet; the options are the currencies of the portfolio
+             by their value in the portfolio currency, the biggest first, and alphabetic for the same value -->
         <div class="field">
-          <label for="fxRate">Exchange rate <span class="tag m">measured</span></label>
-          <div class="row"><input id="fxRate" type="number" value="0.1304"><span class="unit">CHF per DKK</span></div>
-          <span class="hint">CHF per unit of currency, bank report [1]</span>
+          <label for="portfolioCcy">Portfolio currency</label>
+          <select id="portfolioCcy">
+            <option value="CHF" selected>CHF</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+            <option value="JPY">JPY</option>
+            <option value="DKK">DKK</option>
+            <option value="SEK">SEK</option>
+          </select>
+          <span class="hint">per unit of currency, bank report [1]</span>
         </div>
         <div class="fx" id="fxBox"></div>
-        <button class="btn btn-outline-primary" type="button"><i class="fas fa-file-import"></i> Import FX rates</button>
-        <p class="hint" style="font-size:.76rem;color:var(--muted);margin:8px 0 0">CHF per unit of currency, bank report <span class="tag m">measured</span></p>
+        <!-- placement test only: the import, the save and the download of the rates do nothing yet -->
+        <div class="input-actions">
+          <button class="btn btn-outline-primary" type="button"><i class="fas fa-file-import"></i> Import FX</button>
+          <button class="btn btn-outline-primary" type="button">Save FX rates</button>
+          <button class="btn btn-outline-primary" type="button"><i class="fas fa-download"></i> Download FX</button>
+        </div>
       </details>
     </aside>
 
@@ -198,14 +212,14 @@
       </div>
 
       <details>
-        <summary>Check against the sample files</summary>
+        <summary>Check against the split agreement</summary>
         <div class="scroll">
           <table id="chk">
             <thead><tr><th>Value</th><th class="n">Expected</th><th class="n">Calculated</th><th class="n">Status</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
-        <p class="hint" style="font-size:.76rem;color:var(--muted)">The sample files split the depot between the parent and two children.</p>
+        <p class="hint" style="font-size:.76rem;color:var(--muted)">The split agreement splits the depot between the parent and two children.</p>
       </details>
 
       <details>
@@ -304,6 +318,13 @@ const PERCENT = 100;
 const SAME_WEIGHT_TOLERANCE = 1e-9;
 // the target weight in percent per child; preloaded with the 35 / 35 of the split agreement
 const CHILDREN = [{ w: 35 }, { w: 35 }];
+// the children of the split agreement; a child behind them is added on this page until the save
+const STORED_CHILDREN = CHILDREN.length;
+const ADDED_HINT = "Added on this page only until the save.";
+// the decimals of a percent of a split weight, the same as config.yaml number format > high round
+const HIGH_ROUND = 0;
+// per added child by its position the weights of the children before the add and the split weight (restoreWeights)
+const ADD_SPLITS = new Map();
 // [id, name, qty, price, lot]
 const STOCKS = [
   ["LISP","Lindt & Sprüngli AG (PS)",10,117000,1],["LISN","Lindt & Sprüngli AG (registered)",40,11000,1],
@@ -746,28 +767,63 @@ function renderChildren() {
     if (CHILDREN.length > MIN_CHILDREN) {
       remove = '<button class="btn btn-outline-secondary btn-sm" type="button" data-remove="' + k + '" title="Remove the ' + name + '" aria-label="Remove the ' + name + '"><i class="fas fa-times"></i></button>';
     }
+    const hint = k >= STORED_CHILDREN ? '<span class="hint">' + ADDED_HINT + '</span>' : '';
     html.push('<div class="field"><label for="w' + k + '">Target weight ' + name + '</label>'
-      + '<div class="row"><input id="w' + k + '" type="number" min="0" max="100" step="0.5" value="' + c.w + '"><span class="unit">%</span>' + remove + '</div><span class="hint">[2]</span></div>');
+      + '<div class="row"><input id="w' + k + '" type="number" min="0" max="100" step="0.5" value="' + c.w + '"><span class="unit">%</span>' + remove + '</div>' + hint + '</div>');
   });
   document.getElementById("children").innerHTML = html.join("");
   document.getElementById("addChild").disabled = CHILDREN.length >= ORDINALS.length;
 }
 
-// a new child gets the weight of the first child if the parent can still give it, otherwise what the parent has left
+// every child gets the sum of the weights of the children split by their new count, rounded down, so that the rest of
+// the rounding stays with the parent, e.g. 23 % each for three children of 70 %
 function addChild() {
-  const left = PERCENT - sumOf(CHILDREN.map(c => c.w));
-  CHILDREN.push({ w: Math.max(0, Math.min(CHILDREN[0].w, left)) });
+  const before = CHILDREN.map(c => c.w);
+  const share = roundedWeight(sumOf(before), CHILDREN.length + 1);
+  CHILDREN.push({ w: share });
+  CHILDREN.forEach(c => { c.w = share; });
+  ADD_SPLITS.set(CHILDREN.length - 1, { before: before, share: share });
   renderChildren();
   update();
 }
 
+// the children are named by their position, so the removed child is the last one of the positions
 function removeChild(event) {
   const button = event.target.closest("[data-remove]");
   if (button) {
+    const sum = sumOf(CHILDREN.map(c => c.w));
+    const last = CHILDREN.length - 1;
     CHILDREN.splice(Number(button.dataset.remove), 1);
+    restoreWeights(last, sum);
     renderChildren();
     update();
   }
+}
+
+// the weights of the children that remain after a remove: the weights from before the add of the removed child if the
+// others still have its split weight, else the sum of all children, the removed one included, split equally over the
+// others and rounded down, so that the parent keeps about its weight
+function restoreWeights(removed, sum) {
+  const split = ADD_SPLITS.get(removed);
+  const isSplit = split !== undefined && CHILDREN.every(c => c.w === split.share);
+  if (isSplit) {
+    CHILDREN.forEach((c, k) => {
+      if (k < split.before.length) {
+        c.w = split.before[k];
+      }
+    });
+  } else if (CHILDREN.length > 0) {
+    const share = roundedWeight(sum, CHILDREN.length);
+    CHILDREN.forEach(c => { c.w = share; });
+  }
+  ADD_SPLITS.delete(removed);
+}
+
+// the sum divided by the count, rounded down to the decimals of a split weight, e.g. 34 for 69 and two children
+function roundedWeight(sum, count) {
+  const scale = Math.pow(10, HIGH_ROUND);
+  const result = Math.floor(sum / count * scale) / scale;
+  return result;
 }
 
 function renderHoldings() {

@@ -1,0 +1,1304 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "health loss 2026",
+      "description": "the page phrase of the health loss calculator, which finds the lists and the texts of the page through health loss"
+    }
+  ],
+  "description": "Use case: the loss calculator of the row health of the start page. The potential loss of 5.5 trillion EUR per year is the world GDP of 2024 (110.05 trillion EUR, the IMF value of solution_prio.json) times the share of the GDP that ill health costs each year, about 5 percent (problem_health.json). The calculator builds this share from two parts: the lost labour input, the share of the potential working time that ill health takes away times the labour income share of the GDP (ILO), and the avoidable treatment cost, the health spending share of the GDP (WHO) times the share of the health spending that brings no or minimal health gain (OECD). The share of the lost working time is assumed, because no global measurement has been found, and tuned so that the default inputs reproduce the 5.5 trillion EUR of the start page; the other inputs are measured. The higher estimate of McKinsey (15 percent of the GDP) and the cost of single disease groups are shown in a note.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "cell"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "estimate"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "health"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "cost"
+    },
+    {
+      "name": "labour"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator cell",
+      "description": "PROPOSED NEW ELEMENT: list: the items of a row are the phrases of its cell of the column of their with triple instead of the row phrase; the items of a sensitivity table are the numbers of each of its cells",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "cell"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "trillion EUR",
+      "from": "trillion",
+      "verb": "of",
+      "to": "EUR"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "labour share",
+      "from": "share",
+      "verb": "of",
+      "to": "labour",
+      "description": "the compensation of the employees as share of the value added"
+    },
+    {
+      "name": "health spending",
+      "from": "spending",
+      "verb": "of",
+      "to": "health"
+    },
+    {
+      "name": "health loss",
+      "description": "the output that the world loses each year because people are ill; the base phrase of the health loss calculator with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "health"
+    },
+    {
+      "name": "health loss 2026",
+      "description": "the page phrase of the health loss calculator, which finds the lists and the texts of the page through health loss",
+      "from": "health loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "health loss calculator",
+      "description": "the loss calculator makes the health row of the start page more precise by the output that ill health costs",
+      "from": "health loss 2026",
+      "verb": "refines",
+      "to": "health"
+    },
+    {
+      "name": "health loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the health row of the start page and not its potential gain",
+      "from": "health loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "health loss lost labour",
+      "description": "the share of the potential working time of the world that ill health takes away by sick days, by a reduced productivity at work and by workers who die early",
+      "from": "labour",
+      "verb": "of",
+      "to": "health loss"
+    },
+    {
+      "name": "health loss spending",
+      "description": "the spending on health as share of the world GDP",
+      "from": "health spending",
+      "verb": "of",
+      "to": "health loss"
+    },
+    {
+      "name": "health loss avoidable share",
+      "description": "the share of the health spending that brings no or minimal health gain and could be avoided",
+      "from": "share",
+      "verb": "of",
+      "to": "health loss spending"
+    },
+    {
+      "name": "health loss labour cost",
+      "description": "the output that the world loses each year by the labour input that ill health takes away, in trillion EUR",
+      "from": "cost",
+      "verb": "of",
+      "to": "health loss lost labour"
+    },
+    {
+      "name": "health loss treatment cost",
+      "description": "the avoidable treatment cost of the world in one year: the health spending that brings no or minimal health gain, in trillion EUR",
+      "from": "cost",
+      "verb": "of",
+      "to": "health loss avoidable share"
+    },
+    {
+      "name": "health loss labour cost share",
+      "description": "the lost labour input as share of the world GDP: the lost share of the working time times the labour income share",
+      "from": "share",
+      "verb": "of",
+      "to": "health loss labour cost"
+    },
+    {
+      "name": "health loss treatment cost share",
+      "description": "the avoidable treatment cost as share of the world GDP: the health spending share times its avoidable share",
+      "from": "share",
+      "verb": "of",
+      "to": "health loss treatment cost"
+    },
+    {
+      "name": "health loss share",
+      "description": "the share of the world GDP that ill health costs each year: the lost labour input plus the avoidable treatment cost",
+      "from": "share",
+      "verb": "of",
+      "to": "health loss"
+    },
+    {
+      "name": "field health loss lost labour",
+      "from": "health loss lost labour",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field health loss spending",
+      "from": "health loss spending",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field health loss avoidable share",
+      "from": "health loss avoidable share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "health loss label",
+      "description": "Global cost of ill health",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss more",
+      "description": "How much output does the world lose each year because people are ill? The calculator adds two parts. The first is the labour input that ill health takes away by sick days, by a reduced productivity at work and by workers who die early, valued at the labour income share of the GDP, which was 52.3 % in 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. The second is the avoidable treatment cost: the world spends 10.3 % of its GDP on health {source:WHO (2023) Global spending on health}, and around one fifth of it brings no or minimal health gain {source:OECD (2017) Tackling Wasteful Spending on Health}. The sum is the share of the world GDP that ill health costs each year, applied to the world GDP of 2024 {source:IMF World Economic Outlook 2024}. With the default inputs the result is the 5.5 trillion EUR per year of the health row of the start page. Set the drivers with the sliders; the result is in trillion EUR per year at the prices of 2024.",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "health loss inputs",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "health loss inputs label",
+      "description": "Drivers of the loss",
+      "from": "health loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss input lost labour",
+      "from": "health loss inputs",
+      "verb": "has a",
+      "to": "health loss lost labour"
+    },
+    {
+      "name": "health loss input lost labour label",
+      "description": "Working time lost to ill health",
+      "from": "health loss input lost labour",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss input lost labour hint",
+      "description": "Share of the potential working time of the world that ill health takes away by sick days, a reduced productivity at work and workers who die early. Assumed, because no global measurement has been found: in Germany the sick days certified by a doctor alone are 20.8 days per employee or 5.7 % of the year {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}, and in the world depression and anxiety alone cost 12 billion working days per year {source:WHO Mental health at work fact sheet}",
+      "from": "health loss input lost labour",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss input lost labour slider",
+      "from": "health loss input lost labour",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "health loss input spending",
+      "from": "health loss inputs",
+      "verb": "has a",
+      "to": "health loss spending"
+    },
+    {
+      "name": "health loss input spending label",
+      "description": "Health spending",
+      "from": "health loss input spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss input spending hint",
+      "description": "Share of the world GDP spent on health: 10.3 % or USD 9.8 trillion in 2021 {source:WHO (2023) Global spending on health}",
+      "from": "health loss input spending",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss input spending slider",
+      "from": "health loss input spending",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "health loss input spending order",
+      "from": "health loss input spending",
+      "verb": "is follower of",
+      "to": "health loss input lost labour"
+    },
+    {
+      "name": "health loss input avoidable share",
+      "from": "health loss inputs",
+      "verb": "has a",
+      "to": "health loss avoidable share"
+    },
+    {
+      "name": "health loss input avoidable share label",
+      "description": "Avoidable share of the health spending",
+      "from": "health loss input avoidable share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss input avoidable share hint",
+      "description": "The part of the health spending that brings no or minimal health gain: around one fifth in the OECD countries {source:OECD (2017) Tackling Wasteful Spending on Health}; the WHO estimates that 20 to 40 % of all health spending is wasted through inefficiency {source:WHO (2010) World health report: health systems financing}",
+      "from": "health loss input avoidable share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss input avoidable share slider",
+      "from": "health loss input avoidable share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "health loss input avoidable share tag",
+      "description": "measured 20-40 %",
+      "from": "health loss input avoidable share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "health loss input avoidable share order",
+      "from": "health loss input avoidable share",
+      "verb": "is follower of",
+      "to": "health loss input spending"
+    },
+    {
+      "name": "health loss assumptions",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "health loss assumptions label",
+      "description": "Assumptions",
+      "from": "health loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss assumption labour share",
+      "from": "health loss assumptions",
+      "verb": "has a",
+      "to": "labour share"
+    },
+    {
+      "name": "health loss assumption labour share label",
+      "description": "Labour income share",
+      "from": "health loss assumption labour share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss assumption labour share hint",
+      "description": "Values the lost working time at its labour cost: the employed earn 52.3 % of the income of the world in 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}; 100 % would value it at the full value added per worker, like the lost gross value added of the BAuA",
+      "from": "health loss assumption labour share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss assumption world GDP",
+      "from": "health loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "health loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "health loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss assumption world GDP hint",
+      "description": "Trillion EUR at current prices, the number of the start page {source:IMF World Economic Outlook 2024}; the IMF states it in US dollars, so the start page has not converted it to euro yet",
+      "from": "health loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss assumption world GDP order",
+      "from": "health loss assumption world GDP",
+      "verb": "is follower of",
+      "to": "health loss assumption labour share"
+    },
+    {
+      "name": "health loss headline",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "health loss headline label",
+      "description": "Potential loss of ill health per year",
+      "from": "health loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss headline hint",
+      "description": "Ill health costs the world about {result:potential loss:1} trillion EUR per year or {result:health loss share:1} % of the world GDP: {result:health loss labour cost:1} trillion EUR of lost labour input and {result:health loss treatment cost:1} trillion EUR of avoidable treatment cost. With the default inputs this is the potential loss of 5.5 trillion EUR per year of the health row of the start page.",
+      "from": "health loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss headline loss",
+      "from": "health loss headline",
+      "verb": "with",
+      "to": "potential loss"
+    },
+    {
+      "name": "health loss headline loss label",
+      "description": "Trillion EUR per year",
+      "from": "health loss headline loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss headline share",
+      "from": "health loss headline",
+      "verb": "with",
+      "to": "health loss share"
+    },
+    {
+      "name": "health loss headline share label",
+      "description": "Share of the world GDP",
+      "from": "health loss headline share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss headline share order",
+      "from": "health loss headline share",
+      "verb": "is follower of",
+      "to": "health loss headline loss"
+    },
+    {
+      "name": "health loss columns",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "health loss columns label",
+      "description": "How the loss is built",
+      "from": "health loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss column share",
+      "from": "health loss columns",
+      "verb": "has a",
+      "to": "share"
+    },
+    {
+      "name": "health loss column share label",
+      "description": "Share of the world GDP",
+      "from": "health loss column share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss column amount",
+      "from": "health loss columns",
+      "verb": "has a",
+      "to": "trillion EUR"
+    },
+    {
+      "name": "health loss column amount label",
+      "description": "Trillion EUR per year",
+      "from": "health loss column amount",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss column amount order",
+      "from": "health loss column amount",
+      "verb": "is follower of",
+      "to": "health loss column share"
+    },
+    {
+      "name": "health loss row groups",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "health loss rows loss",
+      "from": "health loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "health loss rows loss label",
+      "description": "Output lost to ill health",
+      "from": "health loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss row labour",
+      "from": "health loss rows loss",
+      "verb": "has a",
+      "to": "health loss labour cost share"
+    },
+    {
+      "name": "health loss row labour label",
+      "description": "Lost labour input",
+      "from": "health loss row labour",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss row labour hint",
+      "description": "the working time lost to ill health times the labour income share",
+      "from": "health loss row labour",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss row labour cells",
+      "from": "health loss row labour",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "health loss row labour cell amount",
+      "from": "health loss row labour cells",
+      "verb": "has a",
+      "to": "health loss labour cost"
+    },
+    {
+      "name": "health loss row labour cell amount column",
+      "from": "health loss row labour cell amount",
+      "verb": "with",
+      "to": "trillion EUR"
+    },
+    {
+      "name": "health loss row treatment",
+      "from": "health loss rows loss",
+      "verb": "has a",
+      "to": "health loss treatment cost share"
+    },
+    {
+      "name": "health loss row treatment label",
+      "description": "Avoidable treatment cost",
+      "from": "health loss row treatment",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss row treatment hint",
+      "description": "the health spending times its avoidable share",
+      "from": "health loss row treatment",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss row treatment order",
+      "from": "health loss row treatment",
+      "verb": "is follower of",
+      "to": "health loss row labour"
+    },
+    {
+      "name": "health loss row treatment cells",
+      "from": "health loss row treatment",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "health loss row treatment cell amount",
+      "from": "health loss row treatment cells",
+      "verb": "has a",
+      "to": "health loss treatment cost"
+    },
+    {
+      "name": "health loss row treatment cell amount column",
+      "from": "health loss row treatment cell amount",
+      "verb": "with",
+      "to": "trillion EUR"
+    },
+    {
+      "name": "health loss row total",
+      "from": "health loss rows loss",
+      "verb": "has a",
+      "to": "health loss share"
+    },
+    {
+      "name": "health loss row total label",
+      "description": "Potential loss",
+      "from": "health loss row total",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss row total hint",
+      "description": "both parts together times the world GDP; with the default inputs the 5.5 trillion EUR per year of the health row of the start page",
+      "from": "health loss row total",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "health loss row total highlight",
+      "from": "health loss row total",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "health loss row total order",
+      "from": "health loss row total",
+      "verb": "is follower of",
+      "to": "health loss row treatment"
+    },
+    {
+      "name": "health loss row total cells",
+      "from": "health loss row total",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "health loss row total cell amount",
+      "from": "health loss row total cells",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "health loss row total cell amount column",
+      "from": "health loss row total cell amount",
+      "verb": "with",
+      "to": "trillion EUR"
+    },
+    {
+      "name": "health loss detail tables",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "health loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "health loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss notes",
+      "from": "health loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "health loss notes label",
+      "description": "Notes",
+      "from": "health loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss note estimate",
+      "description": "The 5 % of the world GDP of the start page counts only the lost labour input and the avoidable treatment cost. McKinsey Global Institute finds that poor health reduces the global GDP by 15 % each year, mostly by early deaths and by people who cannot fully take part in work {source:McKinsey Global Institute (2020) Prioritizing health}; at the world GDP of this page that would be about 16.5 trillion EUR per year. The macroeconomic model of Bloom et al. puts the output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders at USD 46.7 trillion over 2011-2030 {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}, and the cancers alone cost 0.55 % of the global GDP per year {source:Chen et al. (2023)}. In Germany the certified sick days alone cost 3.0 % of the gross national income valued at the labour cost and 5.1 % as lost gross value added {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}.",
+      "from": "health loss notes",
+      "verb": "has a",
+      "to": "estimate"
+    },
+    {
+      "name": "health loss note estimate label",
+      "description": "Why the estimates differ",
+      "from": "health loss note estimate",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss note model limits",
+      "description": "two parts of the loss only: the value of the lost healthy life years themselves, the pain and the unpaid care by relatives are not counted; the lost working time is valued at the labour income share, the marginal product of labour of a production function with constant shares, which is lower than the value added per worker; the share of the lost working time is assumed for the world, because no global measurement has been found; the avoidable share of the health spending is measured in the OECD countries and applied to the world; the two parts can overlap where the treatment of an avoidable disease is also counted as waste; the world GDP is the IMF number of 2024 that the IMF states in US dollars and the start page uses as euro",
+      "from": "health loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "health loss note model limits label",
+      "description": "Model limits",
+      "from": "health loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "health loss note model limits order",
+      "from": "health loss note model limits",
+      "verb": "is follower of",
+      "to": "health loss note estimate"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "health loss labour cost share formula",
+      "description": "the share of the potential working time that ill health takes away times the labour income share, which values each lost hour at its labour cost",
+      "expression": "\"health loss labour cost share\",\"percent\" = \"health loss lost labour\" * \"labour share\"",
+      "assigned_word": "health loss lost labour"
+    },
+    {
+      "name": "health loss treatment cost share formula",
+      "description": "the health spending as share of the world GDP times the share of it that brings no or minimal health gain",
+      "expression": "\"health loss treatment cost share\",\"percent\" = \"health loss spending\" * \"health loss avoidable share\"",
+      "assigned": [
+        "health loss avoidable share",
+        "health loss spending"
+      ]
+    },
+    {
+      "name": "health loss share formula",
+      "description": "the share of the world GDP that ill health costs each year: the lost labour input plus the avoidable treatment cost",
+      "expression": "\"health loss share\",\"percent\" = \"health loss labour cost share\" + \"health loss treatment cost share\"",
+      "assigned": [
+        "health loss labour cost share",
+        "health loss treatment cost share"
+      ]
+    },
+    {
+      "name": "health loss labour cost formula",
+      "description": "the lost labour input in money: its share of the world GDP times the world GDP",
+      "expression": "\"health loss labour cost\",\"trillion\",\"EUR\" = \"world GDP\" * \"health loss labour cost share\"",
+      "assigned_word": "health loss labour cost share"
+    },
+    {
+      "name": "health loss treatment cost formula",
+      "description": "the avoidable treatment cost in money: its share of the world GDP times the world GDP",
+      "expression": "\"health loss treatment cost\",\"trillion\",\"EUR\" = \"world GDP\" * \"health loss treatment cost share\"",
+      "assigned_word": "health loss treatment cost share"
+    },
+    {
+      "name": "health loss potential loss formula",
+      "description": "the potential loss of ill health: the world GDP times the share of it that ill health costs each year, as in the health row of the start page",
+      "expression": "\"potential loss\",\"trillion\",\"EUR\" = \"world GDP\" * \"health loss share\"",
+      "assigned_word": "health loss share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+      "description": "International Labour Organization (4 September 2024): World Employment and Social Outlook: September 2024 Update. Geneva. The labour income share, the proportion of the total income in an economy that employed people earn by working, stood globally at 52.9 percent in 2019, declined to 52.3 percent in 2022 and is estimated to remain at that level in 2023 and 2024.",
+      "url": "https://www.ilo.org/publications/flagship-reports/world-employment-and-social-outlook-september-2024-update"
+    },
+    {
+      "name": "WHO (2023) Global spending on health",
+      "description": "World Health Organization (2023): news release of 11 December 2023 'WHO calls on governments for urgent action to invest in Universal Health Coverage' on its global health expenditure report: in 2021 the global spending on health reached a new high of USD 9.8 trillion or 10.3 percent of the global GDP.",
+      "url": "https://www.who.int/news/item/11-12-2023-who-calls-on-governments-for-urgent-action-to-invest-in-universal-health-coverage"
+    },
+    {
+      "name": "OECD (2017) Tackling Wasteful Spending on Health",
+      "description": "OECD (2017): Tackling Wasteful Spending on Health. OECD Publishing, Paris. Around one-fifth of the health expenditure of the OECD countries makes no or minimal contribution to good health outcomes, so governments could spend significantly less on health care and still improve the health of the patients.",
+      "url": "https://www.oecd.org/en/publications/tackling-wasteful-spending-on-health_9789264266414-en.html",
+      "doi": "10.1787/9789264266414-en"
+    },
+    {
+      "name": "WHO (2010) World health report: health systems financing",
+      "description": "World Health Organization (2010): The world health report: health systems financing: the path to universal coverage. Geneva. The report estimates that 20 to 40 percent of all health spending is wasted through inefficiency.",
+      "url": "https://www.who.int/publications/i/item/9789241564021"
+    },
+    {
+      "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
+      "description": "Bundesanstalt für Arbeitsschutz und Arbeitsmedizin (2025): Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024. With 20.8 days of incapacity for work per employee there were 881.5 million days of incapacity for work in Germany in 2024; the production loss valued with the labour cost is EUR 134 billion or 3.0 percent of the gross national income and the loss of gross value added (lost labour productivity) EUR 227 billion or 5.1 percent of the gross national income; the mental and behavioural disorders cause a production loss of EUR 22.5 billion and a loss of gross value added of EUR 38.0 billion; only the days certified by a doctor are counted, so the short absences are underestimated.",
+      "url": "https://www.baua.de/DE/Themen/Monitoring-Evaluation/Zahlen-Daten-Fakten/Kosten-der-Arbeitsunfaehigkeit"
+    },
+    {
+      "name": "WHO Mental health at work fact sheet",
+      "description": "World Health Organization fact sheet Mental health at work: globally an estimated 12 billion working days are lost every year to depression and anxiety at a cost of USD 1 trillion per year in lost productivity.",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work"
+    },
+    {
+      "name": "McKinsey Global Institute (2020) Prioritizing health",
+      "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity, July 2020, summarised by the authors Remes, J. and Linzer, K. in 'Seizing the health opportunity' (Project Syndicate). Each year poor health reduces the global GDP by 15 percent, mostly by early deaths and by people who cannot fully take part in work; better health could add USD 12 trillion or 8 percent to the global GDP in 2040 and reduce the global disease burden by 40 percent over 20 years; proven health interventions return USD 2 to 4 for each dollar invested.",
+      "url": "https://www.mckinsey.com/industries/healthcare/our-insights/prioritizing-health-a-prescription-for-prosperity"
+    },
+    {
+      "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
+      "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Geneva: World Economic Forum and Harvard School of Public Health. EPIC macroeconomic model, Table 14: the cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders over 2011-2030 is USD 46.7 trillion (of 2010), about 75 percent of the global GDP of 2010 (USD 63 trillion) or 3.75 percent per year; the mental disorders cause USD 16.3 trillion, the cardiovascular diseases USD 15.6 trillion and the cancers USD 8.3 trillion; the executive summary rounds the loss of the mental disorders to USD 16.1 trillion.",
+      "url": "https://www3.weforum.org/docs/WEF_Harvard_HE_GlobalEconomicBurdenNonCommunicableDiseases_2011.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "Chen et al. (2023)",
+      "description": "Chen, S., Cao, Z., Prettner, K. et al., with the co-senior authors Wang, C. and Bloom, D. E. (2023): Estimates and Projections of the Global Economic Cost of 29 Cancers in 204 Countries and Territories From 2020 to 2050. JAMA Oncology 9(4), 465-472. The global economic cost of the cancers over 2020-2050 is INT$ 25.2 trillion (95 percent uncertainty interval 18.2 to 35.1 trillion) in 2017 international dollars, equivalent to an annual tax of 0.55 percent (0.397 to 0.766 percent) on the global GDP; China bears INT$ 6.1 trillion or 24.1 percent of the global cost and the United States INT$ 5.3 trillion or 20.8 percent; the lung cancer causes 15.4 percent of the cost.",
+      "doi": "10.1001/jamaoncol.2022.7826"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "health loss lost labour"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "field limit down",
+        "health loss lost labour"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "health loss lost labour"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "field limit up",
+        "health loss spending"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "field limit down",
+        "health loss spending"
+      ],
+      "number": 0.02
+    },
+    {
+      "words": [
+        "field step",
+        "health loss spending"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "field limit up",
+        "health loss avoidable share"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit down",
+        "health loss avoidable share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "health loss avoidable share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "health loss labour cost share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "health loss treatment cost share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "health loss share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "health loss lost labour",
+        "health loss 2026"
+      ],
+      "description": "the share of the potential working time of the world lost to ill health; no global measurement has been found, so it is tuned that the loss share is about 5 percent of the world GDP as on the start page; slightly below the 5.7 percent of the year that the certified sick days alone take in Germany (20.8 of 365 days in 2024, BAuA 2025)",
+      "number": 0.0562
+    },
+    {
+      "words": [
+        "percent",
+        "health loss spending",
+        "health loss 2026"
+      ],
+      "source": "WHO (2023) Global spending on health",
+      "description": "the global spending on health in 2021, USD 9.8 trillion",
+      "number": 0.103
+    },
+    {
+      "words": [
+        "percent",
+        "health loss avoidable share",
+        "health loss 2026"
+      ],
+      "source": "OECD (2017) Tackling Wasteful Spending on Health",
+      "description": "around one fifth of the health spending of the OECD countries makes no or minimal contribution to good health outcomes; applied to the world",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "percent",
+        "labour share",
+        "health loss 2026"
+      ],
+      "source": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+      "description": "the global labour income share of 2022, estimated to remain at that level in 2023 and 2024",
+      "number": 0.523
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "world GDP",
+        "health loss 2026"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the world GDP 2024 of the start page (solution_prio.json and problem_health.json), which the IMF states in US dollars; the EUR label is still open",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "health loss 2026",
+        "assumed",
+        "health loss lost labour",
+        "labour share",
+        "percent"
+      ],
+      "formula": "health loss labour cost share formula",
+      "words": [
+        "health loss 2026",
+        "health loss labour cost share",
+        "percent"
+      ],
+      "number": "0.029393",
+      "note": "0.0562 * 0.523"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "health loss avoidable share",
+        "health loss spending",
+        "percent"
+      ],
+      "formula": "health loss treatment cost share formula",
+      "words": [
+        "health loss 2026",
+        "health loss treatment cost share",
+        "percent"
+      ],
+      "number": "0.0206",
+      "note": "0.103 * 0.2"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "health loss labour cost share",
+        "health loss treatment cost share",
+        "percent"
+      ],
+      "formula": "health loss share formula",
+      "words": [
+        "health loss 2026",
+        "health loss share",
+        "percent"
+      ],
+      "number": "0.049993",
+      "note": "0.029393 + 0.0206"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "2024",
+        "EUR",
+        "health loss labour cost share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "health loss labour cost formula",
+      "words": [
+        "health loss 2026",
+        "health loss labour cost",
+        "trillion",
+        "EUR"
+      ],
+      "number": "3.234615",
+      "note": "110.047109 * 0.029393"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "2024",
+        "EUR",
+        "health loss treatment cost share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "health loss treatment cost formula",
+      "words": [
+        "health loss 2026",
+        "health loss treatment cost",
+        "trillion",
+        "EUR"
+      ],
+      "number": "2.26697",
+      "note": "110.047109 * 0.0206"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "2024",
+        "EUR",
+        "health loss share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "health loss potential loss formula",
+      "words": [
+        "health loss 2026",
+        "potential loss",
+        "trillion",
+        "EUR"
+      ],
+      "number": "5.501585",
+      "note": "110.047109 * 0.049993"
+    }
+  ]
+}

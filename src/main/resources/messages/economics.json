@@ -210,7 +210,7 @@
     },
     {
       "name": "markup",
-      "description": "ratio of the cost of a good or service and its selling price",
+      "description": "the amount by which the selling price of a good or service exceeds its cost, as a share of the cost",
       "refs": [
         {
           "name": "Markup_(business)",
@@ -865,6 +865,15 @@
     {
       "name": "inhabitant",
       "description": "person who lives permanently in a place"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "percent"
     }
   ],
   "triples": [
@@ -2321,10 +2330,6 @@
   "sources": [
     {
       "name": "by definition"
-    },
-    {
-      "name": "economics textbook example",
-      "description": "illustrative figures used to demonstrate the calculation of an economic formula"
     }
   ],
   "values": [
@@ -2338,82 +2343,89 @@
     {
       "words": [
         "price",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "EUR"
       ],
-      "number": "20",
-      "source": "economics textbook example"
+      "number": "20"
     },
     {
       "words": [
         "quantity",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed"
       ],
-      "number": "50",
-      "source": "economics textbook example"
+      "number": "50"
     },
     {
       "words": [
         "fixed cost",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "EUR"
       ],
-      "number": "300",
-      "source": "economics textbook example"
+      "number": "300"
     },
     {
       "words": [
         "variable cost",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "EUR"
       ],
-      "number": "500",
-      "source": "economics textbook example"
+      "number": "500"
     },
     {
       "words": [
         "cost of goods sold",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "EUR"
       ],
-      "number": "600",
-      "source": "economics textbook example"
+      "number": "600"
     },
     {
       "words": [
         "cost",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "EUR"
       ],
-      "number": "15",
-      "source": "economics textbook example"
+      "number": "15"
     },
     {
       "words": [
         "reserve requirement",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed"
       ],
-      "number": "0.1",
-      "source": "economics textbook example"
+      "number": "0.1"
     },
     {
       "words": [
         "interest rate",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "percent"
       ],
-      "number": "0.05",
-      "source": "economics textbook example"
+      "number": "0.05"
     },
     {
       "words": [
         "future value",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed",
+        "EUR"
       ],
-      "number": "1050",
-      "source": "economics textbook example"
+      "number": "1050"
     },
     {
       "words": [
         "marginal propensity to consume",
-        "economics textbook example"
+        "economics textbook example",
+        "assumed"
       ],
-      "number": "0.8",
-      "source": "economics textbook example"
+      "number": "0.8"
     }
   ]
 }

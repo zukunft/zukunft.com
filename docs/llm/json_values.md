@@ -408,6 +408,22 @@ if it really is an assumption, mark it `assumed`. A `modelled` or
 of an input are no measurement either and need no source; a chosen point of a
 sensitivity grid is an own choice and is marked `assumed`.
 
+### Every number has an external source or is calculated from numbers that have one
+
+The target of every value is a number that an external source states, named in its `source`,
+or a formula result of such numbers. An `assumed` number is a gap until such a source is found:
+
+- `source` names only a source that states the number itself. A study that the assumption
+  leans on, e.g. a figure that gives a range from which the number is chosen or a calibration
+  on one case, is named in the `description`, because a value with a `source` is shown as
+  measured.
+- Once a source states the number, the value gets the `source` and loses `assumed`, or it is
+  replaced by a formula of the sourced numbers it is derived from.
+
+- **Wrong** — the study shows 15 to 50, the 50 is an own choice:
+  `{"words": ["export price", "assumed", "CHF per MWh"], "number": "50", "source": "BFE energy perspectives winter electricity 2021"}`
+- **Right**: `{"words": ["export price", "assumed", "CHF per MWh"], "number": "50", "description": "… the summer weeks of 2050 of the energy perspectives 2050+ mostly at 15 to 50 CHF per MWh …"}`
+
 ### A calculated value inherits the lowest quality of its inputs
 
 The words of the phrase type `value_quality` (home file `solution_prio.json`)
@@ -530,7 +546,7 @@ or `results_big` with the text key of its phrases (see `result::table_type`).
 
 ```json
 {
-  "context": [ "status quo harm weight", "exposure duration", "DALY", "year", "adult" ],
+  "context": [ "status quo harm weight", "exposure duration", "status quo", "DALY", "year", "adult", "assumed" ],
   "formula": "status quo harm per person formula",
   "words":   [ "status quo harm per person", "DALY", "adult" ],
   "number":  "0.08",

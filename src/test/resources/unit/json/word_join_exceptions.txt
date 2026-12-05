@@ -1,0 +1,59 @@
+# the word names that json_validation::word_join_hits and word_combined_hits accept, although they join other words
+# one name per line
+# a line that starts with # explains the names below it
+
+# a unit symbol is a prefix symbol and a unit symbol, written as one symbol by convention
+dB
+GWh
+kB
+kJ
+kW
+kWh
+MWh
+PWh
+pH
+TWh
+
+# a unit symbol of a mass of an element, written as one symbol by convention
+GtC
+
+# a postal code is an external key
+1012JS
+6211CN
+
+# a short name of a bank position is the key of the instrument column of the bank file, like the ticker LISN
+BundDE30
+ConfedBond30
+NestleBond27
+RocheBond28
+TreasuryUS27
+
+# a currency symbol is an external key
+S/
+
+# a variable id of a dataset is an external key
+v2cacamps
+
+# the official name of a country that starts with an article
+The Gambia
+
+# a product or a dataset name is an external proper noun
+Big Mac
+One Million Posts Corpus
+
+# a variable symbol of a formula
+eA
+eB
+
+# an ordinal number of a percentile
+95th
+99th
+
+# an acronym written with a slash
+P/E
+
+# the symbol of a percent typed word, which stays a word, because a percent typed triple is a ratio unit
+%/a
+
+# a fixed term whose parts no verb joins without changing its meaning
+pay-as-you-go

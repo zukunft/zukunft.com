@@ -13,7 +13,6 @@
     {"name": "clear"},
     {"name": "club"},
     {"name": "common"},
-    {"name": "common-pool"},
     {
       "name": "commons",
       "description": "A common-pool resource governed under a common property regime; requires both the good type and the institution."
@@ -29,6 +28,7 @@
     {"name": "management"},
     {"name": "open"},
     {"name": "owner", "description": "Holds the full bundle including alienation."},
+    {"name": "pool"},
     {"name": "principle"},
     {"name": "private"},
     {"name": "property"},
@@ -62,6 +62,7 @@
       "to": "good",
       "description": "Classification of goods along subtractability of use and difficulty of exclusion (Ostrom & Ostrom 1977 typology)."
     },
+    {"name": "common-pool", "from": "pool", "verb": "kind of", "to": "common"},
     {
       "name": "common-pool resource",
       "from": "resource",

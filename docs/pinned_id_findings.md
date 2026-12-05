@@ -8,11 +8,11 @@ the *_ID consts that pin the seed database id of an object for the tests compare
 
 ## word
 
-140 words tested, all ids are fine
+139 words tested, all ids are fine
 
 ## triple
 
-187 triples tested, all ids are fine
+188 triples tested, all ids are fine
 
 ## formula
 

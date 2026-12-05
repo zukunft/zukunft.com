@@ -1,0 +1,2835 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 00:45:00",
+  "user": "timon",
+  "selection": [
+    "Laffer curve"
+  ],
+  "description": "Use case: is the Laffer curve right that the tax revenue is zero at a tax rate of 100 percent, and what decides the shape of the curve? Collects the evidence of the dialogue of 2 December 2026: the end point assumption (Laffer 2004) and its critique (Usher 2014); model estimates of the peak (Diamond & Saez 2011, Trabandt & Uhlig 2011, OBR) versus observations (UK 50 percent rate, US World War II rates of 94 percent and an excess profits tax of 95 percent with federal receipts rising from 7 to 20 percent of GDP, Benati's 20 hyperinflations without a seigniorage Laffer curve); the political use of the curve (Reagan 1981, Kansas 2012, IGM poll, Hope & Limberg's 18 OECD countries); counter-examples to 'nobody works without pay' (Swiss unpaid and volunteer work, kibbutz, Cuban medical missions); the education side (Moretti spillovers versus Caplan signaling); and the dialogue theses as assumed claims with a confidence: shared purpose and transparency of tax spending flatten the curve, and the revenue-maximizing rate is no guide if the goal is not to reduce happy time points.",
+  "words": [
+    {
+      "name": "year"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "billion"
+    },
+    {
+      "name": "million"
+    },
+    {
+      "name": "hour"
+    },
+    {
+      "name": "month"
+    },
+    {
+      "name": "person"
+    },
+    {
+      "name": "CHF"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "GBP"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "tax"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "modelled"
+    },
+    {
+      "name": "reported"
+    },
+    {
+      "name": "self"
+    },
+    {
+      "name": "preprint"
+    },
+    {
+      "name": "legal"
+    },
+    {
+      "name": "disputed"
+    },
+    {
+      "name": "low"
+    },
+    {
+      "name": "high"
+    },
+    {
+      "name": "estimate"
+    },
+    {
+      "name": "expert"
+    },
+    {
+      "name": "statistics"
+    },
+    {
+      "name": "official"
+    },
+    {
+      "name": "reviewed"
+    },
+    {
+      "name": "peer"
+    },
+    {
+      "name": "journal"
+    },
+    {
+      "name": "quality"
+    },
+    {
+      "name": "happy"
+    },
+    {
+      "name": "time"
+    },
+    {
+      "name": "points"
+    },
+    {
+      "name": "income"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "revenue"
+    },
+    {
+      "name": "return"
+    },
+    {
+      "name": "education"
+    },
+    {
+      "name": "rate"
+    },
+    {
+      "name": "growth"
+    },
+    {
+      "name": "cut"
+    },
+    {
+      "name": "increase"
+    },
+    {
+      "name": "change"
+    },
+    {
+      "name": "count"
+    },
+    {
+      "name": "1939",
+      "type": "time"
+    },
+    {
+      "name": "1940",
+      "type": "time"
+    },
+    {
+      "name": "1941",
+      "type": "time"
+    },
+    {
+      "name": "1942",
+      "type": "time"
+    },
+    {
+      "name": "1943",
+      "type": "time"
+    },
+    {
+      "name": "1944",
+      "type": "time"
+    },
+    {
+      "name": "1945",
+      "type": "time"
+    },
+    {
+      "name": "1981",
+      "type": "time"
+    },
+    {
+      "name": "1982",
+      "type": "time"
+    },
+    {
+      "name": "2010",
+      "type": "time"
+    },
+    {
+      "name": "2011",
+      "type": "time"
+    },
+    {
+      "name": "2012",
+      "type": "time"
+    },
+    {
+      "name": "2013",
+      "type": "time"
+    },
+    {
+      "name": "2017",
+      "type": "time"
+    },
+    {
+      "name": "2018",
+      "type": "time"
+    },
+    {
+      "name": "2020",
+      "type": "time"
+    },
+    {
+      "name": "United States",
+      "description": "a country primarily located in North America",
+      "refs": [
+        {
+          "name": "United_States",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "description": "a country in Northwestern Europe, off the coast of the continental mainland",
+      "refs": [
+        {
+          "name": "United_Kingdom",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Switzerland",
+      "description": "a landlocked country located in west-central Europe",
+      "refs": [
+        {
+          "name": "Switzerland",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Kansas",
+      "description": "a landlocked state in the Midwestern region of the United States",
+      "refs": [
+        {
+          "name": "Kansas",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Cuba",
+      "description": "an island country in the Caribbean",
+      "refs": [
+        {
+          "name": "Cuba",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Calabria",
+      "description": "a region in Southern Italy",
+      "refs": [
+        {
+          "name": "Calabria",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "OECD",
+      "description": "an intergovernmental organization of high-income economies, used here as the set of 18 member countries analysed by Hope & Limberg",
+      "refs": [
+        {
+          "name": "OECD",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "EU-14",
+      "description": "the aggregate of 14 EU member states used by Trabandt & Uhlig"
+    },
+    {
+      "name": "HMRC",
+      "description": "the tax authority of the United Kingdom, used here as the estimator of a number",
+      "refs": [
+        {
+          "name": "HM_Revenue_and_Customs",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "IFS",
+      "description": "the Institute for Fiscal Studies, an economic research institute in London, used here as the estimator of a number",
+      "refs": [
+        {
+          "name": "Institute_for_Fiscal_Studies",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "IGM",
+      "description": "the Initiative on Global Markets of the University of Chicago Booth School of Business, which polls a panel of leading economists"
+    },
+    {
+      "name": "Revenue Act of 1942",
+      "description": "US law that raised individual and corporate income tax rates, created the Victory tax and set a flat 90 percent excess profits tax",
+      "refs": [
+        {
+          "name": "Revenue_Act_of_1942",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Revenue Act of 1943",
+      "description": "US law that raised the excess profits tax from 90 to 95 percent and lowered the Victory tax from 5 to 3 percent"
+    },
+    {
+      "name": "Economic Recovery Tax Act",
+      "description": "the US tax cut of 1981 that lowered the top marginal income tax rate from 70 to 50 percent",
+      "refs": [
+        {
+          "name": "Economic_Recovery_Tax_Act_of_1981",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Laffer",
+      "description": "Arthur B. Laffer, US economist after whom the Laffer curve is named",
+      "refs": [
+        {
+          "name": "Arthur_Laffer",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Pareto",
+      "description": "Vilfredo Pareto, after whom the Pareto distribution of top incomes is named",
+      "refs": [
+        {
+          "name": "Vilfredo_Pareto",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Victory",
+      "description": "name of the US World War II income surtax"
+    },
+    {
+      "name": "curve"
+    },
+    {
+      "name": "marginal"
+    },
+    {
+      "name": "top"
+    },
+    {
+      "name": "full",
+      "description": "at 100 percent"
+    },
+    {
+      "name": "zero"
+    },
+    {
+      "name": "maximizing"
+    },
+    {
+      "name": "welfare"
+    },
+    {
+      "name": "monotonic",
+      "description": "never decreasing over the whole range"
+    },
+    {
+      "name": "taxable"
+    },
+    {
+      "name": "elasticity",
+      "description": "the percentage change of one quantity in response to a one percent change of another"
+    },
+    {
+      "name": "parameter"
+    },
+    {
+      "name": "percentile"
+    },
+    {
+      "name": "excess"
+    },
+    {
+      "name": "profits"
+    },
+    {
+      "name": "federal"
+    },
+    {
+      "name": "receipts"
+    },
+    {
+      "name": "payer"
+    },
+    {
+      "name": "worker"
+    },
+    {
+      "name": "work"
+    },
+    {
+      "name": "unpaid"
+    },
+    {
+      "name": "paid"
+    },
+    {
+      "name": "volunteer"
+    },
+    {
+      "name": "institutional"
+    },
+    {
+      "name": "monetary"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "college"
+    },
+    {
+      "name": "graduate"
+    },
+    {
+      "name": "school"
+    },
+    {
+      "name": "dropout"
+    },
+    {
+      "name": "wage"
+    },
+    {
+      "name": "spillover",
+      "description": "an effect on people who did not take part in the activity"
+    },
+    {
+      "name": "signaling",
+      "description": "the use of a costly credential to reveal hidden ability to employers"
+    },
+    {
+      "name": "labor"
+    },
+    {
+      "name": "capital"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "financing"
+    },
+    {
+      "name": "additional"
+    },
+    {
+      "name": "forecast"
+    },
+    {
+      "name": "employment"
+    },
+    {
+      "name": "private"
+    },
+    {
+      "name": "agreement"
+    },
+    {
+      "name": "economist"
+    },
+    {
+      "name": "panel"
+    },
+    {
+      "name": "hyperinflation"
+    },
+    {
+      "name": "seigniorage",
+      "description": "the revenue a government gains from issuing money"
+    },
+    {
+      "name": "sample"
+    },
+    {
+      "name": "size"
+    },
+    {
+      "name": "doctor"
+    },
+    {
+      "name": "Cuban"
+    },
+    {
+      "name": "mission"
+    },
+    {
+      "name": "medical"
+    },
+    {
+      "name": "salary"
+    },
+    {
+      "name": "contract"
+    },
+    {
+      "name": "received"
+    },
+    {
+      "name": "retained"
+    },
+    {
+      "name": "export"
+    },
+    {
+      "name": "purpose"
+    },
+    {
+      "name": "shared"
+    },
+    {
+      "name": "transparency"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "mobilization"
+    },
+    {
+      "name": "mass"
+    },
+    {
+      "name": "progressivity"
+    },
+    {
+      "name": "incentive"
+    },
+    {
+      "name": "motivation"
+    },
+    {
+      "name": "equal"
+    },
+    {
+      "name": "sharing"
+    },
+    {
+      "name": "exit"
+    },
+    {
+      "name": "cost"
+    },
+    {
+      "name": "leisure"
+    },
+    {
+      "name": "harmonization"
+    },
+    {
+      "name": "base"
+    },
+    {
+      "name": "shrinking"
+    },
+    {
+      "name": "progressive"
+    },
+    {
+      "name": "tuition"
+    },
+    {
+      "name": "deferred"
+    },
+    {
+      "name": "major"
+    },
+    {
+      "name": "rich"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "country"
+    },
+    {
+      "name": "dividend"
+    },
+    {
+      "name": "profit"
+    },
+    {
+      "name": "combined"
+    },
+    {
+      "name": "dialogue"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "individual"
+    },
+    {
+      "name": "corporate"
+    },
+    {
+      "name": "crowding"
+    },
+    {
+      "name": "out"
+    },
+    {
+      "name": "brain"
+    },
+    {
+      "name": "drain"
+    }
+  ],
+  "triples": [
+    {
+      "name": "revenue-maximizing",
+      "from": "maximizing",
+      "verb": "of",
+      "to": "revenue",
+      "description": "the setting at which the tax revenue reaches its highest possible level"
+    },
+    {
+      "name": "welfare-maximizing",
+      "from": "maximizing",
+      "verb": "of",
+      "to": "welfare",
+      "description": "the setting at which the welfare, e.g. the sum of happy time points, reaches its highest possible level"
+    },
+    {
+      "name": "self-financing",
+      "from": "financing",
+      "verb": "kind of",
+      "to": "self",
+      "description": "paid for by the extra revenue the measure itself creates"
+    },
+    {
+      "name": "crowding-out",
+      "from": "crowding",
+      "verb": "kind of",
+      "to": "out",
+      "description": "the reduction of intrinsic motivation by an external incentive",
+      "refs": [
+        {
+          "name": "Motivation_crowding_theory",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "from": "1939",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1940",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1941",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1942",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1943",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1944",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1945",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1981",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1982",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2010",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2011",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2012",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2013",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2017",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2018",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2020",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "1940",
+      "verb": "is follower of",
+      "to": "1939"
+    },
+    {
+      "from": "1941",
+      "verb": "is follower of",
+      "to": "1940"
+    },
+    {
+      "from": "1942",
+      "verb": "is follower of",
+      "to": "1941"
+    },
+    {
+      "from": "1943",
+      "verb": "is follower of",
+      "to": "1942"
+    },
+    {
+      "from": "1944",
+      "verb": "is follower of",
+      "to": "1943"
+    },
+    {
+      "from": "1945",
+      "verb": "is follower of",
+      "to": "1944"
+    },
+    {
+      "from": "1982",
+      "verb": "is follower of",
+      "to": "1981"
+    },
+    {
+      "from": "2011",
+      "verb": "is follower of",
+      "to": "2010"
+    },
+    {
+      "from": "2012",
+      "verb": "is follower of",
+      "to": "2011"
+    },
+    {
+      "from": "2013",
+      "verb": "is follower of",
+      "to": "2012"
+    },
+    {
+      "description": "the period from January 2013 to January 2017",
+      "from": "2013",
+      "verb": "to",
+      "to": "2017"
+    },
+    {
+      "name": "expert estimate",
+      "description": "value quality: the judgement of a single expert, named but unverified",
+      "from": "estimate",
+      "verb": "kind of",
+      "to": "expert",
+      "type": "value_quality"
+    },
+    {
+      "name": "official statistics",
+      "description": "value quality: published by a statistical office, a central bank or a regulator",
+      "from": "statistics",
+      "verb": "kind of",
+      "to": "official",
+      "type": "value_quality"
+    },
+    {
+      "name": "quality journal",
+      "description": "a journal that publishes only articles that have passed a review by independent experts",
+      "from": "journal",
+      "verb": "kind of",
+      "to": "quality"
+    },
+    {
+      "name": "self-reported",
+      "from": "reported",
+      "verb": "kind of",
+      "to": "self"
+    },
+    {
+      "name": "peer-reviewed",
+      "from": "reviewed",
+      "verb": "kind of",
+      "to": "peer"
+    },
+    {
+      "name": "peer reviewed by quality journal",
+      "description": "value quality: published after passing the review of a quality journal",
+      "from": "peer-reviewed",
+      "verb": "in",
+      "to": "quality journal",
+      "type": "value_quality"
+    },
+    {
+      "name": "time points",
+      "description": "a value multiplied by the time e.g. used for the UN Disability-adjusted life year (DALYs)",
+      "from": "points",
+      "verb": "is measure type for",
+      "to": "time"
+    },
+    {
+      "name": "happy time points",
+      "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\".",
+      "from": "happy",
+      "verb": "and",
+      "to": "time points"
+    },
+    {
+      "from": "EUR",
+      "verb": "per",
+      "to": "month",
+      "type": "measure_unit"
+    },
+    {
+      "from": "hour",
+      "verb": "per",
+      "to": "person",
+      "type": "measure_unit"
+    },
+    {
+      "name": "Laffer curve",
+      "description": "a theoretical relationship between rates of taxation and the resulting levels of the government's tax revenue",
+      "from": "Laffer",
+      "verb": "name of",
+      "to": "curve",
+      "refs": [
+        {
+          "name": "Laffer_curve",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "tax rate",
+      "description": "the ratio, usually expressed as a percentage, at which a business or person is taxed",
+      "from": "rate",
+      "verb": "of",
+      "to": "tax",
+      "refs": [
+        {
+          "name": "Tax_rate",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "marginal tax rate",
+      "description": "the tax rate on the next unit of income",
+      "from": "tax rate",
+      "verb": "kind of",
+      "to": "marginal"
+    },
+    {
+      "name": "top marginal tax rate",
+      "description": "the marginal tax rate of the highest income bracket",
+      "from": "marginal tax rate",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "full tax rate",
+      "description": "a tax rate of 100 percent, the end point of the Laffer curve",
+      "from": "tax rate",
+      "verb": "kind of",
+      "to": "full"
+    },
+    {
+      "name": "tax revenue",
+      "description": "the income that is gained by governments through taxation",
+      "from": "revenue",
+      "verb": "of",
+      "to": "tax",
+      "refs": [
+        {
+          "name": "Tax_revenue",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "zero tax revenue",
+      "from": "tax revenue",
+      "verb": "kind of",
+      "to": "zero"
+    },
+    {
+      "name": "revenue-maximizing tax rate",
+      "description": "the tax rate at the peak of the Laffer curve",
+      "from": "tax rate",
+      "verb": "kind of",
+      "to": "revenue-maximizing"
+    },
+    {
+      "name": "welfare-maximizing tax rate",
+      "description": "the tax rate that maximizes welfare, e.g. the happy time points, instead of the tax revenue; equal to the revenue-maximizing rate only if the people taxed at the top have zero welfare weight (Diamond & Saez 2011)",
+      "from": "tax rate",
+      "verb": "kind of",
+      "to": "welfare-maximizing"
+    },
+    {
+      "name": "monotonic Laffer curve",
+      "description": "a Laffer curve on which the tax revenue rises all the way up to a tax rate of 100 percent",
+      "from": "Laffer curve",
+      "verb": "kind of",
+      "to": "monotonic"
+    },
+    {
+      "name": "taxable income",
+      "from": "income",
+      "verb": "kind of",
+      "to": "taxable",
+      "refs": [
+        {
+          "name": "Taxable_income",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "description": "the percentage change of the reported taxable income in response to a one percent change of the net-of-tax rate (1 minus the marginal tax rate); the parameter that decides the shape of the Laffer curve",
+      "from": "elasticity",
+      "verb": "of",
+      "to": "taxable income"
+    },
+    {
+      "name": "Pareto parameter",
+      "description": "the thickness parameter a of the Pareto distribution of top incomes; a higher value means a thinner top tail",
+      "from": "Pareto",
+      "verb": "name of",
+      "to": "parameter"
+    },
+    {
+      "name": "top percentile",
+      "description": "the top 1 percent of the income distribution",
+      "from": "percentile",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "income share",
+      "from": "share",
+      "verb": "of",
+      "to": "income"
+    },
+    {
+      "name": "top percentile income share",
+      "from": "income share",
+      "verb": "of",
+      "to": "top percentile"
+    },
+    {
+      "name": "top percentile income share change",
+      "description": "the change of the top 1 percent share of the pre-tax national income in percentage points",
+      "from": "change",
+      "verb": "of",
+      "to": "top percentile income share"
+    },
+    {
+      "name": "income tax",
+      "from": "tax",
+      "verb": "on",
+      "to": "income",
+      "refs": [
+        {
+          "name": "Income_tax",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "individual income tax",
+      "from": "income tax",
+      "verb": "kind of",
+      "to": "individual"
+    },
+    {
+      "name": "corporate income tax",
+      "from": "income tax",
+      "verb": "kind of",
+      "to": "corporate",
+      "refs": [
+        {
+          "name": "Corporate_tax",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "excess profits",
+      "from": "profits",
+      "verb": "kind of",
+      "to": "excess"
+    },
+    {
+      "name": "excess profits tax",
+      "from": "tax",
+      "verb": "on",
+      "to": "excess profits",
+      "refs": [
+        {
+          "name": "Excess_profits_tax",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Victory tax",
+      "description": "the US income surtax of the Revenue Act of 1942 on all incomes over USD 624",
+      "from": "Victory",
+      "verb": "name of",
+      "to": "tax"
+    },
+    {
+      "name": "federal receipts",
+      "description": "the total revenue of the US federal government",
+      "from": "receipts",
+      "verb": "kind of",
+      "to": "federal"
+    },
+    {
+      "name": "income tax payer",
+      "from": "payer",
+      "verb": "of",
+      "to": "income tax"
+    },
+    {
+      "name": "income tax payer share",
+      "from": "share",
+      "verb": "of",
+      "to": "income tax payer"
+    },
+    {
+      "name": "additional rate",
+      "description": "the UK income tax band on income above GBP 150,000, set at 50 percent from April 2010 to March 2013 and at 45 percent afterwards",
+      "from": "rate",
+      "verb": "kind of",
+      "to": "additional"
+    },
+    {
+      "name": "revenue change",
+      "from": "change",
+      "verb": "of",
+      "to": "revenue"
+    },
+    {
+      "name": "tax increase",
+      "from": "increase",
+      "verb": "of",
+      "to": "tax"
+    },
+    {
+      "name": "tax cut",
+      "from": "cut",
+      "verb": "of",
+      "to": "tax"
+    },
+    {
+      "name": "Kansas tax cut",
+      "description": "the income tax cut of Kansas signed in May 2012 and largely repealed in June 2017, called a real live experiment by governor Brownback",
+      "from": "tax cut",
+      "verb": "of",
+      "to": "Kansas",
+      "refs": [
+        {
+          "name": "Kansas_experiment",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "employment growth",
+      "from": "growth",
+      "verb": "of",
+      "to": "employment"
+    },
+    {
+      "name": "private employment growth",
+      "from": "employment growth",
+      "verb": "kind of",
+      "to": "private"
+    },
+    {
+      "name": "income tax cut",
+      "from": "cut",
+      "verb": "of",
+      "to": "income tax"
+    },
+    {
+      "name": "self-financing income tax cut",
+      "description": "an income tax cut that raises enough taxable income to increase the total tax revenue",
+      "from": "income tax cut",
+      "verb": "kind of",
+      "to": "self-financing"
+    },
+    {
+      "name": "agreement share",
+      "from": "share",
+      "verb": "of",
+      "to": "agreement"
+    },
+    {
+      "name": "economist agreement share",
+      "from": "agreement share",
+      "verb": "of",
+      "to": "economist"
+    },
+    {
+      "name": "IGM panel",
+      "from": "IGM",
+      "verb": "name of",
+      "to": "panel"
+    },
+    {
+      "name": "labor tax",
+      "from": "tax",
+      "verb": "on",
+      "to": "labor"
+    },
+    {
+      "name": "capital tax",
+      "from": "tax",
+      "verb": "on",
+      "to": "capital"
+    },
+    {
+      "name": "revenue increase",
+      "from": "increase",
+      "verb": "of",
+      "to": "revenue"
+    },
+    {
+      "name": "maximum revenue increase",
+      "description": "the largest increase of the long-run tax revenue that a change of one tax rate can reach",
+      "from": "revenue increase",
+      "verb": "kind of",
+      "to": "maximum"
+    },
+    {
+      "name": "labor tax cut",
+      "from": "cut",
+      "verb": "of",
+      "to": "labor tax"
+    },
+    {
+      "name": "capital tax cut",
+      "from": "cut",
+      "verb": "of",
+      "to": "capital tax"
+    },
+    {
+      "name": "self-financing share",
+      "description": "the part of the static revenue loss of a tax cut that is recovered by the induced growth of the tax base",
+      "from": "share",
+      "verb": "kind of",
+      "to": "self-financing"
+    },
+    {
+      "name": "major tax cut",
+      "from": "tax cut",
+      "verb": "kind of",
+      "to": "major"
+    },
+    {
+      "name": "major tax cut for the rich",
+      "description": "a major reduction of the taxes on the rich as identified by the encompassing tax indicator of Hope & Limberg",
+      "from": "major tax cut",
+      "verb": "on",
+      "to": "rich"
+    },
+    {
+      "name": "growth effect",
+      "description": "the effect on the real GDP per capita",
+      "from": "effect",
+      "verb": "of",
+      "to": "growth"
+    },
+    {
+      "name": "country count",
+      "from": "count",
+      "verb": "of",
+      "to": "country"
+    },
+    {
+      "name": "sample size",
+      "from": "size",
+      "verb": "of",
+      "to": "sample"
+    },
+    {
+      "name": "seigniorage Laffer curve",
+      "description": "the hump-shaped relation between money growth and seigniorage revenue that Cagan (1956) inferred for hyperinflations",
+      "from": "Laffer curve",
+      "verb": "of",
+      "to": "seigniorage"
+    },
+    {
+      "name": "unpaid work",
+      "description": "housework, care work and volunteer work done without pay",
+      "from": "work",
+      "verb": "kind of",
+      "to": "unpaid"
+    },
+    {
+      "name": "paid work",
+      "from": "work",
+      "verb": "kind of",
+      "to": "paid"
+    },
+    {
+      "name": "volunteer work",
+      "from": "work",
+      "verb": "kind of",
+      "to": "volunteer",
+      "refs": [
+        {
+          "name": "Volunteering",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "institutional volunteer work",
+      "description": "volunteer work for associations and organisations",
+      "from": "volunteer work",
+      "verb": "kind of",
+      "to": "institutional"
+    },
+    {
+      "name": "monetary value",
+      "from": "value",
+      "verb": "kind of",
+      "to": "monetary"
+    },
+    {
+      "name": "unpaid to paid work ratio",
+      "from": "unpaid work",
+      "verb": "per",
+      "to": "paid work"
+    },
+    {
+      "name": "college graduate",
+      "from": "graduate",
+      "verb": "of",
+      "to": "college"
+    },
+    {
+      "name": "college graduate share",
+      "from": "share",
+      "verb": "of",
+      "to": "college graduate"
+    },
+    {
+      "name": "high school",
+      "from": "school",
+      "verb": "kind of",
+      "to": "high"
+    },
+    {
+      "name": "high school dropout",
+      "from": "dropout",
+      "verb": "of",
+      "to": "high school"
+    },
+    {
+      "name": "high school graduate",
+      "from": "graduate",
+      "verb": "of",
+      "to": "high school"
+    },
+    {
+      "name": "wage change",
+      "from": "change",
+      "verb": "of",
+      "to": "wage"
+    },
+    {
+      "name": "spillover wage change",
+      "description": "the change of the wage of a group caused by a one percentage point higher college graduate share in the same city, over and above the private return",
+      "from": "wage change",
+      "verb": "kind of",
+      "to": "spillover"
+    },
+    {
+      "name": "education return",
+      "from": "return",
+      "verb": "of",
+      "to": "education",
+      "refs": [
+        {
+          "name": "Returns_to_education",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "signaling share",
+      "from": "share",
+      "verb": "of",
+      "to": "signaling"
+    },
+    {
+      "name": "Cuban doctor",
+      "from": "doctor",
+      "verb": "kind of",
+      "to": "Cuban"
+    },
+    {
+      "name": "medical mission",
+      "description": "the Cuban foreign medical missions that send doctors abroad against payment to the Cuban state",
+      "from": "mission",
+      "verb": "kind of",
+      "to": "medical",
+      "refs": [
+        {
+          "name": "Cuban_medical_internationalism",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "contract salary",
+      "description": "the salary the host country pays per doctor according to the contract",
+      "from": "salary",
+      "verb": "kind of",
+      "to": "contract"
+    },
+    {
+      "name": "received salary",
+      "description": "the salary the doctor actually keeps",
+      "from": "salary",
+      "verb": "kind of",
+      "to": "received"
+    },
+    {
+      "name": "retained share",
+      "description": "the part of the contract salary that the Cuban state keeps",
+      "from": "share",
+      "verb": "kind of",
+      "to": "retained"
+    },
+    {
+      "name": "export revenue",
+      "from": "revenue",
+      "verb": "kind of",
+      "to": "export"
+    },
+    {
+      "name": "profit tax rate",
+      "from": "tax rate",
+      "verb": "of",
+      "to": "profit"
+    },
+    {
+      "name": "dividend tax rate",
+      "from": "tax rate",
+      "verb": "of",
+      "to": "dividend"
+    },
+    {
+      "name": "combined tax rate",
+      "description": "the total wedge of two taxes on the same franc: 1 - (1 - t1) * (1 - t2)",
+      "from": "tax rate",
+      "verb": "kind of",
+      "to": "combined"
+    },
+    {
+      "name": "dialogue example",
+      "from": "example",
+      "verb": "of",
+      "to": "dialogue"
+    },
+    {
+      "name": "shared purpose",
+      "description": "the share of taxpayers who agree with what the tax revenue is used for and see the burden as fair",
+      "from": "purpose",
+      "verb": "kind of",
+      "to": "shared"
+    },
+    {
+      "name": "spending transparency",
+      "from": "transparency",
+      "verb": "of",
+      "to": "spending"
+    },
+    {
+      "name": "transparency of tax spending",
+      "description": "the traceable and verifiable use of tax money, e.g. by number-to-source chains as in zukunft.com",
+      "from": "spending transparency",
+      "verb": "of",
+      "to": "tax"
+    },
+    {
+      "name": "mass mobilization",
+      "description": "mass mobilization for war, e.g. by conscription",
+      "from": "mobilization",
+      "verb": "kind of",
+      "to": "mass"
+    },
+    {
+      "name": "tax progressivity",
+      "from": "progressivity",
+      "verb": "of",
+      "to": "tax",
+      "refs": [
+        {
+          "name": "Progressive_tax",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "monetary incentive",
+      "from": "incentive",
+      "verb": "kind of",
+      "to": "monetary"
+    },
+    {
+      "name": "motivation crowding-out",
+      "from": "crowding-out",
+      "verb": "of",
+      "to": "motivation"
+    },
+    {
+      "name": "equal sharing",
+      "description": "sharing all income equally, as in the traditional kibbutz; equal to a marginal tax rate of 100 percent",
+      "from": "sharing",
+      "verb": "kind of",
+      "to": "equal"
+    },
+    {
+      "name": "brain drain",
+      "from": "drain",
+      "verb": "of",
+      "to": "brain",
+      "refs": [
+        {
+          "name": "Human_capital_flight",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "exit cost",
+      "from": "cost",
+      "verb": "of",
+      "to": "exit"
+    },
+    {
+      "name": "tax base",
+      "from": "base",
+      "verb": "of",
+      "to": "tax",
+      "refs": [
+        {
+          "name": "Tax_base",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "tax base shrinking",
+      "description": "the reduction of the taxable base by less work, migration, avoidance, evasion or relabelling of income",
+      "from": "shrinking",
+      "verb": "of",
+      "to": "tax base"
+    },
+    {
+      "name": "tax harmonization",
+      "description": "equal tax rates across jurisdictions, e.g. the global minimum tax of the OECD",
+      "from": "harmonization",
+      "verb": "of",
+      "to": "tax"
+    },
+    {
+      "name": "progressive income tax",
+      "from": "income tax",
+      "verb": "kind of",
+      "to": "progressive"
+    },
+    {
+      "name": "deferred tuition",
+      "from": "tuition",
+      "verb": "kind of",
+      "to": "deferred"
+    },
+    {
+      "description": "Laffer's end point assumption: nobody works for an after-tax wage of zero (Laffer 2004). Holds only if all taxable activity is driven by private net income; contradicted by volunteer work, monasteries, kibbutzim and the war effort, and Usher (2014) shows that the revenue may rise up to 100 percent",
+      "from": "full tax rate",
+      "verb": "can cause",
+      "to": "zero tax revenue"
+    },
+    {
+      "description": "if taxpayers share the purpose of the tax, they reduce their taxable activity less when the rate rises; supported by the US World War II tax receipts and by the fairness argument of Scheve & Stasavage",
+      "from": "shared purpose",
+      "verb": "reduces",
+      "to": "elasticity of taxable income"
+    },
+    {
+      "description": "Timon's thesis: if people see a purpose, even a rise from 99 to 100 percent increases the revenue; the will of the people, not the rate, is decisive. Refined in the dialogue: the will sets the shape of the curve, the rate the position on it; requires that almost nobody responds to the net return, because at 100 percent a small group that leaves or relabels its income is enough to reverse the effect",
+      "from": "shared purpose",
+      "verb": "enables",
+      "to": "monotonic Laffer curve"
+    },
+    {
+      "description": "dialogue thesis: if the use of tax money is traceable and verifiable, the willingness to pay rises and the Laffer curve becomes flatter; consistent with the Swiss tax morale research of Feld & Frey (direct democracy, respectful treatment), whose DOI has not been verified for this file",
+      "from": "transparency of tax spending",
+      "verb": "lowers barrier for",
+      "to": "shared purpose"
+    },
+    {
+      "description": "mass mobilization for war was followed by a notable rise of tax progressivity in the last century, while universal suffrage or left governments alone were not (difference-in-differences of World War I participants and non-participants)",
+      "from": "mass mobilization",
+      "verb": "can cause",
+      "to": "tax progressivity"
+    },
+    {
+      "description": "in experiments, subjects offered a small payment performed worse than subjects offered nothing; relevant because removing pay by a 100 percent tax need not restore the intrinsic motivation",
+      "from": "monetary incentive",
+      "verb": "can cause",
+      "to": "motivation crowding-out"
+    },
+    {
+      "description": "equal sharing in kibbutzim created incentives to free ride and for the most skilled to leave for the city; a 100 percent marginal rate with positive revenue that lasted for decades",
+      "from": "equal sharing",
+      "verb": "can cause",
+      "to": "brain drain"
+    },
+    {
+      "description": "kibbutz members could take their skills but not their house or their share of the commons, which slowed the brain drain",
+      "from": "exit cost",
+      "verb": "limits",
+      "to": "brain drain"
+    },
+    {
+      "description": "dialogue: migration only happens if another country offers a better net return; if rates are equal everywhere, this part of the Laffer response disappears",
+      "from": "tax harmonization",
+      "verb": "limits",
+      "to": "tax base shrinking"
+    },
+    {
+      "description": "dialogue: the Laffer curve counts less work as a loss, but more time for family, volunteer work or rest can raise the happy time points; therefore the revenue-maximizing rate is no guide if the goal is not to reduce happy time points",
+      "from": "leisure",
+      "verb": "adds to",
+      "to": "happy time points"
+    },
+    {
+      "description": "dialogue: with publicly financed education, a progressive income tax lets those who earn more thanks to their education pay more later",
+      "from": "progressive income tax",
+      "verb": "is analogous to",
+      "to": "deferred tuition"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "revenue-maximizing top tax rate formula",
+      "description": "Diamond & Saez (2011): the top tax rate that maximizes the revenue from the top bracket, with a the Pareto parameter of the income tail and e the elasticity of taxable income; it assumes a constant elasticity, so a peak below 100 percent is built in (Usher 2014)",
+      "expression": "\"revenue-maximizing tax rate\" = 1 / ( 1 + \"Pareto parameter\" * \"elasticity of taxable income\" )",
+      "assigned": [
+        "elasticity of taxable income",
+        "Pareto parameter"
+      ]
+    },
+    {
+      "name": "unpaid to paid work ratio formula",
+      "description": "how many hours are worked without pay for each hour worked with pay",
+      "expression": "\"unpaid to paid work ratio\" = \"unpaid work\" / \"paid work\"",
+      "assigned": [
+        "unpaid work",
+        "paid work"
+      ]
+    },
+    {
+      "name": "retained share formula",
+      "description": "the part of the contract salary that does not reach the worker, i.e. the implicit tax rate",
+      "expression": "\"retained share\" = 1 - \"received salary\" / \"contract salary\"",
+      "assigned": [
+        "contract salary",
+        "received salary"
+      ]
+    },
+    {
+      "name": "combined tax rate formula",
+      "description": "two taxes on the same franc combine multiplicatively, so 80 and 20 percent give 84 and not 100 percent; only one stage at 100 percent makes the total 100 percent",
+      "expression": "\"combined tax rate\" = 1 - ( 1 - \"profit tax rate\" ) * ( 1 - \"dividend tax rate\" )",
+      "assigned": [
+        "profit tax rate",
+        "dividend tax rate"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Laffer 2004",
+      "description": "Laffer A. B.: The Laffer Curve: Past, Present, and Future. Heritage Foundation Backgrounder 1765, 1 June 2004. States that at a tax rate of 100 percent the government collects no revenue because no one would willingly work for an after-tax wage of zero.",
+      "url": "https://www.heritage.org/taxes/report/the-laffer-curve-past-present-and-future"
+    },
+    {
+      "name": "Usher 2014",
+      "description": "Usher D.: How High Might the Revenue-maximizing Tax Rate Be? Queen's Economics Department Working Paper 1334, December 2014. Shows that the elasticity of taxable income may vary with the rate, that the literature implicitly assumes zero revenue at 100 percent, that revenue may rise all the way up to 100 percent and that the Laffer curve depends on how the revenue is spent.",
+      "doi": "10.22004/ag.econ.274660",
+      "url": "https://www.econ.queensu.ca/sites/econ.queensu.ca/files/qed_wp_1334.pdf"
+    },
+    {
+      "name": "Diamond & Saez 2011",
+      "description": "Diamond P., Saez E.: The Case for a Progressive Tax: From Basic Research to Policy Recommendations. Journal of Economic Perspectives 25(4): 165-190, 2011. Revenue-maximizing top rate 1/(1+a*e) with a = 1.5 and e = 0.25 gives 73 percent, all US taxes combined.",
+      "doi": "10.1257/jep.25.4.165"
+    },
+    {
+      "name": "EPI 2012 top rates",
+      "description": "Economic Policy Institute blog: How High Should Top Income Tax Rates Be? Getting the Fight Right, quoting Saez, Slemrod & Giertz (2012): the best available estimates of the long-run elasticity of taxable income range from 0.12 to 0.40.",
+      "url": "https://www.epi.org/blog/high-top-income-tax-rates-fight/"
+    },
+    {
+      "name": "Piketty, Saez & Stantcheva 2014",
+      "description": "Piketty T., Saez E., Stantcheva S.: Optimal Taxation of Top Labor Incomes: A Tale of Three Elasticities. American Economic Journal: Economic Policy 6(1): 230-271, 2014. Top tax rate cuts are associated with rising top 1 percent income shares but not with higher growth; bargaining effects raise the optimal top rate.",
+      "doi": "10.1257/pol.6.1.230"
+    },
+    {
+      "name": "Trabandt & Uhlig 2011",
+      "description": "Trabandt M., Uhlig H.: The Laffer curve revisited. Journal of Monetary Economics 58(4): 305-327, 2011. Neoclassical growth model with constant Frisch elasticity preferences; Denmark and Sweden are on the wrong side of the Laffer curve for capital income taxation (working paper version); the consumption tax Laffer curve does not peak.",
+      "doi": "10.1016/j.jmoneco.2011.07.003"
+    },
+    {
+      "name": "Benati 2018",
+      "description": "Benati L.: Cagan's Paradox Revisited. University of Bern, Department of Economics, Discussion Paper 18-26, December 2018. Data from 20 hyperinflations from the French Revolution to Venezuela 2018 provide nearly no evidence of a Laffer curve for seigniorage; Cagan's semi-log money demand imposes it.",
+      "doi": "10.7892/boris.145880"
+    },
+    {
+      "name": "OBR additional rate",
+      "description": "Office for Budget Responsibility: box 'The additional rate of income tax' (Economic and fiscal outlook, March 2012). HMRC's analysis suggests the 50 percent rate raises GBP 0.6 billion in 2012-13 instead of the GBP 2.7 billion implied by the June 2010 costing; a taxable income elasticity of 0.45 implies a revenue-maximising additional rate of around 48 percent.",
+      "url": "https://obr.uk/box/the-additional-rate-of-income-tax/"
+    },
+    {
+      "name": "IFS WP17/12",
+      "description": "Institute for Fiscal Studies Working Paper W17/12 (2017) on the UK 50 percent tax rate: HMRC (2012) estimated a taxable income elasticity of 0.48; a similar method gives 0.31 based on 2010-11 and 0.83 based on 2011-12; forestalling hampers the estimate.",
+      "url": "https://www.ifs.org.uk/sites/default/files/output_url_files/WP201712.pdf"
+    },
+    {
+      "name": "FRED federal receipts",
+      "description": "Federal Reserve Bank of St. Louis, FRED series FYFRGDA188S: Federal Receipts as Percent of Gross Domestic Product, fiscal years.",
+      "url": "https://fred.stlouisfed.org/data/FYFRGDA188S"
+    },
+    {
+      "name": "CRS RS20087",
+      "description": "Congressional Research Service report RS20087: The Level of Taxes in the United States, 1940-2000, table 1 federal receipts by source as percent of GDP.",
+      "url": "https://www.everycrsreport.com/files/20010615_RS20087_5758646f08887e88df248cac63f10ed3d063c531.html"
+    },
+    {
+      "name": "Wolters Kluwer tax rates",
+      "description": "Wolters Kluwer: Whole ball of tax - historical income tax rates (top marginal rates of the US federal income tax by year), updated 29 April 2026.",
+      "url": "https://www.wolterskluwer.com/en/expert-insights/whole-ball-of-tax-historical-income-tax-rates"
+    },
+    {
+      "name": "Tax Policy Center 1940s",
+      "description": "Tax Policy Center: Major enacted tax legislation 1940-1949 (Revenue Acts of 1942 and 1943).",
+      "url": "https://taxpolicycenter.org/laws-proposals/major-enacted-tax-legislation-1940-1949"
+    },
+    {
+      "name": "US DOL Revenue Act 1942",
+      "description": "US Department of Labor history timeline: The Revenue Act of 1942. In 1939 only about 5 percent of American workers paid income tax; the Victory Tax levied progressive taxes on nearly 75 percent of workers and introduced withholding.",
+      "url": "https://www.dol.gov/node/22387"
+    },
+    {
+      "name": "Wikipedia Revenue Act of 1942",
+      "description": "Wikipedia: Revenue Act of 1942 (corporate top rate 31 to 40 percent, 5 percent Victory tax over USD 624, flat 90 percent excess profits tax).",
+      "url": "https://en.wikipedia.org/wiki/Revenue_Act_of_1942"
+    },
+    {
+      "name": "Brookings Reagan tax cuts",
+      "description": "Brookings Institution, Up Front blog, 8 December 2017: What we learned from Reagan's tax cuts. According to later Treasury estimates the 1981 cut reduced federal revenues by about 9 percent in the first couple of years; it was partly reversed by tax increases in 1982, 1983, 1984 and 1987.",
+      "url": "https://www.brookings.edu/blog/up-front/2017/12/08/what-we-learned-from-reagans-tax-cuts/"
+    },
+    {
+      "name": "CBPP Kansas",
+      "description": "Center on Budget and Policy Priorities (advocacy think tank): Kansas Provides Compelling Evidence of Failure of Supply-Side Tax Cuts. The 2012 legislation was scored as losing USD 4.5 billion through fiscal year 2018; Laffer and Moore had predicted a near immediate positive effect.",
+      "url": "https://www.cbpp.org/research/state-budget-and-tax/kansas-provides-compelling-evidence-of-failure-of-supply-side-tax-cuts"
+    },
+    {
+      "name": "KCUR Kansas fact check",
+      "description": "KCUR Kansas City Public Radio, 9 June 2017: Fact check - delving into Brownback's defense of tax cuts. Private sector employment in Kansas grew 4.2 percent and total employment 3.2 percent from January 2013 to January 2017, nationwide about 8 percent.",
+      "url": "https://www.kcur.org/government/2017-06-09/fact-check-delving-into-brownbacks-defense-of-tax-cuts"
+    },
+    {
+      "name": "NPR Kansas 2017",
+      "description": "NPR, 7 June 2017: The Kansas tax cut experiment comes to an end as lawmakers vote to raise taxes; a USD 1.2 billion tax increase passed over the governor's veto.",
+      "url": "https://www.npr.org/2017/06/07/531886684/the-kansas-tax-cut-experiment-comes-to-an-end-as-lawmakers-vote-to-raise-taxes"
+    },
+    {
+      "name": "IGM Laffer poll 2012",
+      "description": "Chicago Booth IGM Economic Experts Panel, June 2012: 'A cut in federal income tax rates in the US right now would raise taxable income enough so that the annual total tax revenue would be higher within five years than without the tax cut.' Not one panelist agreed.",
+      "url": "http://www.igmchicago.org/igm-economic-experts-panel/poll-results?SurveyID=SV_2irlrss5UC27YXi"
+    },
+    {
+      "name": "Hope & Limberg 2020",
+      "description": "Hope D., Limberg J.: The economic consequences of major tax cuts for the rich. LSE International Inequalities Institute Working Paper 55, 2020; published in Socio-Economic Review 20(2), 2022. 18 OECD countries 1965-2015, matched difference-in-differences: each major reform raises the top 1 percent share of pre-tax national income by 0.8 percentage points; effects on growth and unemployment are statistically indistinguishable from zero.",
+      "doi": "10.21953/lse.47ehl5ppqww7",
+      "url": "https://eprints.lse.ac.uk/107919"
+    },
+    {
+      "name": "BFS unpaid work 2020",
+      "description": "Swiss Federal Statistical Office (BFS): press release on the household production satellite account 2020. 9.8 billion hours of unpaid work versus 7.6 billion hours of paid work, a monetary value of CHF 434 billion, 1350 hours per person aged 15 and over, 166 million hours of institutional volunteer work.",
+      "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/23767760/master"
+    },
+    {
+      "name": "Blick unpaid work 2022",
+      "description": "Blick: Hausarbeit, Kindererziehung, Freiwilligeneinsatz - wir haben 9.8 Milliarden Stunden gratis gearbeitet (based on the BFS satellite account 2020): 621 million hours of volunteer work per year.",
+      "url": "https://www.blick.ch/wirtschaft/hausarbeit-kindererziehung-freiwilligeneinsatz-wir-haben-9-8-milliarden-stunden-gratis-gearbeitet-id18117384.html"
+    },
+    {
+      "name": "Abramitzky 2018",
+      "description": "Abramitzky R.: The Mystery of the Kibbutz: Egalitarian Principles in a Capitalist World. Princeton University Press, 2018. Equal sharing created incentives to free ride and for the most educated to leave; kibbutzim sustained it through ideology, monitoring and high exit costs, and many later shifted away from equal sharing.",
+      "doi": "10.1515/9781400888153"
+    },
+    {
+      "name": "Abramitzky 2011",
+      "description": "Abramitzky R.: Lessons from the Kibbutz on the Equality-Incentives Trade-off. Journal of Economic Perspectives 25(1): 185-208, 2011.",
+      "doi": "10.1257/jep.25.1.185"
+    },
+    {
+      "name": "Gneezy & Rustichini 2000",
+      "description": "Gneezy U., Rustichini A.: Pay Enough or Don't Pay at All. Quarterly Journal of Economics 115(3): 791-810, 2000. Subjects offered a small monetary incentive performed worse than those offered none.",
+      "doi": "10.1162/003355300554917"
+    },
+    {
+      "name": "Scheve & Stasavage 2010",
+      "description": "Scheve K., Stasavage D.: The Conscription of Wealth: Mass Warfare and the Demand for Progressive Taxation. International Organization 64(4): 529-561, 2010. Mass mobilization for war is associated with a notable increase in tax progressivity, universal suffrage and left parties alone are not.",
+      "doi": "10.1017/S0020818310000226"
+    },
+    {
+      "name": "Moretti 2004",
+      "description": "Moretti E.: Estimating the social return to higher education: evidence from longitudinal and repeated cross-sectional data. Journal of Econometrics 121(1-2): 175-212, 2004. A one percentage point increase in the supply of college graduates raises the wages of high school drop-outs by 1.9 percent, of high school graduates by 1.6 percent and of college graduates by 0.4 percent.",
+      "doi": "10.1016/j.jeconom.2003.10.015"
+    },
+    {
+      "name": "Caplan 2018",
+      "description": "Caplan B.: The Case Against Education: Why the Education System Is a Waste of Time and Money. Princeton University Press, 2018. Preferred point estimate: about 80 percent of the individual return to education is signaling; strongly disputed by other education economists.",
+      "url": "https://en.wikipedia.org/wiki/The_Case_Against_Education"
+    },
+    {
+      "name": "VOA Mais Medicos",
+      "description": "Voice of America fact check: More doctors for Brazil, more cash for Cuba. The medical missions earned Cuba USD 6.3 billion in 2018 according to the Washington Post.",
+      "url": "https://www.voanews.com/a/fact-check-more-doctors-for-brazil-more-cash-for-cuba/6742613.html"
+    },
+    {
+      "name": "CiberCuba DW 2026",
+      "description": "CiberCuba (exile media), 19 February 2026, reporting a Deutsche Welle piece: Prisoners Defenders claims the Cuban state retains around 85 percent of the salary paid by host countries per doctor or nurse. NGO claim, low reliability.",
+      "url": "https://en.cibercuba.com/noticias/2026-02-19-u1-e135253-s27061-nid321282-85-salario-queda-regimen-denuncias-misiones-medicas"
+    },
+    {
+      "name": "CiberCuba Italy",
+      "description": "CiberCuba (exile media): At least five Cuban doctors are reported to have left the mission in Italy. The agreement of the Calabria region stipulates EUR 4700 per month, the doctors receive about EUR 1200. Low reliability.",
+      "url": "https://en.cibercuba.com/node/307671"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "top marginal tax rate",
+        "individual income tax",
+        "United States",
+        "1941",
+        "percent",
+        "legal"
+      ],
+      "number": "0.81",
+      "source": "Wolters Kluwer tax rates",
+      "description": "regular rate plus surtax on the highest bracket"
+    },
+    {
+      "words": [
+        "top marginal tax rate",
+        "individual income tax",
+        "United States",
+        "1942",
+        "percent",
+        "legal"
+      ],
+      "number": "0.88",
+      "source": "Wolters Kluwer tax rates",
+      "description": "regular rate plus surtax on the highest bracket"
+    },
+    {
+      "words": [
+        "top marginal tax rate",
+        "individual income tax",
+        "United States",
+        "1943",
+        "percent",
+        "legal"
+      ],
+      "number": "0.88",
+      "source": "Wolters Kluwer tax rates",
+      "description": "regular rate plus surtax on the highest bracket"
+    },
+    {
+      "words": [
+        "top marginal tax rate",
+        "individual income tax",
+        "United States",
+        "1944",
+        "percent",
+        "legal"
+      ],
+      "number": "0.94",
+      "source": "Wolters Kluwer tax rates",
+      "description": "regular rate plus surtax on the highest bracket"
+    },
+    {
+      "words": [
+        "top marginal tax rate",
+        "individual income tax",
+        "United States",
+        "1981",
+        "percent",
+        "legal"
+      ],
+      "number": "0.7",
+      "source": "Wolters Kluwer tax rates"
+    },
+    {
+      "words": [
+        "top marginal tax rate",
+        "individual income tax",
+        "United States",
+        "1982",
+        "percent",
+        "legal"
+      ],
+      "number": "0.5",
+      "source": "Wolters Kluwer tax rates",
+      "description": "after the Economic Recovery Tax Act"
+    },
+    {
+      "words": [
+        "excess profits tax",
+        "Revenue Act of 1942",
+        "United States",
+        "percent",
+        "legal"
+      ],
+      "number": "0.9",
+      "source": "Tax Policy Center 1940s",
+      "description": "flat rate that replaced the graduated 35-60 percent schedule"
+    },
+    {
+      "words": [
+        "excess profits tax",
+        "Revenue Act of 1943",
+        "United States",
+        "percent",
+        "legal"
+      ],
+      "number": "0.95",
+      "source": "Tax Policy Center 1940s",
+      "description": "close to the 100 percent profit tax discussed in the dialogue, yet the corporate tax receipts rose"
+    },
+    {
+      "words": [
+        "Victory tax",
+        "Revenue Act of 1942",
+        "United States",
+        "percent",
+        "legal"
+      ],
+      "number": "0.05",
+      "source": "Tax Policy Center 1940s",
+      "description": "on all individual incomes over USD 624, with post-war credit"
+    },
+    {
+      "words": [
+        "Victory tax",
+        "Revenue Act of 1943",
+        "United States",
+        "percent",
+        "legal"
+      ],
+      "number": "0.03",
+      "source": "Tax Policy Center 1940s",
+      "description": "post-war credit repealed"
+    },
+    {
+      "words": [
+        "corporate income tax",
+        "top marginal tax rate",
+        "Revenue Act of 1942",
+        "United States",
+        "percent",
+        "legal"
+      ],
+      "number": "0.4",
+      "source": "Wikipedia Revenue Act of 1942",
+      "description": "raised from 31 percent"
+    },
+    {
+      "words": [
+        "income tax payer share",
+        "worker",
+        "United States",
+        "1939",
+        "percent"
+      ],
+      "number": "0.05",
+      "source": "US DOL Revenue Act 1942",
+      "description": "about 5 percent of American workers paid income tax"
+    },
+    {
+      "words": [
+        "income tax payer share",
+        "worker",
+        "Revenue Act of 1942",
+        "United States",
+        "percent"
+      ],
+      "number": "0.75",
+      "source": "US DOL Revenue Act 1942",
+      "description": "the Victory Tax reached nearly 75 percent of workers; most of the extra revenue came from this broadening of the base, not from the 94 percent bracket"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1939",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.0674",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1940",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.0636",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1941",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.0674",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1942",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.0882",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1943",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.1182",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1944",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.1949",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "federal receipts",
+        "United States",
+        "1945",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.1981",
+      "source": "FRED federal receipts",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "individual income tax",
+        "federal receipts",
+        "United States",
+        "1940",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.009",
+      "source": "CRS RS20087",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "individual income tax",
+        "federal receipts",
+        "United States",
+        "1944",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.094",
+      "source": "CRS RS20087",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "corporate income tax",
+        "federal receipts",
+        "United States",
+        "1940",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.012",
+      "source": "CRS RS20087",
+      "description": "fiscal year"
+    },
+    {
+      "words": [
+        "corporate income tax",
+        "federal receipts",
+        "United States",
+        "1944",
+        "GDP",
+        "percent",
+        "official statistics"
+      ],
+      "number": "0.071",
+      "source": "CRS RS20087",
+      "description": "fiscal year, incl. excess profits tax; rose sixfold while the marginal rate on excess profits was 90 to 95 percent"
+    },
+    {
+      "words": [
+        "Pareto parameter",
+        "top percentile",
+        "United States",
+        "peer reviewed by quality journal"
+      ],
+      "number": "1.5",
+      "source": "Diamond & Saez 2011",
+      "description": "thickness of the top income tail"
+    },
+    {
+      "words": [
+        "elasticity of taxable income",
+        "top percentile",
+        "United States",
+        "peer reviewed by quality journal"
+      ],
+      "number": "0.25",
+      "source": "Diamond & Saez 2011",
+      "description": "mid-range estimate of the empirical literature"
+    },
+    {
+      "words": [
+        "elasticity of taxable income",
+        "top percentile",
+        "United States",
+        "low"
+      ],
+      "number": "0.12",
+      "source": "EPI 2012 top rates",
+      "description": "lower end of the best available long-run estimates (Saez, Slemrod & Giertz 2012)"
+    },
+    {
+      "words": [
+        "elasticity of taxable income",
+        "top percentile",
+        "United States",
+        "high"
+      ],
+      "number": "0.4",
+      "source": "EPI 2012 top rates",
+      "description": "upper end of the best available long-run estimates (Saez, Slemrod & Giertz 2012)"
+    },
+    {
+      "words": [
+        "maximum revenue increase",
+        "labor tax",
+        "United States",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.3",
+      "source": "Trabandt & Uhlig 2011"
+    },
+    {
+      "words": [
+        "maximum revenue increase",
+        "capital tax",
+        "United States",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.06",
+      "source": "Trabandt & Uhlig 2011"
+    },
+    {
+      "words": [
+        "maximum revenue increase",
+        "labor tax",
+        "EU-14",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.08",
+      "source": "Trabandt & Uhlig 2011"
+    },
+    {
+      "words": [
+        "maximum revenue increase",
+        "capital tax",
+        "EU-14",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.01",
+      "source": "Trabandt & Uhlig 2011"
+    },
+    {
+      "words": [
+        "self-financing share",
+        "labor tax cut",
+        "EU-14",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.54",
+      "source": "Trabandt & Uhlig 2011",
+      "description": "a model result whose peak is built into the functional form (Usher 2014)"
+    },
+    {
+      "words": [
+        "self-financing share",
+        "capital tax cut",
+        "EU-14",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.79",
+      "source": "Trabandt & Uhlig 2011",
+      "description": "a model result whose peak is built into the functional form (Usher 2014)"
+    },
+    {
+      "words": [
+        "top marginal tax rate",
+        "additional rate",
+        "United Kingdom",
+        "2010",
+        "percent",
+        "legal"
+      ],
+      "number": "0.5",
+      "source": "OBR additional rate",
+      "description": "April 2010 to March 2013, then 45 percent"
+    },
+    {
+      "words": [
+        "elasticity of taxable income",
+        "additional rate",
+        "United Kingdom",
+        "2010",
+        "HMRC",
+        "modelled"
+      ],
+      "number": "0.48",
+      "source": "IFS WP17/12",
+      "description": "HMRC (2012), higher than the 0.35 assumed when the rate was costed"
+    },
+    {
+      "words": [
+        "elasticity of taxable income",
+        "additional rate",
+        "United Kingdom",
+        "2010",
+        "IFS",
+        "modelled"
+      ],
+      "number": "0.31",
+      "source": "IFS WP17/12",
+      "description": "re-estimate for 2010-11 with an additional year of data"
+    },
+    {
+      "words": [
+        "elasticity of taxable income",
+        "additional rate",
+        "United Kingdom",
+        "2011",
+        "IFS",
+        "modelled"
+      ],
+      "number": "0.83",
+      "source": "IFS WP17/12",
+      "description": "re-estimate for 2011-12; the wide range shows that the peak of the curve is not observed but inferred"
+    },
+    {
+      "words": [
+        "revenue-maximizing tax rate",
+        "additional rate",
+        "United Kingdom",
+        "percent",
+        "modelled"
+      ],
+      "number": "0.48",
+      "source": "OBR additional rate",
+      "description": "implied by an assumed elasticity of 0.45 via the same formula as Diamond & Saez; not an observation"
+    },
+    {
+      "words": [
+        "tax revenue",
+        "additional rate",
+        "United Kingdom",
+        "2012",
+        "billion",
+        "GBP",
+        "modelled"
+      ],
+      "number": "0.6",
+      "source": "OBR additional rate",
+      "description": "underlying yield of the 50 percent rate in 2012-13 on a liabilities basis according to HMRC; positive, but far below the forecast"
+    },
+    {
+      "words": [
+        "tax revenue",
+        "additional rate",
+        "United Kingdom",
+        "2012",
+        "billion",
+        "GBP",
+        "forecast"
+      ],
+      "number": "2.7",
+      "source": "OBR additional rate",
+      "description": "yield implied by the June 2010 costing"
+    },
+    {
+      "words": [
+        "revenue change",
+        "federal receipts",
+        "Economic Recovery Tax Act",
+        "percent",
+        "modelled"
+      ],
+      "number": "-0.09",
+      "source": "Brookings Reagan tax cuts",
+      "description": "first couple of years, later Treasury estimates; the cut did not pay for itself"
+    },
+    {
+      "words": [
+        "revenue change",
+        "Kansas tax cut",
+        "billion",
+        "USD",
+        "modelled"
+      ],
+      "number": "-4.5",
+      "source": "CBPP Kansas",
+      "description": "scored loss through fiscal year 2018 (advocacy source)"
+    },
+    {
+      "words": [
+        "private employment growth",
+        "Kansas",
+        "2013 to 2017",
+        "percent"
+      ],
+      "number": "0.042",
+      "source": "KCUR Kansas fact check"
+    },
+    {
+      "words": [
+        "employment growth",
+        "Kansas",
+        "2013 to 2017",
+        "percent"
+      ],
+      "number": "0.032",
+      "source": "KCUR Kansas fact check"
+    },
+    {
+      "words": [
+        "employment growth",
+        "United States",
+        "2013 to 2017",
+        "percent"
+      ],
+      "number": "0.08",
+      "source": "KCUR Kansas fact check",
+      "description": "about 8 percent nationwide"
+    },
+    {
+      "words": [
+        "tax increase",
+        "Kansas",
+        "2017",
+        "billion",
+        "USD",
+        "legal"
+      ],
+      "number": "1.2",
+      "source": "NPR Kansas 2017",
+      "description": "passed over the governor's veto to end the experiment"
+    },
+    {
+      "words": [
+        "economist agreement share",
+        "IGM panel",
+        "self-financing income tax cut",
+        "United States",
+        "2012",
+        "percent",
+        "self-reported"
+      ],
+      "number": "0",
+      "source": "IGM Laffer poll 2012",
+      "description": "not one panelist agreed"
+    },
+    {
+      "words": [
+        "top percentile income share change",
+        "major tax cut for the rich",
+        "OECD",
+        "percent"
+      ],
+      "number": "0.008",
+      "source": "Hope & Limberg 2020",
+      "description": "0.8 percentage points per major reform, stable in the medium term"
+    },
+    {
+      "words": [
+        "growth effect",
+        "major tax cut for the rich",
+        "OECD",
+        "percent"
+      ],
+      "number": "0",
+      "source": "Hope & Limberg 2020",
+      "description": "statistically indistinguishable from zero; the same for unemployment"
+    },
+    {
+      "words": [
+        "country count",
+        "major tax cut for the rich",
+        "OECD"
+      ],
+      "number": "18",
+      "source": "Hope & Limberg 2020",
+      "description": "1965-2015"
+    },
+    {
+      "words": [
+        "sample size",
+        "hyperinflation",
+        "seigniorage Laffer curve",
+        "preprint"
+      ],
+      "number": "20",
+      "source": "Benati 2018",
+      "description": "from the French Revolution to Venezuela 2018; nearly no evidence of a seigniorage Laffer curve, so the textbook example is disputed"
+    },
+    {
+      "words": [
+        "unpaid work",
+        "Switzerland",
+        "2020",
+        "billion",
+        "hour",
+        "official statistics"
+      ],
+      "number": "9.8",
+      "source": "BFS unpaid work 2020"
+    },
+    {
+      "words": [
+        "paid work",
+        "Switzerland",
+        "2020",
+        "billion",
+        "hour",
+        "official statistics"
+      ],
+      "number": "7.6",
+      "source": "BFS unpaid work 2020"
+    },
+    {
+      "words": [
+        "unpaid work",
+        "monetary value",
+        "Switzerland",
+        "2020",
+        "billion",
+        "CHF",
+        "official statistics"
+      ],
+      "number": "434",
+      "source": "BFS unpaid work 2020"
+    },
+    {
+      "words": [
+        "unpaid work",
+        "Switzerland",
+        "2020",
+        "hour per person",
+        "official statistics"
+      ],
+      "number": "1350",
+      "source": "BFS unpaid work 2020",
+      "description": "average per person aged 15 and over"
+    },
+    {
+      "words": [
+        "institutional volunteer work",
+        "Switzerland",
+        "2020",
+        "million",
+        "hour",
+        "official statistics"
+      ],
+      "number": "166",
+      "source": "BFS unpaid work 2020"
+    },
+    {
+      "words": [
+        "volunteer work",
+        "Switzerland",
+        "2020",
+        "million",
+        "hour"
+      ],
+      "number": "621",
+      "source": "Blick unpaid work 2022",
+      "description": "formal and informal volunteer work, the main counter-example to the assumption that nobody works without pay"
+    },
+    {
+      "words": [
+        "spillover wage change",
+        "college graduate share",
+        "high school dropout",
+        "United States",
+        "percent",
+        "peer reviewed by quality journal"
+      ],
+      "number": "0.019",
+      "source": "Moretti 2004",
+      "description": "per one percentage point higher college graduate share"
+    },
+    {
+      "words": [
+        "spillover wage change",
+        "college graduate share",
+        "high school graduate",
+        "United States",
+        "percent",
+        "peer reviewed by quality journal"
+      ],
+      "number": "0.016",
+      "source": "Moretti 2004",
+      "description": "per one percentage point higher college graduate share"
+    },
+    {
+      "words": [
+        "spillover wage change",
+        "college graduate share",
+        "college graduate",
+        "United States",
+        "percent",
+        "peer reviewed by quality journal"
+      ],
+      "number": "0.004",
+      "source": "Moretti 2004",
+      "description": "per one percentage point higher college graduate share"
+    },
+    {
+      "words": [
+        "signaling share",
+        "education return",
+        "United States",
+        "percent",
+        "expert estimate",
+        "disputed"
+      ],
+      "number": "0.8",
+      "source": "Caplan 2018",
+      "description": "preferred point estimate, at least 50 percent; if true, the social return of extra education is below the private one; contradicts the spillover finding of Moretti"
+    },
+    {
+      "words": [
+        "export revenue",
+        "medical mission",
+        "Cuba",
+        "2018",
+        "billion",
+        "USD"
+      ],
+      "number": "6.3",
+      "source": "VOA Mais Medicos",
+      "description": "Cuba's largest export; a de facto tax with a very high rate and positive revenue, sustained by restricting exit"
+    },
+    {
+      "words": [
+        "retained share",
+        "medical mission",
+        "Cuba",
+        "percent",
+        "expert estimate"
+      ],
+      "number": "0.85",
+      "source": "CiberCuba DW 2026",
+      "description": "claim of the NGO Prisoners Defenders; Cuba calls the missions solidarity"
+    },
+    {
+      "words": [
+        "contract salary",
+        "Cuban doctor",
+        "Calabria",
+        "EUR per month",
+        "self-reported"
+      ],
+      "number": "4700",
+      "source": "CiberCuba Italy"
+    },
+    {
+      "words": [
+        "received salary",
+        "Cuban doctor",
+        "Calabria",
+        "EUR per month",
+        "self-reported"
+      ],
+      "number": "1200",
+      "source": "CiberCuba Italy",
+      "description": "about"
+    },
+    {
+      "words": [
+        "profit tax rate",
+        "dialogue example",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "dialogue example: a franc of profit taxed with 80 percent and then the dividend with 20 percent"
+    },
+    {
+      "words": [
+        "dividend tax rate",
+        "dialogue example",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.2",
+      "description": "dialogue example"
+    },
+    {
+      "words": [
+        "full tax rate can cause zero tax revenue",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3",
+      "description": "judgement in the dialogue of 2 December 2026; main evidence: Laffer 2004"
+    },
+    {
+      "words": [
+        "shared purpose reduces elasticity of taxable income",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "judgement in the dialogue of 2 December 2026; main evidence: Scheve & Stasavage 2010"
+    },
+    {
+      "words": [
+        "shared purpose enables monotonic Laffer curve",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "judgement in the dialogue of 2 December 2026"
+    },
+    {
+      "words": [
+        "transparency of tax spending lowers barrier for shared purpose",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.6",
+      "description": "judgement in the dialogue of 2 December 2026"
+    },
+    {
+      "words": [
+        "mass mobilization can cause tax progressivity",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "judgement in the dialogue of 2 December 2026; main evidence: Scheve & Stasavage 2010"
+    },
+    {
+      "words": [
+        "monetary incentive can cause motivation crowding-out",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "judgement in the dialogue of 2 December 2026; main evidence: Gneezy & Rustichini 2000"
+    },
+    {
+      "words": [
+        "equal sharing can cause brain drain",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "judgement in the dialogue of 2 December 2026; main evidence: Abramitzky 2018"
+    },
+    {
+      "words": [
+        "exit cost limits brain drain",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "judgement in the dialogue of 2 December 2026; main evidence: Abramitzky 2018"
+    },
+    {
+      "words": [
+        "tax harmonization limits tax base shrinking",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "judgement in the dialogue of 2 December 2026"
+    },
+    {
+      "words": [
+        "leisure adds to happy time points",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.6",
+      "description": "judgement in the dialogue of 2 December 2026"
+    },
+    {
+      "words": [
+        "progressive income tax is analogous to deferred tuition",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "judgement in the dialogue of 2 December 2026"
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "Pareto parameter",
+        "elasticity of taxable income",
+        "top percentile",
+        "United States",
+        "peer reviewed by quality journal"
+      ],
+      "formula": "revenue-maximizing top tax rate formula",
+      "words": [
+        "revenue-maximizing tax rate",
+        "top percentile",
+        "United States",
+        "percent",
+        "peer reviewed by quality journal"
+      ],
+      "number": "0.7273",
+      "note": "reproduces the 73 percent of Diamond & Saez (2011)"
+    },
+    {
+      "context": [
+        "unpaid work",
+        "paid work",
+        "Switzerland",
+        "2020",
+        "billion",
+        "hour",
+        "official statistics"
+      ],
+      "formula": "unpaid to paid work ratio formula",
+      "words": [
+        "unpaid to paid work ratio",
+        "Switzerland",
+        "2020",
+        "factor",
+        "official statistics"
+      ],
+      "number": "1.2895"
+    },
+    {
+      "context": [
+        "contract salary",
+        "received salary",
+        "Cuban doctor",
+        "Calabria",
+        "EUR per month",
+        "self-reported"
+      ],
+      "formula": "retained share formula",
+      "words": [
+        "retained share",
+        "Cuban doctor",
+        "Calabria",
+        "percent",
+        "self-reported"
+      ],
+      "number": "0.7447",
+      "note": "below the 85 percent claimed for all missions"
+    },
+    {
+      "context": [
+        "profit tax rate",
+        "dividend tax rate",
+        "dialogue example",
+        "percent",
+        "assumed"
+      ],
+      "formula": "combined tax rate formula",
+      "words": [
+        "combined tax rate",
+        "dialogue example",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.84"
+    }
+  ]
+}

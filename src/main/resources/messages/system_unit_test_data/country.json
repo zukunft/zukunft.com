@@ -169,7 +169,7 @@
     {
       "name": "city population",
       "description": "the number of people living in cities, the sum of the inhabitants of all phrases that are a city, e.g. of a country",
-      "expression": "\"total\" = &sum; ( \"inhabitants\" \"of all\" \"city\" )",
+      "expression": "\"total\" = sum( \"inhabitants\" \"of all\" \"city\" )",
       "assigned_word": "country"
     },
     {
@@ -181,7 +181,7 @@
     {
       "name": "suburb population",
       "description": "the number of people living in the suburbs, the sum of the inhabitants of all phrases that are a suburb",
-      "expression": "\"total\" = &sum; ( \"inhabitants\" \"of all\" \"suburb\" )",
+      "expression": "\"total\" = sum( \"inhabitants\" \"of all\" \"suburb\" )",
       "assigned_word": "country"
     },
     {

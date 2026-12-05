@@ -272,14 +272,27 @@ zukunft.com:
         freeze: 20
         tooltip-comment: "the number of views by one user to automatically lock/freeze the view for the user, so that changes from other user does not change the view any more"
         startup:
+          welcome text:
+            sys-conf-value: "Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. {intro} This early version {version} already contains some samples:"
+            tooltip-comment: "the text below the logo of the start page (index.html), which the test run writes like the pinned views; {version} is replaced by the version of version.txt, because a version number written here would be outdated by the next version, and {intro} by the intro link"
+          intro link:
+            sys-conf-value: "Read why numbers need words and how zukunft.com calculates with them."
+            tooltip-comment: "the text of the link to the idea and introduction of zukunft.com (docs/idea_and_intro.md) in the welcome text of the start page"
+          search text:
+            sys-conf-value: "Use the field below for some more keyword pages, but do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in."
+            tooltip-comment: "the text above the search field that explains what can be search and what the expected results are"
+          login text:
+            sys-conf-value: "To be able to change data in this version {version}, please"
+            tooltip-comment: "the text above the signup and the login button of the start page (index.html); {version} is replaced by the version of version.txt"
           pinned views:
-            tooltip-comment: "the views linked below the search field of the start page (index.html) by their name with the tooltip; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod"
+            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table"
             problems:
               url: "/http/view.php?m=1&dla=table_chart"
               view name: ""
               phrase name: ""
               name: "Global problems"
               tooltip: "the global issues that are expected to cause the damage with the suggested solution to solve the problem"
+              description: "This is a priority list of the biggest global issues to solve. You can adjust the underlying assumptions if you think, this list is not correct by digging into the calculations and change the numbers. At the moment you first need to login so that your assumption can be saved without direct influencing the list for other users. if you think, the list is fine, the suggestion is to help solving the issues with the suggested solutions."
             pv:
               url: ""
               view name: "Calculator"
@@ -291,7 +304,7 @@ zukunft.com:
               view name: "Calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
-              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not"
+              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
             cbam:
               url: ""
               view name: ""
@@ -306,10 +319,10 @@ zukunft.com:
               tooltip: "step by step process to calculate the splitting of an investment portfolio taking the round lots into account"
             company_sheet:
               url: ""
-              view name: ""
-              phrase name: ""
+              view name: "Calculator"
+              phrase name: "ABB share decision"
               name: "Company sheet"
-              tooltip: "compare two or more key figure sheets related to a company"
+              tooltip: "decide whether to buy, hold or sell a share: five valuation methods on the key figures of the company give a weighted target price, which is compared with the share price including a margin of safety. Every input can be changed, and the ABB share is the worked example"
             panels:
               url: ""
               view name: ""
@@ -1070,6 +1083,9 @@ zukunft.com:
               percent decimal:
                 sys-conf-value: 2
                 tooltip-comment: "the default number of decimal places of a percent value"
+              high round:
+                sys-conf-value: 0
+                tooltip-comment: "the decimal places of a percent to which a split of shares is rounded down e.g. the weights of the children after a child is added, so that the rest stays with the parent"
               digits:
                 tooltip-comment: "the number of digits shown of a number per precision tier; a view, a value or a result uses the default tier unless it can be a tier of digits (system); the full precision tier always shows all decimals"
                 default:

@@ -1,8 +1,7 @@
 {
   "version": "0.0.3",
-  "description": "KEZO Hinwil: waste management capacity, Swiss recycling rates, and CO2 capture - Claims, sources and values compiled for a public guided tour of the KEZO waste-to-energy plant in Hinwil (organised by Arbeitsgruppe Energie und Umwelt Uetikon am See, 5 September 2026). Covers plant capacity (current vs. new build), Swiss national recycling rates (BAFU 2024), and the history of direct air capture at the site (Climeworks). All sourced figures carry their source; forward-looking or uncertain items are tagged 'assumed value' with a numeric confidence.",
-  "language": "en",
-  "created": "2026-06-30",
+  "data_version": "0.0.1",
+  "description": "KEZO Hinwil: waste management capacity, Swiss recycling rates, and CO2 capture - Claims, sources and values compiled for a public guided tour of the KEZO waste-to-energy plant in Hinwil (organised by Arbeitsgruppe Energie und Umwelt Uetikon am See, 5 September 2026). Covers plant capacity (current vs. new build), Swiss national recycling rates (BAFU 2024), and the history of direct air capture at the site (Climeworks). All sourced figures carry their source; forward-looking or uncertain items are tagged 'assumed value' with a numeric confidence. Compiled on 2026-06-30.",
   "words": [
     {"name": "air"},
     {"name": "answer"},
@@ -23,8 +22,9 @@
     {"name": "dry"},
     {"name": "EUR", "description": "Is a symbol for euro"},
     {"name": "fee", "description": "Gebuehr; the charge levied for the disposal of waste"},
-    {"name": "flue-gas", "description": "the combustion exhaust of the incinerator"},
-    {"name": "import", "description": "waste delivered to the plant from outside its own catchment area"},
+    {"name": "flue"},
+    {"name": "gas"},
+    {"name": "import","description": "waste delivered to the plant from outside its own catchment area"},
     {"name": "incineration"},
     {
       "name": "KEZO",
@@ -106,6 +106,7 @@
       "description": "Schlacken-Trockenaustrag; process of extracting incineration slag dry rather than quenched in water, which increases the yield of recoverable metals (Masterplan; no numeric percentage given in the source). Slag is processed at the adjacent ZAVRe facility."
     },
     {"name": "carbon capture", "from": "capture", "verb": "of", "to": "carbon"},
+    {"name": "flue-gas", "from": "gas", "verb": "of", "to": "flue", "description": "the combustion exhaust of the incinerator"},
     {
       "name": "flue-gas carbon capture",
       "from": "carbon capture",
@@ -393,32 +394,32 @@
       "description": "Company shifted focus to permanent carbon dioxide removal via direct air capture and storage internationally. The Hinwil DAC plant is therefore no longer in operation."
     },
     {
-      "words": ["open question of flue-gas carbon capture", "answer count"],
+      "words": ["open question of flue-gas carbon capture", "answer count", "assumed"],
       "number": 0,
       "description": "What share of CO2 can be captured from the new KEZO plant's flue gas now and in future, and at what cost per tonne with and without permanent storage? Not addressed by available sources; flue-gas CCS technology and timing undefined in the masterplan."
     },
     {
-      "words": ["open question of waste fee", "answer count"],
+      "words": ["open question of waste fee", "answer count", "assumed"],
       "number": 0,
       "description": "Are KEZO waste fees fully cost-covering, and which areas run a deficit? What does the new build cost and who bears it? Masterplan is an urban-planning document, not a financial report. Candidate question for the guided tour."
     },
     {
-      "words": ["open question of waste import", "answer count"],
+      "words": ["open question of waste import", "answer count", "assumed"],
       "number": 0,
       "description": "How much additional combustible waste must be imported to the plant, and can this share be reduced in future?"
     },
     {
-      "words": ["open question of incineration slag", "answer count"],
+      "words": ["open question of incineration slag", "answer count", "assumed"],
       "number": 0,
       "description": "How much slag and filter-ash residue remains after incineration and metal recovery, and where does it ultimately go? Slag is processed at ZAVRe; residual disposal not quantified in sources."
     },
     {
-      "words": ["open question count"],
+      "words": ["open question count", "assumed"],
       "number": 4,
       "description": "the questions this file raises and none of its sources settles, one value each above"
     },
     {
-      "words": ["answered question count"],
+      "words": ["answered question count", "assumed"],
       "number": 0,
       "description": "no question of the list above is settled by a source of this file yet"
     }
