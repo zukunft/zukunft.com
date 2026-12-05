@@ -28,13 +28,18 @@
     { "name": "warming" },
     { "name": "global" },
     { "name": "lifetime" },
-    {
-      "name": "CO2-eq",
-      "description": "Kohlendioxid-Äquivalent zur Vergleichbarkeit verschiedener Treibhausgase."
-    },
+    { "name": "CO2" },
+    { "name": "equivalent" },
     { "name": "total" }
   ],
   "triples": [
+    {
+      "name": "CO2-eq",
+      "description": "Kohlendioxid-Äquivalent zur Vergleichbarkeit verschiedener Treibhausgase.",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
+    },
     {
       "name": "global warming",
       "from": "warming",

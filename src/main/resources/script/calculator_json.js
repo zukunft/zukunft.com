@@ -51,8 +51,12 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     // the field of the name of a case, the api that creates a case and the url var of the page phrase, the same as url_var ID
     const CASE_FIELD_ID = 'caseName';
+    // behind the field the step of a slow save of a new case until its page opens
+    const CASE_STATUS_ID = 'caseStatus';
     const CASE_ROUTE = '/api/updatePut/';
     const ID_VAR = 'id';
+    // the url var of the logged-in user, the same as url_var USER
+    const USER_VAR = 'u';
     // the url var of a number field and of its save vars, the same as url_var NUMERIC_VALUE, GROUP, PRE, NAME and PHRASE
     const NUMBER_VAR = 'n';
     // in front of the phrase id of a selector option without a number, the same as ui_list CALC_OPTION_PHRASE
@@ -77,6 +81,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     // the icon of the button to remove an instance and the instances that a field keeps, the same as ui_list CALC_REMOVE_ICON and CALC_MIN_INSTANCES
     const REMOVE_ICON = 'fas fa-times';
     const MIN_INSTANCES = 1;
+    // the names of the steps of the redraw of the results, which the page measures for the profiler of the browser and
+    // for the recalc times of the tests (test/php/utils/recalc_times.php)
+    const MEASURE = {recalculate: 'calc recalculate', panel: 'calc result panel', readOnly: 'calc read only fields', warnings: 'calc warnings'};
     // the icon in front of the text of a button by its kind, the same as icons CALC_ADD, CALC_IMPORT, CALC_DOWNLOAD and CALC_REPORT
     const ICON = {add: 'fas fa-plus', fileImport: 'fas fa-file-import', download: 'fas fa-download', report: 'fas fa-file-pdf'};
     // the operand name that reads the number of the previous row, the same as phrase_types PRIOR_NAME
@@ -89,6 +96,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const DIAGRAM_MARK = '●';
     // the unit of a number field that shows a stored ratio in percent, the same as sandbox_value UNIT_PERCENT
     const UNIT_PERCENT = '%';
+    // the operators of a derived unit symbol e.g. kWh/kWp·a or kW⋅h, the same as chars DIV, UNIT_TIMES and UNIT_DIVISOR_JOIN
+    const UNIT_DIV = '/';
+    const UNIT_TIMES = '⋅';
+    const UNIT_DIVISOR_JOIN = '·';
     const GROUP_VAR = 'g';
     const PRE_VAR = '8';
     const NAME_VAR = 'k';
@@ -129,6 +140,16 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     // in a hint the place of the source number and a phrase shown as its number (ui_list::CALC_HINT_SOURCE and CALC_HINT_NUMBER_PATTERN)
     const HINT_SOURCE = '[n]';
     const HINT_NUMBER_PATTERN = /\{([^{}|]+)(\|number)?\}/g;
+    // a placeholder of a hint with the unit behind it and the unit as a whole term of a hint, with the quoted unit for
+    // %s (ui_list::CALC_HINT_OPERAND_PATTERN and CALC_HINT_UNIT_PATTERN)
+    const HINT_OPERAND_PATTERN = '\\{[^{}]*\\}(?:\\s*%s)?';
+    const HINT_UNIT_PATTERN = '(?<![\\p{L}\\p{N}/·⋅])(?<![/·⋅]\\()%s(?![\\p{L}\\p{N}/·⋅])(?!\\)[/·⋅])';
+    const REGEX_SPECIAL_CHARS = /[.*+?^${}()|[\]\\\/]/g;
+    // a chemical formula of the format e.g. CO2, but not as a part of a longer name e.g. CO2eq, and the elements whose
+    // text shows no tag, the same as html_base CHEMICAL_FORMULA_PATTERN without the entity check, because a text node
+    // has no entity, and PLAIN_TEXT_ELEMENTS
+    const CHEMICAL_FORMULA_PATTERN = '(?<![\\p{L}\\p{N}])(?:%s)(?![\\p{L}\\p{N}])';
+    const PLAIN_TEXT_ELEMENTS = 'script, style, title, textarea, option, svg';
     // the placeholders of a text (ui_list::CALC_TEXT_PATTERN) and the style of the verdict by its state (ui_list::CALC_VERDICT_STATES)
     const TEXT_PATTERN = /\{(num|source|result):([^{}]*)\}/g;
     const VERDICT_STATES = ['yes', 'no', 'open'];
@@ -187,6 +208,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const FORM = settings.form || '';
     // the form of the assumption fields, an own one if the assumptions have their own save (system_page::calculator_assumption_form)
     const ASSUMPTION_FORM = settings.assumption_form || FORM;
+    // the page of a word and of a triple without the id, which a unit links to (system_page::CALC_PAGE_UNIT_URL)
+    const UNIT_URL = settings.unit_url || {};
+    // the places and the forms of a unit in the order in which they win (triples::CALCULATOR_UNIT_PLACES and CALCULATOR_UNIT_FORMS)
+    const UNIT_PLACES = [KW.unit_in_row, KW.unit_in_each_cell, KW.unit_in_all_cells, KW.unit_in_first_cell, KW.unit_in_last_cell];
+    const UNIT_FORMS = [KW.unit_long, KW.unit_middle, KW.unit_short];
 
     /* ------------------------------------------------------------------ */
     /* the data of the seed                                                 */
@@ -196,6 +222,17 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const phrases = new Map();
     // the triples by the name of their from phrase, which hold the properties and the items of a phrase
     const children = new Map();
+    // per result the values and results that its operands select by the kind of the search and the names of the
+    // operand, because they depend only on the phrases, the numbers of the page and the walked order, not on the
+    // number of a value, so that a changed number calculates the results without a search (forgetFound)
+    const foundOperands = new Map();
+    // the values and results with all phrases of a cell and the fewest other phrases by the phrases of the cell, of
+    // which a cell shows the number only if they have the same number, because the numbers change with each edit
+    // (cellEntry)
+    const cellCandidates = new Map();
+    // the start of the key of a found operand by the kind of the search, and the separator of the names of an operand
+    // or of a cell in the key, which no phrase name has (foundOperand and cellEntry)
+    const OPERAND_KEY = {entry: 'entry:', list: 'list:', separator: '\n'};
     // the symbol of a unit e.g. kWh/a of kilowatthours per year, and the phrase that a symbol stands for
     const symbols = new Map();
     const owners = new Map();
@@ -278,6 +315,27 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             children.set(trp.from, []);
         }
         children.get(trp.from).push(trp);
+        forgetFound();
+    }
+
+    /* the operands and the candidates of a cell are searched again after a change of the phrases, of the numbers of
+       the page e.g. by an added child or of the walked order, because each of them may select another value or result */
+    function forgetFound() {
+        foundOperands.clear();
+        cellCandidates.clear();
+    }
+
+    /* the values or results of an operand of the result as found before or else as the search finds them */
+    function foundOperand(res, key, search) {
+        let found = foundOperands.get(res);
+        if (found === undefined) {
+            found = new Map();
+            foundOperands.set(res, found);
+        }
+        if (!found.has(key)) {
+            found.set(key, search());
+        }
+        return found.get(key);
     }
 
     /* like the backend triple::generate_name, because the other objects name a triple without its own name so */
@@ -529,6 +587,16 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
+    /* the chosen option of an order selector; the operands are searched again only if the page walks another order,
+       because the order decides the previous row of an operand */
+    function chooseOrder(field, alternative) {
+        const before = walksAlternative();
+        chosenOrders.set(field, alternative);
+        if (walksAlternative() !== before) {
+            forgetFound();
+        }
+    }
+
     /* true if the option of the selector phrase has the flag alternative order */
     function isAlternativeOption(name, opt) {
         const item = subItems(name, VERB.has).find(function (t) {
@@ -647,6 +715,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const wanted = names.filter(function (n) {
             return n;
         });
+        const key = wanted.join(OPERAND_KEY.separator);
+        if (!cellCandidates.has(key)) {
+            cellCandidates.set(key, searchCellCandidates(wanted));
+        }
+        return onlyOne(cellCandidates.get(key), wanted.join(', '));
+    }
+
+    /* the values and results with all the phrases of the cell and the fewest other phrases */
+    function searchCellCandidates(wanted) {
         let best = [];
         pool.forEach(function (e) {
             if (hasAll(e, wanted)) {
@@ -657,7 +734,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 }
             }
         });
-        return onlyOne(best, wanted.join(', '));
+        return best;
     }
 
     /* the value of a field: the operand of a result of the page first, so that a changed field changes the results, then with the page phrase
@@ -791,7 +868,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         let result = '';
         entry.words.forEach(function (w) {
             if (result === '' && (isMeasure(w) || isRatioUnit(w) || hasType(w, PT.factor))) {
-                result = symbols.get(w) || w;
+                result = unitTextOf(w);
             } else if (result === '' && isPercent(w)) {
                 result = w;
             }
@@ -805,6 +882,147 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             return hasType(w, PT.scaling);
         }) || '';
         const result = (scaling + ' ' + unit).trim();
+        return result;
+    }
+
+    /* the unit word of a number: its measure, ratio unit or factor, null for a number without one (ui_list::unit_phrase_of) */
+    function unitWordOf(entry) {
+        const result = entry.words.find(function (w) {
+            return isMeasure(w) || isRatioUnit(w) || hasType(w, PT.factor);
+        }) || null;
+        return result;
+    }
+
+    /* the symbol of a phrase e.g. "mio" of million, for a quotient or a product without an own symbol the symbols of
+       its parts e.g. "kWh/kWp·a" of {{kWh per kWp} per year}, '' if it has none (phrase::symbol_name) */
+    function symbolOf(name) {
+        const phr = phrases.get(name) || {};
+        const op = derivedOperator(name);
+        let result = symbols.get(name) || '';
+        if (op === UNIT_DIV && derivedOperator(phr.from) === UNIT_DIV) {
+            // a unit symbol has one slash only, so the second divisor is joined by the middle dot
+            result = unitTextOf(phr.from) + UNIT_DIVISOR_JOIN + unitPartText(phr.to);
+        } else if (op !== '') {
+            result = unitPartText(phr.from) + op + unitPartText(phr.to);
+        }
+        return result;
+    }
+
+    /* the operator of the symbol that is derived for a phrase: "/" for per, "⋅" for times, '' for a phrase with an own
+       symbol or another phrase (phrase::derived_operator) */
+    function derivedOperator(name) {
+        const phr = phrases.get(name) || {};
+        let result = '';
+        if (!symbols.has(name) && phr.from && phr.to && phr.verb === VERB.per) {
+            result = UNIT_DIV;
+        } else if (!symbols.has(name) && phr.from && phr.to && phr.verb === VERB.times) {
+            result = UNIT_TIMES;
+        }
+        return result;
+    }
+
+    /* the symbol of a unit or a scaling e.g. "tn" or "USD/a", else its name (phrase::unit_text) */
+    function unitTextOf(name) {
+        return symbolOf(name) || name;
+    }
+
+    /* the unit text of a part of a quotient or a product, in brackets if it is derived itself e.g. "CHF/(kW⋅h)" (phrase::unit_part_text) */
+    function unitPartText(name) {
+        const text = unitTextOf(name);
+        const result = derivedOperator(name) === '' ? text : '(' + text + ')';
+        return result;
+    }
+
+    /* write the digits of each chemical formula in the texts below the element as subscript e.g. CO2 as CO<sub>2</sub>
+       like the server page; a lowered formula is no match any more (html_base::chemical_formula_subscript) */
+    function lowerChemicalDigits(root) {
+        const names = FMT.chemical_formulas || [];
+        if (names.length > 0) {
+            const quoted = names.map(function (name) {
+                return name.replace(REGEX_SPECIAL_CHARS, '\\$&');
+            });
+            const pattern = new RegExp(CHEMICAL_FORMULA_PATTERN.replace('%s', quoted.join('|')), 'gu');
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) {
+                nodes.push(walker.currentNode);
+            }
+            nodes.filter(function (node) {
+                return node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null;
+            }).forEach(function (node) {
+                const parts = node.nodeValue.split(pattern);
+                const found = node.nodeValue.match(pattern) || [];
+                if (found.length > 0) {
+                    node.replaceWith(...parts.flatMap(function (part, i) {
+                        return i < found.length ? [part, subscriptDigits(found[i])] : [part];
+                    }));
+                }
+            });
+        }
+    }
+
+    /* the name of a chemical formula with its digits as subscript e.g. CO<sub>2</sub> (html_base::digits_as_subscript) */
+    function subscriptDigits(name) {
+        const result = document.createDocumentFragment();
+        name.split(/(\d+)/).forEach(function (part, i) {
+            if (i % 2 === 1) {
+                const sub = document.createElement('sub');
+                sub.textContent = part;
+                result.append(sub);
+            } else if (part !== '') {
+                result.append(part);
+            }
+        });
+        return result;
+    }
+
+    /* the scaling and the unit in the form of the row e.g. "trillion USD per year", "tn USD per year" or "tn USD/a";
+       shortText: the text of the unit in the short form if it is known already e.g. of a converted unit (ui_list::formed_unit) */
+    function formedUnit(entry, unit, form, shortText) {
+        const unitText = unit === null ? '' : (form === KW.unit_short ? (shortText || unitTextOf(unit)) : unit);
+        const scaling = entry.words.find(function (w) {
+            return hasType(w, PT.scaling);
+        }) || '';
+        const scalingText = scaling === '' ? '' : (form === KW.unit_long ? scaling : unitTextOf(scaling));
+        return (scalingText + ' ' + unitText).trim();
+    }
+
+    /* the page of the unit phrase of a number, '' for a share or a number without unit (ui_list::unit_url) */
+    function unitUrl(entry, fmt) {
+        const name = isPercentEntry(entry) ? null : (fmt.unit !== null && fmt.unit !== undefined ? fmt.unit : unitWordOf(entry));
+        // a converted unit e.g. tonne may have no number on the page, so its id comes with the conversion
+        const converted = name !== null && fmt.id ? {id: fmt.id} : undefined;
+        const phr = name === null ? undefined : (phrases.get(name) || converted);
+        let result = '';
+        if (phr !== undefined && phr.id.startsWith('-')) {
+            result = (UNIT_URL.triple || '') + '&' + ID_VAR + '=' + phr.id.substring(1);
+        } else if (phr !== undefined) {
+            result = (UNIT_URL.word || '') + '&' + ID_VAR + '=' + phr.id;
+        }
+        // with the user like every link of the page (html_base::url_with_user)
+        if (result !== '' && UNIT_URL.user > 0) {
+            result += '&' + USER_VAR + '=' + UNIT_URL.user;
+        }
+        return result;
+    }
+
+    /* the unit keyword of the row, else of its row group, else of the page phrase or its base, '' if none has one (calculator::unit_setting) */
+    function unitSetting(keywords, row, grp) {
+        let result = '';
+        [row, grp].forEach(function (item) {
+            keywords.forEach(function (kw) {
+                if (result === '' && kw && item && hasFlag(item, kw)) {
+                    result = kw;
+                }
+            });
+        });
+        [page.name, base].forEach(function (name) {
+            keywords.forEach(function (kw) {
+                if (result === '' && kw && name !== null && property(name, kw) !== null) {
+                    result = kw;
+                }
+            });
+        });
         return result;
     }
 
@@ -843,7 +1061,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the unit that a number field shows, the symbol of the percent phrase of a share e.g. "%/a", while the save reads % (ui_list::field_unit_text) */
     function fieldUnitText(entry) {
         const word = showsPercent(entry) ? entry.words.find(isPercent) : undefined;
-        const result = (word === undefined ? '' : symbols.get(word)) || fieldUnit(entry);
+        const result = (word === undefined ? '' : symbolOf(word)) || fieldUnit(entry);
         return result;
     }
 
@@ -965,9 +1183,16 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return result;
     }
 
+    /* the value or result of the operand of the result, searched only once (foundOperand) */
+    function operandEntry(names, res) {
+        return foundOperand(res, OPERAND_KEY.entry + names.join(OPERAND_KEY.separator), function () {
+            return searchOperandEntry(names, res);
+        });
+    }
+
     /* the value or result with all names of the operand, all of whose phrases are in the context of the result,
        with the fewest phrases that neither the operand nor the result names and on a tie the first (formula_calc::value_of) */
-    function operandEntry(names, res) {
+    function searchOperandEntry(names, res) {
         const selected = priorSelect(names, res.context);
         let result = null;
         let fewestForeign = Infinity;
@@ -1057,8 +1282,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     /* the values and results with all names of the operand and the context of the result or a kind of them e.g. the walk rows
        of LISP for the stocks, without a second number of the same fact, so a result of the phrases of a value only once,
        which the pool lists first, and never a result of the formula that is calculated, because its stored number is the
-       result before this calculation (formula_calc::list_values) */
+       result before this calculation (formula_calc::list_values); searched only once (foundOperand) */
     function listEntries(names, res) {
+        return foundOperand(res, OPERAND_KEY.list + names.join(OPERAND_KEY.separator), function () {
+            return searchListEntries(names, res);
+        });
+    }
+
+    function searchListEntries(names, res) {
         const selected = priorSelect(names, res.context);
         const wanted = selected.names.concat(selected.context);
         const result = [];
@@ -1424,13 +1655,15 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const max = numbers.reduce(function (m, n) {
             return Math.max(m, Math.abs(Number(n)));
         }, 0);
-        const result = {unit: unit, text: unit === null ? null : (symbols.get(unit) || unit), factor: 1, decimals: 0};
+        const result = {unit: unit, text: unit === null ? null : unitTextOf(unit), factor: 1, decimals: 0, id: null};
         if (unit !== null && max > 0) {
             let cnv = nextUnit(max, unit, digits);
             while (cnv !== null) {
                 result.unit = cnv[1];
                 result.text = cnv[2];
                 result.factor = result.factor * cnv[3];
+                // the page of the converted unit, which the page may have no number of (number_format::unit_conversions)
+                result.id = cnv[4] === undefined ? null : String(cnv[4]);
                 cnv = nextUnit(max * result.factor, result.unit, digits);
             }
         }
@@ -1488,7 +1721,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         const word = entry.words.find(isPercent);
         const percent = Number(entry.number) * 100;
         const num = decimals === null ? String(percentRounded(entry)) : formatNumber(percent, decimals);
-        const sym = isRatioUnit(word) ? '' : (symbols.get(word) || '');
+        const sym = isRatioUnit(word) ? '' : symbolOf(word);
         const result = num + (sym === '' ? '' : FMT.unit_sep + sym);
         return result;
     }
@@ -1519,26 +1752,123 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* the number in the format of its group with the unit text, which a converted group takes from the conversion */
     /* decimals: what the row sets, null or undefined for the decimals of the column (ui_list::calculator_cell_text) */
-    function numberText(entry, formats, withUnit, decimals) {
+    /* form: the form of the unit that the row sets e.g. KW.unit_short, '' or undefined for the default */
+    function numberText(entry, formats, withUnit, decimals, form) {
         const rowDecimals = decimals === undefined ? null : decimals;
         let result = '';
         if (isPercentEntry(entry)) {
             result = percentText(entry, rowDecimals);
         } else {
             const fmt = formats.get(unitOf(entry));
-            // the conversion changes the measure e.g. kg to tonne, but not the scaling of the number (ui_list::calculator_cell_unit)
-            const unit = withUnit ? (fmt.text === null ? unitOf(entry) : scaledUnit(fmt.text, entry)) : '';
+            const unit = withUnit ? cellUnit(entry, fmt, form) : '';
             result = formatNumber(Number(entry.number) * fmt.factor, rowDecimals === null ? fmt.decimals : rowDecimals) + (unit === '' ? '' : FMT.unit_sep + unit);
         }
         return result;
     }
 
-    /* plus: true to show the sign with the plus sign, the style of the sign only for a number that does not round to zero; sub: the sub text behind the number; colour: the colour style of the column of a detail table (ui_list::calculator_cell) */
-    function cellHtml(entry, formats, signed, withUnit, decimals, plus, sub, colour) {
+    /* the unit behind a number: the conversion changes the measure e.g. kg to tonne, but not the scaling of the number (ui_list::calculator_cell_unit) */
+    function cellUnit(entry, fmt, form) {
+        let result;
+        if (form) {
+            // the text of a converted unit comes with the conversion, because the page may have no symbol of it e.g. t
+            result = formedUnit(entry, fmt.unit !== null && fmt.unit !== undefined ? fmt.unit : unitWordOf(entry), form,
+                fmt.id ? fmt.text : null);
+        } else {
+            result = fmt.text === null ? unitOf(entry) : scaledUnit(fmt.text, entry);
+        }
+        return result;
+    }
+
+    /* per column with a number that has a unit the unit in the form; a share shows its percent symbol as part of the number (ui_list::row_cell_units) */
+    function rowCellUnits(cells, formats, form) {
+        const result = new Map();
+        cells.forEach(function (e, i) {
+            if (e !== null && e.number !== null && !isPercentEntry(e)) {
+                const unit = cellUnit(e, formats[i].get(unitOf(e)), form);
+                if (unit !== '') {
+                    result.set(i, unit);
+                }
+            }
+        });
+        return result;
+    }
+
+    /* true if the hint below the label of a row names the unit of every number of the row, so that its cells show the
+       numbers without it (ui_list::hint_names_units) */
+    function hintNamesUnits(text, cells, formats, form) {
+        const units = Array.from(rowCellUnits(cells, formats, form).values());
+        return units.length > 0 && units.every(function (unit) {
+            return hintNamesUnit(text, unit);
+        });
+    }
+
+    /* true if the hint names the unit as a term of its own: not only behind one of its numbers e.g. "{...} CHF x ...",
+       within a placeholder or as part of a longer unit e.g. "kWh/kWp" (ui_list::hint_names_unit) */
+    function hintNamesUnit(text, unit) {
+        const quoted = unit.replace(REGEX_SPECIAL_CHARS, '\\$&');
+        const rest = text.replace(new RegExp(HINT_OPERAND_PATTERN.replace('%s', quoted), 'gu'), '');
+        return new RegExp(HINT_UNIT_PATTERN.replace('%s', quoted), 'u').test(rest);
+    }
+
+    /* which cells of a row show the unit by the place that the row sets, and per unit that the row shows below its label
+       the page of its unit phrase (ui_list::row_unit_places) */
+    function rowUnitPlaces(place, cells, formats, withUnit, hintText, form) {
+        const units = rowCellUnits(cells, formats, form);
+        const cols = Array.from(units.keys());
+        const shared = new Set(units.values()).size === 1;
+        const byDefault = withUnit && !hintNamesUnits(hintText, cells, formats, form);
+        const cellUnits = cells.map(function (e, i) {
+            let result = byDefault;
+            if (place === KW.unit_in_row) {
+                result = false;
+            } else if (place === KW.unit_in_each_cell) {
+                result = true;
+            } else if (place === KW.unit_in_all_cells) {
+                result = shared;
+            } else if (place === KW.unit_in_first_cell) {
+                result = i === cols[0];
+            } else if (place === KW.unit_in_last_cell) {
+                result = i === cols[cols.length - 1];
+            }
+            return result;
+        });
+        const rowUnits = new Map();
+        if (place === KW.unit_in_row || (place === KW.unit_in_all_cells && !shared)) {
+            units.forEach(function (unit, i) {
+                if (!rowUnits.has(unit)) {
+                    rowUnits.set(unit, unitUrl(cells[i], formats[i].get(unitOf(cells[i]))));
+                }
+            });
+        }
+        return {cellUnits: cellUnits, rowUnits: rowUnits};
+    }
+
+    /* the units that a row shows below its label and its hint does not name, as links if the row sets it (ui_list::row_units_html) */
+    function rowUnitsHtml(rowUnits, hintText, link) {
+        const parts = [];
+        rowUnits.forEach(function (url, unit) {
+            if (!hintNamesUnit(hintText, unit)) {
+                parts.push(link && url !== '' ? '<a href="' + esc(url) + '">' + esc(unit) + '</a>' : esc(unit));
+            }
+        });
+        return parts.length === 0 ? '' : block('span', parts.join(', '), STYLE.sub);
+    }
+
+    /* plus: true to show the sign with the plus sign, the style of the sign only for a number that does not round to zero; sub: the sub text behind the number; colour: the colour style of the column of a detail table;
+       form: the form of the unit that the row sets; link: true if the unit links to the page of the unit phrase (ui_list::calculator_cell) */
+    function cellHtml(entry, formats, signed, withUnit, decimals, plus, sub, colour, form, link) {
         let text = '';
         // a result of a new instance that cannot be calculated has no number, which is no zero
         if (entry !== null && entry.number !== null) {
-            text = esc(numberText(entry, formats, withUnit, decimals));
+            const fmt = isPercentEntry(entry) ? null : formats.get(unitOf(entry));
+            const url = withUnit && link && fmt !== null ? unitUrl(entry, fmt) : '';
+            if (url === '') {
+                text = esc(numberText(entry, formats, withUnit, decimals, form));
+            } else {
+                // the number without the unit, because the unit is the link to its page
+                text = esc(numberText(entry, formats, false, decimals)) + FMT.unit_sep
+                    + '<a href="' + esc(url) + '">' + esc(cellUnit(entry, fmt, form)) + '</a>';
+            }
             const shown = shownNumber(entry, formats, decimals);
             if (signed) {
                 text = block('span', text, shown < 0 ? FMT.negative : FMT.positive);
@@ -2088,7 +2418,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             opts.forEach(function (o) {
                 orderOptions.set(OPTION_PHRASE + idOf(o[0]), alternatives.indexOf(o[0]) >= 0);
             });
-            chosenOrders.set(field, alternatives.indexOf(usedOpt) >= 0);
+            chooseOrder(field, alternatives.indexOf(usedOpt) >= 0);
         }
     }
 
@@ -2268,6 +2598,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }).forEach(function (e) {
                 pool.push(e);
             });
+            forgetFound();
             // a phrase that is no instance of the repeated phrase yet gets its is a triple, which has no database id
             // until the save adds it (numberField)
             if (allKinds(item.to).indexOf(instance) < 0) {
@@ -2346,6 +2677,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                 }
             }
         });
+        forgetFound();
         inputEntries.forEach(function (entry, field) {
             if (namesPhrase(entry, name)) {
                 inputEntries.delete(field);
@@ -2393,6 +2725,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             };
             result.number = number;
             pool.push(result);
+            forgetFound();
         }
         return result;
     }
@@ -2481,6 +2814,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             if (pageResults.indexOf(e) >= 0) {
                 pageResults.push(copy);
             }
+            forgetFound();
         });
     }
 
@@ -2541,6 +2875,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         old.forEach(function (f) {
             f.remove();
         });
+        lowerChemicalDigits(host);
     }
 
     function fields(list, assumption) {
@@ -2671,7 +3006,21 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     /* show why a case has not been saved below the warnings of the inputs */
     function caseProblem(text) {
-        host.querySelector('div.' + STYLE.warnings).insertAdjacentHTML('beforeend', block('div', esc(text), STYLE.warning));
+        document.getElementById(CASE_STATUS_ID)?.remove();
+        const warnings = host.querySelector('div.' + STYLE.warnings);
+        warnings.insertAdjacentHTML('beforeend', block('div', esc(text), STYLE.warning));
+        lowerChemicalDigits(warnings);
+    }
+
+    /* the step of a slow save of a new case behind its field */
+    function caseStatus(text) {
+        let status = document.getElementById(CASE_STATUS_ID);
+        if (status === null) {
+            status = document.createElement('span');
+            status.id = CASE_STATUS_ID;
+            document.getElementById(CASE_FIELD_ID)?.after(status);
+        }
+        status.textContent = ' ' + text;
     }
 
     /* a new case name first creates the case by the updatePut api and then opens its page, which loads the new database ids, so that the next save updates the values by the normal form */
@@ -2684,10 +3033,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             fetch(CASE_ROUTE, {
                 method: 'POST',
                 credentials: 'same-origin',
-                headers: {'Content-Type': 'application/json', 'X-CSRF-Token': token},
+                headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': token}),
                 body: JSON.stringify(caseMessage(name))
             }).then(function (response) {
-                return response.json();
+                return apiStatus.answerText(response, caseStatus).then(JSON.parse);
             }).then(function (json) {
                 const id = json.body?.triples?.[0]?.id;
                 if (id) {
@@ -2933,6 +3282,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                     const plus = hasFlag(r.row, KW.signed);
                     const signed = groupSigned && !plus;
                     const decimals = decimalsOf([r.row.to]);
+                    const unitForm = unitSetting(UNIT_FORMS, r.row, g);
+                    const unitLink = unitSetting([KW.unit_link], r.row, g) !== '';
+                    const places = rowUnitPlaces(unitSetting(UNIT_PLACES, r.row, g), r.cells, formats, withUnit, hint(r.row), unitForm);
                     const cells = r.cells.map(function (e, i) {
                         // a cell of a cell item shows the plus sign by the flag of the item, the decimals of the row else of
                         // the item or of the column item and the label of the item behind the number (ui_list::calculator_cell_plus,
@@ -2941,9 +3293,11 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
                         const cellPlus = cell === undefined ? cols[i].plus : hasFlag(cell, KW.signed);
                         const cellDecimals = decimals !== null ? decimals : decimalsOf([cell === undefined ? cols[i].name : cell.name]);
                         const sub = cell === undefined ? '' : (ownText(cell.name, KW.label) || '');
-                        return cellHtml(e, formats[i], signed && !cellPlus, withUnit, cellDecimals, plus || cellPlus, sub);
+                        return cellHtml(e, formats[i], signed && !cellPlus, places.cellUnits[i], cellDecimals, plus || cellPlus, sub,
+                            '', unitForm, unitLink);
                     }).join('');
-                    const first = esc(label(r.row, g) + rowNumber(r.row)) + rowSub(r.row);
+                    const first = esc(label(r.row, g) + rowNumber(r.row)) + rowSub(r.row)
+                        + rowUnitsHtml(places.rowUnits, hint(r.row), unitLink);
                     body += block('tr', block('td', first) + cells, hasFlag(r.row, KW.highlight) ? STYLE.key : '', r.row.name);
                 });
             });
@@ -3823,7 +4177,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         // an option of an order selector sets no number, but the order of the rows and of prior
         const isOrder = orderOptions.has(input.value);
         if (isOrder) {
-            chosenOrders.set(input.name, orderOptions.get(input.value));
+            chooseOrder(input.name, orderOptions.get(input.value));
         }
         return hasNumber || isOrder;
     }
@@ -3838,20 +4192,29 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         }
     }
 
+    /* the result of the step, whose time the page adds as a performance measure with the name */
+    function measured(name, step) {
+        const start = performance.now();
+        const result = step();
+        performance.measure(name, {start: start});
+        return result;
+    }
+
     /* the result panel again with the numbers of the inputs, the open blocks staying open */
     function redrawResults() {
         const panel = host.querySelector('.' + STYLE.grid + ' > section.' + STYLE.panel);
         if (panel !== null) {
-            recalculate();
+            measured(MEASURE.recalculate, recalculate);
             const open = Array.from(panel.querySelectorAll('details')).map(function (d) {
                 return d.open;
             });
-            panel.outerHTML = resultPanel();
-            redrawReadOnlyFields();
-            host.querySelector('div.' + STYLE.warnings).innerHTML = warningTexts();
+            panel.outerHTML = measured(MEASURE.panel, resultPanel);
+            measured(MEASURE.readOnly, redrawReadOnlyFields);
+            host.querySelector('div.' + STYLE.warnings).innerHTML = measured(MEASURE.warnings, warningTexts);
             host.querySelectorAll('.' + STYLE.grid + ' > section.' + STYLE.panel + ' details').forEach(function (d, i) {
                 d.open = open[i] === true;
             });
+            lowerChemicalDigits(host);
         }
     }
 
@@ -3911,6 +4274,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     pageSources = sourceNames();
     // the host has the style of the use case page (system_page::calculator_json), so it gets only its content
     host.innerHTML = title() + block('div', inputPanel() + resultPanel(), STYLE.grid);
+    lowerChemicalDigits(host);
     host.addEventListener('input', refreshResults);
     host.addEventListener('change', refreshResults);
     // first, so that a save that the user keeps from losing the changes of the other form sends no case either
@@ -3934,6 +4298,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const HOST_ID = 'calcPage';
     const SEED_ID = 'seed';
     const SETTINGS_ID = 'calcPageSettings';
+    // the name of the build of the page, which the page measures like the steps of the redraw (MEASURE)
+    const PAGE_MEASURE = 'calc page build';
 
     /* the json of a data element, where an id beyond the safe integer of javascript e.g. the group id of a value is read as text */
     function readJson(id) {
@@ -3947,7 +4313,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     const host = document.getElementById(HOST_ID);
     if (host !== null) {
+        const start = performance.now();
         renderCalculatorPage(host, readJson(SEED_ID), readJson(SETTINGS_ID), false);
+        performance.measure(PAGE_MEASURE, {start: start});
     }
 
 })();

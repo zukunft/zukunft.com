@@ -1,0 +1,1130 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    "platform regulation gain for disinformation 2026"
+  ],
+  "description": "Use case: the gain calculator of the row disinformation of the start page ranking with its solution platform regulation, the democratically legitimised, transparent and justiciable rules against disinformation on internet platforms, as shown by the system view 'Calculator' for the phrase 'platform regulation gain for disinformation 2026'. The page takes the potential loss of disinformation of the start page table, 0.35 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the loss that spreads over the platforms that the rules cover, the share of it that the enforced rules remove and the probability that such rules are in place for the internet users of the whole world. With the default drivers the loss reduction is the 10 percent of the start page and the potential gain the 0.035 trillion EUR per year that the table shows as 0.04.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "disinformation"
+    },
+    {
+      "name": "platform"
+    },
+    {
+      "name": "regulation"
+    },
+    {
+      "name": "discourse"
+    },
+    {
+      "name": "public"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "probability"
+    },
+    {
+      "name": "fulfillment"
+    },
+    {
+      "name": "reach"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "platform regulation",
+      "description": "democratically legitimised, transparent and justiciable rules against disinformation on internet platforms (concept paper section 2)",
+      "from": "regulation",
+      "verb": "of",
+      "to": "platform"
+    },
+    {
+      "name": "public discourse",
+      "from": "discourse",
+      "verb": "can be",
+      "to": "public"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "reduction potential",
+      "from": "potential",
+      "verb": "of",
+      "to": "reduction",
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+    },
+    {
+      "name": "fulfillment probability",
+      "from": "probability",
+      "verb": "of",
+      "to": "fulfillment",
+      "description": "Criterion: probability that the reduction potential is actually delivered once the initial setup is done, reflecting political, social and technical execution risk. Dimensionless, 0 to 1. Range spans about one standard deviation."
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "platform regulation gain for disinformation",
+      "description": "the gain of the platform regulation: the part of the potential loss of disinformation that the democratically legitimised rules against disinformation on internet platforms avoid; the base phrase of the gain calculator with its lists and texts",
+      "from": "gain",
+      "verb": "of",
+      "to": "platform regulation"
+    },
+    {
+      "name": "platform regulation gain for disinformation 2026",
+      "description": "the page phrase of the gain calculator of the solution platform regulation of the disinformation row of the start page, which finds the lists and the texts of the page through platform regulation gain for disinformation",
+      "from": "platform regulation gain for disinformation",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "disinformation gain calculator",
+      "description": "the gain calculator makes the disinformation row of the start page more precise by the gain of its solution platform regulation",
+      "from": "platform regulation gain for disinformation 2026",
+      "verb": "refines",
+      "to": "disinformation"
+    },
+    {
+      "name": "disinformation gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the disinformation row of the start page and not its potential loss",
+      "from": "platform regulation gain for disinformation 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "platform regulation gain for disinformation reach",
+      "description": "the share of the loss of disinformation that spreads over the platforms that the rules cover, the social networks, video platforms, search engines and aggregators, and not over television, private messages or talk",
+      "from": "reach",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation effect",
+      "description": "the share of the disinformation on the covered platforms that the enforced rules remove or keep from spreading",
+      "from": "effect",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation fulfillment probability",
+      "description": "the probability that democratically legitimised platform rules are in place and enforced for the internet users of the whole world",
+      "from": "fulfillment probability",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation reduction potential",
+      "description": "the share of the potential loss of disinformation that the platform regulation avoids once it is in place everywhere: the reach times the effect",
+      "from": "reduction potential",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation loss reduction",
+      "description": "the share of the potential loss of disinformation that the platform regulation avoids: the reduction potential times the fulfillment probability",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation potential loss",
+      "description": "the potential loss of disinformation per year of the start page table, the loss that the platform regulation reduces",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation potential gain",
+      "description": "the potential gain of the platform regulation per year: the potential loss of disinformation times the loss reduction",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "platform regulation gain for disinformation"
+    },
+    {
+      "name": "platform regulation gain for disinformation field reach",
+      "from": "platform regulation gain for disinformation reach",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "platform regulation gain for disinformation field effect",
+      "from": "platform regulation gain for disinformation effect",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "platform regulation gain for disinformation field fulfillment probability",
+      "from": "platform regulation gain for disinformation fulfillment probability",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "platform regulation gain for disinformation field potential loss",
+      "from": "platform regulation gain for disinformation potential loss",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "platform regulation gain for disinformation label",
+      "description": "Gain of the platform regulation against disinformation",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation hint",
+      "description": "How much of the yearly loss of disinformation do democratically legitimised, transparent and justiciable rules for the internet platforms avoid? The gain is the potential loss of disinformation times the loss reduction, and the loss reduction is the reach of the rules times their effect times the probability that they are in place for the whole world. Set the three drivers with the sliders; the default reproduces the gain of the start page.",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation inputs",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "platform regulation gain for disinformation inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "platform regulation gain for disinformation inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation input reach",
+      "from": "platform regulation gain for disinformation inputs",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation reach"
+    },
+    {
+      "name": "platform regulation gain for disinformation input reach label",
+      "description": "Reach: part of the disinformation that spreads over the platforms",
+      "from": "platform regulation gain for disinformation input reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation input reach hint",
+      "description": "Share of the loss of disinformation that spreads over the social networks, video platforms, search engines and aggregators that the rules cover. Assumed one half: in 47 markets search and aggregators are the main gateway to online news for 33 % and social media for 29 % of the online news users, and 59 % are concerned about what is real and fake online {source:Reuters Institute Digital News Report 2024}; television, private messages and talk carry the rest",
+      "from": "platform regulation gain for disinformation input reach",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation input reach slider",
+      "from": "platform regulation gain for disinformation input reach",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "platform regulation gain for disinformation input effect",
+      "from": "platform regulation gain for disinformation inputs",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation effect"
+    },
+    {
+      "name": "platform regulation gain for disinformation input effect label",
+      "description": "Effect of the enforced rules on the platforms",
+      "from": "platform regulation gain for disinformation input effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation input effect hint",
+      "description": "Share of the disinformation on the covered platforms that the rules remove or keep from spreading through risk assessments, downranking, labels, ad libraries, bot and influence operation takedowns and data access for researchers. Assumed 40 %: each single measure of the disinformation solutions comparison avoids 2 to 10 % of the loss once it is fully in place, and the rules bundle several of them",
+      "from": "platform regulation gain for disinformation input effect",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation input effect slider",
+      "from": "platform regulation gain for disinformation input effect",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "platform regulation gain for disinformation input effect order",
+      "from": "platform regulation gain for disinformation input effect",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation input reach"
+    },
+    {
+      "name": "platform regulation gain for disinformation input fulfillment probability",
+      "from": "platform regulation gain for disinformation inputs",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation fulfillment probability"
+    },
+    {
+      "name": "platform regulation gain for disinformation input fulfillment probability label",
+      "description": "Probability that the rules are in place worldwide",
+      "from": "platform regulation gain for disinformation input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation input fulfillment probability hint",
+      "description": "Probability that democratically legitimised platform rules are in place and enforced for the internet users of the whole world. Assumed even odds; today the Digital Services Act covers the European Union, whose population is about 450 million, because its threshold of 45 million users equals 10 % of the Union population {source:Digital Services Act (EU) 2022/2065}, at most 8 % of the 5.5 billion people online {source:ITU Facts and Figures 2024}",
+      "from": "platform regulation gain for disinformation input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation input fulfillment probability slider",
+      "from": "platform regulation gain for disinformation input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "platform regulation gain for disinformation input fulfillment probability order",
+      "from": "platform regulation gain for disinformation input fulfillment probability",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation input effect"
+    },
+    {
+      "name": "platform regulation gain for disinformation assumptions",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "platform regulation gain for disinformation assumptions label",
+      "description": "Assumptions",
+      "from": "platform regulation gain for disinformation assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation assumption potential loss",
+      "from": "platform regulation gain for disinformation assumptions",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation potential loss"
+    },
+    {
+      "name": "platform regulation gain for disinformation assumption potential loss label",
+      "description": "Potential loss of disinformation per year",
+      "from": "platform regulation gain for disinformation assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation assumption potential loss hint",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the assumed 0.318 % of it that disinformation costs per year through its effect on the quality of political decisions; the loss calculator of disinformation explains it",
+      "from": "platform regulation gain for disinformation assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline label",
+      "description": "Potential gain of the platform regulation",
+      "from": "platform regulation gain for disinformation headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline hint",
+      "description": "The platform regulation avoids {result:platform regulation gain for disinformation loss reduction:1} % of the potential loss of disinformation of {result:platform regulation gain for disinformation potential loss:2} trillion EUR per year, a potential gain of {result:platform regulation gain for disinformation potential gain:3} trillion EUR per year: {result:platform regulation gain for disinformation reach:0} % of the loss spreads over the covered platforms, the rules remove {result:platform regulation gain for disinformation effect:0} % of it, and they are in place with a probability of {result:platform regulation gain for disinformation fulfillment probability:0} %. With the default drivers this is the 0.035 trillion EUR per year that the start page table shows rounded as 0.04.",
+      "from": "platform regulation gain for disinformation headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline gain",
+      "from": "platform regulation gain for disinformation headline",
+      "verb": "with",
+      "to": "platform regulation gain for disinformation potential gain"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline gain label",
+      "description": "Potential gain, trillion EUR per year",
+      "from": "platform regulation gain for disinformation headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline loss reduction",
+      "from": "platform regulation gain for disinformation headline",
+      "verb": "with",
+      "to": "platform regulation gain for disinformation loss reduction"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "platform regulation gain for disinformation headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation headline loss reduction order",
+      "from": "platform regulation gain for disinformation headline loss reduction",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation headline gain"
+    },
+    {
+      "name": "platform regulation gain for disinformation columns",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "platform regulation gain for disinformation columns label",
+      "description": "How the gain is built",
+      "from": "platform regulation gain for disinformation columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation column annual",
+      "from": "platform regulation gain for disinformation columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "platform regulation gain for disinformation column annual label",
+      "description": "Per year",
+      "from": "platform regulation gain for disinformation column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation row groups",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "platform regulation gain for disinformation rows loss reduction",
+      "from": "platform regulation gain for disinformation row groups",
+      "verb": "has a",
+      "to": "loss reduction"
+    },
+    {
+      "name": "platform regulation gain for disinformation rows loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "platform regulation gain for disinformation rows loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation row reduction potential",
+      "from": "platform regulation gain for disinformation rows loss reduction",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation reduction potential"
+    },
+    {
+      "name": "platform regulation gain for disinformation row reduction potential label",
+      "description": "Reduction potential once in place everywhere",
+      "from": "platform regulation gain for disinformation row reduction potential",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation row reduction potential hint",
+      "description": "{result:platform regulation gain for disinformation reach:0} % reach times {result:platform regulation gain for disinformation effect:0} % effect",
+      "from": "platform regulation gain for disinformation row reduction potential",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation row loss reduction",
+      "from": "platform regulation gain for disinformation rows loss reduction",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation loss reduction"
+    },
+    {
+      "name": "platform regulation gain for disinformation row loss reduction label",
+      "description": "Loss reduction",
+      "from": "platform regulation gain for disinformation row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation row loss reduction hint",
+      "description": "the reduction potential times the probability of {result:platform regulation gain for disinformation fulfillment probability:0} % that the rules are in place worldwide; 10 % in the start page table",
+      "from": "platform regulation gain for disinformation row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation row loss reduction highlight",
+      "from": "platform regulation gain for disinformation row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "platform regulation gain for disinformation row loss reduction order",
+      "from": "platform regulation gain for disinformation row loss reduction",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation row reduction potential"
+    },
+    {
+      "name": "platform regulation gain for disinformation rows gain",
+      "from": "platform regulation gain for disinformation row groups",
+      "verb": "has a",
+      "to": "gain"
+    },
+    {
+      "name": "platform regulation gain for disinformation rows gain label",
+      "description": "Gain in trillion EUR per year",
+      "from": "platform regulation gain for disinformation rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation rows gain order",
+      "from": "platform regulation gain for disinformation rows gain",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation rows loss reduction"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential loss",
+      "from": "platform regulation gain for disinformation rows gain",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation potential loss"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential loss label",
+      "description": "Potential loss of disinformation",
+      "from": "platform regulation gain for disinformation row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential loss hint",
+      "description": "the number of the start page table, explained by its own calculator",
+      "from": "platform regulation gain for disinformation row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential gain",
+      "from": "platform regulation gain for disinformation rows gain",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation potential gain"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential gain label",
+      "description": "Potential gain",
+      "from": "platform regulation gain for disinformation row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential gain hint",
+      "description": "the potential loss times the loss reduction of {result:platform regulation gain for disinformation loss reduction:1} %; 0.035, shown as 0.04 in the start page table",
+      "from": "platform regulation gain for disinformation row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential gain highlight",
+      "from": "platform regulation gain for disinformation row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "platform regulation gain for disinformation row potential gain order",
+      "from": "platform regulation gain for disinformation row potential gain",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation row potential loss"
+    },
+    {
+      "name": "platform regulation gain for disinformation notes",
+      "from": "platform regulation gain for disinformation",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "platform regulation gain for disinformation notes label",
+      "description": "Notes",
+      "from": "platform regulation gain for disinformation notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation note public discourse",
+      "description": "The start page sets the loss reduction of the platform regulation equal to the assumed 10 % by which the rules reduce the disinformation in the public discourse (problem_disinformation.json); no study measures this share. This page keeps the 10 % as the default result and builds it from three drivers: one half of the loss spreads over the covered platforms, the rules remove 40 % of it and they are in place worldwide with even odds, 50 % times 40 % times 50 % = 10 %.",
+      "from": "platform regulation gain for disinformation notes",
+      "verb": "has a",
+      "to": "public discourse"
+    },
+    {
+      "name": "platform regulation gain for disinformation note public discourse label",
+      "description": "Why 10 percent",
+      "from": "platform regulation gain for disinformation note public discourse",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation note today",
+      "description": "Today the Digital Services Act is the main binding platform rule set; it covers the European Union with about 450 million people {source:Digital Services Act (EU) 2022/2065}, at most 8 % of the 5.5 billion people online {source:ITU Facts and Figures 2024}. With a fulfillment of 8 % instead of 50 % and the other drivers unchanged the loss reduction is about 1.6 % and the gain about 0.006 trillion EUR per year; the rules of other countries are not counted.",
+      "from": "platform regulation gain for disinformation notes",
+      "verb": "has a",
+      "to": "platform regulation gain for disinformation fulfillment probability"
+    },
+    {
+      "name": "platform regulation gain for disinformation note today label",
+      "description": "The rules in place today",
+      "from": "platform regulation gain for disinformation note today",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation note today order",
+      "from": "platform regulation gain for disinformation note today",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation note public discourse"
+    },
+    {
+      "name": "platform regulation gain for disinformation note model limits",
+      "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the rules are in place and until less disinformation shows in better political decisions and in the GDP are not counted; no move of the disinformation to platforms or channels without rules and no cost of removing legitimate content; the potential loss of disinformation is taken from the start page table as given",
+      "from": "platform regulation gain for disinformation notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "platform regulation gain for disinformation note model limits label",
+      "description": "Model limits",
+      "from": "platform regulation gain for disinformation note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "platform regulation gain for disinformation note model limits order",
+      "from": "platform regulation gain for disinformation note model limits",
+      "verb": "is follower of",
+      "to": "platform regulation gain for disinformation note today"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "platform regulation gain for disinformation reduction potential formula",
+      "description": "the share of the potential loss of disinformation that the platform regulation avoids once it is in place everywhere: the share of the loss that spreads over the covered platforms times the share of it that the enforced rules remove",
+      "expression": "\"platform regulation gain for disinformation reduction potential\",\"percent\" = \"platform regulation gain for disinformation reach\" * \"platform regulation gain for disinformation effect\"",
+      "assigned": [
+        "platform regulation gain for disinformation effect",
+        "platform regulation gain for disinformation reach"
+      ]
+    },
+    {
+      "name": "platform regulation gain for disinformation loss reduction formula",
+      "description": "the share of the potential loss of disinformation that the platform regulation avoids: the reduction potential times the probability that the rules are in place worldwide, the same chain as the loss reduction of the compared disinformation solutions",
+      "expression": "\"platform regulation gain for disinformation loss reduction\",\"percent\" = \"platform regulation gain for disinformation reduction potential\" * \"platform regulation gain for disinformation fulfillment probability\"",
+      "assigned": [
+        "platform regulation gain for disinformation fulfillment probability",
+        "platform regulation gain for disinformation reduction potential"
+      ]
+    },
+    {
+      "name": "platform regulation gain for disinformation potential gain formula",
+      "description": "the potential gain of the platform regulation in trillion EUR per year: the potential loss of disinformation times the loss reduction, so that the gain is never bigger than the loss",
+      "expression": "\"platform regulation gain for disinformation potential gain\",\"trillion\",\"EUR\" = \"platform regulation gain for disinformation potential loss\" * \"platform regulation gain for disinformation loss reduction\"",
+      "assigned": [
+        "platform regulation gain for disinformation loss reduction",
+        "platform regulation gain for disinformation potential loss"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Reuters Institute Digital News Report 2024",
+      "description": "Newman, N., Fletcher, R., Robertson, C. T., Ross Arguedas, A. & Nielsen, R. K. (2024): Reuters Institute Digital News Report 2024, an online survey of about 2000 people in each of 47 markets. Across all markets search and aggregators taken together (33 %) are a more important main gateway to online news than social media (29 %); 59 % are concerned about what is real and what is fake on the internet when it comes to news, up 3 percentage points from 56 %; the users of TikTok and X find it hardest to tell trustworthy news.",
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2024/dnr-executive-summary"
+    },
+    {
+      "name": "Digital Services Act (EU) 2022/2065",
+      "description": "Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a Single Market For Digital Services (Digital Services Act). Recital 76: a very large online platform or search engine has an average number of monthly active recipients that exceeds an operational threshold set at 45 million, that is, a number equivalent to 10 % of the Union population.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    {
+      "name": "ITU Facts and Figures 2024",
+      "description": "International Telecommunication Union (2024): Facts and Figures 2024, Internet use: 5.5 billion people, 68 percent of the world population, are online in 2024.",
+      "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "platform regulation gain for disinformation reach"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "platform regulation gain for disinformation reach"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "platform regulation gain for disinformation reach"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "platform regulation gain for disinformation effect"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "platform regulation gain for disinformation effect"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "platform regulation gain for disinformation effect"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "platform regulation gain for disinformation fulfillment probability"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "platform regulation gain for disinformation fulfillment probability"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "platform regulation gain for disinformation fulfillment probability"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "platform regulation gain for disinformation potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "field limit down",
+        "platform regulation gain for disinformation potential loss"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "platform regulation gain for disinformation potential loss"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "platform regulation gain for disinformation potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "platform regulation gain for disinformation potential gain"
+      ],
+      "number": 3
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation reach"
+      ],
+      "source": "Reuters Institute Digital News Report 2024",
+      "description": "one half of the loss of disinformation spreads over the platforms that the rules cover; no study states this share: search and aggregators are the main gateway to online news for 33 % and social media for 29 % of the online news users in 47 markets, while television, private messages and talk carry a part of the disinformation outside of the covered platforms",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation effect"
+      ],
+      "description": "the enforced rules remove or keep from spreading 40 % of the disinformation on the covered platforms; no study measures the effect of a whole rule set: each single measure of the disinformation solutions comparison (problem_disinformation_solutions.json) avoids 2 to 10 % of the loss once it is fully in place, and the rules bundle several of them",
+      "number": 0.4
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation fulfillment probability"
+      ],
+      "source": "Digital Services Act (EU) 2022/2065",
+      "description": "even odds that democratically legitimised platform rules are in place and enforced for the internet users of the whole world; today the Digital Services Act covers the European Union with about 450 million people, at most 8 % of the 5.5 billion people online (ITU Facts and Figures 2024)",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation potential loss"
+      ],
+      "description": "the potential loss of disinformation per year of the start page table: the world GDP of 110.047109 trillion EUR times the assumed 0.318 percent that disinformation costs per year (problem_disinformation.json), rounded to 0.35 as the table shows it and uses it for the gain",
+      "number": 0.35
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "platform regulation gain for disinformation 2026",
+        "assumed",
+        "percent",
+        "platform regulation gain for disinformation effect",
+        "platform regulation gain for disinformation reach"
+      ],
+      "formula": "platform regulation gain for disinformation reduction potential formula",
+      "words": [
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation reduction potential",
+        "percent"
+      ],
+      "number": "0.2",
+      "note": "0.5 * 0.4"
+    },
+    {
+      "context": [
+        "platform regulation gain for disinformation 2026",
+        "assumed",
+        "percent",
+        "platform regulation gain for disinformation fulfillment probability",
+        "platform regulation gain for disinformation reduction potential"
+      ],
+      "formula": "platform regulation gain for disinformation loss reduction formula",
+      "words": [
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation loss reduction",
+        "percent"
+      ],
+      "number": "0.1",
+      "note": "0.2 * 0.5"
+    },
+    {
+      "context": [
+        "platform regulation gain for disinformation 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "platform regulation gain for disinformation loss reduction",
+        "platform regulation gain for disinformation potential loss",
+        "trillion"
+      ],
+      "formula": "platform regulation gain for disinformation potential gain formula",
+      "words": [
+        "platform regulation gain for disinformation 2026",
+        "platform regulation gain for disinformation potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.035",
+      "note": "0.35 * 0.1"
+    }
+  ]
+}

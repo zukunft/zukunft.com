@@ -44,6 +44,23 @@ added in the editor and exported before it is saved, has no id yet.
 A number is found by its words: the value with the words `sample house`,
 `heat pump efficiency` and `assumed` is the assumed efficiency of the sample house.
 
+## The critical parts
+
+What a file written by hand or by an llm must get right, so that the page shows its numbers. Before it sends a file,
+the import button of the editor checks the names, lists every problem it finds and sends nothing; the pod checks
+the parts of the import when it imports the file, and the editor shows its answer; a missing page phrase or list is
+seen in the editor, which shows the page phrase after the import.
+
+| part | rule | checked by |
+|---|---|---|
+| names | a word and a triple never share a name, and no two triples share their name or their `from` · `verb` · `to` | editor |
+| page phrase | the first entry of `selection` is a word or a triple of the file, e.g. `global climate change cost 2026` = `climate change cost` · `kind of` · `example` with `"view": "Calculator"`, so that its link opens the calculator | editor after the import |
+| lists | a phrase of the file, usually the base phrase, has at least one list, e.g. `climate change cost` · `has a` · `calculator row group`; without a list the page is empty | editor after the import |
+| complete file | every phrase that a triple, a value or a formula uses is a word or a triple of the file; a keyword e.g. `calculator input` is repeated with the `from`, `verb` and `to` of `calculator_keywords.json`, but without its `code_id` | pod |
+| values | the words of a value are exactly the phrases that select it, e.g. the page phrase and the phrase of the field; a share is the ratio, so 18 % is `"0.18"` | pod |
+| results | the page shows only stored results: each result is an entry of `calc-validation` with its `context`, `formula`, `words` and `number`, which the pod calculates again in the order of the file, so an entry can use the result of an entry before it; a number that the pod does not reproduce refuses the import (see [json_values.md](llm/json_values.md)) | pod |
+| formulas | a formula is assigned to its input phrases and never to its result | pod |
+
 ## How the triples build the page
 
 ### Lists
@@ -123,12 +140,29 @@ editor shows the name of the phrase.
   `factor` is shown with its symbol `x`, and the name of a scaling before the unit, e.g. `billion $`, because the
   number is stated in the scaling
 - **the unit of the result table**: if all numbers of the table except the shares have one unit, the first header
-  names it and the cells show only the number, e.g. `CHF`; else each cell shows its unit
+  names it and the cells show only the number, e.g. `CHF`; else each cell shows its unit, unless the hint of its row
+  names the unit of every number of the row, e.g. `trillion USD per year; the sum column adds up all years`
 - **side results**: a result shown below a row, e.g.
   `annual heat demand side result` = `annual heat demand` · `has a` · `heat demand per area`
 - **a row phrase built from the group phrase**: if the row phrase is a triple from the
   group phrase, e.g. `saving heat pump` = `saving` · `with` · `heat pump`, the row shows
   the label of `heat pump`
+- **the place and the form of the unit**: a row, its row group or the page (in this order the first wins) can set where
+  and how the unit of the numbers is shown, e.g. `global climate change cost 2026` · `has a` · `calculator unit short`
+
+| element | effect |
+|---|---|
+| `calculator unit in row` | the cells show only the numbers, the unit is shown once below the row label, unless the hint names it |
+| `calculator unit in each cell` | each number shows the unit of its own number, also if the header or the hint names it |
+| `calculator unit in all cells` | each number shows the unit if all numbers of the row have one unit, else the units are below the row label |
+| `calculator unit in first cell` | only the first number of the row with a unit shows it |
+| `calculator unit in last cell` | only the last number of the row with a unit shows it |
+| `calculator unit long` | the names of the scaling and the unit, e.g. `trillion USD per year` |
+| `calculator unit middle` | the symbol of the scaling and the name of the unit, e.g. `tn USD per year` |
+| `calculator unit short` | the symbols, e.g. `tn USD/a`; a unit `x per y` without its own symbol is shown with the symbols of `x` and `y`, so `a` · `is symbol for` · `year` must be in the data of the page |
+| `calculator unit link` | the unit links to the page of the unit phrase |
+
+A share keeps its percent symbol in every place of the unit.
 
 ## Proposed elements
 
@@ -300,7 +334,10 @@ The templates:
 - the words and triples that the templates use are declared like in any import json and copied into the result:
   each declaration that the result uses, the declarations that it uses in turn, and every declared triple between
   two phrases of the result, e.g. `stock is a holding`; a cell that the definition does not declare is a word with
-  its name only, the cell of the row name column with the cell of the row description column as its description
+  its name only, the cell of the row name column with the cell of the row description column as its description;
+  a cell or a context phrase that the main data defines as a triple of exactly that name is that triple with the
+  phrases that it links (`known_phrases`), e.g. `CHF cash` = `cash` of `CHF` with `Cash CHF` of the row description
+  column as its description
 
 `convert_csv` (`src/main/php/cfg/import/convert_csv.php`) converts a csv by the decoded definition json and the name
 of the format phrase. What a format cannot say, because it is a calculation and not a fact of the csv, is not

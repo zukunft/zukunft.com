@@ -1,6 +1,37 @@
 # pending prio 2
 
-## data review
+## concept
+
+add to docs/concept_paper_long_en.md that the fluid democracy can be used also for small groups e.g. cities, districts and even single families
+
+include the LateX for https://zenodo.org/records/21315000 in the repository and sync the text with docs/concept_paper_long_en.md
+
+## calculator views
+
+### flooting result
+
+allow to define a 'flooting result' element e.g. for 'New nuclear power plants in Switzerland' the voting result. This should always be visible to the user, so that e.g. if the user scrolls down to adjust a lower slider, the result is imitiatly visible.
+
+### component split
+
+split the calculator components to smaller parts so that the component links can be used to rearange the components.
+
+## chemical formula
+
+### the digits of a chemical formula as subscript in the calculator scripts
+
+target: the pages that calculator_json.js, calculator.js and the editors build in the browser show a chemical formula
+like the pages of the server, e.g. CO<sub>2</sub>-eq (see html_base::chemical_formula_subscript)
+
+review:
+- the scripts build their html from the seed of the page and escape each text with their own esc(), about 180 calls
+- the seed has the type of a word only if the use case file repeats it, and the use cases declare CO2 name-only
+
+suggested:
+1. the page adds the names of the words of the type chemical_formula of the system phrases to the json data
+2. one script function that lowers the digits of these names in the html that a script has built, with the same
+   exceptions as the server (a tag, a tooltip, a text area, a diagram)
+3. tests first: CO2-eq shows CO<sub>2</sub>-eq, and CO2eq, a text area and a tooltip stay unchanged
 
 ### xbrl data
 
@@ -677,6 +708,16 @@ differences of the PV calculator page to its sample that no `pv_lifetime_balance
 - the sample always shows the lifetime column in tonnes, whereas the generated page switches to tonnes only from 10'000 kg, so small values entered by hand can show different units
 - `calculator.js` of the server page does not update the numbers in a row sub text when an input changes, whereas `calculator_json.js` and the sample do
 - the sample no longer shows the midpoint of 350–440 in the option of the production mix, so the midpoint is only in the description of the value in `pv_lifetime_balance.json`
+
+a source number of a calculator field hint is always shown in the style of a source number (`<span class="ref">`):
+- `ui_list::calculator_hint` appends the source number of the field value as plain text, whereas
+  `ui_list::calculator_text` writes the number of a `{source:…}` placeholder in the ref span; e.g. on the NPP vote page
+  (`npp_ch_vote.html`) the hint of "Grid, metering and levies per kWh" shows `[6]` in the ref span and the hint of
+  "Energy tariff 2050 without new plants" shows `[6]` as plain text
+- improve the check: `html_page_diff` compares only the text of a hint and the hand made sample writes every source
+  number as plain text, so no `*_diff.md` report shows a source number without its style; add a check that reports
+  every source number of a generated use case page outside the ref span (e.g. in `coding_rule_tests`, like
+  `html_no_empty_link_tests`)
 
 PV in Switzerland
 

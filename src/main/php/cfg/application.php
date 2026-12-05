@@ -65,6 +65,7 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'language_codes.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
+include_once paths::SHARED_HELPER . 'api_status.php';
 include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -91,6 +92,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
+use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
@@ -162,6 +164,7 @@ class application
         // honor the pod switch for the types cache, which is only known once the config is loaded
         global $cfg;
         $sys->typ_lst->reload_if_cache_denied($db_con, $msg, $cfg->cache_allowed(db_cache_types::TYPES));
+        $this->start_status($_SERVER);
 
         // the rest of the request is the work of the api controller
         $sys->times->switch(system_time_type::API_CTRL);
@@ -233,10 +236,29 @@ class application
         // honor the pod switch for the types cache, which is only known once the config is loaded
         global $cfg;
         $sys->typ_lst->reload_if_cache_denied($db_con, $msg, $cfg->cache_allowed(db_cache_types::TYPES));
+        $this->start_status($_SERVER);
 
         // the rest of the request is the work of the api controller
         $sys->times->switch(system_time_type::API_CTRL);
         return $db_con;
+    }
+
+    /**
+     * let a slow api call send a status line with the step that runs after each response time target of
+     * config.yaml, if the client has asked for it (see api_status); each switch of the time category is a step
+     *
+     * @param array $server the server vars of the request, read once by the api bootstrap
+     * @return void
+     */
+    private function start_status(array $server): void
+    {
+        global $sys;
+        global $cfg;
+        if (api_status::requested($server)) {
+            $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+            $sts = new api_status($sys->start_time, (float)$cfg->get_by($names, def::FALLBACK_RESPONSE_TIME_TARGET));
+            $sys->times->on_switch = fn(string $step) => $sts->send($step);
+        }
     }
 
     /**

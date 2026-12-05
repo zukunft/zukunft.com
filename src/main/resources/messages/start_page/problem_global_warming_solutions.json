@@ -9,7 +9,7 @@
     "initial effort",
     "gain per effort"
   ],
-  "description": "47 climate solutions ranked by potential gain per initial effort. Chain per solution: reduction potential at full deployment (gigatonne CO2eq per year) times the effective years of the period 2025 to 2050 gives the avoided emissions; times the social cost of carbon (Rennert et al. 2022, converted to EUR) gives the gain in trillion EUR; times the welfare cost of carbon (Bressler 2021 mortality cost, times life years lost per death, times the Maslow extension to the two lowest need levels) gives the gain in billion htp; divided by the initial effort in person years gives the ratio the solutions are sorted by. Potentials are gross and not additive: instruments and the hardware they finance avoid the same tonnes. Anchors with a source: coal and total fossil CO2 (Global Carbon Budget 2024), methane (UNEP CCAC 2021 with IPCC AR6 GWP100), solar and wind ranges (IPCC AR6 WG3), the 2030 potentials of efficiency, buildings, transport, materials and food (IPCC AR6 WG3 Figure SPM.7), fossil fuel price reform (IMF 2023). Every other potential and every effort is assumed with its own confidence.",
+  "description": "47 climate solutions ranked by potential gain per initial effort. Chain per solution: reduction potential at full deployment (gigatonne CO2-eq per year) times the effective years of the period 2025 to 2050 gives the avoided emissions; times the social cost of carbon (Rennert et al. 2022, converted to EUR) gives the gain in trillion EUR; times the welfare cost of carbon (Bressler 2021 mortality cost, times life years lost per death, times the Maslow extension to the two lowest need levels) gives the gain in billion htp; divided by the initial effort in person years gives the ratio the solutions are sorted by. Potentials are gross and not additive: instruments and the hardware they finance avoid the same tonnes. Anchors with a source: coal and total fossil CO2 (Global Carbon Budget 2024), methane (UNEP CCAC 2021 with IPCC AR6 GWP100), solar and wind ranges (IPCC AR6 WG3), the 2030 potentials of efficiency, buildings, transport, materials and food (IPCC AR6 WG3 Figure SPM.7), fossil fuel price reform (IMF 2023). Every other potential and every effort is assumed with its own confidence.",
   "words": [
     {
       "name": "trillion"
@@ -79,9 +79,6 @@
     },
     {
       "name": "assumed"
-    },
-    {
-      "name": "calculated"
     },
     {
       "name": "confidence"
@@ -154,7 +151,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q191095",
+          "name": "Q23357",
           "type": "wikidata"
         }
       ]
@@ -179,7 +176,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q11570",
+          "name": "Q191118",
           "type": "wikidata"
         }
       ]
@@ -201,18 +198,7 @@
       ]
     },
     {
-      "name": "CO2eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q901344",
-          "type": "wikidata"
-        }
-      ]
+      "name": "equivalent"
     },
     {
       "name": "carbon",
@@ -350,8 +336,10 @@
       ]
     },
     {
-      "name": "phase-out",
-      "description": "the gradual discontinuation of a technology, fuel or practice until it is no longer used"
+      "name": "phase"
+    },
+    {
+      "name": "out"
     },
     {
       "name": "methane",
@@ -405,7 +393,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1434420",
+          "name": "Q24662",
           "type": "wikidata"
         }
       ]
@@ -456,7 +444,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q80638",
+          "name": "Q170196",
           "type": "wikidata"
         }
       ]
@@ -479,7 +467,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q194195",
+          "name": "Q1096907",
           "type": "wikidata"
         }
       ]
@@ -495,7 +483,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1341264",
+          "name": "Q1076056",
           "type": "wikidata"
         }
       ]
@@ -610,7 +598,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q5331813",
+          "name": "Q2363530",
           "type": "wikidata"
         }
       ]
@@ -624,7 +612,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1057800",
+          "name": "Q815818",
           "type": "wikidata"
         }
       ]
@@ -654,7 +642,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q184185",
+          "name": "Q172645",
           "type": "wikidata"
         }
       ]
@@ -811,7 +799,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q4381254",
+          "name": "Q4252370",
           "type": "wikidata"
         }
       ]
@@ -826,11 +814,11 @@
       "name": "CBAM",
       "refs": [
         {
-          "name": "Carbon_Border_Adjustment_Mechanism",
+          "name": "EU_Carbon_Border_Adjustment_Mechanism",
           "type": "wikipedia"
         },
         {
-          "name": "Q107559183",
+          "name": "Q108803475",
           "type": "wikidata"
         }
       ]
@@ -920,15 +908,32 @@
       "type": "measure_unit"
     },
     {
-      "name": "gigatonne CO2eq",
+      "name": "CO2-eq",
+      "description": "carbon dioxide equivalent: the amount of CO2 that would cause the same integrated radiative forcing over 100 years as the given amount of greenhouse gas.",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2",
+      "refs": [
+        {
+          "name": "Global_warming_potential",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q901028",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "gigatonne CO2-eq",
       "from": "gigatonne",
       "verb": "of",
-      "to": "CO2eq",
+      "to": "CO2-eq",
       "description": "one billion tonnes of carbon dioxide equivalent, the unit of cumulative emissions",
       "type": "measure_unit"
     },
     {
-      "from": "gigatonne CO2eq",
+      "from": "gigatonne CO2-eq",
       "verb": "per",
       "to": "year",
       "description": "the unit of annual greenhouse gas emissions and of annual reduction potentials",
@@ -1106,7 +1111,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q7550238",
+          "name": "Q85801809",
           "type": "wikidata"
         }
       ]
@@ -1186,7 +1191,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q901344",
+          "name": "Q901028",
           "type": "wikidata"
         }
       ]
@@ -1236,6 +1241,13 @@
       "description": "the global emission reduction of the full fossil fuel price reform"
     },
     {
+      "name": "phase-out",
+      "description": "the gradual discontinuation of a technology, fuel or practice until it is no longer used",
+      "from": "phase",
+      "verb": "kind of",
+      "to": "out"
+    },
+    {
       "name": "phase-out share",
       "from": "share",
       "verb": "of",
@@ -1272,7 +1284,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1129183",
+          "name": "Q41491",
           "type": "wikidata"
         }
       ]
@@ -1287,7 +1299,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q5038614",
+          "name": "Q19970426",
           "type": "wikidata"
         }
       ]
@@ -1886,7 +1898,7 @@
     {
       "from": "reduction potential",
       "verb": "in",
-      "to": "gigatonne CO2eq per year"
+      "to": "gigatonne CO2-eq per year"
     },
     {
       "from": "potential gain",
@@ -1930,7 +1942,7 @@
       "name": "global warming solution columns reduction potential",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "reduction potential in gigatonne CO2eq per year"
+      "to": "reduction potential in gigatonne CO2-eq per year"
     },
     {
       "name": "global warming solution columns potential gain in EUR",
@@ -2043,8 +2055,8 @@
     },
     {
       "name": "methane to CO2 equivalent",
-      "expression": "\"gigatonne CO2eq per year\" = \"megatonne per year\" * \"global warming potential\" / 1000",
-      "latex": "\\text{gigatonne CO2eq per year} = \\frac{\\text{megatonne per year} \\cdot \\text{global warming potential}}{1000}",
+      "expression": "\"gigatonne CO2-eq per year\" = \"megatonne per year\" * \"global warming potential\" / 1000",
+      "latex": "\\text{gigatonne CO2-eq per year} = \\frac{\\text{megatonne per year} \\cdot \\text{global warming potential}}{1000}",
       "assigned_word": "megatonne per year"
     },
     {
@@ -2077,7 +2089,7 @@
     },
     {
       "name": "gain per effort formula",
-      "expression": "\"gain per effort\" = \"potential gain\",\"calculated\" * 1000 / \"initial effort\"",
+      "expression": "\"gain per effort\" = \"potential gain\" * 1000 / \"initial effort\"",
       "latex": "\\text{gain per effort} = \\frac{\\text{potential gain} \\cdot 1000}{\\text{initial effort}}",
       "assigned_word": "initial effort"
     }
@@ -2165,11 +2177,11 @@
       "words": [
         "exchange rate",
         "USD per EUR",
-        "2025",
+        "2023",
         "assumed"
       ],
-      "number": "1.09",
-      "description": "rounded average rate of 2025; the social cost of carbon is in 2020 dollars, so the conversion ignores five years of inflation on purpose and errs low"
+      "number": "1.0813",
+      "description": "the ECB 2023 annual average of the daily euro reference rates, the same rate as in GDP.json, problem_global_warming.json and problem_global_warming_reasons.json, so that the social cost of carbon of Rennert et al. has one euro value in all global warming files; the social cost of carbon is in 2020 dollars, so the conversion ignores the inflation since 2020 on purpose and errs low"
     },
     {
       "words": [
@@ -2268,7 +2280,7 @@
         "fossil",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023"
       ],
       "number": "37.79",
@@ -2280,7 +2292,7 @@
         "coal",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023"
       ],
       "number": "15.4",
@@ -2378,7 +2390,7 @@
       "words": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "low"
       ],
@@ -2390,7 +2402,7 @@
       "words": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "high"
       ],
@@ -2401,7 +2413,7 @@
       "words": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "low"
       ],
@@ -2412,7 +2424,7 @@
       "words": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
         "high"
       ],
@@ -2559,7 +2571,7 @@
       "words": [
         "energy efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "3",
@@ -2599,7 +2611,7 @@
       "words": [
         "building retrofit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -2639,7 +2651,7 @@
       "words": [
         "heat pump",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -2678,7 +2690,7 @@
       "words": [
         "district heating",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -2717,7 +2729,7 @@
       "words": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "6",
@@ -2756,7 +2768,7 @@
       "words": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "5",
@@ -2795,7 +2807,7 @@
       "words": [
         "hydropower",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.8",
@@ -2834,7 +2846,7 @@
       "words": [
         "nuclear energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -2873,7 +2885,7 @@
       "words": [
         "geothermal energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -2912,7 +2924,7 @@
       "words": [
         "energy storage",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -2951,7 +2963,7 @@
       "words": [
         "grid expansion",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -2990,7 +3002,7 @@
       "words": [
         "electrification",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2.5",
@@ -3029,7 +3041,7 @@
       "words": [
         "public transit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3069,7 +3081,7 @@
       "words": [
         "bicycle traffic",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.3",
@@ -3109,7 +3121,7 @@
       "words": [
         "speed limit",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.1",
@@ -3178,7 +3190,7 @@
       "words": [
         "climate allowance",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3217,7 +3229,7 @@
       "words": [
         "climate tariff",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3286,7 +3298,7 @@
       "words": [
         "electric mobility",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2.5",
@@ -3326,7 +3338,7 @@
       "words": [
         "freight transport",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.8",
@@ -3365,7 +3377,7 @@
       "words": [
         "circular economy",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3404,7 +3416,7 @@
       "words": [
         "recycling",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3444,7 +3456,7 @@
       "words": [
         "material efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.8",
@@ -3484,7 +3496,7 @@
       "words": [
         "sufficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3523,7 +3535,7 @@
       "words": [
         "reforestation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3562,7 +3574,7 @@
       "words": [
         "wetland restoration",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3601,7 +3613,7 @@
       "words": [
         "humus formation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3640,7 +3652,7 @@
       "words": [
         "CCS",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3679,7 +3691,7 @@
       "words": [
         "CCU",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.3",
@@ -3718,7 +3730,7 @@
       "words": [
         "green hydrogen",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3757,7 +3769,7 @@
       "words": [
         "sustainable agriculture",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -3796,7 +3808,7 @@
       "words": [
         "reduced meat consumption",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -3836,7 +3848,7 @@
       "words": [
         "food waste",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.3",
@@ -3876,7 +3888,7 @@
       "words": [
         "air travel",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -3915,7 +3927,7 @@
       "words": [
         "CO2 standard",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -3954,7 +3966,7 @@
       "words": [
         "climate research",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1",
@@ -3993,7 +4005,7 @@
       "words": [
         "innovation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "1.5",
@@ -4032,7 +4044,7 @@
       "words": [
         "climate finance",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "2",
@@ -4071,7 +4083,7 @@
       "words": [
         "supply chain law",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.3",
@@ -4140,7 +4152,7 @@
       "words": [
         "climate education",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -4179,7 +4191,7 @@
       "words": [
         "digitalization",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "0.5",
@@ -4218,7 +4230,7 @@
       "words": [
         "international agreement",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "assumed"
       ],
       "number": "3",
@@ -4257,7 +4269,7 @@
       "words": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "base",
         "assumed"
       ],
@@ -4297,7 +4309,7 @@
       "words": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "high",
         "assumed"
       ],
@@ -4310,13 +4322,12 @@
       "context": [
         "exchange rate",
         "USD per EUR",
-        "2025",
-        "assumed",
+        "2023",
         "social cost of carbon",
         "USD per tonne",
         "2020",
         "mean",
-        "calculated"
+        "assumed"
       ],
       "formula": "USD to EUR per tonne",
       "words": [
@@ -4324,10 +4335,10 @@
         "EUR per tonne",
         "2020",
         "mean",
-        "calculated"
+        "assumed"
       ],
-      "number": "169.724771",
-      "note": "185 USD per tonne at 1.09 USD per EUR"
+      "number": "171.090354",
+      "note": "185 USD per tonne at 1.0813 USD per EUR"
     },
     {
       "context": [
@@ -4337,8 +4348,7 @@
         "central",
         "temperature death",
         "year per death",
-        "assumed",
-        "calculated"
+        "assumed"
       ],
       "formula": "health cost of carbon formula",
       "words": [
@@ -4346,7 +4356,7 @@
         "DALY per tonne",
         "2020",
         "central",
-        "calculated"
+        "assumed"
       ],
       "number": "0.00226",
       "note": "0.000226 deaths per tonne times 10 life years per death"
@@ -4357,7 +4367,6 @@
         "DALY per tonne",
         "2020",
         "central",
-        "calculated",
         "Maslow extension",
         "factor",
         "assumed"
@@ -4368,7 +4377,7 @@
         "htp per tonne",
         "2020",
         "central",
-        "calculated"
+        "assumed"
       ],
       "number": "0.00678",
       "note": "0.00226 DALY per tonne times the Maslow extension factor 3"
@@ -4379,15 +4388,14 @@
         "plateau duration",
         "year (unit)",
         "2025 to 2050",
-        "assumed",
-        "calculated"
+        "assumed"
       ],
       "formula": "effective year formula",
       "words": [
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "17.5",
       "note": "15 ramp years count half, 10 plateau years count full"
@@ -4397,21 +4405,20 @@
         "coal",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023",
         "coal phase-out",
         "phase-out share",
         "percent",
         "2040",
-        "assumed",
-        "calculated"
+        "assumed"
       ],
       "formula": "phase-out potential",
       "words": [
         "coal phase-out",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated"
+        "gigatonne CO2-eq per year",
+        "assumed"
       ],
       "number": "10.01",
       "note": "15.40 gigatonnes coal CO2 in 2023 times the 65 percent still emitted in 2040 under current policies"
@@ -4424,15 +4431,14 @@
         "2030",
         "global warming potential",
         "factor",
-        "assumed",
-        "calculated"
+        "assumed"
       ],
       "formula": "methane to CO2 equivalent",
       "words": [
         "methane reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated"
+        "gigatonne CO2-eq per year",
+        "assumed"
       ],
       "number": "5.13",
       "note": "180 megatonnes methane times the blended GWP100 of 28.5"
@@ -4443,21 +4449,21 @@
         "fossil",
         "CO2",
         "emission",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2023",
         "fossil fuel price reform",
         "reduction share",
         "percent",
         "2030",
-        "calculated"
+        "assumed"
       ],
       "formula": "price reform potential formula",
       "words": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
-        "calculated"
+        "assumed"
       ],
       "number": "16.2497",
       "note": "37.79 gigatonnes fossil CO2 times the 43 percent reduction of the IMF reform scenario"
@@ -4466,9 +4472,8 @@
       "context": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
-        "calculated",
         "CO2 price",
         "attribution share",
         "percent",
@@ -4478,8 +4483,8 @@
       "words": [
         "CO2 price",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated"
+        "gigatonne CO2-eq per year",
+        "assumed"
       ],
       "number": "4.062425"
     },
@@ -4487,9 +4492,8 @@
       "context": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
-        "calculated",
         "emissions trading",
         "attribution share",
         "percent",
@@ -4499,8 +4503,8 @@
       "words": [
         "emissions trading",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated"
+        "gigatonne CO2-eq per year",
+        "assumed"
       ],
       "number": "2.924946"
     },
@@ -4508,9 +4512,8 @@
       "context": [
         "fossil fuel price reform",
         "price reform potential",
-        "gigatonne CO2eq per year",
+        "gigatonne CO2-eq per year",
         "2030",
-        "calculated",
         "subsidy reduction",
         "attribution share",
         "percent",
@@ -4520,8 +4523,8 @@
       "words": [
         "subsidy reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated"
+        "gigatonne CO2-eq per year",
+        "assumed"
       ],
       "number": "1.949964"
     },
@@ -4529,8 +4532,8 @@
       "context": [
         "coal phase-out",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated",
+        "gigatonne CO2-eq per year",
+        "assumed",
         "effective year",
         "year (unit)",
         "2025 to 2050"
@@ -4539,9 +4542,9 @@
       "words": [
         "coal phase-out",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "175.175"
     },
@@ -4549,9 +4552,9 @@
       "context": [
         "coal phase-out",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -4563,17 +4566,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "29.731537"
+      "number": "29.970753"
     },
     {
       "context": [
         "coal phase-out",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -4585,7 +4588,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "1.187686"
     },
@@ -4595,7 +4598,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4606,9 +4608,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "594.630734"
+      "number": "599.415056"
     },
     {
       "context": [
@@ -4616,7 +4618,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4627,7 +4628,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "23.75373"
     },
@@ -4635,8 +4636,8 @@
       "context": [
         "methane reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated",
+        "gigatonne CO2-eq per year",
+        "assumed",
         "effective year",
         "year (unit)",
         "2025 to 2050"
@@ -4645,9 +4646,9 @@
       "words": [
         "methane reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "89.775"
     },
@@ -4655,9 +4656,9 @@
       "context": [
         "methane reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -4669,17 +4670,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "15.237041"
+      "number": "15.359637"
     },
     {
       "context": [
         "methane reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -4691,7 +4692,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.608674"
     },
@@ -4701,7 +4702,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4712,9 +4712,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "380.926032"
+      "number": "383.990914"
     },
     {
       "context": [
@@ -4722,7 +4722,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4733,7 +4732,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "15.216862"
     },
@@ -4741,20 +4740,19 @@
       "context": [
         "energy efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "energy efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "52.5"
     },
@@ -4762,9 +4760,9 @@
       "context": [
         "energy efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -4776,17 +4774,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "8.91055"
+      "number": "8.982244"
     },
     {
       "context": [
         "energy efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -4798,7 +4796,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.35595"
     },
@@ -4808,7 +4806,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4819,9 +4816,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "148.509174"
+      "number": "149.70406"
     },
     {
       "context": [
@@ -4829,7 +4826,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4840,7 +4836,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "5.9325"
     },
@@ -4848,20 +4844,19 @@
       "context": [
         "building retrofit",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "building retrofit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "17.5"
     },
@@ -4869,9 +4864,9 @@
       "context": [
         "building retrofit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -4883,17 +4878,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.970183"
+      "number": "2.994081"
     },
     {
       "context": [
         "building retrofit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -4905,7 +4900,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.11865"
     },
@@ -4915,7 +4910,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4926,9 +4920,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "99.006116"
+      "number": "99.802707"
     },
     {
       "context": [
@@ -4936,7 +4930,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -4947,7 +4940,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.955"
     },
@@ -4955,20 +4948,19 @@
       "context": [
         "heat pump",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "heat pump",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -4976,9 +4968,9 @@
       "context": [
         "heat pump",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -4990,17 +4982,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "heat pump",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5012,7 +5004,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -5022,7 +5014,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5033,9 +5024,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "297.018349"
+      "number": "299.40812"
     },
     {
       "context": [
@@ -5043,7 +5034,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5054,7 +5044,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "11.865"
     },
@@ -5062,20 +5052,19 @@
       "context": [
         "district heating",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "district heating",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -5083,9 +5072,9 @@
       "context": [
         "district heating",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5097,17 +5086,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "district heating",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5119,7 +5108,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -5129,7 +5118,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5140,9 +5128,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "74.254587"
+      "number": "74.85203"
     },
     {
       "context": [
@@ -5150,7 +5138,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5161,7 +5148,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "2.96625"
     },
@@ -5169,20 +5156,19 @@
       "context": [
         "solar energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "solar energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "105"
     },
@@ -5190,9 +5176,9 @@
       "context": [
         "solar energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5204,17 +5190,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "17.821101"
+      "number": "17.964487"
     },
     {
       "context": [
         "solar energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5226,7 +5212,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.7119"
     },
@@ -5236,7 +5222,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5247,9 +5232,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "1782.110092"
+      "number": "1796.448719"
     },
     {
       "context": [
@@ -5257,7 +5242,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5268,7 +5252,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "71.19"
     },
@@ -5276,20 +5260,19 @@
       "context": [
         "wind energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "wind energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "87.5"
     },
@@ -5297,9 +5280,9 @@
       "context": [
         "wind energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5311,17 +5294,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "14.850917"
+      "number": "14.970406"
     },
     {
       "context": [
         "wind energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5333,7 +5316,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.59325"
     },
@@ -5343,7 +5326,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5354,9 +5336,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "990.061162"
+      "number": "998.027066"
     },
     {
       "context": [
@@ -5364,7 +5346,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5375,7 +5356,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "39.55"
     },
@@ -5383,20 +5364,19 @@
       "context": [
         "hydropower",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "hydropower",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "14"
     },
@@ -5404,9 +5384,9 @@
       "context": [
         "hydropower",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5418,17 +5398,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.376147"
+      "number": "2.395265"
     },
     {
       "context": [
         "hydropower",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5440,7 +5420,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.09492"
     },
@@ -5450,7 +5430,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5461,9 +5440,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "79.204893"
+      "number": "79.842165"
     },
     {
       "context": [
@@ -5471,7 +5450,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5482,7 +5460,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.164"
     },
@@ -5490,20 +5468,19 @@
       "context": [
         "nuclear energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "nuclear energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -5511,9 +5488,9 @@
       "context": [
         "nuclear energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5525,17 +5502,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "nuclear energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5547,7 +5524,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -5557,7 +5534,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5568,9 +5544,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.227638"
+      "number": "2.245561"
     },
     {
       "context": [
@@ -5578,7 +5554,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5589,7 +5564,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "0.088987"
     },
@@ -5597,20 +5572,19 @@
       "context": [
         "geothermal energy",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "geothermal energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -5618,9 +5592,9 @@
       "context": [
         "geothermal energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5632,17 +5606,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "geothermal energy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5654,7 +5628,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -5664,7 +5638,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5675,9 +5648,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "29.701835"
+      "number": "29.940812"
     },
     {
       "context": [
@@ -5685,7 +5658,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5696,7 +5668,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "1.1865"
     },
@@ -5704,20 +5676,19 @@
       "context": [
         "energy storage",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "energy storage",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "17.5"
     },
@@ -5725,9 +5696,9 @@
       "context": [
         "energy storage",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5739,17 +5710,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.970183"
+      "number": "2.994081"
     },
     {
       "context": [
         "energy storage",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5761,7 +5732,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.11865"
     },
@@ -5771,7 +5742,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5782,9 +5752,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "99.006116"
+      "number": "99.802707"
     },
     {
       "context": [
@@ -5792,7 +5762,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5803,7 +5772,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.955"
     },
@@ -5811,20 +5780,19 @@
       "context": [
         "grid expansion",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "grid expansion",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "17.5"
     },
@@ -5832,9 +5800,9 @@
       "context": [
         "grid expansion",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5846,17 +5814,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.970183"
+      "number": "2.994081"
     },
     {
       "context": [
         "grid expansion",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5868,7 +5836,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.11865"
     },
@@ -5878,7 +5846,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5889,9 +5856,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "29.701835"
+      "number": "29.940812"
     },
     {
       "context": [
@@ -5899,7 +5866,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5910,7 +5876,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "1.1865"
     },
@@ -5918,20 +5884,19 @@
       "context": [
         "electrification",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "electrification",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "43.75"
     },
@@ -5939,9 +5904,9 @@
       "context": [
         "electrification",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -5953,17 +5918,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "7.425459"
+      "number": "7.485203"
     },
     {
       "context": [
         "electrification",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -5975,7 +5940,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.296625"
     },
@@ -5985,7 +5950,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -5996,9 +5960,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "185.636468"
+      "number": "187.130075"
     },
     {
       "context": [
@@ -6006,7 +5970,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6017,7 +5980,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "7.415625"
     },
@@ -6025,20 +5988,19 @@
       "context": [
         "public transit",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "public transit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -6046,9 +6008,9 @@
       "context": [
         "public transit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6060,17 +6022,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "public transit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6082,7 +6044,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -6092,7 +6054,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6103,9 +6064,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "49.503058"
+      "number": "49.901353"
     },
     {
       "context": [
@@ -6113,7 +6074,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6124,7 +6084,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "1.9775"
     },
@@ -6132,20 +6092,19 @@
       "context": [
         "bicycle traffic",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "bicycle traffic",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "5.25"
     },
@@ -6153,9 +6112,9 @@
       "context": [
         "bicycle traffic",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6167,17 +6126,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "0.891055"
+      "number": "0.898224"
     },
     {
       "context": [
         "bicycle traffic",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6189,7 +6148,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.035595"
     },
@@ -6199,7 +6158,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6210,9 +6168,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "178.211009"
+      "number": "179.644872"
     },
     {
       "context": [
@@ -6220,7 +6178,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6231,7 +6188,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "7.119"
     },
@@ -6239,20 +6196,19 @@
       "context": [
         "speed limit",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "speed limit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "1.75"
     },
@@ -6260,9 +6216,9 @@
       "context": [
         "speed limit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6274,17 +6230,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "0.297018"
+      "number": "0.299408"
     },
     {
       "context": [
         "speed limit",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6296,7 +6252,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.011865"
     },
@@ -6306,7 +6262,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6317,9 +6272,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "297.018349"
+      "number": "299.40812"
     },
     {
       "context": [
@@ -6327,7 +6282,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6338,7 +6292,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "11.865"
     },
@@ -6346,8 +6300,8 @@
       "context": [
         "CO2 price",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated",
+        "gigatonne CO2-eq per year",
+        "assumed",
         "effective year",
         "year (unit)",
         "2025 to 2050"
@@ -6356,9 +6310,9 @@
       "words": [
         "CO2 price",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "71.092438"
     },
@@ -6366,9 +6320,9 @@
       "context": [
         "CO2 price",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6380,17 +6334,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "12.066148"
+      "number": "12.16323"
     },
     {
       "context": [
         "CO2 price",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6402,7 +6356,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.482007"
     },
@@ -6412,7 +6366,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6423,9 +6376,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "603.307382"
+      "number": "608.16152"
     },
     {
       "context": [
@@ -6433,7 +6386,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6444,7 +6396,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "24.100336"
     },
@@ -6452,20 +6404,19 @@
       "context": [
         "climate allowance",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "climate allowance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -6473,9 +6424,9 @@
       "context": [
         "climate allowance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6487,17 +6438,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "climate allowance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6509,7 +6460,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -6519,7 +6470,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6530,9 +6480,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "74.254587"
+      "number": "74.85203"
     },
     {
       "context": [
@@ -6540,7 +6490,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6551,7 +6500,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "2.96625"
     },
@@ -6559,20 +6508,19 @@
       "context": [
         "climate tariff",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "climate tariff",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "35"
     },
@@ -6580,9 +6528,9 @@
       "context": [
         "climate tariff",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6594,17 +6542,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "5.940367"
+      "number": "5.988162"
     },
     {
       "context": [
         "climate tariff",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6616,7 +6564,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.2373"
     },
@@ -6626,7 +6574,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6637,9 +6584,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "59.40367"
+      "number": "59.881624"
     },
     {
       "context": [
@@ -6647,7 +6594,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6658,7 +6604,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "2.373"
     },
@@ -6666,8 +6612,8 @@
       "context": [
         "emissions trading",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated",
+        "gigatonne CO2-eq per year",
+        "assumed",
         "effective year",
         "year (unit)",
         "2025 to 2050"
@@ -6676,9 +6622,9 @@
       "words": [
         "emissions trading",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "51.186555"
     },
@@ -6686,9 +6632,9 @@
       "context": [
         "emissions trading",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6700,17 +6646,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "8.687626"
+      "number": "8.757526"
     },
     {
       "context": [
         "emissions trading",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6722,7 +6668,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.347045"
     },
@@ -6732,7 +6678,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6743,9 +6688,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "86.876263"
+      "number": "87.575258"
     },
     {
       "context": [
@@ -6753,7 +6698,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6764,7 +6708,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.470448"
     },
@@ -6772,20 +6716,19 @@
       "context": [
         "electric mobility",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "electric mobility",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "43.75"
     },
@@ -6793,9 +6736,9 @@
       "context": [
         "electric mobility",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6807,17 +6750,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "7.425459"
+      "number": "7.485203"
     },
     {
       "context": [
         "electric mobility",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6829,7 +6772,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.296625"
     },
@@ -6839,7 +6782,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6850,9 +6792,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "371.272936"
+      "number": "374.26015"
     },
     {
       "context": [
@@ -6860,7 +6802,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6871,7 +6812,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "14.83125"
     },
@@ -6879,20 +6820,19 @@
       "context": [
         "freight transport",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "freight transport",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "14"
     },
@@ -6900,9 +6840,9 @@
       "context": [
         "freight transport",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -6914,17 +6854,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.376147"
+      "number": "2.395265"
     },
     {
       "context": [
         "freight transport",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -6936,7 +6876,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.09492"
     },
@@ -6946,7 +6886,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6957,9 +6896,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "79.204893"
+      "number": "79.842165"
     },
     {
       "context": [
@@ -6967,7 +6906,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -6978,7 +6916,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.164"
     },
@@ -6986,20 +6924,19 @@
       "context": [
         "circular economy",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "circular economy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -7007,9 +6944,9 @@
       "context": [
         "circular economy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7021,17 +6958,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "circular economy",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7043,7 +6980,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -7053,7 +6990,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7064,9 +7000,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "89.105505"
+      "number": "89.822436"
     },
     {
       "context": [
@@ -7074,7 +7010,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7085,7 +7020,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.5595"
     },
@@ -7093,20 +7028,19 @@
       "context": [
         "recycling",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "recycling",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -7114,9 +7048,9 @@
       "context": [
         "recycling",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7128,17 +7062,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "recycling",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7150,7 +7084,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -7160,7 +7094,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7171,9 +7104,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "99.006116"
+      "number": "99.802707"
     },
     {
       "context": [
@@ -7181,7 +7114,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7192,7 +7124,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.955"
     },
@@ -7200,20 +7132,19 @@
       "context": [
         "material efficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "material efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "14"
     },
@@ -7221,9 +7152,9 @@
       "context": [
         "material efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7235,17 +7166,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.376147"
+      "number": "2.395265"
     },
     {
       "context": [
         "material efficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7257,7 +7188,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.09492"
     },
@@ -7267,7 +7198,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7278,9 +7208,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "118.807339"
+      "number": "119.763248"
     },
     {
       "context": [
@@ -7288,7 +7218,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7299,7 +7228,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "4.746"
     },
@@ -7307,20 +7236,19 @@
       "context": [
         "sufficiency",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "sufficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "35"
     },
@@ -7328,9 +7256,9 @@
       "context": [
         "sufficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7342,17 +7270,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "5.940367"
+      "number": "5.988162"
     },
     {
       "context": [
         "sufficiency",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7364,7 +7292,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.2373"
     },
@@ -7374,7 +7302,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7385,9 +7312,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "594.036697"
+      "number": "598.81624"
     },
     {
       "context": [
@@ -7395,7 +7322,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7406,7 +7332,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "23.73"
     },
@@ -7414,20 +7340,19 @@
       "context": [
         "reforestation",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "reforestation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "35"
     },
@@ -7435,9 +7360,9 @@
       "context": [
         "reforestation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7449,17 +7374,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "5.940367"
+      "number": "5.988162"
     },
     {
       "context": [
         "reforestation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7471,7 +7396,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.2373"
     },
@@ -7481,7 +7406,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7492,9 +7416,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "297.018349"
+      "number": "299.40812"
     },
     {
       "context": [
@@ -7502,7 +7426,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7513,7 +7436,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "11.865"
     },
@@ -7521,20 +7444,19 @@
       "context": [
         "wetland restoration",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "wetland restoration",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -7542,9 +7464,9 @@
       "context": [
         "wetland restoration",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7556,17 +7478,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "wetland restoration",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7578,7 +7500,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -7588,7 +7510,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7599,9 +7520,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "99.006116"
+      "number": "99.802707"
     },
     {
       "context": [
@@ -7609,7 +7530,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7620,7 +7540,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "3.955"
     },
@@ -7628,20 +7548,19 @@
       "context": [
         "humus formation",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "humus formation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -7649,9 +7568,9 @@
       "context": [
         "humus formation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7663,17 +7582,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "humus formation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7685,7 +7604,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -7695,7 +7614,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7706,9 +7624,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "222.763761"
+      "number": "224.55609"
     },
     {
       "context": [
@@ -7716,7 +7634,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7727,7 +7644,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "8.89875"
     },
@@ -7735,20 +7652,19 @@
       "context": [
         "CCS",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "CCS",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -7756,9 +7672,9 @@
       "context": [
         "CCS",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7770,17 +7686,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "CCS",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7792,7 +7708,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -7802,7 +7718,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7813,9 +7728,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
@@ -7823,7 +7738,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7834,7 +7748,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -7842,20 +7756,19 @@
       "context": [
         "CCU",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "CCU",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "5.25"
     },
@@ -7863,9 +7776,9 @@
       "context": [
         "CCU",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7877,17 +7790,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "0.891055"
+      "number": "0.898224"
     },
     {
       "context": [
         "CCU",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -7899,7 +7812,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.035595"
     },
@@ -7909,7 +7822,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7920,9 +7832,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.78211"
+      "number": "1.796449"
     },
     {
       "context": [
@@ -7930,7 +7842,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -7941,7 +7852,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "0.07119"
     },
@@ -7949,20 +7860,19 @@
       "context": [
         "green hydrogen",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "green hydrogen",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -7970,9 +7880,9 @@
       "context": [
         "green hydrogen",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -7984,17 +7894,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "green hydrogen",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8006,7 +7916,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -8016,7 +7926,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8027,9 +7936,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "8.91055"
+      "number": "8.982244"
     },
     {
       "context": [
@@ -8037,7 +7946,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8048,7 +7956,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "0.35595"
     },
@@ -8056,20 +7964,19 @@
       "context": [
         "sustainable agriculture",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "sustainable agriculture",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "17.5"
     },
@@ -8077,9 +7984,9 @@
       "context": [
         "sustainable agriculture",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8091,17 +7998,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.970183"
+      "number": "2.994081"
     },
     {
       "context": [
         "sustainable agriculture",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8113,7 +8020,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.11865"
     },
@@ -8123,7 +8030,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8134,9 +8040,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "59.40367"
+      "number": "59.881624"
     },
     {
       "context": [
@@ -8144,7 +8050,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8155,7 +8060,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "2.373"
     },
@@ -8163,20 +8068,19 @@
       "context": [
         "reduced meat consumption",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "reduced meat consumption",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "35"
     },
@@ -8184,9 +8088,9 @@
       "context": [
         "reduced meat consumption",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8198,17 +8102,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "5.940367"
+      "number": "5.988162"
     },
     {
       "context": [
         "reduced meat consumption",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8220,7 +8124,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.2373"
     },
@@ -8230,7 +8134,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8241,9 +8144,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "594.036697"
+      "number": "598.81624"
     },
     {
       "context": [
@@ -8251,7 +8154,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8262,7 +8164,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "23.73"
     },
@@ -8270,20 +8172,19 @@
       "context": [
         "food waste",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "food waste",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "22.75"
     },
@@ -8291,9 +8192,9 @@
       "context": [
         "food waste",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8305,17 +8206,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "3.861239"
+      "number": "3.892306"
     },
     {
       "context": [
         "food waste",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8327,7 +8228,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.154245"
     },
@@ -8337,7 +8238,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8348,9 +8248,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "386.123853"
+      "number": "389.230556"
     },
     {
       "context": [
@@ -8358,7 +8258,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8369,7 +8268,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "15.4245"
     },
@@ -8377,20 +8276,19 @@
       "context": [
         "air travel",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "air travel",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -8398,9 +8296,9 @@
       "context": [
         "air travel",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8412,17 +8310,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "air travel",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8434,7 +8332,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -8444,7 +8342,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8455,9 +8352,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "148.509174"
+      "number": "149.70406"
     },
     {
       "context": [
@@ -8465,7 +8362,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8476,7 +8372,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "5.9325"
     },
@@ -8484,20 +8380,19 @@
       "context": [
         "CO2 standard",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "CO2 standard",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -8505,9 +8400,9 @@
       "context": [
         "CO2 standard",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8519,17 +8414,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "CO2 standard",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8541,7 +8436,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -8551,7 +8446,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8562,9 +8456,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "148.509174"
+      "number": "149.70406"
     },
     {
       "context": [
@@ -8572,7 +8466,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8583,7 +8476,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "5.9325"
     },
@@ -8591,20 +8484,19 @@
       "context": [
         "climate research",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "climate research",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "17.5"
     },
@@ -8612,9 +8504,9 @@
       "context": [
         "climate research",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8626,17 +8518,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "2.970183"
+      "number": "2.994081"
     },
     {
       "context": [
         "climate research",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8648,7 +8540,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.11865"
     },
@@ -8658,7 +8550,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8669,9 +8560,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "148.509174"
+      "number": "149.70406"
     },
     {
       "context": [
@@ -8679,7 +8570,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8690,7 +8580,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "5.9325"
     },
@@ -8698,20 +8588,19 @@
       "context": [
         "innovation",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "innovation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "26.25"
     },
@@ -8719,9 +8608,9 @@
       "context": [
         "innovation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8733,17 +8622,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "4.455275"
+      "number": "4.491122"
     },
     {
       "context": [
         "innovation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8755,7 +8644,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.177975"
     },
@@ -8765,7 +8654,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8776,9 +8664,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "222.763761"
+      "number": "224.55609"
     },
     {
       "context": [
@@ -8786,7 +8674,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8797,7 +8684,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "8.89875"
     },
@@ -8805,20 +8692,19 @@
       "context": [
         "climate finance",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "climate finance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "35"
     },
@@ -8826,9 +8712,9 @@
       "context": [
         "climate finance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8840,17 +8726,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "5.940367"
+      "number": "5.988162"
     },
     {
       "context": [
         "climate finance",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8862,7 +8748,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.2373"
     },
@@ -8872,7 +8758,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8883,9 +8768,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "59.40367"
+      "number": "59.881624"
     },
     {
       "context": [
@@ -8893,7 +8778,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8904,7 +8788,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "2.373"
     },
@@ -8912,20 +8796,19 @@
       "context": [
         "supply chain law",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "supply chain law",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "5.25"
     },
@@ -8933,9 +8816,9 @@
       "context": [
         "supply chain law",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -8947,17 +8830,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "0.891055"
+      "number": "0.898224"
     },
     {
       "context": [
         "supply chain law",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -8969,7 +8852,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.035595"
     },
@@ -8979,7 +8862,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -8990,9 +8872,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "29.701835"
+      "number": "29.940812"
     },
     {
       "context": [
@@ -9000,7 +8882,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9011,7 +8892,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "1.1865"
     },
@@ -9019,8 +8900,8 @@
       "context": [
         "subsidy reduction",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "calculated",
+        "gigatonne CO2-eq per year",
+        "assumed",
         "effective year",
         "year (unit)",
         "2025 to 2050"
@@ -9029,9 +8910,9 @@
       "words": [
         "subsidy reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "34.12437"
     },
@@ -9039,9 +8920,9 @@
       "context": [
         "subsidy reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -9053,17 +8934,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "5.791751"
+      "number": "5.838351"
     },
     {
       "context": [
         "subsidy reduction",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -9075,7 +8956,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.231363"
     },
@@ -9085,7 +8966,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9096,9 +8976,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "579.175087"
+      "number": "583.835055"
     },
     {
       "context": [
@@ -9106,7 +8986,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9117,7 +8996,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "23.136323"
     },
@@ -9125,20 +9004,19 @@
       "context": [
         "climate education",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "climate education",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -9146,9 +9024,9 @@
       "context": [
         "climate education",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -9160,17 +9038,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "climate education",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -9182,7 +9060,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -9192,7 +9070,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9203,9 +9080,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "74.254587"
+      "number": "74.85203"
     },
     {
       "context": [
@@ -9213,7 +9090,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9224,7 +9100,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "2.96625"
     },
@@ -9232,20 +9108,19 @@
       "context": [
         "digitalization",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "digitalization",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "8.75"
     },
@@ -9253,9 +9128,9 @@
       "context": [
         "digitalization",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -9267,17 +9142,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "1.485092"
+      "number": "1.497041"
     },
     {
       "context": [
         "digitalization",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -9289,7 +9164,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.059325"
     },
@@ -9299,7 +9174,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9310,9 +9184,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "29.701835"
+      "number": "29.940812"
     },
     {
       "context": [
@@ -9320,7 +9194,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9331,7 +9204,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "1.1865"
     },
@@ -9339,20 +9212,19 @@
       "context": [
         "international agreement",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "international agreement",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "number": "52.5"
     },
@@ -9360,9 +9232,9 @@
       "context": [
         "international agreement",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "social cost of carbon",
         "EUR per tonne",
         "2020",
@@ -9374,17 +9246,17 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated"
+        "assumed"
       ],
-      "number": "8.91055"
+      "number": "8.982244"
     },
     {
       "context": [
         "international agreement",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "welfare cost of carbon",
         "htp per tonne",
         "2020",
@@ -9396,7 +9268,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated"
+        "assumed"
       ],
       "number": "0.35595"
     },
@@ -9406,7 +9278,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9417,9 +9288,9 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated"
+        "assumed"
       ],
-      "number": "8.91055"
+      "number": "8.982244"
     },
     {
       "context": [
@@ -9427,7 +9298,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "initial effort",
         "person year",
         "assumed"
@@ -9438,7 +9308,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated"
+        "assumed"
       ],
       "number": "0.35595"
     },
@@ -9446,21 +9316,20 @@
       "context": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "base",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "base"
       ],
       "number": "17.5"
@@ -9469,9 +9338,9 @@
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "base",
         "social cost of carbon",
         "EUR per tonne",
@@ -9484,18 +9353,18 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
+        "assumed",
         "base"
       ],
-      "number": "2.970183"
+      "number": "2.994081"
     },
     {
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "base",
         "welfare cost of carbon",
         "htp per tonne",
@@ -9508,7 +9377,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
+        "assumed",
         "base"
       ],
       "number": "0.11865"
@@ -9519,7 +9388,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "base",
         "initial effort",
         "person year",
@@ -9531,10 +9399,10 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated",
+        "assumed",
         "base"
       ],
-      "number": "297.018349"
+      "number": "299.40812"
     },
     {
       "context": [
@@ -9542,7 +9410,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "base",
         "initial effort",
         "person year",
@@ -9554,7 +9421,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated",
+        "assumed",
         "base"
       ],
       "number": "11.865"
@@ -9563,21 +9430,20 @@
       "context": [
         "CBAM calculation",
         "reduction potential",
-        "gigatonne CO2eq per year",
-        "assumed",
+        "gigatonne CO2-eq per year",
         "high",
         "effective year",
         "year (unit)",
         "2025 to 2050",
-        "calculated"
+        "assumed"
       ],
       "formula": "cumulative avoided emission",
       "words": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "high"
       ],
       "number": "96.25"
@@ -9586,9 +9452,9 @@
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "high",
         "social cost of carbon",
         "EUR per tonne",
@@ -9601,18 +9467,18 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
+        "assumed",
         "high"
       ],
-      "number": "16.336009"
+      "number": "16.467447"
     },
     {
       "context": [
         "CBAM calculation",
         "avoided emission",
-        "gigatonne CO2eq",
+        "gigatonne CO2-eq",
         "2025 to 2050",
-        "calculated",
+        "assumed",
         "high",
         "welfare cost of carbon",
         "htp per tonne",
@@ -9625,7 +9491,7 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
+        "assumed",
         "high"
       ],
       "number": "0.652575"
@@ -9636,7 +9502,6 @@
         "potential gain",
         "trillion",
         "EUR",
-        "calculated",
         "high",
         "initial effort",
         "person year",
@@ -9648,10 +9513,10 @@
         "gain per effort",
         "billion",
         "EUR per person year",
-        "calculated",
+        "assumed",
         "high"
       ],
-      "number": "1633.600917"
+      "number": "1646.744659"
     },
     {
       "context": [
@@ -9659,7 +9524,6 @@
         "potential gain",
         "billion",
         "htp",
-        "calculated",
         "high",
         "initial effort",
         "person year",
@@ -9671,7 +9535,7 @@
         "gain per effort",
         "million",
         "htp per person year",
-        "calculated",
+        "assumed",
         "high"
       ],
       "number": "65.2575"

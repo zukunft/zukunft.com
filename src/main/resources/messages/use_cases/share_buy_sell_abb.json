@@ -241,7 +241,8 @@
       "name": "enterprise"
     },
     {
-      "name": "multiple"
+      "name": "multiple",
+      "description": "more than one, or in valuation the factor that turns a measure such as earnings into a value, so the data uses the triple of the meaning"
     },
     {
       "name": "consensus"
@@ -417,7 +418,7 @@
       "name": "backlog"
     },
     {
-      "name": "book-to-bill"
+      "name": "bill"
     },
     {
       "name": "revenue"
@@ -480,7 +481,10 @@
       "name": "centre"
     },
     {
-      "name": "52-week"
+      "name": "52"
+    },
+    {
+      "name": "week"
     },
     {
       "name": "high"
@@ -670,10 +674,6 @@
       "description": "the symbol shown behind a number that is a percentage per year"
     },
     {
-      "name": "CHF/USD",
-      "description": "the symbol shown behind an exchange rate in Swiss francs per US dollar"
-    },
-    {
       "name": "decimals"
     },
     {
@@ -710,14 +710,36 @@
       "view": "Calculator"
     },
     {
+      "name": "share (equity)",
+      "description": "one unit of ownership in a company, which the share price, the earnings per share and the number of shares count in",
+      "from": "share",
+      "verb": "must be one of",
+      "to": "equity",
+      "refs": [
+        {
+          "name": "Share_(finance)",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11692",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "earnings per share",
       "from": "earnings",
       "verb": "per",
-      "to": "share",
+      "to": "share (equity)",
       "description": "the net income attributable to the shareholders divided by the weighted number of shares",
       "refs": [
         {
           "name": "Earnings_per_share",
           "type": "wikipedia"
+        },
+        {
+          "name": "Q1134378",
+          "type": "wikidata"
         }
       ]
     },
@@ -974,6 +996,23 @@
       "description": "the multiple the reader considers fair for the business"
     },
     {
+      "name": "price-earnings",
+      "from": "price",
+      "verb": "and",
+      "to": "earnings"
+    },
+    {
+      "name": "price-earnings ratio",
+      "from": "ratio",
+      "verb": "of",
+      "to": "price-earnings"
+    },
+    {
+      "from": "P/E",
+      "verb": "is an acronym for",
+      "to": "price-earnings ratio"
+    },
+    {
       "name": "fair P/E",
       "from": "P/E",
       "verb": "kind of",
@@ -1009,8 +1048,15 @@
       "description": "the price a valuation method or an analyst expects the share to be worth"
     },
     {
-      "name": "earnings multiple",
+      "name": "multiple (valuation)",
+      "description": "the factor that turns a measure such as earnings or EBITA into a value of a company",
       "from": "multiple",
+      "verb": "must be one of",
+      "to": "valuation"
+    },
+    {
+      "name": "earnings multiple",
+      "from": "multiple (valuation)",
       "verb": "of",
       "to": "earnings",
       "description": "the valuation method that multiplies the earnings per share by a fair price-earnings ratio"
@@ -1030,7 +1076,7 @@
     },
     {
       "name": "enterprise value multiple",
-      "from": "multiple",
+      "from": "multiple (valuation)",
       "verb": "of",
       "to": "enterprise value",
       "description": "the valuation method that multiplies the EBITA by a fair EV/EBITA and subtracts the net debt"
@@ -1144,6 +1190,12 @@
       "description": "a ratio of the price to a figure of the company, as the market values the share today"
     },
     {
+      "name": "52-week",
+      "from": "week",
+      "verb": "of",
+      "to": "52"
+    },
+    {
       "name": "52-week high",
       "from": "high",
       "verb": "kind of",
@@ -1161,6 +1213,12 @@
       "verb": "of",
       "to": "orders",
       "description": "the orders received but not yet delivered"
+    },
+    {
+      "name": "book-to-bill",
+      "from": "book",
+      "verb": "per",
+      "to": "bill"
     },
     {
       "name": "gross margin",
@@ -3854,11 +3912,6 @@
       "to": "percent per year"
     },
     {
-      "from": "CHF/USD",
-      "verb": "is symbol for",
-      "to": "CHF per USD"
-    },
-    {
       "name": "read only",
       "from": "only",
       "verb": "kind of",
@@ -4656,6 +4709,7 @@
         "assumed"
       ],
       "number": "8.3",
+      "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
       "description": "6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025"
     },
     {
@@ -5507,7 +5561,8 @@
         "USD",
         "assumed"
       ],
-      "number": "3.75"
+      "number": "3.75",
+      "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD"
     },
     {
       "words": [
@@ -5544,7 +5599,9 @@
         "CHF",
         "assumed"
       ],
-      "number": "77"
+      "number": "77",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
+      "description": "the mean of the nine targets, 693 / 9 = 77"
     },
     {
       "words": [
@@ -5640,6 +5697,7 @@
         "assumed"
       ],
       "number": "88",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "the UBS target"
     },
     {
@@ -5687,6 +5745,7 @@
         "assumed"
       ],
       "number": "57",
+      "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
       "description": "the Jefferies target"
     },
     {

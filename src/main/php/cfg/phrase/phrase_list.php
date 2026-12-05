@@ -2066,15 +2066,19 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
+     * the phrases of this list with the given type, added without a new ready check, because they are in this list
+     * already and a triple of the system phrases is often known by its id, name and type only e.g. "megawatt hour"
+     * as the to of a symbol triple, whose formula would otherwise not be preloaded
+     *
      * @param string $phr_typ code_id of the type that should be selected
-     * @return phrase_list
+     * @return phrase_list the phrases of this list with the type
      */
     function get_by_type(string $phr_typ): phrase_list
     {
         $lst = new phrase_list($this->get_user());
         foreach ($this->lst() as $phr) {
             if ($phr->is_type($phr_typ)) {
-                $lst->add_by_key($phr);
+                $lst->add_direct($phr);
             }
         }
         return $lst;

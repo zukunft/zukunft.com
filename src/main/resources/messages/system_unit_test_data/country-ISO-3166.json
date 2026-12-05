@@ -1268,7 +1268,10 @@
       "name": "SOM"
     },
     {
-      "name": "South Africa"
+      "name": "south"
+    },
+    {
+      "name": "Africa"
     },
     {
       "name": "ZAF"
@@ -1278,9 +1281,6 @@
     },
     {
       "name": "SGS"
-    },
-    {
-      "name": "South Sudan"
     },
     {
       "name": "SSD"
@@ -2642,6 +2642,8 @@
       "to": "ISO 3166 Alpha-3 code"
     },
     {
+      "name": "ETH (Ethiopia)",
+      "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
       "from": "ETH",
       "verb": "is symbol for",
       "to": "Ethiopia"
@@ -4692,6 +4694,12 @@
       "to": "Somalia"
     },
     {
+      "name": "South Africa",
+      "from": "south",
+      "verb": "of",
+      "to": "Africa"
+    },
+    {
       "from": "South Africa",
       "verb": "is a",
       "to": "country"
@@ -4720,6 +4728,12 @@
       "from": "SGS",
       "verb": "is symbol for",
       "to": "South Georgia and the South Sandwich Islands"
+    },
+    {
+      "name": "South Sudan",
+      "from": "south",
+      "verb": "of",
+      "to": "Sudan"
     },
     {
       "from": "South Sudan",

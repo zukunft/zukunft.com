@@ -33,7 +33,10 @@
       "name": "hide"
     },
     {
-      "name": "one-click"
+      "name": "click"
+    },
+    {
+      "name": "one"
     },
     {
       "name": "example"
@@ -317,6 +320,12 @@
       "to": "loss"
     },
     {
+      "name": "one-click",
+      "from": "click",
+      "verb": "kind of",
+      "to": "one"
+    },
+    {
       "name": "one-click hide",
       "from": "hide",
       "verb": "with",
@@ -571,7 +580,7 @@
     },
     {
       "name": "one-click hide gain for populism assumption potential loss hint",
-      "description": "Trillion EUR per year, the loss of the populism row of the start page table: 3.6 % of the world GDP of 110 trillion EUR, built on the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}; the loss calculator of populism explains it",
+      "description": "Trillion EUR per year, the loss of the populism row of the start page table: 3.6 % of the world GDP of 110 trillion EUR, built on the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}; the loss calculator of populism explains it",
       "from": "one-click hide gain for populism assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -818,7 +827,7 @@
     },
     {
       "name": "one-click hide gain for populism note literature",
-      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (Kiel Working Paper)}. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.24 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.38 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
+      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.24 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.38 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
       "from": "one-click hide gain for populism notes",
       "verb": "has a",
       "to": "one-click hide loss reduction"
@@ -855,7 +864,7 @@
     {
       "name": "one-click hide loss reduction formula",
       "description": "the share of the potential loss of populism that one-click hide avoids: the part of populism that spreads online times the share of it that hiding removes times the share of the social media use where the button is used",
-      "expression": "\"one-click hide loss reduction\" = \"one-click hide reach\" * \"one-click hide effect\" * \"one-click hide usage\"",
+      "expression": "\"one-click hide loss reduction\",\"percent\" = \"one-click hide reach\" * \"one-click hide effect\" * \"one-click hide usage\"",
       "latex": "\\text{one-click hide loss reduction} = \\text{one-click hide reach} \\cdot \\text{one-click hide effect} \\cdot \\text{one-click hide usage}",
       "assigned": [
         "one-click hide effect",
@@ -866,16 +875,22 @@
     {
       "name": "one-click hide gain formula",
       "description": "the potential gain of one-click hide in trillion EUR per year: the potential loss of populism times the share of it that one-click hide avoids, so that the gain is never bigger than the loss",
-      "expression": "\"potential gain\" = \"potential loss\" * \"one-click hide loss reduction\"",
+      "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"one-click hide loss reduction\"",
       "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{one-click hide loss reduction}",
       "assigned_word": "one-click hide loss reduction"
     }
   ],
   "sources": [
     {
-      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
-      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
       "type": "PDF"
     },
     {
@@ -1058,6 +1073,46 @@
       ],
       "description": "the fulfillment probability of one-click hide in the populism solutions comparison: likely to be done, because the platforms can add it themselves",
       "number": 0.6
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "one-click hide gain for populism 2026",
+        "assumed",
+        "one-click hide effect",
+        "one-click hide reach",
+        "one-click hide usage",
+        "percent"
+      ],
+      "formula": "one-click hide loss reduction formula",
+      "words": [
+        "one-click hide gain for populism 2026",
+        "one-click hide loss reduction",
+        "percent"
+      ],
+      "number": "1",
+      "note": "1 * 1 * 1"
+    },
+    {
+      "context": [
+        "one-click hide gain for populism 2026",
+        "EUR",
+        "assumed",
+        "one-click hide loss reduction",
+        "percent",
+        "potential loss",
+        "trillion"
+      ],
+      "formula": "one-click hide gain formula",
+      "words": [
+        "one-click hide gain for populism 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "4",
+      "note": "4 * 1"
     }
   ]
 }

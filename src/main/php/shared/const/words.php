@@ -80,9 +80,9 @@ class words
 
     // for the system setup and all pods of zukunft.com
     const string POD = 'pod';
-    const int POD_ID = 284;
+    const int POD_ID = 285;
     const string MASTER_POD_NAME = 'zukunft.com';
-    const int MASTER_POD_NAME_ID = 293;
+    const int MASTER_POD_NAME_ID = 294;
     const string JOB = 'job';
     const string USER = 'user';
     const string FRONTEND = 'frontend';
@@ -131,12 +131,12 @@ class words
     const string CALCULATION_COM = 'A calculation is a deliberate mathematical process that transforms one or more inputs into one or more outputs or results';
     const string CATEGORY = 'category';
     const string CH = 'Switzerland';
-    const int CH_ID = 287;
+    const int CH_ID = 288;
     const string CHANGE = 'change';
     const string CHANGES = 'changes';
     const string CHECK = 'check';
     const string CHF = 'CHF';
-    const int CHF_ID = 550;
+    const int CHF_ID = 555;
     const string COLUMNS = 'columns';
     const string COMBINATION = 'combination';
     const string COMPONENT = 'component';
@@ -155,7 +155,7 @@ class words
     const string DATABASE = 'database';
     const string DATABASE_COM = 'An organized collection of data stored and accessed electronically.';
     const string DAY = 'day';
-    const int DAY_ID = 102;
+    const int DAY_ID = 103;
     const string DAYS = 'days';
     const string DECIMAL = 'decimal';
     const string DECODE = 'decode';
@@ -179,7 +179,7 @@ class words
     // a number with this phrase is a multiplier, so it is shown as e.g. "13.2 x"
     // (see phrase_types::FACTOR and problem_gdp_mismeasurement.json)
     const string FACTOR = 'factor';
-    const int FACTOR_ID = 229;
+    const int FACTOR_ID = 230;
     const string FACTOR_COM = 'how many times bigger one number is than the number it is compared with';
     const string FACTORS = 'factors';
     const string FILE = 'file';
@@ -192,7 +192,7 @@ class words
     const string FULL = 'full';
     const string FUTURE = 'future';
     const string HAPPY = 'happy';
-    const int HAPPY_ID = 358;
+    const int HAPPY_ID = 359;
     const string HARDWARE = 'hardware';
     const string HTML = 'html';
     const string IMPACT = 'impact';
@@ -203,7 +203,7 @@ class words
     const string IP = 'ip';
     const string IP_RANGES = 'ip-ranges';
     const string LAUNCH = 'launch';
-    const int LAUNCH_ID = 279;
+    const int LAUNCH_ID = 280;
     const string LAYOUT = 'layout';
     const string LAYOUT_COM = 'the settings to position the components on the screen';
     const string LEVEL = 'level';
@@ -236,11 +236,11 @@ class words
     const string NAME = 'name';
     const string NETWORK = 'network';
     const string NUMBER = 'number';
-    const int NUMBER_ID = 137;
+    const int NUMBER_ID = 138;
     const string PAGE = 'page';
     const string PATH = 'path';
     const string PCT = 'percent';
-    const int PCT_ID = 226;
+    const int PCT_ID = 227;
     // the qualifier of an estimate
     const string ASSUMED = 'assumed';
     // the qualifier of the output of a model, e.g. a value that a formula cannot calculate
@@ -271,9 +271,9 @@ class words
     const string PHRASE = 'phrase';
     const string PODS = 'pods';
     const string POINT = 'point';
-    const int POINT_ID = 285;
+    const int POINT_ID = 286;
     const string POINTS = 'points';
-    const int POINTS_ID = 360;
+    const int POINTS_ID = 361;
     const string PRECISE = 'precise';
     const string PREDICTION = 'prediction';
     const string PRELOAD = 'preload';
@@ -315,26 +315,26 @@ class words
     const string THRESHOLD = 'threshold';
     const string TIME = 'time';
     const string TIME_COM = 'Time is the continued sequence of existence and events that occurs in an apparently irreversible succession from the past, through the present, into the future';
-    const int TIME_ID = 99;
+    const int TIME_ID = 100;
     const string TITLE = 'title';
     const string TOLERANCE = 'tolerance';
     const string TOOLTIP = 'tooltip';
     const string TOP = 'top';
     const string TOTAL_PRE = 'total';
-    const int TOTAL_ID = 477;
+    const int TOTAL_ID = 484;
     const string TRIPLES = 'triples';
     const string TRUSTED = 'trusted';
     const string TYPE = 'type';
     const string UPDATE = 'update';
     const string UPDATES = 'updates';
     const string URL = 'url';
-    const int URL_ID = 288;
+    const int URL_ID = 289;
     const string USAGE = 'usage';
     const string VALIDATE = 'validate';
     const string VALUE = 'value';
     const string VALUES = 'values';
     const string VERBS = 'verbs';
-    const int VERBS_ID = 908;
+    const int VERBS_ID = 898;
     const string VERSION = 'version';
     const string VERY = 'very';
     const string VIEW = 'view';
@@ -342,7 +342,7 @@ class words
     const string WARNING = 'warning';
     const string WEB = 'web';
     const string WEEK = 'week';
-    const int WEEK_ID = 103;
+    const int WEEK_ID = 104;
     const string WEIGHTS = 'weights';
     const string WORD = 'word';
     const string WORDS = 'words';
@@ -351,7 +351,7 @@ class words
     // checks that the description of the internal word is unchanged
     const string YEAR_COM = 'A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.';
     const string YEAR_CAP = 'year';
-    const int YEAR_CAP_ID = 105;
+    const int YEAR_CAP_ID = 106;
 
     // the keys of the named table designs of config.yaml user > default > frontend > layout > table
     const string DESIGN = 'design';

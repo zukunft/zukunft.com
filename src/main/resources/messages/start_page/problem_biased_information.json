@@ -12,8 +12,7 @@
       "name": "biased"
     },
     {
-      "name": "information",
-      "description": "message provided to the participant about the correct response"
+      "name": "information"
     },
     {
       "name": "Delphi"
@@ -182,7 +181,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -274,9 +274,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -373,7 +373,6 @@
       "words": [
         "biased information",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "8.888889",
@@ -621,7 +620,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

@@ -69,6 +69,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
+use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
@@ -96,6 +97,8 @@ class phrase_data_read_tests
 
     function run(test_cleanup $t): void
     {
+        global $sys;
+
         // init
         $lib = new library();
         $phd = new phrase_data();
@@ -192,6 +195,8 @@ class phrase_data_read_tests
         $phr_split = new phrase($t->usr1);
         $phr_split->load_by_name(triple_names::EXAMPLE_PORTFOLIO_SPLIT, $msg);
         $split_vars = $phd->export_json($phr_split->id(), phrase_data_walks::FROM, false, $msg);
+        // read before the assert, which starts the next section of the time report
+        $split_times = $sys->times->section_report();
         $split_names = $this->names($split_vars[json_fields::TRIPLES] ?? []);
         $t->assert_contains($test_name, $split_names, [triple_names::FIRST_CHILD_PORTFOLIO_INSTANCE], $t::TIMEOUT_LIMIT_IMPORT);
         $t->assert_msg($test_name, $msg);
@@ -199,6 +204,13 @@ class phrase_data_read_tests
         // negative: the instances are only added for the page that has the repeated input
         $test_name = '... but a page without the repeated input does not';
         $t->assert_contains_not($test_name, $trp_names, [triple_names::FIRST_CHILD_PORTFOLIO_INSTANCE]);
+        // a slow phrase data names in the time report which part of it takes the time besides the database
+        $test_name = 'the time report of the phrase data names the walk';
+        $t->assert_text_contains($test_name, $split_times, system_time_type::PHRASE_DATA_WALK);
+        $test_name = '... and the completion of the phrases';
+        $t->assert_text_contains($test_name, $split_times, system_time_type::PHRASE_DATA_PHRASES);
+        $test_name = '... and the json of the answer';
+        $t->assert_text_contains($test_name, $split_times, system_time_type::PHRASE_DATA_EXPORT);
 
         $t->subheader($ts . 'from walk of a page independent table');
         $test_name = 'the phrase data of a page independent table contains the results of its rows';
@@ -378,7 +390,10 @@ class phrase_data_read_tests
         // negative: a phrase that does not exist has no data and the user is told why
         $test_name = 'the phrase data of a missing phrase is empty';
         $missing_vars = $phd->export_json(triple_names::MISSING_PHRASE_ID, phrase_data_walks::DEFAULT, false, $msg);
+        $missing_times = $sys->times->section_report();
         $t->assert($test_name, $missing_vars, []);
+        $test_name = '... so its time report names no part of the phrase data';
+        $t->assert_text_not_contains($test_name, $missing_times, system_time_type::PHRASE_DATA_WALK);
         $test_name = '... and names the missing phrase id';
         $t->assert_msg_false($test_name, $msg, (string)triple_names::MISSING_PHRASE_ID);
         $msg->reset();

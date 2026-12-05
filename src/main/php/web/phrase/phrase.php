@@ -50,6 +50,7 @@ include_once html_paths::VERB . 'verb_list.php';
 include_once html_paths::WORD . 'triple.php';
 // after the triple, which loads the reference classes in the order they need
 include_once html_paths::REF . 'ref.php';
+include_once html_paths::SHARED_CONST . 'chars.php';
 include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST . 'words.php';
@@ -74,6 +75,7 @@ use Zukunft\ZukunftCom\main\php\web\verb\verb_list;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -252,7 +254,8 @@ class phrase extends combine_named
     function get_verb(): ?verb
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_verb();
+            // null safe, because a phrase without an object counts as a triple and the unit symbol asks every phrase
+            return $this->obj()?->get_verb();
         } else {
             return null;
         }
@@ -273,7 +276,7 @@ class phrase extends combine_named
     function get_from(): ?phrase
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_from();
+            return $this->obj()?->get_from();
         } else {
             return null;
         }
@@ -282,7 +285,7 @@ class phrase extends combine_named
     function get_to(): ?phrase
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_to();
+            return $this->obj()?->get_to();
         } else {
             return null;
         }
@@ -468,14 +471,29 @@ class phrase extends combine_named
     /**
      * the name of the symbol that stands for this phrase, e.g. "%" for percent or "x" for the
      * factor, taken from the request cache, which knows the symbol only if the page has loaded
-     * the triple that defines it (see phrase_list::symbol_of)
+     * the triple that defines it (see phrase_list::symbol_of); a quotient or a product without
+     * an own symbol shows the symbols of its parts e.g. "kWh/kWp·a" for {{kWh per kWp} per year}
      *
      * the symbol is nowhere coded, so an empty result is a normal state and never an error: the
      * caller then shows the number without the symbol and names the phrase like any other
      *
-     * @return string the symbol name, empty if the cache knows no symbol of this phrase
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbol name, empty if the cache knows no symbol of this phrase and it is no quotient or product
      */
     function symbol_name(user_message $msg): string
+    {
+        $result = $this->own_symbol_name($msg);
+        if ($result == '') {
+            $result = $this->derived_symbol_name($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbol of this phrase that the request cache knows e.g. "kWh", empty if it knows none
+     */
+    private function own_symbol_name(user_message $msg): string
     {
         global $ui_sys;
 
@@ -488,6 +506,72 @@ class phrase extends combine_named
             }
         }
         return $symbol?->name() ?? '';
+    }
+
+    /**
+     * a unit like kWh/kWp·a is no word but built from the symbols of the parts of its triple, each falling back to
+     * its name, so that nothing is lost; a quotient whose from is a quotient joins the second divisor with "·",
+     * because a unit symbol has one slash only, and every other derived part is set in brackets
+     *
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbols of the parts joined by "/" or "⋅", empty if this phrase is no quotient or product
+     */
+    private function derived_symbol_name(user_message $msg): string
+    {
+        $result = '';
+        $op = $this->unit_operator();
+        $from = $this->get_from();
+        $to = $this->get_to();
+        if ($op == chars::DIV and $from->derived_operator($msg) == chars::DIV) {
+            $result = $from->unit_text($msg) . chars::UNIT_DIVISOR_JOIN . $to->unit_part_text($msg);
+        } elseif ($op != '') {
+            $result = $from->unit_part_text($msg) . $op . $to->unit_part_text($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the operator of a unit symbol by the verb of this triple: "/" for per, "⋅" for times, empty for
+     *                another verb, a word or a triple without both parts
+     */
+    private function unit_operator(): string
+    {
+        $result = '';
+        if ($this->get_from() != null and $this->get_to() != null) {
+            $result = match ($this->get_verb()?->get_code_id()) {
+                verbs::PER => chars::DIV,
+                verbs::TIMES => chars::UNIT_TIMES,
+                default => '',
+            };
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the operator of the symbol that is derived for this phrase, empty if it has an own symbol
+     */
+    private function derived_operator(user_message $msg): string
+    {
+        $result = '';
+        if ($this->own_symbol_name($msg) == '') {
+            $result = $this->unit_operator();
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the unit text of this phrase as a part of a quotient or a product, in brackets if it is derived
+     *                itself e.g. "CHF/(kW⋅h)", so that the symbol reads as the triple means it
+     */
+    private function unit_part_text(user_message $msg): string
+    {
+        $result = $this->unit_text($msg);
+        if ($this->derived_operator($msg) != '') {
+            $result = chars::BRACKET_OPEN . $result . chars::BRACKET_CLOSE;
+        }
+        return $result;
     }
 
     /**

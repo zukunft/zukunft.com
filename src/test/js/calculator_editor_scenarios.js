@@ -261,8 +261,23 @@ const IMPORT_FILE_NAME_ATTR = "data-name";
 /* the name and the text of a file that is no json */
 const NO_JSON_NAME = "no_json.json";
 const NO_JSON_TEXT = "this is no json";
+/* the name and the text of a file with a word that is also the name of a triple and a triple that exists twice,
+   the same as use_case_ui_tests INVALID_NAME, INVALID_WORD and INVALID_KEY */
+const INVALID_NAME = "invalid_names.json";
+const INVALID_TEXT = JSON.stringify({
+    words: [{name: "solar power"}, {name: "solar"}, {name: "power"}, {name: "grid"}],
+    triples: [{name: "solar power", from: "solar", verb: "is a", to: "power"},
+        {from: "grid", verb: "has a", to: "power"}, {from: "grid", verb: "has a", to: "power"}]
+});
 /* the time between two checks of the step that an import has reached */
 const WAIT_STEP_MS = 10;
+
+/* the url of the link to the format of the file next to the import button, empty if the link is hidden */
+function docsLink() {
+    const link = document.getElementById("btnImportDocs");
+    const result = link.hidden ? "" : link.getAttribute("href");
+    return result;
+}
 
 /* the promise that ends when the check is true; a check that never gets true leaves the scenario unended */
 function waitFor(check) {
@@ -310,8 +325,26 @@ const SCENARIOS = {
             return imp.calls.length > 1;
         }).then(function () {
             const phrase = document.getElementById("phraseIn").value;
-            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, phrase: phrase});
+            const docs = docsLink();
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, phrase: phrase, docs: docs});
         });
+    },
+    /* the user presses Import and chooses a file whose names are wrong, which the editor lists in a notice */
+    import_invalid: function () {
+        const imp = pressImport(new File([INVALID_TEXT], INVALID_NAME, {type: "application/json"}));
+        const host = document.getElementById("noticeHost");
+        return waitFor(function () {
+            return host.textContent.includes(INVALID_NAME);
+        }).then(function () {
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, notice: host.textContent});
+        });
+    },
+    /* the editor without a pod, e.g. of a file page, has neither the import button nor the link to the format */
+    import_offline: function () {
+        SOURCE.online = false;
+        refreshStatus();
+        const shown = !document.getElementById("btnImport").hidden;
+        messageElement.textContent = JSON.stringify({shown: shown, docs: docsLink()});
     },
     /* the user presses Import and chooses a file that is no json, which the editor names in a notice */
     import_no_json: function () {

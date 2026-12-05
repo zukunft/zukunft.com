@@ -1,0 +1,999 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "wealth concentration loss 2026",
+      "description": "the page phrase of the loss calculator of wealth concentration, which finds the lists and the texts of the page through wealth concentration loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the wealth concentration row of the start page: the growth of the GDP that is lost each year because the inequality is above a reference level, the growth lost per Gini point times the Gini points above the reference, applied to the world GDP. The income Gini is the measured proxy of the wealth concentration. With the default inputs it reproduces the 1.4 trillion EUR per year of the start page, 110.05 trillion EUR times 1.27 percent.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "wealth"
+    },
+    {
+      "name": "concentration"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "growth"
+    },
+    {
+      "name": "Gini"
+    },
+    {
+      "name": "coefficient"
+    },
+    {
+      "name": "reference"
+    },
+    {
+      "name": "excess"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "wealth concentration",
+      "description": "concentration of money and power that destroys democratic participation (concept paper section 5)",
+      "from": "concentration",
+      "verb": "of",
+      "to": "wealth",
+      "refs": [
+        {
+          "name": "Distribution_of_wealth",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "growth loss",
+      "from": "loss",
+      "verb": "of",
+      "to": "growth",
+      "description": "the growth of the GDP per capita that is lost compared to a counterfactual without the cause"
+    },
+    {
+      "name": "Gini coefficient",
+      "from": "coefficient",
+      "verb": "of",
+      "to": "Gini",
+      "description": "measure of statistical dispersion for income/wealth inequality",
+      "refs": [
+        {
+          "name": "Gini_coefficient",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "wealth concentration loss",
+      "description": "the potential loss of wealth concentration, the growth of the GDP that is lost each year because the inequality is above a reference level; the base phrase of the loss calculator with its lists and texts",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "wealth concentration"
+    },
+    {
+      "name": "wealth concentration loss 2026",
+      "description": "the page phrase of the loss calculator of wealth concentration, which finds the lists and the texts of the page through wealth concentration loss",
+      "from": "wealth concentration loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "wealth concentration loss calculator",
+      "description": "the loss calculator makes the wealth concentration row of the start page more precise by the growth that the inequality costs",
+      "from": "wealth concentration loss 2026",
+      "verb": "refines",
+      "to": "wealth concentration"
+    },
+    {
+      "name": "wealth concentration loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the wealth concentration row of the start page and not its potential gain",
+      "from": "wealth concentration loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "wealth concentration loss Gini coefficient",
+      "description": "the average net income Gini index of the countries on the scale from 0, everybody has the same, to 100, one person has everything; the measured proxy of the wealth concentration",
+      "from": "Gini coefficient",
+      "verb": "of",
+      "to": "wealth concentration loss"
+    },
+    {
+      "name": "wealth concentration loss reference Gini coefficient",
+      "description": "the Gini index of a low inequality that costs no growth; the loss calculator counts only the inequality above it",
+      "from": "wealth concentration loss Gini coefficient",
+      "verb": "kind of",
+      "to": "reference"
+    },
+    {
+      "name": "wealth concentration loss growth drag",
+      "description": "the share of the GDP growth of one year that is lost per Gini point of more inequality",
+      "from": "growth loss",
+      "verb": "of",
+      "to": "wealth concentration loss"
+    },
+    {
+      "name": "wealth concentration loss Gini excess",
+      "description": "the Gini points of the inequality above the reference level",
+      "from": "excess",
+      "verb": "of",
+      "to": "wealth concentration loss Gini coefficient"
+    },
+    {
+      "name": "wealth concentration loss share",
+      "description": "the potential loss of wealth concentration as share of the world GDP",
+      "from": "share",
+      "verb": "of",
+      "to": "wealth concentration loss"
+    },
+    {
+      "name": "wealth concentration loss per year",
+      "description": "the potential loss of wealth concentration in one year: the loss share times the world GDP",
+      "from": "wealth concentration loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field wealth concentration loss Gini coefficient",
+      "from": "wealth concentration loss Gini coefficient",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field wealth concentration loss reference Gini coefficient",
+      "from": "wealth concentration loss reference Gini coefficient",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field wealth concentration loss growth drag",
+      "from": "wealth concentration loss growth drag",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "wealth concentration loss label",
+      "description": "Potential loss of wealth concentration",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss hint",
+      "description": "A high inequality lowers the growth of the economy, because the poorer families invest less in the education of their children and the periods of growth end sooner. The page estimates the growth lost each year from the Gini points above a low reference level. With the default inputs it gives the 1.4 trillion EUR per year of the wealth concentration row of the start page: 1.27 % of the world GDP of 110.05 trillion EUR.",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss more",
+      "description": "The studies that link the inequality to the growth measure the income inequality, which is the closest measured proxy of the wealth concentration. In a panel of countries an increase of the net Gini by 5 points, from 37 to 42, lowers the growth on average by 0.5 percentage points per year, so 0.1 percentage points per Gini point {source:Ostry, Berg & Tsangarides (2014)}; the OECD finds 0.35 percentage points per year for a rise of 3 Gini points, 0.12 per point, driven by the gap between the bottom four deciles and the rest {source:OECD (2014) Focus on Inequality and Growth}. The average Gini index of the countries was 38 in 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}. The page counts the Gini points above a reference level of low inequality, multiplies them by the growth lost per point and applies the share to the world GDP {source:IMF World Economic Outlook 2024}; the result is the GDP that one year of lower growth does not create. The lost growth adds up over the years, so the loss of a later year is bigger; set the reference to 30, the Gini above which the mortality rises faster {source:Kondo et al. (2009)}, to see a more cautious estimate.",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "wealth concentration loss inputs",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "wealth concentration loss input Gini coefficient",
+      "from": "wealth concentration loss inputs",
+      "verb": "has a",
+      "to": "wealth concentration loss Gini coefficient"
+    },
+    {
+      "name": "wealth concentration loss input Gini coefficient label",
+      "description": "Average Gini index of the countries",
+      "from": "wealth concentration loss input Gini coefficient",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss input Gini coefficient hint",
+      "description": "Unweighted average of the income Gini index of all countries, 0 to 100: 36 in 1988, 41 in 1998 and 38 in 2013 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}",
+      "from": "wealth concentration loss input Gini coefficient",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss input Gini coefficient slider",
+      "from": "wealth concentration loss input Gini coefficient",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "wealth concentration loss input reference Gini coefficient",
+      "from": "wealth concentration loss inputs",
+      "verb": "has a",
+      "to": "wealth concentration loss reference Gini coefficient"
+    },
+    {
+      "name": "wealth concentration loss input reference Gini coefficient label",
+      "description": "Gini index without growth loss",
+      "from": "wealth concentration loss input reference Gini coefficient",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss input reference Gini coefficient hint",
+      "description": "The inequality that costs no growth, about the level of the most equal countries; assumed so that the default gives the 1.4 trillion EUR per year of the start page; 30, the Gini above which the mortality rises faster {source:Kondo et al. (2009)}, gives 0.88 trillion EUR",
+      "from": "wealth concentration loss input reference Gini coefficient",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss input reference Gini coefficient slider",
+      "from": "wealth concentration loss input reference Gini coefficient",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "wealth concentration loss input reference Gini coefficient order",
+      "from": "wealth concentration loss input reference Gini coefficient",
+      "verb": "is follower of",
+      "to": "wealth concentration loss input Gini coefficient"
+    },
+    {
+      "name": "wealth concentration loss input growth drag",
+      "from": "wealth concentration loss inputs",
+      "verb": "has a",
+      "to": "wealth concentration loss growth drag"
+    },
+    {
+      "name": "wealth concentration loss input growth drag label",
+      "description": "Growth lost per Gini point",
+      "from": "wealth concentration loss input growth drag",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss input growth drag hint",
+      "description": "Percentage points of the yearly GDP growth: 0.5 for 5 Gini points more {source:Ostry, Berg & Tsangarides (2014)}; the OECD finds 0.35 for 3 Gini points, 0.12 per point {source:OECD (2014) Focus on Inequality and Growth}",
+      "from": "wealth concentration loss input growth drag",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss input growth drag slider",
+      "from": "wealth concentration loss input growth drag",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "wealth concentration loss input growth drag order",
+      "from": "wealth concentration loss input growth drag",
+      "verb": "is follower of",
+      "to": "wealth concentration loss input reference Gini coefficient"
+    },
+    {
+      "name": "wealth concentration loss assumptions",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "wealth concentration loss assumption world GDP",
+      "from": "wealth concentration loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "wealth concentration loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "wealth concentration loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss assumption world GDP hint",
+      "description": "Trillion EUR as on the start page; the IMF states the 110'047 billion in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "wealth concentration loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss columns",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "wealth concentration loss columns label",
+      "description": "Growth lost to the inequality",
+      "from": "wealth concentration loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss column world",
+      "from": "wealth concentration loss columns",
+      "verb": "has a",
+      "to": "world"
+    },
+    {
+      "name": "wealth concentration loss column world label",
+      "description": "World",
+      "from": "wealth concentration loss column world",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss row groups",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "wealth concentration loss rows growth loss",
+      "from": "wealth concentration loss row groups",
+      "verb": "has a",
+      "to": "growth loss"
+    },
+    {
+      "name": "wealth concentration loss rows growth loss label",
+      "description": "Lower growth by the inequality",
+      "from": "wealth concentration loss rows growth loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss row Gini excess",
+      "from": "wealth concentration loss rows growth loss",
+      "verb": "has a",
+      "to": "wealth concentration loss Gini excess"
+    },
+    {
+      "name": "wealth concentration loss row Gini excess label",
+      "description": "Gini points above the reference",
+      "from": "wealth concentration loss row Gini excess",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss row Gini excess hint",
+      "description": "average Gini index minus the Gini index without growth loss",
+      "from": "wealth concentration loss row Gini excess",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss row share",
+      "from": "wealth concentration loss rows growth loss",
+      "verb": "has a",
+      "to": "wealth concentration loss share"
+    },
+    {
+      "name": "wealth concentration loss row share label",
+      "description": "Loss in percent of the world GDP",
+      "from": "wealth concentration loss row share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss row share hint",
+      "description": "the growth lost per Gini point times the Gini points above the reference",
+      "from": "wealth concentration loss row share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss row share order",
+      "from": "wealth concentration loss row share",
+      "verb": "is follower of",
+      "to": "wealth concentration loss row Gini excess"
+    },
+    {
+      "name": "wealth concentration loss row per year",
+      "from": "wealth concentration loss rows growth loss",
+      "verb": "has a",
+      "to": "wealth concentration loss per year"
+    },
+    {
+      "name": "wealth concentration loss row per year label",
+      "description": "Potential loss per year",
+      "from": "wealth concentration loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss row per year hint",
+      "description": "trillion EUR: the world GDP times the loss share; with the default inputs 1.4 = 110.05 times 1.27 %, the number of the wealth concentration row of the start page",
+      "from": "wealth concentration loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "wealth concentration loss row per year highlight",
+      "from": "wealth concentration loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "wealth concentration loss row per year order",
+      "from": "wealth concentration loss row per year",
+      "verb": "is follower of",
+      "to": "wealth concentration loss row share"
+    },
+    {
+      "name": "wealth concentration loss detail tables",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "wealth concentration loss detail tables label",
+      "description": "Notes and sources",
+      "from": "wealth concentration loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss notes",
+      "from": "wealth concentration loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "wealth concentration loss notes label",
+      "description": "Notes",
+      "from": "wealth concentration loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss note estimates",
+      "description": "The growth lost per Gini point differs between the studies: 0.1 percentage points per year in a panel of rich and poor countries {source:Ostry, Berg & Tsangarides (2014)} and about 0.12 in the OECD countries, where the rise of the inequality 1985-2005 cost between 6 and 10 percentage points of the cumulative growth 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. The OECD finds no evidence that the pulling away of the high incomes harms the growth; the loss comes from the gap between the low incomes and the rest. The 1.27 % of the world GDP of the start page lies between the cautious reference of 30 and the low inequality of the most equal countries.",
+      "from": "wealth concentration loss notes",
+      "verb": "has a",
+      "to": "growth loss"
+    },
+    {
+      "name": "wealth concentration loss note estimates label",
+      "description": "Why the estimates differ",
+      "from": "wealth concentration loss note estimates",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss note model limits",
+      "description": "the income Gini stands for the wealth concentration, which is much higher than the income inequality; the unweighted average of the countries stands for the world and ignores the inequality between the countries; one linear growth loss per Gini point for all countries and all levels of inequality; the loss counts the growth lost in one year only and not the gap that the lower growth leaves over the years; no tax evasion, no political capture, no lower mobility and no excess mortality (see the reasons of wealth concentration); the world GDP of 2024, which the IMF states in US dollars, is used as EUR like on the start page",
+      "from": "wealth concentration loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "wealth concentration loss note model limits label",
+      "description": "Model limits",
+      "from": "wealth concentration loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "wealth concentration loss note model limits order",
+      "from": "wealth concentration loss note model limits",
+      "verb": "is follower of",
+      "to": "wealth concentration loss note estimates"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "wealth concentration loss Gini excess formula",
+      "description": "the Gini points of the inequality above the reference level: the average Gini index minus the Gini index without growth loss; never below zero",
+      "expression": "\"wealth concentration loss Gini excess\" = max( \"wealth concentration loss Gini coefficient\" - \"wealth concentration loss reference Gini coefficient\" ; 0 )",
+      "assigned": [
+        "wealth concentration loss Gini coefficient",
+        "wealth concentration loss reference Gini coefficient"
+      ]
+    },
+    {
+      "name": "wealth concentration loss share formula",
+      "description": "the growth lost per Gini point times the Gini points above the reference gives the share of the GDP that one year of lower growth does not create",
+      "expression": "\"wealth concentration loss share\",\"percent\" = \"wealth concentration loss growth drag\" * \"wealth concentration loss Gini excess\"",
+      "assigned": [
+        "wealth concentration loss growth drag"
+      ]
+    },
+    {
+      "name": "wealth concentration loss per year formula",
+      "description": "the loss share times the world GDP gives the potential loss of wealth concentration per year",
+      "expression": "\"wealth concentration loss per year\",\"trillion\",\"EUR\" = \"world GDP\" * \"wealth concentration loss share\"",
+      "assigned_word": "wealth concentration loss share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Ostry, Berg & Tsangarides (2014)",
+      "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. An increase of the net Gini from 37 (the United States in 2005) to 42 (Gabon in 2005) decreases the growth on average by 0.5 percentage points, from 5 to 4.5 percent per year, holding the redistribution and the initial income constant; a one-Gini-point increase of the inequality is associated with a 6 percentage point higher risk that a growth spell ends the next year, i.e. a decrease of the expected spell length of about 7 percent; the redistribution itself does not lower the growth unless it is already very high.",
+      "url": "https://www.imf.org/external/pubs/ft/sdn/2014/sdn1402.pdf"
+    },
+    {
+      "name": "OECD (2014) Focus on Inequality and Growth",
+      "description": "OECD (2014): Focus on Inequality and Growth, December 2014, contact Federico Cingano, summary of Cingano, F. (2014): Trends in Income Inequality and its Impact on Economic Growth, OECD Social, Employment and Migration Working Papers No. 163, DOI 10.1787/5jxrjncwxv6j-en. A rise of the income inequality by 3 Gini points, the average increase in the OECD over the past two decades, drags down the economic growth by 0.35 percentage point per year for 25 years, a cumulated loss of the GDP of 8.5 percent at the end of the period; the rise of the inequality 1985-2005 knocked more than 10 percentage points off the cumulative growth 1990-2010 of the GDP per capita in Mexico and New Zealand, nearly 9 points in the United Kingdom, Finland and Norway and between 6 and 7 points in the United States, Italy and Sweden; the gap between the bottom four deciles and the rest drives the effect, no evidence is found that the pulling away of the high incomes harms growth; a 6 points higher income inequality (the US-Canada difference in 2010) lowers the numeracy of the individuals with a low parental education background by around 6 points, nearly 40 percent of the gap to the medium background.",
+      "url": "https://ideas.repec.org/p/oec/elsaab/163-en.html"
+    },
+    {
+      "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+      "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17 October 2016, based on the Poverty and Shared Prosperity 2016 report: the unweighted average Gini index of all countries increased during the 1990s by around 5 points, from 36 in 1988 to 41 ten years later, and declined thereafter, reaching 38 in 2013; the population-weighted average also rose sharply between 1988 and 1998 and remains at a higher level than 25 years ago.",
+      "url": "https://blogs.worldbank.org/en/developmenttalk/inequality-typical-country-last-25-years-strong-increase-followed-recent-decline"
+    },
+    {
+      "name": "Kondo et al. (2009)",
+      "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. The cohort relative risk of mortality per 0.05 unit increase of the Gini coefficient is 1.08 (95 percent confidence interval 1.06 to 1.10), stronger above a Gini of 0.3; if the relation is causal, upwards of 1.5 million deaths or 9.6 percent of the adult mortality could be averted in 30 OECD countries by levelling the Gini coefficient below 0.3; the excess risks are 3 percent in Japan, 11 percent in the United States and 38 percent in Mexico.",
+      "doi": "10.1136/bmj.b4471"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "wealth concentration loss Gini coefficient"
+      ],
+      "number": 70
+    },
+    {
+      "words": [
+        "field limit down",
+        "wealth concentration loss Gini coefficient"
+      ],
+      "number": 20
+    },
+    {
+      "words": [
+        "field step",
+        "wealth concentration loss Gini coefficient"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "field limit up",
+        "wealth concentration loss reference Gini coefficient"
+      ],
+      "number": 45
+    },
+    {
+      "words": [
+        "field limit down",
+        "wealth concentration loss reference Gini coefficient"
+      ],
+      "number": 20
+    },
+    {
+      "words": [
+        "field step",
+        "wealth concentration loss reference Gini coefficient"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "wealth concentration loss growth drag"
+      ],
+      "number": 0.005
+    },
+    {
+      "words": [
+        "field limit down",
+        "wealth concentration loss growth drag"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "wealth concentration loss growth drag"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "wealth concentration loss Gini excess"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "wealth concentration loss share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "wealth concentration loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "wealth concentration loss 2026",
+        "wealth concentration loss Gini coefficient"
+      ],
+      "source": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+      "description": "the unweighted average income Gini index of all countries in 2013",
+      "number": 38
+    },
+    {
+      "words": [
+        "assumed",
+        "wealth concentration loss 2026",
+        "wealth concentration loss reference Gini coefficient"
+      ],
+      "description": "no source states the Gini index without growth loss; about the level of the most equal countries, tuned so that the default inputs reproduce the 1.4 trillion EUR per year of the wealth concentration row of the start page",
+      "number": 25.28
+    },
+    {
+      "words": [
+        "percent",
+        "wealth concentration loss 2026",
+        "wealth concentration loss growth drag"
+      ],
+      "source": "Ostry, Berg & Tsangarides (2014)",
+      "description": "0.5 percentage points less growth per year for 5 Gini points more, from 37 to 42, so 0.1 percentage points per Gini point",
+      "number": 0.001
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "world GDP",
+        "wealth concentration loss 2026"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "wealth concentration loss 2026",
+        "assumed",
+        "wealth concentration loss Gini coefficient",
+        "wealth concentration loss reference Gini coefficient"
+      ],
+      "formula": "wealth concentration loss Gini excess formula",
+      "words": [
+        "wealth concentration loss 2026",
+        "wealth concentration loss Gini excess"
+      ],
+      "number": "12.72",
+      "note": "max( 38 - 25.28 ; 0 )"
+    },
+    {
+      "context": [
+        "wealth concentration loss 2026",
+        "percent",
+        "wealth concentration loss Gini excess",
+        "wealth concentration loss growth drag"
+      ],
+      "formula": "wealth concentration loss share formula",
+      "words": [
+        "wealth concentration loss 2026",
+        "wealth concentration loss share",
+        "percent"
+      ],
+      "number": "0.01272",
+      "note": "0.001 * 12.72"
+    },
+    {
+      "context": [
+        "wealth concentration loss 2026",
+        "2024",
+        "EUR",
+        "percent",
+        "trillion",
+        "wealth concentration loss share",
+        "world GDP"
+      ],
+      "formula": "wealth concentration loss per year formula",
+      "words": [
+        "wealth concentration loss 2026",
+        "wealth concentration loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "1.399799",
+      "note": "110.047109 * 0.01272"
+    }
+  ]
+}

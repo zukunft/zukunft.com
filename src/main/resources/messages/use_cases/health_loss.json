@@ -1042,7 +1042,7 @@
     },
     {
       "name": "Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases",
-      "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Geneva: World Economic Forum and Harvard School of Public Health. EPIC macroeconomic model, Table 14: the cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders over 2011-2030 is USD 46.7 trillion (of 2010), about 5 percent of the global GDP of 2010 per year; the mental disorders cause USD 16.3 trillion, the cardiovascular diseases USD 15.6 trillion and the cancers USD 8.3 trillion; the executive summary rounds the loss of the mental disorders to USD 16.1 trillion.",
+      "description": "Bloom, D. E., Cafiero, E. T., Jané-Llopis, E., Abrahams-Gessel, S., Bloom, L. R., Fathima, S., Feigl, A. B., Gaziano, T., Mowafi, M., Pandya, A., Prettner, K., Rosenberg, L., Seligman, B., Stein, A. Z., Weinstein, C. (2011): The Global Economic Burden of Noncommunicable Diseases. Geneva: World Economic Forum and Harvard School of Public Health. EPIC macroeconomic model, Table 14: the cumulative output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders over 2011-2030 is USD 46.7 trillion (of 2010), about 75 percent of the global GDP of 2010 (USD 63 trillion) or 3.75 percent per year; the mental disorders cause USD 16.3 trillion, the cardiovascular diseases USD 15.6 trillion and the cancers USD 8.3 trillion; the executive summary rounds the loss of the mental disorders to USD 16.1 trillion.",
       "url": "https://www3.weforum.org/docs/WEF_Harvard_HE_GlobalEconomicBurdenNonCommunicableDiseases_2011.pdf",
       "type": "PDF"
     },
@@ -1188,6 +1188,117 @@
       "source": "IMF World Economic Outlook 2024",
       "description": "the world GDP 2024 of the start page (solution_prio.json and problem_health.json), which the IMF states in US dollars; the EUR label is still open",
       "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "health loss 2026",
+        "assumed",
+        "health loss lost labour",
+        "labour share",
+        "percent"
+      ],
+      "formula": "health loss labour cost share formula",
+      "words": [
+        "health loss 2026",
+        "health loss labour cost share",
+        "percent"
+      ],
+      "number": "0.029393",
+      "note": "0.0562 * 0.523"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "health loss avoidable share",
+        "health loss spending",
+        "percent"
+      ],
+      "formula": "health loss treatment cost share formula",
+      "words": [
+        "health loss 2026",
+        "health loss treatment cost share",
+        "percent"
+      ],
+      "number": "0.0206",
+      "note": "0.103 * 0.2"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "health loss labour cost share",
+        "health loss treatment cost share",
+        "percent"
+      ],
+      "formula": "health loss share formula",
+      "words": [
+        "health loss 2026",
+        "health loss share",
+        "percent"
+      ],
+      "number": "0.049993",
+      "note": "0.029393 + 0.0206"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "2024",
+        "EUR",
+        "health loss labour cost share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "health loss labour cost formula",
+      "words": [
+        "health loss 2026",
+        "health loss labour cost",
+        "trillion",
+        "EUR"
+      ],
+      "number": "3.234615",
+      "note": "110.047109 * 0.029393"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "2024",
+        "EUR",
+        "health loss treatment cost share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "health loss treatment cost formula",
+      "words": [
+        "health loss 2026",
+        "health loss treatment cost",
+        "trillion",
+        "EUR"
+      ],
+      "number": "2.26697",
+      "note": "110.047109 * 0.0206"
+    },
+    {
+      "context": [
+        "health loss 2026",
+        "2024",
+        "EUR",
+        "health loss share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "health loss potential loss formula",
+      "words": [
+        "health loss 2026",
+        "potential loss",
+        "trillion",
+        "EUR"
+      ],
+      "number": "5.501585",
+      "note": "110.047109 * 0.049993"
     }
   ]
 }

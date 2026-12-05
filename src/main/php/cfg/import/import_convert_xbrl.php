@@ -62,6 +62,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_CONST . 'xbrl.php';
+include_once paths::MODEL_IMPORT . 'known_phrases.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
@@ -95,9 +96,10 @@ class import_convert_xbrl
     const string ISSUER_ABB = word_names::ABB;
     const string MEASURE_SALES = word_names::SALES;
     const string CURRENCY_CHF = words::CHF;
-    const string SCALE_MILLION = word_names::MIO;
     const string SECTOR = word_names::SECTOR;
     const string VERB_IS_A = verbs::IS_NAME;
+    // the suffix of a formula name that would otherwise equal the triple of its result e.g. "gross profit (formula)"
+    const string FORMULA_SUFFIX = ' (formula)';
 
     // the us-gaap concepts of the main income statement facts
     // and the related zukunft.com word names
@@ -235,7 +237,8 @@ class import_convert_xbrl
             json_fields::NAME => triple_names::SHARE_CAPITAL,
             json_fields::EX_FROM => word_names::CAPITAL,
             json_fields::EX_VERB => verbs::OF_NAME,
-            json_fields::EX_TO => word_names::SHARE,
+            // the triple of the equity share, which the import of the side declares as the triple of the main data
+            json_fields::EX_TO => triple_names::SHARE_EQUITY,
         ],
         // the concepts that the use case share_buy_sell_abb.json defines with its own link
         triple_names::ORDER_BACKLOG => [
@@ -276,6 +279,24 @@ class import_convert_xbrl
         verbs::PER => verbs::PER_NAME,
         verbs::TO => verbs::TO_NAME,
         verbs::WITH => verbs::WITH_NAME,
+    ];
+
+    // the measure whose word is not its local name: the singular share like "earnings per share" of accounting.json
+    const array MEASURE_WORDS = [
+        xbrl::MEASURE_SHARES => word_names::SHARE,
+    ];
+    // the plain units whose id is no single word with the word or the triple that is written instead
+    // e.g. the unit symbol MWh of units.json for "Megawatt-Hour"
+    const array UNIT_WORDS = [
+        xbrl::UNIT_MEGAWATT_HOUR => word_names::MWH,
+    ];
+    const array UNIT_TRIPLES = [
+        xbrl::UNIT_EQUITY_BETA => [
+            json_fields::NAME => triple_names::EQUITY_BETA,
+            json_fields::EX_FROM => word_names::BETA,
+            json_fields::EX_VERB => verbs::KIND_OF_NAME,
+            json_fields::EX_TO => word_names::EQUITY,
+        ],
     ];
 
 
@@ -603,6 +624,44 @@ class import_convert_xbrl
     }
 
     /**
+     * get the measures of the units of an XBRL instance like the Arelle ModelUnit
+     * e.g. "USDPerShare" leads to [["iso4217:USD"], ["xbrli:shares"]] with the numerator and the denominator measures
+     * and the plain unit "Pure" to [["xbrli:pure"], []]
+     *
+     * @param string $instance_xml the XBRL instance document or a facts snippet with the unit definitions
+     * @return array the numerator and the denominator measures with the unit id as key
+     */
+    function extract_units(string $instance_xml): array
+    {
+        $result = [];
+        $pattern = '/<xbrli:unit id="([^"]+)">(.*?)<\/xbrli:unit>/s';
+        if (preg_match_all($pattern, $instance_xml, $matches, PREG_SET_ORDER) > 0) {
+            foreach ($matches as $match) {
+                $parts = explode('<xbrli:unitDenominator>', $match[2]);
+                $numerator = $this->unit_measures($parts[0]);
+                $denominator = $this->unit_measures($parts[1] ?? '');
+                $result[$match[1]] = [$numerator, $denominator];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * get the measures of a part of an XBRL unit definition
+     *
+     * @param string $unit_xml the unit definition or the part of it e.g. the denominator
+     * @return array the measures e.g. ["xbrli:shares"]
+     */
+    private function unit_measures(string $unit_xml): array
+    {
+        $result = [];
+        if (preg_match_all('/<xbrli:measure>\s*([^<\s]+)\s*<\/xbrli:measure>/', $unit_xml, $matches) > 0) {
+            $result = $matches[1];
+        }
+        return $result;
+    }
+
+    /**
      * get an attribute value from the attribute part of an XBRL fact tag
      *
      * @param string $attributes the attribute part of the fact tag
@@ -665,41 +724,24 @@ class import_convert_xbrl
     }
 
     /**
-     * convert a full revenue value into the million figure used in the JSON.
-     *
-     * The instance stores full numbers (e.g. 9915000000) that the model records
-     * as millions (9915). The value is divided by one million using integer math.
-     *
-     * @param string $full_value the full number as a string
-     * @return string the figure in millions as a string
-     */
-    private function value_to_millions(string $full_value): string
-    {
-        $as_int = intval($full_value);
-        $millions = intdiv($as_int, 1000000);
-        $result = strval($millions);
-        return $result;
-    }
-
-    /**
      * build the complete zukunft.com style data array from the extracted facts.
      *
-     * Structure follows the existing ABB_<year>.json sample: a time word, the
-     * company, the sales, the currency as the measure unit, the scale and one word per sector;
-     * one "is a sector" triple per sector; one value per sector plus the
-     * income statement facts; one formula stating the total is the sum of the
-     * sector sales and one check formula per calculation linkbase parent
+     * A time word, the company, the sales, the currency as the measure unit and one word per sector;
+     * one "is a sector" triple per sector; one value per sector and the reported total sales,
+     * all as the full numbers of the instance; the income statement facts as values only if
+     * the facts of the instance are not converted; one check formula per calculation linkbase parent
      * with a calc-validation entry so that the import can verify the numbers.
      *
      * @param array  $segments list of [SEG_SECTOR => string, SEG_VALUE => string]
      * @param string $file_name the name of the instance file e.g. "abb-20131231.xml"
      * @param string $time     the creation timestamp or empty to use the current time
-     * @param array  $statement the income statement facts in millions with the word name as key
+     * @param array  $statement the income statement facts with the word name as key
      * @param string $currency the reported currency e.g. "USD" or empty to use the CHF fallback
      * @param array  $calc_arcs the calculation linkbase arcs with the child concept as key and the weight as value
      * @param array  $concepts the concept names used in the calculation linkbase
      * @param array  $facts all facts of the instance as extracted with extract_facts
      * @param user_message $msg to report the inconsistencies of the facts
+     * @param array  $unit_measures the units of the facts as extracted with extract_units
      * @return array the data structure ready to be encoded as JSON
      */
     function build_data(
@@ -711,7 +753,8 @@ class import_convert_xbrl
         string        $currency = '',
         array         $calc_arcs = [],
         array         $concepts = [],
-        array         $facts = []
+        array         $facts = [],
+        array         $unit_measures = []
     ): array
     {
         $year = $this->year_of_file_name($file_name);
@@ -733,18 +776,19 @@ class import_convert_xbrl
         $words[] = [json_fields::NAME => self::ISSUER_ABB];
         $words[] = [json_fields::NAME => self::MEASURE_SALES];
         $words[] = [json_fields::NAME => $currency, json_fields::TYPE_NAME => phrase_type_shared::MEASURE];
-        $words[] = [json_fields::NAME => self::SCALE_MILLION];
         $words[] = [json_fields::NAME => self::SECTOR];
 
         $triples = [];
         $values = [];
         $total = 0;
 
+        // all numbers are the reported full numbers like the facts of the instance below,
+        // so that no number is converted twice in another scale
         foreach ($segments as $segment) {
             // decompose the CamelCase sector core into a phrase
             // so that a multi word sector name becomes a triple and not a spaced word
             $sector = $this->decompose_member($segment[xbrl::SEG_SECTOR], $words, $triples);
-            $millions = $this->value_to_millions($segment[xbrl::SEG_VALUE]);
+            $number = $segment[xbrl::SEG_VALUE];
 
             $triples[] = [
                 json_fields::EX_FROM => $sector,
@@ -753,13 +797,12 @@ class import_convert_xbrl
             ];
 
             $values[] = [
-                json_fields::WORDS  => [self::ISSUER_ABB, self::MEASURE_SALES, $year,
-                                        $currency, self::SCALE_MILLION, $sector, $year],
-                json_fields::NUMBER => $millions,
+                json_fields::WORDS  => [self::ISSUER_ABB, self::MEASURE_SALES, $year, $currency, $sector],
+                json_fields::NUMBER => $number,
                 json_fields::SOURCE => $source_name,
             ];
 
-            $total = $total + intval($millions);
+            $total = $total + intval($number);
         }
 
         // use the reported total revenues and not the sum of the segments
@@ -767,14 +810,15 @@ class import_convert_xbrl
         $total_text = $statement[self::MEASURE_SALES] ?? strval($total);
 
         $values[] = [
-            json_fields::WORDS  => [self::ISSUER_ABB, self::MEASURE_SALES, $year,
-                                    $currency, self::SCALE_MILLION, $year],
+            json_fields::WORDS  => [self::ISSUER_ABB, self::MEASURE_SALES, $year, $currency],
             json_fields::NUMBER => $total_text,
             json_fields::SOURCE => $source_name,
         ];
 
         // add the other income statement facts e.g. the cost of revenue and the gross profit
-        foreach ($statement as $wrd_name => $millions) {
+        // as a value only if the facts of the instance are not converted,
+        // because the facts already contain them with the same phrases
+        foreach ($statement as $wrd_name => $number) {
             if ($wrd_name != self::MEASURE_SALES) {
                 if (key_exists($wrd_name, self::CONCEPT_TRIPLES)) {
                     // re-declare the base concept triple e.g. "gross profit"
@@ -783,18 +827,21 @@ class import_convert_xbrl
                 } else {
                     $words[] = [json_fields::NAME => $wrd_name];
                 }
-                $values[] = [
-                    json_fields::WORDS  => [self::ISSUER_ABB, $wrd_name, $year,
-                                            $currency, self::SCALE_MILLION, $year],
-                    json_fields::NUMBER => $millions,
-                    json_fields::SOURCE => $source_name,
-                ];
+                if (count($facts) == 0) {
+                    $values[] = [
+                        json_fields::WORDS  => [self::ISSUER_ABB, $wrd_name, $year, $currency],
+                        json_fields::NUMBER => $number,
+                        json_fields::SOURCE => $source_name,
+                    ];
+                }
             }
         }
 
         // add the words of the concept names used in the calculation linkbase
         // a token that the base setup defines as a verb creates a triple
         // linking the previous and the next word e.g. "NetOfTax" leads to "net" "of" "tax"
+        // or the triple of the main data with the same name e.g. "earnings per share" of the equity share
+        $knw = known_phrases::main_data();
         foreach ($concepts as $concept) {
             $tokens = $this->concept_tokens($concept);
             foreach ($tokens as $i => $token) {
@@ -802,11 +849,16 @@ class import_convert_xbrl
                     if ($i > 0 and $i < count($tokens) - 1
                         and !in_array($tokens[$i - 1], self::CONCEPT_NAME_VERBS)
                         and !in_array($tokens[$i + 1], self::CONCEPT_NAME_VERBS)) {
-                        $triples[] = [
-                            json_fields::EX_FROM => $tokens[$i - 1],
-                            json_fields::EX_VERB => $token,
-                            json_fields::EX_TO   => $tokens[$i + 1],
-                        ];
+                        $known_trp = $knw->triple($tokens[$i - 1] . ' ' . $token . ' ' . $tokens[$i + 1]);
+                        if ($known_trp != []) {
+                            $knw->declare($known_trp, $words, $triples);
+                        } else {
+                            $triples[] = [
+                                json_fields::EX_FROM => $tokens[$i - 1],
+                                json_fields::EX_VERB => $token,
+                                json_fields::EX_TO   => $tokens[$i + 1],
+                            ];
+                        }
                     }
                 } else {
                     $words[] = [json_fields::NAME => $token];
@@ -817,7 +869,7 @@ class import_convert_xbrl
         // add the values of all full year facts of the instance
         // e.g. the fair value disclosures with the dimension members as words
         if (count($facts) > 0) {
-            foreach ($this->facts_json($facts, $source_name, $words, $triples, $msg) as $fact_value) {
+            foreach ($this->facts_json($facts, $unit_measures, $source_name, $words, $triples, $msg) as $fact_value) {
                 $values[] = $fact_value;
             }
         }
@@ -826,19 +878,12 @@ class import_convert_xbrl
         $words = $this->unique_words($words);
         $triples = $this->unique_triples($triples);
 
-        // only fields that the import reads: the sectors are already declared by their
-        // "is a sector" triples and the reported total is already the value of the sales above;
-        // the total is no calc-validation check, because the sum of the segment sales includes
-        // the sales between the segments and so differs from the reported total
+        // the reported total is the value of the sales above and no formula of the segment sales,
+        // because the sum of the segment sales includes the sales between the segments
+        // and so differs from the reported total by the intersegment elimination
         $formulas = [];
-        $formulas[] = [
-            json_fields::NAME        => self::ISSUER_ABB . ' ' . words::TOTAL_PRE . ' ' . self::MEASURE_SALES . ' ' . $year,
-            json_fields::EXPRESSION  => self::ISSUER_ABB . ' ' . self::MEASURE_SALES . ' ' . $year
-                . ' = sum of ' . self::ISSUER_ABB . ' ' . self::MEASURE_SALES . ' ' . $year . ' per ' . self::SECTOR,
-        ];
-
         $check_results = [];
-        $this->add_calc_check($calc_arcs, $statement, $year, $currency, $formulas, $check_results);
+        $this->add_calc_check($calc_arcs, $statement, $year, $currency, $formulas, $check_results, $words);
 
         $sources = [];
         $sources[] = $src_json;
@@ -951,6 +996,8 @@ class import_convert_xbrl
     private function decompose_concept(array $tokens, array &$words, array &$triples, string $description = ''): string
     {
         $result = implode(' ', $tokens);
+        $knw = known_phrases::main_data();
+        $known_trp = $knw->triple($result);
         if (key_exists($result, self::CONCEPT_TRIPLES)) {
             // re-declare the base setup triple e.g. "gross profit"
             // instead of creating a second triple with the same name
@@ -961,10 +1008,19 @@ class import_convert_xbrl
                 $this->decompose_concept(explode(' ', $side), $words, $triples);
             }
             $triples[] = $trp_json;
+        } elseif ($known_trp != []) {
+            // the triple of the main data e.g. "low-voltage" of the tokens "low" and "voltage"
+            $result = $knw->declare($known_trp, $words, $triples);
         } elseif (count($tokens) == 1) {
             if (!in_array($tokens[0], self::CONCEPT_NAME_VERBS)) {
-                $words[] = [json_fields::NAME => $tokens[0]];
+                // the word of the main data e.g. "Africa" of the token "africa"
+                $result = $knw->name_of($tokens[0]);
+                $words[] = [json_fields::NAME => $result];
             }
+        } elseif ($knw->has($result)) {
+            // a word of the main data with a space e.g. a proper noun
+            $result = $knw->name_of($result);
+            $words[] = [json_fields::NAME => $result];
         } elseif (count($tokens) > 1) {
             // split at the first connector token that links two phrases
             $connector = 0;
@@ -984,15 +1040,15 @@ class import_convert_xbrl
                 }
                 $from = $this->decompose_concept(array_slice($tokens, 0, $connector), $words, $triples);
                 $to = $this->decompose_concept(array_slice($tokens, $connector + 1), $words, $triples);
-                $this->add_phrase_triple($triples, $result, $from, $verb, $to, $description);
+                $result = $this->add_phrase_triple($triples, $result, $from, $verb, $to, $description);
             } elseif (count($tokens) == 2) {
                 $from = $this->decompose_concept([$tokens[0]], $words, $triples);
                 $to = $this->decompose_concept([$tokens[1]], $words, $triples);
-                $this->add_phrase_triple($triples, $result, $from, verbs::AND_NAME, $to, $description);
+                $result = $this->add_phrase_triple($triples, $result, $from, verbs::AND_NAME, $to, $description);
             } else {
                 $from = $this->decompose_concept(array_slice($tokens, 0, -1), $words, $triples);
                 $to = $this->decompose_concept(array_slice($tokens, -1), $words, $triples);
-                $this->add_phrase_triple($triples, $result, $from, verbs::KIND_OF_NAME, $to, $description);
+                $result = $this->add_phrase_triple($triples, $result, $from, verbs::KIND_OF_NAME, $to, $description);
             }
         }
         return $result;
@@ -1020,7 +1076,8 @@ class import_convert_xbrl
 
     /**
      * add a concept phrase triple to the import triple list
-     * the name is only set if it differs from the name that the import derives
+     * the name is only set if it differs from the name that the import derives,
+     * and a link of the main data keeps its name (known_phrases)
      *
      * @param array $triples the import triple list to extend
      * @param string $name the natural name of the phrase e.g. "accounts receivable"
@@ -1028,7 +1085,7 @@ class import_convert_xbrl
      * @param string $verb the name of the linking verb
      * @param string $to the name of the right phrase
      * @param string $description the source concept e.g. "us-gaap:GrossProfit" or empty
-     * @return void
+     * @return string the name of the triple, which a phrase that links it uses
      */
     private function add_phrase_triple(
         array  &$triples,
@@ -1036,8 +1093,12 @@ class import_convert_xbrl
         string $from,
         string $verb,
         string $to,
-        string $description = ''): void
+        string $description = ''): string
     {
+        $known_name = known_phrases::main_data()->triple_name($from, $verb, $to);
+        if ($known_name != '') {
+            $name = $known_name;
+        }
         $trp_json = [];
         if ($name != $from . ' ' . $verb . ' ' . $to) {
             $trp_json[json_fields::NAME] = $name;
@@ -1049,6 +1110,7 @@ class import_convert_xbrl
             $trp_json[json_fields::DESCRIPTION] = $description;
         }
         $triples[] = $trp_json;
+        return $name;
     }
 
     /**
@@ -1075,14 +1137,16 @@ class import_convert_xbrl
      * are reported as inconsistencies via the user message
      *
      * @param array $facts the facts as extracted with extract_facts
+     * @param array $unit_measures the units of the facts as extracted with extract_units
      * @param string $source_name the name of the import source of the values
      * @param array $words extended with the words of the years, units, concepts and members
-     * @param array $triples extended with the triples of the concept phrases
+     * @param array $triples extended with the triples of the unit and the concept phrases
      * @param user_message $msg to report the inconsistencies of the facts
      * @return array the import json of the values
      */
     private function facts_json(
         array        $facts,
+        array        $unit_measures,
         string       $source_name,
         array        &$words,
         array        &$triples,
@@ -1123,8 +1187,9 @@ class import_convert_xbrl
         foreach ($years as $year) {
             $words[] = [json_fields::NAME => $year, json_fields::TYPE_NAME => phrase_type_shared::TIME];
         }
+        $unit_names = [];
         foreach ($units as $unit) {
-            $words[] = [json_fields::NAME => $unit];
+            $unit_names[$unit] = $this->unit_phrase($unit, $unit_measures, $words, $triples);
         }
 
         // one phrase hierarchy per concept and one value per fact
@@ -1145,7 +1210,7 @@ class import_convert_xbrl
                 $names[] = $this->decompose_member($member, $words, $triples);
             }
             if ($fact[xbrl::FACT_UNIT] != '') {
-                $names[] = $fact[xbrl::FACT_UNIT];
+                $names[] = $unit_names[$fact[xbrl::FACT_UNIT]];
             }
             $names[] = $this->context_year($fact[xbrl::FACT_CONTEXT]);
             $value_key = implode(' ', $names);
@@ -1163,6 +1228,77 @@ class import_convert_xbrl
             }
         }
         return $values;
+    }
+
+    /**
+     * the phrase of an XBRL unit, so that a unit is never a joined word
+     * e.g. the triple "USD per share" of the divide unit "USDPerShare" or the word "Pure" of the plain unit "Pure"
+     *
+     * @param string $unit_id the unit id that a fact refers to e.g. "USDPerShare"
+     * @param array $unit_measures the units of the facts as extracted with extract_units
+     * @param array $words extended with the words of the unit
+     * @param array $triples extended with the triples of the unit
+     * @return string the name of the unit phrase that the values use
+     */
+    private function unit_phrase(string $unit_id, array $unit_measures, array &$words, array &$triples): string
+    {
+        [$numerator, $denominator] = $unit_measures[$unit_id] ?? [[], []];
+        if (key_exists($unit_id, self::UNIT_TRIPLES)) {
+            $trp_json = self::UNIT_TRIPLES[$unit_id];
+            $words[] = [json_fields::NAME => $trp_json[json_fields::EX_FROM]];
+            $words[] = [json_fields::NAME => $trp_json[json_fields::EX_TO]];
+            $triples[] = $trp_json;
+            $result = $trp_json[json_fields::NAME];
+        } elseif (count($numerator) > 0 and count($denominator) > 0) {
+            $from = $this->measure_phrase($numerator, $words, $triples);
+            $to = $this->measure_phrase($denominator, $words, $triples);
+            $result = $from . ' ' . verbs::PER_NAME . ' ' . $to;
+            $result = $this->add_phrase_triple($triples, $result, $from, verbs::PER_NAME, $to);
+        } else {
+            $result = self::UNIT_WORDS[$unit_id] ?? $this->plain_unit_word($unit_id, $numerator);
+            $words[] = [json_fields::NAME => $result];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $unit_id the id of a plain unit e.g. "Shares" or "Pure"
+     * @param array $measures the measures of the unit e.g. ["xbrli:shares"]
+     * @return string the word of its measure that a divide unit uses too e.g. "share" of "xbrli:shares", so that one
+     *                measure is one phrase, else the unit id e.g. "Pure"
+     */
+    private function plain_unit_word(string $unit_id, array $measures): string
+    {
+        $result = $unit_id;
+        if (count($measures) == 1 and key_exists($measures[0], self::MEASURE_WORDS)) {
+            $result = self::MEASURE_WORDS[$measures[0]];
+        }
+        return $result;
+    }
+
+    /**
+     * the phrase of the measures of one side of an XBRL divide unit e.g. the word "share" of "xbrli:shares"
+     * or the triple "share times Y" of the product of "xbrli:shares" and "utr:Y"
+     *
+     * @param array $measures the measures of the numerator or the denominator e.g. ["xbrli:shares"]
+     * @param array $words extended with one word per measure
+     * @param array $triples extended with the triples of a product of measures
+     * @return string the name of the phrase
+     */
+    private function measure_phrase(array $measures, array &$words, array &$triples): string
+    {
+        $result = '';
+        foreach ($measures as $measure) {
+            $name = self::MEASURE_WORDS[$measure] ?? library::str_right_of_or_all($measure, ':');
+            $words[] = [json_fields::NAME => $name];
+            if ($result == '') {
+                $result = $name;
+            } else {
+                $product = $result . ' ' . verbs::TIMES_NAME . ' ' . $name;
+                $result = $this->add_phrase_triple($triples, $product, $result, verbs::TIMES_NAME, $name);
+            }
+        }
+        return $result;
     }
 
     /**
@@ -1191,11 +1327,12 @@ class import_convert_xbrl
      * like the calculation validation of the Arelle XBRL processor
      *
      * @param array  $calc_arcs the calculation arcs with the child concept as key and the weight as value
-     * @param array  $statement the income statement facts in millions with the word name as key
+     * @param array  $statement the income statement facts with the word name as key
      * @param string $year     four digit year, e.g. "2013"
      * @param string $currency the reported currency e.g. "USD"
      * @param array  $formulas list of the import formulas to be extended
      * @param array  $check_results list of the calc-validation entries to be extended
+     * @param array  $words extended with the word that marks the check result as calculated
      * @return void
      */
     private function add_calc_check(
@@ -1204,7 +1341,8 @@ class import_convert_xbrl
         string $year,
         string $currency,
         array  &$formulas,
-        array  &$check_results
+        array  &$check_results,
+        array  &$words
     ): void
     {
         $parent_wrd = self::CONCEPT_WORDS[self::CONCEPT_CALC_PARENT] ?? '';
@@ -1232,19 +1370,21 @@ class import_convert_xbrl
             return;
         }
 
-        $frm_name = self::ISSUER_ABB . ' ' . $parent_wrd . ' ' . $year;
+        // the most general name, so that the formula is not bound to the issuer or the year
+        $frm_name = $parent_wrd . self::FORMULA_SUFFIX;
         $formulas[] = [
             json_fields::NAME       => $frm_name,
             json_fields::EXPRESSION => '"' . $parent_wrd . '" = ' . $exp_part,
             json_fields::ASSIGNED   => $assigned,
         ];
 
+        // the result is marked as calculated, so that it is not the same phrase group
+        // as the reported value of the parent fact that it checks
+        $words[] = [json_fields::NAME => words::CALCULATED];
         $check_results[] = [
-            json_fields::CONTEXT      => array_merge(
-                [self::ISSUER_ABB, $year, $currency, self::SCALE_MILLION], $assigned),
+            json_fields::CONTEXT      => array_merge([self::ISSUER_ABB, $year, $currency], $assigned),
             json_fields::FORMULA_NAME => $frm_name,
-            json_fields::WORDS        => [self::ISSUER_ABB, $parent_wrd, $year,
-                                          $currency, self::SCALE_MILLION],
+            json_fields::WORDS        => [self::ISSUER_ABB, $parent_wrd, $year, $currency, words::CALCULATED],
             json_fields::NUMBER       => $statement[$parent_wrd],
         ];
     }
@@ -1336,7 +1476,7 @@ class import_convert_xbrl
         foreach (self::CONCEPT_WORDS as $concept => $wrd_name) {
             $fact = $this->extract_fact($instance_xml, $concept, $context_ref);
             if ($fact != '') {
-                $statement[$wrd_name] = $this->value_to_millions($fact);
+                $statement[$wrd_name] = $fact;
             }
         }
 
@@ -1351,8 +1491,10 @@ class import_convert_xbrl
 
         // get all facts of the instance to convert e.g. the fair value disclosures
         $facts = $this->extract_facts($instance_xml);
+        $unit_measures = $this->extract_units($instance_xml);
 
-        $data = $this->build_data($segments, $file_name, $msg, $time, $statement, $currency, $calc_arcs, $concepts, $facts);
+        $data = $this->build_data(
+            $segments, $file_name, $msg, $time, $statement, $currency, $calc_arcs, $concepts, $facts, $unit_measures);
         return library::json_for_humans($data);
     }
 
@@ -1449,7 +1591,8 @@ class import_convert_xbrl
         $words = [];
         $words[] = [json_fields::NAME => self::ISSUER_ABB];
         $triples = [];
-        $values = $this->facts_json($facts, $source_name, $words, $triples, $msg);
+        $unit_measures = $this->extract_units($facts_xml);
+        $values = $this->facts_json($facts, $unit_measures, $source_name, $words, $triples, $msg);
         $words = $this->unique_words($words);
         $triples = $this->unique_triples($triples);
 

@@ -186,6 +186,10 @@ class library
     const string JSON_SCRIPT_TAG = '/^<script\b[^>]*\btype="application\/json"[^>]*>$/i';
     // the same tag inside a page, behind which the json of the script follows (compact_json_scripts)
     const string JSON_SCRIPT_OPEN = '/<script\b[^>]*\btype="application\/json"[^>]*>/i';
+    // the elements whose start and end a browser shows as a block border and not as a space, so the white space next to
+    // them is only the layout of the source (html_to_markdown)
+    const string MD_BLOCK_TAGS = 'html|head|body|main|nav|table|thead|tbody|tfoot|tr|th|td|caption|ul|ol|li|dl|dt|dd'
+        . '|h[1-6]|p|div|br|hr|section|header|footer|article|aside|details|summary|form|fieldset|pre|blockquote';
 
     // to separate two string for the human-readable format
     const string SEPARATOR = ',';
@@ -1940,8 +1944,12 @@ class library
     function html_to_markdown(string $html_string): string
     {
         // collapse the whitespace between tags so the source layout (e.g. the line breaks
-        // and indentation between table rows) cannot add blank lines that break a markdown table
-        $result = preg_replace('/>\s+</', '><', $html_string);
+        // and indentation between table rows) cannot add blank lines that break a markdown table,
+        // but keep one space between two inline elements, which the browser shows e.g. between
+        // the links of the unit "CO2-eq kg"
+        $result = preg_replace('/>\s+</', '> <', $html_string);
+        $result = preg_replace('/(<\/?(?:' . self::MD_BLOCK_TAGS . ')\b[^>]*>) (?=<)/i', '$1', $result);
+        $result = preg_replace('/> (?=<\/?(?:' . self::MD_BLOCK_TAGS . ')\b)/i', '>', $result);
         // keep an icon as an inline-code placeholder of its css class so the next tag
         // removal does not drop it and the result stays valid markdown (an angle-bracket
         // placeholder would be hidden as an unknown html tag) e.g.
@@ -2812,7 +2820,7 @@ class library
     {
         if (is_array($target) and is_array($result)) {
             if ($result !== $target) {
-                $msg = $this->array_explain_missing($result, $target);
+                $msg = $this->array_explain_missing($result, $target, with_values: true);
             } else {
                 $msg = '';
             }
@@ -2832,13 +2840,16 @@ class library
      * @param array $target the part that must at least be part of the result
      * @param string $start_maker to mark the start of the missing part
      * @param string $end_maker to mark the end of the missing part
+     * @param bool $with_values true if a target entry whose key the result has with another value is reported as well;
+     *                          false for diff_msg, which leaves the values to array_diff_msg, because that ignores the order
      * @return string an empty string if all target entries are part of the result
      */
     private function array_explain_missing(
         array  $result,
         array  $target,
         string $start_maker = self::STR_DIFF_ADD_START,
-        string $end_maker = self::STR_DIFF_ADD_END): string
+        string $end_maker = self::STR_DIFF_ADD_END,
+        bool   $with_values = false): string
     {
         $msg = '';
         $more = 0;
@@ -2857,15 +2868,18 @@ class library
                 } else {
                     $more++;
                 }
-            } else {
-                if (!$result[$key] == $value) {
-                    if (is_array($result[$key]) and is_array($value)) {
-                        $msg .= $this->array_explain_missing($result[$key], $value);
+            } elseif ($with_values and $result[$key] != $value) {
+                if (is_array($result[$key]) and is_array($value)) {
+                    $sub_msg = $this->array_explain_missing($result[$key], $value, $start_maker, $end_maker, true);
+                } else {
+                    $sub_msg = $this->str_diff_part_text($value) . ' is not ' . $this->str_diff_part_text($result[$key]);
+                }
+                if ($sub_msg != '') {
+                    if (strlen($msg) < self::STR_DIFF_MSG_LEN) {
+                        $msg .= $this->str_sep($msg);
+                        $msg .= $key . ': ' . $sub_msg;
                     } else {
-                        if ($msg != '') {
-                            $msg .= ', ';
-                        }
-                        $msg .= $value . ' is not ' . $result[$key];
+                        $more++;
                     }
                 }
             }

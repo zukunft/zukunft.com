@@ -1143,5 +1143,62 @@
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
       "number": 110.047109
     }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "poverty loss 2026",
+        "USD per person per day",
+        "assumed",
+        "poverty loss basic needs line",
+        "poverty loss income"
+      ],
+      "formula": "poverty loss gap formula",
+      "words": [
+        "poverty loss 2026",
+        "poverty loss gap",
+        "USD per person per day"
+      ],
+      "number": "7.3",
+      "note": "9.25 - 1.95"
+    },
+    {
+      "context": [
+        "poverty loss 2026",
+        "USD per EUR",
+        "USD per person per day",
+        "million",
+        "person",
+        "poverty loss gap",
+        "poverty loss people"
+      ],
+      "formula": "poverty loss per year formula",
+      "words": [
+        "poverty loss 2026",
+        "poverty loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "1.998437",
+      "note": "811 * 7.3 * 365 / 1.0813 / 1000000"
+    },
+    {
+      "context": [
+        "poverty loss 2026",
+        "2024",
+        "EUR",
+        "poverty loss per year",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "poverty loss GDP share formula",
+      "words": [
+        "poverty loss 2026",
+        "poverty loss GDP share",
+        "percent"
+      ],
+      "number": "0.01816",
+      "note": "1.998437 / 110.047109"
+    }
   ]
 }

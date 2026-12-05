@@ -206,6 +206,7 @@ class html_base
     const int DIAGRAM_PAD_TOP = 12;
     const int DIAGRAM_PAD_BOTTOM = 24;
     const string DIAGRAM_POINT_RADIUS = '2.4';
+    const string SVG = 'svg';
     const string SVG_GROUP = 'g';
     const string FOR = 'for';
     const string VALUE = 'value';
@@ -242,6 +243,16 @@ class html_base
     const string MARK = 'mark';
     const string DATALIST = 'datalist';
     const string OPTION = 'option';
+    // the elements whose text shows no tag, so that a tag added to it would be shown as text, be lost or change
+    // the text that the user edits (see chemical_formula_subscript)
+    const array PLAIN_TEXT_ELEMENTS = [self::SCRIPT, self::STYLE, self::TITLE, self::TEXTAREA, self::OPTION, self::SVG];
+    // a tag of a page, also with a ">" inside a quoted attribute value, captured to split a page into tags and texts
+    const string TAG_PATTERN = '/(<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/';
+    // the name of the element of a tag e.g. "svg" of <svg> or </svg>, which a comment or a doctype has none of
+    const string TAG_NAME_PATTERN = '/^<\/?([a-zA-Z][a-zA-Z0-9-]*)/';
+    // one of the chemical formulas given for %s, but not as a part of a longer name e.g. CO2eq or of an entity e.g. &lt;
+    const string CHEMICAL_FORMULA_PATTERN = '/(?<![\p{L}\p{N}&])(?:%s)(?![\p{L}\p{N}])/u';
+    const string DIGITS_PATTERN = '/\d+/';
     const string LIST = 'list';
     const string POPOVER = 'popover';
     const string POPOVER_TARGET = 'popovertarget';
@@ -1508,6 +1519,112 @@ class html_base
     function sub(string $text): string
     {
         return '<' . html_names::SUB . '>' . $text . '</' . html_names::SUB . '>';
+    }
+
+    /**
+     * lower the digits of each chemical formula in the texts of a page e.g. CO2-eq to CO<sub>2</sub>-eq, because a
+     * name stays plain text that a user can type and search; the tags and the text of the elements of
+     * html_base::PLAIN_TEXT_ELEMENTS stay unchanged
+     *
+     * @param string $page the html code of a page or of a part of it
+     * @param array $chm_names the names of the words of the type chemical formula e.g. "CO2"
+     * @return string the html code with the digits of each chemical formula as subscript
+     */
+    function chemical_formula_subscript(string $page, array $chm_names): string
+    {
+        $result = $page;
+        $parts = [];
+        if ($chm_names != []) {
+            $parts = preg_split(self::TAG_PATTERN, $page, -1, PREG_SPLIT_DELIM_CAPTURE);
+        }
+        if ($parts === false) {
+            log_warning('the page cannot be split into tags and texts, so its chemical formulas are shown without subscript');
+        } elseif ($parts != []) {
+            $result = $this->chemical_formula_parts_lowered($parts, $chm_names);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $parts the texts and tags of a page, each tag between two texts
+     * @param array $chm_names the names of the words of the type chemical formula e.g. "CO2"
+     * @return string the html code with the digits of each chemical formula as subscript
+     */
+    private function chemical_formula_parts_lowered(array $parts, array $chm_names): string
+    {
+        $result = '';
+        $escaped = array_map(fn(string $name) => preg_quote($this->esc($name), '/'), $chm_names);
+        $pattern = sprintf(self::CHEMICAL_FORMULA_PATTERN, implode('|', $escaped));
+        $open = [];
+        foreach ($parts as $pos => $part) {
+            // the split captures the tags, so every second part is a tag
+            $is_tag = ($pos % 2 == 1);
+            if ($is_tag) {
+                $open = $this->plain_text_open($part, $open);
+            }
+            if ($is_tag or $open != []) {
+                $result .= $part;
+            } else {
+                $result .= $this->chemical_formula_digits_lowered($part, $pattern);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $tag an html tag e.g. <svg> or </svg>
+     * @param array $open the names of the open elements of html_base::PLAIN_TEXT_ELEMENTS, empty if the text shows tags
+     * @return array the names of the open plain text elements after the tag
+     */
+    private function plain_text_open(string $tag, array $open): array
+    {
+        $name = $this->tag_name($tag);
+        $opens_plain = ($open == [] and in_array($name, self::PLAIN_TEXT_ELEMENTS));
+        // inside a plain text element only its own tag counts e.g. an svg inside an svg
+        $is_own = ($open != [] and $name == $open[0]);
+        if (($opens_plain or $is_own) and str_starts_with($tag, '</')) {
+            array_pop($open);
+        } elseif (($opens_plain or $is_own) and !str_ends_with($tag, '/>')) {
+            $open[] = $name;
+        }
+        return $open;
+    }
+
+    /**
+     * @param string $tag an html tag e.g. <svg width="10"> or a comment
+     * @return string the name of the element in lower case e.g. "svg" or an empty string for a comment
+     */
+    private function tag_name(string $tag): string
+    {
+        $result = '';
+        if (preg_match(self::TAG_NAME_PATTERN, $tag, $match) == 1) {
+            $result = strtolower($match[1]);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the escaped text between two tags
+     * @param string $pattern the regular expression of the chemical formulas (see CHEMICAL_FORMULA_PATTERN)
+     * @return string the text with the digits of each chemical formula as subscript
+     */
+    private function chemical_formula_digits_lowered(string $text, string $pattern): string
+    {
+        $result = preg_replace_callback($pattern, fn(array $chm) => $this->digits_as_subscript($chm[0]), $text);
+        if ($result === null) {
+            log_warning('the text "' . $text . '" is no valid utf-8, so its chemical formulas are shown without subscript');
+            $result = $text;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $chm_name the escaped name of a chemical formula e.g. "CO2"
+     * @return string the html code of the name with its digits as subscript e.g. CO<sub>2</sub>
+     */
+    private function digits_as_subscript(string $chm_name): string
+    {
+        return preg_replace_callback(self::DIGITS_PATTERN, fn(array $num) => $this->sub($num[0]), $chm_name);
     }
 
     /*

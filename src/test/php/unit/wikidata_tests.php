@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_IMPORT . 'import_wikidata.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'refs.php';
+include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -46,6 +47,7 @@ include_once paths::SHARED_TYPES . 'verbs.php';
 use Zukunft\ZukunftCom\main\php\cfg\import\import_wikidata;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -177,6 +179,8 @@ class wikidata_tests
     const string EURO_PRICE_INVERSE = '1.1';
     // the price of the hand made US dollar of test_files::IMPORT_WIKIDATA_UNIT_CURRENCY_PRICE_ZERO
     const array CLAIM_PRICE_ZERO = ['Q4917$zero', '+0'];
+    // the source of the converted values, declared by name, because the seed has it (sources.json)
+    const array SOURCE_DECLARATION = [[json_fields::NAME => sources::WIKIDATA]];
 
     /**
      * the offline tests of the wikidata converter with hand made wikidata answers,
@@ -339,6 +343,15 @@ class wikidata_tests
         $test_name = '... without a message';
         $t->assert_msg($test_name, $msg);
         $msg->reset();
+
+        // the seed source wikidata, declared by name, because the import resolves a source within the file only
+        $test_name = 'every converted value of Zurich names the source ' . sources::WIKIDATA;
+        $values = $result[json_fields::VALUES] ?? [];
+        $wd_values = array_filter($values, fn($val) => ($val[json_fields::SOURCE_NAME] ?? '') == sources::WIKIDATA);
+        $t->assert($test_name, count($wd_values), count($target[json_fields::VALUES]));
+
+        $test_name = '... which the import json declares';
+        $t->assert($test_name, $result[json_fields::SOURCES] ?? [], self::SOURCE_DECLARATION);
 
         // the import preview reads the entity only once and the properties that the pod knows not at all
         $test_name = 'the property json of a property of the pod gives the values without reading the property label';
@@ -531,6 +544,10 @@ class wikidata_tests
         $entity_json = file_get_contents(test_files::IMPORT_WIKIDATA_UNIT_CURRENCY_PRICE_ZERO);
         $result = $imp->convert($entity_json, $property_json, self::POD_USD, self::PAIRS_USD_PER_EUR, $msg);
         $t->assert($test_name, $result[json_fields::VALUES] ?? null, []);
+
+        // negative: a source that no value uses is not declared
+        $test_name = '... so that the import json declares no source';
+        $t->assert($test_name, $result[json_fields::SOURCES] ?? [], []);
 
         $test_name = '... and is reported';
         $price = [

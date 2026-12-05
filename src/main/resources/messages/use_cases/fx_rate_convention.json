@@ -551,6 +551,11 @@
       "name": "CMC Markets: Base currency explained",
       "description": "CMC Markets learning page Base currency explained: common market convention of the base currency EUR, GBP, AUD, NZD, USD, then the others; a broker page, so weaker than an official source",
       "url": "https://www.cmcmarkets.com/en-au/cfd/learn/cfds-explained/base-currency-explained"
+    },
+    {
+      "name": "OpenGamma Strata currency pair conventions 2020",
+      "description": "OpenGamma Strata, open-source market risk library, CurrencyPair.ini (last changed 11 May 2020): the currency pairs in standard market convention, for the Scandinavian currencies EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK and USD/SEK; a software library, so weaker than an official source",
+      "url": "https://github.com/OpenGamma/Strata/blob/main/modules/basics/src/main/resources/META-INF/com/opengamma/strata/config/base/CurrencyPair.ini"
     }
   ],
   "values": [
@@ -947,8 +952,9 @@
         "Norwegian krone",
         "assumed"
       ],
-      "number": "8",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and NOK/SEK against each other"
+      "number": "9",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK"
     },
     {
       "words": [
@@ -956,8 +962,9 @@
         "Swedish krona",
         "assumed"
       ],
-      "number": "9",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK and NOK/SEK"
+      "number": "10",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK"
     },
     {
       "words": [
@@ -965,8 +972,9 @@
         "Danish krone",
         "assumed"
       ],
-      "number": "10",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK; the order against SEK and NOK is the least certain"
+      "number": "8",
+      "source": "OpenGamma Strata currency pair conventions 2020",
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies"
     },
     {
       "words": [

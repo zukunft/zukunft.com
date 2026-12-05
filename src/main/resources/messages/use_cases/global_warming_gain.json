@@ -956,6 +956,11 @@
   ],
   "sources": [
     {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
       "name": "World Bank (2026) State and Trends of Carbon Pricing",
       "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. Press release of 19 May 2026: just over 29 percent of the global greenhouse gas emissions are covered by direct carbon pricing with 87 instruments, which mobilised more than 107 billion USD for public budgets in 2025; the average carbon price is nearly 21 USD per tonne CO2e.",
       "url": "https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions"
@@ -1147,6 +1152,64 @@
       ],
       "description": "the potential loss of the global warming row of the start page: the annual damage of 2 percent of the world GDP of 110.047 trillion EUR (problem_global_warming.json); assumed, because the coverage of the damage share is assumed",
       "number": 2.2
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "public CBAM calculation gain for global warming 2026",
+        "assumed",
+        "global carbon price coverage",
+        "percent",
+        "public CBAM calculation reach"
+      ],
+      "formula": "additional carbon price coverage formula",
+      "words": [
+        "public CBAM calculation gain for global warming 2026",
+        "additional carbon price coverage",
+        "percent"
+      ],
+      "number": "0.71",
+      "note": "( 1 - 0.29 ) * 1"
+    },
+    {
+      "context": [
+        "public CBAM calculation gain for global warming 2026",
+        "additional carbon price coverage",
+        "assumed",
+        "carbon leakage reduction",
+        "carbon price effect",
+        "global carbon price coverage",
+        "percent"
+      ],
+      "formula": "public CBAM calculation loss reduction formula",
+      "words": [
+        "public CBAM calculation gain for global warming 2026",
+        "public CBAM calculation loss reduction",
+        "percent"
+      ],
+      "number": "0.7274",
+      "note": "0.71 * 1 + 0.29 * 0.06"
+    },
+    {
+      "context": [
+        "public CBAM calculation gain for global warming 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "potential loss",
+        "public CBAM calculation loss reduction",
+        "trillion"
+      ],
+      "formula": "public CBAM calculation gain formula",
+      "words": [
+        "public CBAM calculation gain for global warming 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "1.60028",
+      "note": "2.2 * 0.7274"
     }
   ]
 }

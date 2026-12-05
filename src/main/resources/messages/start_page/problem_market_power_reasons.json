@@ -107,7 +107,13 @@
       "name": "world"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
+    },
+    {
+      "name": "political"
     },
     {
       "name": "United States"
@@ -482,6 +488,19 @@
       "from": "market power reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [

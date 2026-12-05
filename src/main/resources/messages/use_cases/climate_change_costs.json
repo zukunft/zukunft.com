@@ -182,6 +182,22 @@
       "name": "trillion"
     },
     {
+      "name": "tn",
+      "description": "the ambiguous symbol for trillion and for tonne, which a page uses for one of them only"
+    },
+    {
+      "name": "a"
+    },
+    {
+      "name": "unit"
+    },
+    {
+      "name": "row"
+    },
+    {
+      "name": "short"
+    },
+    {
       "name": "GDP"
     },
     {
@@ -510,12 +526,51 @@
       "to": "headline"
     },
     {
+      "name": "row unit",
+      "from": "unit",
+      "verb": "of",
+      "to": "row"
+    },
+    {
+      "name": "short unit",
+      "from": "unit",
+      "verb": "kind of",
+      "to": "short"
+    },
+    {
+      "name": "calculator unit in row",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit of its numbers only below the label of the row and never in a cell",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "row unit"
+    },
+    {
+      "name": "calculator unit short",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword names the scaling and the unit by their symbols e.g. tn USD/a; a unit of the verb per without a symbol is the symbols of its parts with a slash",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "short unit"
+    },
+    {
       "name": "USD per year",
       "description": "the unit of an annual amount of money",
       "type": "measure_unit",
       "from": "USD",
       "verb": "per",
       "to": "year"
+    },
+    {
+      "name": "a (year)",
+      "from": "a",
+      "verb": "is symbol for",
+      "to": "year"
+    },
+    {
+      "name": "tn (scaling)",
+      "description": "tn as the symbol for trillion",
+      "from": "tn",
+      "verb": "is symbol for",
+      "to": "trillion"
     },
     {
       "name": "climate change",
@@ -1816,6 +1871,20 @@
       "to": "calculator row group"
     },
     {
+      "name": "climate change cost unit in row",
+      "description": "each row of the result table shows the unit of its numbers once below its label",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator unit in row"
+    },
+    {
+      "name": "climate change cost unit short",
+      "description": "the units of the result table are shown by their symbols e.g. tn USD/a",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator unit short"
+    },
+    {
       "name": "climate change cost rows climate",
       "from": "climate change cost row groups",
       "verb": "has a",
@@ -1905,7 +1974,7 @@
     },
     {
       "name": "climate change cost row world GDP hint",
-      "description": "trillion USD per year; the sum column adds up all years",
+      "description": "the sum column adds up all years",
       "from": "climate change cost row world GDP",
       "verb": "has a",
       "to": "calculator hint"
@@ -2084,7 +2153,7 @@
     },
     {
       "name": "climate change cost row annual cost hint",
-      "description": "trillion USD per year; the sum column is the total of the period",
+      "description": "the sum column is the total of the period",
       "from": "climate change cost row annual cost",
       "verb": "has a",
       "to": "calculator hint"
@@ -2225,7 +2294,7 @@
     },
     {
       "name": "climate change cost row discounted cost hint",
-      "description": "trillion USD per year in money of 2025; the sum column is the present value",
+      "description": "in money of 2025; the sum column is the present value",
       "from": "climate change cost row discounted cost",
       "verb": "has a",
       "to": "calculator hint"
@@ -3740,6 +3809,517 @@
         "reference damage 43.2 percent"
       ],
       "number": 0.432
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "global climate change cost 2026",
+        "assumed",
+        "period start",
+        "period end"
+      ],
+      "formula": "period length formula",
+      "words": [
+        "global climate change cost 2026",
+        "period length"
+      ],
+      "number": "75",
+      "note": "2100 minus 2025"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "assumed",
+        "period start",
+        "period end"
+      ],
+      "formula": "period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "period middle"
+      ],
+      "number": "2062.5",
+      "note": "the year halfway between 2025 and 2100"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year warming",
+        "target year warming",
+        "°C",
+        "assumed",
+        "period start",
+        "base year",
+        "target year"
+      ],
+      "formula": "warming at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "warming at period start",
+        "°C"
+      ],
+      "number": "1.37",
+      "note": "the period starts in the base year, so the warming of the base year"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year warming",
+        "target year warming",
+        "°C",
+        "period middle",
+        "base year",
+        "target year"
+      ],
+      "formula": "warming at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "warming at period middle",
+        "°C"
+      ],
+      "number": "2.085",
+      "note": "1.37 plus 1.43 times 37.5 divided by 75 years"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year warming",
+        "target year warming",
+        "°C",
+        "assumed",
+        "period end",
+        "base year",
+        "target year"
+      ],
+      "formula": "warming at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "warming at period end",
+        "°C"
+      ],
+      "number": "2.8",
+      "note": "the period ends in the target year, so the warming of the target year"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year world GDP",
+        "trillion",
+        "USD per year",
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "period start",
+        "base year"
+      ],
+      "formula": "world GDP at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "world GDP at period start",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "118.4900",
+      "note": "the world GDP of the base year"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year world GDP",
+        "trillion",
+        "USD per year",
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "period middle",
+        "base year"
+      ],
+      "formula": "world GDP at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "world GDP at period middle",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "248.9936",
+      "note": "118.49 times 1.02 to the power of 37.5"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year world GDP",
+        "trillion",
+        "USD per year",
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "period end",
+        "base year"
+      ],
+      "formula": "world GDP at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "world GDP at period end",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "523.2323",
+      "note": "118.49 times 1.02 to the power of 75"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "world GDP at period start",
+        "world GDP at period middle",
+        "world GDP at period end",
+        "trillion",
+        "USD per year",
+        "period length"
+      ],
+      "formula": "cumulative world GDP formula",
+      "words": [
+        "global climate change cost 2026",
+        "cumulative world GDP",
+        "trillion",
+        "USD"
+      ],
+      "number": "20471.2080",
+      "note": "75 years times (118.49 plus 4 times 248.99 plus 523.23) divided by 6"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "reference damage",
+        "percent",
+        "warming at period start",
+        "°C",
+        "reference warming",
+        "assumed",
+        "linear damage"
+      ],
+      "formula": "damage share at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "damage share at period start",
+        "percent"
+      ],
+      "number": "0.014807",
+      "note": "7.1 percent times (1.37 / 3) squared; the extra damage per 0.1 °C is 0"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "reference damage",
+        "percent",
+        "warming at period middle",
+        "°C",
+        "reference warming",
+        "assumed",
+        "linear damage"
+      ],
+      "formula": "damage share at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "damage share at period middle",
+        "percent"
+      ],
+      "number": "0.034295",
+      "note": "7.1 percent times (2.085 / 3) squared"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "reference damage",
+        "percent",
+        "warming at period end",
+        "°C",
+        "reference warming",
+        "assumed",
+        "linear damage"
+      ],
+      "formula": "damage share at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "damage share at period end",
+        "percent"
+      ],
+      "number": "0.061849",
+      "note": "7.1 percent times (2.8 / 3) squared"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "climate change deaths",
+        "million",
+        "USD",
+        "value of a statistical life"
+      ],
+      "formula": "climate change mortality cost formula",
+      "words": [
+        "global climate change cost 2026",
+        "climate change mortality cost",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "0.675",
+      "note": "250000 deaths times 2.7 million USD"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "damage share at period start",
+        "percent",
+        "world GDP at period start",
+        "trillion",
+        "USD per year",
+        "climate change mortality cost"
+      ],
+      "formula": "annual cost at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "annual cost at period start",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "2.4294",
+      "note": "1.4807 percent of 118.49 plus the mortality cost of 0.675"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "damage share at period middle",
+        "percent",
+        "world GDP at period middle",
+        "trillion",
+        "USD per year",
+        "climate change mortality cost"
+      ],
+      "formula": "annual cost at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "annual cost at period middle",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "9.2142",
+      "note": "3.4295 percent of 248.99 plus the mortality cost of 0.675"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "damage share at period end",
+        "percent",
+        "world GDP at period end",
+        "trillion",
+        "USD per year",
+        "climate change mortality cost"
+      ],
+      "formula": "annual cost at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "annual cost at period end",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "33.0363",
+      "note": "6.1849 percent of 523.23 plus the mortality cost of 0.675"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period start",
+        "annual cost at period middle",
+        "annual cost at period end",
+        "trillion",
+        "USD per year",
+        "period length"
+      ],
+      "formula": "total climate change cost formula",
+      "words": [
+        "global climate change cost 2026",
+        "total climate change cost",
+        "trillion",
+        "USD"
+      ],
+      "number": "904.0312",
+      "note": "75 years times (2.43 plus 4 times 9.21 plus 33.04) divided by 6"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "total climate change cost",
+        "cumulative world GDP",
+        "trillion",
+        "USD"
+      ],
+      "formula": "climate change cost share formula",
+      "words": [
+        "global climate change cost 2026",
+        "climate change cost share",
+        "percent"
+      ],
+      "number": "0.044161",
+      "note": "904.03 divided by 20471.21 trillion USD"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "total climate change cost",
+        "trillion",
+        "USD",
+        "period length"
+      ],
+      "formula": "average annual climate change cost formula",
+      "words": [
+        "global climate change cost 2026",
+        "average annual climate change cost",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "12.0537",
+      "note": "904.03 trillion USD divided by 75 years"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "percent",
+        "discount rate",
+        "assumed",
+        "period start",
+        "base year"
+      ],
+      "formula": "discount factor at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "discount factor at period start"
+      ],
+      "number": "1",
+      "note": "the period starts in the base year, so nothing is discounted"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "percent",
+        "discount rate",
+        "period middle",
+        "base year"
+      ],
+      "formula": "discount factor at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "discount factor at period middle"
+      ],
+      "number": "0.475876",
+      "note": "1.02 to the power of -37.5"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "percent",
+        "discount rate",
+        "assumed",
+        "period end",
+        "base year"
+      ],
+      "formula": "discount factor at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "discount factor at period end"
+      ],
+      "number": "0.226458",
+      "note": "1.02 to the power of -75"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period start",
+        "trillion",
+        "USD per year",
+        "discount factor at period start"
+      ],
+      "formula": "discounted cost at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "discounted cost at period start",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "2.4294",
+      "note": "2.43 times 1"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period middle",
+        "trillion",
+        "USD per year",
+        "discount factor at period middle"
+      ],
+      "formula": "discounted cost at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "discounted cost at period middle",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "4.3848",
+      "note": "9.21 times 0.4759"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period end",
+        "trillion",
+        "USD per year",
+        "discount factor at period end"
+      ],
+      "formula": "discounted cost at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "discounted cost at period end",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "7.4813",
+      "note": "33.04 times 0.2265"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "discounted cost at period start",
+        "discounted cost at period middle",
+        "discounted cost at period end",
+        "trillion",
+        "USD per year",
+        "period length"
+      ],
+      "formula": "climate change cost present value formula",
+      "words": [
+        "global climate change cost 2026",
+        "climate change cost present value",
+        "trillion",
+        "USD"
+      ],
+      "number": "343.1249",
+      "note": "75 years times (2.43 plus 4 times 4.38 plus 7.48) divided by 6"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "Germany climate change cost",
+        "Germany GDP",
+        "billion",
+        "EUR"
+      ],
+      "formula": "Germany climate change cost share formula",
+      "words": [
+        "global climate change cost 2026",
+        "Germany climate change cost share",
+        "percent"
+      ],
+      "number": "0.005519",
+      "note": "25 billion EUR divided by 4529.7 billion EUR"
     }
   ]
 }

@@ -1678,12 +1678,15 @@
             btn.textContent = txt(TXT.saving);
             fetch(API_UPDATE_PUT, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()},
+                headers: apiStatus.headers({'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()}),
                 body: JSON.stringify(message)
             }).then(function (response) {
                 let result = null;
                 if (response.ok) {
-                    result = response.json();
+                    /* the step of a slow save on the button until the answer */
+                    result = apiStatus.answerText(response, function (status) {
+                        btn.textContent = txt(TXT.saving) + ' ' + status;
+                    }).then(JSON.parse);
                 } else {
                     throw new Error(txt(TXT.podAnswered, {[VAR.value]: response.status}));
                 }
@@ -1884,10 +1887,11 @@
         /* read another page phrase from the pod with one phraseData call */
         function loadPhrase(name) {
             const url = API_PHRASE_DATA + '?name=' + encodeURIComponent(name) + '&pw=pwf&is=1';
-            fetch(url).then(function (response) {
+            fetch(url, {headers: apiStatus.headers()}).then(function (response) {
                 let result = null;
                 if (response.ok) {
-                    result = response.json();
+                    /* the step of a slow load as a toast until the answer */
+                    result = apiStatus.answerText(response, toast).then(JSON.parse);
                 } else {
                     throw new Error(txt(TXT.podAnswered, {[VAR.value]: response.status}));
                 }

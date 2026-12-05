@@ -18,7 +18,10 @@
       "name": "AI"
     },
     {
-      "name": "black-box"
+      "name": "box"
+    },
+    {
+      "name": "black"
     },
     {
       "name": "public"
@@ -149,6 +152,12 @@
       "to": "artificial intelligence"
     },
     {
+      "name": "black-box",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
+    },
+    {
       "name": "black-box AI",
       "description": "proprietary AI systems without disclosed training data, open source code or accountability chain, which reproduce a text in its intended reading instead of exposing its weaknesses (concept paper section 6)",
       "from": "artificial intelligence",
@@ -208,7 +217,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -300,9 +310,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -404,7 +414,6 @@
       "words": [
         "black-box AI",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "90.909091",
@@ -652,7 +661,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

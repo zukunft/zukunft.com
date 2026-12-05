@@ -1,29 +1,29 @@
 GET
-http://localhost/http/view.php?id=179&k=Zurich+%28canton%29&o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&pf=294&b=2&pt=267&8id=179&8k=Zurich+%28canton%29&8o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&8pf=294&8b=2&8pt=267&9m=4&9id=179&6a1=d&6l1=276&86lt1=1&86ek1=Canton_of_Zurich&m=51&z=1&submit=
-/http/view.php?id=179&k=Zurich+%28canton%29&o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&pf=294&b=2&pt=267&8id=179&8k=Zurich+%28canton%29&8o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&8pf=294&8b=2&8pt=267&9m=4&9id=179&6a1=d&6l1=276&86lt1=1&86ek1=Canton_of_Zurich&m=51&z=1&submit=
-/http/view.php?id=179&name=Zurich+%28canton%29&description=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&from_id=294&verb_id=2&to_id=267&8id=179&8name=Zurich+%28canton%29&8description=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&8from_id=294&8verb_id=2&8to_id=267&9mask_id=triple_default&9id=179&6action1=del&6ref_id1=276&86ref_type1=1&86external_key1=Canton_of_Zurich&mask_id=triple_edit&step=confirm&
+http://localhost/http/view.php?id=200&k=Zurich+%28canton%29&o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&pf=295&b=2&pt=268&8id=200&8k=Zurich+%28canton%29&8o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&8pf=295&8b=2&8pt=268&9m=4&9id=200&6a1=d&6l1=276&86lt1=1&86ek1=Canton_of_Zurich&m=51&z=1&submit=
+/http/view.php?id=200&k=Zurich+%28canton%29&o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&pf=295&b=2&pt=268&8id=200&8k=Zurich+%28canton%29&8o=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&8pf=295&8b=2&8pt=268&9m=4&9id=200&6a1=d&6l1=276&86lt1=1&86ek1=Canton_of_Zurich&m=51&z=1&submit=
+/http/view.php?id=200&name=Zurich+%28canton%29&description=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&from_id=295&verb_id=2&to_id=268&8id=200&8name=Zurich+%28canton%29&8description=The+canton+of+Zurich+is+an+administrative+unit+%28canton%29+of+Switzerland%2C+situated+in+the+northeastern+part+of+the+country.&8from_id=295&8verb_id=2&8to_id=268&9mask_id=triple_default&9id=200&6action1=del&6ref_id1=276&86ref_type1=1&86external_key1=Canton_of_Zurich&mask_id=triple_edit&step=confirm&
 {
-    "id": "179",
+    "id": "200",
     "name": "Zurich (canton)",
     "description": "The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.",
-    "from_id": "294",
+    "from_id": "295",
     "verb_id": "2",
-    "to_id": "267",
+    "to_id": "268",
     "mask_id": "triple_edit",
     "step": "confirm",
     "url_part_original_data": {
-        "id": "179",
+        "id": "200",
         "name": "Zurich (canton)",
         "description": "The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.",
-        "from_id": "294",
+        "from_id": "295",
         "verb_id": "2",
-        "to_id": "267",
+        "to_id": "268",
         "6ref_type1": "1",
         "6external_key1": "Canton_of_Zurich"
     },
     "url_part_back": {
         "mask_id": "triple_default",
-        "id": "179"
+        "id": "200"
     },
     "url_part_ref_row": {
         "1": {

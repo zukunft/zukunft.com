@@ -6,7 +6,7 @@
   "selection": [
     "gross domestic usage",
     "measurement feedback",
-    "gdp-b"
+    "GDP-B"
   ],
   "description": "GDU (Gross Domestic Usage) as a benefit-based alternative to GDP: evidence that measurement concepts feed back into economic reality, and the GDP-B framework as methodological foundation. Draft to be validated against json_structure.md.",
   "words": [
@@ -48,7 +48,7 @@
       "name": "feedback"
     },
     {
-      "name": "gdp-b",
+      "name": "GDP-B",
       "description": "GDP extended by benefits of new and free goods, estimated via incentive-compatible choice experiments (Brynjolfsson et al.)"
     },
     {
@@ -140,7 +140,7 @@
       "description": "a metric of welfare rather than of market turnover"
     },
     {
-      "from": "gdp-b",
+      "from": "GDP-B",
       "verb": "is a",
       "to": "welfare measure"
     },
@@ -186,20 +186,20 @@
       "description": "median monthly willingness to accept for giving up Facebook, US 2016-17"
     },
     {
-      "name": "gdp-b growth",
+      "name": "GDP-B growth",
       "from": "growth",
       "verb": "of",
-      "to": "gdp-b"
+      "to": "GDP-B"
     },
     {
-      "name": "gdp-b growth contribution",
+      "name": "GDP-B growth contribution",
       "from": "contribution",
       "verb": "of",
-      "to": "gdp-b growth"
+      "to": "GDP-B growth"
     },
     {
-      "name": "gdp-b growth contribution facebook",
-      "from": "gdp-b growth contribution",
+      "name": "GDP-B growth contribution facebook",
+      "from": "GDP-B growth contribution",
       "verb": "of",
       "to": "Facebook",
       "description": "annual percentage-point addition to US GDP-B growth 2004-2017 from including Facebook"
@@ -298,7 +298,7 @@
       "to": "measurement feedback"
     },
     {
-      "from": "gdp-b",
+      "from": "GDP-B",
       "verb": "enables",
       "to": "gross domestic usage"
     }
@@ -342,7 +342,7 @@
     },
     {
       "words": [
-        "gdp-b growth contribution facebook",
+        "GDP-B growth contribution facebook",
         "lower bound",
         "percentage point per year"
       ],
@@ -352,7 +352,7 @@
     },
     {
       "words": [
-        "gdp-b growth contribution facebook",
+        "GDP-B growth contribution facebook",
         "upper bound",
         "percentage point per year"
       ],

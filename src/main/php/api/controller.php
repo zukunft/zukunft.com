@@ -401,6 +401,20 @@ class controller
     }
 
     /**
+     * the required headers of the answer, which a status line of a slow call has already sent (see api_status)
+     *
+     * @return void
+     */
+    private function answer_headers(): void
+    {
+        if (!headers_sent()) {
+            foreach (api::ANSWER_HEADERS as $header) {
+                header($header);
+            }
+        }
+    }
+
+    /**
      * response to a get request
      *
      * @param string $api_obj the object as a json string that should be returned
@@ -410,12 +424,7 @@ class controller
      */
     private function get_response(string $api_obj, string $msg, int $err_code = 400): void
     {
-        // required headers
-        if (!headers_sent()) {
-            header("Access-Control-Allow-Origin: *");
-            header("Content-Type: application/json; charset=" . def::ENCODING);
-            header("Access-Control-Allow-Methods: GET,POST,PUT,DELETE");
-        }
+        $this->answer_headers();
 
         // the answer is collected, so that the time of a slow answer can be added (see with_time)
         ob_start();
@@ -460,12 +469,7 @@ class controller
         db_object_seq_id|null $obj = null
     ): void
     {
-        // required headers
-        if (!headers_sent()) {
-            header("Access-Control-Allow-Origin: *");
-            header("Content-Type: application/json; charset=" . def::ENCODING);
-            header("Access-Control-Allow-Methods: GET,POST,PUT,DELETE");
-        }
+        $this->answer_headers();
 
         // method switch. put_json / delete have already run change_permitted and saved / deleted the
         // object before calling this, so here only format the response - never map+save or delete

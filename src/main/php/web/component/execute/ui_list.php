@@ -176,6 +176,31 @@ class ui_list extends ui_base
     const string STEP_CHECK_PAGE_LIST = 'result check page list';
     const string STEP_CHECK_CALC = 'result check calculation';
     const string STEP_CHECK_EXPRESSION = 'result check expression';
+    // the steps of a calculation with other numbers e.g. per cell of the sensitivity table or per preset, so that a
+    // slow server page or pdf shows whether the new calculation, the lookup of the levels, the text or the verdict
+    // of a cell takes the time
+    const string STEP_RECALCULATE = 'calculator recalculation';
+    const string STEP_SENSITIVITY_CHANGES = 'sensitivity changes';
+    const string STEP_SENSITIVITY_TEXT = 'sensitivity text';
+    const string STEP_SENSITIVITY_VERDICT = 'sensitivity verdict';
+    // the parts of a calculator page (system_page::calculation_result), so that a slow page shows which part takes
+    // the time; the steps above within a part are booked for themselves and not for the part
+    const string STEP_CALC_INPUT = 'calculator input';
+    const string STEP_CALC_NUMBERS = 'calculator numbers';
+    const string STEP_CALC_TABLE = 'calculator table';
+    const string STEP_CALC_SENSITIVITY = 'calculator sensitivity table';
+    const string STEP_CALC_VERDICT = 'calculator verdict';
+    const string STEP_CALC_PAGE_CHECK = 'calculator page check';
+    const string STEP_CALC_DIAGRAMS = 'calculator diagrams';
+    const string STEP_CALC_DETAILS = 'calculator detail tables';
+    const string STEP_CALC_NOTES = 'calculator notes';
+    const string STEP_CALC_SOURCES = 'calculator sources';
+    const string STEP_CALC_SCRIPT = 'calculator script';
+    // the parts of the pdf of the calculator editor (calculator_definition_report::writer) besides the page itself
+    const string STEP_PDF_CACHE = 'pdf page cache';
+    const string STEP_PDF_LEAD = 'pdf lead and arguments';
+    const string STEP_PDF_HTML = 'pdf html conversion';
+    const string STEP_PDF_SETUP = 'pdf setup';
 
     // put between the html id of a number and the count of a cell that shows the number again,
     // e.g. the year of a detail table, so that every cell id is unique on a page
@@ -216,6 +241,14 @@ class ui_list extends ui_base
     // in the hint of a row a phrase in curly brackets is shown as its number with the unit e.g. {PV capacity}
     // or as the plain number e.g. {yield factor|number}, so that a sub text shows the live numbers of the page
     const string CALC_HINT_NUMBER_PATTERN = '/\{([^{}|]+)(\|number)?\}/';
+    // a placeholder of a hint, which is a phrase name, with the unit behind it if it has one e.g.
+    // "{result:EPS 2027 estimate:2} CHF", whose unit is the unit of that operand and does not name the unit of the row;
+    // %s is the quoted unit, the same as calculator_json.js HINT_OPERAND_PATTERN
+    const string CALC_HINT_OPERAND_PATTERN = '/\{[^{}]*\}(?:\s*%s)?/u';
+    // the unit as a whole term of a hint, not as part of a word or a longer unit e.g. "kWh" of "kWh/kWp", "kW" of
+    // "kW⋅h" or of "CHF/(kW)", whose parts are joined by chars::DIV, UNIT_DIVISOR_JOIN or UNIT_TIMES and a derived part
+    // is in brackets (phrase::unit_part_text); %s is the quoted unit, the same as calculator_json.js HINT_UNIT_PATTERN
+    const string CALC_HINT_UNIT_PATTERN = '/(?<![\p{L}\p{N}\/·⋅])(?<![\/·⋅]\()%s(?![\p{L}\p{N}\/·⋅])(?!\)[\/·⋅])/u';
     // the html id and the keys of the calculation data of a calculator page, which the browser
     // script reads to repeat the calculation (see calculator_script and calculator.js)
     const string CALC_DATA_ID = 'calc-data';
@@ -260,6 +293,8 @@ class ui_list extends ui_base
     const string CALC_CELL_PERCENT_DECIMALS = 'percent_decimals';
     const string CALC_CELL_PLUS = 'plus';
     const string CALC_CELL_SUB = 'sub';
+    // the page of the unit phrase that the unit behind the number links to, '' for a unit without a link
+    const string CALC_CELL_UNIT_URL = 'unit_url';
     const string CALC_DEC_POINT = 'dec_point';
     const string CALC_UNIT_SEP = 'unit_sep';
     const string CALC_THOUSAND_SEP = 'thousand_sep';
@@ -271,6 +306,8 @@ class ui_list extends ui_base
     const array CALC_FIELD_PROPERTIES = [triples::FIELD_LIMIT_DOWN, triples::FIELD_LIMIT_UP, triples::FIELD_STEP, words::CONFIDENCE, triples::CALCULATOR_DECIMALS, triples::CALCULATOR_RESULT_WIDTH];
     const string CALC_POSITIVE = 'positive';
     const string CALC_NEGATIVE = 'negative';
+    // the names of the chemical formulas e.g. "CO2", whose digits the scripts write as subscript (view_exe)
+    const string CALC_CHEMICAL_FORMULAS = 'chemical_formulas';
 
     // per html id of a number how often a calculator cell of this renderer has shown it (see calculator_cell_id)
     private array $cell_counts = [];
@@ -1632,7 +1669,7 @@ class ui_list extends ui_base
      * @param callable $step the function of the step
      * @return mixed the result of the step
      */
-    private function html_step(string $name, callable $step): mixed
+    function html_step(string $name, callable $step): mixed
     {
         global $ui_sys;
         if ($ui_sys instanceof data_object) {
@@ -3512,10 +3549,15 @@ class ui_list extends ui_base
             foreach (array_slice($axes, 0, 2) as $axis) {
                 $inputs[] = $this->sensitivity_input($calc, $axis, $dbo, $dto, $msg);
             }
+            // one calculation for all cells, so that its index of the operands and the follower and kind links of the
+            // page are built once and not again per cell; it reads the numbers when it calculates, so each cell gets
+            // the numbers of its row and column
+            $frm_calc = $this->page_calc($dto);
             $result = $this->sensitivity_table($calc, function (phrase $row, phrase $col)
-            use ($calc, $inputs, $dbo, $dto, $lst, $msg): string {
-                $changes = $this->sensitivity_changes($calc, $inputs, [$row, $col], $lst, $msg);
-                return $this->sensitivity_cell($calc, $changes, $dbo, $dto, $lst, $msg);
+            use ($calc, $inputs, $dbo, $dto, $lst, $frm_calc, $msg): string {
+                $changes = $this->html_step(self::STEP_SENSITIVITY_CHANGES,
+                    fn() => $this->sensitivity_changes($calc, $inputs, [$row, $col], $lst, $msg));
+                return $this->sensitivity_cell($calc, $changes, $dbo, $dto, $lst, $msg, $frm_calc);
             });
         }
         return $result;
@@ -3566,6 +3608,7 @@ class ui_list extends ui_base
      * @param data_object $dto the request cache of the page
      * @param value_list $lst the values and results of the page
      * @param user_message $msg to report a problem of the calculation
+     * @param formula_calc $frm_calc the calculation of the page, the same for each cell of the table
      * @return string the html code of the content of the cell, coloured by the verdict that the numbers have
      */
     private function sensitivity_cell(
@@ -3574,18 +3617,21 @@ class ui_list extends ui_base
         word|triple  $dbo,
         data_object  $dto,
         value_list   $lst,
-        user_message $msg
+        user_message $msg,
+        formula_calc $frm_calc
     ): string
     {
         $html = new html_base();
         $result = '';
         if ($changes != []) {
             $show = function () use ($calc, $dbo, $dto, $lst, $html, $msg): string {
-                $text = $this->sensitivity_text($calc, $dbo, $lst, $msg);
-                $state = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
+                $text = $this->html_step(self::STEP_SENSITIVITY_TEXT,
+                    fn() => $this->sensitivity_text($calc, $dbo, $lst, $msg));
+                $state = $this->html_step(self::STEP_SENSITIVITY_VERDICT,
+                    fn() => $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg));
                 return $html->span($html->esc($text), $this->verdict_style($state));
             };
-            $result = $this->calculated_with($changes, $lst, $dto, $show, $msg);
+            $result = $this->calculated_with($changes, $lst, $dto, $show, $msg, $frm_calc);
         }
         return $result;
     }
@@ -3599,13 +3645,22 @@ class ui_list extends ui_base
      * @param data_object $dto the request cache of the page with the formulas
      * @param Closure $show gives the html code while the values and results have the calculated numbers
      * @param user_message $msg to report a problem of the calculation
+     * @param formula_calc|null $frm_calc the calculation of the page if it is used again e.g. for each cell of a
+     *                                    table, null to create it for this calculation only
      * @return string the html code that $show gives
      */
-    private function calculated_with(array $changes, value_list $lst, data_object $dto, Closure $show, user_message $msg): string
+    private function calculated_with(
+        array         $changes,
+        value_list    $lst,
+        data_object   $dto,
+        Closure       $show,
+        user_message  $msg,
+        ?formula_calc $frm_calc = null
+    ): string
     {
         $before = $this->numbers_before($lst, $changes);
         $this->set_numbers($changes);
-        $this->recalculate($lst, $dto, $msg);
+        $this->html_step(self::STEP_RECALCULATE, fn() => $this->recalculate($lst, $dto, $msg, $frm_calc));
         $result = $show();
         $this->set_numbers($before);
         return $result;
@@ -3698,18 +3753,21 @@ class ui_list extends ui_base
      * @param value_list $lst the values and results of the page
      * @param data_object $dto the request cache with the formulas of the page
      * @param user_message $msg to report a problem of the calculation
+     * @param formula_calc|null $calc the calculation of the page if it is used again, null to create it
      */
-    private function recalculate(value_list $lst, data_object $dto, user_message $msg): void
+    private function recalculate(value_list $lst, data_object $dto, user_message $msg, ?formula_calc $calc = null): void
     {
-        $calc = $this->page_calc($dto);
+        $calc = $calc ?? $this->page_calc($dto);
         $frm_lst = $dto->formula_list();
         $changed = true;
         $pass = 0;
+        $calculated = 0;
         while ($changed and $pass <= count($lst->lst())) {
             $changed = false;
             foreach ($lst->lst() as $res) {
                 if ($res instanceof result) {
                     $num = $calc->result($res, $lst, $frm_lst);
+                    $calculated++;
                     if ($num !== null and $num !== $res->number) {
                         $res->number = $num;
                         $changed = true;
@@ -3718,6 +3776,9 @@ class ui_list extends ui_base
             }
             $pass++;
         }
+        // the passes show whether a long chain of results e.g. per year or a result that never settles takes the time
+        log_debug($calculated . ' results calculated in ' . $pass . ' passes of ' . $lst->count() . ' numbers',
+            url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
     }
 
     /**
@@ -4723,17 +4784,22 @@ class ui_list extends ui_base
                     // a flagged row shows the plus sign like a flagged column, a flagged group only the style of the sign
                     $plus = $calc->has_flag($row, triples::CALCULATOR_SIGNED);
                     $signed = ($grp_signed and !$plus);
+                    $unit_form = $calc->unit_form($row, $grp);
+                    $unit_link = $calc->has_unit_link($row, $grp);
+                    [$cell_units, $row_units] = $this->row_unit_places($calc->unit_place($row, $grp), $vals[$g][$r],
+                        $fmts, $with_unit, $calc->hint($row), $unit_form, $msg);
                     $cells = '';
                     foreach ($cols as $c => $col) {
                         // the cell item of the column e.g. vs. fair sets the plus sign, the decimals and the label behind the number
                         $cell = $calc->cell_item($row, $col[calculator::COLUMN_PHRASE]);
                         $cell_plus = $this->calculator_cell_plus($calc, $cell, $col);
-                        $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$cell_plus, $with_unit, $msg,
-                            $this->calculator_cell_decimals($calc, $row, $cell, $col, $dto->val_lst), $plus or $cell_plus,
-                            $calc->own_label($cell));
+                        $cells .= $this->calculator_cell($vals[$g][$r][$c], $fmts[$c] ?? [], $signed and !$cell_plus,
+                            $cell_units[$c] ?? false, $msg, $this->calculator_cell_decimals($calc, $row, $cell, $col, $dto->val_lst),
+                            $plus or $cell_plus, $calc->own_label($cell), '', $unit_form, $unit_link);
                     }
                     $first = $html->esc($calc->label($row, $grp) . $this->calculator_row_number($calc, $row, $dbo, $dto, $msg))
-                        . $this->calculator_sub($calc, $row, $dbo, $dto, $lst, $msg);
+                        . $this->calculator_sub($calc, $row, $dbo, $dto, $lst, $msg)
+                        . $this->row_units_html($row_units, $calc->hint($row), $unit_link);
                     $rows .= $this->calculator_row($first, $cells, $calc->has_flag($row, triples::CALCULATOR_HIGHLIGHT));
                 }
             }
@@ -4741,6 +4807,121 @@ class ui_list extends ui_base
             $result = $this->calculator_table($head, $rows, styles::CALC_RESULT_TABLE);
         }
         return $result;
+    }
+
+    /**
+     * @param string $hint the hint below the label of a row of the result table e.g. "trillion USD per year; ..."
+     * @param array $cells per column the number of the cell of the row or null
+     * @param array $fmts per column and unit name the format of the cells (calculator_formats)
+     * @param user_message $msg to report a problem of the phrase types
+     * @param string $form the form of the unit that the row sets e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
+     * @return bool true if the hint names the unit of every number of the row, so its cells show the numbers without it
+     */
+    function hint_names_units(string $hint, array $cells, array $fmts, user_message $msg, string $form = ''): bool
+    {
+        $units = $this->row_cell_units($cells, $fmts, $form, $msg);
+        return ($units != [] and array_all($units, fn(string $unit) => $this->hint_names_unit($hint, $unit)));
+    }
+
+    /**
+     * @param string $hint the hint below the label of a row of the result table e.g. "trillion USD per year; ..."
+     * @param string $unit the unit of a number of the row e.g. "trillion USD"
+     * @return bool true if the hint names the unit as a term of its own: not only behind one of its numbers
+     *              e.g. "{...} CHF x ...", within a placeholder or as part of a longer unit e.g. "kWh/kWp"
+     */
+    private function hint_names_unit(string $hint, string $unit): bool
+    {
+        $quoted = preg_quote($unit, '/');
+        $text = preg_replace(sprintf(self::CALC_HINT_OPERAND_PATTERN, $quoted), '', $hint) ?? $hint;
+        return preg_match(sprintf(self::CALC_HINT_UNIT_PATTERN, $quoted), $text) === 1;
+    }
+
+    /**
+     * which cells of a row of the result table show the unit of their number, by the place that the row sets
+     *
+     * @param string $place the place of the unit that the row sets e.g. triples::CALCULATOR_UNIT_IN_FIRST_CELL, '' for the
+     *                      default: the first header names a unit of the whole table, the hint a unit of the row, else each cell
+     * @param array $cells per column the number of the cell of the row or null
+     * @param array $fmts per column and unit name the format of the cells (calculator_formats)
+     * @param bool $with_unit false if the first header names the one unit of the table
+     * @param string $hint the hint below the label of the row
+     * @param string $form the form of the unit that the row sets, '' for the default
+     * @param user_message $msg to report a problem of the phrase types
+     * @return array per column true if the cell shows the unit, and the units that the row shows below its label
+     */
+    function row_unit_places(
+        string       $place,
+        array        $cells,
+        array        $fmts,
+        bool         $with_unit,
+        string       $hint,
+        string       $form,
+        user_message $msg
+    ): array
+    {
+        $units = $this->row_cell_units($cells, $fmts, $form, $msg);
+        $shared = (count(array_unique($units)) == 1);
+        $by_default = ($with_unit and !$this->hint_names_units($hint, $cells, $fmts, $msg, $form));
+        $cell_units = [];
+        foreach (array_keys($cells) as $c) {
+            $cell_units[$c] = match ($place) {
+                triples::CALCULATOR_UNIT_IN_ROW => false,
+                triples::CALCULATOR_UNIT_IN_EACH_CELL => true,
+                triples::CALCULATOR_UNIT_IN_ALL_CELLS => $shared,
+                triples::CALCULATOR_UNIT_IN_FIRST_CELL => $c === array_key_first($units),
+                triples::CALCULATOR_UNIT_IN_LAST_CELL => $c === array_key_last($units),
+                default => $by_default,
+            };
+        }
+        $in_row = ($place == triples::CALCULATOR_UNIT_IN_ROW or ($place == triples::CALCULATOR_UNIT_IN_ALL_CELLS and !$shared));
+        $row_units = [];
+        if ($in_row) {
+            foreach (array_unique($units) as $c => $unit) {
+                $row_units[$unit] = $this->unit_url($cells[$c], $fmts[$c][$this->unit_name($cells[$c], $msg)] ?? new number_format(), $msg);
+            }
+        }
+        return [$cell_units, $row_units];
+    }
+
+    /**
+     * @param array $cells per column the number of the cell of a row or null
+     * @param array $fmts per column and unit name the format of the cells (calculator_formats)
+     * @param string $form the form of the unit that the row sets, '' for the default
+     * @param user_message $msg to report a problem of the phrase types
+     * @return array per column with a number that has a unit the unit in the form; a share shows its percent symbol as
+     *               part of the number, so it has none
+     */
+    private function row_cell_units(array $cells, array $fmts, string $form, user_message $msg): array
+    {
+        $result = [];
+        foreach ($cells as $c => $val) {
+            if ($val != null and !$val->is_null() and !$val->is_percent($msg)) {
+                $fmt = $fmts[$c][$this->unit_name($val, $msg)] ?? new number_format();
+                $unit = $this->calculator_cell_unit($val, $fmt, true, $msg, $form);
+                if ($unit != '') {
+                    $result[$c] = $unit;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $row_units per unit that the row shows below its label the url of the page of its unit phrase
+     * @param string $hint the hint below the label of the row, which may name the units already
+     * @param bool $unit_link true if a unit links to the page of its unit phrase
+     * @return string the html code of the units that the hint does not name, '' if there are none
+     */
+    function row_units_html(array $row_units, string $hint, bool $unit_link): string
+    {
+        $html = new html_base();
+        $parts = [];
+        foreach ($row_units as $unit => $url) {
+            if (!$this->hint_names_unit($hint, (string)$unit)) {
+                $parts[] = ($unit_link and $url != '') ? $html->ref($url, (string)$unit) : $html->esc((string)$unit);
+            }
+        }
+        return $parts == [] ? '' : $html->span(implode(', ', $parts), styles::CALC_SUB);
     }
 
     /**
@@ -6345,6 +6526,8 @@ class ui_list extends ui_base
      * @param bool $plus true to show the sign with the plus sign, the style of the sign only for a number that does not round to zero
      * @param string $sub the sub text behind the number e.g. the unit shares
      * @param string $colour the colour style of the column of a detail table, '' for none
+     * @param string $unit_form the form of the unit that the row sets e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
+     * @param bool $unit_link true if the unit links to the page of the unit phrase
      * @return string the html code of the number cell, empty if the page has no number
      */
     private function calculator_cell(
@@ -6356,7 +6539,9 @@ class ui_list extends ui_base
         ?int           $decimals = null,
         bool           $plus = false,
         string         $sub = '',
-        string         $colour = ''
+        string         $colour = '',
+        string         $unit_form = '',
+        bool           $unit_link = false
     ): string
     {
         $html = new html_base();
@@ -6368,7 +6553,15 @@ class ui_list extends ui_base
                 $fmt = clone $fmt;
                 $fmt->decimals = $decimals;
             }
-            $txt = $html->esc($this->calculator_cell_text($val, $fmt, $with_unit, $msg, $decimals));
+            $unit_url = ($with_unit and $unit_link) ? $this->unit_url($val, $fmt, $msg) : '';
+            if ($unit_url == '') {
+                $txt = $html->esc($this->calculator_cell_text($val, $fmt, $with_unit, $msg, $decimals, $unit_form));
+            } else {
+                // the number without the unit, because the unit is the link to its page
+                $unit_txt = $this->calculator_cell_unit($val, $fmt, true, $msg, $unit_form);
+                $txt = $html->esc($this->calculator_cell_text($val, $fmt, false, $msg, $decimals))
+                    . sandbox_value::UNIT_SEPARATOR . $html->ref($unit_url, $unit_txt);
+            }
             $shown = $this->calculator_cell_shown($val, $fmt, $msg, $decimals);
             if ($signed) {
                 $txt = $html->span($txt, $shown < 0 ? styles::CALC_NEGATIVE : styles::CALC_POSITIVE);
@@ -6380,9 +6573,13 @@ class ui_list extends ui_base
                 $txt .= $html->span($html->esc($sub), styles::CALC_SUB);
             }
             $id = $this->calculator_cell_id($val);
-            $this->cell_plan[$id] = $this->calculator_cell_format($val, $fmt, $signed, $with_unit, $msg, $decimals);
+            $this->cell_plan[$id] = $this->calculator_cell_format($val, $fmt, $signed, $with_unit, $msg, $decimals, $unit_form);
             $this->cell_plan[$id][self::CALC_CELL_PLUS] = $plus;
             $this->cell_plan[$id][self::CALC_CELL_SUB] = $sub;
+            // only for a linked unit, so that the plan of a page without one stays as it is
+            if ($unit_url != '') {
+                $this->cell_plan[$id][self::CALC_CELL_UNIT_URL] = $unit_url;
+            }
         }
         return $html->block(html_base::TD, $txt, trim(styles::CALC_NUMBER . ' ' . $colour), $id);
     }
@@ -6393,9 +6590,17 @@ class ui_list extends ui_base
      * @param bool $with_unit true to add the unit behind the number
      * @param user_message $msg to report a problem of the phrase types
      * @param int|null $pct_decimals the decimals of a percent that the row sets, null for the percent decimals of the user
+     * @param string $unit_form the form of the unit that the row sets e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
      * @return string the text of the cell e.g. "10.5 t" for 10'482 kg in a column of tonnes
      */
-    function calculator_cell_text(sandbox_value $val, number_format $fmt, bool $with_unit, user_message $msg, ?int $pct_decimals = null): string
+    function calculator_cell_text(
+        sandbox_value $val,
+        number_format $fmt,
+        bool          $with_unit,
+        user_message  $msg,
+        ?int          $pct_decimals = null,
+        string        $unit_form = ''
+    ): string
     {
         global $ui_sys;
         $dec_point = $ui_sys?->cfg?->dec_point() ?? shared_config::DEFAULT_DEC_POINT;
@@ -6409,7 +6614,7 @@ class ui_list extends ui_base
             $result = $val->val_formatted($msg);
         } else {
             $result = $fmt->text($val->number(), $dec_point, $thousand_sep);
-            $unit = $this->calculator_cell_unit($val, $fmt, $with_unit, $msg);
+            $unit = $this->calculator_cell_unit($val, $fmt, $with_unit, $msg, $unit_form);
             if ($unit != '') {
                 $result .= sandbox_value::UNIT_SEPARATOR . $unit;
             }
@@ -6446,17 +6651,87 @@ class ui_list extends ui_base
      * @param number_format $fmt the format of the column for the unit of the number
      * @param bool $with_unit false if the header names the unit
      * @param user_message $msg to report a problem of the phrase types
+     * @param string $form the form of the unit that the row sets e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
      * @return string the unit shown behind the number e.g. "t" if the column shows the kg in tonne
      */
-    private function calculator_cell_unit(sandbox_value $val, number_format $fmt, bool $with_unit, user_message $msg): string
+    private function calculator_cell_unit(sandbox_value $val, number_format $fmt, bool $with_unit, user_message $msg, string $form = ''): string
     {
         $result = '';
-        if ($with_unit and $fmt->unit != null) {
+        if ($with_unit and $form != '') {
+            $result = $this->formed_unit($val, $fmt->unit ?? $this->unit_phrase_of($val, $msg), $form, $msg);
+        } elseif ($with_unit and $fmt->unit != null) {
             // the conversion changes the measure e.g. kg to tonne, but not the scaling of the number
             $result = $this->scaled_unit($fmt->unit_text($msg), $val, $msg);
         } elseif ($with_unit) {
             // a ratio unit e.g. "share" is no measure, so it is never converted
             $result = $this->unit_name($val, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox_value $val a value or result of the page
+     * @param phrase|null $unit the unit phrase of the number, the converted one of a column e.g. tonne
+     * @param string $form the form of the unit e.g. triples::CALCULATOR_UNIT_SHORT
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the scaling and the unit in the form e.g. "trillion USD per year", "tn USD per year" or "tn USD/a"
+     */
+    function formed_unit(sandbox_value $val, ?phrase $unit, string $form, user_message $msg): string
+    {
+        $unit_txt = '';
+        if ($unit != null) {
+            // the symbol e.g. "USD/a" of a quotient without an own symbol is derived by phrase::symbol_name
+            $unit_txt = $form == triples::CALCULATOR_UNIT_SHORT ? $unit->unit_text($msg) : $unit->name();
+        }
+        $scl_txt = '';
+        $scaling = $this->scaling_phrase($val, $msg);
+        if ($scaling != null) {
+            $scl_txt = $form == triples::CALCULATOR_UNIT_LONG ? $scaling->name() : $scaling->unit_text($msg);
+        }
+        return trim($scl_txt . sandbox_value::UNIT_SEPARATOR . $unit_txt);
+    }
+
+    /**
+     * @param sandbox_value $val a value or result of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return phrase|null the unit of the number: its measure, ratio unit or factor, null for a number without one
+     */
+    private function unit_phrase_of(sandbox_value $val, user_message $msg): ?phrase
+    {
+        $result = null;
+        foreach ($val->phr_lst()->lst() as $phr) {
+            if ($result == null and ($phr->is_measure($msg) or $phr->is_ratio_unit($msg) or $phr->is_factor($msg))) {
+                $result = $phr;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox_value $val a value or result of the page
+     * @param number_format $fmt the format of the column, whose unit replaces the unit of a converted number
+     * @param user_message $msg to report a problem of the phrase types
+     * @return string the url of the page of the unit phrase of the number, '' for a share or a number without unit
+     */
+    private function unit_url(sandbox_value $val, number_format $fmt, user_message $msg): string
+    {
+        $unit = $val->is_percent($msg) ? null : ($fmt->unit ?? $this->unit_phrase_of($val, $msg));
+        // with the user like html_base::ref, because calculator.js writes the link of the plan again; '' stays ''
+        return new html_base()->url_with_user($unit?->phrase_page_url() ?? '');
+    }
+
+    /**
+     * @param sandbox_value $val a value or result of the page
+     * @param user_message $msg to report a problem of the phrase types
+     * @return phrase|null the scaling that the number is stated in e.g. trillion, null if it has none (scaled_unit)
+     */
+    private function scaling_phrase(sandbox_value $val, user_message $msg): ?phrase
+    {
+        $result = null;
+        foreach ($val->phr_lst()->lst() as $phr) {
+            if ($result == null and $phr->is_scaling($msg) and $phr->is_shown_unit($msg)) {
+                $result = $phr;
+            }
         }
         return $result;
     }
@@ -6503,6 +6778,7 @@ class ui_list extends ui_base
      * @param bool $with_unit true if the cell shows the unit behind the number
      * @param user_message $msg to report a problem of the phrase types
      * @param int|null $pct_decimals the decimals of a percent that the row sets, null for the percent decimals of the user
+     * @param string $unit_form the form of the unit that the row sets e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
      * @return array how the browser writes a new number into the cell like calculator_cell does
      */
     private function calculator_cell_format(
@@ -6511,13 +6787,14 @@ class ui_list extends ui_base
         bool          $signed,
         bool          $with_unit,
         user_message  $msg,
-        ?int          $pct_decimals = null
+        ?int          $pct_decimals = null,
+        string        $unit_form = ''
     ): array
     {
         $is_percent = $val->is_percent($msg);
         $unit = '';
         if (!$is_percent) {
-            $unit = $this->calculator_cell_unit($val, $fmt, $with_unit, $msg);
+            $unit = $this->calculator_cell_unit($val, $fmt, $with_unit, $msg, $unit_form);
         }
         $percent = null;
         if ($is_percent) {
@@ -6570,7 +6847,7 @@ class ui_list extends ui_base
             self::CALC_INPUTS => $inp_plan,
             self::CALC_FIELDS => $fld_plan,
             self::CALC_CELLS => $this->cell_plan,
-            self::CALC_FORMAT => $this->calculator_number_format(),
+            self::CALC_FORMAT => $this->calculator_number_format($msg),
         ];
         foreach ([self::CALC_WARNINGS => $wrn_plan, self::CALC_CHECKS => $this->check_plan, self::CALC_DIAGRAMS => $this->diagram_plan] as $key => $part) {
             if ($part != []) {
@@ -6583,12 +6860,13 @@ class ui_list extends ui_base
     /**
      * @return array the number format of the user for the calculator scripts: the decimal point,
      *               the thousand separator, the separator before the unit, the decimals of a share,
-     *               the decimals of a split of shares and the styles of a positive and a negative number
+     *               the decimals of a split of shares, the styles of a positive and a negative number and the
+     *               chemical formulas whose digits the scripts lower like the server page (view_exe)
      */
-    function calculator_number_format(): array
+    function calculator_number_format(user_message $msg): array
     {
         global $ui_sys;
-        return [
+        $result = [
             // without a loaded config the format of the page cells, the shared defaults
             self::CALC_DEC_POINT => $ui_sys?->cfg?->dec_point() ?? shared_config::DEFAULT_DEC_POINT,
             self::CALC_THOUSAND_SEP => $ui_sys?->cfg?->thousand_sep() ?? shared_config::DEFAULT_THOUSAND_SEP,
@@ -6603,6 +6881,12 @@ class ui_list extends ui_base
             self::CALC_POSITIVE => styles::CALC_POSITIVE,
             self::CALC_NEGATIVE => styles::CALC_NEGATIVE,
         ];
+        // only with a chemical formula, so that the format of a system without one stays as it is
+        $chm_names = $ui_sys?->typ_lst_cache?->phr_sys?->chemical_formula_names($msg) ?? [];
+        if ($chm_names != []) {
+            $result[self::CALC_CHEMICAL_FORMULAS] = $chm_names;
+        }
+        return $result;
     }
 
     /**

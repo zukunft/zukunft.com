@@ -935,7 +935,7 @@
     {
       "name": "research gain for poverty time share formula",
       "description": "the share of the counted years that come after the time lag from the research to the practice; zero if the lag is longer than the counted years",
-      "expression": "\"research gain for poverty time share\" = max( \"research gain for poverty period length\" - \"research gain for poverty delay\" ; 0 ) / \"research gain for poverty period length\"",
+      "expression": "\"research gain for poverty time share\",\"percent\" = max( \"research gain for poverty period length\" - \"research gain for poverty delay\" ; 0 ) / \"research gain for poverty period length\"",
       "assigned": [
         "research gain for poverty delay",
         "research gain for poverty period length"
@@ -944,7 +944,7 @@
     {
       "name": "research gain for poverty loss reduction formula",
       "description": "the share of the potential loss of poverty that the research avoids: the reach of the programmes times the extra effect of a design that follows the evidence times the adoption by the administrations times the share of the years with effect",
-      "expression": "\"research gain for poverty loss reduction\" = \"research gain for poverty reach\" * \"research gain for poverty effect size\" * \"research gain for poverty adoption\" * \"research gain for poverty time share\"",
+      "expression": "\"research gain for poverty loss reduction\",\"percent\" = \"research gain for poverty reach\" * \"research gain for poverty effect size\" * \"research gain for poverty adoption\" * \"research gain for poverty time share\"",
       "assigned": [
         "research gain for poverty adoption",
         "research gain for poverty effect size",
@@ -955,7 +955,7 @@
     {
       "name": "research gain for poverty per year formula",
       "description": "the potential gain of the research per year: the potential loss of poverty times the loss reduction, so that the gain is stated in the unit of the loss and is never bigger than the loss",
-      "expression": "\"research gain for poverty per year\" = \"research gain for poverty loss\" * \"research gain for poverty loss reduction\"",
+      "expression": "\"research gain for poverty per year\",\"trillion\",\"EUR\" = \"research gain for poverty loss\" * \"research gain for poverty loss reduction\"",
       "assigned": [
         "research gain for poverty loss",
         "research gain for poverty loss reduction"
@@ -963,6 +963,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
     {
       "name": "World Bank 2018 State of Social Safety Nets",
       "description": "World Bank (2018) The State of Social Safety Nets 2018. World Bank, Washington DC",
@@ -1171,6 +1176,64 @@
       ],
       "description": "the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator",
       "number": 74
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "research gain for poverty 2026",
+        "assumed",
+        "research gain for poverty delay",
+        "research gain for poverty period length",
+        "year (unit)"
+      ],
+      "formula": "research gain for poverty time share formula",
+      "words": [
+        "research gain for poverty 2026",
+        "research gain for poverty time share",
+        "percent"
+      ],
+      "number": "0.77027",
+      "note": "max( 74 - 17 ; 0 ) / 74"
+    },
+    {
+      "context": [
+        "research gain for poverty 2026",
+        "assumed",
+        "percent",
+        "research gain for poverty adoption",
+        "research gain for poverty effect size",
+        "research gain for poverty reach",
+        "research gain for poverty time share"
+      ],
+      "formula": "research gain for poverty loss reduction formula",
+      "words": [
+        "research gain for poverty 2026",
+        "research gain for poverty loss reduction",
+        "percent"
+      ],
+      "number": "0.009983",
+      "note": "0.2 * 0.24 * 0.27 * 0.77027"
+    },
+    {
+      "context": [
+        "research gain for poverty 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "research gain for poverty loss",
+        "research gain for poverty loss reduction",
+        "trillion"
+      ],
+      "formula": "research gain for poverty per year formula",
+      "words": [
+        "research gain for poverty 2026",
+        "research gain for poverty per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.019966",
+      "note": "2 * 0.009983"
     }
   ]
 }

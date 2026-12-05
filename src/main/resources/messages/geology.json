@@ -1283,7 +1283,7 @@
     },
     {
       "name": "head",
-      "description": "anterior portion of the caudate nucleus"
+      "description": "the upper or front part of something, e.g. in hydraulics the height of a water column above a reference level or in anatomy the front part of an organ"
     },
     {
       "name": "radiometric"
@@ -1326,7 +1326,11 @@
       "name": "interval"
     },
     {
-      "name": "cross-sectional"
+      "name": "cross"
+    },
+    {
+      "name": "sectional",
+      "description": "relating to a section, the surface of a cut through an object"
     },
     {
       "name": "area"
@@ -1348,6 +1352,18 @@
     },
     {
       "name": "flow"
+    },
+    {
+      "name": "kilogram"
+    },
+    {
+      "name": "kelvin"
+    },
+    {
+      "name": "metre"
+    },
+    {
+      "name": "cube"
     }
   ],
   "triples": [
@@ -1927,7 +1943,7 @@
       "name": "permeability (geology)",
       "description": "measure of the ability of a porous material to allow fluids to pass through it",
       "from": "permeability",
-      "verb": "kind of",
+      "verb": "must be one of",
       "to": "geology",
       "refs": [
         {
@@ -2064,6 +2080,12 @@
       "from": "interval",
       "verb": "of",
       "to": "depth"
+    },
+    {
+      "name": "cross-sectional",
+      "from": "sectional",
+      "verb": "kind of",
+      "to": "cross"
     },
     {
       "name": "cross-sectional area",
@@ -2737,6 +2759,34 @@
       "from": "density",
       "verb": "of",
       "to": "mantle"
+    },
+    {
+      "name": "cubic metre",
+      "from": "metre",
+      "verb": "can be",
+      "to": "cube"
+    },
+    {
+      "name": "kilogram per cubic metre",
+      "description": "the SI unit of density, the mass in kilogram of one cubic metre of a substance",
+      "from": "kilogram",
+      "verb": "per",
+      "to": "cubic metre",
+      "type": "measure_unit",
+      "refs": [
+        {
+          "name": "Kilogram_per_cubic_metre",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "kelvin per metre",
+      "description": "the SI unit of a temperature gradient, the change of the temperature in kelvin over one metre",
+      "from": "kelvin",
+      "verb": "per",
+      "to": "metre",
+      "type": "measure_unit"
     }
   ],
   "formulas": [
@@ -2783,9 +2833,9 @@
     },
     {
       "name": "definition of moment magnitude",
-      "description": "the size of an earthquake on the logarithmic moment magnitude scale, derived from the seismic moment, the energy released by the slip on the fault",
-      "expression": "\"moment magnitude\" = ( 2 / 3 ) * log(\"seismic moment\") - 10.7",
-      "latex": "M_w = \\frac{2}{3}\\log_{10} M_0 - 10.7",
+      "description": "the size of an earthquake on the logarithmic moment magnitude scale, derived from the seismic moment in newton metre, the energy released by the slip on the fault; the IASPEI standard form of Hanks and Kanamori 1979, whose constant 10.7 holds for the seismic moment in dyne centimetre",
+      "expression": "\"moment magnitude\" = ( 2 / 3 ) * ( log(\"seismic moment\") - 9.1 )",
+      "latex": "M_w = \\frac{2}{3} \\left( \\log_{10} M_0 - 9.1 \\right)",
       "assigned": [
         "seismic moment"
       ]
@@ -2841,35 +2891,40 @@
   "values": [
     {
       "words": [
-        "density of continental crust"
+        "density of continental crust",
+        "kilogram per cubic metre"
       ],
       "number": "2700",
       "source": "geology reference data"
     },
     {
       "words": [
-        "density of oceanic crust"
+        "density of oceanic crust",
+        "kilogram per cubic metre"
       ],
       "number": "3000",
       "source": "geology reference data"
     },
     {
       "words": [
-        "density of mantle"
+        "density of mantle",
+        "kilogram per cubic metre"
       ],
       "number": "3300",
       "source": "geology reference data"
     },
     {
       "words": [
-        "density of water"
+        "density of water",
+        "kilogram per cubic metre"
       ],
       "number": "1000",
       "source": "geology reference data"
     },
     {
       "words": [
-        "geothermal gradient"
+        "geothermal gradient",
+        "kelvin per metre"
       ],
       "number": "0.025",
       "source": "geology reference data"

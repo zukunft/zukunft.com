@@ -18,6 +18,16 @@
       "name": "Rp"
     },
     {
+      "name": "Rappen",
+      "description": "the hundredth part of a Swiss franc"
+    },
+    {
+      "name": "rupiah"
+    },
+    {
+      "name": "Indonesian"
+    },
+    {
       "name": "kW"
     },
     {
@@ -68,6 +78,10 @@
     },
     {
       "name": "2024",
+      "type": "time"
+    },
+    {
+      "name": "2025",
       "type": "time"
     },
     {
@@ -286,8 +300,12 @@
       "name": "rate"
     },
     {
-      "name": "de-risked",
-      "description": "with the state bearing part of the financing risk, e.g. by guarantees or contracts for difference"
+      "name": "de",
+      "description": "removes or reverses what follows"
+    },
+    {
+      "name": "risked",
+      "description": "exposed to a risk"
     },
     {
       "name": "demand"
@@ -368,14 +386,17 @@
       "name": "maximum"
     },
     {
-      "name": "ETH Zurich",
-      "description": "the Swiss Federal Institute of Technology in Zurich",
-      "refs": [
-        {
-          "name": "ETH_Zurich",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "ETH"
+    },
+    {
+      "name": "Eidgenössische Technische Hochschule",
+      "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne"
+    },
+    {
+      "name": "Ethiopia"
+    },
+    {
+      "name": "Zurich"
     },
     {
       "name": "BAK",
@@ -421,7 +442,7 @@
       "name": "gas"
     },
     {
-      "name": "CO2-eq"
+      "name": "CO2"
     },
     {
       "name": "life"
@@ -571,10 +592,6 @@
     {"name": "12000"},
     {"name": "16000"},
     {"name": "reserve"},
-    {"name": "CHF/kW"},
-    {"name": "CHF/MWh"},
-    {"name": "Rp/kWh"},
-    {"name": "CHF/a"},
     {"name": "duration"},
     {"name": "unit"},
     {"name": "a"}
@@ -605,7 +622,38 @@
       "type": "measure_unit"
     },
     {
+      "name": "Indonesian rupiah",
+      "from": "rupiah",
+      "verb": "kind of",
+      "to": "Indonesian"
+    },
+    {
+      "name": "Rp (Swiss Rappen)",
+      "description": "Rp as the symbol for the Swiss Rappen",
       "from": "Rp",
+      "verb": "is symbol for",
+      "to": "Rappen"
+    },
+    {
+      "name": "Rp (Indonesian rupiah)",
+      "description": "Rp as the symbol for the Indonesian rupiah",
+      "from": "Rp",
+      "verb": "is symbol for",
+      "to": "Indonesian rupiah"
+    },
+    {
+      "from": "Rp",
+      "verb": "can be symbol for",
+      "to": "Rp (Swiss Rappen)"
+    },
+    {
+      "from": "Rp",
+      "verb": "can be symbol for",
+      "to": "Rp (Indonesian rupiah)"
+    },
+    {
+      "name": "Rp per kWh",
+      "from": "Rappen",
       "verb": "per",
       "to": "kWh",
       "type": "measure_unit"
@@ -883,6 +931,13 @@
       "to": "levelised"
     },
     {
+      "name": "NPP lifetime",
+      "description": "the economic lifetime of a new nuclear power plant, the years over which its investment is recovered",
+      "from": "lifetime",
+      "verb": "of",
+      "to": "new NPP"
+    },
+    {
       "name": "market price",
       "description": "the wholesale price a plant earns per MWh",
       "from": "price",
@@ -1047,6 +1102,43 @@
       "to": "renewable alternative"
     },
     {
+      "name": "ETH (Ethiopia)",
+      "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
+      "from": "ETH",
+      "verb": "is symbol for",
+      "to": "Ethiopia"
+    },
+    {
+      "name": "ETH (university)",
+      "description": "ETH as the abbreviation of the Eidgenössische Technische Hochschule",
+      "from": "ETH",
+      "verb": "is symbol for",
+      "to": "Eidgenössische Technische Hochschule"
+    },
+    {
+      "from": "ETH",
+      "verb": "can be symbol for",
+      "to": "ETH (Ethiopia)"
+    },
+    {
+      "from": "ETH",
+      "verb": "can be symbol for",
+      "to": "ETH (university)"
+    },
+    {
+      "name": "ETH Zurich",
+      "description": "the Swiss Federal Institute of Technology in Zurich",
+      "refs": [
+        {
+          "name": "ETH_Zurich",
+          "type": "wikipedia"
+        }
+      ],
+      "from": "Eidgenössische Technische Hochschule",
+      "verb": "of",
+      "to": "Zurich"
+    },
+    {
       "name": "ETH low scenario",
       "description": "overnight construction cost of 5000 CHF per kW in the ETH/PSI white paper",
       "from": "scenario",
@@ -1095,6 +1187,13 @@
       "to": "market rate"
     },
     {
+      "name": "de-risked",
+      "description": "with the state bearing part of the financing risk, e.g. by guarantees or contracts for difference",
+      "from": "risked",
+      "verb": "kind of",
+      "to": "de"
+    },
+    {
       "name": "WACC de-risked",
       "from": "WACC",
       "verb": "kind of",
@@ -1123,6 +1222,12 @@
       "from": "wind",
       "verb": "kind of",
       "to": "onshore"
+    },
+    {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
     },
     {
       "name": "CO2-eq intensity",
@@ -1471,7 +1576,7 @@
       "name": "new NPP assumption lifetime",
       "from": "new NPP assumptions",
       "verb": "has a",
-      "to": "lifetime"
+      "to": "NPP lifetime"
     },
     {
       "name": "new NPP assumption lifetime order",
@@ -1847,7 +1952,7 @@
     {"name": "new NPP preset Academies", "from": "new NPP presets", "verb": "has a", "to": "Academies pessimistic scenario"},
     {"name": "new NPP preset Academies order", "from": "new NPP preset Academies", "verb": "is follower of", "to": "new NPP preset ETH high"},
     {"name": "new NPP preset Academies label", "description": "Academies pessimistic", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP preset Academies hint", "description": "Swiss Academies: 43 billion CHF for one EPR incl. financing, 17 years construction as in Olkiluoto", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP preset Academies hint", "description": "Swiss Academies: 43 billion CHF for one EPR incl. financing, 17 years construction as in Flamanville 3", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator hint"},
 
     {"name": "new NPP input overnight construction cost tag", "description": "measured range 5'000-12'000", "from": "new NPP input overnight construction cost", "verb": "has a", "to": "calculator tag"},
     {"name": "new NPP input WACC tag", "description": "measured 5-9 %", "from": "new NPP input WACC", "verb": "has a", "to": "calculator tag"},
@@ -1907,7 +2012,7 @@
     {"name": "field system cost", "from": "system cost", "verb": "can be", "to": "number with limits"},
     {"name": "field security value", "from": "security value", "verb": "can be", "to": "number with limits"},
     {"name": "field capacity factor", "from": "capacity factor", "verb": "can be", "to": "number with limits"},
-    {"name": "field lifetime", "from": "lifetime", "verb": "can be", "to": "number with limits"},
+    {"name": "field NPP lifetime", "from": "NPP lifetime", "verb": "can be", "to": "number with limits"},
     {"name": "field operating cost", "from": "operating cost", "verb": "can be", "to": "number with limits"},
     {"name": "field interest-during-construction factor", "from": "interest-during-construction factor", "verb": "can be", "to": "number with limits"},
     {"name": "field electricity demand", "from": "electricity demand", "verb": "can be", "to": "number with limits"},
@@ -2082,13 +2187,10 @@
     {"name": "new NPP row levelised cost cell with column", "from": "new NPP row levelised cost cell with", "verb": "with", "to": "with new NPP"},
 
     {"from": "CHF", "verb": "per", "to": "year", "description": "the unit of an annual amount of money", "type": "measure_unit"},
-    {"from": "CHF/kW", "verb": "is symbol for", "to": "CHF per kW"},
-    {"from": "CHF/MWh", "verb": "is symbol for", "to": "CHF per MWh"},
-    {"from": "Rp/kWh", "verb": "is symbol for", "to": "Rp per kWh"},
-    {"from": "CHF/a", "verb": "is symbol for", "to": "CHF per year"},
     {"name": "duration unit", "from": "unit", "verb": "of", "to": "duration"},
     {"name": "year (duration unit)", "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time", "from": "year", "verb": "must be one of", "to": "duration unit", "type": "measure_unit"},
     {"from": "a", "verb": "is symbol for", "to": "year (duration unit)"},
+    {"name": "a (year)", "from": "a", "verb": "is symbol for", "to": "year"},
 
     {"name": "renewable WACC", "description": "the real cost of capital of the PV and wind of the renewable alternative", "from": "WACC", "verb": "of", "to": "renewable alternative"},
     {"name": "small PV construction cost", "description": "the system capital cost of a rooftop PV plant up to 100 kW per kW", "from": "overnight construction cost", "verb": "of", "to": "small rooftop PV"},
@@ -2169,7 +2271,7 @@
     {"name": "field PV lifetime", "from": "PV lifetime", "verb": "can be", "to": "number with limits"},
     {"name": "new NPP assumption wind lifetime", "from": "new NPP assumptions", "verb": "has a", "to": "wind lifetime"},
     {"name": "new NPP assumption wind lifetime label", "description": "Lifetime of onshore wind", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator label"},
-    {"name": "new NPP assumption wind lifetime hint", "description": "Wind turbines usually run 20 to 25 years; the PSI study gives no lifetime for wind", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator hint"},
+    {"name": "new NPP assumption wind lifetime hint", "description": "Wind turbines usually run 20 to 25 years; PSI: 20 years for the Swiss reference turbine {source:PSI electricity generation costs 2017}", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator hint"},
     {"name": "new NPP assumption wind lifetime slider", "from": "new NPP assumption wind lifetime", "verb": "has a", "to": "calculator slider"},
     {"name": "new NPP assumption wind lifetime order", "from": "new NPP assumption wind lifetime", "verb": "is follower of", "to": "new NPP assumption PV lifetime"},
     {"name": "field wind lifetime", "from": "wind lifetime", "verb": "can be", "to": "number with limits"},
@@ -2217,11 +2319,11 @@
     },
     {
       "name": "annuity factor formula",
-      "expression": "\"annuity factor\" = \"WACC\" / (1 - (1 + \"WACC\") ^ (0 - \"lifetime\"))",
+      "expression": "\"annuity factor\" = \"WACC\" / (1 - (1 + \"WACC\") ^ (0 - \"NPP lifetime\"))",
       "latex": "a = \\frac{r}{1 - (1 + r)^{-n}}",
       "assigned": [
         "WACC",
-        "lifetime"
+        "NPP lifetime"
       ],
       "description": "the share of the investment to recover every year"
     },
@@ -2372,7 +2474,7 @@
   "sources": [
     {
       "name": "ETH PSI white paper 2026",
-      "description": "Bardow A, Burgherr P, Darudi A, Fernandez de Losada L, Filippini M, Guidati G, Hug G, Lordan-Perret R, Manera A, McKenna R, Moret S, Panos E, Patt A, Pautz A, Sansavini G, Schaffner C, Schmidt T, Savelsberg J, Turan E (2026). Nuclear Power and the Future Swiss Energy System: A Techno-Economic Modelling Analysis. Joint White Paper by ETH Zurich and the Paul Scherrer Institute, 29 June 2026. Four energy system models, 45 TWh expansion target, net zero 2050. Numbers taken from the PSI media release of the same day.",
+      "description": "Bardow A, Burgherr P, Darudi A, Fernandez de Losada L, Filippini M, Guidati G, Hug G, Lordan-Perret R, Manera A, McKenna R, Moret S, Panos E, Patt A, Pautz A, Sansavini G, Schaffner C, Schmidt T, Savelsberg J, Turan E (2026). Nuclear Power and the Future Swiss Energy System: A Techno-Economic Modelling Analysis. Joint White Paper by ETH Zurich and the Paul Scherrer Institute, 29 June 2026. Four energy system models, 45 TWh expansion target, net zero 2050. Numbers taken from the white paper (table 1, p. 11: overnight cost variants 5000, 8000 and 12000 CHF2024 per kW, WACC variants 5 and 8 percent, construction time 10 years, lifetime 60 years) and the PSI media release of the same day.",
       "doi": "10.3929/ethz-c-000801809",
       "url": "https://www.psi.ch/en/news/media-releases/when-new-nuclear-power-plants-are-worth-it-in-switzerland"
     },
@@ -2383,8 +2485,9 @@
     },
     {
       "name": "Swiss Academies NPP cost report 2026",
-      "description": "Akademien der Wissenschaften Schweiz, Energiekommission (21 August 2026): report on the cost of a new nuclear power plant in Switzerland, two reactor types, an optimistic and a pessimistic scenario. Numbers taken from the sda agency report, because the report pdf was not retrieved; reliability medium.",
-      "url": "https://www.suedostschweiz.ch/schweiz-und-welt/14-bis-43-milliarden-franken-so-teuer-waere-ein-neues-schweizer-akw-2129904"
+      "description": "Neu U (21 August 2026). Baukosten und Finanzierung von neuen Kernkraftwerken in der Schweiz. Swiss Academies Reports 21 (6), Akademien der Wissenschaften Schweiz, Energiekommission, Bern: the total construction cost including the financing during the construction in CHF of 2024 for an EPR of 1630 MW and an AP1000 of 1250 MW in a low and a high scenario (table 2, p. 13: EPR about 21 and 43, AP1000 about 14 and 25 billion CHF); no discount rate and no construction time per scenario.",
+      "doi": "10.5281/zenodo.21803454",
+      "url": "https://doi.org/10.5281/zenodo.21803454"
     },
     {
       "name": "SES fact sheet ETH study 2026",
@@ -2393,7 +2496,7 @@
     },
     {
       "name": "Fraunhofer ISE LCOE 2024 via Faktenfackel",
-      "description": "Fraunhofer ISE (July 2024), Stromgestehungskosten erneuerbare Energien, as cited by the fact check site Faktenfackel (July 2026): new nuclear 13.6 to 49.0, onshore wind 4.3 to 9.2, ground-mounted PV 4.1 to 5.0 EUR cent per kWh in Germany. Secondary citation; reliability medium.",
+      "description": "Fraunhofer ISE (July 2024), Stromgestehungskosten erneuerbare Energien, as cited by the fact check site Faktenfackel (July 2026): new nuclear 13.6 to 49.0, onshore wind 4.3 to 9.2, ground-mounted PV 4.1 to 6.9 EUR cent per kWh in Germany; Faktenfackel shows 4.1 to 5 for ground-mounted PV, but 5.0 is the upper end of the 3.1 to 5.0 that the study projects for 2045. Secondary citation; reliability medium.",
       "url": "https://faktenfackel.de/faktenchecks/politik/energie/akw-fast-gratis-manera"
     },
     {
@@ -2418,14 +2521,18 @@
     },
     {"name": "SRF Blackout initiative 2026", "description": "SRF, June 2026: \"Blackout stoppen\" initiative conditionally withdrawn, vote on the counter-proposal expected on 28 February 2027", "url": "https://www.srf.ch/news/schweiz/diskurs-um-akw-neubauten-initiative-blackout-stoppen-ist-vorerst-vom-tisch"},
     {"name": "SSES position paper 2025", "description": "SSES position paper on nuclear power, March 2025", "url": "https://sses.ch/wp-content/uploads/SSES-Positionspapier-AKW_v08.pdf"},
-    {"name": "BFE electricity balance 2025", "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizitätsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"},
+    {"name": "BFE electricity balance 2025", "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizitätsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %); monthly net photovoltaic production in GWh 2024: 123, 270, 440, 615, 740, 771, 920, 882, 548, 328, 196, 128 (total 5'961) and 2025: 200, 274, 647, 950, 1'004, 1'189, 1'063, 1'049, 689, 450, 269, 164 (total 7'948).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"},
     {"name": "ZHAW jobs study 2026", "description": "Müller D, Perot A, Stalder N, Rohrer J (8 May 2026). «Technologieoffenheit» und Arbeitsplätze: Auswirkungen einer Aufhebung des AKW-Neubauverbots auf die Beschäftigung in der Schweiz. ZHAW Institut für Umwelt und Natürliche Ressourcen, commissioned by the Schweizerische Energie-Stiftung SES, which campaigns for a no; pages 31 and 32: the lower bound is the PV sector, the upper bound PV plus construction, whose jobs the scenarios lose by the end of the building programme in 2030.", "doi": "10.21256/zhaw-2583", "url": "https://digitalcollection.zhaw.ch/server/api/core/bitstreams/54fb2fbf-d2b6-4751-8086-3bc0a66a082f/content"},
     {"name": "ElCom winter production capacity 2025", "description": "Swiss Federal Electricity Commission ElCom (8 May 2025). Update Winterproduktionsfähigkeit - Einschätzung der ElCom zur Stromversorgungssicherheit Schweiz bis 2035: reserves of at least 500 MW for 2030 and 700 to 1'400 MW for 2035 also with all existing nuclear plants (pp. 4 and 17); 5 TWh of winter import equal 1'141 MW, the capacity of one plant like Gösgen or Leibstadt (p. 8); table 3 (p. 15) covers the existing plants only; no cost figure.", "url": "https://www.elcom.admin.ch/dam/de/sd-web/kTjvnb7VuClL/update-winterproduktionsfaehigkeit.pdf"},
     {"name": "Federal Council reserve plants dispatch 2026", "description": "Swiss Federal Council (12 June 2026). Botschaft zum Bundesbeschluss über die Finanzierung der Reservekraftwerke, provisional version: the reserve plants of 583 MW cost 1.880 billion CHF for their provision and 15 years of availability (p. 19), about 215 CHF per kW and year; the estimate of 2024 was 180 million CHF per year for 1'000 MW (p. 16); the reserve tariff 2027 to 2044 is on average 0.22 Rp per kWh (p. 26).", "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/11/623cc796-b46a-4628-8505-608c06622a4f.pdf"},
     {"name": "energy expert feedback 2026", "description": "Feedback of an energy expert on this page (1 December 2026): a WACC of 9 percent for a new plant without state guarantees and 5 percent with them, taken as real rates like the 8 percent market rate of the ETH PSI white paper. Personal communication, not published; reliability medium."},
     {"name": "BFE WACC 2026", "description": "Swiss Federal Office of Energy BFE. WACC - Kalkulatorischer Zinssatz, and the media release of the UVEK of 2 March 2026 (UVEK legt WACC für Förderinstrumente der erneuerbaren Energien für das Jahr 2026 fest): the nominal WACC of the investment contributions for the applications of 2026 is 3.75 % for PV in general, 4.28 % for large PV (Art. 71a EnG), 4.45 % for wind, 4.28 % for hydro and biomass and 4.63 % for geothermal.", "url": "https://www.bfe.admin.ch/de/wacc-kalkulatorischer-zinssatz"},
     {"name": "PSI electricity generation costs 2019", "description": "Bauer C (ed.), Cox B, Heck T, Zhang X (September 2019). Potenziale, Kosten und Umweltauswirkungen von Stromproduktionsanlagen, update of the main report of 2017, PSI for the BFE. Data sheet PV for 2050: system capital cost 774-1'107 CHF/kW for 30 kW and 534-814 CHF/kW for 100 kW, lifetime of the modules 35 years, Swiss average yield 1'013 kWh/kW a year; table 10.2: operation and maintenance 3 Rp/kWh up to 100 kW and 2 Rp/kWh above; section 9.3.1.2: Swiss wind parks from 2030 with 1'730 CHF/kW and 4 Rp/kWh operation and maintenance; data sheet wind: Swiss capacity factor 0.21; all levelised costs of the study with a discount rate of 5 %.", "url": "https://www.psi.ch/sites/default/files/2019-10/CH%202050%20Update.pdf"},
-    {"name": "BFE solar statistics 2025", "description": "Hostettler T (9 July 2026). Statistik Sonnenenergie, Referenzjahr 2025, Swiss energy statistics of the BFE: of the 1'332.9 MW of grid-connected PV installed in 2025, 536.2 MW are plants of 100 to 1'000 kW and 136.4 MW plants above 1'000 kW (section 2.4, by size).", "url": "https://pubdb.bfe.admin.ch/de/publication/download/12679"}
+    {"name": "BFE solar statistics 2025", "description": "Hostettler T (9 July 2026). Statistik Sonnenenergie, Referenzjahr 2025, Swiss energy statistics of the BFE: of the 1'332.9 MW of grid-connected PV installed in 2025, 536.2 MW are plants of 100 to 1'000 kW and 136.4 MW plants above 1'000 kW (section 2.4, by size).", "url": "https://pubdb.bfe.admin.ch/de/publication/download/12679"},
+    {"name": "EnergieSchweiz winter electricity PV study 2021", "description": "Bucher C, Schwarz R, Basler & Hofmann AG (25 January 2021). Studie Winterstrom Schweiz - Was kann die heimische Photovoltaik beitragen?, final report V3 for EnergieSchweiz / BFE: a typical rooftop PV plant in Bern produces only 30 % of its energy from October to March, a facade plant 45 % (p. 8); the PV fleet of today 27 % in the winter half-year (management summary, p. 2).", "url": "https://pubdb.bfe.admin.ch/de/publication/download/9825"},
+    {"name": "PSI electricity generation costs 2017", "description": "Bauer C, Hirschberg S (eds.) et al. (November 2017). Potenziale, Kosten und Umweltauswirkungen von Stromproduktionsanlagen / Potentials, costs and environmental assessment of electricity generation technologies, PSI, WSL, ETHZ and EPFL for the BFE: the general economic lifetime of a wind turbine is 20 years (section 8.5.4, p. 293), the default lifetime of all components of the Swiss reference wind turbine 20 years (section 8.5.5.3, p. 297); the update of 2019 keeps it.", "url": "https://pubdb.bfe.admin.ch/de/publication/download/8864"},
+    {"name": "OECD NEA system costs 2019", "description": "OECD Nuclear Energy Agency (2019). The Costs of Decarbonisation: System Costs with High Shares of Nuclear and Renewables, NEA No. 7299, OECD Publishing, Paris: the profile, balancing, grid and connection costs per MWh of wind and PV are about 7 USD at a share of 10 %, 17.5 USD at 30 % and 30 USD at 50 % (figure 39, p. 121); at 50 % 28 USD for the reference system and 48 USD for a system without flexible hydro (p. 122).", "doi": "10.1787/9789264312180-en", "url": "https://www.oecd-nea.org/upload/docs/application/pdf/2019-12/7299-system-costs.pdf"},
+    {"name": "BFE energy perspectives winter electricity 2021", "description": "Prognos, TEP Energy and INFRAS for the BFE (13 October 2021). Energieperspektiven 2050+, Exkurs Winterstrom, prices in real CHF of 2017, scenario ZERO Basis: in 2050 the volume weighted import price is about 105 to 110 CHF per MWh and the export price about 200 (figure 32, p. 48); the summer weeks of 2050 are mostly at 15 to 50 CHF per MWh, the winter weeks at 150 to 335 (figure 16, p. 29); all read from the figures.", "url": "https://pubdb.bfe.admin.ch/de/publication/download/10641"}
   ],
   "values": [
     {
@@ -2484,7 +2591,7 @@
     {
       "words": [
         "new NPP",
-        "lifetime",
+        "NPP lifetime",
         "year (duration unit)"
       ],
       "number": "60",
@@ -3195,7 +3302,7 @@
     {
       "words": [
         "Leibstadt",
-        "2026",
+        "2025",
         "levelised cost",
         "Rp per kWh"
       ],
@@ -3306,8 +3413,9 @@
         "maximum",
         "Rp per kWh"
       ],
-      "number": "5.0",
-      "source": "Fraunhofer ISE LCOE 2024 via Faktenfackel"
+      "number": "6.9",
+      "source": "Fraunhofer ISE LCOE 2024 via Faktenfackel",
+      "description": "ground-mounted, Germany, EUR cent treated as Rp"
     },
     {
       "words": [
@@ -3361,7 +3469,7 @@
       ],
       "number": "80",
       "source": "BAK economiesuisse study 2026",
-      "description": "the level of the BAK base case of the calc-validation chain, between the Swiss ranges of large rooftop PV (50 to 120) and small rooftop PV (60 to 130) and the German PV cost (41 to 50); the calculator calculates its renewable levelised cost from the cost of the technologies"
+      "description": "the level of the BAK base case of the calc-validation chain, between the Swiss ranges of large rooftop PV (50 to 120) and small rooftop PV (60 to 130) and the German PV cost (41 to 69); the calculator calculates its renewable levelised cost from the cost of the technologies"
     },
     {
       "words": [
@@ -3371,7 +3479,8 @@
         "CHF per MWh"
       ],
       "number": "20",
-      "description": "storage, backup and grid per renewable MWh; BAK states that no Swiss figure exists"
+      "source": "OECD NEA system costs 2019",
+      "description": "storage, backup and grid per renewable MWh; no Swiss figure per MWh exists (BAK and Nexus-e leave out the grid); the OECD NEA gives 17.5 USD at a wind and PV share of 30 percent and about 30 USD per MWh at 50 percent (figure 39, p. 121), lower with flexible hydro (p. 122)"
     },
     {
       "words": [
@@ -3391,7 +3500,7 @@
         "percent"
       ],
       "number": "0.3",
-      "description": "rooftop PV on the Swiss plateau yields about 30 percent in the winter half-year; alpine PV and wind raise the share of the mix"
+      "description": "rooftop PV on the Swiss plateau yields about 30 percent in the winter half-year (EnergieSchweiz winter electricity PV study 2021: a typical rooftop plant in Bern, p. 8; the PV fleet of today 27 percent, p. 2); alpine PV and wind raise the share of the mix"
     },
     {
       "words": [
@@ -3413,7 +3522,8 @@
         "CHF per MWh"
       ],
       "number": "110",
-      "description": "between the annual average of about 90 and the winter peak of 130 to 135 CHF per MWh of the BAK scenario without new NPP"
+      "source": "BFE energy perspectives winter electricity 2021",
+      "description": "the volume weighted import price of 2050 of about 105 to 110 CHF per MWh of the energy perspectives 2050+ (figure 32, p. 48, read from the figure); between the annual average of about 90 and the winter peak of 130 to 135 CHF per MWh of the BAK scenario without new NPP"
     },
     {
       "words": [
@@ -3438,7 +3548,7 @@
         "CHF per MWh"
       ],
       "number": "50",
-      "description": "low because all neighbours export PV at noon"
+      "description": "low because all neighbours export PV at noon: the summer weeks of 2050 of the energy perspectives 2050+ mostly at 15 to 50 CHF per MWh (figure 16, p. 29, read from the figure); the price of the shifted summer surplus, not the average export price of the year, which the storage hydro plants raise to about 200 CHF per MWh (figure 32, p. 48)"
     },
     {
       "words": [
@@ -3484,7 +3594,7 @@
         "Rp per kWh"
       ],
       "number": "12.1",
-      "description": "today's median energy tariff kept in real terms; shifts only the level of the household price, not the difference"
+      "description": "today's median energy tariff of the ElCom kept in real terms; shifts only the level of the household price, not the difference"
     },
     {
       "words": [
@@ -3509,7 +3619,8 @@
         "Rp per kWh"
       ],
       "number": "15.6",
-      "description": "grid 10.75, metering 1.65 and levies 3.76 of 2026 kept in real terms; the word levies stands for the whole non-energy part here"
+      "source": "ElCom tariffs 2026 media release",
+      "description": "the median total of 27.7 minus the median energy tariff of 12.1 of 2026 kept in real terms, so grid, metering, grid surcharge and levies; the word levies stands for the whole non-energy part here"
     },
     {
       "words": [
@@ -3549,12 +3660,12 @@
     {"words": ["new NPP vote 2027", "WACC", "percent"], "number": "0.05", "source": "ETH PSI white paper 2026"},
     {"words": ["new NPP vote 2027", "construction time", "year (duration unit)"], "number": "10", "source": "BAK economiesuisse study 2026"},
     {"words": ["new NPP vote 2027", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026"},
-    {"words": ["new NPP vote 2027", "system cost", "assumed", "CHF per MWh"], "number": "20"},
+    {"words": ["new NPP vote 2027", "system cost", "assumed", "CHF per MWh"], "number": "20", "source": "OECD NEA system costs 2019"},
     {"words": ["new NPP vote 2027", "system cost", "assumed", "confidence", "percent"], "number": "0.4"},
     {"words": ["new NPP vote 2027", "security value", "assumed", "CHF per MWh"], "number": "0"},
     {"words": ["new NPP vote 2027", "security value", "assumed", "confidence", "percent"], "number": "0.3"},
     {"words": ["new NPP vote 2027", "capacity factor", "percent"], "number": "0.85", "source": "BAK economiesuisse study 2026"},
-    {"words": ["new NPP vote 2027", "lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
+    {"words": ["new NPP vote 2027", "NPP lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
     {"words": ["new NPP vote 2027", "operating cost", "CHF per MWh"], "number": "39.3", "source": "BAK economiesuisse study 2026"},
     {"words": ["new NPP vote 2027", "interest-during-construction factor", "assumed", "percent"], "number": "0.4"},
     {"words": ["new NPP vote 2027", "interest-during-construction factor", "assumed", "confidence", "percent"], "number": "0.6"},
@@ -3562,7 +3673,7 @@
     {"words": ["new NPP vote 2027", "winter share", "percent"], "number": "0.55", "source": "BAK economiesuisse study 2026"},
     {"words": ["new NPP vote 2027", "renewable winter share", "assumed", "percent"], "number": "0.3"},
     {"words": ["new NPP vote 2027", "renewable winter share", "assumed", "confidence", "percent"], "number": "0.6"},
-    {"words": ["new NPP vote 2027", "import price", "assumed", "CHF per MWh"], "number": "110"},
+    {"words": ["new NPP vote 2027", "import price", "assumed", "CHF per MWh"], "number": "110", "source": "BFE energy perspectives winter electricity 2021"},
     {"words": ["new NPP vote 2027", "import price", "assumed", "confidence", "percent"], "number": "0.5"},
     {"words": ["new NPP vote 2027", "export price", "assumed", "CHF per MWh"], "number": "50"},
     {"words": ["new NPP vote 2027", "export price", "assumed", "confidence", "percent"], "number": "0.5"},
@@ -3596,9 +3707,9 @@
     {"words": ["capacity factor", "field limit down"], "number": "0.6"},
     {"words": ["capacity factor", "field limit up"], "number": "0.95"},
     {"words": ["capacity factor", "field step"], "number": "0.01"},
-    {"words": ["lifetime", "field limit down"], "number": "30"},
-    {"words": ["lifetime", "field limit up"], "number": "80"},
-    {"words": ["lifetime", "field step"], "number": "5"},
+    {"words": ["NPP lifetime", "field limit down"], "number": "30"},
+    {"words": ["NPP lifetime", "field limit up"], "number": "80"},
+    {"words": ["NPP lifetime", "field step"], "number": "5"},
     {"words": ["operating cost", "field limit down"], "number": "20"},
     {"words": ["operating cost", "field limit up"], "number": "70"},
     {"words": ["operating cost", "field step"], "number": "0.1"},
@@ -3640,21 +3751,21 @@
     {"words": ["new NPP verdict scale", "field limit up"], "number": "1"},
 
     {"words": ["ETH low scenario", "overnight construction cost", "CHF per kW"], "number": "5000", "source": "ETH PSI white paper 2026"},
-    {"words": ["ETH low scenario", "WACC", "percent", "assumed"], "number": "0.05"},
+    {"words": ["ETH low scenario", "WACC", "percent", "assumed"], "number": "0.05", "source": "ETH PSI white paper 2026", "description": "the de-risked WACC variant of the white paper (table 1, p. 11), with which new plants of 5000 to 8000 CHF per kW become competitive (key findings, p. 4)"},
     {"words": ["ETH low scenario", "construction time", "year (duration unit)", "assumed"], "number": "8"},
     {"words": ["BAK base case", "overnight construction cost", "CHF per kW"], "number": "8826", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "WACC", "percent"], "number": "0.05", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "construction time", "year (duration unit)"], "number": "10", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "capacity factor", "percent"], "number": "0.85", "source": "BAK economiesuisse study 2026"},
-    {"words": ["BAK base case", "lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
+    {"words": ["BAK base case", "NPP lifetime", "year (duration unit)"], "number": "60", "source": "BAK economiesuisse study 2026"},
     {"words": ["BAK base case", "operating cost", "CHF per MWh"], "number": "39.3", "source": "BAK economiesuisse study 2026"},
     {"words": ["ETH high scenario", "overnight construction cost", "CHF per kW"], "number": "12000", "source": "ETH PSI white paper 2026"},
-    {"words": ["ETH high scenario", "WACC", "percent", "assumed"], "number": "0.05"},
+    {"words": ["ETH high scenario", "WACC", "percent", "assumed"], "number": "0.05", "source": "ETH PSI white paper 2026", "description": "the de-risked WACC variant of the white paper (table 1, p. 11), which it combines with every cost variant; its key findings (p. 4) pair the high cost of 12000 CHF per kW with the private investor rate of 8 percent"},
     {"words": ["ETH high scenario", "construction time", "year (duration unit)", "assumed"], "number": "12"},
     {"words": ["Academies pessimistic scenario", "overnight construction cost", "CHF per kW", "assumed"], "number": "19500"},
     {"words": ["Academies pessimistic scenario", "WACC", "percent", "assumed"], "number": "0.05"},
-    {"words": ["Academies pessimistic scenario", "construction time", "year (duration unit)"], "number": "17", "source": "Swiss Academies NPP cost report 2026"},
+    {"words": ["Academies pessimistic scenario", "construction time", "year (duration unit)"], "number": "17", "source": "Swiss Academies NPP cost report 2026", "description": "the actual construction time of Flamanville 3 (table 1, p. 10), because the scenarios of the report set no construction time; the report assumes about ten years or more for a Swiss plant (p. 12)"},
     {"words": ["Academies pessimistic scenario", "capacity", "GW"], "number": "1.63", "source": "Swiss Academies NPP cost report 2026"},
     {"words": ["ETH low scenario", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026", "description": "the EPR of the base case, which the preset keeps; not the capacity that the ETH models build at this cost (2.6 to 4.9 GW)"},
     {"words": ["ETH high scenario", "capacity", "GW"], "number": "1.63", "source": "BAK economiesuisse study 2026", "description": "the EPR of the base case, which the preset keeps, because the ETH models build no new plant at this cost"},
@@ -3681,9 +3792,9 @@
     {"words": ["household bill", "calculator decimals"], "number": "0"},
     {"words": ["break-even construction cost", "calculator decimals"], "number": "0"},
 
-    {"words": ["new NPP vote 2027", "reserve cost", "assumed", "CHF per MWh"], "number": "12.4", "description": "the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CHF per kW and year of the reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because neither source attributes a reserve to a new plant"},
+    {"words": ["new NPP vote 2027", "reserve cost", "assumed", "CHF per MWh"], "number": "12.4", "source": "Federal Council reserve plants dispatch 2026", "description": "the 700 MW span of the ElCom recommendation for 2035 (700 to 1'400 MW) at 215 CHF per kW and year of the reserve plants (1.880 billion CHF for 583 MW over 15 years) over the 12.137 TWh of one EPR; assumed, because neither source attributes a reserve to a new plant"},
     {"words": ["new NPP vote 2027", "reserve cost", "assumed", "confidence", "percent"], "number": "0.3"},
-    {"words": ["new NPP", "EPR", "reserve cost", "assumed", "CHF per MWh"], "number": "0", "description": "the BAK study counts no reserve for the new plant, so the BAK base case of the calc-validation chain keeps its numbers"},
+    {"words": ["new NPP", "EPR", "reserve cost", "assumed", "CHF per MWh"], "number": "0", "source": "BAK economiesuisse study 2026", "description": "the BAK study counts no reserve for the new plant, so the BAK base case of the calc-validation chain keeps its numbers"},
     {"words": ["reserve cost", "field limit down"], "number": "0"},
     {"words": ["reserve cost", "field limit up"], "number": "40"},
     {"words": ["reserve cost", "field step"], "number": "0.1"},
@@ -3700,7 +3811,7 @@
     {"words": ["new NPP vote 2027", "PV capacity factor", "percent"], "number": "0.116", "source": "PSI electricity generation costs 2019", "description": "the Swiss average yield of 1'013 kWh/kW divided by the 8'760 hours of a year"},
     {"words": ["new NPP vote 2027", "wind capacity factor", "percent"], "number": "0.21", "source": "PSI electricity generation costs 2019"},
     {"words": ["new NPP vote 2027", "PV lifetime", "year (duration unit)"], "number": "35", "source": "PSI electricity generation costs 2019"},
-    {"words": ["new NPP vote 2027", "wind lifetime", "assumed", "year (duration unit)"], "number": "20", "description": "the lower end of the usual 20 to 25 years, because the PSI study gives no lifetime for wind"},
+    {"words": ["new NPP vote 2027", "wind lifetime", "assumed", "year (duration unit)"], "number": "20", "source": "PSI electricity generation costs 2017", "description": "the economic lifetime of the Swiss reference wind turbine of the PSI study of 2017 (section 8.5.5.3, p. 297), which the update of 2019 keeps; the lower end of the usual 20 to 25 years"},
     {"words": ["new NPP vote 2027", "wind lifetime", "assumed", "confidence", "percent"], "number": "0.5"},
     {"words": ["new NPP vote 2027", "large PV share", "percent"], "number": "0.5", "source": "BFE solar statistics 2025", "description": "672.6 of the 1'332.9 MW of PV installed in 2025 are in plants above 100 kW, 50.5 %, rounded; the same yield of small and large plants is assumed, so the share of the power is the share of the production"},
     {"words": ["new NPP vote 2027", "wind share", "percent"], "number": "0.1", "source": "ETH PSI white paper 2026", "description": "the midpoints of the production 2050 without new plants, 39.5 TWh of PV and 4.45 TWh of wind, give 10.1 % wind, rounded"},
@@ -4104,7 +4215,7 @@
     {"context": ["new NPP vote 2027", "overnight construction cost", "CHF per kW", "capacity", "GW", "WACC", "percent", "construction time", "year (duration unit)", "interest-during-construction factor", "assumed"], "formula": "interest during construction formula", "words": ["new NPP vote 2027", "interest during construction", "million", "CHF"], "number": "2877.2760"},
     {"context": ["new NPP vote 2027", "overnight construction cost", "CHF per kW", "capacity", "GW", "interest during construction", "million", "CHF"], "formula": "investment formula", "words": ["new NPP vote 2027", "investment", "million", "CHF"], "number": "17263.6560"},
     {"context": ["new NPP vote 2027", "investment", "million", "CHF"], "formula": "investment in billion formula", "words": ["new NPP vote 2027", "investment in billion", "billion", "CHF"], "number": "17.2637"},
-    {"context": ["new NPP vote 2027", "WACC", "percent", "lifetime", "year (duration unit)"], "formula": "annuity factor formula", "words": ["new NPP vote 2027", "annuity factor", "percent"], "number": "0.052828"},
+    {"context": ["new NPP vote 2027", "WACC", "percent", "NPP lifetime", "year (duration unit)"], "formula": "annuity factor formula", "words": ["new NPP vote 2027", "annuity factor", "percent"], "number": "0.052828"},
     {"context": ["new NPP vote 2027", "investment", "million", "CHF", "annuity factor", "percent", "annual production", "TWh"], "formula": "capital cost formula", "words": ["new NPP vote 2027", "capital cost", "CHF per MWh"], "number": "75.1426"},
     {"context": ["new NPP vote 2027", "capital cost", "operating cost", "CHF per MWh"], "formula": "levelised cost formula", "words": ["new NPP vote 2027", "levelised cost", "CHF per MWh"], "number": "114.4426"},
     {"context": ["new NPP vote 2027", "annual production", "TWh", "levelised cost", "market price", "CHF per MWh"], "formula": "subsidy need formula", "words": ["new NPP vote 2027", "subsidy need", "million", "CHF per year"], "number": "612.2210"},

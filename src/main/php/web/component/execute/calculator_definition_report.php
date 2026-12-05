@@ -125,28 +125,31 @@ class calculator_definition_report
         $pdf->title($title);
         $pdf->text($this->txt(msg_id::CALCULATOR_DEFINITION_CREATED, [msg_id::VAR_TIME => $time_txt]));
         $pdf->space();
-        $dto = $this->page_cache($doc, $msg);
+        $list = new ui_list();
+        $dto = $list->html_step(ui_list::STEP_PDF_CACHE, fn() => $this->page_cache($doc, $msg));
         $dbo = $dto->phr_lst->get_by_name($name, $msg)?->obj();
         $calc = null;
         if ($dbo instanceof word or $dbo instanceof triple) {
             $calc = new calculator($dbo->phrase(), $dto->phr_lst, $dto->val_lst);
         }
         if ($calc?->is_calculator()) {
-            $list = new ui_list();
             $this->add_field($pdf, $rpt, msg_id::CALC_EDITOR_PAGE_TITLE, $calc->title(), '');
             // the lead text and its collapsed rest, which a paper shows as one text
-            $this->add_field($pdf, $rpt, msg_id::CALC_EDITOR_LEAD_TEXT, $calc->lead(), $list->calculator_more($calc, $dbo, $dto, $msg));
+            $more = $list->html_step(ui_list::STEP_PDF_LEAD, fn() => $list->calculator_more($calc, $dbo, $dto, $msg));
+            $this->add_field($pdf, $rpt, msg_id::CALC_EDITOR_LEAD_TEXT, $calc->lead(), $more);
             $page = new system_page();
             // the page without a form, because the pdf shows the numbers and has no field to change them;
             // from the inputs on each main part on a new page e.g. "Your assumptions", "Assumptions" and "Main results"
-            $rpt->add_html($pdf, $list->calculator_arguments($calc, $dbo, $dto, $msg, false));
-            $rpt->add_html($pdf, $page->calculator_input($dbo, $msg, $dto, '', '', [])
-                . $page->calculation_result($dbo, $msg, $dto, true), true);
+            $arguments = $list->html_step(ui_list::STEP_PDF_LEAD,
+                fn() => $list->calculator_arguments($calc, $dbo, $dto, $msg, false));
+            $this->add_html($pdf, $rpt, $arguments);
+            $input = $list->html_step(ui_list::STEP_CALC_INPUT, fn() => $page->calculator_input($dbo, $msg, $dto, '', '', []));
+            $this->add_html($pdf, $rpt, $input . $page->calculation_result($dbo, $msg, $dto, true), true);
             $this->add_scenarios($pdf, $rpt, $calc, $dbo, $dto, $msg);
         } else {
             $pdf->text($this->txt(msg_id::CALCULATOR_DEFINITION_NO_CALCULATOR, [msg_id::VAR_NAME => $name]));
         }
-        $this->add_setup($pdf, $doc);
+        $list->html_step(ui_list::STEP_PDF_SETUP, fn() => $this->add_setup($pdf, $doc));
         return $pdf;
     }
 
@@ -172,7 +175,8 @@ class calculator_definition_report
     {
         $list = new ui_list();
         $page = new system_page();
-        $show = fn(): string => $page->calculator_input($dbo, $msg, $dto, '', '', [], false)
+        $show = fn(): string => $list->html_step(ui_list::STEP_CALC_INPUT,
+                fn() => $page->calculator_input($dbo, $msg, $dto, '', '', [], false))
             . $page->calculation_result($dbo, $msg, $dto, true);
         foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
             $html = $list->calculator_scenario($calc, $item, $dbo, $dto, $show, $msg);
@@ -184,9 +188,23 @@ class calculator_definition_report
                 if ($hint != '') {
                     $pdf->text($hint);
                 }
-                $rpt->add_html($pdf, $html);
+                $this->add_html($pdf, $rpt, $html);
             }
         }
+    }
+
+    /**
+     * the html of the page in the pdf, timed as a step of its own, because the conversion of a long page may take
+     * longer than its creation
+     *
+     * @param pdf_writer $pdf the report
+     * @param calculator_report $rpt the converter of the html of the page
+     * @param string $html the html code of a part of the page
+     * @param bool $main_on_new_page true to start each main part on a new page (see calculator_report::add_html)
+     */
+    private function add_html(pdf_writer $pdf, calculator_report $rpt, string $html, bool $main_on_new_page = false): void
+    {
+        new ui_list()->html_step(ui_list::STEP_PDF_HTML, fn() => $rpt->add_html($pdf, $html, $main_on_new_page));
     }
 
     /**
@@ -412,9 +430,10 @@ class calculator_definition_report
      * @param array $doc the data of the page as the editor exports it
      * @return array the data in which an object that the editor has added and that has no id yet has an id
      *               above the ids of its list, so that the page can show it like a saved object; a group id that
-     *               is a compact key is kept, and a new value or result gets an id above both lists
+     *               is a compact key is kept, and a new value or result gets an id above both lists; public for a
+     *               sample of a phraseData answer, which names an object that has no id yet by its name only
      */
-    private function with_ids(array $doc): array
+    function with_ids(array $doc): array
     {
         foreach (self::OBJECT_LISTS as $fld) {
             $objects = $doc[$fld] ?? [];
@@ -493,7 +512,7 @@ class calculator_definition_report
                 $pdf->text($text);
             }
             if ($html != '') {
-                $rpt->add_html($pdf, $html);
+                $this->add_html($pdf, $rpt, $html);
             }
             $pdf->space();
         }

@@ -38,8 +38,10 @@ use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\list_size;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -65,6 +67,8 @@ class phrase_ui_tests
 {
     function run(test_cleanup $t): void
     {
+        global $ui_sys;
+
         $html = new html_base();
         $t_wrd = new test_words($t);
         $t_trp = new test_triples($t);
@@ -172,6 +176,71 @@ class phrase_ui_tests
         $phr_unit = $unit_lst->get_by_name(word_names::MATH, $msg);
         $t->assert_false($test_name, $phr_unit->is_shown_unit($msg));
         $msg->reset();
+
+        $t->subheader($ts . 'unit symbol');
+        // the symbol of a quotient or a product is derived from the symbols of its parts; the preload is emptied,
+        // because it knows symbols too
+        $phr_sys_keep = $ui_sys->typ_lst_cache->phr_sys;
+        $phr_lst_keep = $ui_sys->phr_lst;
+        $test_name = 'a quotient of a quotient joins the second divisor with a middle dot';
+        $ui_sys->typ_lst_cache->phr_sys = new phrase_list_ui();
+        $sym_lst = $t_phr->list_unit_part_symbol_cache_ui();
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $msg->reset();
+        $test_name = 'a quotient of two words without a symbol shows their names with a slash';
+        $phr_unit = $sym_lst->get_by_name(triple_names::CHF_PER_MWH, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), words::CHF . chars::DIV . word_names::MWH);
+        $msg->reset();
+        $test_name = 'a product shows the dot operator';
+        $phr_unit = $sym_lst->get_by_name(triple_names::KILOWATT_HOUR, $msg);
+        $kwh_txt = word_names::KILOWATT . chars::UNIT_TIMES . word_names::HOUR;
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), $kwh_txt);
+        $msg->reset();
+        $test_name = 'a quotient by a product puts the product in brackets';
+        $phr_unit = $sym_lst->get_by_name(triple_names::CHF_PER_KILOWATT_HOUR, $msg);
+        $chf_kwh_txt = words::CHF . chars::DIV . chars::BRACKET_OPEN . $kwh_txt . chars::BRACKET_CLOSE;
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), $chf_kwh_txt);
+        $msg->reset();
+        // negative: a word without a symbol has none, so that the caller names it like any other phrase
+        $test_name = 'a word without a symbol has none';
+        $phr_unit = $sym_lst->get_by_name(word_names::MWH, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), '');
+        $msg->reset();
+        // the symbol "a" stands also for year (duration unit) of the same page e.g. the lifetime of the NPP page,
+        // which qualifies year, so it is the same unit and "a" stays the symbol of year e.g. "CHF/a"
+        $test_name = 'a symbol of a qualifier of the phrase on the same page stays its symbol';
+        $sym_lst = $t_phr->list_unit_part_ambiguous_symbol_cache_ui(true);
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $msg->reset();
+        // negative: an unrelated meaning with a longer name on the same page takes the symbol from year
+        $test_name = '... but not a symbol of an unrelated phrase on the same page';
+        $sym_lst = $t_phr->list_unit_part_ambiguous_symbol_cache_ui(false);
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $kwh_kwp_txt = word_names::KWH . chars::DIV . word_names::KWP;
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), $kwh_kwp_txt . chars::UNIT_DIVISOR_JOIN . words::YEAR_CAP);
+        $msg->reset();
+        // negative: an own symbol wins over the derived one, which would be kWh/kWp·year without the symbol of year
+        $test_name = 'a quotient with an own symbol shows it';
+        $sym_lst = $t_phr->list_unit_own_symbol_cache_ui();
+        $ui_sys->phr_lst = $sym_lst;
+        $phr_unit = $sym_lst->get_by_name(triple_names::KWH_PER_KWP_YEAR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $msg->reset();
+        $test_name = 'a product with an own symbol shows it';
+        $phr_unit = $sym_lst->get_by_name(triple_names::KILOWATT_HOUR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), word_names::KWH);
+        $msg->reset();
+        $test_name = '... and a quotient by it needs no brackets';
+        $phr_unit = $sym_lst->get_by_name(triple_names::CHF_PER_KILOWATT_HOUR, $msg);
+        $t->assert($test_name, $phr_unit?->symbol_name($msg), words::CHF . chars::DIV . word_names::KWH);
+        $msg->reset();
+        $ui_sys->typ_lst_cache->phr_sys = $phr_sys_keep;
+        $ui_sys->phr_lst = $phr_lst_keep;
 
         $t->subheader($ts . 'default view');
         // a phrase with an own view e.g. the calculator of a PV installation is linked to that

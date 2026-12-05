@@ -90,7 +90,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q12796",
+          "name": "Q12638",
           "type": "wikidata"
         }
       ]
@@ -103,11 +103,11 @@
       "description": "start of life",
       "refs": [
         {
-          "name": "Birth_rate",
+          "name": "Birth",
           "type": "wikipedia"
         },
         {
-          "name": "Q170452",
+          "name": "Q14819852",
           "type": "wikidata"
         }
       ]
@@ -129,11 +129,11 @@
       "name": "welfare",
       "refs": [
         {
-          "name": "Welfare",
+          "name": "Well-being",
           "type": "wikipedia"
         },
         {
-          "name": "Q189760",
+          "name": "Q7981051",
           "type": "wikidata"
         }
       ]
@@ -150,7 +150,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q159375",
+          "name": "Q66055",
           "type": "wikidata"
         }
       ]
@@ -221,10 +221,6 @@
           "type": "wikidata"
         }
       ]
-    },
-    {
-      "name": "measured",
-      "description": "qualifier: value taken from an official measurement/statistic"
     },
     {
       "name": "assumed",
@@ -359,7 +355,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q17312912",
+          "name": "Q93392206",
           "type": "wikidata"
         }
       ]

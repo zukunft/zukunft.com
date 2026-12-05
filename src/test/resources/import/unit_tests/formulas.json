@@ -85,7 +85,7 @@
     {
       "name": "global happy time points",
       "expression": "\"htp\" = \"htp\",\"percent\" * \"global\",\"human\",\"population\"",
-      "assigned_word": "htp"
+      "assigned_word": "population"
     },
     {
       "name": "System Test Formula",

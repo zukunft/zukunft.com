@@ -1,52 +1,6 @@
 # the word names that json_validation::word_join_hits and word_combined_hits accept, although they join other words
-# one name per line; a name that ends with a hyphen is a prefix that accepts every word that starts with it
+# one name per line
 # a line that starts with # explains the names below it
-
-# a prefix that is no word of its own joins no two words e.g. non-compete
-anti-
-counter-
-cross-
-de-
-e-
-meta-
-non-
-pre-
-self-
-
-# a fixed term means more than its parts, so a triple of its parts would not explain it
-black-box
-book-to-bill
-break-even
-double-blind
-feed-in
-flat-rolled
-half-life
-hot-rolled
-in-group
-in-house
-lithium-ion
-lock-in
-mark-up
-multiple-choice
-no-poach
-on-carriage
-one-click
-pass-through
-pay-as-you-go
-pay-for-delay
-phase-out
-round-trip
-step-up
-write-off
-
-# a duration of a number and a time unit used as an adjective e.g. a 15-year period
-15-year
-5-year
-52-week
-
-# a direction between two cardinal directions
-south-east
-south-west
 
 # a unit symbol is a prefix symbol and a unit symbol, written as one symbol by convention
 dB
@@ -60,6 +14,9 @@ PWh
 pH
 TWh
 
+# a unit symbol of a mass of an element, written as one symbol by convention
+GtC
+
 # a postal code is an external key
 1012JS
 6211CN
@@ -71,10 +28,32 @@ NestleBond27
 RocheBond28
 TreasuryUS27
 
-# to be split into a triple, see docs/llm/pending.md "avoid combine word also by '-' and logic"
-CHFPerShare
-CO2eq
-EquityBeta
-open-source
-peer-reviewed
-USDPerShare
+# a currency symbol is an external key
+S/
+
+# a variable id of a dataset is an external key
+v2cacamps
+
+# the official name of a country that starts with an article
+The Gambia
+
+# a product or a dataset name is an external proper noun
+Big Mac
+One Million Posts Corpus
+
+# a variable symbol of a formula
+eA
+eB
+
+# an ordinal number of a percentile
+95th
+99th
+
+# an acronym written with a slash
+P/E
+
+# the symbol of a percent typed word, which stays a word, because a percent typed triple is a ratio unit
+%/a
+
+# a fixed term whose parts no verb joins without changing its meaning
+pay-as-you-go

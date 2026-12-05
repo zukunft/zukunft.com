@@ -1770,6 +1770,39 @@ class test_triples extends test_objects
     }
 
     /**
+     * the unit settings of the unit place test: the page shows the units short, the input group in the first
+     * cell, and a row of the group in the row, in long form and as a link, which win over the group and the page
+     *
+     * @return array the unit keywords, the row and the triples to the keywords
+     */
+    function calculator_zh_unit(): array
+    {
+        $has = new test_verbs($this->env)->verb_has();
+        $id = triple_names::CALC_UNIT_FIRST_ID;
+        $kw = [];
+        foreach ([triples::CALCULATOR_UNIT_SHORT, triples::CALCULATOR_UNIT_IN_FIRST_CELL, triples::CALCULATOR_UNIT_IN_ROW,
+                     triples::CALCULATOR_UNIT_LONG, triples::CALCULATOR_UNIT_LINK] as $name) {
+            $kw[$name] = new triple($this->env->usr1);
+            $kw[$name]->set($id--, $name);
+        }
+        $grp = null;
+        foreach ($this->calculator_zh() as $trp) {
+            if ($trp->get_to()?->name() == triples::CALCULATOR_INPUT) {
+                $grp = $trp;
+            }
+        }
+        $row = new triple($this->env->usr1);
+        $row->set($id--, triple_names::CALC_UNIT_ROW);
+        $page = $this->zh_city()->phrase();
+        return [...array_values($kw), $row,
+            $this->calc_triple($id, 'Zurich unit short', $page, $has, $kw[triples::CALCULATOR_UNIT_SHORT]),
+            $this->calc_triple($id, 'Zurich inputs unit in first cell', $grp->phrase(), $has, $kw[triples::CALCULATOR_UNIT_IN_FIRST_CELL]),
+            $this->calc_triple($id, 'Zurich unit row in row', $row->phrase(), $has, $kw[triples::CALCULATOR_UNIT_IN_ROW]),
+            $this->calc_triple($id, 'Zurich unit row long', $row->phrase(), $has, $kw[triples::CALCULATOR_UNIT_LONG]),
+            $this->calc_triple($id, 'Zurich unit row link', $row->phrase(), $has, $kw[triples::CALCULATOR_UNIT_LINK])];
+    }
+
+    /**
      * the page for a decision that the test adds to the calculation result test: a lead text, two
      * supporting and one limiting argument, a preset, a slider of the inhabitants, the verdict of the
      * inhabitants with the year 2019 as threshold and its meter, a cell and a difference column and a
@@ -3204,6 +3237,84 @@ class test_triples extends test_objects
     }
 
     /**
+     * @return triple "potential loss of a global problem" - the measure that each global problem has (editor_views.json)
+     */
+    function global_problem_loss(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_LOSS_ID, triple_names::GLOBAL_PROBLEM_LOSS);
+        $trp->set_from($this->global_problem()->phrase());
+        $trp->set_verb($t_vrb->verb_has());
+        $trp->set_to($this->potential_loss()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "potential gain of a global problem" - the measure that each global problem can have (editor_views.json)
+     */
+    function global_problem_gain(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_GAIN_ID, triple_names::GLOBAL_PROBLEM_GAIN);
+        $trp->set_from($this->global_problem()->phrase());
+        $trp->set_verb($t_vrb->verb_has());
+        $trp->set_to($this->potential_gain()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "mandatory add (system)" - the keyword of a phrase that the add view asks for
+     */
+    function add_mandatory(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SYSTEM_ADD_MANDATORY_ID, triple_names::SYSTEM_ADD_MANDATORY);
+        $trp->set_code_id_db(triples::SYSTEM_ADD_MANDATORY_CODE_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple "suggested add (system)" - the keyword of a phrase that the add view offers
+     */
+    function add_suggested(): triple
+    {
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::SYSTEM_ADD_SUGGESTED_ID, triple_names::SYSTEM_ADD_SUGGESTED);
+        $trp->set_code_id_db(triples::SYSTEM_ADD_SUGGESTED_CODE_ID);
+        return $trp;
+    }
+
+    /**
+     * @return triple "mandatory potential loss of a global problem" - the add view asks for the potential loss
+     */
+    function global_problem_loss_mandatory(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_LOSS_MANDATORY_ID, triple_names::GLOBAL_PROBLEM_LOSS_MANDATORY);
+        $trp->set_from($this->global_problem_loss()->phrase());
+        $trp->set_verb($t_vrb->verb_can_be());
+        $trp->set_to($this->add_mandatory()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "suggested potential gain of a global problem" - the add view offers the potential gain
+     */
+    function global_problem_gain_suggested(): triple
+    {
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::GLOBAL_PROBLEM_GAIN_SUGGESTED_ID, triple_names::GLOBAL_PROBLEM_GAIN_SUGGESTED);
+        $trp->set_from($this->global_problem_gain()->phrase());
+        $trp->set_verb($t_vrb->verb_can_be());
+        $trp->set_to($this->add_suggested()->phrase());
+        return $trp;
+    }
+
+    /**
      * @return triple "gram per kWh", a unit triple typed "measure unit" like its two words, so that
      *                a table header shows it behind the "in" (see pv_switzerland_co2.json)
      */
@@ -3217,6 +3328,171 @@ class test_triples extends test_objects
         $trp->set_verb($t_vrb->verb_per());
         $trp->set_to($t_wrd->word_kwh()->phrase());
         $trp->set_type(phrase_types::MEASURE, new user_message($this->env->usr1));
+        return $trp;
+    }
+
+    /**
+     * @return triple "kWh per kWp", the from of the unit "kilowatthours per kilowatt peak and year"
+     */
+    function kwh_per_kwp(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_PER_KWP_ID, triple_names::KWH_PER_KWP);
+        $trp->set_from($t_wrd->word_kwh()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($t_wrd->word_kwp()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple {{kWh per kWp} per year}, the unit of the specific yield of a PV system shown as kWh/kWp·a
+     */
+    function kwh_per_kwp_year(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_PER_KWP_YEAR_ID, triple_names::KWH_PER_KWP_YEAR);
+        $trp->set_from($this->kwh_per_kwp()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($t_wrd->word_year()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "kWh/kWp·a is symbol for kilowatthours per kilowatt peak and year", an own symbol of a quotient
+     */
+    function kwh_per_kwp_year_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_PER_KWP_YEAR_SYMBOL_ID, triple_names::KWH_PER_KWP_YEAR_SYMBOL);
+        $trp->set_from($t_wrd->word_kwh_per_kwp_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($this->kwh_per_kwp_year()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "a is symbol for year", the symbol of the second divisor of kWh/kWp·a
+     */
+    function year_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::YEAR_SYMBOL_ID, triple_names::YEAR_SYMBOL);
+        $trp->set_from($t_wrd->word_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($t_wrd->word_year()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "year (duration unit)", the year as the unit of a duration, a qualifier of year
+     */
+    function year_duration_unit(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::YEAR_DURATION_UNIT_ID, triple_names::YEAR_DURATION_UNIT);
+        $trp->set_from($t_wrd->word_year()->phrase());
+        $trp->set_verb($t_vrb->verb_must_be_one_of());
+        $trp->set_to($t_wrd->word_duration_unit()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "a is symbol for year (duration unit)", the second meaning of the symbol a
+     */
+    function year_duration_unit_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::YEAR_DURATION_UNIT_SYMBOL_ID, triple_names::YEAR_DURATION_UNIT_SYMBOL);
+        $trp->set_from($t_wrd->word_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($this->year_duration_unit()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "a is symbol for kilowatt", an unrelated second meaning of the symbol a with a longer name
+     */
+    function kilowatt_a_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KILOWATT_A_SYMBOL_ID, triple_names::KILOWATT_A_SYMBOL);
+        $trp->set_from($t_wrd->word_year_symbol()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($t_wrd->word_kilowatt()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "CHF per MWh", a quotient of two words without a symbol shown as CHF/MWh
+     */
+    function chf_per_mwh(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CHF_PER_MWH_ID, triple_names::CHF_PER_MWH);
+        $trp->set_from($t_wrd->word_chf()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($t_wrd->word_mwh()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "kilowatt hour" = {kilowatt times hour}, a product unit
+     */
+    function kilowatt_hour(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KILOWATT_HOUR_ID, triple_names::KILOWATT_HOUR);
+        $trp->set_from($t_wrd->word_kilowatt()->phrase());
+        $trp->set_verb($t_vrb->verb_times());
+        $trp->set_to($t_wrd->word_hour()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "kWh (unit symbol)" = {kWh is symbol for kilowatt hour}, an own symbol of a product
+     */
+    function kwh_symbol(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::KWH_SYMBOL_ID, triple_names::KWH_SYMBOL);
+        $trp->set_from($t_wrd->word_kwh()->phrase());
+        $trp->set_verb($t_vrb->verb_is_symbol());
+        $trp->set_to($this->kilowatt_hour()->phrase());
+        return $trp;
+    }
+
+    /**
+     * @return triple "CHF per kilowatt hour", a quotient whose divisor is a product
+     */
+    function chf_per_kilowatt_hour(): triple
+    {
+        $t_wrd = new test_words($this->env);
+        $t_vrb = new test_verbs($this->env);
+        $trp = new triple($this->env->usr1);
+        $trp->set(triple_names::CHF_PER_KILOWATT_HOUR_ID, triple_names::CHF_PER_KILOWATT_HOUR);
+        $trp->set_from($t_wrd->word_chf()->phrase());
+        $trp->set_verb($t_vrb->verb_per());
+        $trp->set_to($this->kilowatt_hour()->phrase());
         return $trp;
     }
 

@@ -10,7 +10,8 @@
     the format of the csv is a phrase with triples to the keywords of csv_keywords.json and with value templates
     (docs/json_structure.md "csv format"), so a new csv format is a definition json and no code: this class has no
     name of a column, a kind or a phrase of its own; the definition is the decoded import json of the format, so that
-    the declarations of the definition are copied verbatim into the import json of the csv
+    the declarations of the definition are copied verbatim into the import json of the csv; a name of a row or of the
+    context that the main data defines as a triple is that triple (known_phrases) e.g. "CHF cash" = {cash of CHF}
 
 
     This file is part of zukunft.com - calc with words
@@ -42,6 +43,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\import;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::MODEL_IMPORT . 'known_phrases.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
@@ -257,8 +259,10 @@ class convert_csv
         $json[json_fields::SELECTION] = $context;
         $used = $this->used_declarations($context, $triples, $values);
         $written_names = array_map(fn(array $trp) => $this->triple_name($trp), array_values($triples));
-        $json[json_fields::WORDS] = $this->result_words($used, $row_words, $written_names);
-        $json[json_fields::TRIPLES] = $this->unique_triples(array_merge($this->used_triples($used), array_values($triples)));
+        $known_triples = [];
+        $json[json_fields::WORDS] = $this->result_words($used, $row_words, $written_names, $known_triples);
+        $json[json_fields::TRIPLES] = $this->unique_triples(array_merge($this->used_triples($used), $known_triples,
+            array_values($triples)));
         $json[json_fields::SOURCES] = [[json_fields::NAME => $source]];
         $json[json_fields::VALUES] = $values;
         return json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -658,21 +662,62 @@ class convert_csv
      * @param array $used the names of the phrases of the result (see used_declarations)
      * @param array $row_words the description of the word of each row by its name, null without a description column
      * @param array $written_names the names of the triples that the templates have written
-     * @return array the words of the result: the row words with their description, the declared words verbatim and
-     *               the other names that are no triple with the name only
+     * @param array $known_triples (out) the triples of the main data that a name of the result is, each after the
+     *                             triples that it links, so that the import knows them
+     * @return array the words of the result, each once: the row words with their description, the declared words
+     *               verbatim and the other names that are no triple with the name only; for a name that the main data
+     *               defines as a triple e.g. "CHF cash" the words that the triple links
      */
-    private function result_words(array $used, array $row_words, array $written_names): array
+    private function result_words(array $used, array $row_words, array $written_names, array &$known_triples): array
     {
         $result = [];
         foreach ($used as $name) {
             $is_triple = (array_key_exists($name, $this->triples) or in_array($name, $written_names));
-            if (array_key_exists($name, $row_words)) {
-                $result[] = $this->row_word($name, $row_words[$name]);
-            } elseif (array_key_exists($name, $this->words)) {
-                $result[] = $this->words[$name];
-            } elseif (!$is_triple) {
-                $result[] = [json_fields::NAME => $name];
+            $known = ($is_triple or array_key_exists($name, $this->words)) ? [] : $this->known_triple($name);
+            if ($known != []) {
+                $description = $row_words[$name] ?? null;
+                if ($description !== null) {
+                    $known[json_fields::DESCRIPTION] = $description;
+                }
+                $known_words = [];
+                known_phrases::main_data()->declare($known, $known_words, $known_triples);
+                foreach ($known_words as $wrd) {
+                    $result[] = $this->result_word($wrd[json_fields::NAME], $row_words);
+                }
+            } elseif (!$is_triple or array_key_exists($name, $row_words) or array_key_exists($name, $this->words)) {
+                $result[] = $this->result_word($name, $row_words);
             }
+        }
+        // a word that is also linked by a triple of the main data is written once, at its first place
+        return array_values(array_column($result, null, json_fields::NAME));
+    }
+
+    /**
+     * @param string $name the name of a word of the result
+     * @param array $row_words the description of the word of each row by its name, null without a description column
+     * @return array the row word with its description, else the declared word verbatim, else the name only
+     */
+    private function result_word(string $name, array $row_words): array
+    {
+        if (array_key_exists($name, $row_words)) {
+            $result = $this->row_word($name, $row_words[$name]);
+        } else {
+            $result = $this->words[$name] ?? [json_fields::NAME => $name];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $name the name of a row or of the context that the definition does not declare e.g. "CHF cash"
+     * @return array the declaration of the triple of the main data with exactly this name e.g. {cash of CHF}, empty
+     *               if the main data has no such triple or writes the name with other capitals or a hyphen, because
+     *               the values of the result use the name as it is (known_phrases)
+     */
+    private function known_triple(string $name): array
+    {
+        $result = known_phrases::main_data()->triple($name);
+        if (($result[json_fields::NAME] ?? '') != $name) {
+            $result = [];
         }
         return $result;
     }

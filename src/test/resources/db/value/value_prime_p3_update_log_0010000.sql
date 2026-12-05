@@ -22,7 +22,7 @@ SELECT value_prime_p3_update_log_0010000
         ($1,$2,$3,$4);
 
 SELECT value_prime_p3_update_log_0010000
-       (294::smallint,
-        278::smallint,
-        135::smallint,
+       (295::smallint,
+        279::smallint,
+        136::smallint,
         0::smallint);

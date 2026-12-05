@@ -427,6 +427,9 @@ class test_base
     const string TEST_TYPE_NOT = 'not';
     // the chars shown before and after an unexpected hit of assert_text_not_contains
     const int NOT_CONTAINS_CONTEXT = 100;
+    // the test log shows a progress line after twice the response time target of config.yaml without a line,
+    // so that a step that logs its own progress after each target period e.g. an import is not interrupted
+    const int PROGRESS_FACTOR = 2;
     // the chars shown of the diff, the actual and the expected part of a failed test, so that a long json does not
     // flood the console; only the display is cut, the test always compares the complete result
     const int ERROR_PART_MAX_CHARS = 2000;
@@ -476,6 +479,8 @@ class test_base
     const int TIMEOUT_LIMIT_LOGIN = 1;    // time limit for the admin login curl; kept short because a login that the pod does not accept (e.g. no session support in the test env) should fail fast instead of blocking every dependent test for the full curl timeout
     const int TIMEOUT_LIMIT_IMPORT = 12;    // time limit for complex import tests in seconds
     const float TIMEOUT_TEST_INIT = 0.7;  // time limit to switch to a new test (maily to reset the timer)
+    // the test name of the timeout of a section switch, which test_timing::timeouts reads back
+    const string SWITCH_NAME = 'in switch from previous test';
     // TODO Prio 1 reduce!
     const float TIMEOUT_LOCALHOST = 1;  // max seconds that it should take to generate a view on localhost
     const int TIMEOUT_LIMIT_REST = 5;  // max seconds for a REST api call over http including the connection warmup of the first call and the config loading
@@ -501,6 +506,11 @@ class test_base
 
     private float $exe_start_time; // time when the test run has started (end the end time of all tests)
     private float $section_start_time; // time when the test section has been started
+    // the seconds without a test log line after which the log shows what runs: the response time target of config.yaml
+    // times PROGRESS_FACTOR, so that the own progress lines of a step e.g. of an import are not interrupted
+    private float $progress_sec = 0;
+    private int $progress_ob_level = 0; // the output buffers of the test run itself, so that a progress line is never collected
+    private string $last_test_name = ''; // so that a progress line names where the test run is
 
     // the counter of the error for the summery
     private int $error_counter;
@@ -550,6 +560,51 @@ class test_base
         // load the test config
         //$this->format = text_log_format::from($cfg->get_by([words::TEST, triples::OUTPUT_FORMAT]));
         //$this->level = level::from($cfg->get_by([words::TEST, words::LEVEL]));
+        $target_names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        $this->progress_sec = self::PROGRESS_FACTOR * (float)($cfg?->get_by($target_names,
+                def_shared::FALLBACK_RESPONSE_TIME_TARGET) ?? def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        $this->progress_ob_level = ob_get_level();
+        $this->attach_progress();
+    }
+
+    /**
+     * let the backend timing and the frontend steps write a progress line to the test log, so that the log shows
+     * what a long test does; called again by each assert, because a test may replace the frontend cache and the
+     * line names the test object that runs
+     *
+     * @return void
+     */
+    private function attach_progress(): void
+    {
+        global $sys;
+        global $ui_sys;
+        $running = fn(string $step) => $this->progress('running ' . $step . ', '
+            . round(microtime(true) - $this->section_start_time, 1) . ' sec after "' . $this->last_test_name . '"');
+        if ($sys?->times != null) {
+            $sys->times->on_switch = $running;
+        }
+        if ($ui_sys != null) {
+            $ui_sys->on_step = $running;
+        }
+    }
+
+    /**
+     * write a progress line if the test log has had no line for twice the response time target of config.yaml
+     *
+     * @param string $text what runs at the moment
+     * @return bool true if the progress line has been written
+     */
+    function progress(string $text): bool
+    {
+        global $log_txt;
+        global $sys;
+        // never within a collected output e.g. the echoed answer of an api call, which the line would change
+        if (ob_get_level() > $this->progress_ob_level) {
+            return false;
+        }
+        // and not shortly after a line of the system log e.g. the own progress of an import
+        $sys_log = isset($sys->log_txt) ? $sys->log_txt : null;
+        return $log_txt?->progress('progress: ' . $text, $this->progress_sec, $sys_log) ?? false;
     }
 
     function set_users(): void
@@ -639,9 +694,7 @@ class test_base
         // so a long timeout is used to avoid a false timeout
         $exe_max_time = test_base::TIMEOUT_LIMIT_LONG;
         if ($this->is_timeout($since_start, $exe_max_time)) {
-            $msg = $this->time_msg('in switch from previous test', $since_start, $exe_max_time);
-            $msg .= $this->duration_text($since_start);
-            $log_txt->echo_log($msg);
+            $log_txt->echo_log($this->time_msg(self::SWITCH_NAME, $since_start, $exe_max_time));
         }
         $this->section_start($new_start_time);
     }
@@ -679,7 +732,9 @@ class test_base
     {
         $msg = '';
         if ($this->is_timeout($duration, $exe_max_time)) {
-            $msg .= $this->timeout_msg() . $test_name . ' ' . $this->timeout_explain($duration);
+            // the seconds and the limit end the test name, so that test_timing::timeouts can read the name back
+            $msg .= $this->timeout_msg() . $test_name . $this->limit_text($duration, $exe_max_time);
+            $msg .= $this->timeout_explain($duration);
             $this->timeout_counter++;
         } else {
             $msg .= $this->ok_msg($test_name);
@@ -698,10 +753,25 @@ class test_base
         return $msg;
     }
 
+    /**
+     * @param float $expected the seconds of the test
+     * @return string the time categories of the test e.g. ", section db_read: 3.1 sec", empty if none is measured
+     */
     private function timeout_explain(float $expected): string
     {
         global $sys;
-        return $sys->times->section_report($expected);
+        $report = $sys?->times?->section_report($expected) ?? '';
+        return $report == '' ? '' : ', ' . $report;
+    }
+
+    /**
+     * @param float $duration the seconds of the test
+     * @param float $exe_max_time the seconds that the test may take
+     * @return string the seconds and the limit of a timeout e.g. ", took 4.5 of max 2 sec"
+     */
+    private function limit_text(float $duration, float $exe_max_time): string
+    {
+        return ', took ' . round($duration, 4) . ' of max ' . round($exe_max_time, 4) . ' sec';
     }
 
     private function ok_msg(string $test_name): string
@@ -1424,11 +1494,10 @@ class test_base
         } else {
             $needles = $needle;
         }
-        // the array keys are not relevant if only a few elements should be checked
-        $found = array_intersect($haystack, $needles);
-        // a needle that the haystack holds several times is contained once
-        $haystack = array_values(array_unique($found));
-        return $this->assert($msg, $haystack, $needles, $exe_max_time, $comment, $test_type);
+        // the needles that the haystack holds, each once and with the key of the needle, so that the
+        // diff names the needles that are missing and not the last positions of the needle list
+        $found = array_intersect($needles, $haystack);
+        return $this->assert($msg, $found, $needles, $exe_max_time, $comment, $test_type);
     }
 
     /**
@@ -6727,14 +6796,20 @@ class test_base
             // TODO Prio 3 create a ticket after version 0.1 where hopefully more than one developer is working on the project
         }
 
-        // show the execution time
-        if ($final_msg != '') {
+        // show the execution time, which a timeout line names already after the test name
+        $is_timeout_line = ($test_result and $this->is_timeout($since_start, $exe_max_time));
+        if ($final_msg != '' and !$is_timeout_line) {
             $final_msg .= $this->duration_text($since_start);
+        }
+        if ($final_msg != '') {
             $log_txt->echo_log($final_msg);
         }
-        flush();
-
         $this->total_tests++;
+        $this->last_test_name = $test_name;
+        // many fast tests that write no line are shown as one progress line per response time target
+        $this->progress($this->total_tests . ' tests, the last "' . $test_name . '"');
+        $this->attach_progress();
+        flush();
         $this->section_start($new_start_time);
 
         return $test_result;

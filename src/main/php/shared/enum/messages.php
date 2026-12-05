@@ -2125,6 +2125,12 @@ enum messages: string
     case CALC_EDITOR_IMPORTED = 'calc_editor_imported';
     case CALC_EDITOR_IMPORT_FAILED = 'calc_editor_import_failed';
     case CALC_EDITOR_IMPORT_NO_JSON = 'calc_editor_import_no_json';
+    // the problems of a file that the editor does not send, because its names are wrong in any import (docs/json_structure.md)
+    case CALC_EDITOR_IMPORT_INVALID = 'calc_editor_import_invalid';
+    case CALC_EDITOR_IMPORT_WORD_TRIPLE = 'calc_editor_import_word_triple';
+    // the link next to the import button to the format of the file
+    case CALC_EDITOR_IMPORT_DOCS = 'calc_editor_import_docs';
+    case CALC_EDITOR_IMPORT_DOCS_TIP = 'calc_editor_import_docs_tip';
     case CALC_EDITOR_SAVING = 'calc_editor_saving';
     case CALC_EDITOR_SAVE_TIP = 'calc_editor_save_tip';
     case CALC_EDITOR_CHIP_DATABASE = 'calc_editor_chip_database';

@@ -134,17 +134,11 @@ function shownNotice() {
     });
 }
 
-/* press Save on a pod that refuses the save and return the problem that the editor shows */
+/* press Save on a pod that refuses the save and return the problem that the editor shows; a real Response,
+   because the editor reads the answer like any answer of the api by its body (api_status.js) */
 function pressSaveRefused() {
     window.fetch = function () {
-        return Promise.resolve({
-            ok: false,
-            status: REFUSED_STATUS,
-            statusText: "",
-            text: function () {
-                return Promise.resolve(JSON.stringify({message: REFUSED_MESSAGE}));
-            }
-        });
+        return Promise.resolve(new Response(JSON.stringify({message: REFUSED_MESSAGE}), {status: REFUSED_STATUS}));
     };
     click("#btnSave");
     return shownNotice().then(function (text) {

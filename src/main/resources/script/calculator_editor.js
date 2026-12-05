@@ -63,6 +63,10 @@ const TXT = {
     imported: "calc_editor_imported",
     importFailed: "calc_editor_import_failed",
     importNoJson: "calc_editor_import_no_json",
+    importInvalid: "calc_editor_import_invalid",
+    importWordTriple: "calc_editor_import_word_triple",
+    importDocs: "calc_editor_import_docs",
+    importDocsTip: "calc_editor_import_docs_tip",
     saving: "calc_editor_saving",
     saveTip: "calc_editor_save_tip",
     chipDatabase: "calc_editor_chip_database",
@@ -369,6 +373,7 @@ document.getElementById(EDITOR_HOST_ID).innerHTML = [
     '<button class="btn" id="btnExport" title="' + txtHtml(TXT.exportTip) + '" disabled>' + txtHtml(TXT.export) + '</button>',
     '<button class="btn" id="btnImport" title="' + txtHtml(TXT.importTip) + '" hidden>' + txtHtml(TXT.import) + '</button>',
     '<input type="file" id="importFile" accept=".json,application/json" hidden>',
+    '<a class="btn" id="btnImportDocs" target="_blank" rel="noopener" title="' + txtHtml(TXT.importDocsTip) + '" hidden>' + txtHtml(TXT.importDocs) + '</a>',
     '<button class="btn primary" id="btnSave" disabled>' + txtHtml(TXT.save) + '</button>',
     '</div>',
     '</div>',
@@ -601,6 +606,8 @@ const HTTP_UNAUTHORIZED = 401;
 /* the urls of the page by their key, e.g. the login with the editor as the way back (system_page::CALC_EDITOR_LINKS_ID) */
 const EDITOR_LINKS_ID = "calcEditorLinks";
 const LINK_LOGIN = "login";
+/* the format of the json file, the same as system_page CALC_EDITOR_DOCS */
+const LINK_DOCS = "docs";
 let saving = false;
 let IDX = null;          /* lookup indexes of the loaded file */
 let MANAGED = null;      /* the triple and value indexes that the editor owns */
@@ -1941,10 +1948,22 @@ function buildOutput() {
 }
 
 function validate(finalTriples) {
+    const warns = tripleWarnings(finalTriples);
+    walkAll(function (n) {
+        if (!n.to) {
+            warns.push(txt(TXT.warnNoPhrase, {[VAR.type]: KIND[n.kind].name}));
+        }
+    });
+    const result = warns;
+    return result;
+}
+
+/* the triples that exist twice or share their name, of the editor and of a file to import */
+function tripleWarnings(triples) {
     const warns = [];
     const keySeen = new Map();
     const nameSeen = new Map();
-    finalTriples.forEach(function (t) {
+    triples.forEach(function (t) {
         const key = t.from + " | " + t.verb + " | " + t.to;
         keySeen.set(key, (keySeen.get(key) || 0) + 1);
         if (t.name) {
@@ -1959,11 +1978,6 @@ function validate(finalTriples) {
     nameSeen.forEach(function (n, k) {
         if (n > 1) {
             warns.push(txt(TXT.warnNameTwice, {[VAR.name]: k, [VAR.count]: n}));
-        }
-    });
-    walkAll(function (n) {
-        if (!n.to) {
-            warns.push(txt(TXT.warnNoPhrase, {[VAR.type]: KIND[n.kind].name}));
         }
     });
     const result = warns;
@@ -2053,6 +2067,10 @@ function refreshStatus() {
     imp.hidden = !SOURCE.online;
     imp.disabled = unsaved;
     imp.title = unsaved ? txt(TXT.importBlocked) : txt(TXT.importTip);
+    /* the format of the file to import, next to the import button */
+    const docs = document.getElementById("btnImportDocs");
+    docs.href = pageLink(LINK_DOCS);
+    docs.hidden = imp.hidden || docs.getAttribute("href") === "";
     document.getElementById("btnUndo").disabled = history.undo.length === 0;
     document.getElementById("btnRedo").disabled = history.redo.length === 0;
     let count = 0;
@@ -3114,19 +3132,24 @@ async function createPdf() {
         pdfCreating = true;
         renderPane();
         notice(txtHtml(TXT.pdfCreating), "");
-        const headers = {"Content-Type": "application/json", Accept: PDF_TYPE};
+        const pdfUrl = SOURCE.root + PDF_ROUTE;
+        const headers = apiStatus.headers({"Content-Type": "application/json", Accept: PDF_TYPE}, pdfUrl);
         const token = document.querySelector('input[name="' + SESSION_TOKEN_NAME + '"]');
         if (token) {
             headers[CSRF_HEADER] = token.value;
         }
         let problem = "";
         try {
-            const resp = await fetch(SOURCE.root + PDF_ROUTE, {
+            const resp = await fetch(pdfUrl, {
                 method: "POST", credentials: "same-origin", headers: headers, body: exportJson(editedDoc())
             });
             if (resp.ok) {
+                /* the step of the pdf that takes the time behind the notice until the pdf has arrived */
+                const bytes = await apiStatus.answerBytes(resp, function (status) {
+                    notice(txtHtml(TXT.pdfCreating) + " " + esc(status), "");
+                });
                 const name = selectionName(DOC).replace(EXPORT_NAME_CHAR, EXPORT_NAME_REPLACE) + PDF_EXT;
-                const url = URL.createObjectURL(await resp.blob());
+                const url = URL.createObjectURL(new Blob([bytes], {type: PDF_TYPE}));
                 const link = document.createElement("a");
                 link.href = url;
                 link.download = name;
@@ -3650,7 +3673,8 @@ function reloginHtml(r) {
 
 /* one api call; never throws, the answer says if it worked */
 async function apiCall(method, route, params, body) {
-    const opts = {method: method, credentials: "same-origin", headers: {Accept: "application/json"}};
+    const url = apiUrl(route, params);
+    const opts = {method: method, credentials: "same-origin", headers: apiStatus.headers({Accept: "application/json"}, url)};
     if (body !== undefined) {
         opts.headers["Content-Type"] = "application/json";
         opts.body = JSON.stringify(body);
@@ -3661,8 +3685,16 @@ async function apiCall(method, route, params, body) {
     }
     let result = {ok: false, status: 0, json: null, message: ""};
     try {
-        const resp = await fetch(apiUrl(route, params), opts);
-        const text = await resp.text();
+        const resp = await fetch(url, opts);
+        /* the step of a slow call below the toolbar until its answer */
+        let waited = false;
+        const text = await apiStatus.answerText(resp, function (status) {
+            waited = true;
+            notice(esc(status), "");
+        });
+        if (waited) {
+            notice("", "");
+        }
         let json = null;
         try {
             json = text ? parseJson(text) : null;
@@ -4353,6 +4385,22 @@ function importPageName(doc) {
     return result;
 }
 
+/* the names of a file that are wrong in any import json (docs/json_structure.md "The critical parts"), all of them,
+   so that one fix round is enough; a page without lists is no problem, because e.g. a table page has its own view */
+function importProblems(doc) {
+    const triples = doc.triples || [];
+    const problems = tripleWarnings(triples);
+    const tripleNames = new Set(triples.map(function (t) {
+        return t.name || generatedName(t);
+    }));
+    (doc.words || []).forEach(function (w) {
+        if (tripleNames.has(w.name)) {
+            problems.push(txt(TXT.importWordTriple, {[VAR.name]: w.name}));
+        }
+    });
+    return problems;
+}
+
 /* import the file into the pod and load the calculator of its page phrase with the database ids of the import */
 async function importFile(file) {
     const blocked = !SOURCE.online || (lastOutput && lastOutput.changed > 0) || saving;
@@ -4363,8 +4411,13 @@ async function importFile(file) {
         } catch (e) {
             doc = null;
         }
-        if (doc === null || typeof doc !== "object" || Array.isArray(doc)) {
+        const isJson = doc !== null && typeof doc === "object" && !Array.isArray(doc);
+        const problems = isJson ? importProblems(doc) : [];
+        if (!isJson) {
             notice(txtHtml(TXT.importNoJson, {[VAR.name]: file.name}), "err");
+        } else if (problems.length > 0) {
+            // the file is not sent, because the pod would import data that the editor cannot show
+            notice([txtHtml(TXT.importInvalid, {[VAR.name]: file.name})].concat(problems.map(esc)).join("<br>"), "err");
         } else {
             const btn = document.getElementById("btnImport");
             btn.disabled = true;

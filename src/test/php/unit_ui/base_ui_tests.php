@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
@@ -46,6 +47,7 @@ use Zukunft\ZukunftCom\main\php\web\system\sys_log as sys_log_ui;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::API_OBJECT . 'controller.php';
+include_once paths::SHARED_HELPER . 'api_status.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'formula_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -155,6 +157,13 @@ class base_ui_tests
     const string DOC_UPPER_CASE = 'FAQ';
     // a file outside /docs/ that a path of /docs/ reaches by ".."
     const string DOC_OUTSIDE = '..' . DIRECTORY_SEPARATOR . 'README.md';
+    // the start of an api request and the response time target, from which its status lines are timed
+    const float STATUS_START_SEC = 10.0;
+    const float STATUS_AFTER_SEC = 1.0;
+    // a name with the chemical formula CO2, its html with the digit lowered and a joined name without a chemical formula
+    const string CHEMICAL_NAME = word_names::CO2 . '-eq';
+    const string CHEMICAL_HTML = 'CO<sub>2</sub>-eq';
+    const string CHEMICAL_JOINED = word_names::CO2 . 'eq';
 
     function run(test_cleanup $t): void
     {
@@ -1228,6 +1237,26 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $html->text_h2('names'), html_base::CLASS_HTML . '=');
 
 
+        $t->subheader($ts . 'chemical formula');
+        // a page lowers the digits of a chemical formula also inside a longer name
+        $test_name = 'the digit of CO2 in CO2-eq is lowered';
+        $chm_names = [word_names::CO2];
+        $chm_html = $html->chemical_formula_subscript($html->p(self::CHEMICAL_NAME), $chm_names);
+        $t->assert($test_name, $chm_html, $html->p(self::CHEMICAL_HTML));
+        $test_name = '... but not in the tooltip, which shows no tag';
+        $chm_html = $html->chemical_formula_subscript($html->span(self::CHEMICAL_NAME, '', self::CHEMICAL_NAME), $chm_names);
+        $t->assert($test_name, $chm_html, $html->span(self::CHEMICAL_HTML, '', self::CHEMICAL_NAME));
+        $test_name = '... and not in a text area, whose text the user edits';
+        $txt_area = $html->block(html_base::TEXTAREA, self::CHEMICAL_NAME);
+        $t->assert($test_name, $html->chemical_formula_subscript($txt_area, $chm_names), $txt_area);
+        $test_name = '... and not in a diagram, which shows no html tag';
+        $svg = $html->block(html_base::SVG, $html->block(html_base::SVG, '') . self::CHEMICAL_NAME);
+        $t->assert($test_name, $html->chemical_formula_subscript($svg, $chm_names), $svg);
+        $test_name = '... and not in a joined name';
+        $joined = $html->p(self::CHEMICAL_JOINED);
+        $t->assert($test_name, $html->chemical_formula_subscript($joined, $chm_names), $joined);
+
+
         $t->subheader($ts . 'loading start');
 
         // the start of a slow page shows the loading text with the footer only after the delay
@@ -1926,6 +1955,39 @@ class base_ui_tests
         $t->assert($test_name, controller::json_with_time('{}', $steps), '{}');
         $test_name = 'a json list gets no steps, because it has no field for them';
         $t->assert($test_name, controller::json_with_time('[]', $steps), '[]');
+        // a slow api call sends a status line with its step after each response time target, which the frontend
+        // shows below the loading text and removes, so that the answer is read like the answer of a fast call
+        $sts = new api_status(self::STATUS_START_SEC, self::STATUS_AFTER_SEC);
+        $test_name = 'a slow api call sends a status line after the response time target';
+        $status_line = $sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 1.25);
+        $t->assert_text_contains($test_name, $status_line, rest_call::STATUS_START);
+        $test_name = '... which the frontend shows by its step';
+        $next_line = $sts->line(system_time_type::API_CTRL, self::STATUS_START_SEC + 2.5);
+        [$api_steps, $answer] = rest_call::status_split($status_line . $next_line . $api_json);
+        $t->assert($test_name, $api_steps, [system_time_type::DB_READ, system_time_type::API_CTRL]);
+        $test_name = '... and removes from the answer';
+        $t->assert($test_name, $answer, $api_json);
+        // negative: a status line is sent only once per period, a fast call and a pod without target send none
+        $test_name = '... but only once per response time target';
+        $t->assert($test_name, $sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 2.75), '');
+        $test_name = 'a fast api call sends no status line';
+        $fast_sts = new api_status(self::STATUS_START_SEC, self::STATUS_AFTER_SEC);
+        $t->assert($test_name, $fast_sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 0.5), '');
+        $test_name = '... and without a response time target no call sends one';
+        $off_sts = new api_status(self::STATUS_START_SEC, 0);
+        $t->assert($test_name, $off_sts->line(system_time_type::DB_READ, self::STATUS_START_SEC + 10), '');
+        $test_name = 'an answer without a status line stays as it is';
+        $t->assert($test_name, rest_call::status_split($api_json), [[], $api_json]);
+        $test_name = '... and a status line that has not yet arrived completely waits for its end';
+        $part_line = rtrim($status_line, "\n");
+        $t->assert($test_name, rest_call::status_split($part_line), [[], $part_line]);
+        // only a client that asks for them gets the status lines, so that every other client gets the answer alone
+        $test_name = 'the status lines are sent if the client asks for them';
+        $t->assert_true($test_name, api_status::requested([api::STATUS_SERVER_KEY => api::STATUS_REQUESTED]));
+        $test_name = '... by the header that php names with its server key';
+        $t->assert($test_name, 'HTTP_' . strtoupper(str_replace('-', '_', api::STATUS_HEADER)), api::STATUS_SERVER_KEY);
+        $test_name = '... but not without the header';
+        $t->assert_false($test_name, api_status::requested([]));
         // the backend sends the log links of the internal errors of an api request with its answer,
         // which the frontend shows to the user and removes, so that the answer is passed on as created
         $links = ['link of the first error', 'link of the second error'];
@@ -2041,6 +2103,20 @@ class base_ui_tests
         $test_name = 'a timed step without a component around it is booked too';
         $dto_ui->html_step(ui_list::STEP_TABLE_HTML, fn() => null);
         $t->assert($test_name, array_keys($dto_ui->take_html_steps()), [ui_list::STEP_TABLE_HTML]);
+        // the test log shows the steps of a long page creation
+        $test_name = 'the end of a step names it to the listener of the test log';
+        $ended = [];
+        $dto_ui->on_step = function (string $step) use (&$ended): void {
+            $ended[] = $step;
+        };
+        $dto_ui->html_step(ui_list::STEP_TABLE_HTML, fn() => null);
+        $t->assert($test_name, $ended, [ui_list::STEP_TABLE_HTML]);
+        // negative: the start of a step names nothing, because only its end knows its name
+        $test_name = '... but its start names nothing';
+        $ended = [];
+        $dto_ui->start_html_step(microtime(true));
+        $t->assert($test_name, $ended, []);
+        $dto_ui->take_html_steps();
         // negative: the database key of an old link and an integer id are still accepted
         $test_name = 'the database key of an old link is still accepted';
         $url = 'http://localhost' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_DEFAULT_ID

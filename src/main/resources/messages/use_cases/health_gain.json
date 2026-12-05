@@ -342,7 +342,7 @@
       "from": "potential",
       "verb": "of",
       "to": "reduction",
-      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
     },
     {
       "name": "fulfillment probability",
@@ -914,7 +914,7 @@
     {
       "name": "taxes gain for health reduction potential formula",
       "description": "the share of the potential loss of health that the health taxes avoid once they are in place everywhere: the avoidable share of the loss times the share of it that is blocked by the cost of the care",
-      "expression": "\"taxes gain for health reduction potential\" = \"taxes gain for health avoidable share\" * \"taxes gain for health cost barrier share\"",
+      "expression": "\"taxes gain for health reduction potential\",\"percent\" = \"taxes gain for health avoidable share\" * \"taxes gain for health cost barrier share\"",
       "assigned": [
         "taxes gain for health avoidable share",
         "taxes gain for health cost barrier share"
@@ -923,7 +923,7 @@
     {
       "name": "taxes gain for health loss reduction formula",
       "description": "the share of the potential loss of health that the health taxes avoid: the reduction potential times the probability that the contributions are linked to the economic capacity everywhere, the same chain as the loss reduction of the compared health solutions",
-      "expression": "\"taxes gain for health loss reduction\" = \"taxes gain for health reduction potential\" * \"taxes gain for health fulfillment probability\"",
+      "expression": "\"taxes gain for health loss reduction\",\"percent\" = \"taxes gain for health reduction potential\" * \"taxes gain for health fulfillment probability\"",
       "assigned": [
         "taxes gain for health fulfillment probability",
         "taxes gain for health reduction potential"
@@ -932,7 +932,7 @@
     {
       "name": "taxes gain for health potential gain formula",
       "description": "the potential gain of the health taxes in trillion EUR per year: the potential loss of health times the loss reduction, so that the gain is never bigger than the loss",
-      "expression": "\"taxes gain for health potential gain\" = \"taxes gain for health potential loss\" * \"taxes gain for health loss reduction\"",
+      "expression": "\"taxes gain for health potential gain\",\"trillion\",\"EUR\" = \"taxes gain for health potential loss\" * \"taxes gain for health loss reduction\"",
       "assigned": [
         "taxes gain for health loss reduction",
         "taxes gain for health potential loss"
@@ -1126,6 +1126,62 @@
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of health",
       "number": 0.2
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "taxes gain for health 2026",
+        "assumed",
+        "percent",
+        "taxes gain for health avoidable share",
+        "taxes gain for health cost barrier share"
+      ],
+      "formula": "taxes gain for health reduction potential formula",
+      "words": [
+        "taxes gain for health 2026",
+        "taxes gain for health reduction potential",
+        "percent"
+      ],
+      "number": "0.2",
+      "note": "0.4 * 0.5"
+    },
+    {
+      "context": [
+        "taxes gain for health 2026",
+        "assumed",
+        "percent",
+        "taxes gain for health fulfillment probability",
+        "taxes gain for health reduction potential"
+      ],
+      "formula": "taxes gain for health loss reduction formula",
+      "words": [
+        "taxes gain for health 2026",
+        "taxes gain for health loss reduction",
+        "percent"
+      ],
+      "number": "0.1",
+      "note": "0.2 * 0.5"
+    },
+    {
+      "context": [
+        "taxes gain for health 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "taxes gain for health loss reduction",
+        "taxes gain for health potential loss",
+        "trillion"
+      ],
+      "formula": "taxes gain for health potential gain formula",
+      "words": [
+        "taxes gain for health 2026",
+        "taxes gain for health potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.55",
+      "note": "5.5 * 0.1"
     }
   ]
 }

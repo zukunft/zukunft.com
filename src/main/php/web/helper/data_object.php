@@ -98,6 +98,7 @@ use Zukunft\ZukunftCom\main\php\web\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Closure;
 use DateTime;
 
 class data_object
@@ -295,6 +296,9 @@ class data_object
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
+    // called with the name of each step at its end, so that the test log can show what a long page creation does;
+    // null outside the tests
+    public ?Closure $on_step = null;
 
 
     /*
@@ -963,6 +967,9 @@ class data_object
             if ($outer !== null) {
                 $this->html_step_starts[$outer][2] += $total;
             }
+        }
+        if ($this->on_step !== null) {
+            ($this->on_step)($cmp_typ);
         }
     }
 

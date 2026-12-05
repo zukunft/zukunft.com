@@ -52,6 +52,7 @@ include_once html_paths::HELPER . 'config_tree.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HELPER . 'number_format.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'markdown.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::PHRASE . 'phrase.php';
@@ -103,6 +104,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\config_tree;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
@@ -190,6 +192,8 @@ class system_page extends component
     // id of the login view, which the script does not know
     const string CALC_EDITOR_LINKS_ID = 'calcEditorLinks';
     const string CALC_EDITOR_LOGIN = 'login';
+    // the format of the json file, which the editor links next to its import button
+    const string CALC_EDITOR_DOCS = 'docs';
     // the calculator editor script gets all messages with this prefix (see calculator_editor_texts)
     const string CALC_EDITOR_TEXT_PREFIX = 'calc_editor_';
     // the texts of the editor without the prefix, which the calculator page uses too
@@ -202,6 +206,8 @@ class system_page extends component
     const string TABLE_EDITOR_HOST_ID = 'tableEditor';
     const string TABLE_EDITOR_TEXTS_ID = 'tableEditorTexts';
     const string TABLE_EDITOR_SETTINGS_ID = 'tableEditorSettings';
+    // the html id of the translated texts of the status lines of a slow api call (script/api_status.js)
+    const string API_STATUS_TEXTS_ID = 'apiStatusTexts';
     const string TABLE_EDITOR_VERBS = 'verbs';
     const string TABLE_EDITOR_COLUMN = 'column';
     const string TABLE_EDITOR_WORDS = 'words';
@@ -233,6 +239,12 @@ class system_page extends component
     // behind the id of the save form of the inputs for the own form of the assumptions
     const string CALC_ASSUMPTION_FORM_SUFFIX = '_assumptions';
     const string CALC_PAGE_REPORT = 'report';
+    // the page of a word and of a triple without the id, which a unit links to (ui_list::unit_url)
+    const string CALC_PAGE_UNIT_URL = 'unit_url';
+    const string CALC_PAGE_UNIT_URL_WORD = 'word';
+    const string CALC_PAGE_UNIT_URL_TRIPLE = 'triple';
+    // the logged-in user that a unit link carries like every link of the page (html_base::url_with_user), 0 for none
+    const string CALC_PAGE_UNIT_URL_USER = 'user';
     const string CALC_PAGE_TEXTS = 'texts';
     const string CALC_PAGE_KEYWORDS = 'keywords';
     const string CALC_PAGE_VERBS = 'verbs';
@@ -279,6 +291,15 @@ class system_page extends component
         'row_number' => triples::CALCULATOR_ROW_NUMBER,
         'phrase_column' => triples::CALCULATOR_PHRASE_COLUMN,
         'column_unit' => triples::CALCULATOR_COLUMN_UNIT,
+        'unit_in_row' => triples::CALCULATOR_UNIT_IN_ROW,
+        'unit_in_each_cell' => triples::CALCULATOR_UNIT_IN_EACH_CELL,
+        'unit_in_all_cells' => triples::CALCULATOR_UNIT_IN_ALL_CELLS,
+        'unit_in_first_cell' => triples::CALCULATOR_UNIT_IN_FIRST_CELL,
+        'unit_in_last_cell' => triples::CALCULATOR_UNIT_IN_LAST_CELL,
+        'unit_long' => triples::CALCULATOR_UNIT_LONG,
+        'unit_middle' => triples::CALCULATOR_UNIT_MIDDLE,
+        'unit_short' => triples::CALCULATOR_UNIT_SHORT,
+        'unit_link' => triples::CALCULATOR_UNIT_LINK,
         'decimals' => triples::CALCULATOR_DECIMALS,
         'result_width' => triples::CALCULATOR_RESULT_WIDTH,
         'read_only' => triples::CALCULATOR_READ_ONLY,
@@ -318,6 +339,8 @@ class system_page extends component
         'acronym' => verbs::ACRONYM,
         'supports' => verbs::SUPPORTS,
         'limits' => verbs::LIMITS,
+        'per' => verbs::PER,
+        'times' => verbs::TIMES,
     ];
     // the translated texts of the calculator page script by their message id
     const array CALC_PAGE_TEXT_IDS = [
@@ -1850,11 +1873,13 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_TYPES_ID, $this->calculator_editor_types($msg))
                 . $html->script_data(self::CALC_EDITOR_TEXTS_ID, $this->calculator_editor_texts())
                 // a save refused for the session links to the login, which returns to the editor (calculator_editor.js reloginHtml)
-                . $html->script_data(self::CALC_EDITOR_LINKS_ID,
-                    [self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr)])
+                . $html->script_data(self::CALC_EDITOR_LINKS_ID, [
+                    self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr),
+                    self::CALC_EDITOR_DOCS => new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON)])
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
                 // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
                 . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, null, '', '', $msg))
+                . $this->api_status_script()
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT)
                 . $html->script_src(files::FORMULA_EDITOR_SCRIPT)
                 . $html->script_src(files::CALCULATOR_EDITOR_SCRIPT);
@@ -1889,6 +1914,7 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_SEED_ID, $seed)
                 . $html->script_data(self::TABLE_EDITOR_TEXTS_ID, $this->table_editor_texts())
                 . $html->script_data(self::TABLE_EDITOR_SETTINGS_ID, $this->table_editor_settings($dbo->phrase()))
+                . $this->api_status_script()
                 . $html->script_src(files::TABLE_EDITOR_SCRIPT);
         }
         return $result;
@@ -1957,6 +1983,7 @@ class system_page extends component
                 . $html->form_session_token()
                 . $html->script_data(self::CALC_EDITOR_SEED_ID, $seed)
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
+                . $this->api_status_script()
                 . $html->script_src(files::FORMULA_EDITOR_SCRIPT);
         }
         return $result;
@@ -2096,29 +2123,33 @@ class system_page extends component
         if ($calc?->is_calculator()) {
             $html = new html_base();
             $list = new ui_list();
-            $lst = $list->calculator_numbers($dbo, $cfg, $msg);
-            $table = $list->calculation_table($calc, $dbo, $lst, $cfg, $msg);
+            $lst = $list->html_step(ui_list::STEP_CALC_NUMBERS, fn() => $list->calculator_numbers($dbo, $cfg, $msg));
+            $table = $list->html_step(ui_list::STEP_CALC_TABLE,
+                fn() => $list->calculation_table($calc, $dbo, $lst, $cfg, $msg));
             if ($table != '') {
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_RESULT_COLUMN));
                 $result = ($heading == '' ? '' : $html->block(html_base::H2, $html->esc($heading))) . $table;
             }
             // the numbers of the sensitivity table only if no script fills them, because each cell calculates the
             // page again; calculator_json.js fills them, but the script of the server page (calculator.js) does not
-            if ($filled) {
-                $sensitivity = $list->calculator_sensitivity_filled($calc, $dbo, $cfg, $lst, $msg);
-            } else {
-                $sensitivity = $list->calculator_sensitivity($calc);
-            }
-            $result = $list->calculator_verdict($calc, $dbo, $cfg, $lst, $msg) . $result . $sensitivity;
-            $result .= $list->calculator_check($calc, $lst, $cfg, $msg)
-                . $list->calculator_diagrams($calc, $lst, $msg)
-                . $list->calculation_detail_tables($calc, $dbo, $lst, $msg, true, $form_name)
+            $sensitivity = $list->html_step(ui_list::STEP_CALC_SENSITIVITY, fn() => $filled
+                ? $list->calculator_sensitivity_filled($calc, $dbo, $cfg, $lst, $msg)
+                : $list->calculator_sensitivity($calc));
+            $verdict = $list->html_step(ui_list::STEP_CALC_VERDICT,
+                fn() => $list->calculator_verdict($calc, $dbo, $cfg, $lst, $msg));
+            $result = $verdict . $result . $sensitivity;
+            $result .= $list->html_step(ui_list::STEP_CALC_PAGE_CHECK, fn() => $list->calculator_check($calc, $lst, $cfg, $msg))
+                . $list->html_step(ui_list::STEP_CALC_DIAGRAMS, fn() => $list->calculator_diagrams($calc, $lst, $msg))
+                . $list->html_step(ui_list::STEP_CALC_DETAILS,
+                    fn() => $list->calculation_detail_tables($calc, $dbo, $lst, $msg, true, $form_name))
                 . $list->calculator_notes($calc)
                 . $list->calculator_imports($calc);
-            $notes = $list->formula_notes($dbo, $msg, $cfg) . $list->calculator_notes($calc, true);
-            $more = $list->calculation_detail_tables($calc, $dbo, $lst, $msg, false, $form_name)
+            $notes = $list->html_step(ui_list::STEP_CALC_NOTES,
+                fn() => $list->formula_notes($dbo, $msg, $cfg) . $list->calculator_notes($calc, true));
+            $more = $list->html_step(ui_list::STEP_CALC_DETAILS,
+                    fn() => $list->calculation_detail_tables($calc, $dbo, $lst, $msg, false, $form_name))
                 . ($notes == '' ? '' : $html->div($notes, styles::CALC_NOTES))
-                . $list->calculator_sources($calc, $dbo, $msg, $cfg);
+                . $list->html_step(ui_list::STEP_CALC_SOURCES, fn() => $list->calculator_sources($calc, $dbo, $msg, $cfg));
             if ($more != '') {
                 $summary = $calc->own_label($calc->group(triples::CALCULATOR_DETAIL_TABLE))
                     ?: $mtr->txt(msg_id::CALCULATOR_DETAILS);
@@ -2126,8 +2157,8 @@ class system_page extends component
             }
             // the only page with javascript: it repeats the calculation when an input changes
             if ($this->calculator_uses_javascript($msg)) {
-                $result .= $this->calculator_page_data($cfg, $msg)
-                    . $list->calculator_script($calc, $dbo, $lst, $cfg, $msg);
+                $result .= $list->html_step(ui_list::STEP_CALC_SCRIPT, fn() => $this->calculator_page_data($cfg, $msg)
+                    . $list->calculator_script($calc, $dbo, $lst, $cfg, $msg));
             }
         }
         return $result;
@@ -2199,6 +2230,7 @@ class system_page extends component
             $result = $html->div('', view_styles::USE_CASE, self::CALC_PAGE_HOST_ID)
                 . $this->calculator_page_data($cfg, $msg)
                 . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $settings)
+                . $this->api_status_script()
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT);
         }
         return $result;
@@ -2247,7 +2279,7 @@ class system_page extends component
         global $ui_sys;
         $asm_form = $this->calculator_assumption_form($calc, $form_name);
         return [
-            self::CALC_PAGE_FORMAT => new ui_list()->calculator_number_format(),
+            self::CALC_PAGE_FORMAT => new ui_list()->calculator_number_format($msg),
             self::CALC_PAGE_FORM => $form_name,
             self::CALC_PAGE_SAVE => $this->calculator_button_save($form_name, $msk_key, $dbo),
             self::CALC_PAGE_ASSUMPTION_FORM => $asm_form,
@@ -2258,6 +2290,11 @@ class system_page extends component
             self::CALC_PAGE_VERBS => $this->calculator_type_names($ui_sys?->typ_lst_cache?->vrb, self::CALC_PAGE_VERB_CODE_IDS),
             self::CALC_PAGE_PHRASE_TYPES => $this->calculator_type_names($ui_sys?->typ_lst_cache?->phr_typ, self::CALC_PAGE_PHRASE_TYPE_CODE_IDS),
             self::CALC_PAGE_CONVERSIONS => new number_format()->unit_conversions($msg),
+            self::CALC_PAGE_UNIT_URL => [
+                self::CALC_PAGE_UNIT_URL_WORD => new html_base()->url_back(views::WORD_ID),
+                self::CALC_PAGE_UNIT_URL_TRIPLE => new html_base()->url_back(views::TRIPLE_ID),
+                self::CALC_PAGE_UNIT_URL_USER => $ui_sys?->usr?->id_for_url() ?? 0,
+            ],
         ];
     }
 
@@ -2288,6 +2325,17 @@ class system_page extends component
     private function message_ids_by_prefix(string $prefix): array
     {
         return array_filter(msg_id::cases(), fn(msg_id $txt_id) => str_starts_with($txt_id->value, $prefix));
+    }
+
+    /**
+     * @return string the html code that loads the script of the status lines of a slow api call with its texts,
+     *                before the scripts of a page that call the api, which use it (script/api_status.js)
+     */
+    function api_status_script(): string
+    {
+        $html = new html_base();
+        return $html->script_data(self::API_STATUS_TEXTS_ID, $this->message_texts([msg_id::PAGE_LOADING_SECONDS]))
+            . $html->script_src(files::API_STATUS_SCRIPT);
     }
 
     /**

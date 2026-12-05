@@ -6,7 +6,7 @@
   "selection": [
     "forum outreach Fermi estimate"
   ],
-  "description": "Fermi / expected-value model for the question 'is it worth dropping a recycled zukunft.com building-block into a comment thread as bait for one (n=1) qualified collaborator?'. The chain multiplies posting rate, readers, substantive-reply rate, qualified share and collaboration probability to an expected number of collaborators per hour of forum work, and inverts it to expected hours per collaborator. All probability operands are assumed values with stated grounds; the readable per-post and per-hour results are calc-validated. The vanishingly small intermediate products (qualified per post, collaborator per post) are deliberately left out of calc-validation because they round to 0.00 at two decimals and cannot be reproduced by the literal lookup.",
+  "description": "Fermi / expected-value model for the question 'is it worth dropping a recycled zukunft.com building-block into a comment thread as bait for one (n=1) qualified collaborator?'. The chain multiplies posting rate, readers, substantive-reply rate, qualified share and collaboration probability to an expected number of collaborators per hour of forum work, and inverts it to expected hours per collaborator. All probability operands are assumed values with stated grounds; each step of the chain is calc-validated, the small intermediate products (qualified collaborators per post and per hour) only to an absolute difference of 0.01, so that the operand of the next step is found.",
   "words": [
     {
       "name": "Fermi",
@@ -31,7 +31,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1059391",
+          "name": "Q168210",
           "type": "wikidata"
         }
       ]
@@ -98,18 +98,7 @@
       "description": "the ability to do something successfully or efficiently."
     },
     {
-      "name": "hour",
-      "type": "measure_unit",
-      "refs": [
-        {
-          "name": "Hour",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q25235",
-          "type": "wikidata"
-        }
-      ]
+      "name": "hour"
     },
     {
       "name": "count"
@@ -361,14 +350,40 @@
     },
     {
       "context": [
-        "post rate",
-        "reader per post",
-        "substantive reply rate",
+        "substantive reply per post",
         "qualified share",
         "collaboration probability",
         "forum outreach",
         "philosophy and informatics competence",
         "assumed"
+      ],
+      "formula": "qualified collaborator per post (formula)",
+      "words": [
+        "qualified collaborator per post",
+        "forum outreach"
+      ],
+      "number": "0.0002",
+      "note": "1 substantive reply per post * 0.001 qualified share * 0.2 collaboration probability = 0.0002 qualified collaborators per post; the check compares the difference with 0.01, so this small number only confirms that the operands are found."
+    },
+    {
+      "context": [
+        "qualified collaborator per post",
+        "post rate",
+        "forum outreach",
+        "assumed"
+      ],
+      "formula": "qualified collaborator per hour (formula)",
+      "words": [
+        "qualified collaborator per hour",
+        "forum outreach"
+      ],
+      "number": "0.0024",
+      "note": "0.0002 qualified collaborators per post * 12 posts per hour = 0.0024 qualified collaborators per hour of forum work."
+    },
+    {
+      "context": [
+        "qualified collaborator per hour",
+        "forum outreach"
       ],
       "formula": "hour per qualified collaborator (formula)",
       "words": [
@@ -376,7 +391,7 @@
         "forum outreach"
       ],
       "number": "416.67",
-      "note": "1 / (1 substantive reply per post * 0.001 qualified share * 0.2 collaboration probability * 12 posts per hour) = 416.67 hours of forum work per expected qualified collaborator. The qualified-collaborator-per-post (0.0002) and per-hour intermediates round to 0.00 at two decimals and are therefore not calc-validated, only this readable end figure is."
+      "note": "1 / 0.0024 qualified collaborators per hour = 416.67 hours of forum work per expected qualified collaborator."
     }
   ]
 }

@@ -42,7 +42,9 @@
 namespace Zukunft\ZukunftCom\test\php\utils;
 
 use DOMDocument;
+use DOMElement;
 use DOMNode;
+use DOMText;
 use DOMXPath;
 
 class html_page_diff
@@ -57,6 +59,9 @@ class html_page_diff
     const string PUNCTUATION_SPACE = '/ (?=[;,.:)])/u';
     // the white space after an opening bracket e.g. before a number of a snapshot "( 28 % in 2024)"
     const string BRACKET_SPACE = '/(?<=\() /u';
+    // the elements that a browser shows as part of the word around them e.g. the subscript of "CO₂-eq", which the
+    // snapshot puts on its own lines (library::format_html)
+    const array JOINED_ELEMENTS = ['sub', 'sup'];
     const string CLASS_FIELD = 'field';
     const string CLASS_BUTTON = 'btn';
     const string CLASS_CHECK = 'check';
@@ -374,10 +379,44 @@ class html_page_diff
      */
     private function text(DOMNode $node): string
     {
-        $txt = trim(preg_replace('/\s+/u', ' ', $node->textContent));
+        $txt = trim(preg_replace('/\s+/u', ' ', $this->joined_text($node)));
         $txt = preg_replace(self::SOURCE_NUMBER_SPACE, '$1', $txt);
         $txt = preg_replace(self::BRACKET_SPACE, '', $txt);
         return preg_replace(self::PUNCTUATION_SPACE, '', $txt);
+    }
+
+    /**
+     * @param DOMNode $node any node of the page
+     * @return string the text content of the node without the white space around and within a subscript or a
+     *                superscript, so that e.g. "CO", "2" and "-eq" on three lines read as "CO2-eq" like in the browser
+     */
+    private function joined_text(DOMNode $node): string
+    {
+        $copy = $node->cloneNode(true);
+        if ($copy instanceof DOMElement) {
+            foreach (self::JOINED_ELEMENTS as $tag) {
+                foreach (iterator_to_array($copy->getElementsByTagName($tag)) as $elm) {
+                    $this->trim_text_node($elm->previousSibling, false, true);
+                    $this->trim_text_node($elm->firstChild, true, false);
+                    $this->trim_text_node($elm->lastChild, false, true);
+                    $this->trim_text_node($elm->nextSibling, true, false);
+                }
+            }
+        }
+        return $copy->textContent;
+    }
+
+    /**
+     * @param DOMNode|null $node a node next to or within a subscript
+     * @param bool $start true to remove the white space at the start of a text node
+     * @param bool $end true to remove the white space at the end of a text node
+     */
+    private function trim_text_node(?DOMNode $node, bool $start, bool $end): void
+    {
+        if ($node instanceof DOMText) {
+            $txt = $start ? preg_replace('/^\s+/u', '', $node->nodeValue) : $node->nodeValue;
+            $node->nodeValue = $end ? preg_replace('/\s+$/u', '', $txt) : $txt;
+        }
     }
 
     /**

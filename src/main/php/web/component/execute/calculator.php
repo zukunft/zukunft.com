@@ -529,6 +529,65 @@ class calculator
     }
 
     /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return string the place of the unit of the numbers of the row e.g. triples::CALCULATOR_UNIT_IN_ROW, '' for the default
+     */
+    function unit_place(phrase $row, ?phrase $grp): string
+    {
+        return $this->unit_setting(array_keys(triples::CALCULATOR_UNIT_PLACES), $row, $grp);
+    }
+
+    /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return string the form of the unit of the numbers of the row e.g. triples::CALCULATOR_UNIT_SHORT, '' for the default
+     */
+    function unit_form(phrase $row, ?phrase $grp): string
+    {
+        return $this->unit_setting(array_keys(triples::CALCULATOR_UNIT_FORMS), $row, $grp);
+    }
+
+    /**
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return bool true if the unit of the numbers of the row links to the page of the unit phrase
+     */
+    function has_unit_link(phrase $row, ?phrase $grp): bool
+    {
+        return $this->unit_setting([triples::CALCULATOR_UNIT_LINK], $row, $grp) != '';
+    }
+
+    /**
+     * the unit keyword of the row, else of its row group, else of the page phrase or the phrase it is built from,
+     * so that one triple sets the unit of a whole page and a row can differ
+     *
+     * @param array $keywords the keywords of one setting in the order in which they win e.g. the places of a unit
+     * @param phrase $row a row of the result table
+     * @param phrase|null $grp the row group of the row
+     * @return string the first keyword that the nearest of them has, '' if none has one
+     */
+    private function unit_setting(array $keywords, phrase $row, ?phrase $grp): string
+    {
+        $result = '';
+        foreach ([$row, $grp] as $item) {
+            foreach ($keywords as $keyword) {
+                if ($result == '' and $item != null and $this->has_flag($item, $keyword)) {
+                    $result = $keyword;
+                }
+            }
+        }
+        foreach ([$this->phr, $this->base] as $phr) {
+            foreach ($keywords as $keyword) {
+                if ($result == '' and $this->property($phr, $keyword) != null) {
+                    $result = $keyword;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
      * the candidates of the side results of a row: the phrases that the phrase or the filter
      * phrase of the row has a, e.g. the emission payback of net avoided emission; the renderer
      * shows only those with a result for the page phrase and the row phrases

@@ -60,7 +60,10 @@
       "name": "modelled"
     },
     {
-      "name": "self-reported"
+      "name": "reported"
+    },
+    {
+      "name": "self"
     },
     {
       "name": "preprint"
@@ -90,7 +93,10 @@
       "name": "official"
     },
     {
-      "name": "peer-reviewed"
+      "name": "reviewed"
+    },
+    {
+      "name": "peer"
     },
     {
       "name": "journal"
@@ -367,12 +373,10 @@
       "name": "zero"
     },
     {
-      "name": "revenue-maximizing",
-      "description": "the setting at which the tax revenue reaches its highest possible level"
+      "name": "maximizing"
     },
     {
-      "name": "welfare-maximizing",
-      "description": "the setting at which the welfare, e.g. the sum of happy time points, reaches its highest possible level"
+      "name": "welfare"
     },
     {
       "name": "monotonic",
@@ -463,8 +467,7 @@
       "name": "maximum"
     },
     {
-      "name": "self-financing",
-      "description": "paid for by the extra revenue the measure itself creates"
+      "name": "financing"
     },
     {
       "name": "additional"
@@ -621,14 +624,10 @@
       "name": "corporate"
     },
     {
-      "name": "crowding-out",
-      "description": "the reduction of intrinsic motivation by an external incentive",
-      "refs": [
-        {
-          "name": "Motivation_crowding_theory",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "crowding"
+    },
+    {
+      "name": "out"
     },
     {
       "name": "brain"
@@ -638,6 +637,40 @@
     }
   ],
   "triples": [
+    {
+      "name": "revenue-maximizing",
+      "from": "maximizing",
+      "verb": "of",
+      "to": "revenue",
+      "description": "the setting at which the tax revenue reaches its highest possible level"
+    },
+    {
+      "name": "welfare-maximizing",
+      "from": "maximizing",
+      "verb": "of",
+      "to": "welfare",
+      "description": "the setting at which the welfare, e.g. the sum of happy time points, reaches its highest possible level"
+    },
+    {
+      "name": "self-financing",
+      "from": "financing",
+      "verb": "kind of",
+      "to": "self",
+      "description": "paid for by the extra revenue the measure itself creates"
+    },
+    {
+      "name": "crowding-out",
+      "from": "crowding",
+      "verb": "kind of",
+      "to": "out",
+      "description": "the reduction of intrinsic motivation by an external incentive",
+      "refs": [
+        {
+          "name": "Motivation_crowding_theory",
+          "type": "wikipedia"
+        }
+      ]
+    },
     {
       "from": "1939",
       "verb": "is a",
@@ -796,6 +829,18 @@
       "from": "journal",
       "verb": "kind of",
       "to": "quality"
+    },
+    {
+      "name": "self-reported",
+      "from": "reported",
+      "verb": "kind of",
+      "to": "self"
+    },
+    {
+      "name": "peer-reviewed",
+      "from": "reviewed",
+      "verb": "kind of",
+      "to": "peer"
     },
     {
       "name": "peer reviewed by quality journal",
