@@ -54,6 +54,15 @@
     const NOISE_DECIMALS = 8;
     // the style of the sub text of a cell, the same as styles CALC_SUB
     const SUB_STYLE = 'sub';
+    // a chemical formula of the format e.g. CO2, but not as a part of a longer name e.g. CO2eq, and the elements whose
+    // text shows no tag, the same as html_base CHEMICAL_FORMULA_PATTERN without the entity check, because a text node
+    // has no entity, and PLAIN_TEXT_ELEMENTS
+    const CHEMICAL_FORMULA_PATTERN = '(?<![\\p{L}\\p{N}])(?:%s)(?![\\p{L}\\p{N}])';
+    const PLAIN_TEXT_ELEMENTS = 'script, style, title, textarea, option, svg';
+    // the style of the sensitivity table and of a cell with a number, the same as styles CALC_SENSITIVITY and
+    // CALC_NUMBER
+    const SENSITIVITY_STYLE = 'sensitivity';
+    const NUMBER_STYLE = 'n';
     const WARNING_DECIMALS = 12;
     // the float noise that a check row ignores, the same as ui_list CALC_CHECK_TOLERANCE
     const CHECK_TOLERANCE = 1e-9;
@@ -73,9 +82,13 @@
     // the logarithm like arithmetic::log_number, to the base 10 if no base is given
     const LOG_NUMBER = (nums) => nums.length === 1 ? Math.log10(nums[0]) : (nums.length === 2 && nums[1] > 0 && nums[1] !== 1 ? Math.log(nums[0]) / Math.log(nums[1]) : NaN);
     // the functions of a list like arithmetic::list_number; formula_calc::tokens has written all values of a list as the arguments
-    const LIST_NUMBER = {sum: (nums) => nums.reduce((a, b) => a + b, 0), count: (nums) => nums.length, mean: (nums) => nums.reduce((a, b) => a + b, 0) / nums.length};
+    const LIST_NUMBER = {sum: (nums) => nums.reduce((a, b) => a + b, 0), count: (nums) => nums.length, mean: (nums) => nums.reduce((a, b) => a + b, 0) / nums.length, largest: (nums) => nums.length === 0 ? NaN : Math.max(...nums), smallest: (nums) => nums.length === 0 ? NaN : Math.min(...nums)};
+    // round and floor take their argument without the float noise below these decimals like arithmetic::ROUND_NOISE_DECIMALS;
+    // toFixed rounds the exact binary value like the php round, also for a large number
+    const ROUND_NOISE_DECIMALS = 12;
+    const WITHOUT_NOISE = (x) => Number(x.toFixed(ROUND_NOISE_DECIMALS));
     // the functions of one number like arithmetic::one_number, so also round away from zero and an angle in radian
-    const ONE_NUMBER = {abs: Math.abs, cos: Math.cos, exp: Math.exp, ln: Math.log, log: Math.log10, round: (x) => Math.sign(x) * Math.round(Math.abs(x)), sec: (x) => 1 / Math.cos(x), sin: Math.sin, sqrt: Math.sqrt};
+    const ONE_NUMBER = {abs: Math.abs, cos: Math.cos, exp: Math.exp, floor: (x) => Math.floor(WITHOUT_NOISE(x)), ln: Math.log, log: Math.log10, round: (x) => Math.sign(x) * Math.round(Math.abs(WITHOUT_NOISE(x))), sec: (x) => 1 / Math.cos(x), sin: Math.sin, sqrt: Math.sqrt};
 
     const element = document.getElementById(DATA_ID);
     if (element === null) {
@@ -353,8 +366,37 @@
         } else {
             result = fixed(num * cell.factor, cell.decimals);
         }
-        if (cell.unit !== '') {
+        // a linked unit is added as a link element by show
+        if (cell.unit !== '' && !cell.unit_url) {
             result += data.format.unit_sep + cell.unit;
+        }
+        return result;
+    }
+
+    /**
+     * @param cell the format of a cell whose unit links to the page of the unit phrase (ui_list::CALC_CELL_UNIT_URL)
+     * @returns the separator and the link of the unit, which show adds behind the number
+     */
+    function unitLink(cell) {
+        const link = document.createElement('a');
+        link.href = cell.unit_url;
+        link.textContent = cell.unit;
+        const result = document.createDocumentFragment();
+        result.append(data.format.unit_sep, link);
+        return result;
+    }
+
+    /**
+     * @param num the number of a cell
+     * @param cell the format of the cell like for text
+     * @returns the number rounded like its text, so that the sign of a cell is the sign of its text (ui_list::calculator_cell_shown)
+     */
+    function shownNumber(num, cell) {
+        let result;
+        if (cell.percent !== null) {
+            result = round(num * 100, cell.percent_decimals === null ? data.format.percent_decimals : cell.percent_decimals);
+        } else {
+            result = round(round(num * cell.factor, NOISE_DECIMALS), cell.decimals);
         }
         return result;
     }
@@ -370,14 +412,16 @@
             if (td !== null && cell.number in numbers) {
                 const num = numbers[cell.number];
                 const txt = text(num, cell);
-                const shown = cell.plus ? round(round(num * cell.factor, NOISE_DECIMALS), cell.decimals) : num;
-                if (cell.signed || cell.plus) {
-                    const span = document.createElement('span');
-                    span.className = shown < 0 ? data.format.negative : (shown > 0 || !cell.plus ? data.format.positive : '');
-                    span.textContent = (cell.plus && shown > 0 ? '+' : '') + txt;
-                    td.replaceChildren(span);
-                } else {
-                    td.textContent = txt;
+                const shown = shownNumber(num, cell);
+                // the number and its unit link are in the span of a signed number, like on the server page
+                const box = cell.signed || cell.plus ? document.createElement('span') : td;
+                box.textContent = (cell.plus && shown > 0 ? '+' : '') + txt;
+                if (cell.unit !== '' && cell.unit_url) {
+                    box.appendChild(unitLink(cell));
+                }
+                if (box !== td) {
+                    box.className = shown < 0 ? data.format.negative : (shown > 0 || !cell.plus ? data.format.positive : '');
+                    td.replaceChildren(box);
                 }
                 if (cell.sub) {
                     const sub = document.createElement('span');
@@ -385,8 +429,53 @@
                     sub.textContent = cell.sub;
                     td.appendChild(sub);
                 }
+                lowerChemicalDigits(td);
             }
         });
+    }
+
+    /**
+     * write the digits of each chemical formula in the texts below the element as subscript e.g. CO2 as CO<sub>2</sub>
+     * like the server page (html_base::chemical_formula_subscript); a lowered formula is no match any more
+     *
+     * @param root the element whose texts the script has written
+     */
+    function lowerChemicalDigits(root) {
+        const names = data.format.chemical_formulas || [];
+        if (names.length > 0) {
+            const quoted = names.map((name) => name.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'));
+            const pattern = new RegExp(CHEMICAL_FORMULA_PATTERN.replace('%s', quoted.join('|')), 'gu');
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) {
+                nodes.push(walker.currentNode);
+            }
+            nodes.filter((node) => node.parentElement.closest(PLAIN_TEXT_ELEMENTS) === null).forEach((node) => {
+                const parts = node.nodeValue.split(pattern);
+                const found = node.nodeValue.match(pattern) || [];
+                if (found.length > 0) {
+                    node.replaceWith(...parts.flatMap((part, i) => i < found.length ? [part, subscriptDigits(found[i])] : [part]));
+                }
+            });
+        }
+    }
+
+    /**
+     * @param name the name of a chemical formula e.g. CO2
+     * @returns the name with its digits as subscript e.g. CO<sub>2</sub> (html_base::digits_as_subscript)
+     */
+    function subscriptDigits(name) {
+        const result = document.createDocumentFragment();
+        name.split(/(\d+)/).forEach((part, i) => {
+            if (i % 2 === 1) {
+                const sub = document.createElement('sub');
+                sub.textContent = part;
+                result.append(sub);
+            } else if (part !== '') {
+                result.append(part);
+            }
+        });
+        return result;
     }
 
     /**
@@ -406,6 +495,7 @@
                 div.textContent = warningText;
                 return div;
             }));
+            lowerChemicalDigits(host);
         }
     }
 
@@ -499,6 +589,16 @@
     }
 
     /**
+     * empty the cells of the sensitivity table, because the server has calculated them with the stored numbers of
+     * the inputs and this script does not calculate them again (system_page::calculation_result)
+     */
+    function clearSensitivity() {
+        document.querySelectorAll('details.' + SENSITIVITY_STYLE + ' td.' + NUMBER_STYLE).forEach((cell) => {
+            cell.textContent = '';
+        });
+    }
+
+    /**
      * calculate the page again with the numbers of all inputs and show the results
      */
     function update() {
@@ -514,6 +614,7 @@
         showWarnings(calculated);
         showChecks(calculated);
         showDiagrams(calculated);
+        clearSensitivity();
     }
 
     Object.keys(data.inputs).forEach((name) => {

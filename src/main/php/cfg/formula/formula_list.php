@@ -533,6 +533,25 @@ class formula_list extends sandbox_list_named
     }
 
     /**
+     * load all formulas that use the given phrase e.g. the formula stock holding value for the phrase stock price
+     * @param phrase $phr the word or triple that the formulas use, with its object loaded
+     * @param user_message $msg to report a problem of the load
+     * @return bool true if at least one formula has been loaded
+     */
+    function load_by_phrase_ref(phrase $phr, user_message $msg): bool
+    {
+        $result = false;
+        if ($phr->obj() === null) {
+            log_err_msg('the formulas that use the phrase ' . $phr->dsp_id() . ' are not loaded, because its word or triple is missing', $msg);
+        } elseif ($phr->is_word()) {
+            $result = $this->load_by_word_ref($phr->word(), $msg);
+        } else {
+            $result = $this->load_by_triple_ref($phr->triple(), $msg);
+        }
+        return $result;
+    }
+
+    /**
      * load all formulas that use the given verb
      * @param verb $vrb the verb that
      * @return bool true if at least one formula has been loaded
@@ -847,10 +866,6 @@ class formula_list extends sandbox_list_named
                 // collect the formulas used in the expressions
                 $chk_lst = clone $this;
                 foreach ($this->lst() as $frm) {
-                    // TODO Prio 0 remove
-                    if ($frm->name() == 'Financial income/expense, net') {
-                        log_info('Financial income/expense, net');
-                    }
                     // try to reload missing terms
                     // only for the formulas that are not yet in the database
                     if ($frm->id == 0) {
@@ -1014,14 +1029,6 @@ class formula_list extends sandbox_list_named
             }
         }
     }
-
-    protected function delete_depending(user_message $msg): void
-    {
-        foreach ($this->lst() as $frm) {
-            $frm->del_links($msg);
-        }
-    }
-
 
     /*
      * convert

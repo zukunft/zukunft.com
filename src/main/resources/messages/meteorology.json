@@ -188,7 +188,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q7556707",
+          "name": "Q1531731",
           "type": "wikidata"
         }
       ]
@@ -318,7 +318,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1709543",
+          "name": "Q177414",
           "type": "wikidata"
         }
       ]
@@ -940,6 +940,9 @@
       "name": "velocity"
     },
     {
+      "name": "angular"
+    },
+    {
       "name": "Earth"
     },
     {
@@ -965,6 +968,30 @@
     },
     {
       "name": "environmental"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "pascal"
+    },
+    {
+      "name": "radian"
+    },
+    {
+      "name": "second"
+    },
+    {
+      "name": "kelvin"
+    },
+    {
+      "name": "metre"
+    },
+    {
+      "name": "watt"
+    },
+    {
+      "name": "square"
     }
   ],
   "triples": [
@@ -991,7 +1018,7 @@
     },
     {
       "name": "dynamic meteorology",
-      "description": "branch of science dealing with the study of atmospheric phenomena and the short term variation of weather conditions including wind, precipitation, temperature, humidity, cloud cover, and air pressure. see Wikipedia: Atmospheric dynamics (Q25261)",
+      "description": "the study of the motions of the atmosphere of meteorological importance and of the forces that cause them. see Wikipedia: Meteorology#Dynamic meteorology (Q130217834)",
       "from": "meteorology",
       "verb": "kind of",
       "to": "dynamic"
@@ -1206,14 +1233,14 @@
     },
     {
       "name": "relative humidity",
-      "description": "amount of water vapor in the air. see Wikipedia: Humidity (Q180600)",
+      "description": "the ratio of the partial pressure of the water vapor in the air to the saturation vapor pressure of water at the same temperature. see Wikipedia: Humidity#Relative humidity (Q2499617)",
       "from": "humidity",
       "verb": "kind of",
       "to": "relative"
     },
     {
       "name": "specific humidity",
-      "description": "amount of water vapor in the air. see Wikipedia: Specific humidity (Q180600)",
+      "description": "the ratio of the mass of the water vapor to the total mass of the moist air in a parcel of air. see Wikipedia: Humidity#Specific humidity (Q2253551)",
       "from": "humidity",
       "verb": "kind of",
       "to": "specific"
@@ -1340,8 +1367,8 @@
     {
       "name": "angular velocity",
       "from": "velocity",
-      "verb": "per",
-      "to": "angle"
+      "verb": "kind of",
+      "to": "angular"
     },
     {
       "description": "the rate of rotation of the Earth about its axis, about 7.292e-5 radians per second",
@@ -1432,6 +1459,59 @@
       "from": "lapse rate",
       "verb": "kind of",
       "to": "environmental"
+    },
+    {
+      "name": "radian per second",
+      "description": "The radian per second is the unit of angular velocity in the International System of Units (SI).",
+      "from": "radian",
+      "verb": "per",
+      "to": "second",
+      "type": "measure_unit",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Radian_per_second",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1063756",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "kelvin per metre",
+      "description": "the SI unit of a temperature gradient, the change of the temperature in kelvin over one metre",
+      "from": "kelvin",
+      "verb": "per",
+      "to": "metre",
+      "type": "measure_unit"
+    },
+    {
+      "name": "square metre",
+      "description": "The square metre is the unit of area in the International System of Units (SI). It is the area of a square with sides measuring one metre in length.",
+      "from": "metre",
+      "verb": "can be",
+      "to": "square",
+      "protection": "admin_protection",
+      "refs": [
+        {
+          "name": "Square_metre",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q25343",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "watt per square metre",
+      "description": "the SI unit of irradiance and of the intensity of radiation, the power in watt that falls on one square metre",
+      "from": "watt",
+      "verb": "per",
+      "to": "square metre",
+      "type": "measure_unit"
     },
     {
       "from": "meteorology",
@@ -1940,8 +2020,8 @@
     {
       "name": "definition of relative humidity",
       "description": "how much water vapour the air holds compared to the maximum it can hold at its temperature, in percent; at 100 percent dew or fog forms",
-      "expression": "\"relative humidity\" = \"vapor pressure\" / \"saturation vapor pressure\" * 100",
-      "latex": "RH = \\frac{e}{e_s} \\cdot 100",
+      "expression": "\"relative humidity\",\"percent\" = \"vapor pressure\" / \"saturation vapor pressure\"",
+      "latex": "RH = \\frac{e}{e_s}",
       "assigned": [
         "vapor pressure",
         "saturation vapor pressure"
@@ -2008,8 +2088,8 @@
     {
       "name": "definition of environmental lapse rate",
       "description": "how fast the air temperature falls with the height in the actual atmosphere, on average about 6.5 degrees Celsius per kilometre",
-      "expression": "\"environmental lapse rate\" = \"temperature difference\" / \"height difference\"",
-      "latex": "\\Gamma = \\frac{\\Delta T}{\\Delta z}",
+      "expression": "\"environmental lapse rate\" = - \"temperature difference\" / \"height difference\"",
+      "latex": "\\Gamma = -\\frac{\\Delta T}{\\Delta z}",
       "assigned": [
         "temperature difference",
         "height difference"
@@ -2029,35 +2109,40 @@
   "values": [
     {
       "words": [
-        "standard atmospheric pressure"
+        "standard atmospheric pressure",
+        "pascal"
       ],
       "number": "101325",
       "source": "by definition"
     },
     {
       "words": [
-        "angular velocity of Earth"
+        "angular velocity of Earth",
+        "radian per second"
       ],
       "number": "0.00007292115",
       "source": "by definition"
     },
     {
       "words": [
-        "dry adiabatic lapse rate"
+        "dry adiabatic lapse rate",
+        "kelvin per metre"
       ],
       "number": "0.0098",
       "source": "by definition"
     },
     {
       "words": [
-        "environmental lapse rate"
+        "environmental lapse rate",
+        "kelvin per metre"
       ],
       "number": "0.0065",
       "source": "meteorology reference data"
     },
     {
       "words": [
-        "solar constant"
+        "solar constant",
+        "watt per square metre"
       ],
       "number": "1361",
       "source": "meteorology reference data"

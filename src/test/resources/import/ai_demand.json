@@ -1,11 +1,12 @@
 {
-  "version": "0.0.2",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
   "time": "2026-08-29 12:00:00",
   "user": "Timon",
   "selection": [
     "AI compute demand versus capacity"
   ],
-  "description": "Tests the question: if AI improves itself and becomes more efficient, will human demand still be large enough to keep the data centres busy - or will they be dismantled like the US railroad network? Three reference cases are encoded: the US rail network (peak 1916, ~45% of route miles removed while freight output grew), the 1990s fibre glut (only a small share of laid fibre was lit in 2002, yet the asset later carried the cloud), and the current AI build-out. The key modelled distinction is asset lifetime: long-lived shells, power hookups and land versus short-lived accelerators. Measured values carry a source; projections and structural estimates carry 'assumed value' with a numeric confidence (0-1) so weak assumptions surface first. All content in English per project convention. Patched to 0.0.2 with the competing scaffolding hypothesis: today's high token count per task is largely error-correction and missing memory rather than irreducible work, so per-task compute at fixed difficulty should fall as models and harnesses improve. The decisive quantity is therefore the ratio between the yearly fall in compute per task at fixed difficulty and the yearly rise in the difficulty of tasks delegated.",
+  "description": "Tests the question: if AI improves itself and becomes more efficient, will human demand still be large enough to keep the data centres busy - or will they be dismantled like the US railroad network? Three reference cases are encoded: the US rail network (peak 1916, ~45% of route miles removed while freight output grew), the 1990s fibre glut (only a small share of laid fibre was lit in 2002, yet the asset later carried the cloud), and the current AI build-out. The key modelled distinction is asset lifetime: long-lived shells, power hookups and land versus short-lived accelerators. Measured values carry a source; projections and structural estimates carry 'assumed' with a numeric confidence (0-1) so weak assumptions surface first. All content in English per project convention. Patched to 0.0.2 with the competing scaffolding hypothesis: today's high token count per task is largely error-correction and missing memory rather than irreducible work, so per-task compute at fixed difficulty should fall as models and harnesses improve. The decisive quantity is therefore the ratio between the yearly fall in compute per task at fixed difficulty and the yearly rise in the difficulty of tasks delegated.",
   "words": [
     {
       "name": "intelligence"
@@ -408,18 +409,10 @@
       ]
     },
     {
-      "name": "North America",
-      "description": "the continent comprising Canada, the United States, Mexico and adjacent states.",
-      "refs": [
-        {
-          "name": "North_America",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q49",
-          "type": "wikidata"
-        }
-      ]
+      "name": "north"
+    },
+    {
+      "name": "America"
     },
     {
       "name": "Germany",
@@ -529,7 +522,6 @@
     },
     {
       "name": "confidence",
-      "type": "percent",
       "description": "degree of belief, 0 to 1, that an assumed value is correct; low confidence marks an assumption worth checking first.",
       "refs": [
         {
@@ -634,20 +626,6 @@
           "type": "wikipedia"
         }
       ]
-    },
-    {
-      "name": "measured value",
-      "from": "measured",
-      "verb": "of",
-      "to": "value",
-      "description": "provenance qualifier: the number comes from an external reference."
-    },
-    {
-      "name": "assumed value",
-      "from": "assumed",
-      "verb": "of",
-      "to": "value",
-      "description": "provenance qualifier: the number is an estimate carrying a confidence."
     },
     {
       "name": "railroad network",
@@ -851,6 +829,23 @@
       "verb": "of",
       "to": "token volume",
       "description": "the share of tokens spent reading external state, which does not shrink with model capability and forms the floor under per-task compute."
+    },
+    {
+      "name": "North America",
+      "from": "north",
+      "verb": "of",
+      "to": "America",
+      "description": "the continent comprising Canada, the United States, Mexico and adjacent states.",
+      "refs": [
+        {
+          "name": "North_America",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q49",
+          "type": "wikidata"
+        }
+      ]
     }
   ],
   "sources": [
@@ -927,8 +922,7 @@
         "railroad network",
         "route mile",
         "1916",
-        "network peak",
-        "measured value"
+        "network peak"
       ],
       "number": "254000",
       "source": "AAR short history freight railroads"
@@ -938,8 +932,7 @@
         "US",
         "railroad network",
         "route mile",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "140000",
       "source": "FRA freight rail overview"
@@ -949,8 +942,7 @@
         "US",
         "railroad network",
         "network reduction",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": "45",
       "source": "FRA freight rail overview"
@@ -961,8 +953,7 @@
         "railroad network",
         "freight share",
         "percent",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "28",
       "source": "FRA freight rail overview"
@@ -972,8 +963,7 @@
         "US",
         "lit fibre",
         "percent",
-        "2002",
-        "measured value"
+        "2002"
       ],
       "number": "2.7",
       "source": "Fabricated Knowledge telecom bubble"
@@ -983,8 +973,7 @@
         "world",
         "token volume",
         "trillion token",
-        "2024",
-        "measured value"
+        "2024"
       ],
       "number": "9.7",
       "source": "arXiv inference economics 2026"
@@ -994,8 +983,7 @@
         "world",
         "token volume",
         "trillion token",
-        "2025",
-        "measured value"
+        "2025"
       ],
       "number": "1300",
       "source": "arXiv inference economics 2026"
@@ -1005,8 +993,7 @@
         "world",
         "token volume",
         "trillion token",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "3200",
       "source": "arXiv inference economics 2026"
@@ -1016,8 +1003,7 @@
         "world",
         "token volume",
         "yearly factor",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "7",
       "source": "arXiv inference economics 2026"
@@ -1028,8 +1014,7 @@
         "inference price",
         "yearly factor",
         "reduction",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "40",
       "source": "SSRN Jevons AI infrastructure 2026"
@@ -1039,8 +1024,7 @@
         "world",
         "programming share",
         "percent",
-        "2025",
-        "measured value"
+        "2025"
       ],
       "number": "11",
       "source": "SGNL Jevons inference 2026"
@@ -1050,8 +1034,7 @@
         "world",
         "programming share",
         "percent",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "50",
       "source": "SGNL Jevons inference 2026"
@@ -1061,8 +1044,7 @@
         "world",
         "data centre capacity",
         "gigawatt power",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "132",
       "source": "Gartner JLL data centre 2026"
@@ -1072,8 +1054,7 @@
         "North America",
         "data centre capacity",
         "gigawatt power",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "25",
       "source": "Gartner JLL data centre 2026"
@@ -1084,8 +1065,7 @@
         "data centre capacity",
         "capital expenditure",
         "dollar billion",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "710",
       "source": "Gartner JLL data centre 2026"
@@ -1097,8 +1077,7 @@
         "capital expenditure",
         "dollar billion",
         "2026",
-        "minimum",
-        "measured value"
+        "minimum"
       ],
       "number": "100",
       "source": "IEEE ComSoc AI capex versus fibre"
@@ -1108,8 +1087,7 @@
         "Germany",
         "data centre capacity",
         "megawatt power",
-        "2025",
-        "measured value"
+        "2025"
       ],
       "number": "2980",
       "source": "Bitkom data centres Germany 2025"
@@ -1120,7 +1098,7 @@
         "data centre capacity",
         "megawatt power",
         "2030",
-        "assumed value"
+        "assumed"
       ],
       "number": "5000",
       "source": "Bitkom data centres Germany 2025"
@@ -1130,8 +1108,7 @@
         "Germany",
         "AI capacity",
         "megawatt power",
-        "2025",
-        "measured value"
+        "2025"
       ],
       "number": "530",
       "source": "Bitkom data centres Germany 2025"
@@ -1142,7 +1119,7 @@
         "AI capacity",
         "megawatt power",
         "2030",
-        "assumed value"
+        "assumed"
       ],
       "number": "2020",
       "source": "Bitkom data centres Germany 2025"
@@ -1151,10 +1128,10 @@
       "words": [
         "Germany",
         "data centre capacity",
-        "megawatt power",
+        "percent",
         "2030",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.5"
     },
@@ -1164,7 +1141,7 @@
         "accelerator lifetime",
         "year",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "4"
     },
@@ -1174,7 +1151,7 @@
         "accelerator lifetime",
         "year",
         "minimum",
-        "assumed value"
+        "assumed"
       ],
       "number": "3"
     },
@@ -1184,7 +1161,7 @@
         "accelerator lifetime",
         "year",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "6"
     },
@@ -1192,10 +1169,10 @@
       "words": [
         "world",
         "accelerator lifetime",
-        "year",
+        "percent",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.6"
     },
@@ -1205,7 +1182,7 @@
         "shell lifetime",
         "year",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "25"
     },
@@ -1213,10 +1190,10 @@
       "words": [
         "world",
         "shell lifetime",
-        "year",
+        "percent",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.7"
     },
@@ -1226,7 +1203,7 @@
         "accelerator capex share",
         "percent",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "60"
     },
@@ -1236,7 +1213,7 @@
         "accelerator capex share",
         "percent",
         "minimum",
-        "assumed value"
+        "assumed"
       ],
       "number": "45"
     },
@@ -1246,7 +1223,7 @@
         "accelerator capex share",
         "percent",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "75"
     },
@@ -1257,7 +1234,7 @@
         "percent",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.45"
     },
@@ -1268,7 +1245,7 @@
         "percent",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "80"
     },
@@ -1279,7 +1256,7 @@
         "percent",
         "2030",
         "minimum",
-        "assumed value"
+        "assumed"
       ],
       "number": "45"
     },
@@ -1290,7 +1267,7 @@
         "percent",
         "2030",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "95"
     },
@@ -1302,7 +1279,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.35"
     },
@@ -1312,7 +1289,7 @@
         "Jevons paradox",
         "probability",
         "2030",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.7"
     },
@@ -1323,7 +1300,7 @@
         "probability",
         "2030",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.5"
     },
@@ -1334,7 +1311,7 @@
         "network peak",
         "probability",
         "2030",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.45"
     },
@@ -1346,7 +1323,7 @@
         "probability",
         "2030",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.3"
     },
@@ -1358,7 +1335,7 @@
         "percent",
         "2030",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "20"
     },
@@ -1371,7 +1348,7 @@
         "2030",
         "maximum",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.25"
     },
@@ -1381,7 +1358,7 @@
         "verification limit",
         "probability",
         "2030",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.55"
     },
@@ -1392,7 +1369,7 @@
         "probability",
         "2030",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.2"
     },
@@ -1401,8 +1378,7 @@
         "world",
         "agentic demand",
         "percent",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "50",
       "source": "SGNL Jevons inference 2026"
@@ -1414,7 +1390,7 @@
         "percent",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "80"
     },
@@ -1426,7 +1402,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.4"
     },
@@ -1436,8 +1412,7 @@
         "orchestration saving",
         "percent",
         "2026",
-        "likely",
-        "measured value"
+        "likely"
       ],
       "number": "41",
       "source": "arXiv harness effect 2026"
@@ -1448,8 +1423,7 @@
         "orchestration saving",
         "percent",
         "2026",
-        "maximum",
-        "measured value"
+        "maximum"
       ],
       "number": "61",
       "source": "arXiv harness effect 2026"
@@ -1459,8 +1433,7 @@
         "world",
         "model choice saving",
         "percent",
-        "2026",
-        "measured value"
+        "2026"
       ],
       "number": "36",
       "source": "arXiv harness effect 2026"
@@ -1472,8 +1445,7 @@
         "repetition share",
         "percent",
         "2026",
-        "likely",
-        "measured value"
+        "likely"
       ],
       "number": "93.3",
       "source": "Glean token efficiency 2026"
@@ -1485,8 +1457,7 @@
         "repetition share",
         "percent",
         "2026",
-        "maximum",
-        "measured value"
+        "maximum"
       ],
       "number": "99.98",
       "source": "Glean token efficiency 2026"
@@ -1497,8 +1468,7 @@
         "orchestration saving",
         "percent",
         "2026",
-        "minimum",
-        "measured value"
+        "minimum"
       ],
       "number": "24",
       "source": "Glean token efficiency 2026"
@@ -1511,7 +1481,7 @@
         "reduction",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "2.5"
     },
@@ -1523,7 +1493,7 @@
         "reduction",
         "2030",
         "minimum",
-        "assumed value"
+        "assumed"
       ],
       "number": "1.3"
     },
@@ -1535,7 +1505,7 @@
         "reduction",
         "2030",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "6"
     },
@@ -1548,7 +1518,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.35"
     },
@@ -1559,7 +1529,7 @@
         "yearly factor",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "3"
     },
@@ -1570,7 +1540,7 @@
         "yearly factor",
         "2030",
         "minimum",
-        "assumed value"
+        "assumed"
       ],
       "number": "1.2"
     },
@@ -1581,7 +1551,7 @@
         "yearly factor",
         "2030",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "8"
     },
@@ -1593,7 +1563,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.25"
     },
@@ -1604,7 +1574,7 @@
         "task difficulty",
         "probability",
         "2030",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.35"
     },
@@ -1616,7 +1586,7 @@
         "probability",
         "2030",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.2"
     },
@@ -1627,7 +1597,7 @@
         "percent",
         "2026",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "55"
     },
@@ -1638,7 +1608,7 @@
         "percent",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "15"
     },
@@ -1650,7 +1620,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.4"
     },
@@ -1661,7 +1631,7 @@
         "percent",
         "2026",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "60"
     },
@@ -1672,7 +1642,7 @@
         "percent",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "25"
     },
@@ -1684,7 +1654,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.3"
     },
@@ -1695,7 +1665,7 @@
         "percent",
         "2030",
         "likely",
-        "assumed value"
+        "assumed"
       ],
       "number": "30"
     },
@@ -1706,7 +1676,7 @@
         "percent",
         "2030",
         "minimum",
-        "assumed value"
+        "assumed"
       ],
       "number": "12"
     },
@@ -1717,7 +1687,7 @@
         "percent",
         "2030",
         "maximum",
-        "assumed value"
+        "assumed"
       ],
       "number": "55"
     },
@@ -1729,7 +1699,7 @@
         "2030",
         "likely",
         "confidence",
-        "assumed value"
+        "assumed"
       ],
       "number": "0.25"
     }

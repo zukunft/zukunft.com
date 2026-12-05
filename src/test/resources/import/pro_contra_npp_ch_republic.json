@@ -49,6 +49,10 @@
       "type": "time"
     },
     {
+      "name": "235",
+      "description": "the mass number of an isotope."
+    },
+    {
       "name": "assumed"
     },
     {
@@ -582,16 +586,6 @@
       ]
     },
     {
-      "name": "uranium 235",
-      "description": "the fissile isotope of uranium used in current reactors.",
-      "refs": [
-        {
-          "name": "Uranium-235",
-          "type": "wikipedia"
-        }
-      ]
-    },
-    {
       "name": "warming",
       "description": "the rise of global average temperature."
     },
@@ -821,6 +815,19 @@
       "verb": "kind of",
       "to": "weapon",
       "name": "weapon uranium"
+    },
+    {
+      "name": "uranium 235",
+      "from": "uranium",
+      "verb": "kind of",
+      "to": "235",
+      "description": "the fissile isotope of uranium used in current reactors.",
+      "refs": [
+        {
+          "name": "Uranium-235",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "name": "natural uranium share",

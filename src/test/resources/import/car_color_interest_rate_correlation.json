@@ -1,6 +1,7 @@
 {
   "pod": "zukunft.com",
-  "version": "0.0.6",
+  "version": "0.0.3",
+  "data_version": "0.0.6",
   "time": "2026-09-12",
   "user": "Timon",
   "description": "Correlation between the share of chromatic (non white/black/grey/silver) cars since the 1970s and Swiss interest rates. Requested as a rough estimate. Car color data exist only for the US and global markets and are used as a proxy for Switzerland. The strong positive correlation of the levels (both series fall over time) is a textbook spurious correlation: the correlation of first differences is much weaker. Version 0.0.2 adds the Momo hypothesis raised in the dialogue: Michael Ende's novel Momo (1973) was inspired by Silvio Gesell's demurrage money (Freigeld); the grey men steal time; stolen time, low interest rates and depression are linked; depressed people prefer grey. Each link is filed as a separate assumed value with its own confidence so the weakest link can be identified. An alternative mechanism (cheap leasing under low interest favours resale-safe grey colors) is filed alongside. The dialogue also noted that Gesell's Freigeld is negative interest, so the identification of demurrage money with high interest is inverted in sign. Version 0.0.3 adds the reversed-causality hypothesis from the dialogue: mood is the common cause; cheerful people spend, spending raises inflation, the central bank raises rates; depressed people prefer grey. The dialogue objects that this feedback loop explains cycles but not the fifty-year trend of both series, and proposes a direct test with the SECO consumer sentiment index. Version 0.0.4 folds the leasing hypothesis into the mood hypothesis (optimistic buyers ignore resale value), marks the resale advantage of grey as a belief rather than a measured fact, files the 1970s oil shocks as politically triggered with prior oil demand as a necessary condition, and adds two falsifiable predictions. Version 0.0.5 adds the scenario in which the grey men succeed: time is hoarded and frozen in the time savings bank. Two readings of the interest rate consequence are filed: Gesell's basic interest floor (hoarding keeps interest high) and the Keynesian savings glut reading (hoarding drives interest to zero or below), with the Swiss negative rate period 2015 to 2021 as evidence against the floor.",
@@ -39,8 +40,10 @@
       "name": "interest"
     },
     {
-      "name": "Swiss Confederation",
-      "description": "the federal state of Switzerland as the issuer of the bonds"
+      "name": "Swiss"
+    },
+    {
+      "name": "Confederation"
     },
     {
       "name": "bond"
@@ -375,8 +378,7 @@
       "description": "annual change of the consumer price index, in percent"
     },
     {
-      "name": "Swiss National Bank",
-      "description": "central bank of Switzerland"
+      "name": "national"
     },
     {
       "name": "trend",
@@ -447,6 +449,26 @@
       "from": "yield",
       "verb": "of",
       "to": "bond"
+    },
+    {
+      "name": "Swiss Confederation",
+      "from": "Confederation",
+      "verb": "kind of",
+      "to": "Swiss",
+      "description": "the federal state of Switzerland as the issuer of the bonds"
+    },
+    {
+      "name": "national bank",
+      "from": "bank",
+      "verb": "kind of",
+      "to": "national"
+    },
+    {
+      "name": "Swiss National Bank",
+      "from": "national bank",
+      "verb": "kind of",
+      "to": "Swiss",
+      "description": "central bank of Switzerland"
     },
     {
       "name": "Swiss Confederation bond yield",
@@ -520,20 +542,6 @@
       "verb": "and",
       "to": "Swiss Confederation bond yield 10 years",
       "description": "correlation between the chromatic car color share and the Swiss 10-year bond yield, 1970 to 2025, twelve observations in five-year steps"
-    },
-    {
-      "name": "measured value",
-      "from": "measured",
-      "verb": "of",
-      "to": "value",
-      "description": "value taken from a cited measurement or statistic"
-    },
-    {
-      "name": "assumed value",
-      "from": "assumed",
-      "verb": "of",
-      "to": "value",
-      "description": "value estimated in the dialogue, not measured; has a confidence"
     },
     {
       "name": "grey men",
@@ -1392,8 +1400,7 @@
         "Switzerland",
         "annual average",
         "1970",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 5.8,
       "source": "SNB data portal rendoblim"
@@ -1404,8 +1411,7 @@
         "Switzerland",
         "annual average",
         "1975",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 6.4,
       "source": "SNB data portal rendoblim"
@@ -1416,8 +1422,7 @@
         "Switzerland",
         "annual average",
         "1980",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 4.8,
       "source": "SNB data portal rendoblim"
@@ -1428,8 +1433,7 @@
         "Switzerland",
         "annual average",
         "1985",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 4.8,
       "source": "SNB data portal rendoblim"
@@ -1440,8 +1444,7 @@
         "Switzerland",
         "annual average",
         "1990",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 6.4,
       "source": "SNB data portal rendoblim"
@@ -1452,8 +1455,7 @@
         "Switzerland",
         "annual average",
         "1995",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 4.6,
       "source": "SNB data portal rendoblim"
@@ -1464,8 +1466,7 @@
         "Switzerland",
         "annual average",
         "2000",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 3.9,
       "source": "SNB data portal rendoblim"
@@ -1476,8 +1477,7 @@
         "Switzerland",
         "annual average",
         "2005",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 2.1,
       "source": "SNB data portal rendoblim"
@@ -1488,8 +1488,7 @@
         "Switzerland",
         "annual average",
         "2010",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 1.6,
       "source": "SNB data portal rendoblim"
@@ -1500,8 +1499,7 @@
         "Switzerland",
         "annual average",
         "2015",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": -0.1,
       "source": "SNB data portal rendoblim"
@@ -1512,8 +1510,7 @@
         "Switzerland",
         "annual average",
         "2020",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": -0.5,
       "source": "SNB data portal rendoblim"
@@ -1524,8 +1521,7 @@
         "Switzerland",
         "annual average",
         "2025",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 0.4,
       "source": "SNB data portal rendoblim"
@@ -1535,7 +1531,7 @@
         "Swiss Confederation bond yield 10 years",
         "Switzerland",
         "annual average",
-        "measured value",
+        "assumed",
         "tolerance",
         "percent"
       ],
@@ -1547,7 +1543,7 @@
         "United States",
         "1970",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 70
     },
@@ -1556,7 +1552,7 @@
         "chromatic car color share",
         "United States",
         "1970",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.5
@@ -1567,7 +1563,7 @@
         "United States",
         "1975",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 70
     },
@@ -1576,7 +1572,7 @@
         "chromatic car color share",
         "United States",
         "1975",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.55
@@ -1587,7 +1583,7 @@
         "United States",
         "1980",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 67
     },
@@ -1596,7 +1592,7 @@
         "chromatic car color share",
         "United States",
         "1980",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.55
@@ -1607,7 +1603,7 @@
         "United States",
         "1985",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 65
     },
@@ -1616,7 +1612,7 @@
         "chromatic car color share",
         "United States",
         "1985",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.6
@@ -1627,7 +1623,7 @@
         "United States",
         "1990",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 55
     },
@@ -1636,7 +1632,7 @@
         "chromatic car color share",
         "United States",
         "1990",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.65
@@ -1647,7 +1643,7 @@
         "United States",
         "1995",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 45
     },
@@ -1656,7 +1652,7 @@
         "chromatic car color share",
         "United States",
         "1995",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.7
@@ -1667,7 +1663,7 @@
         "United States",
         "2000",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 40
     },
@@ -1676,7 +1672,7 @@
         "chromatic car color share",
         "United States",
         "2000",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.7
@@ -1687,7 +1683,7 @@
         "United States",
         "2005",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 35
     },
@@ -1696,7 +1692,7 @@
         "chromatic car color share",
         "United States",
         "2005",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.7
@@ -1707,7 +1703,7 @@
         "United States",
         "2010",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 28
     },
@@ -1716,7 +1712,7 @@
         "chromatic car color share",
         "United States",
         "2010",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.75
@@ -1727,7 +1723,7 @@
         "United States",
         "2015",
         "percent",
-        "assumed value"
+        "assumed"
       ],
       "number": 24
     },
@@ -1736,7 +1732,7 @@
         "chromatic car color share",
         "United States",
         "2015",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.8
@@ -1746,8 +1742,7 @@
         "chromatic car color share",
         "global",
         "2020",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 20,
       "source": "Axalta Global Automotive Color Popularity Report 2022"
@@ -1757,8 +1752,7 @@
         "grayscale car color share",
         "global",
         "2020",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 80,
       "source": "Axalta Global Automotive Color Popularity Report 2022"
@@ -1768,8 +1762,7 @@
         "chromatic car color share",
         "United States",
         "2025",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 20,
       "source": "iSeeCars car color study 2026"
@@ -1779,8 +1772,7 @@
         "grayscale car color share",
         "United States",
         "2025",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 80,
       "source": "iSeeCars car color study 2026"
@@ -1789,7 +1781,7 @@
       "words": [
         "chromatic car color share",
         "United States",
-        "assumed value",
+        "assumed",
         "tolerance",
         "percent"
       ],
@@ -1800,8 +1792,7 @@
         "grayscale car color share",
         "United States",
         "1980",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 25,
       "source": "Daily Infographic car colors by decade"
@@ -1811,8 +1802,7 @@
         "grayscale car color share",
         "United States",
         "1990",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 50,
       "source": "Daily Infographic car colors by decade"
@@ -1821,7 +1811,7 @@
       "words": [
         "correlation chromatic cars and Swiss interest rates",
         "Pearson correlation coefficient",
-        "assumed value"
+        "assumed"
       ],
       "number": 0.92
     },
@@ -1829,7 +1819,7 @@
       "words": [
         "correlation chromatic cars and Swiss interest rates",
         "Pearson correlation coefficient",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.6
@@ -1839,7 +1829,7 @@
         "correlation chromatic cars and Swiss interest rates",
         "first differences",
         "Pearson correlation coefficient",
-        "assumed value"
+        "assumed"
       ],
       "number": 0.17
     },
@@ -1848,7 +1838,7 @@
         "correlation chromatic cars and Swiss interest rates",
         "first differences",
         "Pearson correlation coefficient",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.4
@@ -1857,7 +1847,7 @@
       "words": [
         "correlation chromatic cars and Swiss interest rates",
         "spurious correlation",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.7
@@ -1865,8 +1855,7 @@
     {
       "words": [
         "Momo",
-        "1973",
-        "measured value"
+        "1973"
       ],
       "number": 1973,
       "source": "Onken Die oekonomische Botschaft von Michael Endes Momo"
@@ -1875,8 +1864,7 @@
       "words": [
         "Momo",
         "Freigeld",
-        "causal link",
-        "measured value"
+        "causal link"
       ],
       "number": 1,
       "source": "Onken Die oekonomische Botschaft von Michael Endes Momo"
@@ -1886,8 +1874,7 @@
         "Freigeld",
         "demurrage",
         "annual average",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 5.2
     },
@@ -1896,7 +1883,7 @@
         "Freigeld",
         "interest rate",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": -1
     },
@@ -1905,7 +1892,7 @@
         "Freigeld",
         "interest rate",
         "sign",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.85
@@ -1914,14 +1901,14 @@
       "words": [
         "interest rate to time pressure",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "interest rate to time pressure",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.3
@@ -1930,14 +1917,14 @@
       "words": [
         "interest rate to depression",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": -1
     },
     {
       "words": [
         "interest rate to depression",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.15
@@ -1946,8 +1933,7 @@
       "words": [
         "depression to grey color preference",
         "mood color",
-        "sign",
-        "measured value"
+        "sign"
       ],
       "number": 1,
       "source": "Carruthers 2010 Manchester Color Wheel"
@@ -1956,8 +1942,7 @@
       "words": [
         "depression to grey color preference",
         "favourite color",
-        "sign",
-        "measured value"
+        "sign"
       ],
       "number": 0,
       "source": "Carruthers 2010 Manchester Color Wheel"
@@ -1965,7 +1950,7 @@
     {
       "words": [
         "depression to grey color preference",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.3
@@ -1973,7 +1958,7 @@
     {
       "words": [
         "Momo hypothesis",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.05
@@ -1982,14 +1967,14 @@
       "words": [
         "interest rate to car leasing share",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": -1
     },
     {
       "words": [
         "interest rate to car leasing share",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.7
@@ -1998,14 +1983,14 @@
       "words": [
         "car leasing share to grayscale car color share",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "car leasing share to grayscale car color share",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.6
@@ -2013,7 +1998,7 @@
     {
       "words": [
         "leasing hypothesis",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.4
@@ -2022,14 +2007,14 @@
       "words": [
         "consumer sentiment to household consumption",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "consumer sentiment to household consumption",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.6
@@ -2038,14 +2023,14 @@
       "words": [
         "household consumption to inflation",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "household consumption to inflation",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.5
@@ -2054,14 +2039,14 @@
       "words": [
         "inflation to interest rate",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "inflation to interest rate",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.9
@@ -2070,14 +2055,14 @@
       "words": [
         "consumer sentiment to grayscale car color share",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": -1
     },
     {
       "words": [
         "consumer sentiment to grayscale car color share",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.3
@@ -2086,7 +2071,7 @@
       "words": [
         "mood hypothesis",
         "trend",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.1
@@ -2095,7 +2080,7 @@
       "words": [
         "mood hypothesis",
         "cycle",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.35
@@ -2104,14 +2089,14 @@
       "words": [
         "consumer sentiment to resale weighting",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": -1
     },
     {
       "words": [
         "consumer sentiment to resale weighting",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.35
@@ -2120,7 +2105,7 @@
       "words": [
         "resale advantage of grey",
         "belief",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.8
@@ -2128,7 +2113,6 @@
     {
       "words": [
         "resale advantage of grey",
-        "measured value",
         "confidence"
       ],
       "number": 0.3
@@ -2138,7 +2122,7 @@
         "lessor color policy",
         "grayscale car color share",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
@@ -2146,7 +2130,7 @@
       "words": [
         "lessor color policy",
         "grayscale car color share",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.6
@@ -2155,14 +2139,14 @@
       "words": [
         "car purchases to oil demand",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "car purchases to oil demand",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.8
@@ -2171,7 +2155,7 @@
       "words": [
         "oil demand to oil price shock",
         "necessary condition",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.7
@@ -2180,7 +2164,7 @@
       "words": [
         "oil demand to oil price shock",
         "cause",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.15
@@ -2188,8 +2172,7 @@
     {
       "words": [
         "oil price shock 1973",
-        "1973",
-        "measured value"
+        "1973"
       ],
       "number": 1973
     },
@@ -2198,14 +2181,14 @@
         "hoarding to interest rate",
         "Gesell reading of grey men success",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": 1
     },
     {
       "words": [
         "Gesell reading of grey men success",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.2
@@ -2215,14 +2198,14 @@
         "hoarding to interest rate",
         "Keynesian reading of grey men success",
         "sign",
-        "assumed value"
+        "assumed"
       ],
       "number": -1
     },
     {
       "words": [
         "Keynesian reading of grey men success",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.6
@@ -2230,8 +2213,7 @@
     {
       "words": [
         "basic interest",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": 3
     },
@@ -2239,7 +2221,7 @@
       "words": [
         "basic interest",
         "refuted",
-        "assumed value",
+        "assumed",
         "confidence"
       ],
       "number": 0.85
@@ -2250,8 +2232,7 @@
         "Swiss Confederation bond yield 10 years",
         "annual average",
         "2020",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": -0.5,
       "source": "SNB data portal rendoblim"

@@ -249,6 +249,9 @@
     },
     {
       "name": "2024"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
@@ -422,7 +425,8 @@
         "global warming",
         "potential",
         "loss",
-        "percent htp"
+        "percent htp",
+        "assumed"
       ],
       "number": "-0.37"
     },
@@ -432,7 +436,8 @@
         "potential",
         "loss",
         "percent",
-        "GDP"
+        "GDP",
+        "assumed"
       ],
       "number": "-0.32"
     }

@@ -206,10 +206,17 @@ class html_base
     const int DIAGRAM_PAD_TOP = 12;
     const int DIAGRAM_PAD_BOTTOM = 24;
     const string DIAGRAM_POINT_RADIUS = '2.4';
+    const string SVG = 'svg';
     const string SVG_GROUP = 'g';
     const string FOR = 'for';
     const string VALUE = 'value';
     const string ID = 'id';
+    const string STEP = 'step';
+    const string STEP_ANY = 'any'; // a number field without a fixed step e.g. a price with decimals
+    const string READONLY = 'readonly'; // a field that the user sees but cannot change
+    // a group of fields that the browser shows greyed out and never posts e.g. the component preview
+    const string FIELDSET = 'fieldset';
+    const string DISABLED = 'disabled';
     const string ARIA_LABEL = 'aria-label'; // the accessible name of a control that shows only an icon
     const string PLACEHOLDER = 'placeholder';
     const string BR = 'br';
@@ -222,6 +229,10 @@ class html_base
     const string SMALL = 'small';
     const string SCOPE = 'scope';
     const string DETAILS = 'details';
+    const string TEXTAREA = 'textarea';
+    // the text lines that a text area shows without scrolling
+    const int TEXTAREA_ROWS = 8;
+    const string ROWS = 'rows';
     // only for the calculator pages if config.yaml allows javascript for them (docs/llm/frontend.md)
     const string SCRIPT = 'script';
     const string JSON_TYPE = 'application/json';
@@ -232,6 +243,16 @@ class html_base
     const string MARK = 'mark';
     const string DATALIST = 'datalist';
     const string OPTION = 'option';
+    // the elements whose text shows no tag, so that a tag added to it would be shown as text, be lost or change
+    // the text that the user edits (see chemical_formula_subscript)
+    const array PLAIN_TEXT_ELEMENTS = [self::SCRIPT, self::STYLE, self::TITLE, self::TEXTAREA, self::OPTION, self::SVG];
+    // a tag of a page, also with a ">" inside a quoted attribute value, captured to split a page into tags and texts
+    const string TAG_PATTERN = '/(<(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/';
+    // the name of the element of a tag e.g. "svg" of <svg> or </svg>, which a comment or a doctype has none of
+    const string TAG_NAME_PATTERN = '/^<\/?([a-zA-Z][a-zA-Z0-9-]*)/';
+    // one of the chemical formulas given for %s, but not as a part of a longer name e.g. CO2eq or of an entity e.g. &lt;
+    const string CHEMICAL_FORMULA_PATTERN = '/(?<![\p{L}\p{N}&])(?:%s)(?![\p{L}\p{N}])/u';
+    const string DIGITS_PATTERN = '/\d+/';
     const string LIST = 'list';
     const string POPOVER = 'popover';
     const string POPOVER_TARGET = 'popovertarget';
@@ -283,6 +304,10 @@ class html_base
     const string CLASS_LOGO_SECTION = 'logo-section';
     // the links to the pinned views below the search field of the start page
     const string CLASS_PINNED_SECTION = 'pinned-section';
+    // the welcome text below the logo of the start page
+    const string CLASS_WELCOME_SECTION = 'welcome-section';
+    // the text above the search field of the start page
+    const string CLASS_SEARCH_TEXT_SECTION = 'search-text-section';
     const string CLASS_CONTAINER = 'container';
     // the css-only tab box classes (see tab_box and the matching :target rules in style_html.css)
     const string CLASS_TABS = 'css-tabs';
@@ -307,6 +332,45 @@ class html_base
     // between which the test run writes the links of config.yaml (see start_page)
     const string PINNED_VIEWS_BEGIN = '<!-- pinned views: written by the test run from config.yaml -->';
     const string PINNED_VIEWS_END = '<!-- pinned views end -->';
+    // the html comments below the search field of the static start page index.html, between which the test run
+    // writes the links of config.yaml in one row, if the start page has none of the START_PINNED_LINE_TEXTS
+    const string PINNED_LINKS_BEGIN = '<!-- pinned links: written by the test run from config.yaml -->';
+    const string PINNED_LINKS_END = '<!-- pinned links end -->';
+    // the links to the pinned views in one row below the search field of a start page without texts
+    const string CLASS_PINNED_LINKS = 'pinned-links';
+    // the texts of config.yaml that explain the pinned views; without any of them the pinned views are linked in one
+    // row below the search field with the tooltip only as the title of the link
+    const array START_PINNED_LINE_TEXTS = [triples::WELCOME_TEXT, triples::INTRO_LINK, triples::SEARCH_TEXT];
+    // the html comments below the logo of the static start page index.html, between which the test run
+    // writes the welcome text of config.yaml (see start_page)
+    const string WELCOME_BEGIN = '<!-- welcome text: written by the test run from config.yaml -->';
+    const string WELCOME_END = '<!-- welcome text end -->';
+    // the html comments above the search field of the static start page index.html, between which the test run
+    // writes the search text of config.yaml (see start_page)
+    const string SEARCH_TEXT_BEGIN = '<!-- search text: written by the test run from config.yaml -->';
+    const string SEARCH_TEXT_END = '<!-- search text end -->';
+    // the html comments above the signup and the login button of the static start page index.html, between which
+    // the test run writes the login text of config.yaml (see start_page)
+    const string LOGIN_TEXT_BEGIN = '<!-- login text: written by the test run from config.yaml -->';
+    const string LOGIN_TEXT_END = '<!-- login text end -->';
+    // the placeholder in a text of the start page of config.yaml for the version of version.txt e.g. 0.0.3
+    const string VERSION_PLACEHOLDER = '{version}';
+    // the html comments in the footer of the static start page index.html above About and Privacy Policy, between
+    // which the test run writes the links to the major languages of the database (see start_page)
+    const string LANGUAGES_BEGIN = '<!-- languages: written by the test run from the database -->';
+    const string LANGUAGES_END = '<!-- languages end -->';
+    // the line of the links to the major languages in the footer of the start page
+    const string CLASS_LANGUAGE_LINKS = 'language-links';
+    // the placeholder in a text of the start page of config.yaml for the link to the idea and introduction of
+    // zukunft.com (docs/idea_and_intro.md), whose text is the intro link of config.yaml
+    const string INTRO_PLACEHOLDER = '{intro}';
+    // per text of the start page of config.yaml its markers in index.html and the class of its block, '' for none
+    const array START_TEXT_BLOCKS = [
+        triples::WELCOME_TEXT => [self::WELCOME_BEGIN, self::WELCOME_END, self::CLASS_WELCOME_SECTION],
+        triples::SEARCH_TEXT => [self::SEARCH_TEXT_BEGIN, self::SEARCH_TEXT_END, self::CLASS_SEARCH_TEXT_SECTION],
+        // inside the signup and login section, so without a block of its own
+        triples::LOGIN_TEXT => [self::LOGIN_TEXT_BEGIN, self::LOGIN_TEXT_END, ''],
+    ];
     // the html comments in the head of index.html and the optional pages, between which the test run
     // writes the font and the colours of config.yaml, because a static page has no php head (see static_page)
     const string THEME_BEGIN = '<!-- font and colours: written by the test run from config.yaml -->';
@@ -349,25 +413,81 @@ class html_base
     }
 
     /**
-     * write the font and the colours and the links to the pinned views between the markers of the
-     * static start page, so that a changed config.yaml is shown after the next test run
-     * (see docs/llm/frontend.md)
+     * write the font and the colours, the texts of the start page and the links to the pinned views between
+     * the markers of the static start page, so that a changed config.yaml is shown after the next test run
+     * (see docs/llm/frontend.md); the description of a pinned view is shown by its view and not here
      *
      * @param string $page the html code of the start page e.g. of index.html
      * @param array $pin_lst the pinned views by url name, each with the url, name and tooltip of config.yaml
+     * @param array $texts the texts of config.yaml by their key of triples::START_TEXTS e.g. the welcome text
+     *                     below the logo, a missing or empty text without a block
+     * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param user_message|Message $msg to report a configured font or colour that css could misread
-     * @return string the start page with the style and the links or the unchanged part if its markers are missing
+     * @return string the start page with the style, the texts and the links or the unchanged part if its
+     *                markers are missing; without any of the START_PINNED_LINE_TEXTS the links are in one row below
+     *                the search field
      */
-    function start_page(string $page, array $pin_lst, user_message|Message $msg): string
+    function start_page(string $page, array $pin_lst, array $texts, array $lan_lst, user_message|Message $msg): string
     {
+        $lines = '';
         $links = '';
         foreach ($pin_lst as $pin) {
-            $links .= $this->ref($pin[words::URL] ?? '', $pin[words::NAME] ?? '',
-                $pin[words::TOOLTIP] ?? '', with_user: false);
+            // one paragraph per pinned view: the link e.g. "Global problems" and in the line below its tooltip
+            $tooltip = $pin[words::TOOLTIP] ?? '';
+            $link = $this->ref($pin[words::URL] ?? '', $pin[words::NAME] ?? '', $tooltip, with_user: false);
+            $links .= $link;
+            $lines .= $this->p($tooltip == '' ? $link : $link . $this->br() . $this->esc($tooltip));
         }
-        $pinned = $this->div($links, self::CLASS_PINNED_SECTION);
+        $explained = array_filter(self::START_PINNED_LINE_TEXTS, fn(string $key) => ($texts[$key] ?? '') != '') != [];
+        $pinned = $explained ? $this->div($lines, self::CLASS_PINNED_SECTION) : '';
+        $pinned_links = $explained ? '' : $this->div($links, self::CLASS_PINNED_LINKS);
         $result = $this->static_page($page, $msg);
-        return $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
+        $result = $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
+        $result = $this->static_block($result, self::PINNED_LINKS_BEGIN, self::PINNED_LINKS_END, $pinned_links);
+        foreach (self::START_TEXT_BLOCKS as $key => [$begin, $end, $class]) {
+            $result = $this->static_block($result, $begin, $end,
+                $this->start_text($texts[$key] ?? '', $class, $texts[triples::INTRO_LINK] ?? ''));
+        }
+        return $this->static_block($result, self::LANGUAGES_BEGIN, self::LANGUAGES_END, $this->start_languages($lan_lst));
+    }
+
+    /**
+     * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     * @return string the html code of the line with the icon of the language menu and a link per language by its
+     *                local name, which opens the main script in the language, '' without a language
+     */
+    private function start_languages(array $lan_lst): string
+    {
+        $links = [];
+        foreach ($lan_lst as $code_id => $local_name) {
+            $url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . $code_id;
+            $links[] = $this->ref($url, $local_name, with_user: false);
+        }
+        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '> ';
+        return $links == [] ? '' : $this->div($icon . implode(' &middot; ', $links), self::CLASS_LANGUAGE_LINKS);
+    }
+
+    /**
+     * @param string $text a text of the start page of config.yaml e.g. the welcome text
+     * @param string $class the class of its block e.g. self::CLASS_WELCOME_SECTION, '' for the paragraph only
+     * @param string $intro the text of the link to the idea and introduction instead of INTRO_PLACEHOLDER, '' for
+     *                      no link
+     * @return string the html code of the text as a paragraph with the version of version.txt instead of
+     *                VERSION_PLACEHOLDER and the link to the idea instead of INTRO_PLACEHOLDER, '' without a text, so
+     *                no empty block
+     */
+    private function start_text(string $text, string $class, string $intro = ''): string
+    {
+        $md = new markdown();
+        $link = $intro == '' ? '' : $this->ref($md->doc_url(markdown::DOC_INTRO), $intro, with_user: false);
+        // the link after the escape, because it is html
+        $par = $this->p(str_replace(self::INTRO_PLACEHOLDER, $link,
+            $this->esc(str_replace(self::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $text))));
+        $result = '';
+        if ($text != '') {
+            $result = $class == '' ? $par : $this->div($par, $class);
+        }
+        return $result;
     }
 
     /**
@@ -1060,12 +1180,24 @@ class html_base
      * @param string $name the text of the link
      * @param string $frame the name of the frame, so that the page with the link stays
      * @param string $css_class the style of the link
+     * @param string $icon the icon css class in front of the text from web/const/icons.php e.g. icons::CALC_REPORT
+     * @param string $title the tooltip of the link, '' for none
      * @return string the html code of the link
      */
-    function ref_to_frame(string $url, string $name, string $frame, string $css_class): string
+    function ref_to_frame(string $url, string $name, string $frame, string $css_class, string $icon, string $title): string
     {
         return '<' . self::A . ' ' . self::HREF . '="' . htmlspecialchars($url, ENT_QUOTES) . '" ' . self::TARGET . '="' . $frame . '" '
-            . self::CLASS_HTML . '="' . $css_class . '">' . $this->esc($name) . '</' . self::A . '>';
+            . self::CLASS_HTML . '="' . $css_class . '"' . $this->title_attr($title) . '>' . $this->icon_and_text($icon, $name) . '</' . self::A . '>';
+    }
+
+    /**
+     * @param string $icon the icon css class from web/const/icons.php e.g. icons::CALC_ADD
+     * @param string $text the text behind the icon, which is escaped here
+     * @return string the html code of the icon and the text of a button or a link, like the sample pages
+     */
+    function icon_and_text(string $icon, string $text): string
+    {
+        return $this->icon($icon) . ' ' . $this->esc($text);
     }
 
     /**
@@ -1387,6 +1519,112 @@ class html_base
     function sub(string $text): string
     {
         return '<' . html_names::SUB . '>' . $text . '</' . html_names::SUB . '>';
+    }
+
+    /**
+     * lower the digits of each chemical formula in the texts of a page e.g. CO2-eq to CO<sub>2</sub>-eq, because a
+     * name stays plain text that a user can type and search; the tags and the text of the elements of
+     * html_base::PLAIN_TEXT_ELEMENTS stay unchanged
+     *
+     * @param string $page the html code of a page or of a part of it
+     * @param array $chm_names the names of the words of the type chemical formula e.g. "CO2"
+     * @return string the html code with the digits of each chemical formula as subscript
+     */
+    function chemical_formula_subscript(string $page, array $chm_names): string
+    {
+        $result = $page;
+        $parts = [];
+        if ($chm_names != []) {
+            $parts = preg_split(self::TAG_PATTERN, $page, -1, PREG_SPLIT_DELIM_CAPTURE);
+        }
+        if ($parts === false) {
+            log_warning('the page cannot be split into tags and texts, so its chemical formulas are shown without subscript');
+        } elseif ($parts != []) {
+            $result = $this->chemical_formula_parts_lowered($parts, $chm_names);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $parts the texts and tags of a page, each tag between two texts
+     * @param array $chm_names the names of the words of the type chemical formula e.g. "CO2"
+     * @return string the html code with the digits of each chemical formula as subscript
+     */
+    private function chemical_formula_parts_lowered(array $parts, array $chm_names): string
+    {
+        $result = '';
+        $escaped = array_map(fn(string $name) => preg_quote($this->esc($name), '/'), $chm_names);
+        $pattern = sprintf(self::CHEMICAL_FORMULA_PATTERN, implode('|', $escaped));
+        $open = [];
+        foreach ($parts as $pos => $part) {
+            // the split captures the tags, so every second part is a tag
+            $is_tag = ($pos % 2 == 1);
+            if ($is_tag) {
+                $open = $this->plain_text_open($part, $open);
+            }
+            if ($is_tag or $open != []) {
+                $result .= $part;
+            } else {
+                $result .= $this->chemical_formula_digits_lowered($part, $pattern);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $tag an html tag e.g. <svg> or </svg>
+     * @param array $open the names of the open elements of html_base::PLAIN_TEXT_ELEMENTS, empty if the text shows tags
+     * @return array the names of the open plain text elements after the tag
+     */
+    private function plain_text_open(string $tag, array $open): array
+    {
+        $name = $this->tag_name($tag);
+        $opens_plain = ($open == [] and in_array($name, self::PLAIN_TEXT_ELEMENTS));
+        // inside a plain text element only its own tag counts e.g. an svg inside an svg
+        $is_own = ($open != [] and $name == $open[0]);
+        if (($opens_plain or $is_own) and str_starts_with($tag, '</')) {
+            array_pop($open);
+        } elseif (($opens_plain or $is_own) and !str_ends_with($tag, '/>')) {
+            $open[] = $name;
+        }
+        return $open;
+    }
+
+    /**
+     * @param string $tag an html tag e.g. <svg width="10"> or a comment
+     * @return string the name of the element in lower case e.g. "svg" or an empty string for a comment
+     */
+    private function tag_name(string $tag): string
+    {
+        $result = '';
+        if (preg_match(self::TAG_NAME_PATTERN, $tag, $match) == 1) {
+            $result = strtolower($match[1]);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the escaped text between two tags
+     * @param string $pattern the regular expression of the chemical formulas (see CHEMICAL_FORMULA_PATTERN)
+     * @return string the text with the digits of each chemical formula as subscript
+     */
+    private function chemical_formula_digits_lowered(string $text, string $pattern): string
+    {
+        $result = preg_replace_callback($pattern, fn(array $chm) => $this->digits_as_subscript($chm[0]), $text);
+        if ($result === null) {
+            log_warning('the text "' . $text . '" is no valid utf-8, so its chemical formulas are shown without subscript');
+            $result = $text;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $chm_name the escaped name of a chemical formula e.g. "CO2"
+     * @return string the html code of the name with its digits as subscript e.g. CO<sub>2</sub>
+     */
+    private function digits_as_subscript(string $chm_name): string
+    {
+        return preg_replace_callback(self::DIGITS_PATTERN, fn(array $num) => $this->sub($num[0]), $chm_name);
     }
 
     /*
@@ -1949,6 +2187,19 @@ class html_base
         return $this->text_h($title, self::H6, self::H3, $style);
     }
 
+    /**
+     * the title of a group of rows within a form e.g. "References" of the add word view, bigger than a field
+     * label, bold and with space before it; it is no label, because it names no single field
+     *
+     * @param string $title the translated title
+     * @return string the html code of the title
+     */
+    function form_section_title(string $title): string
+    {
+        $class = ' ' . self::CLASS_HTML . '="' . styles::FORM_SECTION_TITLE . '"';
+        return '<' . self::H5 . $class . '>' . $title . '</' . self::H5 . '>';
+    }
+
     private function text_h(string $title, string $bs_tag, string $tag, string $style = ''): string
     {
         if (self::UI_USE_BOOTSTRAP) {
@@ -2399,7 +2650,8 @@ class html_base
 
     /**
      * a plain input field of the simple html forms e.g. the login, with its label linked to the field
-     * TODO Prio 0 use this function for all html input fields
+     * TODO Prio 2 use this function for all html input fields, which are the 22 raw input tags of
+     *      html_base, html_selector, system_form and ui_list, each with its html snapshot test
      * @param string $type the input type e.g. self::INPUT_TEXT
      * @param string $name the submitted field name, which is the url var e.g. url_var::USERNAME
      * @param string $value the pre-filled value e.g. the username after a failed signup
@@ -3013,37 +3265,6 @@ class html_base
             '" ' . self::VALUE . '="' . $id . '">';
     }
 
-    // TODO Prio 0 easy deprecate and use
-// add the text field to a form
-    function dsp_form_text($field, $txt_value, msg_id $label, $class = view_styles::COL_SM_4, $attribute = ''): string
-    {
-        $result = '';
-        if (self::UI_USE_BOOTSTRAP) {
-            $result .= $this->form_field($field, $label, $txt_value, $class, $attribute);
-        } else {
-            $result .= '' . $field .
-                ': <' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_TEXT .
-                '" ' . self::NAME . '="' . $field .
-                '" ' . self::VALUE . '="' . $txt_value . '">';
-        }
-        return $result;
-    }
-
-// add the text big field to a form
-    function dsp_form_text_big($field, $txt_value, msg_id $label, $class = view_styles::COL_SM_4, $attribute = ''): string
-    {
-        $result = '';
-        if (self::UI_USE_BOOTSTRAP) {
-            $result .= $this->form_field($field, $label, $txt_value, $class, $attribute);
-        } else {
-            $result .= '' . $field .
-                ': <' . self::INPUT . ' ' . self::TYPE . '="' . html_base::INPUT_TEXT .
-                '" ' . self::NAME . '="' . $field .
-                '" ' . self::CLASS_HTML . '="resizedTextbox" ' . self::VALUE . '="' . $txt_value . '">';
-        }
-        return $result;
-    }
-
     /**
      * add the field to a form
      */
@@ -3409,6 +3630,25 @@ class html_base
         if ($form_name != '') {
             $attr .= ' ' . self::FORM . '="' . $form_name . '"';
         }
+        return '<' . self::INPUT . $attr . '>';
+    }
+
+    /**
+     * a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
+     *
+     * @param string $name the url var of the number e.g. "n-2757"
+     * @param string $value the number as the field shows it e.g. "350000.00" (number_value)
+     * @param string $label the accessible name of the field e.g. "LISP Price"
+     * @param string $form_name the save form that the field joins
+     * @return string the html code of the number input without a fixed step, so that e.g. a price with decimals is valid
+     */
+    function input_number_cell(string $name, string $value, string $label, string $form_name): string
+    {
+        $name_attr = htmlspecialchars($name, ENT_QUOTES);
+        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name_attr . '" ' . self::ID . '="' . $name_attr . '"';
+        $attr .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::STEP . '="' . self::STEP_ANY . '"';
+        $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
+        $attr .= ' ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         return '<' . self::INPUT . $attr . '>';
     }
 
@@ -3834,6 +4074,19 @@ class html_base
     }
 
     /**
+     * wrap a disabled fieldset around html code within a form, so that its fields are shown but neither
+     * changed nor posted e.g. the fields of the component preview, which would otherwise overwrite the
+     * fields of the same name of the edit form, because the last posted value of a var wins
+     *
+     * @param string $txt the html code with the fields
+     * @return string the html code with the fields that the form does not post
+     */
+    function fieldset_disabled(string $txt): string
+    {
+        return '<' . self::FIELDSET . ' ' . self::DISABLED . '>' . $txt . '</' . self::FIELDSET . '>';
+    }
+
+    /**
      * @param string $style the html class name of an absolute positioned block e.g. a needle
      * @param float $percent the position from the left of the parent in percent
      * @return string the html code of the empty block at the position
@@ -4051,9 +4304,10 @@ class html_base
      * @param string $typ the button type e.g. submit
      * @param string $class additional CSS classes for the button
      * @param string $name the url key that the button posts e.g. url_var::POST_SUBMIT for a data-changing submit, '' for none
+     * @param string $title the tooltip of the button e.g. the hint of a calculator button, '' for none
      * @return string the wrapped button code
      */
-    function button(string $txt, string $typ, string $class = '', string $name = ''): string
+    function button(string $txt, string $typ, string $class = '', string $name = '', string $title = ''): string
     {
         if ($class != '') {
             $class = self::CLASS_BUTTON . ' ' . $class;
@@ -4065,7 +4319,7 @@ class html_base
             $name_attr = ' ' . self::NAME . '="' . $name . '"';
         }
         return '<' . self::BUTTON . ' ' . self::TYPE . '="' . $typ . '" ' . self::CLASS_HTML . '="' . $class . '"'
-            . $name_attr . '>' . $txt . '</' . self::BUTTON . '>';
+            . $name_attr . $this->title_attr($title) . '>' . $txt . '</' . self::BUTTON . '>';
     }
 
     /**
@@ -4167,9 +4421,17 @@ class html_base
      * @param string $style the css class of the part
      * @param string $id the html id e.g. the anchor of a tree node
      * @param string $title the mouseover text of the summary line
+     * @param string $summary_style the css class of the summary line e.g. the button style of a box to copy
      * @return string the html code of the details element
      */
-    function details(string $summary, string $body, string $style = '', string $id = '', string $title = ''): string
+    function details(
+        string $summary,
+        string $body,
+        string $style = '',
+        string $id = '',
+        string $title = '',
+        string $summary_style = ''
+    ): string
     {
         $attr = '';
         if ($style != '') {
@@ -4178,13 +4440,31 @@ class html_base
         if ($id != '') {
             $attr .= ' ' . self::ID . '="' . htmlspecialchars($id, ENT_QUOTES) . '"';
         }
-        $title_attr = '';
-        if ($title != '') {
-            $title_attr = ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
+        $summary_attr = $this->title_attr($title);
+        if ($summary_style != '') {
+            $summary_attr .= ' ' . self::CLASS_HTML . '="' . $summary_style . '"';
         }
         $result = '<' . self::DETAILS . $attr . '>';
-        $result .= '<' . self::SUMMARY . $title_attr . '>' . $summary . '</' . self::SUMMARY . '>';
+        $result .= '<' . self::SUMMARY . $summary_attr . '>' . $summary . '</' . self::SUMMARY . '>';
         return $result . $body . '</' . self::DETAILS . '>';
+    }
+
+    /**
+     * a text that the user can select and copy but not change, e.g. a table as csv
+     *
+     * @param string $txt the raw text, which is escaped here
+     * @param string $label the accessible name of the text area e.g. "Copy as CSV"
+     * @param string $style the css class of the text area e.g. w-100 for the full width
+     * @return string the html code of the text area
+     */
+    function text_area_read_only(string $txt, string $label, string $style = ''): string
+    {
+        $attr = ' ' . self::READONLY . ' ' . self::ROWS . '="' . self::TEXTAREA_ROWS . '"';
+        $attr .= ' ' . self::ARIA_LABEL . '="' . htmlspecialchars($label, ENT_QUOTES) . '"';
+        if ($style != '') {
+            $attr .= ' ' . self::CLASS_HTML . '="' . $style . '"';
+        }
+        return '<' . self::TEXTAREA . $attr . '>' . $this->esc($txt) . '</' . self::TEXTAREA . '>';
     }
 
     /**
@@ -4197,12 +4477,8 @@ class html_base
      */
     function definition(string $term, string $definition, string $title = ''): string
     {
-        $title_attr = '';
-        if ($title != '') {
-            $title_attr = ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
-        }
         $result = '<' . self::DL . '>';
-        $result .= '<' . self::DT . $title_attr . '>' . $term . '</' . self::DT . '>';
+        $result .= '<' . self::DT . $this->title_attr($title) . '>' . $term . '</' . self::DT . '>';
         $result .= '<' . self::DD . '>' . $definition . '</' . self::DD . '>';
         return $result . '</' . self::DL . '>';
     }
@@ -4269,6 +4545,19 @@ class html_base
             $attr .= ' ' . self::CLASS_HTML . '="' . $style . '"';
         }
         return '<' . self::UL . $attr . '>' . $txt . '</' . self::UL . '>';
+    }
+
+    /**
+     * @param string $title the tooltip, which is escaped here with its quotes, because it is an attribute value
+     * @return string the title attribute with its leading space, '' for no tooltip
+     */
+    private function title_attr(string $title): string
+    {
+        $result = '';
+        if ($title != '') {
+            $result = ' ' . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"';
+        }
+        return $result;
     }
 
     /**

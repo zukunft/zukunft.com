@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once html_paths::SANDBOX . 'ListBase.php';
 include_once html_paths::FORMULA . 'formula.php';
 include_once html_paths::HELPER . 'data_object.php';
+include_once html_paths::HELPER . 'list_size.php';
 include_once html_paths::HTML . 'button.php';
 // TODO Prio 2 move phr_ids to shared objects
 include_once html_paths::CONST . 'icons.php';
@@ -91,6 +92,7 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_calc;
 use Zukunft\ZukunftCom\main\php\web\group\group;
 use Zukunft\ZukunftCom\main\php\web\group\group_list;
+use Zukunft\ZukunftCom\main\php\web\helper\list_size;
 use Zukunft\ZukunftCom\main\php\web\html\button;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
@@ -746,6 +748,8 @@ class value_list extends ListBase
      * @param bool $value_rows_only true to leave out the rows without a number in a shown column,
      *                              so that the table has no empty row e.g. the ranking of the
      *                              start page; false to show such a row with its phrases
+     * @param string $intro_html the html code of an explanation below the header and above the table e.g. of the
+     *                           global problems of the start view, '' for none
      * @return string the html code of the value table or '' if this list is empty
      */
     function table_by_related_columns(
@@ -760,7 +764,8 @@ class value_list extends ListBase
         bool         $col_values_only = false,
         int          $col_tiers = self::COLUMN_TIERS_ALL,
         bool         $with_variance = true,
-        bool         $value_rows_only = false
+        bool         $value_rows_only = false,
+        string       $intro_html = ''
     ): string
     {
         $result = '';
@@ -775,7 +780,7 @@ class value_list extends ListBase
             if (url_var::is_csv_export($url_array)) {
                 $this->table_csv = $this->table_to_csv($model);
             }
-            $result = $this->table_html($model, $msg, $context_phr_lst, $rel_lst,
+            $result = $intro_html . $this->table_html($model, $msg, $context_phr_lst, $rel_lst,
                 $url_array, $with_variance, $with_border);
             if ($with_header) {
                 $result = $this->table_header($model, $context_phr_lst) . $result;
@@ -1598,19 +1603,22 @@ class value_list extends ListBase
         }
         // the column menu is part of the edit menu of the navbar (columns_menu_items)
         $rows = $html->tr($header);
+        // each number opens the calculator that explains it best, so what the calculators refine is read once
+        $calc_refines = $rel_lst?->calculator_refines() ?? [];
         foreach ($model->shown_keys as $row_key) {
-            $row = $html->td($model->row_label[$row_key]);
+            $calc_url = $this->row_calculator_url($model, $row_key, $calc_refines, $url_array);
+            $row = $html->td($this->row_label($model, $row_key, $calc_url));
             foreach ($model->col_ids as $col_id) {
                 // a phrase column names a phrase of the row, a value column its values
                 if (array_key_exists($col_id, $model->col_phr)) {
                     $row .= $this->cell($model->cells[$row_key][$col_id] ?? [],
-                        $msg, $url_array, $col_style[$col_id], $with_variance);
+                        $msg, $url_array, $col_style[$col_id], $with_variance, $calc_refines);
                 } else {
                     $row .= $html->td($this->phrase_cell($model, $row_key, $col_id, $url_array, $rel_lst), $col_style[$col_id]);
                 }
             }
             if ($rest_col) {
-                $row .= $this->cell($model->cells[$row_key][''] ?? [], $msg, $url_array, '', $with_variance);
+                $row .= $this->cell($model->cells[$row_key][''] ?? [], $msg, $url_array, '', $with_variance, $calc_refines);
             }
             $rows .= $html->tr($row);
         }
@@ -1627,11 +1635,54 @@ class value_list extends ListBase
     }
 
     /**
+     * the calculator that the phrases of a row open: the one of the first number of the row that
+     * has one, e.g. the loss calculator of global warming, because the first number is the most
+     * important one of the row; a row phrase with its own calculator view opens it by its name link
+     *
+     * @param table_model $model the rows and columns of the table
+     * @param string $row_key the key of the row
+     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (phrase_list::calculator_refines)
+     * @param array $url_array the url parameters of the page that shows the table, for the back link
+     * @return string the url of the calculator of the first number that has one, '' if none has
+     */
+    private function row_calculator_url(table_model $model, string $row_key, array $calc_refines, array $url_array): string
+    {
+        $result = '';
+        // the numbers without a column are in the last column
+        foreach ([...$model->col_ids, ''] as $col_id) {
+            foreach ($model->cells[$row_key][$col_id] ?? [] as $val) {
+                if ($result == '') {
+                    $result = $val->phr_lst()->calculator_url($calc_refines, $url_array);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param table_model $model the rows and columns of the table
+     * @param string $row_key the key of the row
+     * @param string $calc_url the calculator of the row, which every phrase of the row opens, '' for the page of each phrase
+     * @return string the html code of the phrases that name the row
+     */
+    private function row_label(table_model $model, string $row_key, string $calc_url): string
+    {
+        $result = $model->row_label[$row_key];
+        if ($calc_url != '') {
+            $phr_lst = new phrase_list();
+            $phr_lst->set_lst($model->row_phr[$row_key]);
+            $result = $phr_lst->name_link_list(null, $calc_url);
+        }
+        return $result;
+    }
+
+    /**
      * the content of a phrase cell: the phrase of the row for the column with the biggest number,
      * e.g. the reason of global warming that causes the biggest loss, and ", ..." if the row
      * or the triple that lists them, e.g. "global warming solution", names more of them, which
      * links to the table of them if the definitions name one, e.g. the table page of "global
-     * warming reason", else to the page of the row
+     * warming reason", else to the page of the row; the "..." is the more relevant link, but
+     * small, so the phrase in front of it opens the same page
      *
      * @param table_model $model the rows and columns of the table
      * @param string $row_key the key of the row
@@ -1648,7 +1699,8 @@ class value_list extends ListBase
         ?phrase_list $rel_lst
     ): string
     {
-        $result = ($model->phr_cells[$row_key][$col_id] ?? null)?->name_link() ?? '';
+        $cell_phr = $model->phr_cells[$row_key][$col_id] ?? null;
+        $result = $cell_phr?->name_link() ?? '';
         $row_phr = array_values($model->row_phr[$row_key] ?? [])[0] ?? null;
         $lst_phr = null;
         if ($result != '' and $row_phr != null) {
@@ -1667,6 +1719,7 @@ class value_list extends ListBase
                 // the table is a phrase page, so it is called with the phrase id, which is negative for a triple
                 $url = $html->url_back(views::TABLE_ID, $lst_phr->id(), $url_array);
             }
+            $result = $cell_phr?->name_link_to($url) ?? '';
             $result .= ', ' . $html->ref($url, msg_id::THREE_POINTS->text(), msg_id::TABLE_MORE_PHRASES_TIP->text());
         }
         return $result;
@@ -2035,6 +2088,8 @@ class value_list extends ListBase
      * @param user_message $msg to report a problem of the value display
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the css class of the column, which hides it on the screens its tier excludes
+     * @param bool $with_variance false to leave out the variance bounds of the simple table
+     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines, so that each number opens the calculator that explains it best
      * @return string the html of the cell, the centre values separated by a comma
      */
     private function cell(
@@ -2042,7 +2097,8 @@ class value_list extends ListBase
         user_message $msg,
         array        $url_arr,
         string       $style,
-        bool         $with_variance = true
+        bool         $with_variance = true,
+        array        $calc_refines = []
     ): string
     {
         $html = new html_base();
@@ -2057,10 +2113,10 @@ class value_list extends ListBase
         foreach ($centre_lst as $val) {
             // each number has its own tooltip e.g. a bound its calculation, so that the reader
             // sees which number the tooltip explains; the cell title keeps only the qualifiers
-            $txt = $val->value_edit($msg, $url_arr);
+            $txt = $val->value_edit($msg, $url_arr, $calc_refines);
             $key = $this->variance_key($val);
             if (array_key_exists($key, $bound)) {
-                $txt .= $this->variance_html($bound[$key], $msg, $url_arr);
+                $txt .= $this->variance_html($bound[$key], $msg, $url_arr, $calc_refines);
                 unset($bound[$key]);
             }
             foreach ($conf_lst as $conf_key => $conf_val) {
@@ -2074,13 +2130,13 @@ class value_list extends ListBase
         // a bound without a centre is shown like a value, so that nothing is lost
         foreach ($bound as $bound_by_word) {
             foreach ($bound_by_word as $val) {
-                $txt_lst[] = $val->value_edit($msg, $url_arr);
+                $txt_lst[] = $val->value_edit($msg, $url_arr, $calc_refines);
             }
         }
         // the same for a confidence value that qualifies no value of this cell
         foreach ($conf_lst as $conf_key => $conf_val) {
             if (!in_array($conf_key, $conf_used)) {
-                $txt_lst[] = $conf_val->value_edit($msg, $url_arr);
+                $txt_lst[] = $conf_val->value_edit($msg, $url_arr, $calc_refines);
             }
         }
         $title = implode(', ', array_unique($title_lst));
@@ -2094,16 +2150,17 @@ class value_list extends ListBase
      * @param array $bound the bounds of one centre value keyed by the variance bound triple name
      * @param user_message $msg to report a problem of the value display
      * @param array $url_arr the url vars of the calling page for the back link
+     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines, so that each bound opens the calculator that explains it best
      * @return string the html of the variance in brackets
      */
-    private function variance_html(array $bound, user_message $msg, array $url_arr): string
+    private function variance_html(array $bound, user_message $msg, array $url_arr, array $calc_refines = []): string
     {
         // a variance normally has both bounds, but a missing one leaves its place empty
         $low = $bound[triples::SYSTEM_VARIANCE_LOW] ?? null;
         $high = $bound[triples::SYSTEM_VARIANCE_HIGH] ?? null;
         // a bound has the quality of its centre value, which shows the mark once
-        $low_txt = $low?->value_edit_link($msg, $url_arr) ?? '';
-        $high_txt = $high?->value_edit_link($msg, $url_arr) ?? '';
+        $low_txt = $low?->value_edit_link($msg, $url_arr, $calc_refines) ?? '';
+        $high_txt = $high?->value_edit_link($msg, $url_arr, $calc_refines) ?? '';
         return self::VARIANCE_START . $low_txt . self::VARIANCE_SEP . $high_txt . self::VARIANCE_END;
     }
 
@@ -3405,26 +3462,6 @@ class value_list extends ListBase
     }
 
     /**
-     * the configured number of rows shown in a value table
-     * (config.yaml "select > initial > entries", falling back to config::LIMIT_SHORT_LIST if the
-     * config is not loaded), which is the short version of a list; the more and the all version
-     * are not wired yet (see docs/llm/frontend.md "Short, more and all")
-     *
-     * @param user_message $msg to report a problem of reading the config
-     * @return int the maximum number of table rows to show
-     */
-    private function configured_row_limit(user_message $msg): int
-    {
-        global $ui_sys;
-        $result = config::LIMIT_SHORT_LIST;
-        if ($ui_sys?->cfg !== null) {
-            $result = (int)$ui_sys->cfg->get_by(
-                [words::ENTRIES, words::INITIAL, words::SELECT], $msg, config::LIMIT_SHORT_LIST);
-        }
-        return $result;
-    }
-
-    /**
      * the "... and n more" tail of a truncated value list as a link that shows more (see
      * docs/llm/frontend.md: a "more" is always a link that shows more): the same page with
      * the next list size if the page is known, else all values of the page phrase via the
@@ -3466,7 +3503,7 @@ class value_list extends ListBase
      */
     private function row_limit(array $url_array, user_message $msg): int
     {
-        $result = $this->configured_row_limit($msg);
+        $result = list_size::short_list($msg);
         if (array_key_exists(url_var::DISPLAY_LIST_SIZE, $url_array)) {
             $result = (int)$url_array[url_var::DISPLAY_LIST_SIZE];
         }
@@ -3518,28 +3555,9 @@ class value_list extends ListBase
     private function next_row_limit(int $row_limit, user_message $msg): int
     {
         $result = self::LIMIT_ALL;
-        $more_limit = $this->configured_more_limit($msg);
+        $more_limit = list_size::more_list($msg);
         if ($row_limit < $more_limit) {
             $result = $more_limit;
-        }
-        return $result;
-    }
-
-    /**
-     * the configured number of rows of the more version of a list
-     * (config.yaml "select > more > entries", falling back to config::LIMIT_MORE_LIST if the
-     * config is not loaded)
-     *
-     * @param user_message $msg to report a problem of reading the config
-     * @return int the number of rows of the more list
-     */
-    private function configured_more_limit(user_message $msg): int
-    {
-        global $ui_sys;
-        $result = config::LIMIT_MORE_LIST;
-        if ($ui_sys?->cfg !== null) {
-            $result = (int)$ui_sys->cfg->get_by(
-                [words::ENTRIES, words::MORE, words::SELECT], $msg, config::LIMIT_MORE_LIST);
         }
         return $result;
     }
@@ -4125,167 +4143,5 @@ class value_list extends ListBase
         return $result;
     }
     */
-
-    /**
-     * return the html code to display all values related to a given word
-     * $phr->id is the related word that should not be included in the display
-     * $this->user()->id() is a parameter, because the viewer must not be the owner of the value
-     * @param array $url_arr the url vars of the calling page for the back link
-     */
-    function html(user_message $msg, array $url_arr = []): string
-    {
-        $lib = new library();
-        $html = new html_base();
-        log_debug($lib->dsp_count($this->lst()));
-        $result = '';
-
-        $html = new html_base();
-
-        // get common words
-        $common_phr_ids = array();
-        foreach ($this->lst() as $val) {
-            if ($val->check() > 0) {
-                log_warning('The group id for value ' . $val->id . ' has not been updated, but should now be correct.', "value_list->html");
-            }
-            $val->load_phrases();
-            log_debug('value_list->html loaded');
-            $val_phr_lst = $val->phr_lst;
-            if ($val_phr_lst->count() > 0) {
-                log_debug('get words ' . $val->phr_lst->dsp_id() . ' for "' . $val->number() . '" (' . $val->id . ')');
-                if (empty($common_phr_ids)) {
-                    $common_phr_ids = $val_phr_lst->id_lst();
-                } else {
-                    $common_phr_ids = array_intersect($common_phr_ids, $val_phr_lst->id_lst());
-                }
-            }
-        }
-
-        log_debug('common ');
-        $common_phr_ids = array_diff($common_phr_ids, array($this->ids()));  // exclude the list word
-        $common_phr_ids = array_values($common_phr_ids);            // cleanup the array
-
-        // display the common words
-        log_debug('common dsp');
-        if (!empty($common_phr_ids)) {
-            $common_phr_lst = new word_list();
-            $common_phr_lst->load_by_ids($common_phr_ids, $msg);
-            $common_phr_lst_dsp = $common_phr_lst->dsp_obj();
-            $result .= ' in (' . implode(",", $common_phr_lst_dsp->names_linked()) . ')<br>';
-        }
-
-        // instead of the saved result maybe display the calculated result based on formulas that matches the word pattern
-        log_debug('tbl_start');
-        $result .= $html->dsp_tbl_start();
-
-        // to avoid repeating the same words in each line and to offer a useful "add new value"
-        $last_phr_lst = array();
-
-        log_debug('add new button');
-        foreach ($this->lst() as $val) {
-            //$this->user()->id()  = $val->user()->id();
-
-            // get the words
-            $val->load_phrases();
-            if (isset($val->phr_lst)) {
-                $val_phr_lst = $val->phr_lst;
-
-                // remove the main word from the list, because it should not be shown on each line
-                log_debug('remove main ' . $val->id);
-                $dsp_phr_lst = $val_phr_lst->dsp_obj();
-                log_debug('cloned ' . $val->id);
-                if (isset($this->phr)) {
-                    if ($this->phr->id() != null) {
-                        $dsp_phr_lst->diff_by_ids(array($this->phr->id()));
-                    }
-                }
-                log_debug('removed ' . $this->phr->id());
-                $dsp_phr_lst->diff_by_ids($common_phr_ids);
-                // remove the words of the previous row, because it should not be shown on each line
-                if (isset($last_phr_lst->ids)) {
-                    $dsp_phr_lst->diff_by_ids($last_phr_lst->ids);
-                }
-
-                //if (isset($val->time_phr)) {
-                log_debug('add time ' . $val->id);
-                if ($val->time_phr != null) {
-                    if ($val->time_phr->id() > 0) {
-                        $time_phr = new phrase();
-                        $time_phr->load_by_id($val->time_phr->id(), $msg);
-                        $val->time_phr = $time_phr;
-                        $dsp_phr_lst->add($time_phr, $msg);
-                        log_debug('add time word ' . $val->time_phr->name());
-                    }
-                }
-
-                $result .= '  <tr>';
-                $result .= '    <td>';
-                log_debug('linked words ' . $val->id);
-                $ref_edit = $val->dsp_obj()->ref_edit();
-                $result .= '      ' . $dsp_phr_lst->name_linked() . $ref_edit;
-                log_debug('linked words ' . $val->id . ' done');
-                // list the results that use this value; they are sent with the value of a page
-                // request (see value::api_mapper), because the frontend never loads from the
-                // database itself - the backend result_list::load_by_val selects them
-                if ($val->results_related != null) {
-                    $result .= $val->results_related->frm_links_html($url_arr);
-                }
-                $result .= '    </td>';
-                log_debug('formula results ' . $val->id . ' loaded');
-
-                // the reused button object
-
-                if ($last_phr_lst != $val_phr_lst) {
-                    $last_phr_lst = $val_phr_lst;
-                    $result .= '    <td>';
-                    $result .= \Zukunft\ZukunftCom\main\php\web\html\btn_add_value($val_phr_lst, Null, $url_arr);
-
-                    $result .= '    </td>';
-                }
-                $result .= '    <td>';
-                $url = $html->url_back(views::VALUE_EDIT_ID, $val->id(), $url_arr);
-                $btn = new button($url, $url_arr);
-                $result .= '      ' . $btn->edit_value($val_phr_lst, $val->id, $url_arr);
-                $result .= '    </td>';
-                $result .= '    <td>';
-                $url = $html->url_back(views::VALUE_DEL_ID, $val->id(), $url_arr);
-                $btn = new button($url, $url_arr);
-                $result .= '      ' . $btn->del_value($val_phr_lst, $val->id, $url_arr);
-                $result .= '    </td>';
-                $result .= '  </tr>';
-            }
-        }
-        log_debug('add new button done');
-
-        $result .= $html->dsp_tbl_end();
-
-        // allow the user to add a completely new value
-        log_debug('new');
-        if (empty($common_phr_ids)) {
-            $common_phr_lst_new = new word_list();
-            $common_phr_ids[] = $this->phr->id();
-            $common_phr_lst_new->load_by_ids($common_phr_ids, $msg);
-        }
-
-        $common_phr_lst = $common_phr_lst->phrase_list($msg);
-
-        // TODO Prio 2 review probably wrong call from /var/www/default/src/main/php/model/view/view.php(267): component_dsp->all(Object(word), 291, 17
-        /*
-        if (get_class($this->phr) == word::class or get_class($this->phr) == word::class) {
-            $this->phr = $this->phr->phrase();
-        }
-        */
-        if ($common_phr_lst->is_valid()) {
-            if (!empty($common_phr_lst->lst())) {
-                $common_phr_lst->add($this->phr, $msg);
-                $phr_lst_ui = new phrase_list($common_phr_lst->api_json([], $msg));
-                $result .= $phr_lst_ui->btn_add_value($url_arr);
-            }
-        }
-
-        log_debug("value_list->html ... done");
-
-        return $result;
-    }
-
 
 }

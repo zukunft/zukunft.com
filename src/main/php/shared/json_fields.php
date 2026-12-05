@@ -53,6 +53,10 @@ class json_fields
     const string BODY = 'body';
     // the seconds per backend step of a slow api answer, which the frontend may use or ignore (see controller::with_time)
     const string API_TIME = 'api_time';
+    // a status line of a slow api call before its answer: the step that runs and the seconds so far (see api_status)
+    const string API_STATUS = 'api_status';
+    const string API_STATUS_STEP = 'step';
+    const string API_STATUS_SEC = 'sec';
     // only if an internal error has been logged: the log link per error and the answer as a json string
     // (see controller::json_with_internal_errors)
     const string INTERNAL_ERRORS = 'internal_errors';
@@ -65,8 +69,9 @@ class json_fields
     const string URL_PART_BACK = 'url_part_back';
     // the references that the confirm of a phrase change writes too, by row number (see url_var::REF_ROW)
     const string URL_PART_REF_ROW = 'url_part_ref_row';
+    // the triples that the confirm of a new word adds too, by row number (see url_var::TRIPLE_ROW)
+    const string URL_PART_TRIPLE_ROW = 'url_part_triple_row';
     // the messages that should be shown to the user e.g. name already used. please use another name
-    // TODO Prio 0 add unit test case
     const string MSG = 'message';
 
 
@@ -497,6 +502,10 @@ class json_fields
     const string SOURCES = 'sources';
     const string GROUPS = 'groups';
     const string REFERENCES = 'references';
+    // the names of the 'is a' concepts that conceptnet knows for a new word e.g. "city" for Hamburg
+    const string SUGGESTED_PARENTS = 'suggested_parents';
+    // the translated steps of the suggestions for a new word, because an ok api answer sends no info message
+    const string SUGGEST_STEPS = 'suggest_steps';
     // the alpha key to select the internal phrase (or later the term)
     const string REF_INTERN = 'phrase';
     // the external unique key for this reference

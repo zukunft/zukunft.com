@@ -1,24 +1,24 @@
 {
-    "id": "0A-1O+1P+1X+",
+    "id": "14-2R+2S+2a+",
     "description": "the geolocation of the initial development of zukunft.com",
     "phrases": [
         {
-            "id": 227,
+            "id": 294,
             "name": "zukunft.com",
             "class": "word"
         },
         {
-            "id": 140,
+            "id": 198,
             "name": "system configuration",
             "class": "triple"
         },
         {
-            "id": 218,
+            "id": 285,
             "name": "pod",
             "class": "word"
         },
         {
-            "id": 219,
+            "id": 286,
             "name": "point",
             "class": "word"
         }

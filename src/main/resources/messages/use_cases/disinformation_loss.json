@@ -1,0 +1,1195 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    "disinformation loss 2026"
+  ],
+  "description": "The calculator page of the potential loss of the disinformation row of the start page: 0.35 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.32 % that disinformation costs. The share of the public discourse that is disinformation is applied to the share of the GDP that governments spend, because these decisions rest on the public discourse; the value that such a decision loses gives the share of the world GDP lost, which times the world GDP is the loss per year. The three drivers are inputs with a slider.",
+  "words": [
+    {
+      "name": "disinformation"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "government"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "damage"
+    },
+    {
+      "name": "discourse"
+    },
+    {
+      "name": "public"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "government spending",
+      "from": "spending",
+      "verb": "of",
+      "to": "government",
+      "description": "all spending by the government on consumption, investment, and transfer payments.",
+      "refs": [
+        {
+          "name": "Government_spending",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "public discourse",
+      "from": "discourse",
+      "verb": "can be",
+      "to": "public"
+    },
+    {
+      "name": "disinformation loss",
+      "description": "the world GDP lost per year because disinformation lowers the quality of the decisions that rest on the public discourse; the base phrase of the loss calculator of disinformation with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "disinformation"
+    },
+    {
+      "name": "disinformation loss 2026",
+      "description": "the page phrase of the loss calculator of disinformation, which finds the lists and the texts of the page through disinformation loss",
+      "from": "disinformation loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "disinformation loss calculator",
+      "description": "the loss calculator makes the disinformation row of the start page more precise by the potential loss of disinformation",
+      "from": "disinformation loss 2026",
+      "verb": "refines",
+      "to": "disinformation"
+    },
+    {
+      "name": "disinformation loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the disinformation row of the start page and not its potential gain",
+      "from": "disinformation loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "disinformation loss discourse share",
+      "description": "the share of the public discourse that is disinformation, i.e. false information spread to deceive",
+      "from": "disinformation",
+      "verb": "is part of",
+      "to": "public discourse"
+    },
+    {
+      "name": "disinformation loss spending share",
+      "description": "the share of the world GDP that governments spend, the part of the economy that is steered by political decisions which rest on the public discourse",
+      "from": "government spending",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "disinformation loss influenced spending",
+      "description": "the share of the world GDP spent by governments on decisions that rest on disinformation: the share of the public discourse that is disinformation times the share of the GDP that governments spend",
+      "from": "disinformation",
+      "verb": "influences",
+      "to": "government spending"
+    },
+    {
+      "name": "disinformation loss decision damage",
+      "description": "the share of the value of a public spending decision that is lost if the decision rests on disinformation, e.g. by money spent on the wrong measure or by a measure taken too late",
+      "from": "disinformation",
+      "verb": "can cause",
+      "to": "damage"
+    },
+    {
+      "name": "disinformation loss GDP share",
+      "description": "the disinformation loss as share of the world GDP: the spending influenced by disinformation times the share of its value that is lost",
+      "from": "disinformation loss",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "disinformation loss per year",
+      "description": "the potential loss of disinformation in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "from": "disinformation loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field disinformation loss discourse share",
+      "from": "disinformation loss discourse share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field disinformation loss spending share",
+      "from": "disinformation loss spending share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field disinformation loss decision damage",
+      "from": "disinformation loss decision damage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "disinformation loss label",
+      "description": "Potential loss of disinformation",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss hint",
+      "description": "The disinformation row of the start page shows a potential loss of 0.35 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.32 % that disinformation costs. This page shows how the 0.32 % are built and lets you change the drivers.",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss more",
+      "description": "How much does disinformation cost the world economy each year? No study measures it as a whole, so the calculator builds the number from three drivers. Governments spend between 31.8 % of the GDP in the emerging market and middle-income economies and 41.3 % in the advanced economies {source:IMF Fiscal Monitor April 2023}, and these decisions rest on the public discourse. The start page assumes that 20 % of the public discourse is disinformation; the measured share of untrustworthy websites in the news diet of the Americans before the 2016 election was 6 % {source:Guess, Nyhan & Reifler (2020)}, and false news spreads farther and faster than the truth {source:Vosoughi, Roy & Aral (2018)}. The calculator assumes that a spending decision that rests on disinformation loses 4.4 % of its value. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of disinformation in trillion EUR per year, the number of the start page table. Change the three drivers with the sliders.",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "disinformation loss sources",
+      "description": "{source:IMF Fiscal Monitor April 2023}{source:Guess, Nyhan & Reifler (2020)}{source:Vosoughi, Roy & Aral (2018)}{source:IMF World Economic Outlook 2024}{source:CHEQ & Cavazos (2019) The economic cost of fake news}{source:Bruns et al. (2021) COVID-19 vaccine misinformation cost}",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "disinformation loss inputs",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "disinformation loss inputs label",
+      "description": "Your assumptions",
+      "from": "disinformation loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss input discourse share",
+      "from": "disinformation loss inputs",
+      "verb": "has a",
+      "to": "disinformation loss discourse share"
+    },
+    {
+      "name": "disinformation loss input discourse share label",
+      "description": "Share of the public discourse that is disinformation",
+      "from": "disinformation loss input discourse share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss input discourse share hint",
+      "description": "The 20 % of the start page are assumed; the untrustworthy websites were 6 % of the news diet of the Americans before the 2016 election {source:Guess, Nyhan & Reifler (2020)}, without the false posts on social media, where false news is 70 % more likely to be retweeted than the truth {source:Vosoughi, Roy & Aral (2018)}",
+      "from": "disinformation loss input discourse share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss input discourse share slider",
+      "from": "disinformation loss input discourse share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "disinformation loss input discourse share tag",
+      "description": "assumed, measured 6 % of the US news diet",
+      "from": "disinformation loss input discourse share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "disinformation loss input spending share",
+      "from": "disinformation loss inputs",
+      "verb": "has a",
+      "to": "disinformation loss spending share"
+    },
+    {
+      "name": "disinformation loss input spending share label",
+      "description": "Share of the GDP that governments spend",
+      "from": "disinformation loss input spending share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss input spending share hint",
+      "description": "General government expenditure 2023: 41.3 % of the GDP in the advanced economies and 31.8 % in the emerging market and middle-income economies {source:IMF Fiscal Monitor April 2023}; the world share of 36 % in between is assumed",
+      "from": "disinformation loss input spending share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss input spending share slider",
+      "from": "disinformation loss input spending share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "disinformation loss input spending share tag",
+      "description": "measured 31.8-41.3 %",
+      "from": "disinformation loss input spending share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "disinformation loss input spending share order",
+      "from": "disinformation loss input spending share",
+      "verb": "is follower of",
+      "to": "disinformation loss input discourse share"
+    },
+    {
+      "name": "disinformation loss input decision damage",
+      "from": "disinformation loss inputs",
+      "verb": "has a",
+      "to": "disinformation loss decision damage"
+    },
+    {
+      "name": "disinformation loss input decision damage label",
+      "description": "Value lost by a decision that rests on disinformation",
+      "from": "disinformation loss input decision damage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss input decision damage hint",
+      "description": "Share of the value of a public spending decision that is lost, e.g. by money spent on the wrong measure or by a measure taken too late; no study measures it, the 4.4 % are assumed so that the default reproduces the 0.32 % of the start page",
+      "from": "disinformation loss input decision damage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss input decision damage slider",
+      "from": "disinformation loss input decision damage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "disinformation loss input decision damage order",
+      "from": "disinformation loss input decision damage",
+      "verb": "is follower of",
+      "to": "disinformation loss input spending share"
+    },
+    {
+      "name": "disinformation loss assumptions",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "disinformation loss assumptions label",
+      "description": "Assumptions",
+      "from": "disinformation loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss assumption world GDP",
+      "from": "disinformation loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "disinformation loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "disinformation loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss assumption world GDP hint",
+      "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "disinformation loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss headline",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "disinformation loss headline label",
+      "description": "Potential loss of disinformation per year",
+      "from": "disinformation loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss headline hint",
+      "description": "Governments spend {result:disinformation loss spending share:0} % of the world GDP; if {result:disinformation loss discourse share:0} % of the public discourse is disinformation, {result:disinformation loss influenced spending:1} % of the world GDP is spent on decisions that rest on it. If such a decision loses {result:disinformation loss decision damage:1} % of its value, the world loses {result:disinformation loss GDP share:2} % of its GDP or {result:disinformation loss per year:2} trillion EUR per year. The start page table shows 0.35 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.32 %.",
+      "from": "disinformation loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss headline per year",
+      "from": "disinformation loss headline",
+      "verb": "with",
+      "to": "disinformation loss per year"
+    },
+    {
+      "name": "disinformation loss headline per year label",
+      "description": "Trillion EUR per year",
+      "from": "disinformation loss headline per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss headline GDP share",
+      "from": "disinformation loss headline",
+      "verb": "with",
+      "to": "disinformation loss GDP share"
+    },
+    {
+      "name": "disinformation loss headline GDP share label",
+      "description": "Share of the world GDP",
+      "from": "disinformation loss headline GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss headline GDP share order",
+      "from": "disinformation loss headline GDP share",
+      "verb": "is follower of",
+      "to": "disinformation loss headline per year"
+    },
+    {
+      "name": "disinformation loss headline influenced spending",
+      "from": "disinformation loss headline",
+      "verb": "with",
+      "to": "disinformation loss influenced spending"
+    },
+    {
+      "name": "disinformation loss headline influenced spending label",
+      "description": "Spending that rests on disinformation",
+      "from": "disinformation loss headline influenced spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss headline influenced spending order",
+      "from": "disinformation loss headline influenced spending",
+      "verb": "is follower of",
+      "to": "disinformation loss headline GDP share"
+    },
+    {
+      "name": "disinformation loss columns",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "disinformation loss columns label",
+      "description": "How the loss is built",
+      "from": "disinformation loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss column value",
+      "from": "disinformation loss columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "disinformation loss column value label",
+      "description": "Your case",
+      "from": "disinformation loss column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss row groups",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "disinformation loss rows share",
+      "from": "disinformation loss row groups",
+      "verb": "has a",
+      "to": "share"
+    },
+    {
+      "name": "disinformation loss rows share label",
+      "description": "Share of the GDP lost",
+      "from": "disinformation loss rows share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss row influenced spending",
+      "from": "disinformation loss rows share",
+      "verb": "has a",
+      "to": "disinformation loss influenced spending"
+    },
+    {
+      "name": "disinformation loss row influenced spending label",
+      "description": "Spending that rests on disinformation",
+      "from": "disinformation loss row influenced spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss row influenced spending hint",
+      "description": "share of the world GDP: the share of the public discourse that is disinformation times the share of the GDP that governments spend",
+      "from": "disinformation loss row influenced spending",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss row GDP share",
+      "from": "disinformation loss rows share",
+      "verb": "has a",
+      "to": "disinformation loss GDP share"
+    },
+    {
+      "name": "disinformation loss row GDP share label",
+      "description": "Share of the world GDP lost per year",
+      "from": "disinformation loss row GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss row GDP share hint",
+      "description": "the spending that rests on disinformation times the share of its value that is lost",
+      "from": "disinformation loss row GDP share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss row GDP share order",
+      "from": "disinformation loss row GDP share",
+      "verb": "is follower of",
+      "to": "disinformation loss row influenced spending"
+    },
+    {
+      "name": "disinformation loss rows loss",
+      "from": "disinformation loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "disinformation loss rows loss label",
+      "description": "Loss in money",
+      "from": "disinformation loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss rows loss order",
+      "from": "disinformation loss rows loss",
+      "verb": "is follower of",
+      "to": "disinformation loss rows share"
+    },
+    {
+      "name": "disinformation loss row world GDP",
+      "from": "disinformation loss rows loss",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "disinformation loss row world GDP label",
+      "description": "World GDP 2024",
+      "from": "disinformation loss row world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss row world GDP hint",
+      "description": "trillion EUR",
+      "from": "disinformation loss row world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss row per year",
+      "from": "disinformation loss rows loss",
+      "verb": "has a",
+      "to": "disinformation loss per year"
+    },
+    {
+      "name": "disinformation loss row per year label",
+      "description": "Potential loss of disinformation",
+      "from": "disinformation loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss row per year hint",
+      "description": "trillion EUR per year; the start page table shows 0.35, the world GDP of 110.05 trillion EUR times 0.32 %",
+      "from": "disinformation loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "disinformation loss row per year highlight",
+      "from": "disinformation loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "disinformation loss row per year order",
+      "from": "disinformation loss row per year",
+      "verb": "is follower of",
+      "to": "disinformation loss row world GDP"
+    },
+    {
+      "name": "disinformation loss detail tables",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "disinformation loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "disinformation loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss notes",
+      "from": "disinformation loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "disinformation loss notes label",
+      "description": "Notes",
+      "from": "disinformation loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss note discourse share",
+      "description": "Guess, Nyhan and Reifler link the web traffic of 2525 Americans in October and November 2016 to a survey: the untrustworthy websites were on average 6 % of the news diet and were largely consumed by a subset of the Americans {source:Guess, Nyhan & Reifler (2020)}. The measure counts the visits of websites only, not the false posts on social media, where false news spreads farther and faster than the truth {source:Vosoughi, Roy & Aral (2018)}, and it counts untrustworthy sources, not the share of their content that is false. The 20 % of the start page are therefore an assumption; with the measured 6 % and the other inputs unchanged the loss would be about 0.10 trillion EUR per year.",
+      "from": "disinformation loss notes",
+      "verb": "has a",
+      "to": "disinformation loss discourse share"
+    },
+    {
+      "name": "disinformation loss note discourse share label",
+      "description": "What is measured",
+      "from": "disinformation loss note discourse share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss note other estimates",
+      "description": "Other estimates count single damages instead of the decision quality. A report commissioned by the ad-security company CHEQ, not peer reviewed, puts the global cost of fake news at USD 78 billion or 72 billion EUR per year, about 0.07 % of the world GDP, from stock market losses, financial misinformation, reputation management and public health {source:CHEQ & Cavazos (2019) The economic cost of fake news}. The COVID-19 vaccine misinformation alone cost the United States between USD 50 and 300 million per day in 2021, 17 to 101 billion EUR if it lasted a year {source:Bruns et al. (2021) COVID-19 vaccine misinformation cost}. Both are below the 0.35 trillion EUR of the start page, which also counts the decisions that disinformation distorts without a single visible damage.",
+      "from": "disinformation loss notes",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "disinformation loss note other estimates label",
+      "description": "Other estimates",
+      "from": "disinformation loss note other estimates",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss note other estimates order",
+      "from": "disinformation loss note other estimates",
+      "verb": "is follower of",
+      "to": "disinformation loss note discourse share"
+    },
+    {
+      "name": "disinformation loss note model limits",
+      "description": "only the decisions on the government spending are counted, not the private decisions on health, savings or purchases that disinformation also distorts; every part of the government spending is assumed to rest on the public discourse to the same degree; the share of the discourse is applied as if each decision were influenced in proportion to it; the value lost by a decision is one assumed average for all kinds of spending; the world share of the government spending is assumed between the IMF group averages and not weighted by the GDP of the countries",
+      "from": "disinformation loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "disinformation loss note model limits label",
+      "description": "Model limits",
+      "from": "disinformation loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "disinformation loss note model limits order",
+      "from": "disinformation loss note model limits",
+      "verb": "is follower of",
+      "to": "disinformation loss note other estimates"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "disinformation loss influenced spending formula",
+      "description": "the share of the world GDP spent by governments on decisions that rest on disinformation: the share of the public discourse that is disinformation times the share of the GDP that governments spend",
+      "expression": "\"disinformation loss influenced spending\",\"percent\" = \"disinformation loss discourse share\" * \"disinformation loss spending share\"",
+      "latex": "\\text{disinformation loss influenced spending} = \\text{disinformation loss discourse share} \\cdot \\text{disinformation loss spending share}",
+      "assigned": [
+        "disinformation loss discourse share",
+        "disinformation loss spending share"
+      ]
+    },
+    {
+      "name": "disinformation loss GDP share formula",
+      "description": "the share of the world GDP lost per year: the spending that rests on disinformation times the share of its value that such a decision loses",
+      "expression": "\"disinformation loss GDP share\",\"percent\" = \"disinformation loss influenced spending\" * \"disinformation loss decision damage\"",
+      "latex": "\\text{disinformation loss GDP share} = \\text{disinformation loss influenced spending} \\cdot \\text{disinformation loss decision damage}",
+      "assigned": [
+        "disinformation loss influenced spending",
+        "disinformation loss decision damage"
+      ]
+    },
+    {
+      "name": "disinformation loss per year formula",
+      "description": "the potential loss of disinformation in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "expression": "\"disinformation loss per year\",\"trillion\",\"EUR\" = \"disinformation loss GDP share\" * \"world GDP\"",
+      "latex": "\\text{disinformation loss per year} = \\text{disinformation loss GDP share} \\cdot \\text{world GDP}",
+      "assigned_word": "disinformation loss GDP share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IMF Fiscal Monitor April 2023",
+      "description": "International Monetary Fund (2023): Fiscal Monitor April 2023, On the Path to Policy Normalization, Methodological and Statistical Appendix. General government expenditure in percent of the GDP 2023: 41.3 for the average of the advanced economies (Table A6) and 31.8 for the average of the emerging market and middle-income economies (Table A14).",
+      "url": "https://imf.org/-/media/Files/Publications/fiscal-monitor/2023/April/English/msa.ashx",
+      "type": "PDF"
+    },
+    {
+      "name": "Guess, Nyhan & Reifler (2020)",
+      "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Survey of 2525 Americans and web traffic data of October and November 2016: the untrustworthy websites made up a small share of the information diets on average and were largely consumed by a subset of Americans; as stated by the press release of the University of Exeter of March 2020, less than half of all Americans visited an untrustworthy website and these websites were only six percent of all Americans' news diets on average.",
+      "doi": "10.1038/s41562-020-0833-x"
+    },
+    {
+      "name": "Vosoughi, Roy & Aral (2018)",
+      "description": "Vosoughi, S., Roy, D., Aral, S. (2018): The spread of true and false news online. Science 359(6380), 1146-1151. All about 126'000 fact-checked news cascades on Twitter from 2006 to 2017, tweeted by about 3 million people more than 4.5 million times: falsehood diffused significantly farther, faster, deeper and more broadly than the truth in all categories; false news was 70 percent more likely to be retweeted than the truth, and the truth took about six times as long as falsehood to reach 1500 people (figures as stated by the MIT research brief of the authors).",
+      "doi": "10.1126/science.aap9559"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
+      "description": "CHEQ, Cavazos, R. (University of Baltimore) (2019): The Economic Cost of Bad Actors on the Internet: Fake News. A report commissioned by the ad-security company CHEQ, not peer reviewed: the global cost of fake news is USD 78 billion per year, the sum of USD 39 billion stock market losses (up to 0.05 percent of the stock market value at risk, from past cases), USD 17 billion financial misinformation in the US retirement savings, USD 9.54 billion reputation management (the projected size of a whole market segment), USD 9 billion public health misinformation in the US (the cost of all vaccine-preventable diseases of adults), USD 3 billion platform safety, USD 400 million political spend and USD 250 million brand safety; several items are not costs caused by fake news, so the total is a weak indication only.",
+      "url": "https://info.cheq.ai/hubfs/Research/THE_ECONOMIC_COST_Fake_News_final.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "Bruns et al. (2021) COVID-19 vaccine misinformation cost",
+      "description": "Bruns, R., Hosangadi, D., Trotochaud, M., Sell, T. K. (2021): COVID-19 Vaccine Misinformation and Disinformation Costs an Estimated $50 to $300 Million Each Day. Johns Hopkins Center for Health Security, October 2021. The total voluntary nonvaccination has caused at least USD 1 billion of harm each day in the United States since May 2021 (hospitalizations and the valuation of lives lost and long-term morbidity after the HHS regulatory impact method); misinformation and disinformation cause an assumed 5 to 30 percent of the voluntary nonvaccination, so between 2 and 12 million of the 43 million unvaccinated US adults and between USD 50 and 300 million of harm each day; a conservative preliminary estimate, not peer reviewed.",
+      "url": "https://centerforhealthsecurity.org/sites/default/files/2023-02/20211020-misinformation-disinformation-cost.pdf",
+      "type": "PDF"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "disinformation loss discourse share"
+      ],
+      "number": "0.5"
+    },
+    {
+      "words": [
+        "field limit down",
+        "disinformation loss discourse share"
+      ],
+      "number": "0"
+    },
+    {
+      "words": [
+        "field step",
+        "disinformation loss discourse share"
+      ],
+      "number": "0.01"
+    },
+    {
+      "words": [
+        "field limit up",
+        "disinformation loss spending share"
+      ],
+      "number": "0.6"
+    },
+    {
+      "words": [
+        "field limit down",
+        "disinformation loss spending share"
+      ],
+      "number": "0.1"
+    },
+    {
+      "words": [
+        "field step",
+        "disinformation loss spending share"
+      ],
+      "number": "0.01"
+    },
+    {
+      "words": [
+        "field limit up",
+        "disinformation loss decision damage"
+      ],
+      "number": "0.2"
+    },
+    {
+      "words": [
+        "field limit down",
+        "disinformation loss decision damage"
+      ],
+      "number": "0"
+    },
+    {
+      "words": [
+        "field step",
+        "disinformation loss decision damage"
+      ],
+      "number": "0.001"
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "disinformation loss influenced spending"
+      ],
+      "number": "1"
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "disinformation loss GDP share"
+      ],
+      "number": "2"
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "disinformation loss per year"
+      ],
+      "number": "2"
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "disinformation loss 2026",
+        "disinformation loss discourse share"
+      ],
+      "description": "the 20 percent of the public discourse that the start page assumes to be disinformation (problem_disinformation.json); the measured share of untrustworthy websites in the US news diet of 2016 is 6 percent (Guess, Nyhan & Reifler 2020)",
+      "number": "0.2"
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "disinformation loss 2026",
+        "disinformation loss spending share"
+      ],
+      "source": "IMF Fiscal Monitor April 2023",
+      "description": "the world share of the general government expenditure in the GDP, assumed between the 2023 averages of 41.3 percent for the advanced economies and 31.8 percent for the emerging market and middle-income economies of the IMF Fiscal Monitor April 2023",
+      "number": "0.36"
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "disinformation loss 2026",
+        "disinformation loss decision damage"
+      ],
+      "description": "the share of the value of a public spending decision lost if it rests on disinformation; no study measures it, so it is assumed such that with the 20 percent discourse share and the 36 percent spending share the loss is the 0.318 percent of the world GDP of the start page",
+      "number": "0.044"
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "disinformation loss 2026",
+        "world GDP"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars",
+      "number": "110.047109"
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "disinformation loss 2026",
+        "assumed",
+        "disinformation loss discourse share",
+        "disinformation loss spending share",
+        "percent"
+      ],
+      "formula": "disinformation loss influenced spending formula",
+      "words": [
+        "disinformation loss 2026",
+        "disinformation loss influenced spending",
+        "percent"
+      ],
+      "number": "0.072",
+      "note": "0.2 * 0.36"
+    },
+    {
+      "context": [
+        "disinformation loss 2026",
+        "assumed",
+        "disinformation loss decision damage",
+        "disinformation loss influenced spending",
+        "percent"
+      ],
+      "formula": "disinformation loss GDP share formula",
+      "words": [
+        "disinformation loss 2026",
+        "disinformation loss GDP share",
+        "percent"
+      ],
+      "number": "0.003168",
+      "note": "0.072 * 0.044"
+    },
+    {
+      "context": [
+        "disinformation loss 2026",
+        "2024",
+        "EUR",
+        "disinformation loss GDP share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "disinformation loss per year formula",
+      "words": [
+        "disinformation loss 2026",
+        "disinformation loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.348629",
+      "note": "0.003168 * 110.047109"
+    }
+  ]
+}

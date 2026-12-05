@@ -152,8 +152,7 @@
       "description": "fixed regular payment for work"
     },
     {
-      "name": "month",
-      "type": "measure_unit"
+      "name": "month"
     },
     {
       "name": "company"
@@ -322,8 +321,7 @@
     },
     {
       "name": "GWh",
-      "type": "measure_unit",
-      "description": "gigawatt hour, unit of energy"
+      "type": "measure_unit"
     },
     {
       "name": "region"
@@ -447,7 +445,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q12796",
+          "name": "Q12638",
           "type": "wikidata"
         }
       ]
@@ -506,6 +504,51 @@
     },
     {
       "name": "Swiss"
+    },
+    {
+      "name": "national"
+    },
+    {
+      "name": "count"
+    },
+    {
+      "name": "multiplier",
+      "description": "a number by which another number is multiplied, e.g. the tax multiplier in percent of the simple tax"
+    },
+    {
+      "name": "rented",
+      "description": "qualifier: let to a tenant for a rent"
+    },
+    {
+      "name": "modal",
+      "description": "qualifier: relating to the mode of transport, e.g. walking, cycling, public or motorised transport"
+    },
+    {
+      "name": "individual",
+      "description": "qualifier: used by a single person or household"
+    },
+    {
+      "name": "motorised",
+      "description": "qualifier: driven by an engine"
+    },
+    {
+      "name": "primary"
+    },
+    {
+      "name": "secondary"
+    },
+    {
+      "name": "expenditure"
+    },
+    {
+      "name": "settlement"
+    },
+    {
+      "name": "consumption"
+    },
+    {
+      "name": "council",
+      "description": "a group of people elected or appointed to govern, legislate or advise"
     }
   ],
   "triples": [
@@ -562,49 +605,25 @@
       "to": "city"
     },
     {
-      "name": "area of Zurich (canton)",
-      "from": "area",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "area rank of Zurich (canton)",
+      "name": "area rank",
       "from": "rank",
       "verb": "of",
       "to": "area"
     },
     {
-      "name": "highest elevation of Zurich (canton)",
+      "name": "highest elevation",
       "from": "elevation",
       "verb": "kind of",
       "to": "highest"
     },
     {
-      "name": "lowest elevation of Zurich (canton)",
+      "name": "lowest elevation",
       "from": "elevation",
       "verb": "kind of",
       "to": "lowest"
     },
     {
-      "name": "number of districts",
-      "from": "district",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "number of municipalities",
-      "from": "municipality",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "population of Zurich (canton)",
-      "from": "population",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "population rank of Zurich (canton)",
+      "name": "population rank",
       "from": "rank",
       "verb": "of",
       "to": "population"
@@ -616,22 +635,35 @@
       "to": "population"
     },
     {
-      "name": "population growth per year",
+      "name": "population growth",
       "from": "growth",
-      "verb": "per",
-      "to": "year"
+      "verb": "of",
+      "to": "population"
     },
     {
-      "name": "foreign population share",
-      "from": "population",
+      "name": "foreign nationals",
+      "from": "national",
       "verb": "kind of",
-      "to": "foreign"
+      "to": "foreign",
+      "refs": [
+        {
+          "name": "Foreign_national",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
-      "name": "number of nationalities present in Zurich (canton)",
-      "from": "nationality",
-      "verb": "in",
-      "to": "Zurich (canton)"
+      "name": "foreign count",
+      "from": "count",
+      "verb": "of",
+      "to": "foreign nationals",
+      "description": "number of foreign nationals"
+    },
+    {
+      "name": "foreign share",
+      "from": "share",
+      "verb": "of",
+      "to": "foreign nationals"
     },
     {
       "name": "median age",
@@ -640,40 +672,16 @@
       "to": "age"
     },
     {
-      "name": "male population share",
-      "from": "male",
-      "verb": "kind of",
-      "to": "population"
-    },
-    {
-      "name": "female population share",
-      "from": "female",
-      "verb": "kind of",
-      "to": "population"
-    },
-    {
       "name": "annual births",
       "from": "birth",
       "verb": "per",
       "to": "year"
     },
     {
-      "name": "number of households in Zurich (canton)",
-      "from": "household",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
       "name": "average household size",
       "from": "inhabitant",
       "verb": "per",
       "to": "household"
-    },
-    {
-      "name": "German language share",
-      "from": "German",
-      "verb": "kind of",
-      "to": "language"
     },
     {
       "name": "square kilometre",
@@ -764,12 +772,6 @@
       ]
     },
     {
-      "name": "GDP of Zurich (canton)",
-      "from": "gross domestic product",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
       "name": "GDP rank",
       "from": "rank",
       "verb": "of",
@@ -782,46 +784,22 @@
       "to": "inhabitant"
     },
     {
-      "name": "GDP per capita of Zurich (canton)",
-      "from": "GDP per capita",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "unemployment rate of Zurich (canton)",
-      "from": "unemployment",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "number of employees in Zurich (canton)",
-      "from": "employee",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "full‑time equivalent jobs in Zurich (canton)",
-      "from": "full‑time equivalent",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "services share of employment",
-      "from": "service",
+      "name": "service sector",
+      "from": "sector",
       "verb": "kind of",
-      "to": "sector"
+      "to": "service"
     },
     {
-      "name": "industry share of employment",
-      "from": "industry",
+      "name": "industry sector",
+      "from": "sector",
       "verb": "kind of",
-      "to": "sector"
+      "to": "industry"
     },
     {
-      "name": "agriculture share of employment",
-      "from": "agriculture",
+      "name": "agriculture sector",
+      "from": "sector",
       "verb": "kind of",
-      "to": "sector"
+      "to": "agriculture"
     },
     {
       "name": "median monthly salary",
@@ -830,46 +808,28 @@
       "to": "month"
     },
     {
-      "name": "number of companies in Zurich (canton)",
-      "from": "company",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "number of startups in Zurich (canton)",
-      "from": "startup",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
       "name": "patent applications per 10 000",
       "from": "patent",
       "verb": "per",
       "to": "inhabitant"
     },
     {
-      "name": "total canton budget",
-      "from": "budget",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "gross canton debt",
+      "name": "gross debt",
       "from": "debt",
-      "verb": "of",
-      "to": "Zurich (canton)"
+      "verb": "kind of",
+      "to": "gross"
     },
     {
-      "name": "cantonal profit tax rate",
+      "name": "profit tax",
       "from": "tax",
       "verb": "kind of",
       "to": "profit"
     },
     {
-      "name": "cantonal tax multiplier",
-      "from": "tax",
-      "verb": "in",
-      "to": "Zurich (canton)"
+      "name": "tax multiplier",
+      "from": "multiplier",
+      "verb": "of",
+      "to": "tax"
     },
     {
       "name": "AAA credit rating",
@@ -878,16 +838,10 @@
       "to": "Zurich (canton)"
     },
     {
-      "name": "number of dwellings in Zurich (canton)",
+      "name": "rented dwelling",
       "from": "dwelling",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "rented dwellings share",
-      "from": "apartment",
       "verb": "kind of",
-      "to": "rent"
+      "to": "rented"
     },
     {
       "name": "average monthly rent",
@@ -915,52 +869,16 @@
       "to": "apartment"
     },
     {
-      "name": "public road network length",
+      "name": "public road",
       "from": "road",
       "verb": "kind of",
-      "to": "kilometre"
+      "to": "public"
     },
     {
-      "name": "railway network length",
-      "from": "railway",
+      "name": "modal share",
+      "from": "share",
       "verb": "kind of",
-      "to": "kilometre"
-    },
-    {
-      "name": "public transport modal share",
-      "from": "public transport",
-      "verb": "kind of",
-      "to": "sector"
-    },
-    {
-      "name": "number of primary schools in Zurich (canton)",
-      "from": "school",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "number of universities in Zurich (canton)",
-      "from": "university",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "number of students in Zurich (canton)",
-      "from": "student",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "research expenditure share",
-      "from": "research",
-      "verb": "kind of",
-      "to": "gross domestic product"
-    },
-    {
-      "name": "number of hospitals in Zurich (canton)",
-      "from": "hospital",
-      "verb": "in",
-      "to": "Zurich (canton)"
+      "to": "modal"
     },
     {
       "name": "doctors per 1000 inhabitants",
@@ -975,27 +893,9 @@
       "to": "birth"
     },
     {
-      "name": "forest share of area",
-      "from": "forest",
-      "verb": "kind of",
-      "to": "area"
-    },
-    {
-      "name": "agricultural share of area",
-      "from": "agricultural",
-      "verb": "kind of",
-      "to": "area"
-    },
-    {
-      "name": "settlement share of area",
-      "from": "area",
-      "verb": "kind of",
-      "to": "rank"
-    },
-    {
-      "name": "area of Lake Zurich",
-      "from": "area",
-      "verb": "of",
+      "name": "Lake Zurich",
+      "from": "Zurich",
+      "verb": "is a",
       "to": "lake"
     },
     {
@@ -1003,24 +903,6 @@
       "from": "carbon dioxide",
       "verb": "per",
       "to": "inhabitant"
-    },
-    {
-      "name": "renewable electricity share",
-      "from": "renewable",
-      "verb": "kind of",
-      "to": "electricity"
-    },
-    {
-      "name": "total electricity consumption",
-      "from": "electricity",
-      "verb": "in",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "waste recycling rate",
-      "from": "recycling",
-      "verb": "of",
-      "to": "waste"
     },
     {
       "name": "annual tourist overnight stays",
@@ -1035,33 +917,15 @@
       "to": "inhabitant"
     },
     {
-      "name": "Mercer quality of life rank",
+      "name": "quality of life rank",
       "from": "rank",
       "verb": "of",
       "to": "quality of life"
     },
     {
-      "name": "Human Development Index value",
-      "from": "human development index",
-      "verb": "kind of",
-      "to": "index"
-    },
-    {
-      "name": "Gini coefficient of Zurich (canton)",
-      "from": "Gini coefficient",
+      "name": "cantonal council",
+      "from": "council",
       "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "cantonal council seats total",
-      "from": "seat",
-      "verb": "in",
-      "to": "canton"
-    },
-    {
-      "name": "executive councillors total",
-      "from": "councillor",
-      "verb": "in",
       "to": "canton"
     },
     {
@@ -1074,7 +938,7 @@
       "name": "GDP per capita rank",
       "from": "rank",
       "verb": "of",
-      "to": "GDP per capita of Zurich (canton)"
+      "to": "GDP per capita"
     },
     {
       "name": "real GDP growth",
@@ -1095,14 +959,14 @@
       "to": "salary"
     },
     {
-      "name": "highest municipal tax multiplier",
-      "from": "tax",
+      "name": "highest tax multiplier",
+      "from": "tax multiplier",
       "verb": "kind of",
       "to": "highest"
     },
     {
-      "name": "lowest municipal tax multiplier",
-      "from": "tax",
+      "name": "lowest tax multiplier",
+      "from": "tax multiplier",
       "verb": "kind of",
       "to": "lowest"
     },
@@ -1113,22 +977,10 @@
       "to": "birth"
     },
     {
-      "name": "motorised individual transport share",
-      "from": "share",
-      "verb": "of",
-      "to": "road"
-    },
-    {
       "name": "number of acute care beds",
       "from": "bed",
       "verb": "in",
       "to": "hospital"
-    },
-    {
-      "name": "number of secondary schools",
-      "from": "school",
-      "verb": "in",
-      "to": "canton"
     },
     {
       "name": "owner‑occupied dwellings share",
@@ -1137,87 +989,34 @@
       "to": "dwelling"
     },
     {
-      "name": "share of population 0–19",
-      "from": "population",
-      "verb": "kind of",
-      "to": "age 0 to 19"
-    },
-    {
-      "name": "share of population 20–64",
-      "from": "population",
-      "verb": "kind of",
-      "to": "age 20 to 64"
-    },
-    {
-      "name": "share of population 65+",
-      "from": "population",
-      "verb": "kind of",
-      "to": "age 65 plus"
-    },
-    {
       "name": "tertiary education attainment 25–64",
       "from": "student",
       "verb": "in",
       "to": "university"
     },
     {
-      "name": "walking modal share",
-      "from": "share",
-      "verb": "of",
-      "to": "walking"
-    },
-    {
-      "name": "bicycle modal share",
-      "from": "share",
-      "verb": "of",
-      "to": "bicycle"
-    },
-    {
-      "name": "water share of area",
-      "from": "share",
-      "verb": "of",
-      "to": "water"
-    },
-    {
       "name": "year of accession to Confederation",
       "from": "year",
       "verb": "of",
       "to": "Switzerland"
-    },
-    {
-      "name": "median age of Zurich (canton)",
-      "from": "median age",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "annual births of Zurich (canton)",
-      "from": "annual births",
-      "verb": "of",
-      "to": "Zurich (canton)"
-    },
-    {
-      "name": "GDP rank of Zurich (canton)",
-      "from": "rank",
-      "verb": "of",
-      "to": "GDP of Zurich (canton)"
     }
   ],
   "formulas": [
     {
       "name": "population density formula",
       "description": "the number of inhabitants per square kilometre of the canton of Zurich, which shows how crowded the canton is compared to other cantons and countries",
-      "expression": "\"population density\" = \"population of Zurich (canton)\" / \"area of Zurich (canton)\"",
+      "expression": "\"population density\" = \"population\" / \"area\"",
       "assigned": [
-        "population of Zurich (canton)",
-        "area of Zurich (canton)"
+        "Zurich (canton)"
       ]
     },
     {
-      "name": "foreign nationals count formula",
-      "description": "the number of inhabitants without Swiss citizenship, calculated from the total population and the foreign share given in percent",
-      "expression": "\"foreign\" = \"population\" * \"percent\" / 100",
-      "assigned_word": "foreign population share"
+      "name": "foreign count (formula)",
+      "description": "the number of inhabitants without Swiss citizenship, the population multiplied by the foreign share given as a ratio",
+      "expression": "\"foreign count\" = \"population\" * \"foreign share\"",
+      "assigned": [
+        "Zurich (canton)"
+      ]
     }
   ],
   "sources": [
@@ -1259,7 +1058,8 @@
   "values": [
     {
       "words": [
-        "area of Zurich (canton)",
+        "Zurich (canton)",
+        "area",
         "square kilometre",
         "2024"
       ],
@@ -1268,7 +1068,8 @@
     },
     {
       "words": [
-        "area rank of Zurich (canton)",
+        "Zurich (canton)",
+        "area rank",
         "Switzerland",
         "2024"
       ],
@@ -1277,7 +1078,8 @@
     },
     {
       "words": [
-        "highest elevation of Zurich (canton)",
+        "Zurich (canton)",
+        "highest elevation",
         "metre",
         "Schnebelhorn"
       ],
@@ -1286,7 +1088,8 @@
     },
     {
       "words": [
-        "lowest elevation of Zurich (canton)",
+        "Zurich (canton)",
+        "lowest elevation",
         "metre",
         "Rhine Weiach"
       ],
@@ -1296,8 +1099,7 @@
     {
       "words": [
         "district",
-        "Zurich",
-        "canton"
+        "Zurich (canton)"
       ],
       "number": "12",
       "source": "Statistik Kanton Zürich 2025"
@@ -1305,8 +1107,7 @@
     {
       "words": [
         "municipality",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025"
       ],
       "number": "160",
@@ -1314,7 +1115,8 @@
     },
     {
       "words": [
-        "population of Zurich (canton)",
+        "Zurich (canton)",
+        "population",
         "2024‑12‑31"
       ],
       "number": "1615112",
@@ -1322,7 +1124,8 @@
     },
     {
       "words": [
-        "population of Zurich (canton)",
+        "Zurich (canton)",
+        "population",
         "2025‑09‑30"
       ],
       "number": "1630151",
@@ -1330,7 +1133,8 @@
     },
     {
       "words": [
-        "population rank of Zurich (canton)",
+        "Zurich (canton)",
+        "population rank",
         "Switzerland"
       ],
       "number": "1",
@@ -1338,6 +1142,7 @@
     },
     {
       "words": [
+        "Zurich (canton)",
         "population density",
         "inhabitant",
         "square kilometre",
@@ -1348,9 +1153,8 @@
     },
     {
       "words": [
-        "population growth per year",
-        "Zurich",
-        "canton",
+        "population growth",
+        "Zurich (canton)",
         "2025",
         "percent"
       ],
@@ -1359,9 +1163,8 @@
     },
     {
       "words": [
-        "population growth per year",
-        "Zurich",
-        "canton",
+        "population growth",
+        "Zurich (canton)",
         "2024",
         "percent"
       ],
@@ -1370,10 +1173,8 @@
     },
     {
       "words": [
-        "population",
-        "foreign",
-        "Zurich",
-        "canton",
+        "foreign share",
+        "Zurich (canton)",
         "2025",
         "percent"
       ],
@@ -1382,10 +1183,8 @@
     },
     {
       "words": [
-        "population",
-        "foreign",
-        "Zurich",
-        "canton",
+        "foreign share",
+        "Zurich (canton)",
         "2024",
         "percent"
       ],
@@ -1395,8 +1194,7 @@
     {
       "words": [
         "nationality",
-        "Zurich",
-        "canton"
+        "Zurich (canton)"
       ],
       "number": "180",
       "source": "Statistik Kanton Zürich 2025"
@@ -1404,8 +1202,7 @@
     {
       "words": [
         "median age",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "year",
         "2024"
       ],
@@ -1416,8 +1213,7 @@
       "words": [
         "male",
         "population",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024",
         "percent"
       ],
@@ -1428,8 +1224,7 @@
       "words": [
         "female",
         "population",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024",
         "percent"
       ],
@@ -1462,8 +1257,7 @@
       "words": [
         "population",
         "age 0 to 19",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025",
         "percent"
       ],
@@ -1474,8 +1268,7 @@
       "words": [
         "population",
         "age 20 to 64",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025",
         "percent"
       ],
@@ -1486,8 +1279,7 @@
       "words": [
         "population",
         "age 65 plus",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025",
         "percent"
       ],
@@ -1497,8 +1289,7 @@
     {
       "words": [
         "annual births",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "15420",
@@ -1507,8 +1298,7 @@
     {
       "words": [
         "household",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "742000",
@@ -1517,8 +1307,7 @@
     {
       "words": [
         "average household size",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "inhabitant",
         "2024"
       ],
@@ -1529,8 +1318,7 @@
       "words": [
         "German",
         "language",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent"
       ],
       "number": "0.815",
@@ -1539,8 +1327,7 @@
     {
       "words": [
         "gross domestic product",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "billion",
         "Swiss franc",
         "2022"
@@ -1550,10 +1337,8 @@
     },
     {
       "words": [
-        "rank",
-        "gross domestic product",
-        "Zurich",
-        "canton",
+        "GDP rank",
+        "Zurich (canton)",
         "Switzerland",
         "2022"
       ],
@@ -1563,8 +1348,7 @@
     {
       "words": [
         "gross domestic product",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent",
         "Switzerland",
         "2022"
@@ -1575,8 +1359,7 @@
     {
       "words": [
         "GDP per capita",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "Swiss franc",
         "2022"
       ],
@@ -1585,10 +1368,8 @@
     },
     {
       "words": [
-        "rank",
-        "GDP per capita",
-        "Zurich",
-        "canton",
+        "GDP per capita rank",
+        "Zurich (canton)",
         "Switzerland",
         "2022"
       ],
@@ -1598,8 +1379,7 @@
     {
       "words": [
         "real GDP growth",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024",
         "percent"
       ],
@@ -1609,8 +1389,7 @@
     {
       "words": [
         "unemployment",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2026‑01",
         "percent"
       ],
@@ -1620,8 +1399,7 @@
     {
       "words": [
         "unemployment",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025",
         "percent"
       ],
@@ -1631,8 +1409,7 @@
     {
       "words": [
         "employee",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2023"
       ],
       "number": "928400",
@@ -1641,8 +1418,7 @@
     {
       "words": [
         "full‑time equivalent",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2023"
       ],
       "number": "786200",
@@ -1650,9 +1426,9 @@
     },
     {
       "words": [
-        "services share of employment",
-        "Zurich",
-        "canton",
+        "employment",
+        "service sector",
+        "Zurich (canton)",
         "2023",
         "percent"
       ],
@@ -1661,9 +1437,9 @@
     },
     {
       "words": [
-        "industry share of employment",
-        "Zurich",
-        "canton",
+        "employment",
+        "industry sector",
+        "Zurich (canton)",
         "2023",
         "percent"
       ],
@@ -1672,9 +1448,9 @@
     },
     {
       "words": [
-        "agriculture share of employment",
-        "Zurich",
-        "canton",
+        "employment",
+        "agriculture sector",
+        "Zurich (canton)",
         "2023",
         "percent"
       ],
@@ -1684,8 +1460,7 @@
     {
       "words": [
         "median monthly salary",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "Swiss franc",
         "2024"
       ],
@@ -1695,8 +1470,7 @@
     {
       "words": [
         "gender pay gap",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent",
         "2024"
       ],
@@ -1706,8 +1480,7 @@
     {
       "words": [
         "company",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025"
       ],
       "number": "98600",
@@ -1716,8 +1489,7 @@
     {
       "words": [
         "startup",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "2150",
@@ -1726,8 +1498,7 @@
     {
       "words": [
         "patent applications per 10 000",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2023"
       ],
       "number": "18.4",
@@ -1736,8 +1507,7 @@
     {
       "words": [
         "budget",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "billion",
         "Swiss franc",
         "2026"
@@ -1747,9 +1517,8 @@
     },
     {
       "words": [
-        "gross canton debt",
-        "Zurich",
-        "canton",
+        "gross debt",
+        "Zurich (canton)",
         "billion",
         "Swiss franc",
         "2024"
@@ -1760,8 +1529,7 @@
     {
       "words": [
         "debt to revenue ratio",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent",
         "2024"
       ],
@@ -1770,9 +1538,8 @@
     },
     {
       "words": [
-        "cantonal profit tax rate",
-        "Zurich",
-        "canton",
+        "profit tax",
+        "Zurich (canton)",
         "percent",
         "2025"
       ],
@@ -1781,29 +1548,28 @@
     },
     {
       "words": [
-        "cantonal profit tax rate",
-        "Zurich",
-        "canton",
+        "profit tax",
+        "Zurich (canton)",
         "percent",
         "2026"
       ],
-      "number": "0.06",
+      "number": "0.07",
       "source": "Statistik Kanton Zürich 2025"
     },
     {
       "words": [
-        "cantonal tax multiplier",
-        "Zurich",
-        "canton",
+        "tax multiplier",
+        "Zurich (canton)",
         "percent",
         "2025"
       ],
-      "number": "1.19",
+      "number": "0.98",
       "source": "Statistik Kanton Zürich 2025"
     },
     {
       "words": [
-        "lowest municipal tax multiplier",
+        "lowest tax multiplier",
+        "municipality",
         "Kilchberg",
         "percent",
         "2025"
@@ -1813,7 +1579,8 @@
     },
     {
       "words": [
-        "highest municipal tax multiplier",
+        "highest tax multiplier",
+        "municipality",
         "Maschwanden",
         "percent",
         "2025"
@@ -1824,8 +1591,7 @@
     {
       "words": [
         "AAA credit rating",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "S&P",
         "Fitch",
         "2025"
@@ -1836,8 +1602,7 @@
     {
       "words": [
         "dwelling",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "768300",
@@ -1845,9 +1610,8 @@
     },
     {
       "words": [
-        "rented dwellings share",
-        "Zurich",
-        "canton",
+        "rented dwelling",
+        "Zurich (canton)",
         "percent",
         "2024"
       ],
@@ -1857,8 +1621,7 @@
     {
       "words": [
         "owner‑occupied dwellings share",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent",
         "2024"
       ],
@@ -1868,8 +1631,7 @@
     {
       "words": [
         "average monthly rent",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "Swiss franc",
         "2024"
       ],
@@ -1879,8 +1641,7 @@
     {
       "words": [
         "apartment price per m²",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "Swiss franc",
         "2025"
       ],
@@ -1890,19 +1651,17 @@
     {
       "words": [
         "housing vacancy rate",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2025‑06",
         "percent"
       ],
-      "number": "0.0018",
+      "number": "0.0048",
       "source": "Statistik Kanton Zürich 2025"
     },
     {
       "words": [
-        "public road network length",
-        "Zurich",
-        "canton",
+        "public road",
+        "Zurich (canton)",
         "kilometre"
       ],
       "number": "4180",
@@ -1910,9 +1669,8 @@
     },
     {
       "words": [
-        "railway network length",
-        "Zurich",
-        "canton",
+        "railway",
+        "Zurich (canton)",
         "kilometre"
       ],
       "number": "520",
@@ -1920,9 +1678,9 @@
     },
     {
       "words": [
-        "public transport modal share",
-        "Zurich",
-        "canton",
+        "public transport",
+        "modal share",
+        "Zurich (canton)",
         "percent",
         "2023"
       ],
@@ -1931,9 +1689,11 @@
     },
     {
       "words": [
-        "motorised individual transport share",
-        "Zurich",
-        "canton",
+        "motorised",
+        "individual",
+        "transport",
+        "modal share",
+        "Zurich (canton)",
         "percent",
         "2023"
       ],
@@ -1942,9 +1702,9 @@
     },
     {
       "words": [
-        "bicycle modal share",
-        "Zurich",
-        "canton",
+        "bicycle",
+        "modal share",
+        "Zurich (canton)",
         "percent",
         "2023"
       ],
@@ -1953,9 +1713,9 @@
     },
     {
       "words": [
-        "walking modal share",
-        "Zurich",
-        "canton",
+        "walking",
+        "modal share",
+        "Zurich (canton)",
         "percent",
         "2023"
       ],
@@ -1964,9 +1724,9 @@
     },
     {
       "words": [
-        "number of primary schools in Zurich (canton)",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
+        "primary",
+        "school",
         "2024"
       ],
       "number": "252",
@@ -1974,9 +1734,9 @@
     },
     {
       "words": [
-        "number of secondary schools",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
+        "secondary",
+        "school",
         "2024"
       ],
       "number": "87",
@@ -1985,8 +1745,7 @@
     {
       "words": [
         "university",
-        "Zurich",
-        "canton"
+        "Zurich (canton)"
       ],
       "number": "4",
       "source": "Statistik Kanton Zürich 2025"
@@ -1994,8 +1753,7 @@
     {
       "words": [
         "student",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "88500",
@@ -2004,8 +1762,7 @@
     {
       "words": [
         "tertiary education attainment 25–64",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent"
       ],
       "number": "0.423",
@@ -2013,10 +1770,11 @@
     },
     {
       "words": [
-        "research expenditure share",
-        "Zurich",
-        "canton",
+        "research",
+        "expenditure",
+        "Zurich (canton)",
         "percent",
+        "GDP",
         "2022"
       ],
       "number": "0.038",
@@ -2025,8 +1783,7 @@
     {
       "words": [
         "hospital",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "28",
@@ -2035,8 +1792,7 @@
     {
       "words": [
         "number of acute care beds",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2024"
       ],
       "number": "6420",
@@ -2045,8 +1801,7 @@
     {
       "words": [
         "doctors per 1000 inhabitants",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2023"
       ],
       "number": "5.2",
@@ -2055,8 +1810,7 @@
     {
       "words": [
         "life expectancy at birth",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "year",
         "male",
         "2023"
@@ -2067,8 +1821,7 @@
     {
       "words": [
         "life expectancy at birth",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "year",
         "female",
         "2023"
@@ -2079,8 +1832,7 @@
     {
       "words": [
         "infant mortality per 1000 live births",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2023"
       ],
       "number": "2.0",
@@ -2090,8 +1842,7 @@
       "words": [
         "forest",
         "area",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent"
       ],
       "number": "0.305",
@@ -2101,8 +1852,7 @@
       "words": [
         "agricultural",
         "area",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent"
       ],
       "number": "0.428",
@@ -2110,9 +1860,9 @@
     },
     {
       "words": [
-        "settlement share of area",
-        "Zurich",
-        "canton",
+        "settlement",
+        "area",
+        "Zurich (canton)",
         "percent"
       ],
       "number": "0.237",
@@ -2120,9 +1870,9 @@
     },
     {
       "words": [
-        "water share of area",
-        "Zurich",
-        "canton",
+        "water",
+        "area",
+        "Zurich (canton)",
         "percent"
       ],
       "number": "0.03",
@@ -2130,7 +1880,8 @@
     },
     {
       "words": [
-        "area of Lake Zurich",
+        "Lake Zurich",
+        "area",
         "square kilometre"
       ],
       "number": "88.2",
@@ -2139,8 +1890,7 @@
     {
       "words": [
         "CO₂ emissions per capita",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "tonne",
         "2022"
       ],
@@ -2151,8 +1901,7 @@
       "words": [
         "renewable",
         "electricity",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent",
         "2024"
       ],
@@ -2161,9 +1910,9 @@
     },
     {
       "words": [
-        "total electricity consumption",
-        "Zurich",
-        "canton",
+        "electricity",
+        "consumption",
+        "Zurich (canton)",
         "GWh",
         "2024"
       ],
@@ -2174,8 +1923,7 @@
       "words": [
         "recycling",
         "waste",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "percent",
         "2024"
       ],
@@ -2185,8 +1933,7 @@
     {
       "words": [
         "annual tourist overnight stays",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "million",
         "2024"
       ],
@@ -2196,8 +1943,7 @@
     {
       "words": [
         "homicide rate per 100 000",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2023"
       ],
       "number": "0.4",
@@ -2205,9 +1951,8 @@
     },
     {
       "words": [
-        "Mercer quality of life rank",
-        "Zurich",
-        "region",
+        "quality of life rank",
+        "Zurich region",
         "2025"
       ],
       "number": "2",
@@ -2215,9 +1960,8 @@
     },
     {
       "words": [
-        "Human Development Index value",
-        "Zurich",
-        "region",
+        "human development index",
+        "Zurich region",
         "2023"
       ],
       "number": "0.993",
@@ -2226,16 +1970,17 @@
     {
       "words": [
         "Gini coefficient",
-        "Zurich",
-        "canton",
+        "Zurich (canton)",
         "2022"
       ],
-      "number": "32.4",
+      "number": "0.324",
       "source": "BFS 2024/2025"
     },
     {
       "words": [
-        "cantonal council seats total",
+        "Zurich (canton)",
+        "cantonal council",
+        "seat",
         "2023–2027"
       ],
       "number": "180",
@@ -2243,8 +1988,9 @@
     },
     {
       "words": [
-        "executive councillors total",
-        "Regierungsrat"
+        "Zurich (canton)",
+        "Regierungsrat",
+        "councillor"
       ],
       "number": "7",
       "source": "Wikipedia Canton of Zurich"
@@ -2252,8 +1998,7 @@
     {
       "words": [
         "year of accession to Confederation",
-        "Zurich",
-        "canton"
+        "Zurich (canton)"
       ],
       "number": "1351",
       "source": "Wikipedia Canton of Zurich"
@@ -2262,18 +2007,20 @@
   "calc-validation": [
     {
       "context": [
-        "population of Zurich (canton)",
-        "area of Zurich (canton)",
+        "Zurich (canton)",
+        "population",
+        "area",
         "square kilometre",
-        "inhabitant",
         "2024",
         "2024‑12‑31"
       ],
       "formula": "population density formula",
       "words": [
+        "Zurich (canton)",
         "population density",
         "inhabitant",
-        "square kilometre"
+        "square kilometre",
+        "2024"
       ],
       "number": "934.1631288535172",
       "note": "pop 1 615 112 / 1728.94 km²"

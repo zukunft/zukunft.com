@@ -186,6 +186,41 @@ class files
     // the revenue by sector of a fictional company with the definition of its table, the example
     // of the table editor (src/test/resources/web/html/use_cases/table_editor_sample.html)
     const string TABLE_EDITOR_SAMPLE_FILE = self::USE_CASE_PATH . 'table_editor_sample' . self::JSON;
+    // the format of the csv of a bank statement of the positions as phrases, from which convert_csv writes the import
+    // json of the holdings of the portfolio split page (docs/json_structure.md "csv format")
+    const string BANK_POSITION_CSV_FILE = self::USE_CASE_PATH . 'bank_position_csv' . self::JSON;
+    // the quotation conventions of the foreign exchange market: the pip, the quotation unit of 1 or 100 and the base
+    // currency priority, the base of the conversion of the FX csv of the portfolio split page
+    const string FX_RATE_CONVENTION_FILE = self::USE_CASE_PATH . 'fx_rate_convention' . self::JSON;
+    // the cost of climate change over a period by a damage function, which the import tests send again through the json api
+    const string CLIMATE_CHANGE_COSTS_FILE = self::USE_CASE_PATH . 'climate_change_costs' . self::JSON;
+    // one calculator per number of the start page table: the potential loss of a problem or the potential gain of its
+    // leading solution, whose page phrase refines the problem and the measure, so that the number opens it
+    const string HEALTH_LOSS_FILE = self::USE_CASE_PATH . 'health_loss' . self::JSON;
+    const string HEALTH_GAIN_FILE = self::USE_CASE_PATH . 'health_gain' . self::JSON;
+    const string POPULISM_LOSS_FILE = self::USE_CASE_PATH . 'populism_loss' . self::JSON;
+    const string POPULISM_GAIN_FILE = self::USE_CASE_PATH . 'populism_gain' . self::JSON;
+    const string GLOBAL_WARMING_GAIN_FILE = self::USE_CASE_PATH . 'global_warming_gain' . self::JSON;
+    const string POVERTY_LOSS_FILE = self::USE_CASE_PATH . 'poverty_loss' . self::JSON;
+    const string POVERTY_GAIN_FILE = self::USE_CASE_PATH . 'poverty_gain' . self::JSON;
+    const string MARKET_POWER_LOSS_FILE = self::USE_CASE_PATH . 'market_power_loss' . self::JSON;
+    const string MARKET_POWER_GAIN_FILE = self::USE_CASE_PATH . 'market_power_gain' . self::JSON;
+    const string WEALTH_CONCENTRATION_LOSS_FILE = self::USE_CASE_PATH . 'wealth_concentration_loss' . self::JSON;
+    const string WEALTH_CONCENTRATION_GAIN_FILE = self::USE_CASE_PATH . 'wealth_concentration_gain' . self::JSON;
+    const string EDUCATION_LOSS_FILE = self::USE_CASE_PATH . 'education_loss' . self::JSON;
+    const string EDUCATION_GAIN_FILE = self::USE_CASE_PATH . 'education_gain' . self::JSON;
+    const string BIASED_INFORMATION_LOSS_FILE = self::USE_CASE_PATH . 'biased_information_loss' . self::JSON;
+    const string BIASED_INFORMATION_GAIN_FILE = self::USE_CASE_PATH . 'biased_information_gain' . self::JSON;
+    const string DISINFORMATION_LOSS_FILE = self::USE_CASE_PATH . 'disinformation_loss' . self::JSON;
+    const string DISINFORMATION_GAIN_FILE = self::USE_CASE_PATH . 'disinformation_gain' . self::JSON;
+    const string GDP_MISMEASUREMENT_LOSS_FILE = self::USE_CASE_PATH . 'gdp_mismeasurement_loss' . self::JSON;
+    const string GDP_MISMEASUREMENT_GAIN_FILE = self::USE_CASE_PATH . 'gdp_mismeasurement_gain' . self::JSON;
+    const string BLACK_BOX_AI_LOSS_FILE = self::USE_CASE_PATH . 'black_box_ai_loss' . self::JSON;
+    const string BLACK_BOX_AI_GAIN_FILE = self::USE_CASE_PATH . 'black_box_ai_gain' . self::JSON;
+    const string CITIZEN_PARTICIPATION_LOSS_FILE = self::USE_CASE_PATH . 'citizen_participation_loss' . self::JSON;
+    const string CITIZEN_PARTICIPATION_GAIN_FILE = self::USE_CASE_PATH . 'citizen_participation_gain' . self::JSON;
+    const string PROPRIETARY_SOFTWARE_LOSS_FILE = self::USE_CASE_PATH . 'proprietary_software_loss' . self::JSON;
+    const string PROPRIETARY_SOFTWARE_GAIN_FILE = self::USE_CASE_PATH . 'proprietary_software_gain' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -254,6 +289,8 @@ class files
     const string CALCULATOR_KEYWORDS_FILE = self::MESSAGE_PATH . 'calculator_keywords' . self::JSON;
     // the calculator view with its title, input and result component and the editor relation
     const string CALCULATOR_VIEWS_FILE = self::MESSAGE_PATH . 'calculator_views' . self::JSON;
+    // the keywords of a csv format, so that the import json of a csv is defined by phrases (docs/json_structure.md)
+    const string CSV_KEYWORDS_FILE = self::MESSAGE_PATH . 'csv_keywords' . self::JSON;
 
     // the Fermi estimates and thesis chains of the start page, loaded by the full load
     const string FERMI_INTERNET_PRO_CONTRA_FILE = self::DATA_START_PAGE_PATH . 'fermi_internet_pro_contra' . self::JSON;
@@ -319,6 +356,11 @@ class files
     // most relevant base data around learning, cognition, Bloom's taxonomy and the zone of proximal development used as a real-world demo and for system testing
     const string EDUCATION_FILE = self::BASE_DATA_PATH . 'education' . self::JSON;
 
+    // the XBRL fileset of ABB for 2013 converted by import_convert_xbrl, used as a real-world demo of a company
+    // report and for system testing; imported by every pod as the last step of the db setup
+    // (import_file::import_xbrl_data), so that the workflow tests see the same data after any reset
+    const string XBRL_ABB_2013_FILE = self::BASE_DATA_PATH . 'abb-2013-xbrl_fileset-20131231' . self::JSON;
+
     // the formulas of the propagation of uncertainty with assumed sample inputs, so that the variance formulas are calc-validated on import
     const string MATH_PROPAGATION_OF_UNCERTAINTY_FILE = self::BASE_DATA_PATH . 'math_propagation_of_uncertainty' . self::JSON;
 
@@ -342,10 +384,11 @@ class files
         self::CURRENCIES,
         self::COMPANY,
         self::COMPANIES,
-        // last, because it only links phrases and views of the files above, so no id shifts
+        // after the files that add its words, triples and components, because it adds none of them but only links
+        // e.g. "mathematical constant" of units to its view and "problem size" of base_views to its row
+        // "potential loss" of solution_prio, so it shifts no id of the files below
         self::ASSIGNED_VIEWS_FILE,
-        // TODO Prio 0 activate
-        //self::ZURICH_HTP_IMPACT_FILE,
+        self::ZURICH_HTP_IMPACT_FILE,
     ];
 
     // to load the default system data for a standard pod
@@ -416,6 +459,7 @@ class files
         self::PROCESS_CATCH_VIEWS_FILE,
         self::CALCULATOR_KEYWORDS_FILE,
         self::CALCULATOR_VIEWS_FILE,
+        self::CSV_KEYWORDS_FILE,
     ];
 
     // the use case files that build on the appended system data e.g. the page of a phrase defined
@@ -428,6 +472,39 @@ class files
         self::AHV_VAT_VOTE_FILE,
         self::SHARE_BUY_SELL_ABB_FILE,
         self::TABLE_EDITOR_SAMPLE_FILE,
+    ];
+
+    // the use case files imported after the XBRL fileset, the last import of the db setup (sql_db), so that their
+    // phrases get the next free ids and no id of the XBRL fileset moves; a new use case file is added at the end here
+    const array USE_CASE_FILES_AFTER_XBRL = [
+        self::BANK_POSITION_CSV_FILE,
+        self::FX_RATE_CONVENTION_FILE,
+        self::CLIMATE_CHANGE_COSTS_FILE,
+        self::HEALTH_LOSS_FILE,
+        self::HEALTH_GAIN_FILE,
+        self::POPULISM_LOSS_FILE,
+        self::POPULISM_GAIN_FILE,
+        self::GLOBAL_WARMING_GAIN_FILE,
+        self::POVERTY_LOSS_FILE,
+        self::POVERTY_GAIN_FILE,
+        self::MARKET_POWER_LOSS_FILE,
+        self::MARKET_POWER_GAIN_FILE,
+        self::WEALTH_CONCENTRATION_LOSS_FILE,
+        self::WEALTH_CONCENTRATION_GAIN_FILE,
+        self::EDUCATION_LOSS_FILE,
+        self::EDUCATION_GAIN_FILE,
+        self::BIASED_INFORMATION_LOSS_FILE,
+        self::BIASED_INFORMATION_GAIN_FILE,
+        self::DISINFORMATION_LOSS_FILE,
+        self::DISINFORMATION_GAIN_FILE,
+        self::GDP_MISMEASUREMENT_LOSS_FILE,
+        self::GDP_MISMEASUREMENT_GAIN_FILE,
+        self::BLACK_BOX_AI_LOSS_FILE,
+        self::BLACK_BOX_AI_GAIN_FILE,
+        self::CITIZEN_PARTICIPATION_LOSS_FILE,
+        self::CITIZEN_PARTICIPATION_GAIN_FILE,
+        self::PROPRIETARY_SOFTWARE_LOSS_FILE,
+        self::PROPRIETARY_SOFTWARE_GAIN_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config

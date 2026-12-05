@@ -89,6 +89,13 @@ class result_tests
 
     // the fixture file extension of a statement for a result that its source group has moved
     const string SQL_EXT_MOVED = '_moved';
+    // the walk target of SCHP as stored, cut just below the tie, its calculated number and a real change of it
+    const float TIE_TARGET_STORED = 420.499999;
+    const float TIE_TARGET = 420.5;
+    const float TIE_TARGET_CHANGED = 420.49998;
+    // the biggest stored result of the test data and the same number with the noise of a float calculation
+    const float BIG_NUMBER = 25304725793026;
+    const float BIG_NUMBER_NOISE = 25304725793026.004;
 
     function run(test_cleanup $t): void
     {
@@ -177,7 +184,6 @@ class result_tests
         $t->assert_sql_insert($sc, $res_big);
         $res = $t_res->result_incomplete();
         $t->assert_sql_insert_fail($sc, $res);
-        // TODO Prio 0 activate db write
         // TODO Prio 2 add tests for text, time and geo values
         $res = $t_res->result();
         $db_res_prime = $res_prime->cloned(results::TV_FLOAT);
@@ -186,7 +192,6 @@ class result_tests
         $db_res_filled = $res_filled->cloned(results::TV_FLOAT);
         $db_res = $res->cloned(results::TV_FLOAT);
         $db_res_big = $res_big->cloned(results::TV_FLOAT);
-        // TODO Prio 0 activate db write
         $t->assert_sql_update($sc, $res_prime, $db_res_prime, [sql_type::STANDARD]);
         $t->assert_sql_update($sc, $res_prime, $db_res_prime);
         $t->assert_sql_update($sc, $res_prime, $db_res_prime, [sql_type::USER]);
@@ -215,16 +220,44 @@ class result_tests
         $t->assert_sql_save_fields($sc, $res_prime_max, $db_res_prime_max);
         $t->assert_sql_save_fields($sc, $res_main, $db_res_main);
         $t->assert_sql_save_fields($sc, $res_big, $db_res_big);
-        // TODO Prio 0 activate db write
         $t->assert_sql_delete($sc, $res_prime);
         $t->assert_sql_delete($sc, $res_prime, [sql_type::USER]);
         // is covered already by the horizontal tests
         //$t->assert_sql_delete($sc, $res);
         $t->assert_sql_delete($sc, $res, [sql_type::USER]);
+        // the named delete without change log of a row of a user is the user delete above (docs/llm/architecture.md),
+        // so it is compared with that statement and not with its fixture again, which would repeat the unique sql name
+        $test_name = 'the delete of a row of a user without change log is the user delete';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            $sc->reset($db_type);
+            $usr_del_qp = $res->sql_delete_user_no_log($sc, $msg);
+            $sc->reset($db_type);
+            $usr_del_qp_expected = $res->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+            $t->assert($test_name . ' (' . $db_type . ')',
+                $usr_del_qp->name . ' ' . $usr_del_qp->sql,
+                $usr_del_qp_expected->name . ' ' . $usr_del_qp_expected->sql);
+        }
+        $sc->reset(sql_db::POSTGRES);
 
         $t->subheader($ts . 'result base object handling');
         $res = $t_res->result_main_filled();
         $t->assert_reset($res);
+
+        // the job saves a result again only for a real difference, so that it keeps e.g. a stored tie target
+        $t->subheader($ts . 'difference to the stored number');
+        $test_name = 'a number cut at the sixth decimal is no difference';
+        $res = new result($t->usr1);
+        $res->set_number(self::TIE_TARGET_STORED);
+        $t->assert_false($test_name, $res->differs_from_stored(self::TIE_TARGET));
+        $test_name = '... nor the float noise of a big number';
+        $res->set_number(self::BIG_NUMBER);
+        $t->assert_false($test_name, $res->differs_from_stored(self::BIG_NUMBER_NOISE));
+        $test_name = 'but a change in the fifth decimal is';
+        $res->set_number(self::TIE_TARGET_STORED);
+        $t->assert_true($test_name, $res->differs_from_stored(self::TIE_TARGET_CHANGED));
+        $test_name = '... and a number without a stored one';
+        $res->set_number(null);
+        $t->assert_true($test_name, $res->differs_from_stored(self::TIE_TARGET));
 
         $t->subheader($ts . 'api mapper');
         $test_name = 'the number of the api json is the number of the result';
@@ -492,8 +525,9 @@ class result_tests
         $res = $t_res->result();
         $grp = $t_grp->group_16();
         $phr_id_flds = $res->id_fields_main(1, result_id::MAIN_PHRASES_ALL);
+        // without the phrase names, because they are read from the database and only the group id is checked
         $t->assert_true($test_name, $res->set_grp_by_row(
-            [result_fields::FLD_ID => $grp->id()], $msg, result_fields::FLD_ID, $phr_id_flds));
+            [result_fields::FLD_ID => $grp->id()], $msg, result_fields::FLD_ID, $phr_id_flds, false));
         $t->assert($test_name . ' id', $res->grp()->id(), $grp->id());
         // negative: a range that ends before it starts names no id column
         $test_name = 'an empty range of phrase positions has no id field';

@@ -432,18 +432,7 @@
       ]
     },
     {
-      "name": "column",
-      "description": "a vertical structural element that carries compressive loads",
-      "refs": [
-        {
-          "name": "Column",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q4817",
-          "type": "wikidata"
-        }
-      ]
+      "name": "column"
     },
     {
       "name": "truss",
@@ -815,17 +804,7 @@
     },
     {
       "name": "stress",
-      "description": "psychological feeling of strain and pressure, that could increase the risk of strokes, heart attacks, ulcers, and mental illnesses such as depression and aggravation of a pre-existing condition",
-      "refs": [
-        {
-          "name": "Stress_(psychology)",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q3500368",
-          "type": "wikidata"
-        }
-      ]
+      "description": "the internal force per unit area that acts within a body under load; in psychology also the feeling of strain and pressure of a person, which is the qualifier triple stress (psychology)"
     },
     {
       "name": "yield"
@@ -974,6 +953,27 @@
           "type": "wikidata"
         }
       ]
+    },
+    {
+      "name": "voltage"
+    },
+    {
+      "name": "area"
+    },
+    {
+      "name": "density"
+    },
+    {
+      "name": "velocity"
+    },
+    {
+      "name": "length"
+    },
+    {
+      "name": "energy"
+    },
+    {
+      "name": "capacitance"
     }
   ],
   "triples": [
@@ -1150,7 +1150,7 @@
     {
       "name": "shear stress",
       "description": "the stress component parallel to a material cross section",
-      "from": "stress",
+      "from": "mechanical stress",
       "verb": "kind of",
       "to": "shear",
       "refs": [
@@ -1295,6 +1295,23 @@
         },
         {
           "name": "Q7964839",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "column (structure)",
+      "description": "a vertical structural element that carries compressive loads; the structural reading of the ambiguous word 'column', displayed as 'column' with 'structure' shown only in the tooltip",
+      "from": "column",
+      "verb": "must be one of",
+      "to": "structure",
+      "refs": [
+        {
+          "name": "Column",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q4817",
           "type": "wikidata"
         }
       ]
@@ -1792,7 +1809,7 @@
       "to": "civil engineering"
     },
     {
-      "from": "column",
+      "from": "column (structure)",
       "verb": "is part of",
       "to": "civil engineering"
     },
@@ -2009,13 +2026,6 @@
   ],
   "formulas": [
     {
-      "name": "Ohm's law",
-      "description": "the voltage across a conductor is the current through it multiplied by its resistance, the basic relation of electrical circuits",
-      "expression": "\"voltage\" = \"current\" * \"resistance\"",
-      "latex": "V = I \\cdot R",
-      "assigned_word": "resistor"
-    },
-    {
       "name": "definition of mechanical stress",
       "description": "the internal force per unit of area in a loaded material, e.g. in pascal, which decides whether a part deforms or breaks",
       "expression": "\"mechanical stress\" = \"force\" / \"area\"",
@@ -2035,13 +2045,6 @@
       "expression": "\"factor of safety\" = \"ultimate strength\" / \"mechanical stress\"",
       "latex": "\\mathrm{FoS} = \\frac{\\sigma_u}{\\sigma}",
       "assigned_word": "factor of safety"
-    },
-    {
-      "name": "electrical power",
-      "description": "the power delivered by an electrical circuit, the voltage multiplied by the current, in watts",
-      "expression": "\"power\" = \"voltage\" * \"current\"",
-      "latex": "P = V \\cdot I",
-      "assigned_word": "power factor"
     },
     {
       "name": "definition of the Reynolds number",

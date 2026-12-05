@@ -1,6 +1,7 @@
 {
-  "version": "0.0.1",
-  "description": "Why-questions across the human lifespan: studies and hormones. Request (translated from the German original, 2026-08-27): Children at a certain age ask many 'why?' questions. Adults do this less, which was presumably selected by evolution, because if adults also asked too many 'why?' questions they would neglect food gathering and starve. The further a society develops, the more 'why?' questions it can afford. The evolutionary selection pressure, however, is likely to be small. Which studies exist in this context and which hormones play a role? Compile the data as JSON in English and repeat this request in the description. Sourced findings are tagged 'measured value'; the two conjectures from the dialogue (foraging-time hypothesis, prosperity hypothesis) and the competing explanations are tagged 'assumed value' with a confidence number. All DOIs were verified on 2026-08-27.",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "description": "Why-questions across the human lifespan: studies and hormones. Request (translated from the German original, 2026-08-27): Children at a certain age ask many 'why?' questions. Adults do this less, which was presumably selected by evolution, because if adults also asked too many 'why?' questions they would neglect food gathering and starve. The further a society develops, the more 'why?' questions it can afford. The evolutionary selection pressure, however, is likely to be small. Which studies exist in this context and which hormones play a role? Compile the data as JSON in English and repeat this request in the description. Sourced findings carry their source; the two conjectures from the dialogue (foraging-time hypothesis, prosperity hypothesis) and the competing explanations are tagged 'assumed value' with a confidence number. All DOIs were verified on 2026-08-27.",
   "words": [
     {
       "name": "child",
@@ -39,8 +40,10 @@
       "description": "asking for or naming a cause"
     },
     {
-      "name": "information-seeking",
-      "description": "meant to obtain information"
+      "name": "information"
+    },
+    {
+      "name": "seeking"
     },
     {
       "name": "rate"
@@ -65,8 +68,10 @@
       "name": "state"
     },
     {
-      "name": "trade-off",
-      "description": "a choice in which more of one aim means less of another"
+      "name": "trade"
+    },
+    {
+      "name": "off"
     },
     {
       "name": "random",
@@ -156,8 +161,7 @@
       "name": "value"
     },
     {
-      "name": "why-question",
-      "description": "a causal question introduced by 'why'; the subject of this dataset."
+      "name": "why"
     },
     {
       "name": "share",
@@ -228,18 +232,10 @@
       "description": "searching for and collecting food from the wild; in decision science also the generic patch-leaving problem."
     },
     {
-      "name": "hunter-gatherer",
-      "description": "a member of a society that lives mainly from foraging.",
-      "refs": [
-        {
-          "name": "Hunter-gatherer",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q43082",
-          "type": "wikidata"
-        }
-      ]
+      "name": "hunter"
+    },
+    {
+      "name": "gatherer"
     },
     {
       "name": "individual",
@@ -413,6 +409,44 @@
     }
   ],
   "triples": [
+    {
+      "name": "information-seeking",
+      "from": "seeking",
+      "verb": "of",
+      "to": "information",
+      "description": "meant to obtain information"
+    },
+    {
+      "name": "trade-off",
+      "from": "off",
+      "verb": "kind of",
+      "to": "trade",
+      "description": "a choice in which more of one aim means less of another"
+    },
+    {
+      "name": "why-question",
+      "from": "question",
+      "verb": "kind of",
+      "to": "why",
+      "description": "a causal question introduced by 'why'; the subject of this dataset."
+    },
+    {
+      "name": "hunter-gatherer",
+      "from": "hunter",
+      "verb": "and",
+      "to": "gatherer",
+      "description": "a member of a society that lives mainly from foraging.",
+      "refs": [
+        {
+          "name": "Hunter-gatherer",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q43082",
+          "type": "wikidata"
+        }
+      ]
+    },
     {
       "name": "causal question",
       "from": "question",
@@ -615,13 +649,6 @@
           "type": "wikidata"
         }
       ]
-    },
-    {
-      "name": "measured value",
-      "from": "measured",
-      "verb": "of",
-      "to": "value",
-      "description": "a value taken from a verified source."
     },
     {
       "name": "assumed value",
@@ -906,8 +933,7 @@
     {
       "words": [
         "child question rate",
-        "hour",
-        "measured value"
+        "hour"
       ],
       "number": "76",
       "source": "Chouinard 2007"
@@ -915,8 +941,7 @@
     {
       "words": [
         "information-seeking question share",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": "70",
       "source": "Chouinard 2007"
@@ -926,8 +951,7 @@
         "child question rate",
         "age",
         "minimum",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "1",
       "source": "Chouinard 2007"
@@ -937,8 +961,7 @@
         "child question rate",
         "age",
         "maximum",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "5",
       "source": "Chouinard 2007"
@@ -949,8 +972,7 @@
         "child",
         "age",
         "minimum",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "2",
       "source": "Frazier 2009"
@@ -961,8 +983,7 @@
         "child",
         "age",
         "maximum",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "4",
       "source": "Frazier 2009"
@@ -972,8 +993,7 @@
         "brain glucose share of resting metabolic rate",
         "childhood",
         "peak",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": "66",
       "source": "Kuzawa 2014"
@@ -983,8 +1003,7 @@
         "brain glucose share of daily energy requirement",
         "childhood",
         "peak",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": "43",
       "source": "Kuzawa 2014"
@@ -993,8 +1012,7 @@
       "words": [
         "brain glucose share of resting metabolic rate",
         "adult",
-        "percent",
-        "measured value"
+        "percent"
       ],
       "number": "20",
       "source": "Gopnik 2020"
@@ -1003,8 +1021,7 @@
       "words": [
         "brain glucose use peak",
         "age",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "4",
       "source": "Gopnik 2020"
@@ -1013,8 +1030,7 @@
       "words": [
         "juvenile dependence duration",
         "hunter-gatherer",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "20",
       "source": "Kaplan 2000"
@@ -1024,8 +1040,7 @@
         "hunting productivity peak",
         "age",
         "minimum",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "30",
       "source": "Koster 2020"
@@ -1035,16 +1050,14 @@
         "hunting productivity peak",
         "age",
         "maximum",
-        "year",
-        "measured value"
+        "year"
       ],
       "number": "35",
       "source": "Koster 2020"
     },
     {
       "words": [
-        "hunting record",
-        "measured value"
+        "hunting record"
       ],
       "number": "23000",
       "source": "Koster 2020"
@@ -1052,8 +1065,7 @@
     {
       "words": [
         "hunting record",
-        "individual",
-        "measured value"
+        "individual"
       ],
       "number": "1800",
       "source": "Koster 2020"
@@ -1061,8 +1073,7 @@
     {
       "words": [
         "hunting record",
-        "site",
-        "measured value"
+        "site"
       ],
       "number": "40",
       "source": "Koster 2020"
@@ -1070,8 +1081,7 @@
     {
       "words": [
         "propranolol dose",
-        "milligram",
-        "measured value"
+        "milligram"
       ],
       "number": "40",
       "source": "Dubois 2021"
@@ -1079,8 +1089,7 @@
     {
       "words": [
         "amisulpride dose",
-        "milligram",
-        "measured value"
+        "milligram"
       ],
       "number": "400",
       "source": "Dubois 2021"

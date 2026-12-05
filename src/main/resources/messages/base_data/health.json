@@ -153,6 +153,9 @@
       "name": "year"
     },
     {
+      "name": "assumed"
+    },
+    {
       "name": "2021",
       "type": "time"
     }
@@ -220,6 +223,13 @@
       "verb": "of",
       "to": "life",
       "description": "a year of life lived, the quantity weighted by health utility to give a QALY"
+    },
+    {
+      "name": "per year",
+      "verb": "per",
+      "to": "year",
+      "type": "measure_divisor",
+      "protection": "admin_protection"
     }
   ],
   "sources": [
@@ -274,34 +284,41 @@
       "words": [
         "chronic disease",
         "incidence",
-        "2021"
+        "2021",
+        "percent",
+        "per year",
+        "assumed"
       ],
       "number": "0.005",
-      "source": "Rothman Modern Epidemiology 2008"
+      "description": "an illustrative incidence of 0.5 percent of the population per year for a chronic disease, used to show the steady-state identity prevalence = incidence times duration of Rothman, Greenland & Lash (2008), Modern Epidemiology, which states no such number"
     },
     {
       "words": [
         "chronic disease",
-        "duration"
+        "duration",
+        "year",
+        "assumed"
       ],
       "number": "10",
-      "source": "Rothman Modern Epidemiology 2008"
+      "description": "an illustrative average duration of 10 years for a chronic disease, used to show the steady-state identity prevalence = incidence times duration of Rothman, Greenland & Lash (2008), which states no such number"
     },
     {
       "words": [
         "treatment",
-        "life year"
+        "life year",
+        "assumed"
       ],
       "number": "10",
-      "source": "Weinstein Stason 1977 NEJM"
+      "description": "an illustrative number of life years gained by a treatment, used to show the QALY of Weinstein & Stason (1977, NEJM 296:716-721), which states no such number"
     },
     {
       "words": [
         "treatment",
-        "utility"
+        "utility",
+        "assumed"
       ],
       "number": "0.7",
-      "source": "Weinstein Stason 1977 NEJM"
+      "description": "an illustrative health utility of 0.7 between 0 (dead) and 1 (full health), used to show the QALY of Weinstein & Stason (1977), which states no such number"
     }
   ],
   "formulas": [
@@ -354,13 +371,19 @@
         "chronic disease",
         "incidence",
         "duration",
-        "2021"
+        "2021",
+        "percent",
+        "per year",
+        "year",
+        "assumed"
       ],
       "formula": "prevalence (formula)",
       "words": [
         "chronic disease",
         "prevalence",
-        "2021"
+        "2021",
+        "percent",
+        "assumed"
       ],
       "number": "0.05",
       "note": "0.005 * 10"
@@ -369,12 +392,14 @@
       "context": [
         "treatment",
         "life year",
-        "utility"
+        "utility",
+        "assumed"
       ],
       "formula": "QALY (formula)",
       "words": [
         "treatment",
-        "QALY"
+        "QALY",
+        "assumed"
       ],
       "number": "7",
       "note": "10 * 0.7"

@@ -34,6 +34,7 @@ the object structure is:
 ├── phrase_data - $phd - all data of one phrase in the import format with the database ids
 ├── xml_serializer - turning an array or object into XML using PHP
 ├── fig_ids - helper class for figure id lists
+├── formula_cache - $frm_cac - what a value update job reads of the formulas once for all results of its chain
 ├── formula_db - the database const for formula tables
 ├── group_db - the database const for group tables
 ├── group_id_list - functions for a list of group ids
@@ -50,12 +51,14 @@ the object structure is:
 ├── server_guard - enforce the tls, session and file based IP / user whitelist guards
 ├── system_object - $sys - a header object for the system data cache and execution time tracking
 ├── type_lists - helper class to combine all preloaded types in one class for the API
+├── convert_csv - $fmt_conv - convert a csv to a zukunft.com import by the phrases of its format
 ├── convert_wikipedia_table - convert a wikipedia table to a
 ├── import - $imp - import data - take a object from a json, yaml or XML message and trigger the object saves
 ├── import_convert_xbrl - convert an XBRL fileset to a zukunft.com import
 ├── import_file - IMPORT a json in the zukunft.com exchange format
 ├── import_wikidata - retrieve and capture wikidata entity data
 ├── import_wikidata_preview - what the wikidata import of a phrase would add to this pod
+├── known_phrases - $knw - the words and triples of the main data that a converter uses as they are
 ├── update_put - $upd - save the changes of an update put message with the database ids
 ├── change_table_field - helper class to create the database view with the log table and field name
 ├── text_log - object to handle standard io logging
@@ -63,6 +66,7 @@ the object structure is:
 ├── trm_ids - helper class for term id lists
 ├── qlever - import of qlever nt and tsv files
 ├── ref_db - the database const for reference tables
+├── ref_link_conceptnet - read the 'is a' concepts of a name from conceptnet
 ├── ref_link_wikidata - link for the reference type wikidata
 ├── ref_link_wikipedia - take over the description of a phrase from wikipedia
 ├── source_db - the database const for source tables
@@ -92,6 +96,7 @@ the object structure is:
 ├── apiShared - constants used for the backend to frontend api of zukunft.com
 ├── arithmeticShared - calculate a text with numbers, the four basic operations, the power, brackets and the math functions
 ├── expressionShared - common parts of the formula expressing handling used in front- and backend
+├── phrase_kindsShared - the kinds of the phrases of a number for a list function
 ├── prior_operandShared - the operand of a formula that reads the number of the previous row
 ├── charsShared - const symbols used for the formula expressions
 ├── componentsShared - all component code id used in the code and some with name, id and comment used by the system
@@ -282,7 +287,7 @@ the object structure is:
 │       │           ├── db_cache_type_list - list of predefined system batch database cache types
 │       │           ├── language_form_list - a database based enum list of all languages
 │       │           ├── language_list - a database based enum list of all languages
-│       │           ├── change_action_list - the const for the change log action table
+│       │           ├── change_action_list - $cng_act_lst - the const for the change log action table
 │       │           ├── change_field_list - the const for the change log field table
 │       │           ├── change_table_list - to link coded functionality to a log log table
 │       │           ├── phrase_types - to link coded functionality to a word or a triple, which means to every phrase
@@ -290,7 +295,7 @@ the object structure is:
 │       │           ├── source_type_list - to link coded functionality to a source
 │       │           ├── protection_type_list - $ptc_typ - a database based enum list for the data protection types
 │       │           ├── share_type_list - a database based enum list for the data share types
-│       │           ├── job_status_list - list of predefined system batch jobs
+│       │           ├── job_status_list - $job_sta_lst - list of predefined system batch jobs
 │       │           ├── job_type_list - list of predefined system batch jobs
 │       │           ├── sys_log_function_list - to group the system log entries by function
 │       │           ├── sys_log_level_list - list of the system log types
@@ -385,6 +390,7 @@ the object structure is:
 │       └── userUi - $usr - functions to create the HTML code to display the user setup and log information
 ├── TranslatorShared - $mtr - translates a message for the user into the user language
 ├── WorkflowShared - $wrk - defines which view to show next
+├── api_statusShared - $sts - the status lines of a slow api call or pdf before its answer
 ├── json_fieldsShared - list of json field names used for the api and im- and export
 ├── libraryShared - $lib - some useful function e.g. for string handling
 ├── api_type_listShared - a list of parameters to configure the api message
@@ -430,6 +436,7 @@ the object structure is:
 ├── config_nodeUi - $cfn - one key of the read only tree of the system configuration
 ├── config_treeUi - $cft - the tree of the system configuration in config.yaml
 ├── data_objectUi - frontend cache object
+├── list_sizeUi - the configured number of entries of the short and the more version of a list
 ├── mail_senderUi - send the mails of the pod e.g. the signup confirmation
 ├── number_formatUi - the unit and the decimals that a group of numbers is shown with
 ├── url_mapperUi - create human-readable or pod exchangeable urls

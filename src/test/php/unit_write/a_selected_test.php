@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL . 'application.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -88,11 +89,19 @@ include_once test_paths::UNIT_UI . 'change_log_ui_tests.php';
 include_once test_paths::UNIT_UI . 'horizontal_ui_tests.php';
 include_once test_paths::UNIT_UI . 'job_ui_tests.php';
 include_once test_paths::UNIT_UI . 'reference_ui_tests.php';
+include_once test_paths::UNIT_UI . 'component_ui_tests.php';
 include_once test_paths::UNIT_UI . 'wikidata_import_ui_tests.php';
 include_once test_paths::UNIT_UI . 'localhost_ui_tests.php';
+include_once test_paths::UNIT_UI . 'number_format_ui_tests.php';
+include_once test_paths::UNIT_UI . 'phrase_data_ui_tests.php';
+include_once test_paths::UNIT_UI . 'phrase_ui_tests.php';
+include_once test_paths::UNIT_UI . 'phrase_list_ui_tests.php';
 include_once test_paths::UNIT_UI . 'result_ui_tests.php';
+include_once test_paths::UNIT_UI . 'start_page_ui_tests.php';
 include_once test_paths::UNIT_UI . 'system_view_ui_tests.php';
 include_once test_paths::UNIT_UI . 'triple_ui_tests.php';
+include_once test_paths::UNIT_UI . 'use_case_ui_tests.php';
+include_once test_paths::UNIT_UI . 'value_list_ui_tests.php';
 include_once test_paths::UNIT_UI . 'value_ui_tests.php';
 include_once test_paths::UNIT_UI . 'verb_ui_tests.php';
 include_once test_paths::UNIT_UI . 'view_ui_tests.php';
@@ -104,6 +113,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -114,6 +124,7 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\unit_env;
 use Zukunft\ZukunftCom\test\php\unit\all_unit_tests;
+use Zukunft\ZukunftCom\test\php\unit\base_object_tests;
 use Zukunft\ZukunftCom\test\php\unit\change_log_tests;
 use Zukunft\ZukunftCom\test\php\unit\coding_rule_tests;
 use Zukunft\ZukunftCom\test\php\unit\component_link_list_tests;
@@ -123,15 +134,21 @@ use Zukunft\ZukunftCom\test\php\unit\component_tests;
 use Zukunft\ZukunftCom\test\php\unit\db_cache_tests;
 use Zukunft\ZukunftCom\test\php\unit\element_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\element_tests;
+use Zukunft\ZukunftCom\test\php\unit\expression_tests;
 use Zukunft\ZukunftCom\test\php\unit\figure_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\figure_tests;
+use Zukunft\ZukunftCom\test\php\unit\formula_calc_tests;
 use Zukunft\ZukunftCom\test\php\unit\formula_link_tests;
 use Zukunft\ZukunftCom\test\php\unit\formula_tests;
 use Zukunft\ZukunftCom\test\php\unit\formula_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\group_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\group_tests;
+use Zukunft\ZukunftCom\test\php\unit\horizontal_tests;
 use Zukunft\ZukunftCom\test\php\unit\import_tests;
+use Zukunft\ZukunftCom\test\php\unit\ip_range_tests;
 use Zukunft\ZukunftCom\test\php\unit\job_tests;
+use Zukunft\ZukunftCom\test\php\unit\lib_tests;
+use Zukunft\ZukunftCom\test\php\unit\math_tests;
 use Zukunft\ZukunftCom\test\php\unit\phrase_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\phrase_tests;
 use Zukunft\ZukunftCom\test\php\unit\ref_tests;
@@ -139,6 +156,7 @@ use Zukunft\ZukunftCom\test\php\unit\result_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\result_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_tests;
+use Zukunft\ZukunftCom\test\php\unit\sql_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\term_tests;
@@ -163,11 +181,13 @@ use Zukunft\ZukunftCom\test\php\unit_api\api_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\change_log_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\component_list_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\component_read_tests;
+use Zukunft\ZukunftCom\test\php\unit_read\element_group_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\element_list_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\formula_list_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\formula_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\group_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\job_read_tests;
+use Zukunft\ZukunftCom\test\php\unit_read\sql_db_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\language_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\phrase_data_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\phrase_list_read_tests;
@@ -176,6 +196,7 @@ use Zukunft\ZukunftCom\test\php\unit_read\ref_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\result_list_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\source_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\sys_log_read_tests;
+use Zukunft\ZukunftCom\test\php\unit_read\system_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\system_views_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\term_list_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\term_read_tests;
@@ -192,13 +213,22 @@ use Zukunft\ZukunftCom\test\php\unit_read\word_list_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\word_read_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\base_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\change_log_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\horizontal_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\job_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\reference_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\component_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\wikidata_import_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\localhost_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\number_format_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\phrase_data_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\phrase_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\phrase_list_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\result_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\start_page_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\system_view_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\triple_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\use_case_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\value_list_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\value_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\verb_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\view_ui_tests;
@@ -221,7 +251,7 @@ class a_selected_test extends all_unit_tests
     // the system data files with code ids to load again before SELECTED_IMPORT_FILES, imported
     // as the system user like the db setup does, e.g. the calculator keywords of a use case page
     const array SELECTED_SYSTEM_IMPORT_FILES = [
-        cfg_files::CALCULATOR_KEYWORDS_FILE,
+        //cfg_files::CALCULATOR_KEYWORDS_FILE,
     ];
 
     // the files of cfg_files::SYSTEM_DATA_FILES to load again exactly like the db setup does (import_file::import_system_data):
@@ -230,10 +260,10 @@ class a_selected_test extends all_unit_tests
     const array SELECTED_SYSTEM_DATA_FILES = [
         // the home files of population and price, which have the wikidata properties P1082 and P2284 as references
         // since step 3 of the wikidata import, so that ref_read_tests finds them without a new db setup
-        cfg_files::START_PAGE_DATA_FILE,
-        cfg_files::CURRENCY,
+        //cfg_files::START_PAGE_DATA_FILE,
+        //cfg_files::CURRENCY,
         // the currency pairs of step 4 of the wikidata import e.g. "EUR per USD", so that triple_read_tests finds them
-        cfg_files::CURRENCIES,
+        //cfg_files::CURRENCIES,
     ];
 
     // the import json files to load for a fast single-file debugging cycle
@@ -241,7 +271,7 @@ class a_selected_test extends all_unit_tests
     const array SELECTED_IMPORT_FILES = [
         // the use case is user data, so it is imported as the normal test user usr1 like the db setup does
         //cfg_files::PV_LIFETIME_BALANCE_FILE,
-        cfg_files::NPP_CH_VOTE_FILE,
+        //cfg_files::NPP_CH_VOTE_FILE,
         //cfg_files::PORTFOLIO_SPLIT_CALCULATOR_FILE,
         //test_files::IMPORT_PRO_CONTRA_NPP_CH,
         //test_files::IMPORT_PRO_CONTRA_NPP_CH_REPUBLIC,
@@ -269,7 +299,7 @@ class a_selected_test extends all_unit_tests
 
     // true to check and rebuild the start page snapshot
     // views_by_id/start_page/1_start_page_details.html, which localhost_ui_tests fetches from the pod
-    const bool SELECTED_START_PAGE = false;
+    const bool SELECTED_START_PAGE = true;
 
     /**
      * the data files of the start page in the import order of the db setup (sql_db):
@@ -333,7 +363,9 @@ class a_selected_test extends all_unit_tests
         // the frontend with the dummy type cache that all_tests::run_all_tests hands over e.g. to word_tests
         $ui_unit = new frontend('unit tests');
         $ui_unit->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
-        //new lib_tests()->run(new all_tests());
+        // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
+        // and the markdown of a page keeps the space between two links e.g. of the unit CO2-eq kg
+        new lib_tests()->run($this);
         //new math_tests()->run($this);
         //new system_tests()->run($this);
         //new config_tests()->run($this);
@@ -341,46 +373,54 @@ class a_selected_test extends all_unit_tests
         new coding_rule_tests()->run($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
-        //new sys_log_tests()->run($this);
+        new sys_log_tests()->run($this);
         //new change_log_tests()->run($this);
+        // the row_id of a job as text
         //new job_tests()->run($this);
         //new pod_tests()->run($this);
-        new user_tests()->run($this);
+        //new user_tests()->run($this);
         //new user_list_tests()->run($this);
         //new base_object_tests()->run($this);
-        new sandbox_tests()->run($this);
+        //new sandbox_tests()->run($this);
         //new language_tests()->run($this);
         //new type_tests()->run($this);
         //new db_cache_tests()->run($this);
         //new horizontal_tests()->run($this);
         //new permission_tests()->run($this);
-        new system_view_ui_tests()->run($this);
+        //new system_view_ui_tests()->run($this);
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         //new word_list_tests()->run($this);
         //new verb_tests()->run($this);
         //new triple_tests()->run($this);
         //new triple_list_tests()->run($this);
         //new phrase_tests()->run($this);
-        //new phrase_list_tests()->run($this);
-        new group_tests()->run($this);
+        // the selection by type of a triple that is known by its id, name and type only
+        // and the phrases that the add view asks for or offers for a new global problem
+        new phrase_list_tests()->run($this);
+        //new group_tests()->run($this);
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
         //new term_list_tests()->run($this);
         //new source_tests()->run($this);
         //new source_list_tests()->run($this);
-        new ref_tests()->run($this);
-        new wikipedia_tests()->run($this);
-        new value_tests()->run($this);
+        //new ref_tests()->run($this);
+        //new wikipedia_tests()->run($this);
+        //new value_tests()->run($this);
         //new value_list_tests()->run($this);
+        // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
-        //new formula_calc_tests()->run($this);
+        // the city population formula with sum( instead of the html entity of country.json
+        new formula_calc_tests()->run($this);
         //new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);
-        new result_tests()->run($this);
+        // the row of a user result with its number
+        //new result_tests()->run($this);
+        // the order of the chain of a value update job
         //new result_list_tests()->run($this);
+        // a figure of a user value is not standard
         //new figure_tests()->run($this);
         //new figure_list_tests()->run($this);
         //new view_tests()->run($this);
@@ -390,10 +430,12 @@ class a_selected_test extends all_unit_tests
         //new component_list_tests()->run($this);
         //new component_link_tests()->run($this);
         //new component_link_list_tests()->run($this);
+        // the code id of the keyword calculator editable
         new import_tests()->run($this);
+        // every converted wikidata value names the source wikidata
         new wikidata_tests()->run($this);
-        new db_setup_tests()->run($this);
-        new api_tests()->run_openapi_test($this);
+        //new db_setup_tests()->run($this);
+        //new api_tests()->run_openapi_test($this);
         //new base_ui_tests()->run($this);
 
         // restore the global vars that may be overwritten if additional tests are activated
@@ -486,32 +528,37 @@ class a_selected_test extends all_unit_tests
             // descriptions reach the database without a new setup; the global config is reloaded,
             // because the tests read it e.g. phrase_data_read_tests
             $imf = new import_file();
-            //$test_name = 'the config.yaml is imported again';
-            //$imf->import_config_yaml(user::system(), $sys_msg);
-            //$this->assert_msg($test_name, $sys_msg, $this::TIMEOUT_LIMIT_IMPORT);
-            //$sys_msg->reset();
-            //global $cfg;
-            //$cfg = new config_numbers($usr);
-            //$cfg->load_cfg($sys_msg, null, $usr);
+            // e.g. the description of the pinned view "problems", which the start view shows below its title
+            $test_name = 'the config.yaml is imported again';
+            $imf->import_config_yaml(user::system(), $sys_msg);
+            $this->assert_msg($test_name, $sys_msg, $this::TIMEOUT_LIMIT_IMPORT);
+            $sys_msg->reset();
+            global $cfg;
+            $cfg = new config_numbers($usr);
+            $cfg->load_cfg($sys_msg, null, $usr);
             foreach (self::SELECTED_SYSTEM_IMPORT_FILES as $import_file) {
                 $test_name = 'the selected system file ' . basename($import_file) . ' is imported again';
-                $imp_msg = $imf->json_file($import_file, user::system(), false);
+                $imp_msg = new user_message_cfg(user::system());
+                $imf->json_file($import_file, user::system(), $imp_msg, false);
                 $this->assert_msg($test_name, $imp_msg, $this::TIMEOUT_LIMIT_IMPORT);
             }
             foreach (self::SELECTED_SYSTEM_DATA_FILES as $import_file) {
                 $test_name = 'the selected system data file ' . basename($import_file) . ' is imported again';
-                $imp_msg = $imf->json_file(cfg_files::MESSAGE_PATH . $import_file, user::system(), false, false, true);
+                $imp_msg = new user_message_cfg(user::system());
+                $imf->json_file(cfg_files::MESSAGE_PATH . $import_file, user::system(), $imp_msg, false, false, true);
                 $this->assert_msg($test_name, $imp_msg, $this::TIMEOUT_LIMIT_IMPORT);
             }
             foreach (self::SELECTED_IMPORT_FILES as $import_file) {
                 $test_name = 'the selected file ' . basename($import_file) . ' is imported again';
-                $imp_msg = $imf->json_file($import_file, $usr, false);
+                $imp_msg = new user_message_cfg($usr);
+                $imf->json_file($import_file, $usr, $imp_msg, false);
                 $this->assert_msg($test_name, $imp_msg, $this::TIMEOUT_LIMIT_IMPORT);
             }
             if (self::SELECTED_START_PAGE_IMPORT) {
                 foreach ($this->start_page_import_files() as $import_file) {
                     $test_name = 'the start page file ' . basename($import_file) . ' is imported again';
-                    $imp_msg = $imf->json_file($import_file, user::system(), false);
+                    $imp_msg = new user_message_cfg(user::system());
+                    $imf->json_file($import_file, user::system(), $imp_msg, false);
                     $this->assert_msg($test_name, $imp_msg, $this::TIMEOUT_LIMIT_IMPORT);
                 }
             }
@@ -519,6 +566,9 @@ class a_selected_test extends all_unit_tests
             // phrases imported after it, so the pod reads the types again like after the db setup
             new db_cache(user::system())->del_types($sys_msg);
             $this->step('pod type cache cleared');
+            // the pod renders every page again e.g. the start view with the explanation of the imported config
+            new db_cache_page()->del_all($sys_msg);
+            $this->step('pod page cache cleared');
 
 
             /*
@@ -534,8 +584,8 @@ class a_selected_test extends all_unit_tests
              * ui via api
              */
 
-            $api_test = new api_tests();
-            $api_test->run($this);
+            //$api_test = new api_tests();
+            //$api_test->run($this);
 
             // the start page with its main columns and variance fetched from the pod
             if (self::SELECTED_START_PAGE) {
@@ -554,41 +604,74 @@ class a_selected_test extends all_unit_tests
             // the system view pages by section; only the view of the use case imported above is
             // rendered into resources/web/html/use_cases/pv_lifetime_balance_no_js.html next to the
             // hand made sample, the other sections are listed to be switched on when needed
-            //new system_read_tests()->run($this);
-            new system_views_read_tests()->run($this);
-            // the start page steps up to the results of the initial effort, after which the page stops
+            // with the preload of the unit megawatt hour and its formula, which the kWh to MWh conversion of the PV balance needs
+            new system_read_tests()->run($this);
+            // the object for the single sections below, if the whole run is switched off
+            $msk_tests = new system_views_read_tests();
+            //$msk_tests->run($this);
+            // the start page steps up to the results of the initial effort, after which the page stops; the table
+            // is created with the debug level of the steps, so the log shows the seconds of each step and api call
             //$msk_tests->run_start_page_steps($this);
-            //$cfg = $msk_tests->context($this);
+            // the static start page with the welcome text of config.yaml
+            $msk_tests->run_pinned_views($this);
+            // the start view e.g. /http/view.php?m=1&dla=table_chart with the explanation of the global problems from
+            // the config of the database below its title
+            $msk_tests->run_start($this);
+            // the gain per effort of the climate solutions with the ECB 2023 exchange rate 1.0813
+            $msk_tests->run_global_warming_solutions_csv($this);
+            // the view of the triple 15-year, which was a word before the split of the joined words
+            // not named $cfg, because the global backend config $cfg is declared in this function above
+            $msk_ctx = $msk_tests->context($this);
             //$msk_tests->run_start($this);
-            //$msk_tests->run_words($this, $cfg);
-            //$msk_tests->run_verbs($this, $cfg);
-            //$msk_tests->run_triples($this, $cfg);
-            //$msk_tests->run_sources($this, $cfg);
-            //$msk_tests->run_refs($this, $cfg);
-            //$msk_tests->run_values($this, $cfg);
-            //$msk_tests->run_formulas($this, $cfg);
-            //$msk_tests->run_results($this, $cfg);
-            //$msk_tests->run_views($this, $cfg);
-            //$msk_tests->run_components($this, $cfg);
-            //$msk_tests->run_users($this, $cfg);
+            //$msk_tests->run_words($this, $msk_ctx);
+            //$msk_tests->run_verbs($this, $msk_ctx);
+            $msk_tests->run_triples($this, $msk_ctx);
+            //$msk_tests->run_sources($this, $msk_ctx);
+            //$msk_tests->run_refs($this, $msk_ctx);
+            //$msk_tests->run_values($this, $msk_ctx);
+            //$msk_tests->run_formulas($this, $msk_ctx);
+            //$msk_tests->run_results($this, $msk_ctx);
+            //$msk_tests->run_views($this, $msk_ctx);
+            //$msk_tests->run_components($this, $msk_ctx);
+            //$msk_tests->run_users($this, $msk_ctx);
             //$msk_tests->run_system_pages($this);
-            //$msk_tests->run_use_cases($this, $cfg);
+            //$msk_tests->run_use_cases($this, $msk_ctx);
             // the PV page without javascript and its differences to the hand made sample as a prompt for an llm
-            //$msk_tests->run_pv_lifetime_balance($this);
-            //$msk_tests->run_pv_lifetime_balance_diff($this);
-            // the sample and the page built by javascript with the standard, high and low input numbers
-            //$msk_tests->run_pv_lifetime_balance_cases($this);
+            $msk_tests->run_pv_lifetime_balance($this);
+            // with the reference mix labels of CO2-eq as subscript, the symbol "a" of year and the kWh to MWh conversion
+            $msk_tests->run_pv_lifetime_balance_diff($this);
+            // the sample and the page built by javascript with the standard, high and low input numbers, with the unit of
+            // a row whose hint names the unit only behind a number or within a placeholder
+            $msk_tests->run_pv_lifetime_balance_cases($this);
             // the portfolio split pages without and with javascript next to the hand made
             // portfolio_split_calculator_sample.html, their differences and the input cases standard, high and low
             //$msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
-            //$msk_tests->run_portfolio_split_calculator_cases($this);
+            // the weights of the children after "Add child" (number format > high round)
+            $msk_tests->run_portfolio_split_calculator_cases($this);
+            // an edit of a number calculates and shows without a new search of an operand or a cell, an edit of the walk
+            // order searches the operands and an added child the cells again
+            $msk_tests->run_calculator_operand_cache($this);
+            // the ABB share decision pages without and with javascript next to the hand made
+            // share_buy_sell_abb_sample.html, their differences and the input cases standard, high and low
+            $msk_tests->run_share_buy_sell_abb($this);
+            $msk_tests->run_share_buy_sell_abb_diff($this);
+            $msk_tests->run_share_buy_sell_abb_cases($this);
             // the Swiss NPP vote pages, their differences to the sample, the editor preview compared with the page
             // and the sensitivity table of the pdf; the calculator editor of the PV lifetime balance as its regression
-            //$msk_tests->run_npp_ch_vote($this);
-            //$msk_tests->run_npp_ch_vote_editor($this);
-            //$msk_tests->run_npp_sensitivity($this);
-            //$msk_tests->run_calculator_editor($this);
+            $msk_tests->run_npp_ch_vote($this);
+            // the four presets of the NPP vote pressed on the sample and on the page of the browser
+            $msk_tests->run_npp_ch_vote_cases($this);
+            $msk_tests->run_npp_ch_vote_editor($this);
+            // the sensitivity table filled by the server with one calculation for all cells and the time of its steps
+            $msk_tests->run_npp_sensitivity($this);
+            // the editor pdf of the NPP vote with a page per preset as a test resource
+            $msk_tests->run_npp_ch_vote_pdf($this);
+            // the time of an edit of each sample and its generated page with the most time consuming parts, written to
+            // the *_recalc_times.md next to the sample
+            $msk_tests->run_recalc_times($this);
+            // the editor preview builds the page by calculator_json.js too
+            $msk_tests->run_calculator_editor($this);
 
             // the view snapshots above show only the seed data, so the test entries are created after them
             // like in test.php (all_unit_read_tests) for the read tests below
@@ -600,12 +683,15 @@ class a_selected_test extends all_unit_tests
             //new protection_read_tests()->run($this);
             //new share_read_tests()->run($this);
             //new horizontal_read_tests()->run($this);
-            //new word_read_tests()->run($this);
+            // the word CO2 is typed chemical formula
+            new word_read_tests()->run($this);
             //new word_list_read_tests()->run($this);
             //new verb_read_tests()->run($this);
+            // the keywords of the add view and their use for a new global problem
             new triple_read_tests()->run($this);
             //new triple_list_read_tests()->run($this);
-            //new phrase_read_tests()->run($this);
+            // the metre is a SI base unit and a base unit, no physical constant
+            new phrase_read_tests()->run($this);
             // the phrases starting with "mathemat" without a leftover test triple
             //new phrase_list_read_tests()->run($this);
             //new group_read_tests()->run($this);
@@ -618,13 +704,17 @@ class a_selected_test extends all_unit_tests
             //new formula_list_read_tests()->run($this);
             //new expression_read_tests()->run($this);
             //new element_list_read_tests()->run($this);
+            // the previous row and the operands of the split walk read from the stored rows and the results that a
+            // value update job calculates again
+            //new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
             //new view_read_tests()->run($this);
             //new view_list_read_tests()->run($this);
             //new component_read_tests()->run($this);
             //new component_list_read_tests()->run($this);
             //new source_read_tests()->run($this);
-            new ref_read_tests()->run($this);
+            //new ref_read_tests()->run($this);
+            // the unit targets of the wikidata import with the source wikidata
             new wikidata_read_tests()->run($this);
             //new language_read_tests()->run($this);
             //new change_log_read_tests()->run($this);
@@ -634,8 +724,9 @@ class a_selected_test extends all_unit_tests
             //new word_ui_read_tests()->run($this, $ui);
             //new start_ui_read_tests()->run($this, $ui);
             //new export_read_tests()->run($this);
-            // the data of a phrase for api/phraseData, checked against the hand made sample
-            //new phrase_data_read_tests()->run($this);
+            // the data of a phrase for api/phraseData, checked against the hand made sample, with the joined words as
+            // triples e.g. CO2-eq and the unit symbols built from their parts
+            new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             //new api_tests()->run($this);
             //new graph_tests()->run($this);
@@ -646,29 +737,34 @@ class a_selected_test extends all_unit_tests
              * user interface
              */
 
-            // the html ui tests in the order of all_ui_tests::run
-            //new base_ui_tests()->run($this);
+            // the html ui tests in the order of all_ui_tests::run and with its request cache of the unit tests,
+            // because the cache that the api loaded above has the names of the database e.g. of the formulas
+            $tl->ui_test_cache($this->usr_dev, $this, $msg_ui);
+            $u_env->init_unit_tests($this->usr1);
+            // the digits of a chemical formula as subscript
+            new base_ui_tests()->run($this);
             //new user_ui_tests()->run($this);
             //new horizontal_ui_tests()->run($this, $ui);
             //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
             //new word_list_ui_tests()->run($this);
-            new verb_ui_tests()->run($this);
+            //new verb_ui_tests()->run($this);
             //new verb_list_ui_tests()->run($this);
-            new triple_ui_tests()->run($this, $ui);
+            //new triple_ui_tests()->run($this, $ui);
             //new triple_list_ui_tests()->run($this);
-            //new phrase_ui_tests()->run($this);
-            //new phrase_list_ui_tests()->run($this);
+            new phrase_ui_tests()->run($this);
+            new phrase_list_ui_tests()->run($this);
             //new source_ui_tests()->run($this);
-            new reference_ui_tests()->run($this);
-            new wikidata_import_ui_tests()->run($this);
+            //new reference_ui_tests()->run($this);
+            //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
-            new value_ui_tests()->run($this);
-            //new value_list_ui_tests()->run($this);
-            //new start_page_ui_tests()->run($this);
+            //new value_ui_tests()->run($this);
+            new value_list_ui_tests()->run($this);
+            new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
             //new formula_list_ui_tests()->run($this);
-            //new number_format_ui_tests()->run($this);
+            // the conversion of a unit for the script with the id of the other unit, which a converted unit links to
+            new number_format_ui_tests()->run($this);
             //new result_ui_tests()->run($this);
             //new result_list_ui_tests()->run($this);
             //new figure_ui_tests()->run($this);
@@ -680,8 +776,11 @@ class a_selected_test extends all_unit_tests
             //new component_ui_tests()->run($this);
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
-            //new use_case_ui_tests()->run($this);
-            //new phrase_data_ui_tests()->run($this);
+            // the operands of the frontend calculation found by the index of formula_calc
+            new use_case_ui_tests()->run($this);
+            // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
+            // parts of a quotient e.g. CHF/SEK, also in the definition pdf
+            new phrase_data_ui_tests()->run($this);
             //new language_ui_tests()->run($this);
             //new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);
@@ -693,7 +792,7 @@ class a_selected_test extends all_unit_tests
 
             // check and update the fixed csv files
             // e.g. to have an indication which words might be missing due to the code changes
-            $t_db->csv_recreate($sys_msg);
+            //$t_db->csv_recreate($sys_msg);
 
             /*
              * url
@@ -710,18 +809,19 @@ class a_selected_test extends all_unit_tests
             //new value_url_tests()->run($this);
             //new signup_url_tests()->run($this);
             //new login_url_tests()->run($this);
-            new verb_url_tests()->run($this);
+            //new verb_url_tests()->run($this);
             //new word_write_url_tests()->run($this);
-            new triple_write_url_tests()->run($this);
+            // the workflow add_triple_wf4 returns to the start page, whose timeout line shows the result check
+            //new triple_write_url_tests()->run($this);
             //new formula_write_url_tests()->run($this);
-            new source_write_url_tests()->run($this);
+            //new source_write_url_tests()->run($this);
             //new view_write_url_tests()->run($this);
             //new component_write_url_tests()->run($this);
-            new ref_write_url_tests()->run($this);
-            new value_write_url_tests()->run($this);
+            //new ref_write_url_tests()->run($this);
+            //new value_write_url_tests()->run($this);
             //new signup_write_url_tests()->run($this);
             //new login_write_url_tests()->run($this);
-            new verb_write_url_tests()->run($this);
+            //new verb_write_url_tests()->run($this);
 
             /*
              * db write
@@ -738,7 +838,7 @@ class a_selected_test extends all_unit_tests
             //new update_put_write_tests()->run_scenarios($this);
             //new update_put_write_tests()->run_npp_links($this);
             // the test entries for the write tests like in test.php (all_unit_write_tests)
-            $t_db->create_test_db_entries($this);
+            //$t_db->create_test_db_entries($this);
             //new word_write_tests()->run($this);
             //new triple_write_tests()->run($this);
             //new value_write_tests()->run($this);
@@ -750,7 +850,7 @@ class a_selected_test extends all_unit_tests
             //new formula_trigger_tests()->run($this);
             // the db write tests in the order of all_unit_write_tests::run_db_write_tests
             //run_system_test($this);
-            // the global tests and lib_tests need an all_tests object with the test users
+            // the global tests need an all_tests object with the test users; lib_tests runs with any test_cleanup
             //$all = new all_tests();
             //$all->set_users();
             //run_user_test($all);
@@ -766,8 +866,9 @@ class a_selected_test extends all_unit_tests
 
             //new word_write_tests()->run($this);
             //new word_list_write_tests()->run($this);
-            new verb_write_tests()->run($this);
+            //new verb_write_tests()->run($this);
             //new triple_write_tests()->run($this);
+            //new triple_write_tests()->run_del_owner_change($this);
             //new phrase_write_tests()->run($t);
             //new phrase_list_write_tests()->run($t);
             //new group_write_tests()->run($this);
@@ -775,9 +876,9 @@ class a_selected_test extends all_unit_tests
             //new graph_tests()->run($t);
             //new term_write_tests()->run($t);
             //new term_list_tests()->run($t);
-            new source_write_tests()->run($this);
-            new export_write_tests()->run($this);
-            new import_upload_write_tests()->run($this);
+            //new source_write_tests()->run($this);
+            //new export_write_tests()->run($this);
+            //new import_upload_write_tests()->run($this);
             //new ref_write_tests()->run($this);
             //new value_write_tests()->run($this);
             //new value_list_write_tests()->run($t);
@@ -794,6 +895,8 @@ class a_selected_test extends all_unit_tests
             //new result_write_tests()->run_list($this);
             //new job_write_tests()->run($this);
             //new job_write_tests()->run_list($this);
+            // the value update job of a user value as the job runner executes it, with the user results
+            //new job_write_tests()->run_value_chain($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);
@@ -803,7 +906,12 @@ class a_selected_test extends all_unit_tests
             // the only active main test: read each main object type via a REST api get call
             //new api_write_tests()->run($this);
             //new import_write_tests()->run($this);
-            //new xbrl_write_tests()->run($this);
+            // the calculator file sent again through the json api like the import button of the calculator editor
+            new import_write_tests()->run_api_json($this);
+            // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
+            // which also renews the XBRL json of the db setup
+            new xbrl_write_tests()->run($this);
+            // regenerates refresh_Q72.json, refresh_Q4917.json and import_Q4917.json with the source wikidata
             new wikidata_write_tests()->run($this);
             //new update_put_write_tests()->run($this);
             //run_export_test($this);
@@ -828,10 +936,10 @@ class a_selected_test extends all_unit_tests
 
             // no test row is left after the write tests, the files with not yet fixed ids and the
             // type list api message are refreshed and the html snapshots are checked like in test.php
-            $t_db->csv_leftover_check($sys_msg);
+            //$t_db->csv_leftover_check($sys_msg);
             //$t_db->update_files_with_not_yet_fixed_db_id($this, $sys_msg);
             //$t_db->type_list_check($this, $sys_msg);
-            new coding_rule_tests()->run_html_snapshots($this);
+            //new coding_rule_tests()->run_html_snapshots($this);
 
             // cleanup - fallback delete
             //$this->cleanup_objects();

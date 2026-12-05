@@ -534,34 +534,46 @@ class sandbox_value extends sandbox
     /**
      * the number as a link to the page of the value or of the result followed by its quality
      * mark, so that a table cell leads to the number itself and a result to the formula that
-     * has calculated it
+     * has calculated it, unless a calculator explains the number
      *
      * @param user_message $msg to report a problem while formatting the number
      * @param array $url_arr with the url vars of the calling page for the back link
+     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (phrase_list::calculator_refines), [] for the page of the number
      * @return string the html code of the linked number with its quality mark
      */
-    function value_edit(user_message $msg, array $url_arr = []): string
+    function value_edit(user_message $msg, array $url_arr = [], array $calc_refines = []): string
     {
-        return $this->value_edit_link($msg, $url_arr) . $this->quality_mark();
+        return $this->value_edit_link($msg, $url_arr, $calc_refines, $this->quality_mark());
     }
 
     /**
-     * the number as a link without the quality mark, e.g. for a variance bound,
+     * the number as a link to the calculator that explains it or else to its page, without the
+     * quality mark e.g. for a variance bound,
      * which has the quality of its centre value, so that the mark is shown only once behind
      * the centre value (see value_list::cell); not named value_link, because value::value_link
      * links the class name page and would overwrite it
      *
      * @param user_message $msg to report a problem while formatting the number
      * @param array $url_arr with the url vars of the calling page for the back link
+     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (phrase_list::calculator_refines), so that the number opens the calculator that explains it best, [] for the page of the number
+     * @param string $mark_html the quality mark behind the number, '' for none
      * @return string the html code of the linked number
      */
-    function value_edit_link(user_message $msg, array $url_arr = []): string
+    function value_edit_link(user_message $msg, array $url_arr = [], array $calc_refines = [], string $mark_html = ''): string
     {
         $html = new html_base();
-        $url = $html->url_back($this->default_view_id(), $this->id(), $url_arr);
         $txt = $this->value($msg);
-        // value() already returns escaped/safe html, so ref() must not escape it again
-        return $html->ref($url, $txt, $this->link_title(), '', true);
+        $behind = $mark_html;
+        $url = $this->phr_lst()->calculator_url($calc_refines, $url_arr);
+        if ($url == '') {
+            $url = $html->url_back($this->default_view_id(), $this->id(), $url_arr);
+        } else {
+            // the mark is inside the link, so that a click on any part of the number opens the calculator
+            $txt .= $mark_html;
+            $behind = '';
+        }
+        // value() already returns escaped/safe html and the mark is html, so ref() must not escape it again
+        return $html->ref($url, $txt, $this->link_title(), '', true) . $behind;
     }
 
     /**

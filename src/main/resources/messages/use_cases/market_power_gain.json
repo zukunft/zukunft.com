@@ -1,0 +1,1074 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 10:00:00",
+  "user": "timon",
+  "selection": [
+    "market share tax gain for market power 2026"
+  ],
+  "description": "The gain calculator of the start page row market power with its solution market share tax: the potential gain of 0.48 trillion EUR per year is the potential loss of market power of 1.6 trillion EUR per year times the loss reduction of 30 percent, which is built from three drivers: the coverage (the share of the deadweight loss of the markups in market segments where one firm holds more than the market share threshold), the effect (the share of that loss that the tax removes) and the reach (the share of the world economy that levies the tax). The potential loss is taken as an assumption, because the loss calculator of market power explains it; the three drivers are own assumptions anchored by the named studies.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "market"
+    },
+    {
+      "name": "power"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "tax"
+    },
+    {
+      "name": "threshold"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "coverage"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "reach"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "annual"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "market power",
+      "description": "the ability of a market dominant company to prevent competition, dictate prices and shift profits to low tax jurisdictions (concept paper section 7)",
+      "from": "power",
+      "verb": "of",
+      "to": "market",
+      "refs": [
+        {
+          "name": "Market_power",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "market share",
+      "description": "Market share is the percentage of the total revenue or sales in a market that a company captures.",
+      "from": "share",
+      "verb": "of",
+      "to": "market",
+      "refs": [
+        {
+          "name": "Market_share",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "market share tax",
+      "description": "supplementary taxation of corporate profits linked to the market share in the smallest relevant market segment and levied where the economic use occurs (concept paper section 7)",
+      "from": "tax",
+      "verb": "of",
+      "to": "market share"
+    },
+    {
+      "name": "market share threshold",
+      "description": "the market share below which the ordinary tax legislation applies again, so that the rule tends to keep at least three competitors in every market segment",
+      "from": "threshold",
+      "verb": "of",
+      "to": "market share"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "market share tax coverage",
+      "description": "the share of the deadweight loss of the markups that arises in market segments where one firm holds more than the market share threshold, so that the market share tax applies",
+      "from": "coverage",
+      "verb": "of",
+      "to": "market share tax"
+    },
+    {
+      "name": "market share tax effect",
+      "description": "the share of the deadweight loss in the covered market segments that the market share tax removes, because the dominant firm lowers its markup or loses market share to competitors",
+      "from": "effect",
+      "verb": "of",
+      "to": "market share tax"
+    },
+    {
+      "name": "market share tax reach",
+      "description": "the share of the world economy, measured by the GDP, whose countries levy the market share tax",
+      "from": "reach",
+      "verb": "of",
+      "to": "market share tax"
+    },
+    {
+      "name": "market share tax loss reduction",
+      "description": "the share of the potential loss of market power that the market share tax avoids: the coverage times the effect times the reach",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "market share tax"
+    },
+    {
+      "name": "market share tax gain for market power",
+      "description": "the part of the yearly loss of market power that the market share tax avoids; the base phrase of the gain calculator with its lists and texts",
+      "from": "market share tax",
+      "verb": "reduces",
+      "to": "market power"
+    },
+    {
+      "name": "market share tax gain for market power 2026",
+      "description": "the page phrase of the gain calculator, which finds the lists and the texts of the page through market share tax gain for market power",
+      "from": "market share tax gain for market power",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "market power gain calculator",
+      "description": "the gain calculator makes the market power row of the start page more precise by the gain of the market share tax",
+      "from": "market share tax gain for market power 2026",
+      "verb": "refines",
+      "to": "market power"
+    },
+    {
+      "name": "market power gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the market power row of the start page and not its potential loss",
+      "from": "market share tax gain for market power 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "field market share tax coverage",
+      "from": "market share tax coverage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field market share tax effect",
+      "from": "market share tax effect",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field market share tax reach",
+      "from": "market share tax reach",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "market share tax gain for market power label",
+      "description": "Gain of a market share tax against market power",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power hint",
+      "description": "A supplementary tax on the corporate profits that rises with the market share in the smallest relevant market segment makes market dominance less profitable. How much of the yearly loss caused by market power does it avoid? The calculator multiplies the potential loss of market power by the share of the loss in the segments where one firm holds more than the 30 % threshold of the tax, by the share of that loss that the tax removes there and by the share of the world economy that levies the tax.",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power headline",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "market share tax gain for market power headline label",
+      "description": "Loss of market power avoided per year",
+      "from": "market share tax gain for market power headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power headline hint",
+      "description": "With your inputs the market share tax avoids about {result:potential gain:2} trillion EUR of the yearly loss of market power. With the default inputs this is the 0.48 trillion EUR of the start page table: 1.6 trillion EUR potential loss times 30 % loss reduction.",
+      "from": "market share tax gain for market power headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power headline gain",
+      "from": "market share tax gain for market power headline",
+      "verb": "with",
+      "to": "potential gain"
+    },
+    {
+      "name": "market share tax gain for market power headline gain label",
+      "description": "Potential gain per year",
+      "from": "market share tax gain for market power headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power headline loss reduction",
+      "from": "market share tax gain for market power headline",
+      "verb": "with",
+      "to": "market share tax loss reduction"
+    },
+    {
+      "name": "market share tax gain for market power headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "market share tax gain for market power headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power headline loss reduction order",
+      "from": "market share tax gain for market power headline loss reduction",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power headline gain"
+    },
+    {
+      "name": "market share tax gain for market power headline loss",
+      "from": "market share tax gain for market power headline",
+      "verb": "with",
+      "to": "potential loss"
+    },
+    {
+      "name": "market share tax gain for market power headline loss label",
+      "description": "Potential loss of market power per year",
+      "from": "market share tax gain for market power headline loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power headline loss order",
+      "from": "market share tax gain for market power headline loss",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power headline loss reduction"
+    },
+    {
+      "name": "market share tax gain for market power inputs",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "market share tax gain for market power inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "market share tax gain for market power inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power input coverage",
+      "from": "market share tax gain for market power inputs",
+      "verb": "has a",
+      "to": "market share tax coverage"
+    },
+    {
+      "name": "market share tax gain for market power input coverage label",
+      "description": "Coverage: loss in segments above the threshold",
+      "from": "market share tax gain for market power input coverage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power input coverage hint",
+      "description": "Share of the deadweight loss of the markups that arises in market segments where one firm holds more than the 30 % threshold of the tax. The rise of the markups since 1980 is driven by the upper tail of the firms while the median markup is unchanged {source:De Loecker, Eeckhout & Unger (2020)}; no study states the share above a market share threshold, so 75 % is assumed.",
+      "from": "market share tax gain for market power input coverage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power input coverage slider",
+      "from": "market share tax gain for market power input coverage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market share tax gain for market power input effect",
+      "from": "market share tax gain for market power inputs",
+      "verb": "has a",
+      "to": "market share tax effect"
+    },
+    {
+      "name": "market share tax gain for market power input effect label",
+      "description": "Effect: share of that loss removed",
+      "from": "market share tax gain for market power input effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power input effect hint",
+      "description": "Share of the loss in the covered segments that the tax removes, because the dominant firm lowers its markup or loses market share to competitors. The aggregate markup causes about two thirds of the cost of the markups and the misallocation about one third, and a size-dependent policy lowers the aggregate markup but raises the misallocation {source:Edmond, Midrigan & Xu (2018)}; 50 % is assumed.",
+      "from": "market share tax gain for market power input effect",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power input effect slider",
+      "from": "market share tax gain for market power input effect",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market share tax gain for market power input effect order",
+      "from": "market share tax gain for market power input effect",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power input coverage"
+    },
+    {
+      "name": "market share tax gain for market power input reach",
+      "from": "market share tax gain for market power inputs",
+      "verb": "has a",
+      "to": "market share tax reach"
+    },
+    {
+      "name": "market share tax gain for market power input reach label",
+      "description": "Reach: share of the world economy that levies the tax",
+      "from": "market share tax gain for market power input reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power input reach hint",
+      "description": "Share of the world GDP in the countries that levy the tax. The global minimum tax of 15 % for large multinational groups was agreed in 2021 by countries with more than 90 % of the world GDP {source:OECD Two-Pillar Statement 2021}; 80 % is assumed, because a market share tax also hits the national champions.",
+      "from": "market share tax gain for market power input reach",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power input reach slider",
+      "from": "market share tax gain for market power input reach",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "market share tax gain for market power input reach order",
+      "from": "market share tax gain for market power input reach",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power input effect"
+    },
+    {
+      "name": "market share tax gain for market power assumptions",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "market share tax gain for market power assumption potential loss",
+      "from": "market share tax gain for market power assumptions",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "market share tax gain for market power assumption potential loss label",
+      "description": "Potential loss of market power per year",
+      "from": "market share tax gain for market power assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power assumption potential loss hint",
+      "description": "Trillion EUR per year, the number of the start page table: about 1.45 % of the world GDP of 110.05 trillion as deadweight loss of the markups; the GDP is the IMF number of 2024 {source:IMF World Economic Outlook 2024}. The loss calculator of market power explains how the loss is built.",
+      "from": "market share tax gain for market power assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power columns",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "market share tax gain for market power columns label",
+      "description": "How the gain is built",
+      "from": "market share tax gain for market power columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power column annual",
+      "from": "market share tax gain for market power columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "market share tax gain for market power row groups",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "market share tax gain for market power rows reduction",
+      "from": "market share tax gain for market power row groups",
+      "verb": "has a",
+      "to": "reduction"
+    },
+    {
+      "name": "market share tax gain for market power rows reduction label",
+      "description": "Share of the loss that the tax avoids",
+      "from": "market share tax gain for market power rows reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row coverage",
+      "from": "market share tax gain for market power rows reduction",
+      "verb": "has a",
+      "to": "market share tax coverage"
+    },
+    {
+      "name": "market share tax gain for market power row coverage label",
+      "description": "Coverage",
+      "from": "market share tax gain for market power row coverage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row effect",
+      "from": "market share tax gain for market power rows reduction",
+      "verb": "has a",
+      "to": "market share tax effect"
+    },
+    {
+      "name": "market share tax gain for market power row effect label",
+      "description": "Effect",
+      "from": "market share tax gain for market power row effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row effect order",
+      "from": "market share tax gain for market power row effect",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power row coverage"
+    },
+    {
+      "name": "market share tax gain for market power row reach",
+      "from": "market share tax gain for market power rows reduction",
+      "verb": "has a",
+      "to": "market share tax reach"
+    },
+    {
+      "name": "market share tax gain for market power row reach label",
+      "description": "Reach",
+      "from": "market share tax gain for market power row reach",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row reach order",
+      "from": "market share tax gain for market power row reach",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power row effect"
+    },
+    {
+      "name": "market share tax gain for market power row loss reduction",
+      "from": "market share tax gain for market power rows reduction",
+      "verb": "has a",
+      "to": "market share tax loss reduction"
+    },
+    {
+      "name": "market share tax gain for market power row loss reduction label",
+      "description": "Loss reduction",
+      "from": "market share tax gain for market power row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row loss reduction hint",
+      "description": "coverage times effect times reach; 30 % in the start page table",
+      "from": "market share tax gain for market power row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power row loss reduction highlight",
+      "from": "market share tax gain for market power row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "market share tax gain for market power row loss reduction order",
+      "from": "market share tax gain for market power row loss reduction",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power row reach"
+    },
+    {
+      "name": "market share tax gain for market power rows gain",
+      "from": "market share tax gain for market power row groups",
+      "verb": "has a",
+      "to": "gain"
+    },
+    {
+      "name": "market share tax gain for market power rows gain label",
+      "description": "Gain per year",
+      "from": "market share tax gain for market power rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power rows gain order",
+      "from": "market share tax gain for market power rows gain",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power rows reduction"
+    },
+    {
+      "name": "market share tax gain for market power row potential loss",
+      "from": "market share tax gain for market power rows gain",
+      "verb": "has a",
+      "to": "potential loss"
+    },
+    {
+      "name": "market share tax gain for market power row potential loss label",
+      "description": "Potential loss of market power",
+      "from": "market share tax gain for market power row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row potential gain",
+      "from": "market share tax gain for market power rows gain",
+      "verb": "has a",
+      "to": "potential gain"
+    },
+    {
+      "name": "market share tax gain for market power row potential gain label",
+      "description": "Potential gain of the market share tax",
+      "from": "market share tax gain for market power row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power row potential gain hint",
+      "description": "potential loss times loss reduction; 0.48 trillion EUR in the start page table",
+      "from": "market share tax gain for market power row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "market share tax gain for market power row potential gain highlight",
+      "from": "market share tax gain for market power row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "market share tax gain for market power row potential gain order",
+      "from": "market share tax gain for market power row potential gain",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power row potential loss"
+    },
+    {
+      "name": "market share tax gain for market power detail tables",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "market share tax gain for market power detail tables label",
+      "description": "Formulas and sources",
+      "from": "market share tax gain for market power detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power notes",
+      "from": "market share tax gain for market power",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "market share tax gain for market power notes label",
+      "description": "Notes",
+      "from": "market share tax gain for market power notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power note threshold",
+      "description": "Below a market share of 30 % in the smallest relevant market segment the ordinary tax legislation applies again, so that the tax tends to keep at least three competitors in every segment. The coverage counts only the loss in the segments above this threshold. The 30 % are the threshold of the concept paper, a policy choice and no measured number.",
+      "from": "market share tax gain for market power notes",
+      "verb": "has a",
+      "to": "market share threshold"
+    },
+    {
+      "name": "market share tax gain for market power note threshold label",
+      "description": "The threshold of the tax",
+      "from": "market share tax gain for market power note threshold",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power note model limits",
+      "description": "The three drivers are multiplied as if they were independent, and each is an own assumption without a study that measures it for a market share tax, so the gain is an order of magnitude. A size-dependent policy lowers the aggregate markup, but it also raises the misallocation between the firms {source:Edmond, Midrigan & Xu (2018)}; and a dominant firm could also lower its market share by a higher price, which would raise the loss. The effect assumes that the market share moves to competitors. The gain is the yearly gain once the tax is in place: the years until the markets have adjusted are not modelled, and the tax revenue is no gain, because it is a transfer and no avoided loss.",
+      "from": "market share tax gain for market power notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "market share tax gain for market power note model limits label",
+      "description": "Model limits",
+      "from": "market share tax gain for market power note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "market share tax gain for market power note model limits order",
+      "from": "market share tax gain for market power note model limits",
+      "verb": "is follower of",
+      "to": "market share tax gain for market power note threshold"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "market share tax loss reduction formula",
+      "description": "the share of the potential loss of market power that the market share tax avoids: the share of the deadweight loss in the segments above the market share threshold times the share of it that the tax removes there times the share of the world economy that levies the tax",
+      "expression": "\"market share tax loss reduction\",\"percent\" = \"market share tax coverage\",\"percent\" * \"market share tax effect\",\"percent\" * \"market share tax reach\",\"percent\"",
+      "latex": "\\text{market share tax loss reduction} = \\text{market share tax coverage} \\cdot \\text{market share tax effect} \\cdot \\text{market share tax reach}",
+      "assigned": [
+        "market share tax coverage",
+        "market share tax effect",
+        "market share tax reach"
+      ]
+    },
+    {
+      "name": "market share tax gain formula",
+      "description": "the potential gain of the market share tax in trillion EUR per year: the potential loss of market power times the share of it that the tax avoids, so that the gain is stated in the unit of the loss and is never bigger than the loss",
+      "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\",\"trillion\",\"EUR\" * \"market share tax loss reduction\",\"percent\"",
+      "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{market share tax loss reduction}",
+      "assigned_word": "market share tax loss reduction"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "De Loecker, Eeckhout & Unger (2020)",
+      "description": "De Loecker, J., Eeckhout, J., Unger, G. (2020): The Rise of Market Power and the Macroeconomic Implications. Quarterly Journal of Economics 135(2), 561-644. Firm-level data of the US economy since 1955: the aggregate (sales-weighted) markup rises from 21 percent above the marginal cost in 1980 to 61 percent above the marginal cost in 2016, driven by the upper tail while the median markup is unchanged; the average profit rate rises from close to 1 percent in 1980 to around 8 percent in 2016.",
+      "doi": "10.1093/qje/qjz041"
+    },
+    {
+      "name": "Edmond, Midrigan & Xu (2018)",
+      "description": "Edmond, C., Midrigan, V., Xu, D. Y. (2018): How Costly Are Markups? NBER Working Paper 24800, July 2018; published in the Journal of Political Economy 131(7), 1619-1675 (2023), whose figures may differ. Model calibrated to the US data: in the benchmark with an aggregate markup of 1.15 the representative consumer would gain 7.5 percent in consumption-equivalent terms from the removal of all markup distortions; with the cost-weighted Compustat markup of 1.25 the gain is 18.6 percent, which the authors see as an upper bound.",
+      "doi": "10.3386/w24800"
+    },
+    {
+      "name": "OECD Two-Pillar Statement 2021",
+      "description": "OECD/G20 Inclusive Framework on BEPS (8 October 2021): Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. Pillar Two: a global minimum tax rate of 15 percent for the multinational groups with a revenue of at least 750 million euros; 139 member jurisdictions have agreed to the statement as of 9 June 2023. The OECD press release of the same day names 136 countries and jurisdictions representing more than 90 percent of the global GDP.",
+      "url": "https://www.oecd.org/tax/beps/statement-on-a-two-pillar-solution-to-address-the-tax-challenges-arising-from-the-digitalisation-of-the-economy-october-2021.pdf",
+      "type": "PDF"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "market share tax coverage"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "market share tax coverage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "market share tax coverage"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "market share tax effect"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "market share tax effect"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "market share tax effect"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "market share tax reach"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "market share tax reach"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "market share tax reach"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "assumed",
+        "market share tax gain for market power 2026",
+        "potential loss",
+        "trillion",
+        "EUR"
+      ],
+      "description": "the potential loss of market power per year of the start page table, the world GDP of 110.047109 trillion times the assumed deadweight loss of the markups of 1.4539 percent of the GDP (problem_market_power.json); the loss calculator of market power explains it",
+      "number": 1.6
+    },
+    {
+      "words": [
+        "assumed",
+        "market share tax gain for market power 2026",
+        "market share tax coverage",
+        "percent"
+      ],
+      "description": "the share of the deadweight loss of the markups in the market segments above the market share threshold of 30 percent; an own assumption, because the rise of the markups is driven by the upper tail of the firms (De Loecker, Eeckhout & Unger 2020), but no study states the share above a market share threshold",
+      "number": 0.75
+    },
+    {
+      "words": [
+        "assumed",
+        "market share tax gain for market power 2026",
+        "market share tax effect",
+        "percent"
+      ],
+      "description": "the share of the loss in the covered segments that the tax removes; an own assumption, half, because the aggregate markup causes about two thirds of the cost of the markups, but a size-dependent policy also raises the misallocation (Edmond, Midrigan & Xu)",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "market share tax gain for market power 2026",
+        "market share tax reach",
+        "percent"
+      ],
+      "description": "the share of the world GDP in the countries that levy the tax; an own assumption, below the more than 90 percent of the world GDP of the countries that agreed to the global minimum tax in 2021 (OECD), because a market share tax also hits the national champions",
+      "number": 0.8
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "market share tax gain for market power 2026",
+        "assumed",
+        "market share tax coverage",
+        "market share tax effect",
+        "market share tax reach",
+        "percent"
+      ],
+      "formula": "market share tax loss reduction formula",
+      "words": [
+        "market share tax gain for market power 2026",
+        "market share tax loss reduction",
+        "percent"
+      ],
+      "number": "0.3",
+      "note": "0.75 * 0.5 * 0.8"
+    },
+    {
+      "context": [
+        "market share tax gain for market power 2026",
+        "EUR",
+        "assumed",
+        "market share tax loss reduction",
+        "percent",
+        "potential loss",
+        "trillion"
+      ],
+      "formula": "market share tax gain formula",
+      "words": [
+        "market share tax gain for market power 2026",
+        "potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.48",
+      "note": "1.6 * 0.3"
+    }
+  ]
+}

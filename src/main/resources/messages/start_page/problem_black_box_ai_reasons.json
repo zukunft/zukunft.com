@@ -15,7 +15,10 @@
       "name": "intelligence"
     },
     {
-      "name": "black-box"
+      "name": "box"
+    },
+    {
+      "name": "black"
     },
     {
       "name": "AI"
@@ -61,8 +64,7 @@
       "name": "verification"
     },
     {
-      "name": "high-risk",
-      "description": "classified as a high risk for the health, safety or fundamental rights of persons, e.g. under the EU AI Act"
+      "name": "risk"
     },
     {
       "name": "investment"
@@ -202,7 +204,13 @@
       "name": "United States"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
+    },
+    {
+      "name": "political"
     },
     {
       "name": "Netherlands",
@@ -294,10 +302,36 @@
       "to": "artificial"
     },
     {
+      "name": "black-box",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
+    },
+    {
       "name": "black-box AI",
       "from": "artificial intelligence",
       "verb": "can be",
       "to": "black-box"
+    },
+    {
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
+      "verb": "of",
+      "to": "Europe"
+    },
+    {
+      "name": "high-risk",
+      "from": "risk",
+      "verb": "kind of",
+      "to": "high",
+      "description": "classified as a high risk for the health, safety or fundamental rights of persons, e.g. under the EU AI Act"
     },
     {
       "name": "high-risk AI",

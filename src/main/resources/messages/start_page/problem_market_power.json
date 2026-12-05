@@ -42,6 +42,19 @@
       "name": "mortgage"
     },
     {
+      "name": "Switzerland"
+    },
+    {
+      "name": "UBS",
+      "description": "a Swiss bank, since the takeover of Credit Suisse in 2023 the biggest bank of Switzerland",
+      "refs": [
+        {
+          "name": "UBS",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
       "name": "million"
     },
     {
@@ -242,7 +255,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -334,9 +348,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -358,7 +372,7 @@
       "name": "MoneyPark (2025) Swiss mortgage market study",
       "description": "MoneyPark (2025): Der Schweizer Hypothekarmarkt 2024 - Hypothekarmarktstudie. MoneyPark AG. Source of the 22 percent mortgage market share of UBS used in the worked example of the concept paper section 7.",
       "url": "https://www.moneypark.ch/content/dam/os/ch/mp/documents/mortgages/de/MoneyPark_Hypothekarmarktstudie_2024.pdf",
-      "type": "pdf"
+      "type": "PDF"
     },
     {
       "name": "Konrad, Mueller & Morath (2010) Taxation and Market Power",
@@ -375,6 +389,7 @@
       "words": [
         "search engine",
         "market share",
+        "Switzerland",
         "assumed",
         "percent"
       ],
@@ -404,6 +419,8 @@
     {
       "words": [
         "mortgage market share",
+        "UBS",
+        "Switzerland",
         "percent"
       ],
       "number": "0.22",
@@ -468,7 +485,6 @@
       "words": [
         "market power",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "1.25",
@@ -717,7 +733,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

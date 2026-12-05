@@ -40,13 +40,21 @@ namespace Zukunft\ZukunftCom\main\php\web\component\execute;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::COMPONENT . 'component.php';
+// after component.php, because component_exe extends component and includes this file before its own class
+include_once html_paths::COMPONENT . 'component_exe.php';
 include_once html_paths::EXECUTE . 'calculator.php';
+include_once html_paths::EXECUTE . 'system_form.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::EXECUTE . 'ui_log.php';
+include_once html_paths::EXECUTE . 'ui_preview.php';
+include_once html_paths::FORMULA . 'formula_list.php';
 include_once html_paths::HELPER . 'config_tree.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HELPER . 'number_format.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'markdown.php';
 include_once html_paths::HTML . 'styles.php';
+include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_data.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -60,13 +68,16 @@ include_once html_paths::SYSTEM . 'sys_log_list.php';
 include_once html_paths::SYSTEM . 'system_time_list.php';
 include_once html_paths::SYSTEM . 'wikidata_import.php';
 include_once html_paths::TYPES . 'type_list.php';
+include_once html_paths::TYPES . 'type_lists.php';
 include_once html_paths::TYPES . 'type_object.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_log_sum_list.php';
 include_once html_paths::USER . 'user_message.php';
+include_once html_paths::VALUE . 'value.php';
 include_once html_paths::WEB . 'frontend.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
+include_once html_paths::SHARED_ENUM . 'change_log_actions.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_ENUM . 'sys_log_statuum.php';
 include_once html_paths::SHARED . 'api.php';
@@ -78,6 +89,7 @@ include_once html_paths::SHARED_CONST . 'files.php';
 include_once html_paths::SHARED_CONST . 'triples.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST . 'words.php';
+include_once html_paths::SHARED_TYPES . 'component_types.php';
 include_once html_paths::SHARED_TYPES . 'phrase_types.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
@@ -85,16 +97,21 @@ include_once html_paths::SHARED_HELPER . 'Config.php';
 include_once html_paths::SHARED_HELPER . 'Translator.php';
 
 use Zukunft\ZukunftCom\main\php\web\component\component;
+use Zukunft\ZukunftCom\main\php\web\component\component_exe;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\config_tree;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
+use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_list;
 use Zukunft\ZukunftCom\main\php\web\types\type_list;
+use Zukunft\ZukunftCom\main\php\web\types\type_lists;
 use Zukunft\ZukunftCom\main\php\web\types\type_object;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
@@ -108,6 +125,7 @@ use Zukunft\ZukunftCom\main\php\web\system\wikidata_import;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_dsp;
 use Zukunft\ZukunftCom\main\php\web\user\user_log_sum_list;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\value\value;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
@@ -115,9 +133,11 @@ use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_log_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
@@ -143,6 +163,15 @@ class system_page extends component
     ];
     // the tab that a process catch page shows if the url selects none
     const int PROCESS_CATCH_TAB_DEFAULT = 1;
+    // the sandbox page shows one table per object type, each overwrite with its undo and the icon to the
+    // values of the other users (see ui_log::all_user_overwrites)
+    const array SANDBOX_TYPES_AND_ACTIONS = [
+        change_log_actions::GROUP_BY_TYPE,
+        change_log_actions::UNDO,
+        change_log_actions::OTHERS_LINK,
+    ];
+    // the system log text if the value detail component is linked to a view of another object
+    const string VALUE_DETAILS_NO_VALUE = ' is not a value, so the value details cannot be shown';
     // the html ids of the hosts that the formula editor script fills (script/formula_editor.js)
     const string FORMULA_EDITOR_HOST_ID = 'formulaEditor';
     const string FORMULA_SELECTOR_HOST_ID = 'formulaSelector';
@@ -159,6 +188,12 @@ class system_page extends component
     const string CALC_EDITOR_SEED_ID = 'seed';
     const string CALC_EDITOR_TYPES_ID = 'calcEditorTypes';
     const string CALC_EDITOR_TEXTS_ID = 'calcEditorTexts';
+    // the urls that the calculator editor script links to by their key, because e.g. the login url names the pinned
+    // id of the login view, which the script does not know
+    const string CALC_EDITOR_LINKS_ID = 'calcEditorLinks';
+    const string CALC_EDITOR_LOGIN = 'login';
+    // the format of the json file, which the editor links next to its import button
+    const string CALC_EDITOR_DOCS = 'docs';
     // the calculator editor script gets all messages with this prefix (see calculator_editor_texts)
     const string CALC_EDITOR_TEXT_PREFIX = 'calc_editor_';
     // the texts of the editor without the prefix, which the calculator page uses too
@@ -171,6 +206,8 @@ class system_page extends component
     const string TABLE_EDITOR_HOST_ID = 'tableEditor';
     const string TABLE_EDITOR_TEXTS_ID = 'tableEditorTexts';
     const string TABLE_EDITOR_SETTINGS_ID = 'tableEditorSettings';
+    // the html id of the translated texts of the status lines of a slow api call (script/api_status.js)
+    const string API_STATUS_TEXTS_ID = 'apiStatusTexts';
     const string TABLE_EDITOR_VERBS = 'verbs';
     const string TABLE_EDITOR_COLUMN = 'column';
     const string TABLE_EDITOR_WORDS = 'words';
@@ -196,7 +233,18 @@ class system_page extends component
     const string CALC_PAGE_FORMAT = 'format';
     const string CALC_PAGE_FORM = 'form';
     const string CALC_PAGE_SAVE = 'save';
+    // the form of the assumption fields and its save button, if the assumptions have their own save (calculator_assumption_form)
+    const string CALC_PAGE_ASSUMPTION_FORM = 'assumption_form';
+    const string CALC_PAGE_ASSUMPTION_SAVE = 'assumption_save';
+    // behind the id of the save form of the inputs for the own form of the assumptions
+    const string CALC_ASSUMPTION_FORM_SUFFIX = '_assumptions';
     const string CALC_PAGE_REPORT = 'report';
+    // the page of a word and of a triple without the id, which a unit links to (ui_list::unit_url)
+    const string CALC_PAGE_UNIT_URL = 'unit_url';
+    const string CALC_PAGE_UNIT_URL_WORD = 'word';
+    const string CALC_PAGE_UNIT_URL_TRIPLE = 'triple';
+    // the logged-in user that a unit link carries like every link of the page (html_base::url_with_user), 0 for none
+    const string CALC_PAGE_UNIT_URL_USER = 'user';
     const string CALC_PAGE_TEXTS = 'texts';
     const string CALC_PAGE_KEYWORDS = 'keywords';
     const string CALC_PAGE_VERBS = 'verbs';
@@ -209,6 +257,7 @@ class system_page extends component
         'scaling' => phrase_types::SCALING,
         'scaling_hidden' => phrase_types::SCALING_HIDDEN,
         'time' => phrase_types::TIME,
+        'factor' => phrase_types::FACTOR,
     ];
     // the names of the calculator and field keywords by the key that the script reads
     const array CALC_PAGE_KEYWORD_NAMES = [
@@ -224,6 +273,7 @@ class system_page extends component
         'highlight' => triples::CALCULATOR_HIGHLIGHT,
         'signed' => triples::CALCULATOR_SIGNED,
         'number_note' => triples::CALCULATOR_NUMBER_NOTE,
+        'source' => triples::CALCULATOR_SOURCE,
         'warning' => triples::CALCULATOR_WARNING,
         'colour' => triples::CALCULATOR_COLOUR,
         'file_import' => triples::CALCULATOR_FILE_IMPORT,
@@ -236,9 +286,20 @@ class system_page extends component
         'diagram' => triples::CALCULATOR_DIAGRAM,
         'section' => triples::CALCULATOR_SECTION,
         'page_independent' => triples::CALCULATOR_PAGE_INDEPENDENT,
+        'editable' => triples::CALCULATOR_EDITABLE,
+        'alternative_order' => triples::CALCULATOR_ALTERNATIVE_ORDER,
         'row_number' => triples::CALCULATOR_ROW_NUMBER,
         'phrase_column' => triples::CALCULATOR_PHRASE_COLUMN,
         'column_unit' => triples::CALCULATOR_COLUMN_UNIT,
+        'unit_in_row' => triples::CALCULATOR_UNIT_IN_ROW,
+        'unit_in_each_cell' => triples::CALCULATOR_UNIT_IN_EACH_CELL,
+        'unit_in_all_cells' => triples::CALCULATOR_UNIT_IN_ALL_CELLS,
+        'unit_in_first_cell' => triples::CALCULATOR_UNIT_IN_FIRST_CELL,
+        'unit_in_last_cell' => triples::CALCULATOR_UNIT_IN_LAST_CELL,
+        'unit_long' => triples::CALCULATOR_UNIT_LONG,
+        'unit_middle' => triples::CALCULATOR_UNIT_MIDDLE,
+        'unit_short' => triples::CALCULATOR_UNIT_SHORT,
+        'unit_link' => triples::CALCULATOR_UNIT_LINK,
         'decimals' => triples::CALCULATOR_DECIMALS,
         'result_width' => triples::CALCULATOR_RESULT_WIDTH,
         'read_only' => triples::CALCULATOR_READ_ONLY,
@@ -250,10 +311,12 @@ class system_page extends component
         'step' => triples::FIELD_STEP,
         'value_phrases' => triples::FIELD_VALUE_PHRASES,
         'confidence' => words::CONFIDENCE,
+        'quotation_unit' => triples::QUOTATION_UNIT,
         'slider' => triples::CALCULATOR_SLIDER,
         'preset' => triples::CALCULATOR_PRESET,
         'tag' => triples::CALCULATOR_TAG,
         'more' => triples::CALCULATOR_MORE,
+        'sources' => triples::CALCULATOR_SOURCES,
         'argument' => triples::CALCULATOR_ARGUMENT,
         'verdict' => triples::CALCULATOR_VERDICT,
         'scale' => triples::CALCULATOR_SCALE,
@@ -269,12 +332,15 @@ class system_page extends component
         'with' => verbs::WITH,
         'uses' => verbs::USES,
         'follow' => verbs::FOLLOW,
+        'alternative' => verbs::ALTERNATIVE_FOLLOW,
         'part' => verbs::PART,
         'rank' => verbs::RANK,
         'symbol' => verbs::SYMBOL,
         'acronym' => verbs::ACRONYM,
         'supports' => verbs::SUPPORTS,
         'limits' => verbs::LIMITS,
+        'per' => verbs::PER,
+        'times' => verbs::TIMES,
     ];
     // the translated texts of the calculator page script by their message id
     const array CALC_PAGE_TEXT_IDS = [
@@ -291,6 +357,12 @@ class system_page extends component
         msg_id::CALCULATOR_CASE_FAILED,
         msg_id::CALCULATOR_CASE_NO_JS,
         msg_id::CALCULATOR_REMOVE,
+        msg_id::CALCULATOR_ADDED_NOT_SAVED,
+        msg_id::CALCULATOR_ADDED_NO_NUMBER,
+        msg_id::CALCULATOR_REMOVED_NOT_SAVED,
+        msg_id::CALCULATOR_UNSAVED_LOST,
+        msg_id::CALCULATOR_IMPORT_NEW,
+        msg_id::CALCULATOR_IMPORT_MISSING,
         msg_id::CALCULATOR_CHECK_VALUE,
         msg_id::CALCULATOR_CHECK_EXPECTED,
         msg_id::CALCULATOR_CHECK_CALCULATED,
@@ -314,7 +386,7 @@ class system_page extends component
         $html = new html_base();
         $result = '';
         if ($ui_msg_code_id != null) {
-            // on the search page show "search result for <pattern>" instead of the plain "search" title
+            // on the search page show "search results for '<pattern>*'" instead of the plain "search" title
             if ($ui_msg_code_id == msg_id::FORM_TITLE_SEARCH) {
                 $result .= $html->text_h2($this->search_title($url_array));
             } else {
@@ -382,7 +454,8 @@ class system_page extends component
     }
 
     /**
-     * build the search page title; with a pattern it reads "search result for <pattern>",
+     * build the search page title; with a pattern it reads "search results for '<pattern>*'",
+     * because the search finds the names that start with the pattern (sql_par_type::LIKE_R);
      * without a pattern it falls back to the plain search title
      * @param array $url_array the URL params; the pattern is read from url_var::PATTERN with the
      *                         human-readable url_var::PATTERN_HUMAN as fallback (see body_search)
@@ -502,33 +575,99 @@ class system_page extends component
         return $result;
     }
 
-    // TODO Prio 0 fill with real code
-
     /**
-     * show a view zoomed to 1/3 of its original size as a preview so that the user can see a
-     * preview of the original page based on a different view mask
+     * the preview of the edited component for the sample phrase of the url (url_var::SAMPLE_PHRASE),
+     * so that the user sees how the changed component shows a real phrase before the change is saved;
+     * the sample phrase is posted again with the form, so that the preview stays after the confirm step
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the edited component with the sample phrase of the url
+     * @param user_message $msg to report a problem of the phrase load
+     * @param msg_id|null $ui_msg_code_id the message id of the preview title e.g. "Preview"
+     * @param string $form_name the name of the component edit form, of which the preview is a part
+     * @param int $msk_id the database id of the component edit view
+     * @param data_object|null $cfg the request cache with the phrases that the test mode uses
+     * @param bool $test_mode true to take the sample phrase from the request cache without a backend call
+     * @param array $url_arr the url parameters of the component edit view
+     * @return string the html code of the preview or the hint why no preview is shown
      */
-    function preview(): string
+    function preview(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        user_message                                          $msg,
+        ?msg_id                                               $ui_msg_code_id,
+        string                                                $form_name,
+        int                                                   $msk_id,
+        ?data_object                                          $cfg,
+        bool                                                  $test_mode,
+        array                                                 $url_arr
+    ): string
     {
-        return 'preview placeholder';
+        global $mtr;
+
+        $html = new html_base();
+        // only a component has a sample phrase, which also ends the preview of the preview component
+        // itself, because its second call gets the sample phrase instead of the component
+        $phr_id = 0;
+        if ($dbo instanceof component_exe) {
+            $phr_id = (int)$dbo->sample_phrase;
+        }
+        $phr = $this->sample_phrase($phr_id, $msg, $cfg, $test_mode);
+        if ($phr_id == 0) {
+            $result = $html->p($mtr->txt(msg_id::COMPONENT_PREVIEW_NO_SAMPLE));
+        } elseif ($phr == null) {
+            $result = $html->p($mtr->txt(msg_id::COMPONENT_PREVIEW_SAMPLE_NOT_FOUND));
+        } else {
+            $result = $html->form_hidden(url_var::SAMPLE_PHRASE, (string)$phr_id);
+            $result .= $this->title_for_phrase($ui_msg_code_id, $phr);
+            // a system form component e.g. the name field shows a database object, so it gets the word or
+            // triple of the sample phrase, and any other component the phrase itself
+            $pre_obj = $phr;
+            if (in_array($dbo->type_code_id($cfg?->typ_lst_cache, $msg), component_types::SYSTEM_TYPES)) {
+                $pre_obj = $phr->obj() ?? $phr;
+            }
+            // the preview is within the edit form, so a previewed form component e.g. the name field would post
+            // the name of the sample phrase after the typed name and the save would take it
+            $result .= $html->fieldset_disabled($dbo->dsp_entries(
+                $pre_obj, $msg, $form_name, $msk_id, $cfg, $dbo->style_id, '', $test_mode, $url_arr));
+        }
+        return $result;
     }
 
-    // TODO Prio 0 fill with real code
+    /**
+     * @param int $phr_id the id of the sample phrase of the url, 0 if the url has none
+     * @param user_message $msg to report a problem of the phrase load
+     * @param data_object|null $cfg the request cache with the phrases that the test mode uses
+     * @param bool $test_mode true to take the phrase from the request cache without a backend call
+     * @return phrase|null the sample phrase or null if the url has none or the phrase has not been found
+     */
+    private function sample_phrase(int $phr_id, user_message $msg, ?data_object $cfg, bool $test_mode): ?phrase
+    {
+        $result = null;
+        if ($phr_id != 0) {
+            $phr_lst = new phrase_list();
+            if ($test_mode) {
+                $phr_lst = $cfg?->phrase_list() ?? new phrase_list();
+            } else {
+                $phr_lst->load_by_ids([$phr_id], $msg);
+            }
+            $result = $phr_lst->get($phr_id);
+        }
+        return $result;
+    }
+
     function about_body(): string
     {
         $html = new html_base();
         return $html->about_body();
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 fill the setup page without passwords: the setup runs in http/setup.php before the database and
+    //      the views exist, so the page shows the admin username and the .env values that are no secret for the
+    //      confirm, and a password is never shown on a web page (no pending_prio_2.md section yet)
 
     /**
      * request from the user the values relevant for the initial setup
-     * so the main question ist that the user confirms the admin username and password from the .env for
-     * or fill the admin user of the .env file entry is empty
-     *
-     * additional all values from the .env.example file should be show and be changeable
-     *
+     * so the main question ist that the user confirms the admin username from the .env
+     * or fills the admin user if the .env file entry is empty
      */
     function setup_body(): string
     {
@@ -688,8 +827,6 @@ class system_page extends component
         // the search input field is part of the navbar search form, so it is not repeated here
         $pattern = $url_array[url_var::PATTERN] ?? $url_array[url_var::PATTERN_HUMAN] ?? '';
 
-        // TODO Prio 0: if the search pattern is 'global' show the title 'search results for 'global*'
-
         // show the terms (word, triple, formula or verb) that match the search pattern,
         // most relevant (highest impact) first
         if ($trm_lst === null and $pattern != '') {
@@ -730,9 +867,11 @@ class system_page extends component
     }
 
     /**
-     * the button of a search without a result that opens the confirm page of the add word
-     * workflow with the search pattern as the suggested name, so that the user can add the
-     * word they have looked for without typing the name again
+     * the button of a search without a result that opens the add word workflow with the search
+     * pattern as the suggested name, so that the user can add the word they have looked for without
+     * typing the name again; the button asks for the suggestions of wikipedia and conceptnet, which
+     * fill the add view (see frontend::url_with_word_suggestions), and without them e.g. in a test
+     * render it opens the confirm page of the word with only the name
      *
      * the confirm step only shows the pending word and writes nothing, so the link needs no
      * session token, and it sets the back target itself (see frontend::url_to_action)
@@ -747,7 +886,8 @@ class system_page extends component
 
         $html = new html_base();
         $par = url_var::STEP . url_var::EQ . url_var::STEP_CONFIRM
-            . url_var::ADD . url_var::NAME . url_var::EQ . urlencode($pattern);
+            . url_var::ADD . url_var::NAME . url_var::EQ . urlencode($pattern)
+            . url_var::ADD . url_var::REFRESH . url_var::EQ . url_var::REFRESH_SUGGEST;
         $url = $html->url_back(views::WORD_ADD_DETAIL_ID, 0, [], $par);
         // ref escapes the pattern, which is user input reflected from the url
         $btn_text = $lib->msg_var_replace(
@@ -757,7 +897,8 @@ class system_page extends component
         return $html->ref($url, $btn_text, '', html_base::CLASS_BUTTON . ' ' . html_base::BS_BTN_SUCCESS);
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 fill: the term list api (term_list::get_by_pattern) needs the filter parameters term type, share
+    //      and protection, which this page adds as fields to the search of body_search (no pending_prio_2.md section yet)
 
     /**
      * like body_search but with all possible fields
@@ -768,54 +909,239 @@ class system_page extends component
         return 'body_search_full placeholder';
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 page the change history: api/changeLogList reads url_var::LOG_PAGE into the offset of the list and
+    //      change_log_list::tr_page_nav links the back and forward icon with url_var::DISPLAY_LIST_PAGE, so that the
+    //      complete history and not only the configured rows can be read (no pending_prio_2.md section yet)
 
     /**
-     * @return string with the HTML code to show all relations of a value
-     * e.g. where it is used and are it causes an impact
+     * all details of one value on one page: the fields of the value, the formulas whose results depend on
+     * the value, the change history and the numbers that the other users have set for the same phrases;
+     * each part reuses the renderer of the value default page or of its tab box
+     *
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the value of the page
+     * @param user_message $msg to report a problem of the load or an object that is no value
+     * @param data_object|null $cfg the request cache with the sources and formulas that the test mode uses
+     * @param bool $test_mode true to create the page from the given objects without a backend call
+     * @param array $url_arr the url parameters of the page, which the links return to
+     * @return string the html code of the value details
      */
-    function value_details(): string
+    function value_details(
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        user_message                                          $msg,
+        ?data_object                                          $cfg,
+        bool                                                  $test_mode,
+        array                                                 $url_arr
+    ): string
     {
-        return 'value_details placeholder';
+        global $mtr;
+
+        $html = new html_base();
+        $result = '';
+        // guarded by class, because a mis-assigned seed component must not stop the page with a fatal
+        if ($dbo instanceof value) {
+            $result .= $this->value_fields($dbo, $msg, $cfg, $url_arr);
+            $result .= $html->text_h3($mtr->txt(msg_id::FORM_SUB_TITLE_FORMULAS));
+            $result .= $this->value_formulas($dbo, $msg, $cfg, $test_mode);
+            $result .= $html->text_h3($mtr->txt(msg_id::FORM_SUB_TITLE_LOG));
+            $result .= new ui_log()->change_log_table_pure($dbo, new change_log_list(), $msg, $test_mode);
+            $result .= $html->text_h3($mtr->txt(msg_id::FORM_SUB_TITLE_OTHERS));
+            $result .= new ui_preview()->other_overwrites_table($dbo, $msg, $url_arr, $test_mode);
+        } else {
+            log_err_msg_ui($dbo?->dsp_id() . self::VALUE_DETAILS_NO_VALUE, $msg);
+        }
+        return $result;
     }
 
-    // TODO Prio 0 fill with real code
+    /**
+     * the fields of a value one below the other, each behind its label: the number with its quality mark,
+     * the phrases with their types, the source, the share and the protection, the last update and the owner;
+     * a value has no usage field, its use is the list of formulas below
+     *
+     * @param value $val the value of the page
+     * @param user_message $msg to report a problem of the number format or the type cache
+     * @param data_object|null $cfg the request cache with the sources of a value built from the url
+     * @param array $url_arr the url parameters of the page, which the links return to
+     * @return string the html code of the labeled fields
+     */
+    private function value_fields(value $val, user_message $msg, ?data_object $cfg, array $url_arr): string
+    {
+        global $ui_sys;
+
+        $html = new html_base();
+        $form = new system_form();
+        $shr_name = $this->type_name($ui_sys?->typ_lst_cache?->shr_typ, $val->share_id());
+        $ptc_name = $this->type_name($ui_sys?->typ_lst_cache?->ptc_typ, $val->protection_id());
+        $fields = [
+            $form->label_with_html($val->value_edit($msg, $url_arr), msg_id::FORM_FIELD_VALUE),
+            $form->label_with_html($this->phrases_with_types($val, $msg), msg_id::FORM_SELECT_MULTI_PHRASES),
+            $form->show_source($val, $cfg?->source_list()),
+            $form->label_with_html($html->esc($shr_name), msg_id::FORM_SELECT_SHARE_TYPE),
+            $form->label_with_html($html->esc($ptc_name), msg_id::FORM_SELECT_PROTECTION_TYPE),
+            $form->show_last_update($val),
+            $form->label_with_html($form->show_owner($val), msg_id::FORM_FIELD_OWNER),
+        ];
+        $result = '';
+        foreach ($fields as $field) {
+            // the last update of a never saved value is empty and gets no line
+            if ($field != '') {
+                $result .= $html->div($field);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param value $val the value whose phrases are shown in the order of the value name
+     * @param user_message $msg to report a problem of the phrase type cache
+     * @return string the linked phrases each with its type in brackets e.g. "Zurich (city)"
+     */
+    private function phrases_with_types(value $val, user_message $msg): string
+    {
+        $html = new html_base();
+        $phr_typ = type_lists::phrase_types($msg);
+        $parts = [];
+        foreach ($val->grp->phr_lst()->lst() as $phr) {
+            $part = $phr->name_link();
+            $type_id = $phr->type_id($msg);
+            if ($type_id !== null and $phr_typ != null) {
+                $part .= ' (' . $html->esc($phr_typ->name($type_id)) . ')';
+            }
+            $parts[] = $part;
+        }
+        return implode(', ', $parts);
+    }
+
+    /**
+     * @param type_list|null $typ_lst the cached type list e.g. the share types, null if the cache is not loaded
+     * @param int|null $type_id the type of the object e.g. its share id, null for the default
+     * @return string the name of the type or of the default type of the list if the object has none
+     */
+    private function type_name(?type_list $typ_lst, ?int $type_id): string
+    {
+        $result = '';
+        if ($typ_lst != null) {
+            $result = $typ_lst->name($type_id ?? $typ_lst->default_id());
+        }
+        return $result;
+    }
+
+    /**
+     * the formulas that have calculated a result from the given value, so these are the formulas whose
+     * results change if the value changes
+     *
+     * @param value $val the value whose results name the formulas
+     * @param user_message $msg to report a problem of the formula load
+     * @param data_object|null $cfg the request cache with the formulas that the test mode uses
+     * @param bool $test_mode true to take the formulas from the request cache without a backend call
+     * @return string the linked formula names or the message that the value is not used for formulas
+     */
+    private function value_formulas(value $val, user_message $msg, ?data_object $cfg, bool $test_mode): string
+    {
+        global $mtr;
+
+        // the results of a value carry only the id of their formula
+        $frm_ids = [];
+        if ($val->results_related != null) {
+            foreach ($val->results_related->lst() as $res) {
+                if ($res->formula_id() != null) {
+                    $frm_ids[] = $res->formula_id();
+                }
+            }
+        }
+        $frm_ids = array_values(array_unique($frm_ids));
+        $frm_lst = new formula_list();
+        if ($test_mode) {
+            $cache = $cfg?->formula_list() ?? new formula_list();
+            foreach ($cache->lst() as $frm) {
+                if (in_array($frm->id(), $frm_ids)) {
+                    $frm_lst->add($frm, $msg);
+                }
+            }
+        } elseif ($frm_ids != []) {
+            $frm_lst->load_by_ids($frm_ids, $msg);
+        }
+        // name_link sorts the formulas by impact, so the most relevant one is named first
+        $result = $frm_lst->name_link();
+        if ($result == '') {
+            $result = $mtr->txt(msg_id::INFO_NOT_USED_FOR_FORMULAS);
+        }
+        return $result;
+    }
+
+    // TODO Prio 2 show the explanation of the result of the url: the api of a result answers with the formula, the
+    //      source phrases and the values per element group (pending_prio_2.md "## the remaining parts of the retired
+    //      http_old scripts" -> "### result explain and formula test view" -> "#### step 1: the result explain view")
     function result_explain(): string
     {
         return 'result_explain placeholder';
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 show the calculation steps of the formula of the url without saving, with the 'more details' link
+    //      and the refresh button as a job (pending_prio_2.md "## the remaining parts of the retired http_old scripts"
+    //      -> "### result explain and formula test view" -> "#### step 2: the formula test view")
     function formula_test(): string
     {
         return 'formula_test placeholder';
     }
 
-    // TODO Prio 0 fill with real code
-    function sandbox(): string
+    // TODO Prio 2 show all overwrites with the count per type and paging: api/changeLogList answers all rows of the
+    //      user up to the max frontend list size instead of the row limit (change_log_list::load_by_user), the
+    //      backend counts the user sandbox rows per table (user_list::load_sql_count_all_rows keeps the per-table
+    //      counts instead of summing them) and sends them, each type group names its count and gets the back and
+    //      forward icon (change_log_list::tr_page_nav) and all_user_overwrites skips its row limit for this page
+    //      (pending.md "## user page")
+
+    /**
+     * the overwrites of the requesting user grouped by the type of the changed object, each with its undo,
+     * so that the user sees the own sandbox and can set one overwrite back to the standard
+     *
+     * @param user_message $msg with the requesting user whose overwrites are shown
+     * @param change_log_list $log_lst the changes of the user that the test mode shows
+     * @param bool $test_mode true to show the given changes without a backend call
+     * @param array $url_arr the url parameters of the page, which the undo links return to
+     * @return string the html code with one table of overwrites per object type or the no-changes message
+     */
+    function sandbox(user_message $msg, change_log_list $log_lst, bool $test_mode, array $url_arr): string
     {
-        return 'sandbox placeholder';
+        global $mtr;
+
+        $usr = $msg->usr;
+        if ($usr == null) {
+            $result = $mtr->txt(msg_id::ALL_USER_OVERWRITES_NONE);
+        } else {
+            if (!$test_mode) {
+                $log_lst = new change_log_list();
+                $log_lst->load_by_user($usr->id(), $msg);
+            }
+            $result = new ui_log()->all_user_overwrites(
+                $usr, $log_lst, $msg, $test_mode, null, $url_arr, self::SANDBOX_TYPES_AND_ACTIONS);
+        }
+        return $result;
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 fill with the details of the undo page (pending_prio_2.md "## the undo and the error log page")
     function undo(): string
     {
         return 'undo placeholder';
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 show the settings form of the user of the view (web/user/user.php::form_edit) with the confirm step
+    //      (pending_prio_2.md "## the remaining parts of the retired http_old scripts" -> "### user view" ->
+    //      "#### step 1: the settings form of the user view")
     function user_setting(): string
     {
         return 'user_setting placeholder';
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 show the admin buttons that start the system consistency check and the recalculation of all results
+    //      as jobs (pending_prio_2.md "## the remaining parts of the retired http_old scripts" -> "### the import of
+    //      the system data and the recalculation of all results as admin jobs")
     function process(): string
     {
         return 'process placeholder';
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 fill with the details of the error log page (pending_prio_2.md "## the undo and the error log page")
     function error_log(): string
     {
         return 'error_log placeholder';
@@ -983,13 +1309,17 @@ class system_page extends component
         return $result;
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 show the progress of the job of the url in percent, which needs the progress fields of the job
+    //      (pending_prio_2.md "## the remaining parts of the retired http_old scripts" -> "### the import of the
+    //      system data and the recalculation of all results as admin jobs" -> "#### step 2")
     function process_progress(): string
     {
         return 'process_progress placeholder';
     }
 
-    // TODO Prio 0 fill with real code
+    // TODO Prio 2 show the admin button that creates the import job and the list of the jobs with their status, start
+    //      and end time (pending_prio_2.md "## the remaining parts of the retired http_old scripts" -> "### the import
+    //      of the system data and the recalculation of all results as admin jobs" -> "#### step 1")
     function process_list(): string
     {
         return 'process_list placeholder';
@@ -1357,7 +1687,7 @@ class system_page extends component
         $result = '';
         if (($dbo instanceof word or $dbo instanceof triple) and $dbo->name() != '') {
             $html = new html_base();
-            $calc = new calculator($dbo->phrase(), $cfg?->phr_lst ?? new phrase_list());
+            $calc = new calculator($dbo->phrase(), $cfg?->phr_lst ?? new phrase_list(), $cfg?->val_lst);
             // escape the user settable texts, because the title is shown as raw html;
             // a h4, because the use case style of style_html.css formats the h4 of the header
             $result = $html->block(html_base::H4, $html->esc($calc->title()));
@@ -1373,7 +1703,7 @@ class system_page extends component
 
     /**
      * the input panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
-     * the heading, the input fields and the save button in the inputs frame, then a collapsed
+     * the heading, the presets, the input fields and the save button in the inputs frame, then a collapsed
      * block with the assumptions that the calculator lists and after them the other values that
      * the results of the page use; the headings are the labels of the groups, else the default text
      *
@@ -1383,6 +1713,8 @@ class system_page extends component
      * @param string $form_name the name of the save form that the fields join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param array $url_arr the url parameters of the page with the entered numbers
+     * @param bool $with_presets false for the page of a preset e.g. a scenario of the editor pdf,
+     *                           which needs no link to the others
      * @return string the html code of the inputs or an empty string if the calculator has no input and no assumption
      */
     function calculator_input(
@@ -1391,7 +1723,8 @@ class system_page extends component
         ?data_object                                          $cfg,
         string                                                $form_name,
         string|int                                            $msk_key,
-        array                                                 $url_arr
+        array                                                 $url_arr,
+        bool                                                  $with_presets = true
     ): string
     {
         global $mtr;
@@ -1399,22 +1732,27 @@ class system_page extends component
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
             $html = new html_base();
             $list = new ui_list();
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $inputs = $calc->items(triples::CALCULATOR_INPUT);
             $assumptions = $calc->items(triples::CALCULATOR_ASSUMPTION);
             if ($inputs != [] or $assumptions != []) {
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_INPUT))
                     ?: $mtr->txt(msg_id::CALCULATOR_INPUTS);
                 $result = $html->div($html->block(html_base::H2, $html->esc($heading))
+                    . ($with_presets ? $list->calculator_presets($calc, $dbo, $cfg, $msg) : '')
                     . $list->calculator_fields($calc, $inputs, $dbo, $msg, $cfg, $form_name, $url_arr)
                     . $list->calculator_warnings($calc, $dbo, $cfg, $msg)
                     . $list->calculator_case_field($calc)
                     . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_INPUT), $this->calculator_button_save($form_name, $msk_key, $dbo)),
                     styles::INPUTS);
-                $listed = array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions);
-                $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $form_name, $url_arr, true)
-                    . $list->assumption_fields($dbo, $msg, $cfg, $form_name, $url_arr, $listed)
-                    . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION));
+                // also the inputs with a number, whose value may lack the page phrase e.g. the share price of the ABB share
+                $listed = [...$list->calculator_number_names($calc, $inputs, $cfg, $msg),
+                    ...array_map(fn($item) => $calc->item_phrase($item)?->name(), $assumptions)];
+                $asm_form = $this->calculator_assumption_form($calc, $form_name);
+                $asm_save = $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo);
+                $fields = $list->calculator_fields($calc, $assumptions, $dbo, $msg, $cfg, $asm_form, $url_arr, true)
+                    . $list->assumption_fields($dbo, $msg, $cfg, $asm_form, $url_arr, $listed)
+                    . $list->calculator_buttons($calc, $calc->group(triples::CALCULATOR_ASSUMPTION), $asm_save);
                 if ($fields != '') {
                     $summary = $calc->own_label($calc->group(triples::CALCULATOR_ASSUMPTION))
                         ?: $mtr->txt(msg_id::CALCULATOR_ASSUMPTIONS);
@@ -1433,12 +1771,14 @@ class system_page extends component
      * @param string $form_name the id of the form that the fields of the page join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @param string $label the text of the button e.g. "Save FX rates", '' for the translated "Save"
      * @return string the html code of the save form or an empty string if the component is shown on no page
      */
     private function calculator_button_save(
         string                                                $form_name,
         string|int                                            $msk_key,
-        db_object|type_object|combine_named|sandbox_list|null $dbo
+        db_object|type_object|combine_named|sandbox_list|null $dbo,
+        string                                                $label = ''
     ): string
     {
         global $mtr;
@@ -1449,10 +1789,52 @@ class system_page extends component
             $page_vars = $html->form_hidden(url_var::MASK, (string)$msk_key);
             $page_vars .= $html->form_hidden(url_var::ID, (string)$this->process_catch_phrase_id($dbo));
             $page_vars .= $html->form_hidden(url_var::ACTION, url_var::ACTION_SAVE);
+            $text = $label == '' ? $mtr->txt(msg_id::CALCULATOR_SAVE) : $label;
             // not button_bs, whose bootstrap column would cut the button to a twelfth of the form
-            $button = $html->button($html->esc($mtr->txt(msg_id::CALCULATOR_SAVE)), html_base::INPUT_SUBMIT,
-                styles::CALC_BUTTON_SAVE, url_var::POST_SUBMIT);
+            $button = $html->button($html->esc($text), html_base::INPUT_SUBMIT, styles::CALC_BUTTON_SAVE, url_var::POST_SUBMIT);
             $result = $html->form_post($form_name, $page_vars . $button);
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator|null $calc the calculator reader of the page, null e.g. for the preview of the editor
+     * @param string $form_name the id of the save form of the inputs, '' for a page without a save e.g. the pdf
+     * @return string the id of the form that the assumption fields join: a form of their own if the assumptions have
+     *                their own save button e.g. "Save FX rates", so that the save of the inputs does not send them,
+     *                else the form of the inputs
+     */
+    private function calculator_assumption_form(?calculator $calc, string $form_name): string
+    {
+        $result = $form_name;
+        $grp = $calc?->group(triples::CALCULATOR_ASSUMPTION);
+        if ($form_name != '' and $grp != null and $calc->has_flag($grp, triples::CALCULATOR_SAVE)) {
+            $result = $form_name . self::CALC_ASSUMPTION_FORM_SUFFIX;
+        }
+        return $result;
+    }
+
+    /**
+     * @param calculator|null $calc the calculator reader of the page, null e.g. for the preview of the editor
+     * @param string $form_name the id of the save form of the inputs
+     * @param string $asm_form the id of the form of the assumption fields (calculator_assumption_form)
+     * @param string|int $msk_key the code id or the id of the view that the save shows again
+     * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
+     * @return string the html code of the own save form of the assumptions with the label of their save keyword e.g.
+     *                "Save FX rates", '' if they join the form of the inputs
+     */
+    private function calculator_assumption_save(
+        ?calculator                                           $calc,
+        string                                                $form_name,
+        string                                                $asm_form,
+        string|int                                            $msk_key,
+        db_object|type_object|combine_named|sandbox_list|null $dbo
+    ): string
+    {
+        $result = '';
+        if ($calc != null and $asm_form != $form_name) {
+            $label = $calc->button_label($calc->group(triples::CALCULATOR_ASSUMPTION), triples::CALCULATOR_SAVE);
+            $result = $this->calculator_button_save($asm_form, $msk_key, $dbo, $label);
         }
         return $result;
     }
@@ -1467,12 +1849,14 @@ class system_page extends component
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
      * @param user_message $msg with the requesting user and to report an api answer without the phrase data
      * @param data_object|null $cfg the request cache, which says if the phrase data may be read from the api
+     * @param array $url_arr the url parameters of the editor page, which the login link returns to after a refused save
      * @return string the html code of the editor or an empty string if the page has no phrase or no javascript is allowed
      */
     function calculator_editor(
         db_object|type_object|combine_named|sandbox_list|null $dbo,
         user_message                                          $msg,
-        ?data_object                                          $cfg
+        ?data_object                                          $cfg,
+        array                                                 $url_arr = []
     ): string
     {
         $result = '';
@@ -1488,9 +1872,14 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_SEED_ID, $seed)
                 . $html->script_data(self::CALC_EDITOR_TYPES_ID, $this->calculator_editor_types($msg))
                 . $html->script_data(self::CALC_EDITOR_TEXTS_ID, $this->calculator_editor_texts())
+                // a save refused for the session links to the login, which returns to the editor (calculator_editor.js reloginHtml)
+                . $html->script_data(self::CALC_EDITOR_LINKS_ID, [
+                    self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr),
+                    self::CALC_EDITOR_DOCS => new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON)])
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
                 // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
-                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, '', '', $msg))
+                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, null, '', '', $msg))
+                . $this->api_status_script()
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT)
                 . $html->script_src(files::FORMULA_EDITOR_SCRIPT)
                 . $html->script_src(files::CALCULATOR_EDITOR_SCRIPT);
@@ -1525,6 +1914,7 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_SEED_ID, $seed)
                 . $html->script_data(self::TABLE_EDITOR_TEXTS_ID, $this->table_editor_texts())
                 . $html->script_data(self::TABLE_EDITOR_SETTINGS_ID, $this->table_editor_settings($dbo->phrase()))
+                . $this->api_status_script()
                 . $html->script_src(files::TABLE_EDITOR_SCRIPT);
         }
         return $result;
@@ -1593,6 +1983,7 @@ class system_page extends component
                 . $html->form_session_token()
                 . $html->script_data(self::CALC_EDITOR_SEED_ID, $seed)
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
+                . $this->api_status_script()
                 . $html->script_src(files::FORMULA_EDITOR_SCRIPT);
         }
         return $result;
@@ -1708,48 +2099,57 @@ class system_page extends component
      * @param db_object|type_object|combine_named|sandbox_list|null $dbo the phrase of the page
      * @param user_message $msg to report a problem of the load or a stored result that differs
      * @param data_object|null $cfg the request cache with the calculator triples, the values and the results of the page
-     * @param bool $filled true to calculate the cells of the sensitivity table e.g. for a pdf, which has no script to fill them
+     * @param bool $filled true to calculate the cells of the sensitivity table e.g. for the server page and a pdf,
+     *                     which have no script to fill them
+     * @param string $form_name the save form that the number fields of an editable detail column join, '' e.g. for a
+     *                          pdf, which shows the numbers
      * @return string the html code of the results or an empty string if the calculator has no result
      */
     function calculation_result(
         db_object|type_object|combine_named|sandbox_list|null $dbo,
         user_message                                          $msg,
         ?data_object                                          $cfg,
-        bool                                                  $filled = false
+        bool                                                  $filled = false,
+        string                                                $form_name = ''
     ): string
     {
         global $mtr;
         $result = '';
         $calc = null;
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
         }
         // a phrase without calculator triples loads no result, because it shows none
         if ($calc?->is_calculator()) {
             $html = new html_base();
             $list = new ui_list();
-            $lst = $list->calculator_numbers($dbo, $cfg, $msg);
-            $table = $list->calculation_table($calc, $dbo, $lst, $cfg, $msg);
+            $lst = $list->html_step(ui_list::STEP_CALC_NUMBERS, fn() => $list->calculator_numbers($dbo, $cfg, $msg));
+            $table = $list->html_step(ui_list::STEP_CALC_TABLE,
+                fn() => $list->calculation_table($calc, $dbo, $lst, $cfg, $msg));
             if ($table != '') {
                 $heading = $calc->own_label($calc->group(triples::CALCULATOR_RESULT_COLUMN));
                 $result = ($heading == '' ? '' : $html->block(html_base::H2, $html->esc($heading))) . $table;
             }
-            // the numbers of the sensitivity table only if no script fills them, because each cell calculates the page again
-            if ($filled) {
-                $sensitivity = $list->calculator_sensitivity_filled($calc, $dbo, $cfg, $lst, $msg);
-            } else {
-                $sensitivity = $list->calculator_sensitivity($calc);
-            }
-            $result = $list->calculator_verdict($calc, $dbo, $cfg, $lst, $msg) . $result . $sensitivity;
-            $result .= $list->calculator_check($calc, $lst, $cfg, $msg)
-                . $list->calculator_diagrams($calc, $lst, $msg)
-                . $list->calculation_detail_tables($calc, $dbo, $lst, $msg, true)
+            // the numbers of the sensitivity table only if no script fills them, because each cell calculates the
+            // page again; calculator_json.js fills them, but the script of the server page (calculator.js) does not
+            $sensitivity = $list->html_step(ui_list::STEP_CALC_SENSITIVITY, fn() => $filled
+                ? $list->calculator_sensitivity_filled($calc, $dbo, $cfg, $lst, $msg)
+                : $list->calculator_sensitivity($calc));
+            $verdict = $list->html_step(ui_list::STEP_CALC_VERDICT,
+                fn() => $list->calculator_verdict($calc, $dbo, $cfg, $lst, $msg));
+            $result = $verdict . $result . $sensitivity;
+            $result .= $list->html_step(ui_list::STEP_CALC_PAGE_CHECK, fn() => $list->calculator_check($calc, $lst, $cfg, $msg))
+                . $list->html_step(ui_list::STEP_CALC_DIAGRAMS, fn() => $list->calculator_diagrams($calc, $lst, $msg))
+                . $list->html_step(ui_list::STEP_CALC_DETAILS,
+                    fn() => $list->calculation_detail_tables($calc, $dbo, $lst, $msg, true, $form_name))
                 . $list->calculator_notes($calc)
                 . $list->calculator_imports($calc);
-            $notes = $list->formula_notes($dbo, $msg, $cfg) . $list->calculator_notes($calc, true);
-            $more = $list->calculation_detail_tables($calc, $dbo, $lst, $msg)
+            $notes = $list->html_step(ui_list::STEP_CALC_NOTES,
+                fn() => $list->formula_notes($dbo, $msg, $cfg) . $list->calculator_notes($calc, true));
+            $more = $list->html_step(ui_list::STEP_CALC_DETAILS,
+                    fn() => $list->calculation_detail_tables($calc, $dbo, $lst, $msg, false, $form_name))
                 . ($notes == '' ? '' : $html->div($notes, styles::CALC_NOTES))
-                . $list->calculator_sources($calc, $dbo, $msg, $cfg);
+                . $list->html_step(ui_list::STEP_CALC_SOURCES, fn() => $list->calculator_sources($calc, $dbo, $msg, $cfg));
             if ($more != '') {
                 $summary = $calc->own_label($calc->group(triples::CALCULATOR_DETAIL_TABLE))
                     ?: $mtr->txt(msg_id::CALCULATOR_DETAILS);
@@ -1757,8 +2157,8 @@ class system_page extends component
             }
             // the only page with javascript: it repeats the calculation when an input changes
             if ($this->calculator_uses_javascript($msg)) {
-                $result .= $this->calculator_page_data($cfg, $msg)
-                    . $list->calculator_script($calc, $dbo, $lst, $cfg, $msg);
+                $result .= $list->html_step(ui_list::STEP_CALC_SCRIPT, fn() => $this->calculator_page_data($cfg, $msg)
+                    . $list->calculator_script($calc, $dbo, $lst, $cfg, $msg));
             }
         }
         return $result;
@@ -1824,10 +2224,13 @@ class system_page extends component
         $result = '';
         if ($this->is_javascript_calculator($dbo, $msg, $cfg)) {
             $html = new html_base();
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
+            $settings = $this->calculator_page_settings($dbo, $calc, $form_name, $msk_key, $msg);
             // the host is the use case page itself, so that it has the width of the page of the server
             $result = $html->div('', view_styles::USE_CASE, self::CALC_PAGE_HOST_ID)
                 . $this->calculator_page_data($cfg, $msg)
-                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $this->calculator_page_settings($dbo, $form_name, $msk_key, $msg))
+                . $html->script_data(self::CALC_PAGE_SETTINGS_ID, $settings)
+                . $this->api_status_script()
                 . $html->script_src(files::CALCULATOR_JSON_SCRIPT);
         }
         return $result;
@@ -1848,7 +2251,7 @@ class system_page extends component
     {
         $result = false;
         if (($dbo instanceof word or $dbo instanceof triple) and $cfg != null) {
-            $calc = new calculator($dbo->phrase(), $cfg->phr_lst);
+            $calc = new calculator($dbo->phrase(), $cfg->phr_lst, $cfg->val_lst);
             $result = ($calc->is_calculator() and $this->calculator_uses_javascript($msg));
         }
         return $result;
@@ -1856,26 +2259,42 @@ class system_page extends component
 
     /**
      * @param word|triple $dbo the phrase of the page
+     * @param calculator|null $calc the calculator reader of the page, null for the preview of the editor, which saves nothing
      * @param string $form_name the id of the save form that the fields of the page join
      * @param string|int $msk_key the code id or the id of the view that the save shows again
      * @param user_message $msg to report a problem of the unit lookup
-     * @return array the number format of the user, the id and the html of the save form, the
-     *               translated texts of the page by their message id, the names of the keywords,
-     *               the verbs and the phrase types and the unit conversions of the system formulas
+     * @return array the number format of the user, the id and the html of the save form and of the
+     *               own save form of the assumptions, the translated texts of the page by their
+     *               message id, the names of the keywords, the verbs and the phrase types and the
+     *               unit conversions of the system formulas
      */
-    private function calculator_page_settings(word|triple $dbo, string $form_name, string|int $msk_key, user_message $msg): array
+    private function calculator_page_settings(
+        word|triple  $dbo,
+        ?calculator  $calc,
+        string       $form_name,
+        string|int   $msk_key,
+        user_message $msg
+    ): array
     {
         global $ui_sys;
+        $asm_form = $this->calculator_assumption_form($calc, $form_name);
         return [
-            self::CALC_PAGE_FORMAT => new ui_list()->calculator_number_format(),
+            self::CALC_PAGE_FORMAT => new ui_list()->calculator_number_format($msg),
             self::CALC_PAGE_FORM => $form_name,
             self::CALC_PAGE_SAVE => $this->calculator_button_save($form_name, $msk_key, $dbo),
+            self::CALC_PAGE_ASSUMPTION_FORM => $asm_form,
+            self::CALC_PAGE_ASSUMPTION_SAVE => $this->calculator_assumption_save($calc, $form_name, $asm_form, $msk_key, $dbo),
             self::CALC_PAGE_REPORT => new ui_list()->calculator_report_url($dbo->phrase()->id()),
             self::CALC_PAGE_TEXTS => $this->message_texts(self::CALC_PAGE_TEXT_IDS),
             self::CALC_PAGE_KEYWORDS => self::CALC_PAGE_KEYWORD_NAMES,
             self::CALC_PAGE_VERBS => $this->calculator_type_names($ui_sys?->typ_lst_cache?->vrb, self::CALC_PAGE_VERB_CODE_IDS),
             self::CALC_PAGE_PHRASE_TYPES => $this->calculator_type_names($ui_sys?->typ_lst_cache?->phr_typ, self::CALC_PAGE_PHRASE_TYPE_CODE_IDS),
             self::CALC_PAGE_CONVERSIONS => new number_format()->unit_conversions($msg),
+            self::CALC_PAGE_UNIT_URL => [
+                self::CALC_PAGE_UNIT_URL_WORD => new html_base()->url_back(views::WORD_ID),
+                self::CALC_PAGE_UNIT_URL_TRIPLE => new html_base()->url_back(views::TRIPLE_ID),
+                self::CALC_PAGE_UNIT_URL_USER => $ui_sys?->usr?->id_for_url() ?? 0,
+            ],
         ];
     }
 
@@ -1906,6 +2325,17 @@ class system_page extends component
     private function message_ids_by_prefix(string $prefix): array
     {
         return array_filter(msg_id::cases(), fn(msg_id $txt_id) => str_starts_with($txt_id->value, $prefix));
+    }
+
+    /**
+     * @return string the html code that loads the script of the status lines of a slow api call with its texts,
+     *                before the scripts of a page that call the api, which use it (script/api_status.js)
+     */
+    function api_status_script(): string
+    {
+        $html = new html_base();
+        return $html->script_data(self::API_STATUS_TEXTS_ID, $this->message_texts([msg_id::PAGE_LOADING_SECONDS]))
+            . $html->script_src(files::API_STATUS_SCRIPT);
     }
 
     /**

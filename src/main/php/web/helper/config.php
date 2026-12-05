@@ -139,6 +139,17 @@ class config extends value_list
         return $val?->number() === null ? self::DIGITS_FALLBACK[$tier] : (int)$val->number();
     }
 
+    /**
+     * @return int the decimals of a percent to which a split of shares is rounded down e.g. 0 for 23 % per child of
+     *             70 % for three children (config.yaml number format > high round), the shared config const without
+     *             a config value
+     */
+    function high_round(): int
+    {
+        $val = $this->get_by_names_specific([triples::NUMBER_FORMAT, triples::HIGH_ROUND]);
+        return $val?->number() === null ? shared_config::DEFAULT_HIGH_ROUND : (int)$val->number();
+    }
+
     function dec_point(): string
     {
         return shared_config::DEFAULT_DEC_POINT;

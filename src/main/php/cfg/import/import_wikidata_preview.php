@@ -157,10 +157,15 @@ class import_wikidata_preview
         $vars = [msg_id::VAR_NAME => $name, msg_id::VAR_ID => $wikidata_id];
         // the id is part of the url that is read, so only an item id of wikidata is read
         $entity_json = '';
+        $missing_host = '';
         if (preg_match(self::WIKIDATA_ITEM_PATTERN, $wikidata_id) === 1) {
-            $entity_json = $this->imp->get_entity_json($wikidata_id);
+            $entity_json = $this->imp->get_entity_json($wikidata_id, $msg);
+            $missing_host = $this->imp->missing_host();
         }
-        if ($entity_json == '') {
+        if ($missing_host != '') {
+            // without an answer the item is not wrong, so the user should check the connection and not the key
+            $msg->add(msg_id::CONNECTION_MISSING, [msg_id::VAR_NAME => $missing_host]);
+        } elseif ($entity_json == '') {
             $msg->add(msg_id::WIKIDATA_READ_FAILED, $vars);
         } else {
             // the problems of single claims are part of the preview, because the other values can still be imported
@@ -324,9 +329,13 @@ class import_wikidata_preview
         $result[json_fields::EX_FROM] = $from->name();
         $result[json_fields::EX_VERB] = $trp->get_verb()?->name() ?? '';
         $result[json_fields::EX_TO] = $to->name();
-        $type = $trp->type_code_id($msg) ?? '';
-        if ($type != '') {
-            $result[json_fields::TYPE_NAME] = $type;
+        // a triple of the pod without phrase type e.g. "Zurich (city)" is declared without it, so
+        // the code id is only read for a set type, because else type_code_id reports it as missing
+        if ($trp->type_id($msg) !== null) {
+            $type = $trp->type_code_id($msg) ?? '';
+            if ($type != '') {
+                $result[json_fields::TYPE_NAME] = $type;
+            }
         }
         return $result;
     }
@@ -432,12 +441,13 @@ class import_wikidata_preview
 
     /**
      * @param array $imports the import json of each property of the entity (see import_wikidata::convert)
-     * @return array one import json with each word and triple only once and the values of all properties
+     * @return array one import json with each word, triple and source only once and the values of all properties
      */
     private function merged(array $imports): array
     {
         $words = [];
         $triples = [];
+        $sources = [];
         $values = [];
         foreach ($imports as $import) {
             foreach ($import[json_fields::WORDS] ?? [] as $word) {
@@ -446,15 +456,22 @@ class import_wikidata_preview
             foreach ($import[json_fields::TRIPLES] ?? [] as $triple) {
                 $triples[$this->triple_name($triple)] = $triple;
             }
+            foreach ($import[json_fields::SOURCES] ?? [] as $source) {
+                $sources[$source[json_fields::NAME]] = $source;
+            }
             $values = array_merge($values, $import[json_fields::VALUES] ?? []);
         }
-        return [
+        $result = [
             json_fields::VERSION => def::PRG_VERSION,
             json_fields::DATA_VERSION => def::DATA_VERSION_INIT,
             json_fields::WORDS => array_values($words),
             json_fields::TRIPLES => array_values($triples),
-            json_fields::VALUES => $values,
         ];
+        if ($sources != []) {
+            $result[json_fields::SOURCES] = array_values($sources);
+        }
+        $result[json_fields::VALUES] = $values;
+        return $result;
     }
 
     /**
@@ -538,10 +555,10 @@ class import_wikidata_preview
             $words[] = [json_fields::NAME => self::CONFLICT_WORD];
         }
         $import[json_fields::WORDS] = $words;
-        $import[json_fields::VALUES] = array_map(fn($val) => $this->with_source($val), $to_import);
-        // the import json declares the source of its values like every phrase it uses, by name, because the seed has it
-        if ($to_import != []) {
-            $import[json_fields::SOURCES] = [[json_fields::NAME => sources::WIKIDATA]];
+        // each value keeps the source wikidata of the converter, so without a value no source is declared
+        $import[json_fields::VALUES] = $to_import;
+        if ($to_import == []) {
+            unset($import[json_fields::SOURCES]);
         }
         return [
             json_fields::NAME => $name,
@@ -652,7 +669,7 @@ class import_wikidata_preview
         }
         if ($all_found and !$phr_lst->is_empty()) {
             $val = new value($this->usr);
-            if ($val->load_by_grp($phr_lst->get_grp_id(), $msg)) {
+            if ($val->load_by_grp($phr_lst->get_grp_id($msg), $msg)) {
                 $result = $val;
             }
         }
@@ -684,14 +701,5 @@ class import_wikidata_preview
             }
         }
         return $result;
-    }
-
-    /**
-     * @param array $val_json a value of the import json
-     * @return array the value with the source wikidata, so that the import writes where the number comes from
-     */
-    private function with_source(array $val_json): array
-    {
-        return $val_json + [json_fields::SOURCE_NAME => sources::WIKIDATA];
     }
 }

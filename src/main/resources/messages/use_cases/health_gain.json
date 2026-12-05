@@ -1,0 +1,1187 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 12:00:00",
+  "user": "timon",
+  "selection": [
+    "taxes gain for health 2026"
+  ],
+  "description": "Use case: the gain calculator of the row health of the start page ranking with its solution taxes, the health insurance contributions linked to the economic capacity, as shown by the system view 'Calculator' for the phrase 'taxes gain for health 2026'. The page takes the potential loss of health of the start page table, 5.5 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the loss that known prevention and treatment can avoid (McKinsey Global Institute 2020), the share of it that stays because the households cannot pay for the care, and the probability that the contributions are linked to the economic capacity in every country. With the default drivers the loss reduction is the 10 percent of the start page and the potential gain the 0.55 trillion EUR per year of the table.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "health"
+    },
+    {
+      "name": "taxes"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "gain"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "probability"
+    },
+    {
+      "name": "fulfillment"
+    },
+    {
+      "name": "capacity"
+    },
+    {
+      "name": "economic"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "avoidable"
+    },
+    {
+      "name": "barrier"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "health taxes",
+      "description": "health insurance contributions linked to the economic capacity, so that the healthcare expenditure does not exceed a certain share of the household income (concept paper section 8)",
+      "from": "taxes",
+      "verb": "of",
+      "to": "health"
+    },
+    {
+      "name": "economic capacity",
+      "from": "capacity",
+      "verb": "can be",
+      "to": "economic"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "potential gain",
+      "description": "the gain that a solution can reach if it is implemented",
+      "from": "gain",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "loss reduction",
+      "description": "the share of the potential loss of a problem that a solution can avoid",
+      "from": "reduction",
+      "verb": "of",
+      "to": "loss"
+    },
+    {
+      "name": "reduction potential",
+      "from": "potential",
+      "verb": "of",
+      "to": "reduction",
+      "description": "Criterion: additional greenhouse gas reduction a solution can deliver globally per year by about 2035 versus a current-policy baseline. Unit: Gt CO2-eq per year. Range given as minimum and maximum spans about one standard deviation around the central estimate."
+    },
+    {
+      "name": "fulfillment probability",
+      "from": "probability",
+      "verb": "of",
+      "to": "fulfillment",
+      "description": "Criterion: probability that the reduction potential is actually delivered once the initial setup is done, reflecting political, social and technical execution risk. Dimensionless, 0 to 1. Range spans about one standard deviation."
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "taxes gain for health",
+      "description": "the gain of the health taxes: the part of the potential loss of health that the health insurance contributions linked to the economic capacity avoid; the base phrase of the gain calculator with its lists and texts",
+      "from": "gain",
+      "verb": "of",
+      "to": "health taxes"
+    },
+    {
+      "name": "taxes gain for health 2026",
+      "description": "the page phrase of the gain calculator of the solution taxes of the health row of the start page, which finds the lists and the texts of the page through taxes gain for health",
+      "from": "taxes gain for health",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "health gain calculator",
+      "description": "the gain calculator makes the health row of the start page more precise by the gain of its solution taxes",
+      "from": "taxes gain for health 2026",
+      "verb": "refines",
+      "to": "health"
+    },
+    {
+      "name": "health gain calculator measure",
+      "description": "the gain calculator explains the potential gain of the health row of the start page and not its potential loss",
+      "from": "taxes gain for health 2026",
+      "verb": "refines",
+      "to": "potential gain"
+    },
+    {
+      "name": "taxes gain for health avoidable share",
+      "description": "the share of the potential loss of health that the prevention and the treatment known today can avoid if they reach everybody",
+      "from": "avoidable",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health cost barrier share",
+      "description": "the share of the avoidable loss of health that stays because the households cannot pay for the care and skip or delay it; the barrier that the contributions linked to the economic capacity remove",
+      "from": "barrier",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health fulfillment probability",
+      "description": "the probability that the health insurance contributions are linked to the economic capacity in every country",
+      "from": "fulfillment probability",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health reduction potential",
+      "description": "the share of the potential loss of health that the health taxes avoid once they are in place everywhere: the avoidable share times the cost barrier share",
+      "from": "reduction potential",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health loss reduction",
+      "description": "the share of the potential loss of health that the health taxes avoid: the reduction potential times the fulfillment probability",
+      "from": "loss reduction",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health potential loss",
+      "description": "the potential loss of health per year of the start page table, the loss that the health taxes reduce",
+      "from": "potential loss",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health potential gain",
+      "description": "the potential gain of the health taxes per year: the potential loss of health times the loss reduction",
+      "from": "potential gain",
+      "verb": "of",
+      "to": "taxes gain for health"
+    },
+    {
+      "name": "taxes gain for health field avoidable share",
+      "from": "taxes gain for health avoidable share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "taxes gain for health field cost barrier share",
+      "from": "taxes gain for health cost barrier share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "taxes gain for health field fulfillment probability",
+      "from": "taxes gain for health fulfillment probability",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "taxes gain for health field potential loss",
+      "from": "taxes gain for health potential loss",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "taxes gain for health label",
+      "description": "Gain of health contributions linked to the economic capacity",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health hint",
+      "description": "How much of the yearly loss of poor health do the health taxes avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health more",
+      "description": "The start page counts the potential loss of health at about 5 % of the world GDP, 5.5 trillion EUR per year, and names as its solution the health taxes: health insurance contributions that follow the economic capacity, so that no household spends more than 10 % of its income on health. This page builds the share of the loss that the solution avoids from three drivers. Known prevention and treatment could reduce the global disease burden by about 40 % over 20 years {source:McKinsey Global Institute (2020) Prioritizing health}. A part of this stays undone because people cannot pay for the care: in 2019 about 2 billion people faced financial hardship from out-of-pocket health spending {source:WHO World Bank (2023) Tracking universal health coverage}; the link to the economic capacity removes this barrier. And the link has to be in place in every country. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "taxes gain for health sources",
+      "description": "{source:McKinsey Global Institute (2020) Prioritizing health}{source:WHO World Bank (2023) Tracking universal health coverage}{source:IMF World Economic Outlook 2024}",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "taxes gain for health inputs",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "taxes gain for health inputs label",
+      "description": "Drivers of the loss reduction",
+      "from": "taxes gain for health inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health input avoidable share",
+      "from": "taxes gain for health inputs",
+      "verb": "has a",
+      "to": "taxes gain for health avoidable share"
+    },
+    {
+      "name": "taxes gain for health input avoidable share label",
+      "description": "Avoidable share of the loss",
+      "from": "taxes gain for health input avoidable share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health input avoidable share hint",
+      "description": "Share of the loss of health that the prevention and the treatment known today avoid if they reach more people and are used more closely: about 40 % of the global disease burden over 20 years {source:McKinsey Global Institute (2020) Prioritizing health}",
+      "from": "taxes gain for health input avoidable share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health input avoidable share slider",
+      "from": "taxes gain for health input avoidable share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "taxes gain for health input cost barrier share",
+      "from": "taxes gain for health inputs",
+      "verb": "has a",
+      "to": "taxes gain for health cost barrier share"
+    },
+    {
+      "name": "taxes gain for health input cost barrier share label",
+      "description": "Share blocked by the cost of the care",
+      "from": "taxes gain for health input cost barrier share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health input cost barrier share hint",
+      "description": "Share of the avoidable loss that stays because the households cannot pay for the care and skip or delay it; the contributions linked to the economic capacity remove this barrier. Assumed at one half: in 2019 about 2 billion people faced financial hardship from out-of-pocket health spending and 1.04 billion, 13.5 % of the world population, lived in households that spent more than 10 % of their budget on health {source:WHO World Bank (2023) Tracking universal health coverage}",
+      "from": "taxes gain for health input cost barrier share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health input cost barrier share slider",
+      "from": "taxes gain for health input cost barrier share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "taxes gain for health input cost barrier share order",
+      "from": "taxes gain for health input cost barrier share",
+      "verb": "is follower of",
+      "to": "taxes gain for health input avoidable share"
+    },
+    {
+      "name": "taxes gain for health input fulfillment probability",
+      "from": "taxes gain for health inputs",
+      "verb": "has a",
+      "to": "taxes gain for health fulfillment probability"
+    },
+    {
+      "name": "taxes gain for health input fulfillment probability label",
+      "description": "Probability that the link is in place",
+      "from": "taxes gain for health input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health input fulfillment probability hint",
+      "description": "Probability that every country links the health insurance contributions to the economic capacity, so that no household spends more than 10 % of its income on health; assumed even odds, because the link needs a tax or insurance base that the poorer countries are still building",
+      "from": "taxes gain for health input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health input fulfillment probability slider",
+      "from": "taxes gain for health input fulfillment probability",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "taxes gain for health input fulfillment probability order",
+      "from": "taxes gain for health input fulfillment probability",
+      "verb": "is follower of",
+      "to": "taxes gain for health input cost barrier share"
+    },
+    {
+      "name": "taxes gain for health assumptions",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "taxes gain for health assumptions label",
+      "description": "Assumptions",
+      "from": "taxes gain for health assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health assumption potential loss",
+      "from": "taxes gain for health assumptions",
+      "verb": "has a",
+      "to": "taxes gain for health potential loss"
+    },
+    {
+      "name": "taxes gain for health assumption potential loss label",
+      "description": "Potential loss of health per year",
+      "from": "taxes gain for health assumption potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health assumption potential loss hint",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 5 % of it that poor health is assumed to cost per year; its own calculator, health loss 2026, explains it",
+      "from": "taxes gain for health assumption potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health headline",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "taxes gain for health headline label",
+      "description": "Potential gain of the health taxes",
+      "from": "taxes gain for health headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health headline hint",
+      "description": "The health taxes avoid {result:taxes gain for health loss reduction:1} % of the potential loss of health of {result:taxes gain for health potential loss:2} trillion EUR per year, a potential gain of {result:taxes gain for health potential gain:2} trillion EUR per year: {result:taxes gain for health avoidable share:0} % of the loss is avoidable, {result:taxes gain for health cost barrier share:0} % of that is blocked by the cost of the care, and the link to the economic capacity is in place with a probability of {result:taxes gain for health fulfillment probability:0} %. With the default drivers the gain is the 0.55 trillion EUR per year of the start page table.",
+      "from": "taxes gain for health headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health headline gain",
+      "from": "taxes gain for health headline",
+      "verb": "with",
+      "to": "taxes gain for health potential gain"
+    },
+    {
+      "name": "taxes gain for health headline gain label",
+      "description": "Potential gain, trillion EUR per year",
+      "from": "taxes gain for health headline gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health headline loss reduction",
+      "from": "taxes gain for health headline",
+      "verb": "with",
+      "to": "taxes gain for health loss reduction"
+    },
+    {
+      "name": "taxes gain for health headline loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "taxes gain for health headline loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health headline loss reduction order",
+      "from": "taxes gain for health headline loss reduction",
+      "verb": "is follower of",
+      "to": "taxes gain for health headline gain"
+    },
+    {
+      "name": "taxes gain for health headline potential loss",
+      "from": "taxes gain for health headline",
+      "verb": "with",
+      "to": "taxes gain for health potential loss"
+    },
+    {
+      "name": "taxes gain for health headline potential loss label",
+      "description": "Potential loss of health per year",
+      "from": "taxes gain for health headline potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health headline potential loss order",
+      "from": "taxes gain for health headline potential loss",
+      "verb": "is follower of",
+      "to": "taxes gain for health headline loss reduction"
+    },
+    {
+      "name": "taxes gain for health columns",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "taxes gain for health columns label",
+      "description": "How the gain is built",
+      "from": "taxes gain for health columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health column annual",
+      "from": "taxes gain for health columns",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "taxes gain for health column annual label",
+      "description": "Per year",
+      "from": "taxes gain for health column annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health row groups",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "taxes gain for health rows loss reduction",
+      "from": "taxes gain for health row groups",
+      "verb": "has a",
+      "to": "loss reduction"
+    },
+    {
+      "name": "taxes gain for health rows loss reduction label",
+      "description": "Share of the loss avoided",
+      "from": "taxes gain for health rows loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health row reduction potential",
+      "from": "taxes gain for health rows loss reduction",
+      "verb": "has a",
+      "to": "taxes gain for health reduction potential"
+    },
+    {
+      "name": "taxes gain for health row reduction potential label",
+      "description": "Reduction potential once in place everywhere",
+      "from": "taxes gain for health row reduction potential",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health row reduction potential hint",
+      "description": "{result:taxes gain for health avoidable share:0} % avoidable times {result:taxes gain for health cost barrier share:0} % blocked by the cost",
+      "from": "taxes gain for health row reduction potential",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health row loss reduction",
+      "from": "taxes gain for health rows loss reduction",
+      "verb": "has a",
+      "to": "taxes gain for health loss reduction"
+    },
+    {
+      "name": "taxes gain for health row loss reduction label",
+      "description": "Loss reduction",
+      "from": "taxes gain for health row loss reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health row loss reduction hint",
+      "description": "the reduction potential times the probability of {result:taxes gain for health fulfillment probability:0} % that the link is in place",
+      "from": "taxes gain for health row loss reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health row loss reduction highlight",
+      "from": "taxes gain for health row loss reduction",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "taxes gain for health row loss reduction order",
+      "from": "taxes gain for health row loss reduction",
+      "verb": "is follower of",
+      "to": "taxes gain for health row reduction potential"
+    },
+    {
+      "name": "taxes gain for health rows gain",
+      "from": "taxes gain for health row groups",
+      "verb": "has a",
+      "to": "gain"
+    },
+    {
+      "name": "taxes gain for health rows gain label",
+      "description": "Gain in trillion EUR per year",
+      "from": "taxes gain for health rows gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health rows gain order",
+      "from": "taxes gain for health rows gain",
+      "verb": "is follower of",
+      "to": "taxes gain for health rows loss reduction"
+    },
+    {
+      "name": "taxes gain for health row potential loss",
+      "from": "taxes gain for health rows gain",
+      "verb": "has a",
+      "to": "taxes gain for health potential loss"
+    },
+    {
+      "name": "taxes gain for health row potential loss label",
+      "description": "Potential loss of health",
+      "from": "taxes gain for health row potential loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health row potential loss hint",
+      "description": "the number of the start page table, explained by its own calculator",
+      "from": "taxes gain for health row potential loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health row potential gain",
+      "from": "taxes gain for health rows gain",
+      "verb": "has a",
+      "to": "taxes gain for health potential gain"
+    },
+    {
+      "name": "taxes gain for health row potential gain label",
+      "description": "Potential gain",
+      "from": "taxes gain for health row potential gain",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health row potential gain hint",
+      "description": "the potential loss times the loss reduction of {result:taxes gain for health loss reduction:1} %",
+      "from": "taxes gain for health row potential gain",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "taxes gain for health row potential gain highlight",
+      "from": "taxes gain for health row potential gain",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "taxes gain for health row potential gain order",
+      "from": "taxes gain for health row potential gain",
+      "verb": "is follower of",
+      "to": "taxes gain for health row potential loss"
+    },
+    {
+      "name": "taxes gain for health notes",
+      "from": "taxes gain for health",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "taxes gain for health notes label",
+      "description": "Notes",
+      "from": "taxes gain for health notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health note economic capacity",
+      "description": "The start page sets the loss reduction of the health taxes equal to the 10 % of the household income up to which the contributions follow the economic capacity. The cap is a parameter of the solution and not a share of the loss, so this page keeps the 10 % only as the default result and builds it from the three drivers above: 40 % avoidable times one half blocked by the cost times even odds that the link is in place. The cap of 10 % is also the threshold of the SDG indicator 3.8.2 of catastrophic health spending: in 2019, 1.04 billion people lived in households that spent more than 10 % of their budget on health out of pocket {source:WHO World Bank (2023) Tracking universal health coverage}; a cap at this level ends their catastrophic spending.",
+      "from": "taxes gain for health notes",
+      "verb": "has a",
+      "to": "economic capacity"
+    },
+    {
+      "name": "taxes gain for health note economic capacity label",
+      "description": "Why 10 percent",
+      "from": "taxes gain for health note economic capacity",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health note model limits",
+      "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the link is in place and until the avoided disease burden shows in the GDP are not counted; the avoidable share is a reduction of the disease burden and is applied to the loss in GDP unchanged; the cost barrier and the fulfillment probability are assumed for the world as a whole without a split by income; the 32 compared health solutions of the start page, which are parts of the solution taxes, are not added, because they act on the same avoidable loss",
+      "from": "taxes gain for health notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "taxes gain for health note model limits label",
+      "description": "Model limits",
+      "from": "taxes gain for health note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "taxes gain for health note model limits order",
+      "from": "taxes gain for health note model limits",
+      "verb": "is follower of",
+      "to": "taxes gain for health note economic capacity"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "taxes gain for health reduction potential formula",
+      "description": "the share of the potential loss of health that the health taxes avoid once they are in place everywhere: the avoidable share of the loss times the share of it that is blocked by the cost of the care",
+      "expression": "\"taxes gain for health reduction potential\",\"percent\" = \"taxes gain for health avoidable share\" * \"taxes gain for health cost barrier share\"",
+      "assigned": [
+        "taxes gain for health avoidable share",
+        "taxes gain for health cost barrier share"
+      ]
+    },
+    {
+      "name": "taxes gain for health loss reduction formula",
+      "description": "the share of the potential loss of health that the health taxes avoid: the reduction potential times the probability that the contributions are linked to the economic capacity everywhere, the same chain as the loss reduction of the compared health solutions",
+      "expression": "\"taxes gain for health loss reduction\",\"percent\" = \"taxes gain for health reduction potential\" * \"taxes gain for health fulfillment probability\"",
+      "assigned": [
+        "taxes gain for health fulfillment probability",
+        "taxes gain for health reduction potential"
+      ]
+    },
+    {
+      "name": "taxes gain for health potential gain formula",
+      "description": "the potential gain of the health taxes in trillion EUR per year: the potential loss of health times the loss reduction, so that the gain is never bigger than the loss",
+      "expression": "\"taxes gain for health potential gain\",\"trillion\",\"EUR\" = \"taxes gain for health potential loss\" * \"taxes gain for health loss reduction\"",
+      "assigned": [
+        "taxes gain for health loss reduction",
+        "taxes gain for health potential loss"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "McKinsey Global Institute (2020) Prioritizing health",
+      "description": "McKinsey Global Institute (2020): Prioritizing health: A prescription for prosperity, July 2020, summarised by the authors Remes, J. and Linzer, K. in 'Seizing the health opportunity' (Project Syndicate). Each year poor health reduces the global GDP by 15 percent, mostly by early deaths and by people who cannot fully take part in work; better health could add USD 12 trillion or 8 percent to the global GDP in 2040 and reduce the global disease burden by 40 percent over 20 years; proven health interventions return USD 2 to 4 for each dollar invested.",
+      "url": "https://www.mckinsey.com/industries/healthcare/our-insights/prioritizing-health-a-prescription-for-prosperity"
+    },
+    {
+      "name": "WHO World Bank (2023) Tracking universal health coverage",
+      "description": "World Health Organization, World Bank (2023): Tracking universal health coverage: 2023 global monitoring report, executive summary. In 2019 about 2 billion people experienced financial hardship due to out-of-pocket spending on health, including 344 million people living in extreme poverty; 1.04 billion people or 13.5 percent of the global population lived in households spending more than 10 percent of the household budget on out-of-pocket health expenses, up from 588 million in 2000; 1.3 billion people incurred impoverishing health spending at the relative poverty lines.",
+      "url": "https://www.who.int/publications/i/item/9789240080393"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "taxes gain for health avoidable share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "taxes gain for health avoidable share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "taxes gain for health avoidable share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "taxes gain for health cost barrier share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "taxes gain for health cost barrier share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "taxes gain for health cost barrier share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "taxes gain for health fulfillment probability"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "taxes gain for health fulfillment probability"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "taxes gain for health fulfillment probability"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "taxes gain for health potential loss"
+      ],
+      "number": 20
+    },
+    {
+      "words": [
+        "field limit down",
+        "taxes gain for health potential loss"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "taxes gain for health potential loss"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "taxes gain for health potential loss"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "taxes gain for health potential gain"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "percent",
+        "taxes gain for health 2026",
+        "taxes gain for health avoidable share"
+      ],
+      "source": "McKinsey Global Institute (2020) Prioritizing health",
+      "description": "the global disease burden could be reduced by about 40 percent over 20 years by applying the known interventions to more people and with a closer adherence; a reduction of the disease burden, used here as the share of the loss in GDP",
+      "number": 0.4
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "taxes gain for health 2026",
+        "taxes gain for health cost barrier share"
+      ],
+      "description": "one half of the avoidable loss stays because the care is not paid; no study states this share, the WHO and World Bank count of about 2 billion people with financial hardship from out-of-pocket health spending in 2019 shows that the cost barrier is large",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "taxes gain for health 2026",
+        "taxes gain for health cost barrier share"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "taxes gain for health 2026",
+        "taxes gain for health fulfillment probability"
+      ],
+      "description": "even odds that every country links the health insurance contributions to the economic capacity, because the link needs a tax or insurance base that the poorer countries are still building",
+      "number": 0.5
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "taxes gain for health 2026",
+        "taxes gain for health fulfillment probability"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "assumed",
+        "trillion",
+        "EUR",
+        "taxes gain for health 2026",
+        "taxes gain for health potential loss"
+      ],
+      "description": "the potential loss of health per year of the start page table: the world GDP of 110.047109 trillion times the assumed 4.998 percent that poor health costs per year (problem_health.json), rounded as the table shows it",
+      "number": 5.5
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "taxes gain for health 2026",
+        "taxes gain for health potential loss"
+      ],
+      "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of health",
+      "number": 0.2
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "taxes gain for health 2026",
+        "assumed",
+        "percent",
+        "taxes gain for health avoidable share",
+        "taxes gain for health cost barrier share"
+      ],
+      "formula": "taxes gain for health reduction potential formula",
+      "words": [
+        "taxes gain for health 2026",
+        "taxes gain for health reduction potential",
+        "percent"
+      ],
+      "number": "0.2",
+      "note": "0.4 * 0.5"
+    },
+    {
+      "context": [
+        "taxes gain for health 2026",
+        "assumed",
+        "percent",
+        "taxes gain for health fulfillment probability",
+        "taxes gain for health reduction potential"
+      ],
+      "formula": "taxes gain for health loss reduction formula",
+      "words": [
+        "taxes gain for health 2026",
+        "taxes gain for health loss reduction",
+        "percent"
+      ],
+      "number": "0.1",
+      "note": "0.2 * 0.5"
+    },
+    {
+      "context": [
+        "taxes gain for health 2026",
+        "EUR",
+        "assumed",
+        "percent",
+        "taxes gain for health loss reduction",
+        "taxes gain for health potential loss",
+        "trillion"
+      ],
+      "formula": "taxes gain for health potential gain formula",
+      "words": [
+        "taxes gain for health 2026",
+        "taxes gain for health potential gain",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.55",
+      "note": "5.5 * 0.1"
+    }
+  ]
+}

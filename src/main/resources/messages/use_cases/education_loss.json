@@ -1,0 +1,1249 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "education loss 2026",
+      "description": "the page phrase of the loss calculator of education, which finds the lists and the texts of the page through education loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the education row of the start page: 0.55 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.5 % that the lack of education costs. The loss is the lifetime earnings that the current generation of students loses because it learns too little, 21 trillion USD in present value, spread over a working life of 40 years and converted from US dollars to euro, plus the cost of the crime that comes with the missing education as a share of the lost earnings; divided by the world GDP it gives the share of the start page table. The lost lifetime earnings, the working life and the crime cost share are inputs with a slider; the working life is assumed.",
+  "words": [
+    {
+      "name": "education"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "lack"
+    },
+    {
+      "name": "income"
+    },
+    {
+      "name": "crime"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "present"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "2022"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "from": "USD",
+      "verb": "per",
+      "to": "EUR",
+      "type": "measure_unit",
+      "description": "the exchange rate: US dollars paid for one euro"
+    },
+    {
+      "name": "income loss",
+      "from": "loss",
+      "verb": "of",
+      "to": "income"
+    },
+    {
+      "name": "present value",
+      "from": "value",
+      "verb": "kind of",
+      "to": "present"
+    },
+    {
+      "from": "lack",
+      "verb": "of",
+      "to": "education",
+      "description": "too little or too poor education: children who do not go to school, leave it early or do not reach basic skills like reading a simple text while they are at school"
+    },
+    {
+      "name": "income loss due to lack of education",
+      "from": "lack of education",
+      "verb": "can cause",
+      "to": "income loss",
+      "description": "a person who learns less earns less during the whole working life"
+    },
+    {
+      "name": "crime due to lack of education",
+      "from": "lack of education",
+      "verb": "can cause",
+      "to": "crime",
+      "description": "a person with less schooling is more likely to commit a crime and to be arrested or incarcerated"
+    },
+    {
+      "name": "education loss",
+      "description": "the earnings that the people lose per year because they learned too little at school, plus the cost of the crime that comes with the missing education; the base phrase of the loss calculator of education with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "education"
+    },
+    {
+      "name": "education loss 2026",
+      "description": "the page phrase of the loss calculator of education, which finds the lists and the texts of the page through education loss",
+      "from": "education loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "education loss calculator",
+      "description": "the loss calculator makes the education row of the start page more precise by the potential loss of education",
+      "from": "education loss 2026",
+      "verb": "refines",
+      "to": "education"
+    },
+    {
+      "name": "education loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the education row of the start page and not its potential gain",
+      "from": "education loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "education loss lifetime earnings",
+      "description": "the present value of the lifetime earnings that the current generation of students loses because it learns too little at school, mainly by the learning losses of the COVID-19 school closures",
+      "from": "income loss due to lack of education",
+      "verb": "kind of",
+      "to": "present value"
+    },
+    {
+      "name": "education loss working life",
+      "description": "the years of the working life over which the lost lifetime earnings of the current generation of students are spread to get the loss per year",
+      "from": "year",
+      "verb": "of",
+      "to": "education loss lifetime earnings"
+    },
+    {
+      "name": "education loss crime share",
+      "description": "the cost of the crime that comes with the missing education as share of the lost earnings: the social savings from the crime reduction of more schooling per unit of private return",
+      "from": "crime due to lack of education",
+      "verb": "per",
+      "to": "income loss due to lack of education"
+    },
+    {
+      "name": "education loss earnings per year",
+      "description": "the lost lifetime earnings of the current generation of students spread over the working life, in trillion EUR per year",
+      "from": "education loss lifetime earnings",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "education loss crime per year",
+      "description": "the cost of the crime that comes with the missing education in trillion EUR per year: the lost earnings per year times the crime share",
+      "from": "crime due to lack of education",
+      "verb": "of",
+      "to": "education loss"
+    },
+    {
+      "name": "education loss per year",
+      "description": "the potential loss of education in trillion EUR per year: the lost earnings per year plus the cost of the crime",
+      "from": "education loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "education loss GDP share",
+      "description": "the education loss per year as share of the world GDP",
+      "from": "education loss",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "field education loss lifetime earnings",
+      "from": "education loss lifetime earnings",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field education loss working life",
+      "from": "education loss working life",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field education loss crime share",
+      "from": "education loss crime share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "education loss label",
+      "description": "Global loss caused by the lack of education",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss hint",
+      "description": "The education row of the start page shows a potential loss of 0.55 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.5 % that the lack of education costs. This page shows how the 0.55 trillion EUR follow from the lifetime earnings that the current generation of students loses and lets you change the drivers.",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss more",
+      "description": "How much does the lack of education cost the world each year? Seven in ten ten year olds in the low and middle income countries cannot read and understand a simple text, and the current generation of students is at risk of losing 21 trillion USD of lifetime earnings in present value, 17 % of the global GDP of today {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}; one year earlier the estimate was 17 trillion USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}. Spread over a working life of 40 years and converted to euro {source:ECB euro foreign exchange reference rates} this is the loss of earnings per year. A person with less schooling also commits more crime: the social savings from the crime reduction of a high school graduation are 14 to 26 % of the private return {source:Lochner & Moretti (2004)}, so the lower bound is added as the cost of the crime. Divided by the world GDP of 2024 {source:IMF World Economic Outlook 2024} the sum is the share of the start page table. Change the lost earnings, the working life and the crime share with the sliders.",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "education loss sources",
+      "description": "{source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}{source:ECB euro foreign exchange reference rates}{source:Lochner & Moretti (2004)}{source:IMF World Economic Outlook 2024}{source:Gust, Hanushek & Woessmann (2024)}",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "education loss inputs",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "education loss inputs label",
+      "description": "Your assumptions",
+      "from": "education loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss input lifetime earnings",
+      "from": "education loss inputs",
+      "verb": "has a",
+      "to": "education loss lifetime earnings"
+    },
+    {
+      "name": "education loss input lifetime earnings label",
+      "description": "Lost lifetime earnings of the students of today",
+      "from": "education loss input lifetime earnings",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss input lifetime earnings hint",
+      "description": "Trillion USD in present value: 21 in the estimate of 2022, 17 % of the global GDP of today {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}, up from 17 in the estimate of 2021 {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis}",
+      "from": "education loss input lifetime earnings",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss input lifetime earnings slider",
+      "from": "education loss input lifetime earnings",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "education loss input working life",
+      "from": "education loss inputs",
+      "verb": "has a",
+      "to": "education loss working life"
+    },
+    {
+      "name": "education loss input working life label",
+      "description": "Working life",
+      "from": "education loss input working life",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss input working life hint",
+      "description": "Years over which the lost lifetime earnings are spread; assumed at 40 years, the working life with which the start page annualises the lost earnings; a shorter working life gives a higher loss per year",
+      "from": "education loss input working life",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss input working life slider",
+      "from": "education loss input working life",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "education loss input working life tag",
+      "description": "assumed",
+      "from": "education loss input working life",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "education loss input working life order",
+      "from": "education loss input working life",
+      "verb": "is follower of",
+      "to": "education loss input lifetime earnings"
+    },
+    {
+      "name": "education loss input crime share",
+      "from": "education loss inputs",
+      "verb": "has a",
+      "to": "education loss crime share"
+    },
+    {
+      "name": "education loss input crime share label",
+      "description": "Cost of crime per lost earnings",
+      "from": "education loss input crime share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss input crime share hint",
+      "description": "The social savings from the crime reduction of a high school graduation of a man in the United States are 14 to 26 % of his private return {source:Lochner & Moretti (2004)}; the default takes the lower bound and applies it to the world",
+      "from": "education loss input crime share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss input crime share slider",
+      "from": "education loss input crime share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "education loss input crime share tag",
+      "description": "measured 14-26 % in the United States",
+      "from": "education loss input crime share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "education loss input crime share order",
+      "from": "education loss input crime share",
+      "verb": "is follower of",
+      "to": "education loss input working life"
+    },
+    {
+      "name": "education loss assumptions",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "education loss assumptions label",
+      "description": "Assumptions",
+      "from": "education loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss assumption USD per EUR",
+      "from": "education loss assumptions",
+      "verb": "has a",
+      "to": "USD per EUR"
+    },
+    {
+      "name": "education loss assumption USD per EUR label",
+      "description": "Exchange rate",
+      "from": "education loss assumption USD per EUR",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss assumption USD per EUR hint",
+      "description": "USD per EUR, the ECB annual average of 2023 that the start page files use to convert US dollars {source:ECB euro foreign exchange reference rates}",
+      "from": "education loss assumption USD per EUR",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss assumption world GDP",
+      "from": "education loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "education loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "education loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss assumption world GDP hint",
+      "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "education loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss assumption world GDP order",
+      "from": "education loss assumption world GDP",
+      "verb": "is follower of",
+      "to": "education loss assumption USD per EUR"
+    },
+    {
+      "name": "education loss headline",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "education loss headline label",
+      "description": "Potential loss of the lack of education per year",
+      "from": "education loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss headline hint",
+      "description": "The students of today lose {result:education loss lifetime earnings:1} trillion USD of lifetime earnings because they learn too little. Spread over a working life of {result:education loss working life:0} years this is {result:education loss earnings per year:2} trillion EUR per year, and the crime that comes with the missing education adds {result:education loss crime per year:2} trillion EUR, together {result:education loss per year:2} trillion EUR per year or {result:education loss GDP share:2} % of the world GDP. The start page table shows 0.55 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.5 %.",
+      "from": "education loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss headline per year",
+      "from": "education loss headline",
+      "verb": "with",
+      "to": "education loss per year"
+    },
+    {
+      "name": "education loss headline per year label",
+      "description": "Trillion EUR per year",
+      "from": "education loss headline per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss headline GDP share",
+      "from": "education loss headline",
+      "verb": "with",
+      "to": "education loss GDP share"
+    },
+    {
+      "name": "education loss headline GDP share label",
+      "description": "Share of the world GDP",
+      "from": "education loss headline GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss headline GDP share order",
+      "from": "education loss headline GDP share",
+      "verb": "is follower of",
+      "to": "education loss headline per year"
+    },
+    {
+      "name": "education loss columns",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "education loss columns label",
+      "description": "How the loss is built",
+      "from": "education loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss column value",
+      "from": "education loss columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "education loss column value label",
+      "description": "Your case",
+      "from": "education loss column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss row groups",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "education loss rows loss",
+      "from": "education loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "education loss rows loss label",
+      "description": "From the lost lifetime earnings to the world",
+      "from": "education loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss row earnings per year",
+      "from": "education loss rows loss",
+      "verb": "has a",
+      "to": "education loss earnings per year"
+    },
+    {
+      "name": "education loss row earnings per year label",
+      "description": "Lost earnings",
+      "from": "education loss row earnings per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss row earnings per year hint",
+      "description": "trillion EUR per year: the lost lifetime earnings divided by the working life and converted to euro",
+      "from": "education loss row earnings per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss row crime per year",
+      "from": "education loss rows loss",
+      "verb": "has a",
+      "to": "education loss crime per year"
+    },
+    {
+      "name": "education loss row crime per year label",
+      "description": "Cost of crime",
+      "from": "education loss row crime per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss row crime per year hint",
+      "description": "trillion EUR per year: the lost earnings times the cost of crime per lost earnings",
+      "from": "education loss row crime per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss row crime per year order",
+      "from": "education loss row crime per year",
+      "verb": "is follower of",
+      "to": "education loss row earnings per year"
+    },
+    {
+      "name": "education loss row per year",
+      "from": "education loss rows loss",
+      "verb": "has a",
+      "to": "education loss per year"
+    },
+    {
+      "name": "education loss row per year label",
+      "description": "Potential loss of the lack of education",
+      "from": "education loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss row per year hint",
+      "description": "trillion EUR per year: the lost earnings plus the cost of crime; the start page table shows 0.55, the world GDP of 110.05 trillion EUR times 0.5 %",
+      "from": "education loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss row per year highlight",
+      "from": "education loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "education loss row per year order",
+      "from": "education loss row per year",
+      "verb": "is follower of",
+      "to": "education loss row crime per year"
+    },
+    {
+      "name": "education loss row GDP share",
+      "from": "education loss rows loss",
+      "verb": "has a",
+      "to": "education loss GDP share"
+    },
+    {
+      "name": "education loss row GDP share label",
+      "description": "Share of the world GDP",
+      "from": "education loss row GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss row GDP share hint",
+      "description": "the loss divided by the world GDP of 110.05 trillion EUR; the start page table shows 0.5 %",
+      "from": "education loss row GDP share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "education loss row GDP share order",
+      "from": "education loss row GDP share",
+      "verb": "is follower of",
+      "to": "education loss row per year"
+    },
+    {
+      "name": "education loss detail tables",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "education loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "education loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss notes",
+      "from": "education loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "education loss notes label",
+      "description": "Notes",
+      "from": "education loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss note other estimates",
+      "description": "The start page table assumes that the lack of education costs 0.5 % of the world GDP or 0.55 trillion EUR per year. The page reproduces this number with the 21 trillion USD of 2022, a working life of 40 years, which is an assumption, and the lower bound of the crime share. Without the crime the lost earnings alone are 0.49 trillion EUR per year, and with the estimate of 2021 of 17 trillion USD {source:World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis} the loss is 0.45 trillion EUR. A much bigger loss follows if all the youth who do not reach basic skills are counted and not only the students of today: two thirds of the youth of the world do not reach basic skills, and the world GDP lost until 2100 is 543 % of the current world GDP in present value {source:Gust, Hanushek & Woessmann (2024)}, about 7 % of the GDP per year if it is spread evenly over the 76 years to 2100, fourteen times the share of the start page.",
+      "from": "education loss notes",
+      "verb": "has a",
+      "to": "education loss lifetime earnings"
+    },
+    {
+      "name": "education loss note other estimates label",
+      "description": "Why the start page number is a lower bound",
+      "from": "education loss note other estimates",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss note model limits",
+      "description": "the 21 trillion USD count the earnings that the current generation of students loses, mainly by the learning losses of the COVID-19 school closures, and not the earnings that the following generations lose; the lost earnings are spread evenly over the working life without discounting; the crime share is measured for the high school graduation of men in the United States and applied to the world; the lower mortality of better educated adults and their children is not counted; the US dollars are converted to euro at the market exchange rate of 2023; the world GDP is the IMF number in US dollars that the start page uses with the EUR label {source:World Bank (2022) press release 70 percent of 10-year-olds in learning poverty}{source:Lochner & Moretti (2004)}",
+      "from": "education loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "education loss note model limits label",
+      "description": "Model limits",
+      "from": "education loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "education loss note model limits order",
+      "from": "education loss note model limits",
+      "verb": "is follower of",
+      "to": "education loss note other estimates"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "education loss earnings per year formula",
+      "description": "the lost lifetime earnings of the current generation of students in trillion USD divided by the years of the working life and converted from US dollars to euro by the exchange rate",
+      "expression": "\"education loss earnings per year\",\"trillion\",\"EUR\" = \"education loss lifetime earnings\" / \"education loss working life\" / \"USD per EUR\"",
+      "latex": "E = \\frac{P}{T \\cdot r}",
+      "assigned": [
+        "education loss lifetime earnings",
+        "education loss working life"
+      ]
+    },
+    {
+      "name": "education loss crime per year formula",
+      "description": "the lost earnings per year times the cost of the crime per lost earnings",
+      "expression": "\"education loss crime per year\",\"trillion\",\"EUR\" = \"education loss earnings per year\" * \"education loss crime share\"",
+      "latex": "C = E \\cdot c",
+      "assigned": [
+        "education loss crime share",
+        "education loss earnings per year"
+      ]
+    },
+    {
+      "name": "education loss per year formula",
+      "description": "the potential loss of education in trillion EUR per year: the lost earnings per year plus the cost of the crime per year",
+      "expression": "\"education loss per year\",\"trillion\",\"EUR\" = \"education loss earnings per year\" + \"education loss crime per year\"",
+      "latex": "L = E + C",
+      "assigned": [
+        "education loss crime per year",
+        "education loss earnings per year"
+      ]
+    },
+    {
+      "name": "education loss GDP share formula",
+      "description": "the potential loss of education divided by the world GDP, both in trillion EUR",
+      "expression": "\"education loss GDP share\",\"percent\" = \"education loss per year\" / \"world GDP\"",
+      "latex": "s = L / Y",
+      "assigned_word": "education loss per year"
+    }
+  ],
+  "sources": [
+    {
+      "name": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+      "description": "World Bank press release of 23 June 2022 on The State of Global Learning Poverty: 2022 Update by the World Bank, UNESCO, UNICEF, FCDO, USAID and the Bill & Melinda Gates Foundation. The learning poverty in low and middle income countries rose from 57 percent before the pandemic to an estimated 70 percent; the current generation of students is at risk of losing USD 21 trillion in potential lifetime earnings in present value, the equivalent of 17 percent of today's global GDP, up from the USD 17 trillion estimated in 2021.",
+      "url": "https://www.worldbank.org/en/news/press-release/2022/06/23/70-of-10-year-olds-now-in-learning-poverty-unable-to-read-and-understand-a-simple-text"
+    },
+    {
+      "name": "World Bank UNESCO UNICEF (2021) The State of the Global Education Crisis",
+      "description": "World Bank, UNESCO, UNICEF (2021): The State of the Global Education Crisis: A Path to Recovery. The current generation of students risks losing USD 17 trillion in lifetime earnings in present value, or about 14 percent of today's global GDP, as a result of the COVID-19 school closures, compared to the USD 10 trillion estimated in 2020; the share of children in learning poverty in low and middle income countries, 53 percent before the pandemic, could reach 70 percent.",
+      "url": "https://www.unicef.org/turkiye/en/press-releases/learning-losses-covid-19-could-cost-generation-students-close-17-trillion-lifetime"
+    },
+    {
+      "name": "Lochner & Moretti (2004)",
+      "description": "Lochner, L., Moretti, E. (2004): The Effect of Education on Crime: Evidence from Prison Inmates, Arrests, and Self-Reports. American Economic Review 94(1), 155-189. Schooling significantly reduces the probability of incarceration and arrest; the social savings from the crime reduction of a high school graduation of a man are 14 to 26 percent of the private return. A one percentage point higher high school graduation rate of the men in the United States would have avoided nearly 100,000 crimes in 1990, including nearly 400 murders, and saved as much as USD 1.4 billion, or USD 782 million with the estimates for violent and property crime (figures from the working paper version CCPR-010-03 of August 2002).",
+      "doi": "10.1257/000282804322970751"
+    },
+    {
+      "name": "Gust, Hanushek & Woessmann (2024)",
+      "description": "Gust, S., Hanushek, E. A., Woessmann, L. (2024): Global universal basic skills: Current deficits and implications for world development. Journal of Development Economics 166, 103205. In 159 countries with 98 percent of the world population at least two thirds (67.1 percent) of the youth do not reach basic skills (PISA Level 1). The present value of the world GDP lost until 2100 by missing global universal basic skills is USD 732,127 billion, 543 percent of the current world GDP or 11.6 percent of the discounted future GDP, and the world GDP of 2100 would be 56.0 percent higher (Table 5); the loss in percent of the current GDP is 2844 percent in Sub-Saharan Africa, 2176 percent in South Asia, 195 percent in Europe and 179 percent in North America (Table 6, World Bank regions).",
+      "doi": "10.1016/j.jdeveco.2023.103205"
+    },
+    {
+      "name": "ECB euro foreign exchange reference rates",
+      "description": "the daily euro foreign exchange reference rates of the European Central Bank; the annual averages are taken from the exchange rate statistics of the Deutsche Bundesbank, table 3 'End-of-year rates and annual averages'",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "education loss lifetime earnings"
+      ],
+      "number": 50
+    },
+    {
+      "words": [
+        "field limit down",
+        "education loss lifetime earnings"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "education loss lifetime earnings"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit up",
+        "education loss working life"
+      ],
+      "number": 50
+    },
+    {
+      "words": [
+        "field limit down",
+        "education loss working life"
+      ],
+      "number": 20
+    },
+    {
+      "words": [
+        "field step",
+        "education loss working life"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit up",
+        "education loss crime share"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit down",
+        "education loss crime share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "education loss crime share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "education loss earnings per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "education loss crime per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "education loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "education loss GDP share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "trillion",
+        "USD",
+        "2022",
+        "education loss 2026",
+        "education loss lifetime earnings"
+      ],
+      "source": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
+      "description": "the potential lifetime earnings in present value that the current generation of students is at risk of losing, 17 percent of the global GDP of 2022, the update of the 17 trillion USD of 2021",
+      "number": 21
+    },
+    {
+      "words": [
+        "assumed",
+        "year",
+        "education loss 2026",
+        "education loss working life"
+      ],
+      "description": "the working life over which the lost lifetime earnings are spread, the working life of about 40 years with which problem_education.json annualises the lost earnings; with the lower bound of the crime share it reproduces the potential loss of 0.55 trillion EUR per year of the start page table",
+      "number": 40
+    },
+    {
+      "words": [
+        "percent",
+        "education loss 2026",
+        "education loss crime share"
+      ],
+      "source": "Lochner & Moretti (2004)",
+      "description": "the lower bound of the social savings from the crime reduction of a high school graduation of a man in the United States as share of his private return, 14 to 26 percent; applied to the lost earnings of the world",
+      "number": 0.14
+    },
+    {
+      "words": [
+        "USD per EUR",
+        "education loss 2026"
+      ],
+      "source": "ECB euro foreign exchange reference rates",
+      "description": "annual average of the daily reference rates of 2023, the rate with which the start page files convert US dollars to euro",
+      "number": 1.0813
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "education loss 2026",
+        "world GDP"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "education loss 2026",
+        "2022",
+        "USD",
+        "USD per EUR",
+        "assumed",
+        "education loss lifetime earnings",
+        "education loss working life",
+        "trillion",
+        "year"
+      ],
+      "formula": "education loss earnings per year formula",
+      "words": [
+        "education loss 2026",
+        "education loss earnings per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.485527",
+      "note": "21 / 40 / 1.0813"
+    },
+    {
+      "context": [
+        "education loss 2026",
+        "EUR",
+        "education loss crime share",
+        "education loss earnings per year",
+        "percent",
+        "trillion"
+      ],
+      "formula": "education loss crime per year formula",
+      "words": [
+        "education loss 2026",
+        "education loss crime per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.067974",
+      "note": "0.485527 * 0.14"
+    },
+    {
+      "context": [
+        "education loss 2026",
+        "EUR",
+        "education loss crime per year",
+        "education loss earnings per year",
+        "trillion"
+      ],
+      "formula": "education loss per year formula",
+      "words": [
+        "education loss 2026",
+        "education loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.553501",
+      "note": "0.485527 + 0.067974"
+    },
+    {
+      "context": [
+        "education loss 2026",
+        "2024",
+        "EUR",
+        "education loss per year",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "education loss GDP share formula",
+      "words": [
+        "education loss 2026",
+        "education loss GDP share",
+        "percent"
+      ],
+      "number": "0.00503",
+      "note": "0.553501 / 110.047109"
+    }
+  ]
+}

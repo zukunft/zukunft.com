@@ -203,7 +203,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -276,7 +277,7 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the poverty research reduces the extreme poverty; the change of the extreme poverty is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"poverty research\",\"extreme poverty\"",
       "latex": "r = -\\Delta p",
-      "assigned_word": "research"
+      "assigned_word": "extreme poverty"
     },
     {
       "name": "long run damage share of the GDP",
@@ -295,9 +296,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -392,7 +393,6 @@
       "words": [
         "poverty",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "5",
@@ -483,7 +483,7 @@
     {
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "billion",
         "htp",
         "probability range factor",
@@ -495,7 +495,7 @@
     {
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "billion",
         "htp",
         "probability range factor",
@@ -507,7 +507,7 @@
     {
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "person year",
         "probability range factor",
         "variance low (system)"
@@ -518,7 +518,7 @@
     {
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "person year",
         "probability range factor",
         "variance high (system)"
@@ -529,7 +529,7 @@
     {
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "percent",
         "probability range factor",
         "variance low (system)"
@@ -540,7 +540,7 @@
     {
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "percent",
         "probability range factor",
         "variance high (system)"
@@ -583,7 +583,7 @@
       "formula": "loss reduction by poverty research",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "loss reduction",
         "percent",
         "assumed"
@@ -639,13 +639,12 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "initial effort",
         "person year",
         "assumed"
@@ -656,7 +655,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "potential loss",
         "percent",
         "htp",
@@ -671,7 +670,7 @@
       "formula": "avoided welfare loss with a gain factor",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "potential gain",
         "billion",
         "htp",
@@ -683,7 +682,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "potential loss",
         "trillion",
         "EUR",
@@ -694,7 +693,7 @@
       "formula": "avoided loss in trillion EUR",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "potential gain",
         "trillion",
         "EUR",
@@ -834,7 +833,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "potential gain",
         "billion",
         "htp",
@@ -845,7 +844,7 @@
       "formula": "probability range low",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "potential gain",
         "billion",
         "htp",
@@ -858,7 +857,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "potential gain",
         "billion",
         "htp",
@@ -869,7 +868,7 @@
       "formula": "probability range high",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "potential gain",
         "billion",
         "htp",
@@ -882,7 +881,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "initial effort",
         "person year",
         "assumed",
@@ -892,7 +891,7 @@
       "formula": "probability range low",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "initial effort",
         "person year",
         "assumed",
@@ -904,7 +903,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "initial effort",
         "person year",
         "assumed",
@@ -914,7 +913,7 @@
       "formula": "probability range high",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "initial effort",
         "person year",
         "assumed",
@@ -926,7 +925,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "loss reduction",
         "percent",
         "assumed",
@@ -936,7 +935,7 @@
       "formula": "probability range low",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "loss reduction",
         "percent",
         "assumed",
@@ -948,7 +947,7 @@
     {
       "context": [
         "poverty",
-        "research",
+        "poverty research",
         "loss reduction",
         "percent",
         "assumed",
@@ -958,7 +957,7 @@
       "formula": "probability range high",
       "words": [
         "poverty",
-        "research",
+        "poverty research",
         "loss reduction",
         "percent",
         "assumed",

@@ -1,0 +1,1148 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "populism loss 2026",
+      "description": "the page phrase of the loss calculator of populism, which finds the lists and the texts of the page through populism loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the populism row of the start page: 4 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 3.63 % that populism costs. The growth gap of the real GDP per capita after a populist leader takes office (Funke, Schularick and Trebesch) is compounded over the years to the gap of the GDP level, applied to the share of the world GDP governed by populists and multiplied by the world GDP; the growth gap, the years and the governed share are inputs with a slider.",
+  "words": [
+    {
+      "name": "populism"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "decline"
+    },
+    {
+      "name": "leader"
+    },
+    {
+      "name": "populist"
+    },
+    {
+      "name": "aftermath"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "GDP decline",
+      "description": "a fall of the gross domestic product compared to the period before",
+      "from": "GDP",
+      "verb": "can",
+      "to": "decline"
+    },
+    {
+      "name": "GDP loss",
+      "from": "loss",
+      "verb": "of",
+      "to": "GDP",
+      "description": "the gross domestic product that is lost compared to a world without the cause e.g. without global warming; stored as a positive number"
+    },
+    {
+      "name": "populist leader",
+      "from": "leader",
+      "verb": "kind of",
+      "to": "populist"
+    },
+    {
+      "name": "populism loss",
+      "description": "the world GDP lost per year because populist leaders govern a part of the world; the base phrase of the loss calculator of populism with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "populism"
+    },
+    {
+      "name": "populism loss 2026",
+      "description": "the page phrase of the loss calculator of populism, which finds the lists and the texts of the page through populism loss",
+      "from": "populism loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "populism loss calculator",
+      "description": "the loss calculator makes the populism row of the start page more precise by the potential loss of populism",
+      "from": "populism loss 2026",
+      "verb": "refines",
+      "to": "populism"
+    },
+    {
+      "name": "populism loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the populism row of the start page and not its potential gain",
+      "from": "populism loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "populism loss growth gap",
+      "description": "the real GDP per capita growth per year that a country loses after a populist leader takes office compared to its normal years; stated positive as the growth that is lost",
+      "from": "populist leader",
+      "verb": "can cause",
+      "to": "GDP decline"
+    },
+    {
+      "name": "populism loss aftermath",
+      "description": "the years after a populist leader takes office over which the growth gap adds up to a gap of the GDP level",
+      "from": "aftermath",
+      "verb": "of",
+      "to": "populist leader"
+    },
+    {
+      "name": "populism loss governed share",
+      "description": "the share of the world GDP produced in the countries that a populist leader governs",
+      "from": "share",
+      "verb": "of",
+      "to": "populist leader"
+    },
+    {
+      "name": "populism loss level gap",
+      "description": "the gap of the GDP level of a country at the end of the aftermath compared to the path without the populist leader: the growth gap compounded over the years",
+      "from": "populist leader",
+      "verb": "can cause",
+      "to": "GDP loss"
+    },
+    {
+      "name": "populism loss GDP share",
+      "description": "the populism loss as share of the world GDP: the gap of the GDP level times the share of the world GDP governed by populists",
+      "from": "populism loss",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "populism loss per year",
+      "description": "the potential loss of populism in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "from": "populism loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field populism loss growth gap",
+      "from": "populism loss growth gap",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field populism loss aftermath",
+      "from": "populism loss aftermath",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field populism loss governed share",
+      "from": "populism loss governed share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "populism loss label",
+      "description": "Potential loss of populism",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss hint",
+      "description": "The populism row of the start page shows a potential loss of 4 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 3.63 % that populism costs. This page shows how the 3.63 % are built and lets you change the drivers.",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss more",
+      "description": "How much does populism cost the world economy each year? Funke, Schularick and Trebesch compare the 51 populist presidents and prime ministers in 60 countries since 1900 with the normal years of the same countries: in the 15 years after a populist takes office the real GDP per capita grows by about 1 percentage point per year less {source:Populist Leaders and the Economy (American Economic Review 2023)}. Compounded over the years this growth gap becomes a gap of the GDP level of the country. In 2018 more than 25 % of the 60 countries were ruled by populists; the calculator assumes that the same share of the world GDP is governed by populists and applies the level gap to it. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of populism in trillion EUR per year, the number of the start page table. Change the growth gap, the years and the governed share with the sliders.",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "populism loss sources",
+      "description": "{source:Populist Leaders and the Economy (American Economic Review 2023)}{source:IMF World Economic Outlook 2024}",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "populism loss inputs",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "populism loss inputs label",
+      "description": "Your assumptions",
+      "from": "populism loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss input growth gap",
+      "from": "populism loss inputs",
+      "verb": "has a",
+      "to": "populism loss growth gap"
+    },
+    {
+      "name": "populism loss input growth gap label",
+      "description": "Growth lost per year under a populist leader",
+      "from": "populism loss input growth gap",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss input growth gap hint",
+      "description": "Percentage points of real GDP per capita growth in the 15 years after a populist takes office compared to the normal years, simple OLS over 60 countries since 1945; 0.81 with country and year fixed effects, 0.73 with macroeconomic controls, 0.97 for the first 5 years {source:Populist Leaders and the Economy (American Economic Review 2023)}",
+      "from": "populism loss input growth gap",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss input growth gap slider",
+      "from": "populism loss input growth gap",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "populism loss input growth gap tag",
+      "description": "measured 0.73-1.04 %",
+      "from": "populism loss input growth gap",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "populism loss input aftermath",
+      "from": "populism loss inputs",
+      "verb": "has a",
+      "to": "populism loss aftermath"
+    },
+    {
+      "name": "populism loss input aftermath label",
+      "description": "Years after the populist takes office",
+      "from": "populism loss input aftermath",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss input aftermath hint",
+      "description": "Years over which the growth gap adds up to a gap of the GDP level; the study measures the 5 and the 15 years after a populist takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}",
+      "from": "populism loss input aftermath",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss input aftermath slider",
+      "from": "populism loss input aftermath",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "populism loss input aftermath order",
+      "from": "populism loss input aftermath",
+      "verb": "is follower of",
+      "to": "populism loss input growth gap"
+    },
+    {
+      "name": "populism loss input governed share",
+      "from": "populism loss inputs",
+      "verb": "has a",
+      "to": "populism loss governed share"
+    },
+    {
+      "name": "populism loss input governed share label",
+      "description": "Share of the world GDP governed by populists",
+      "from": "populism loss input governed share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss input governed share hint",
+      "description": "In 2018 more than 25 % of the 60 countries of the study were ruled by populists, 16 countries from the United States and India to Hungary {source:Populist Leaders and the Economy (American Economic Review 2023)}; the share of the world GDP is assumed to be the same",
+      "from": "populism loss input governed share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss input governed share slider",
+      "from": "populism loss input governed share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "populism loss input governed share order",
+      "from": "populism loss input governed share",
+      "verb": "is follower of",
+      "to": "populism loss input aftermath"
+    },
+    {
+      "name": "populism loss assumptions",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "populism loss assumptions label",
+      "description": "Assumptions",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption world GDP",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "populism loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "populism loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption world GDP hint",
+      "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "populism loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss headline",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "populism loss headline label",
+      "description": "Potential loss of populism per year",
+      "from": "populism loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss headline hint",
+      "description": "A populist leader lowers the real GDP per capita growth by {result:populism loss growth gap:2} percentage points per year; after {result:populism loss aftermath:0} years the GDP of the country is {result:populism loss level gap:1} % below the path without the populist. With {result:populism loss governed share:0} % of the world GDP governed by populists the world loses {result:populism loss GDP share:2} % of its GDP or {result:populism loss per year:1} trillion EUR per year. The start page table shows 4 trillion EUR per year, the world GDP of 110.05 trillion EUR times 3.63 %.",
+      "from": "populism loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss headline per year",
+      "from": "populism loss headline",
+      "verb": "with",
+      "to": "populism loss per year"
+    },
+    {
+      "name": "populism loss headline per year label",
+      "description": "Trillion EUR per year",
+      "from": "populism loss headline per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss headline GDP share",
+      "from": "populism loss headline",
+      "verb": "with",
+      "to": "populism loss GDP share"
+    },
+    {
+      "name": "populism loss headline GDP share label",
+      "description": "Share of the world GDP",
+      "from": "populism loss headline GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss headline GDP share order",
+      "from": "populism loss headline GDP share",
+      "verb": "is follower of",
+      "to": "populism loss headline per year"
+    },
+    {
+      "name": "populism loss headline level gap",
+      "from": "populism loss headline",
+      "verb": "with",
+      "to": "populism loss level gap"
+    },
+    {
+      "name": "populism loss headline level gap label",
+      "description": "GDP gap of a country under populist rule",
+      "from": "populism loss headline level gap",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss headline level gap order",
+      "from": "populism loss headline level gap",
+      "verb": "is follower of",
+      "to": "populism loss headline GDP share"
+    },
+    {
+      "name": "populism loss columns",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "populism loss columns label",
+      "description": "How the loss is built",
+      "from": "populism loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss column value",
+      "from": "populism loss columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "populism loss column value label",
+      "description": "Your case",
+      "from": "populism loss column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row groups",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "populism loss rows share",
+      "from": "populism loss row groups",
+      "verb": "has a",
+      "to": "share"
+    },
+    {
+      "name": "populism loss rows share label",
+      "description": "Share of the GDP lost",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row level gap",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "populism loss level gap"
+    },
+    {
+      "name": "populism loss row level gap label",
+      "description": "GDP gap of a country under populist rule",
+      "from": "populism loss row level gap",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row level gap hint",
+      "description": "1 minus (1 minus the growth gap) to the power of the years",
+      "from": "populism loss row level gap",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row GDP share",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "populism loss GDP share"
+    },
+    {
+      "name": "populism loss row GDP share label",
+      "description": "Share of the world GDP lost per year",
+      "from": "populism loss row GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row GDP share hint",
+      "description": "the GDP gap times the share of the world GDP governed by populists",
+      "from": "populism loss row GDP share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row GDP share order",
+      "from": "populism loss row GDP share",
+      "verb": "is follower of",
+      "to": "populism loss row level gap"
+    },
+    {
+      "name": "populism loss rows loss",
+      "from": "populism loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "populism loss rows loss label",
+      "description": "Loss in money",
+      "from": "populism loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss rows loss order",
+      "from": "populism loss rows loss",
+      "verb": "is follower of",
+      "to": "populism loss rows share"
+    },
+    {
+      "name": "populism loss row world GDP",
+      "from": "populism loss rows loss",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "populism loss row world GDP label",
+      "description": "World GDP 2024",
+      "from": "populism loss row world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row world GDP hint",
+      "description": "trillion EUR",
+      "from": "populism loss row world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row per year",
+      "from": "populism loss rows loss",
+      "verb": "has a",
+      "to": "populism loss per year"
+    },
+    {
+      "name": "populism loss row per year label",
+      "description": "Potential loss of populism",
+      "from": "populism loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row per year hint",
+      "description": "trillion EUR per year; the start page table shows 4, the world GDP of 110.05 trillion EUR times 3.63 %",
+      "from": "populism loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row per year highlight",
+      "from": "populism loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "populism loss row per year order",
+      "from": "populism loss row per year",
+      "verb": "is follower of",
+      "to": "populism loss row world GDP"
+    },
+    {
+      "name": "populism loss detail tables",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "populism loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "populism loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss notes",
+      "from": "populism loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "populism loss notes label",
+      "description": "Notes",
+      "from": "populism loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss note growth gap",
+      "description": "Funke, Schularick and Trebesch identify 51 populist presidents and prime ministers in 60 countries from 1900 to 2020, which cover more than 95 % of the world GDP. In the 15 years after a populist comes to power the real GDP per capita grows by 1.04 percentage points per year less than in the normal years in a simple OLS regression, by 0.81 with country and year fixed effects and by 0.73 with macroeconomic controls; for the first 5 years the gap is 0.97, 1.01 and 0.81 percentage points. Compared to a synthetic doppelganger without a populist the GDP per capita is more than 10 % lower after 15 years {source:Populist Leaders and the Economy (American Economic Review 2023)}, less than the 14.5 % that the compounded 1.04 percentage points give. With the other inputs unchanged the 10 % would give a loss of about 2.8 trillion EUR per year and the 0.81 percentage points of the fixed effects model about 3.2 trillion EUR.",
+      "from": "populism loss notes",
+      "verb": "has a",
+      "to": "populism loss growth gap"
+    },
+    {
+      "name": "populism loss note growth gap label",
+      "description": "What the study measures",
+      "from": "populism loss note growth gap",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss note model limits",
+      "description": "the gap of the GDP level at the end of the years is applied to the whole share of the world GDP governed by populists, as if every populist government had been in office for all the years; a government that has just taken office has lost less so far; the growth gap is constant and compounds every year; the share of the world GDP is assumed equal to the share of the countries ruled by populists, although the countries differ in size; the growth gap is the average of the populist episodes since 1900 and not an estimate for a single country; costs beyond the GDP, e.g. of the institutional erosion or of the health effects, are not counted",
+      "from": "populism loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "populism loss note model limits label",
+      "description": "Model limits",
+      "from": "populism loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss note model limits order",
+      "from": "populism loss note model limits",
+      "verb": "is follower of",
+      "to": "populism loss note growth gap"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "populism loss level gap formula",
+      "description": "the gap of the GDP level after the years under populist rule: the growth gap per year compounded over the years",
+      "expression": "\"populism loss level gap\",\"percent\" = 1 - ( 1 - \"populism loss growth gap\" ) ^ \"populism loss aftermath\"",
+      "latex": "\\text{populism loss level gap} = 1 - (1 - \\text{populism loss growth gap})^{\\text{populism loss aftermath}}",
+      "assigned": [
+        "populism loss aftermath",
+        "populism loss growth gap"
+      ]
+    },
+    {
+      "name": "populism loss GDP share formula",
+      "description": "the share of the world GDP lost per year: the gap of the GDP level of a country under populist rule times the share of the world GDP governed by populists",
+      "expression": "\"populism loss GDP share\",\"percent\" = \"populism loss level gap\" * \"populism loss governed share\"",
+      "latex": "\\text{populism loss GDP share} = \\text{populism loss level gap} \\cdot \\text{populism loss governed share}",
+      "assigned": [
+        "populism loss governed share",
+        "populism loss level gap"
+      ]
+    },
+    {
+      "name": "populism loss per year formula",
+      "description": "the potential loss of populism in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "expression": "\"populism loss per year\",\"trillion\",\"EUR\" = \"populism loss GDP share\" * \"world GDP\"",
+      "latex": "\\text{populism loss per year} = \\text{populism loss GDP share} \\cdot \\text{world GDP}",
+      "assigned_word": "populism loss GDP share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
+      "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
+      "type": "PDF"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "populism loss growth gap"
+      ],
+      "number": 0.03
+    },
+    {
+      "words": [
+        "field limit down",
+        "populism loss growth gap"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "populism loss growth gap"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "field limit up",
+        "populism loss aftermath"
+      ],
+      "number": 30
+    },
+    {
+      "words": [
+        "field limit down",
+        "populism loss aftermath"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field step",
+        "populism loss aftermath"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit up",
+        "populism loss governed share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "populism loss governed share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "populism loss governed share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss level gap"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss GDP share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss per year"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "percent",
+        "populism loss 2026",
+        "populism loss growth gap"
+      ],
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "simple OLS of the annual real GDP per capita growth in the 15 years after a populist comes to power against the normal years, 60 countries since 1945 (Table 2); stated positive as the growth that is lost",
+      "number": 0.0104
+    },
+    {
+      "words": [
+        "assumed",
+        "populism loss 2026",
+        "populism loss aftermath"
+      ],
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "the 15-year aftermath of the study, assumed as the years over which the growth gap adds up to the gap of the GDP level",
+      "number": 15
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "populism loss 2026",
+        "populism loss governed share"
+      ],
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "assumed equal to the more than 25 percent of the 60 countries of Funke, Schularick and Trebesch that were ruled by populists in 2018, which is a share of the countries and not of the GDP; with the measured growth gap and the 15 years it gives the 3.63 percent of the start page",
+      "number": 0.25
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "populism loss 2026",
+        "world GDP"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "percent",
+        "populism loss aftermath",
+        "populism loss growth gap"
+      ],
+      "formula": "populism loss level gap formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss level gap",
+        "percent"
+      ],
+      "number": "0.145139",
+      "note": "1 - ( 1 - 0.0104 ) ^ 15"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "percent",
+        "populism loss governed share",
+        "populism loss level gap"
+      ],
+      "formula": "populism loss GDP share formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss GDP share",
+        "percent"
+      ],
+      "number": "0.036285",
+      "note": "0.145139 * 0.25"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "2024",
+        "EUR",
+        "percent",
+        "populism loss GDP share",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "populism loss per year formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "3.993059",
+      "note": "0.036285 * 110.047109"
+    }
+  ]
+}

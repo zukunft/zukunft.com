@@ -122,6 +122,20 @@ class number_format_ui_tests
         $test_name = 'a group of zeros has no decimals';
         $fmt->group([0], $kg, self::DIGITS, $msg_ui);
         $t->assert($test_name, $fmt->text(0), '0');
+
+        $t->subheader($ts . 'script');
+
+        // the script converts like group() and links a converted unit to its page, also if the page has no number of it
+        $test_name = 'the conversion of kg to tonne for the script names the id of tonne';
+        $cnv_lst = $fmt->unit_conversions($msg_ui);
+        $to_tonne = array_values(array_filter($cnv_lst, fn(array $cnv) => $cnv[0] == word_names::KG))[0] ?? [];
+        [, $to_name, , , $to_id] = array_pad($to_tonne, 5, null);
+        $t->assert($test_name, [$to_name, $to_id], [word_names::TONNE, $tonne->id()]);
+        // negative: the way back names kg
+        $test_name = '... and the way back the id of kg';
+        $to_kg = array_values(array_filter($cnv_lst, fn(array $cnv) => $cnv[0] == word_names::TONNE))[0] ?? [];
+        [, $back_name, , , $back_id] = array_pad($to_kg, 5, null);
+        $t->assert($test_name, [$back_name, $back_id], [word_names::KG, $kg->id()]);
     }
 
 }

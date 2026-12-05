@@ -240,6 +240,9 @@ enum messages: string
     case WIKIPEDIA_REFRESH = 'wikipedia_refresh';
     case WIKIPEDIA_REF_MISSING = 'wikipedia_ref_missing';
     case WIKIPEDIA_READ_FAILED = 'wikipedia_read_failed';
+    // a request to an external server e.g. wikipedia or wikidata without any answer, e.g. because the
+    // pod has no internet connection or no dns server, instead of the read failed message of the page
+    case CONNECTION_MISSING = 'connection_missing';
     case WIKIPEDIA_NO_DESCRIPTION = 'wikipedia_no_description';
     case WIKIPEDIA_NO_WIKIDATA = 'wikipedia_no_wikidata';
     // the info that a refresh has found nothing to update, with and without the time of the wikipedia page
@@ -254,6 +257,19 @@ enum messages: string
     case WIKIDATA_IMPORTED = 'wikidata_imported';
     case WIKIDATA_NAME_USED = 'wikidata_name_used';
     case WIKIDATA_ID_FIELD = 'wikidata_id_field';
+    // the suggestions of the add word button of a search (see ref_link_wikipedia::suggest_from_url)
+    case CONCEPTNET_READ_FAILED = 'conceptnet_read_failed';
+    case SUGGEST_WIKIPEDIA_MISSING = 'suggest_wikipedia_missing';
+    case SUGGEST_PARENTS_MISSING = 'suggest_parents_missing';
+    // the steps of the suggestions that the add view shows to the user
+    case SUGGEST_READ_WIKIPEDIA = 'suggest_read_wikipedia';
+    case SUGGEST_READ_CONCEPTNET = 'suggest_read_conceptnet';
+    case SUGGEST_READ_WIKIDATA = 'suggest_read_wikidata';
+    case SUGGEST_FOUND_DESCRIPTION = 'suggest_found_description';
+    case SUGGEST_FOUND_WIKIDATA = 'suggest_found_wikidata';
+    case SUGGEST_FOUND_PARENTS = 'suggest_found_parents';
+    case SUGGEST_NO_PARENTS = 'suggest_no_parents';
+    case SUGGEST_NO_ANSWER = 'suggest_no_answer';
     case IMPORT_PREVIEW_WORDS_NEW = 'import_preview_words_new';
     case IMPORT_PREVIEW_TRIPLES_NEW = 'import_preview_triples_new';
     case IMPORT_PREVIEW_VALUES_NEW = 'import_preview_values_new';
@@ -280,6 +296,8 @@ enum messages: string
     case INFO_CONFIRM_REFS = 'info_confirm_refs';
     case REF_ROW_OF_OTHER_PHRASE = 'ref_row_of_other_phrase';
     case REF_ROW_TYPE_USED = 'ref_row_type_used';
+    // the triple rows that the confirm of a new word adds too (see url_var::TRIPLE_ROW)
+    case INFO_CONFIRM_TRIPLES = 'info_confirm_triples';
     case OF_DEFAULT = 'of_default';
     case FAILED = 'failed';
     case READ = 'read';
@@ -533,12 +551,22 @@ enum messages: string
         . self::VAR_START . self::VAR_SANDBOX_NAME . self::VAR_END
         . '"';
 
-    case INTERNAL = 'an internal system error has occurred that you can track with this link: '
+    // the var is the text of the error without the sys_log id (log_msg)
+    case INTERNAL = 'an internal system error has occurred and the admin has been informed: '
         . self::VAR_START . self::VAR_LOG_LINK . self::VAR_END;
-    case INTERNAL_WARNING = 'a system warning has been logged that you can track with this link: '
+    // like INTERNAL without a link, because the var is what log_msg returns for a warning, which is empty (log_warning_msg)
+    case INTERNAL_WARNING = 'a system warning has occurred and the admin has been informed: '
         . self::VAR_START . self::VAR_LOG_LINK . self::VAR_END;
+    // the line below a critical error that the log writer shows (log_msg)
+    case INTERNAL_ADMIN_INFORMED = 'internal_admin_informed';
     case BACKEND_OLDER_THAN_DB = 'The zukunft.com backend is older than the database used. '
         . 'This may cause damage on the database. Please upgrade the backend program.';
+    // an empty database in the prod or test environment is set up only if the .env allows it (db_check::setup_allowed)
+    case DB_SETUP_OFF = 'The zukunft.com database is empty, but the setup of the database is switched off. '
+        . 'Please check the database connection or set DB_SETUP=true in the .env file to create the database.';
+    // the setup switches the flag off again, so that it allows one setup only (db_check::switch_setup_off)
+    case DB_SETUP_NOT_SWITCHED_OFF = 'The zukunft.com database has been set up, but DB_SETUP could not be switched off '
+        . 'in the .env file. Please set DB_SETUP=false by hand, so that an empty database is not set up again.';
 
     case LOAD_FORMULA_ID = 'unexpected formula id '
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
@@ -854,6 +882,10 @@ enum messages: string
         . ' calculated with the values of this page, which is shown instead';
     // a measured value and its formula result of the same phrases, e.g. a GDP and the sum of its expenditure parts
     case RESULT_DIFFERS_FROM_VALUE = 'result_differs_from_value';
+    // the recalculation of a stored result by a value update job (result::update)
+    case RESULT_RECALC_NOT_ONE_NUMBER = 'result_recalc_not_one_number';
+    // results of a value update job that use each other e.g. by a loop of the "is follower of" chain
+    case RESULT_CHAIN_CYCLE = 'result_chain_cycle';
     case XBRL_FACT_VALUE_CONFLICT = 'the XBRL fact "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" for the context "'
@@ -910,6 +942,13 @@ enum messages: string
         . '" of formula "'
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
         . '" is missing';
+    case EXPRESSION_REF_TEXT_DIFFERS = 'the stored reference text "'
+        . self::VAR_START . self::VAR_VALUE . self::VAR_END
+        . '" of formula "'
+        . self::VAR_START . self::VAR_FORMULA_NAME . self::VAR_END
+        . '" does not match its expression "'
+        . self::VAR_START . self::VAR_FORMULA . self::VAR_END
+        . '", so the formula should be saved again';
     case EXPRESSION_REF_IS_NULL = 'the database format of the formula expression of "'
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
         . '" is null';
@@ -1342,6 +1381,10 @@ enum messages: string
         . '" stays empty, because its phrases select the different numbers "'
         . self::VAR_START . self::VAR_VALUE_LIST . self::VAR_END
         . '" equally; add the phrase that selects one of them to the calculator triples of the cell';
+    // a saved instance without stored results gets the results of the first instance (ui_list::add_instance_results)
+    case CALCULATOR_INSTANCE_RESULTS_MISSING = 'the results "'
+        . self::VAR_START . self::VAR_NAME_LIST . self::VAR_END
+        . '" of an instance without stored results are not shown, because the page cannot calculate them from its numbers';
     case CHART_TYPE_UNKNOWN = 'the chart type "'
         . self::VAR_START . self::VAR_NAME . self::VAR_END
         . '" has no code id of a known chart type, so the chart is not shown';
@@ -2082,6 +2125,12 @@ enum messages: string
     case CALC_EDITOR_IMPORTED = 'calc_editor_imported';
     case CALC_EDITOR_IMPORT_FAILED = 'calc_editor_import_failed';
     case CALC_EDITOR_IMPORT_NO_JSON = 'calc_editor_import_no_json';
+    // the problems of a file that the editor does not send, because its names are wrong in any import (docs/json_structure.md)
+    case CALC_EDITOR_IMPORT_INVALID = 'calc_editor_import_invalid';
+    case CALC_EDITOR_IMPORT_WORD_TRIPLE = 'calc_editor_import_word_triple';
+    // the link next to the import button to the format of the file
+    case CALC_EDITOR_IMPORT_DOCS = 'calc_editor_import_docs';
+    case CALC_EDITOR_IMPORT_DOCS_TIP = 'calc_editor_import_docs_tip';
     case CALC_EDITOR_SAVING = 'calc_editor_saving';
     case CALC_EDITOR_SAVE_TIP = 'calc_editor_save_tip';
     case CALC_EDITOR_CHIP_DATABASE = 'calc_editor_chip_database';
@@ -2331,6 +2380,9 @@ enum messages: string
     case CALC_EDITOR_SAVED_CHANGE = 'calc_editor_saved_change';
     case CALC_EDITOR_SAVED_CHANGES = 'calc_editor_saved_changes';
     case CALC_EDITOR_SAVE_REFUSED = 'calc_editor_save_refused';
+    // shown below a refusal with the status 401 e.g. without the token of the session, with a link to the login
+    case CALC_EDITOR_RELOGIN = 'calc_editor_relogin';
+    case CALC_EDITOR_RELOGIN_LINK = 'calc_editor_relogin_link';
     case CALC_EDITOR_NO_ANSWER = 'calc_editor_no_answer';
     case CALC_EDITOR_OWN_VERSION = 'calc_editor_own_version';
     case CALC_EDITOR_SHARED_VERSION = 'calc_editor_shared_version';
@@ -2470,6 +2522,11 @@ enum messages: string
     case CALCULATOR_SAVE = 'calculator_save';
     // the confirmation of one saved number with its label, the new and the old number, or that no number has been changed
     case CALCULATOR_SAVED = 'calculator_saved';
+    // the confirmation of a number without a database row, of an added instance without a number and of an instance
+    // whose numbers of the page the save has excluded
+    case CALCULATOR_SAVED_NEW = 'calculator_saved_new';
+    case CALCULATOR_ADDED_SAVED = 'calculator_added_saved';
+    case CALCULATOR_REMOVED_SAVED = 'calculator_removed_saved';
     case CALCULATOR_NOTHING_CHANGED = 'calculator_nothing_changed';
     // the first header of the result table, the default summary of the details and the sources heading
     case CALCULATOR_RESULT = 'calculator_result';
@@ -2674,6 +2731,17 @@ enum messages: string
     case TABLE_EDITOR_MEASURED = 'table_editor_measured';
     // in front of the name of an instance on the button that removes it from a repeated input
     case CALCULATOR_REMOVE = 'calculator_remove';
+    // the hint of an instance that the add button of a repeated input has added, until the save can keep it
+    case CALCULATOR_ADDED_NOT_SAVED = 'calculator_added_not_saved';
+    case CALCULATOR_ADDED_NO_NUMBER = 'calculator_added_no_number';
+    // in front of the names of the instances that the remove button has taken from the page but not from the database
+    case CALCULATOR_REMOVED_NOT_SAVED = 'calculator_removed_not_saved';
+    // in front of the labels of the changes of the other save form that a save loses, because it reloads the page
+    case CALCULATOR_UNSAVED_LOST = 'calculator_unsaved_lost';
+    // in front of the positions of an imported file that the page has not and of the holdings of the page that the
+    // file has not, because the import changes only the numbers of the rows of the page
+    case CALCULATOR_IMPORT_NEW = 'calculator_import_new';
+    case CALCULATOR_IMPORT_MISSING = 'calculator_import_missing';
     // the header and the status texts of the check table of a calculator page
     case CALCULATOR_CHECK_VALUE = 'calculator_check_value';
     case CALCULATOR_CHECK_EXPECTED = 'calculator_check_expected';
@@ -3003,6 +3071,8 @@ enum messages: string
     case CONFIG_SYSTEM_ADMIN_ONLY = 'config_system_admin_only';
     // an empty text has nothing to store and its api message would have no text, so e.g. the config could not be read
     case VALUE_TEXT_EMPTY = 'value_text_empty';
+    // the database has no foreign key on the phrases of a value, so a phrase id that names no word or triple is refused before the insert
+    case VALUE_PHRASE_NOT_FOUND = 'value_phrase_not_found';
     // the configured font of the pages (config.yaml frontend.layout.font) has a char that css could misread
     case CONFIG_FONT_INVALID = 'config_font_invalid';
     // the font selection of the settings page and its entries (see web/helper/config_tree::FONT_OPTIONS)
@@ -3058,6 +3128,8 @@ enum messages: string
     case JOB_ALREADY_CLOSED = 'job_already_closed';
     case JOB_ACTION_UNKNOWN = 'job_action_unknown';
     case JOB_LIST_ALL_ONLY_ADMIN = 'job_list_all_only_admin';
+    // the value of a value update job e.g. deleted after the request (job::value_of_row)
+    case JOB_VALUE_MISSING = 'job_value_missing';
     case SYS_LOG_LIST_ONLY_ADMIN = 'sys_log_list_only_admin';
     case SYSTEM_TIME_LIST_ONLY_ADMIN = 'system_time_list_only_admin';
     case USER_LOG_SUM_LIST_ONLY_ADMIN = 'user_log_sum_list_only_admin';
@@ -3094,6 +3166,8 @@ enum messages: string
     // the start page, which ranks the global problems by the potential loss they can avoid
     case SOLUTION_PRIO_TITLE = 'solution_prio_title';
     case SOLUTION_PRIO_RANKING_TABLE = 'solution_prio_ranking_table';
+    // the ranking view, which lists the related phrases of a phrase with the highest impact first
+    case RANKING_BY_IMPACT = 'ranking_by_impact';
 
     // related phrase lines on the default word page e.g. 'has aliases: $, U.S. dollar'
     case PHRASE_HAS = 'phrase_has';
@@ -3118,6 +3192,19 @@ enum messages: string
     // of an error reported above, so they are not yet certain, see docs/llm/dependent-errors.md
     // always added with ok = true, because it explains a suppression instead of causing one
     case IMPORT_STEP_SKIPPED = 'import_step_skipped';
+
+    // the problems of the csv of a bank statement of the positions (convert_csv), each naming the csv, the line and
+    // the position, because the position is left out of the import json
+    case IMPORT_CSV_NO_HEADER = 'import_csv_no_header';
+    case IMPORT_CSV_LINE_CELLS = 'import_csv_line_cells';
+    case IMPORT_CSV_UNKNOWN_KIND = 'import_csv_unknown_kind';
+    case IMPORT_CSV_CELL_EMPTY = 'import_csv_cell_empty';
+    case IMPORT_CSV_CELL_NOT_NUMBER = 'import_csv_cell_not_number';
+    // a cell with the flag csv positive of any csv format, so the text names no column
+    case IMPORT_CSV_CELL_NOT_POSITIVE = 'import_csv_cell_not_positive';
+    // the problems of the definition of a csv format (convert_csv), which the author of the definition can fix
+    case IMPORT_CSV_FORMAT_KEYWORD_MISSING = 'import_csv_format_keyword_missing';
+    case IMPORT_CSV_TEMPLATE_NUMBERS = 'import_csv_template_numbers';
 
     // if a delete has only excluded the object for the user, because it is still used
     // always added with ok = true, because the exclusion is the normal answer to the delete of a used object
@@ -3154,6 +3241,8 @@ enum messages: string
 
     // value and result fields
     case FORM_FIELD_VALUE = 'form_field_value';
+    // the label of the user who owns the object e.g. on the value detail page
+    case FORM_FIELD_OWNER = 'form_field_owner';
     case FORM_FIELD_GROUP = 'form_field_group';
     // the label of the field for the name or the first chars of a word or triple of a new value
     case FORM_FIELD_PHRASE_PATTERN = 'form_field_phrase_pattern';
@@ -3168,6 +3257,7 @@ enum messages: string
     case FORM_FIELD_DOI = 'form_field_doi';
     case FORM_FIELD_EXTERNAL_KEY = 'form_field_external_key';
     case FORM_FIELD_REF_DELETE = 'form_field_ref_delete';
+    case FORM_FIELD_ROW_INCLUDE = 'form_field_row_include';
 
     // formula fields
     case FORM_FIELD_FORMULA_LINK_PRIO = 'form_field_formula_link_prio';
@@ -3225,6 +3315,7 @@ enum messages: string
     case FORM_SELECT_REF = 'form_select_ref';
     case FORM_SELECT_MULTI_REFS = 'form_select_multi_refs';
     case FORM_REF_ROWS = 'form_ref_rows';
+    case FORM_TRIPLE_ROWS = 'form_triple_rows';
     case FORM_SELECT_REF_TYPE = 'form_select_ref_type';
 
     // value and result select fields
@@ -3298,6 +3389,9 @@ enum messages: string
 
     // TODO Prio 2 review
     case FORM_FIELD_PREVIEW_CHANGE_COMPONENTS = 'system_form_preview_change_component';
+    // the hints of the component preview without a sample phrase (system_page::preview)
+    case COMPONENT_PREVIEW_NO_SAMPLE = 'component_preview_no_sample';
+    case COMPONENT_PREVIEW_SAMPLE_NOT_FOUND = 'component_preview_sample_not_found';
     case FORM_LINK_TABLE_VIEW = 'form_link_table_view';
     case FORM_PHRASE_TYPE_FROM = 'form_phrase_type_from';
     case FORM_PHRASE_TYPE_TO = 'form_phrase_type_to';
@@ -3880,6 +3974,7 @@ enum messages: string
         self::FORM_SELECT_PHRASE,
         self::FORM_SELECT_PHRASE_FROM,
         self::FORM_SELECT_PHRASE_TO,
+        self::FORM_SELECT_PHRASE_REF,
         self::FORM_SELECT_PHRASE_ROW,
         self::FORM_SELECT_PHRASE_COL,
         self::FORM_SELECT_PHRASE_COL_SUB,

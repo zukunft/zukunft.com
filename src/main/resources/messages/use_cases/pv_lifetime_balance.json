@@ -57,14 +57,10 @@
       "name": "net"
     },
     {
-      "name": "CO2-eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "equivalent"
+    },
+    {
+      "name": "CO2"
     },
     {
       "name": "cycle"
@@ -95,6 +91,9 @@
     },
     {
       "name": "gram"
+    },
+    {
+      "name": "g"
     },
     {
       "name": "kg"
@@ -158,7 +157,11 @@
       ]
     },
     {
-      "name": "lithium-ion"
+      "name": "lithium",
+      "description": "the lightest metal, whose ions carry the charge in most rechargeable batteries"
+    },
+    {
+      "name": "ion"
     },
     {
       "name": "cell"
@@ -176,8 +179,10 @@
       "name": "discharge"
     },
     {
-      "name": "round-trip",
-      "description": "charge and discharge taken together"
+      "name": "round"
+    },
+    {
+      "name": "trip"
     },
     {
       "name": "efficiency"
@@ -205,7 +210,7 @@
       "description": "handed to a consumer, at home or through the grid"
     },
     {
-      "name": "self-consumption"
+      "name": "self"
     },
     {
       "name": "autarky",
@@ -222,12 +227,6 @@
     },
     {
       "name": "south"
-    },
-    {
-      "name": "south-east"
-    },
-    {
-      "name": "south-west"
     },
     {
       "name": "east"
@@ -380,12 +379,6 @@
       "name": "sign"
     },
     {
-      "name": "kWh/a"
-    },
-    {
-      "name": "kWh/kWp·a"
-    },
-    {
       "name": "duration"
     },
     {
@@ -399,15 +392,15 @@
     },
     {
       "name": "maximum"
-    },
-    {
-      "name": "g/kWh"
-    },
-    {
-      "name": "kg/kWh"
     }
   ],
   "triples": [
+    {
+      "name": "lithium-ion",
+      "from": "ion",
+      "verb": "kind of",
+      "to": "lithium"
+    },
     {
       "name": "lithium-ion cell",
       "description": "the battery cells alone, without the housing, the inverter and the control of a home storage system",
@@ -564,6 +557,18 @@
       "description": "the years of operation until the avoided emission has repaid the embodied emission"
     },
     {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2",
+      "refs": [
+        {
+          "name": "Global_warming_potential",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
       "from": "gram",
       "verb": "per",
       "to": "kWh",
@@ -611,6 +616,18 @@
       "description": "half the modules facing east, half facing west, the usual layout on a flat roof"
     },
     {
+      "name": "south-east",
+      "from": "south",
+      "verb": "and",
+      "to": "east"
+    },
+    {
+      "name": "south-west",
+      "from": "south",
+      "verb": "and",
+      "to": "west"
+    },
+    {
       "name": "PV capacity",
       "from": "capacity",
       "verb": "of",
@@ -644,6 +661,13 @@
       "verb": "of",
       "to": "battery",
       "description": "the electricity the battery gives back to the house, the charge minus the losses"
+    },
+    {
+      "name": "round-trip",
+      "description": "charge and discharge taken together",
+      "from": "trip",
+      "verb": "kind of",
+      "to": "round"
     },
     {
       "name": "round-trip efficiency",
@@ -706,6 +730,12 @@
       "verb": "kind of",
       "to": "delivered",
       "description": "the PV electricity that reaches a consumer: used directly, taken from the battery after the losses, or exported; every delivered kWh is assumed to displace one kWh of the reference mix"
+    },
+    {
+      "name": "self-consumption",
+      "from": "consumption",
+      "verb": "kind of",
+      "to": "self"
     },
     {
       "name": "self-consumption share",
@@ -2005,22 +2035,12 @@
       "type": "measure_unit"
     },
     {
-      "from": "kWh/a",
-      "verb": "is symbol for",
-      "to": "kilowatthours per year"
-    },
-    {
       "name": "kilowatthours per kilowatt peak and year",
       "description": "the unit of the specific yield of a PV system, the annual electricity per kWp of rated power",
       "from": "kWh per kWp",
       "verb": "per",
       "to": "year",
       "type": "measure_unit"
-    },
-    {
-      "from": "kWh/kWp·a",
-      "verb": "is symbol for",
-      "to": "kilowatthours per kilowatt peak and year"
     },
     {
       "name": "duration unit",
@@ -2042,6 +2062,13 @@
       "to": "year (duration unit)"
     },
     {
+      "name": "a (year)",
+      "description": "a as the symbol of the year in a unit per year e.g. kWh/kWp·a",
+      "from": "a",
+      "verb": "is symbol for",
+      "to": "year"
+    },
+    {
       "name": "share (ratio)",
       "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
       "from": "share",
@@ -2055,14 +2082,10 @@
       "to": "share (ratio)"
     },
     {
-      "from": "g/kWh",
+      "name": "g (unit symbol)",
+      "from": "g",
       "verb": "is symbol for",
-      "to": "gram per kWh"
-    },
-    {
-      "from": "kg/kWh",
-      "verb": "is symbol for",
-      "to": "kg per kWh"
+      "to": "gram"
     },
     {
       "name": "field limit up",
@@ -2473,6 +2496,21 @@
     {
       "name": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
       "url": "https://www.bafu.admin.ch/dam/bafu/de/dokumente/klima/fachinfo-daten/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf.download.pdf/Umweltbilanz-Strommix-Schweiz-2018-v2.01.pdf"
+    },
+    {
+      "name": "BFE electricity balance 2025",
+      "description": "Swiss Federal Office of Energy BFE (18 June 2026). Gesamte Erzeugung und Abgabe elektrischer Energie in der Schweiz, Elektrizitätsbilanz (definitiv) 2025: production 67'522 GWh, of which nuclear 18'379 GWh (27.2 %); 2024: 22'983 of 81'054 GWh (28.4 %); winter 2024/25: production 34'798 GWh, of which nuclear 12'596 GWh (36.2 %); monthly net photovoltaic production in GWh 2024: 123, 270, 440, 615, 740, 771, 920, 882, 548, 328, 196, 128 (total 5'961) and 2025: 200, 274, 647, 950, 1'004, 1'189, 1'063, 1'049, 689, 450, 269, 164 (total 7'948).",
+      "url": "https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/06/18/0c63d2fa-1bf7-4941-b68f-02fb6225cb8e.pdf"
+    },
+    {
+      "name": "ElCom consumption profiles 2027",
+      "description": "Eidgenössische Elektrizitätskommission ElCom (May 2026). Wegleitung zur Tarifdeklaration für die Tarife 2027, section 7.3.2 (p. 6), the consumption profiles of typical Swiss households for the tariff comparison: H4 4'500 kWh per year for a 5-room apartment with electric cooker and tumble dryer without electric boiler; H5 7'500 kWh for a 5-room single family house with electric boiler.",
+      "url": "https://www.elcom.admin.ch/dam/de/sd-web/r2cyvoFjFaT1/Wegleitung%20zur%20Tarifdeklaration%20f%C3%BCr%20Tarife%202027%20-%20DE.pdf"
+    },
+    {
+      "name": "Swissolar storage fact sheet 2022",
+      "description": "Swissolar (December 2022). Merkblatt Photovoltaik Nr. 13: Planung und Installation von stationären Batteriespeichern. Table p. 4 for a lithium iron phosphate battery: system efficiency 90 to 95 percent, cycle life 4'000, calendar life at least 80 percent capacity after 10 years; p. 6: 250 full cycles per year for the economic comparison; p. 11: more than 3'650 cycles and a cell lifetime of about 10 years.",
+      "url": "https://www.swissolar.ch/01_wissen/fachwissen/photovoltaik/merkblaetter/21013d_merkblatt_pv_speicher.pdf"
     }
   ],
   "values": [
@@ -2505,7 +2543,8 @@
         "assumed"
       ],
       "number": "4500",
-      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car"
+      "source": "ElCom consumption profiles 2027",
+      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment"
     },
     {
       "words": [
@@ -2875,7 +2914,8 @@
         "assumed"
       ],
       "number": "0.9",
-      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses"
+      "source": "Swissolar storage fact sheet 2022",
+      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
     },
     {
       "words": [
@@ -2973,7 +3013,8 @@
         "assumed"
       ],
       "number": "0.025",
-      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1"
+      "source": "BFE electricity balance 2025",
+      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025"
     },
     {
       "words": [
@@ -2985,7 +3026,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.045"
+      "number": "0.045",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -2997,7 +3039,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.08"
+      "number": "0.08",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3009,7 +3052,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.11"
+      "number": "0.11",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3021,7 +3065,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.125"
+      "number": "0.125",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3033,7 +3078,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.13"
+      "number": "0.13",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3045,7 +3091,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.135"
+      "number": "0.135",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3057,7 +3104,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.12"
+      "number": "0.12",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3069,7 +3117,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.1"
+      "number": "0.1",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3081,7 +3130,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.07"
+      "number": "0.07",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3093,7 +3143,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.035"
+      "number": "0.035",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [
@@ -3105,7 +3156,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.025"
+      "number": "0.025",
+      "source": "BFE electricity balance 2025"
     },
     {
       "words": [

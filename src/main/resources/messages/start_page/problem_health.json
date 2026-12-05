@@ -187,7 +187,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -260,7 +261,7 @@
       "description": "the share of the potential loss that the solution avoids, the share of the household income up to which the health taxes are linked to the economic capacity",
       "expression": "\"loss reduction\",\"percent\" = \"health taxes\",\"economic capacity\"",
       "latex": "r = c",
-      "assigned_word": "taxes"
+      "assigned_word": "economic capacity"
     },
     {
       "name": "long run damage share of the GDP",
@@ -279,9 +280,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -307,7 +308,7 @@
       "name": "Bloom, Canning & Sevilla (2004)",
       "description": "Bloom, D. E., Canning, D. & Sevilla, J. (2004): The Effect of Health on Economic Growth: A Production Function Approach. World Development, 32(1), 1-13.",
       "doi": "10.1016/j.worlddev.2003.07.002",
-      "type": "pdf"
+      "type": "PDF"
     },
     {
       "name": "IMF World Economic Outlook 2024"
@@ -380,7 +381,6 @@
       "words": [
         "health",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "1.090909",
@@ -399,7 +399,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "gain share",
         "factor",
         "assumed"
@@ -472,7 +472,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "billion",
         "htp",
         "probability range factor",
@@ -484,7 +484,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "billion",
         "htp",
         "probability range factor",
@@ -496,7 +496,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "person year",
         "probability range factor",
         "variance low (system)"
@@ -507,7 +507,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "person year",
         "probability range factor",
         "variance high (system)"
@@ -518,7 +518,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "percent",
         "probability range factor",
         "variance low (system)"
@@ -529,7 +529,7 @@
     {
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "percent",
         "probability range factor",
         "variance high (system)"
@@ -572,7 +572,7 @@
       "formula": "loss reduction by health taxes",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "loss reduction",
         "percent",
         "assumed"
@@ -628,13 +628,12 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "initial effort",
         "person year",
         "assumed"
@@ -645,7 +644,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "potential loss",
         "percent",
         "htp",
@@ -660,7 +659,7 @@
       "formula": "avoided welfare loss with a gain factor",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "potential gain",
         "billion",
         "htp",
@@ -672,7 +671,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "potential loss",
         "trillion",
         "EUR",
@@ -683,7 +682,7 @@
       "formula": "avoided loss in trillion EUR",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "potential gain",
         "trillion",
         "EUR",
@@ -823,7 +822,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "potential gain",
         "billion",
         "htp",
@@ -834,7 +833,7 @@
       "formula": "probability range low",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "potential gain",
         "billion",
         "htp",
@@ -847,7 +846,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "potential gain",
         "billion",
         "htp",
@@ -858,7 +857,7 @@
       "formula": "probability range high",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "potential gain",
         "billion",
         "htp",
@@ -871,7 +870,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "initial effort",
         "person year",
         "assumed",
@@ -881,7 +880,7 @@
       "formula": "probability range low",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "initial effort",
         "person year",
         "assumed",
@@ -893,7 +892,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "initial effort",
         "person year",
         "assumed",
@@ -903,7 +902,7 @@
       "formula": "probability range high",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "initial effort",
         "person year",
         "assumed",
@@ -915,7 +914,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "loss reduction",
         "percent",
         "assumed",
@@ -925,7 +924,7 @@
       "formula": "probability range low",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "loss reduction",
         "percent",
         "assumed",
@@ -937,7 +936,7 @@
     {
       "context": [
         "health",
-        "taxes",
+        "health taxes",
         "loss reduction",
         "percent",
         "assumed",
@@ -947,7 +946,7 @@
       "formula": "probability range high",
       "words": [
         "health",
-        "taxes",
+        "health taxes",
         "loss reduction",
         "percent",
         "assumed",

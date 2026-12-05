@@ -56,6 +56,9 @@
       "name": "volt"
     },
     {
+      "name": "celsius"
+    },
+    {
       "name": "force",
       "description": "In physics, a force is an influence that can change the motion of an object; it has both magnitude and direction and is measured in newton.",
       "protection": "admin_protection",
@@ -265,7 +268,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q156584",
+          "name": "Q82580",
           "type": "wikidata"
         }
       ]
@@ -377,7 +380,21 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q25358",
+          "name": "Q106603432",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "resistivity",
+      "description": "the electrical resistivity, an intrinsic property of a material that measures how strongly it opposes the flow of electric current, the reciprocal of the electrical conductivity",
+      "refs": [
+        {
+          "name": "Electrical_resistivity_and_conductivity",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q65402698",
           "type": "wikidata"
         }
       ]
@@ -433,7 +450,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q3027075",
+          "name": "Q28352",
           "type": "wikidata"
         }
       ]
@@ -559,7 +576,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q160646",
+          "name": "Q102836",
           "type": "wikidata"
         }
       ]
@@ -573,7 +590,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q189401",
+          "name": "Q20702",
           "type": "wikidata"
         }
       ]
@@ -615,7 +632,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q174276",
+          "name": "Q165939",
           "type": "wikidata"
         }
       ]
@@ -735,6 +752,49 @@
       "description": "fixed and well-defined number"
     },
     {
+      "name": "Pi"
+    },
+    {
+      "name": "standard"
+    },
+    {
+      "name": "coefficient"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "index"
+    },
+    {
+      "name": "function"
+    },
+    {
+      "name": "normal"
+    },
+    {
+      "name": "expansion"
+    },
+    {
+      "name": "magnification"
+    },
+    {
+      "name": "particle",
+      "description": "a small localised object such as an atom, a molecule or an elementary particle, to which physical properties like mass and charge are assigned"
+    },
+    {
+      "name": "decay",
+      "description": "the radioactive decay, the process by which an unstable atomic nucleus loses energy by emitting radiation"
+    },
+    {
+      "name": "focal",
+      "description": "relating to the focus of a lens or mirror, the point where parallel rays of light meet after the refraction or reflection"
+    },
+    {
+      "name": "turn",
+      "description": "one loop of a wire wound around the core of a coil, e.g. of a solenoid"
+    },
+    {
       "name": "Coulomb",
       "description": "Charles-Augustin de Coulomb was a French officer, engineer, and physicist; the SI unit of electric charge and Coulomb's law are named after him.",
       "refs": [
@@ -743,7 +803,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q187336",
+          "name": "Q81716",
           "type": "wikidata"
         }
       ]
@@ -757,7 +817,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q57089",
+          "name": "Q1585",
           "type": "wikidata"
         }
       ]
@@ -799,7 +859,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170509",
+          "name": "Q46830",
           "type": "wikidata"
         }
       ]
@@ -813,7 +873,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q133682",
+          "name": "Q122366",
           "type": "wikidata"
         }
       ]
@@ -827,7 +887,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q310145",
+          "name": "Q244152",
           "type": "wikidata"
         }
       ]
@@ -845,7 +905,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q9013",
+          "name": "Q83331",
           "type": "wikidata"
         }
       ]
@@ -859,7 +919,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q57068",
+          "name": "Q16581",
           "type": "wikidata"
         }
       ]
@@ -873,7 +933,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q57303",
+          "name": "Q57068",
           "type": "wikidata"
         }
       ]
@@ -887,7 +947,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q9021",
+          "name": "Q9130",
           "type": "wikidata"
         }
       ]
@@ -901,7 +961,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q40026",
+          "name": "Q40904",
           "type": "wikidata"
         }
       ]
@@ -943,7 +1003,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q189746",
+          "name": "Q675",
           "type": "wikidata"
         }
       ]
@@ -984,54 +1044,19 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q17285",
+          "name": "Q18373",
           "type": "wikidata"
         }
       ]
     },
     {
-      "name": "g",
-      "type": "constant",
-      "refs": [
-        {
-          "name": "Standard_gravity",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q30006",
-          "type": "wikidata"
-        }
-      ]
+      "name": "g"
     },
     {
-      "name": "c",
-      "description": "c is the speed of light in vacuum, a universal physical constant exactly equal to 299792458 m/s.",
-      "type": "constant",
-      "refs": [
-        {
-          "name": "Speed_of_light",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q2111",
-          "type": "wikidata"
-        }
-      ]
+      "name": "c"
     },
     {
-      "name": "h",
-      "description": "h is the Planck constant, a fundamental physical constant that relates the energy carried by a photon to its frequency.",
-      "type": "constant",
-      "refs": [
-        {
-          "name": "Planck_constant",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q122894",
-          "type": "wikidata"
-        }
-      ]
+      "name": "h"
     },
     {
       "name": "ℏ",
@@ -1054,24 +1079,13 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q172579",
+          "name": "Q5962",
           "type": "wikidata"
         }
       ]
     },
     {
-      "name": "R",
-      "type": "constant",
-      "refs": [
-        {
-          "name": "Gas_constant",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q11722",
-          "type": "wikidata"
-        }
-      ]
+      "name": "R"
     },
     {
       "name": "NA",
@@ -1083,7 +1097,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170804",
+          "name": "Q6203",
           "type": "wikidata"
         }
       ]
@@ -1094,11 +1108,11 @@
       "type": "constant",
       "refs": [
         {
-          "name": "Stefan-Boltzmann_constant",
+          "name": "Stefan–Boltzmann_constant",
           "type": "wikipedia"
         },
         {
-          "name": "Q1199549",
+          "name": "Q51374",
           "type": "wikidata"
         }
       ]
@@ -1113,7 +1127,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q322457",
+          "name": "Q6158",
           "type": "wikidata"
         }
       ]
@@ -1143,7 +1157,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1108569",
+          "name": "Q9855158",
           "type": "wikidata"
         }
       ]
@@ -1271,6 +1285,12 @@
     },
     {
       "name": "ΔE"
+    },
+    {
+      "name": "ΔΦ"
+    },
+    {
+      "name": "ΔI"
     },
     {
       "name": "first",
@@ -1447,7 +1467,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q179199",
+          "name": "Q180241",
           "type": "wikidata"
         }
       ]
@@ -1467,8 +1487,8 @@
     {
       "name": "angular velocity",
       "from": "velocity",
-      "verb": "per",
-      "to": "angle",
+      "verb": "kind of",
+      "to": "angular",
       "refs": [
         {
           "name": "Angular_velocity",
@@ -1534,7 +1554,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q165794",
+          "name": "Q165618",
           "type": "wikidata"
         }
       ]
@@ -1551,7 +1571,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q41581",
+          "name": "Q38433",
           "type": "wikidata"
         }
       ]
@@ -1568,7 +1588,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q11412",
+          "name": "Q134465",
           "type": "wikidata"
         }
       ]
@@ -1602,7 +1622,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q83067",
+          "name": "Q83152",
           "type": "wikidata"
         }
       ]
@@ -1619,7 +1639,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170971",
+          "name": "Q41591",
           "type": "wikidata"
         }
       ]
@@ -1636,7 +1656,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170301",
+          "name": "Q208391",
           "type": "wikidata"
         }
       ]
@@ -1653,7 +1673,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q188737",
+          "name": "Q181328",
           "type": "wikidata"
         }
       ]
@@ -1670,7 +1690,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q5982",
+          "name": "Q704747",
           "type": "wikidata"
         }
       ]
@@ -1687,7 +1707,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1051221",
+          "name": "Q214336",
           "type": "wikidata"
         }
       ]
@@ -1721,7 +1741,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q849919",
+          "name": "Q172137",
           "type": "wikidata"
         }
       ]
@@ -1738,7 +1758,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q193462",
+          "name": "Q51500",
           "type": "wikidata"
         }
       ]
@@ -1755,7 +1775,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q83233",
+          "name": "Q173356",
           "type": "wikidata"
         }
       ]
@@ -1772,7 +1792,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q11378",
+          "name": "Q193907",
           "type": "wikidata"
         }
       ]
@@ -1789,7 +1809,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1751386",
+          "name": "Q12757333",
           "type": "wikidata"
         }
       ]
@@ -1806,7 +1826,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q131286",
+          "name": "Q44746",
           "type": "wikidata"
         }
       ]
@@ -1857,7 +1877,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q175854",
+          "name": "Q191785",
           "type": "wikidata"
         }
       ]
@@ -1874,7 +1894,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q165980",
+          "name": "Q179380",
           "type": "wikidata"
         }
       ]
@@ -1891,7 +1911,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q170164",
+          "name": "Q177045",
           "type": "wikidata"
         }
       ]
@@ -1908,7 +1928,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q487005",
+          "name": "Q487756",
           "type": "wikidata"
         }
       ]
@@ -1925,7 +1945,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q11408",
+          "name": "Q46221",
           "type": "wikidata"
         }
       ]
@@ -1982,10 +2002,355 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q55435",
+          "name": "Q55451",
           "type": "wikidata"
         }
       ]
+    },
+    {
+      "name": "standard gravity",
+      "description": "the standard acceleration due to gravity at the Earth surface, 9.80665 metre per second squared",
+      "from": "gravity",
+      "verb": "kind of",
+      "to": "standard",
+      "refs": [
+        {
+          "name": "Standard_gravity",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q13400897",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "gas constant",
+      "description": "the molar gas constant, the molar equivalent of the Boltzmann constant, expressed in units of energy per temperature increment per amount of substance",
+      "from": "constant",
+      "verb": "of",
+      "to": "gas",
+      "refs": [
+        {
+          "name": "Gas_constant",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q182333",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "particle number",
+      "description": "the number of constituent particles in a thermodynamic system, e.g. of the molecules of a gas or of the undecayed nuclei of a radioactive sample",
+      "from": "number",
+      "verb": "of",
+      "to": "particle",
+      "refs": [
+        {
+          "name": "Particle_number",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q181155",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "normal force",
+      "description": "the component of a contact force that is perpendicular to the surface that an object contacts",
+      "from": "force",
+      "verb": "kind of",
+      "to": "normal",
+      "refs": [
+        {
+          "name": "Normal_force",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q541008",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "friction coefficient",
+      "description": "the dimensionless ratio of the friction force between two bodies to the normal force pressing them together",
+      "from": "coefficient",
+      "verb": "of",
+      "to": "friction"
+    },
+    {
+      "name": "expansion coefficient",
+      "description": "the coefficient of linear thermal expansion, the relative change of the length of a material per degree of temperature change",
+      "from": "coefficient",
+      "verb": "of",
+      "to": "expansion",
+      "refs": [
+        {
+          "name": "Thermal_expansion",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q6583695",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "decay constant",
+      "description": "the exponential decay constant, the positive rate at which the number of undecayed nuclei of a radioactive sample decreases in proportion to its current value",
+      "from": "constant",
+      "verb": "of",
+      "to": "decay",
+      "refs": [
+        {
+          "name": "Exponential_decay",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q574576",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "Lorentz factor",
+      "description": "a dimensionless quantity expressing how much the measurements of time, length and other physical properties change for an object while it moves",
+      "from": "Lorentz",
+      "verb": "name of",
+      "to": "factor",
+      "refs": [
+        {
+          "name": "Lorentz_factor",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q599404",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "refractive index",
+      "description": "the ratio of the speed of light in vacuum to the speed of light in a given optical medium",
+      "from": "index",
+      "verb": "of",
+      "to": "refraction",
+      "refs": [
+        {
+          "name": "Refractive_index",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q174102",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "focal length",
+      "description": "a measure of how strongly an optical system converges or diverges light, for a thin lens the distance between the lens and its focal points",
+      "from": "length",
+      "verb": "kind of",
+      "to": "focal",
+      "refs": [
+        {
+          "name": "Focal_length",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q193540",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "turns per length",
+      "description": "the number of turns of the wire of a coil per unit of its length, e.g. of a solenoid",
+      "from": "turn",
+      "verb": "per",
+      "to": "length"
+    },
+    {
+      "name": "quantum number",
+      "description": "a quantity that characterizes the possible states of a quantum system, e.g. the principal quantum number of the energy level of an electron in a hydrogen atom",
+      "from": "number",
+      "verb": "kind of",
+      "to": "quantum",
+      "refs": [
+        {
+          "name": "Quantum_number",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q232431",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "work function",
+      "description": "the minimum work needed to remove an electron from a solid to a point in the vacuum immediately outside the solid surface",
+      "from": "function",
+      "verb": "kind of",
+      "to": "work",
+      "refs": [
+        {
+          "name": "Work_function",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q783800",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "F (force)",
+      "description": "F as the symbol for force in a formula",
+      "from": "F",
+      "verb": "is symbol for",
+      "to": "force"
+    },
+    {
+      "from": "F",
+      "verb": "can be symbol for",
+      "to": "F (force)"
+    },
+    {
+      "name": "m (mass)",
+      "description": "m as the symbol for mass in a formula",
+      "from": "m",
+      "verb": "is symbol for",
+      "to": "mass"
+    },
+    {
+      "from": "m",
+      "verb": "can be symbol for",
+      "to": "m (mass)"
+    },
+    {
+      "name": "V (voltage)",
+      "description": "V as the symbol for voltage in a formula",
+      "from": "V",
+      "verb": "is symbol for",
+      "to": "voltage"
+    },
+    {
+      "from": "V",
+      "verb": "can be symbol for",
+      "to": "V (voltage)"
+    },
+    {
+      "name": "T (temperature)",
+      "description": "T as the symbol for temperature in a formula",
+      "from": "T",
+      "verb": "is symbol for",
+      "to": "temperature"
+    },
+    {
+      "from": "T",
+      "verb": "can be symbol for",
+      "to": "T (temperature)"
+    },
+    {
+      "name": "T (period)",
+      "description": "T as the symbol for the period of an oscillation in a formula",
+      "from": "T",
+      "verb": "is symbol for",
+      "to": "period"
+    },
+    {
+      "from": "T",
+      "verb": "can be symbol for",
+      "to": "T (period)"
+    },
+    {
+      "name": "N (particle number)",
+      "description": "N as the symbol for the particle number in a formula",
+      "from": "N",
+      "verb": "is symbol for",
+      "to": "particle number"
+    },
+    {
+      "from": "N",
+      "verb": "can be symbol for",
+      "to": "N (particle number)"
+    },
+    {
+      "name": "W (work)",
+      "description": "W as the symbol for work in a formula",
+      "from": "W",
+      "verb": "is symbol for",
+      "to": "work"
+    },
+    {
+      "from": "W",
+      "verb": "can be symbol for",
+      "to": "W (work)"
+    },
+    {
+      "name": "L (angular momentum)",
+      "description": "L as the symbol for angular momentum in a formula",
+      "from": "L",
+      "verb": "is symbol for",
+      "to": "angular momentum"
+    },
+    {
+      "from": "L",
+      "verb": "can be symbol for",
+      "to": "L (angular momentum)"
+    },
+    {
+      "name": "L (length)",
+      "description": "L as the symbol for length in a formula",
+      "from": "L",
+      "verb": "is symbol for",
+      "to": "length"
+    },
+    {
+      "from": "L",
+      "verb": "can be symbol for",
+      "to": "L (length)"
+    },
+    {
+      "name": "L (inductance)",
+      "description": "L as the symbol for inductance in a formula",
+      "from": "L",
+      "verb": "is symbol for",
+      "to": "inductance"
+    },
+    {
+      "from": "L",
+      "verb": "can be symbol for",
+      "to": "L (inductance)"
+    },
+    {
+      "name": "g (standard gravity)",
+      "description": "g as the symbol for the standard gravity in a formula",
+      "from": "g",
+      "verb": "is symbol for",
+      "to": "standard gravity"
+    },
+    {
+      "from": "g",
+      "verb": "can be symbol for",
+      "to": "g (standard gravity)"
+    },
+    {
+      "name": "R (gas constant)",
+      "description": "R as the symbol for the gas constant in a formula",
+      "from": "R",
+      "verb": "is symbol for",
+      "to": "gas constant"
+    },
+    {
+      "from": "R",
+      "verb": "can be symbol for",
+      "to": "R (gas constant)"
     },
     {
       "from": "mechanics",
@@ -2754,113 +3119,113 @@
     },
     {
       "name": "average velocity from endpoints",
-      "description": "the average velocity during a constant acceleration is the mean of the starting and the final velocity",
-      "expression": "\"v\" = ( \"v0\" + \"v\" ) / 2",
+      "description": "the average velocity during a constant acceleration is the mean of the starting velocity v0 and the final velocity v_1",
+      "expression": "\"v\" = ( \"v0\" + \"v\"_1 ) / 2",
       "latex": "\\bar v = (v_0 + v)/2",
       "assigned_word": "velocity"
     },
     {
       "name": "definition of Newton's second law",
       "description": "the force on a body is its mass multiplied by its acceleration, the basic law of mechanics that links forces to motion",
-      "expression": "\"F\" = \"m\" * \"a\"",
+      "expression": "\"force\" = \"mass\" * \"a\"",
       "latex": "F = ma",
       "assigned_word": "Newton's second law"
     },
     {
       "name": "Newton's second law momentum form",
       "description": "the force on a body is the change of its momentum per unit of time, the general form of the second law that also holds for a changing mass",
-      "expression": "\"F\" = \"Δp\" / \"Δt\"",
+      "expression": "\"force\" = \"Δp\" / \"Δt\"",
       "latex": "F = \\Delta p / \\Delta t",
       "assigned_word": "Newton's second law"
     },
     {
-      "name": "weight",
+      "name": "weight (formula)",
       "description": "the gravitational force on a body, its mass multiplied by the gravitational acceleration of about 9.81 metres per second squared on earth",
-      "expression": "\"F\" = \"m\" * \"g\"",
+      "expression": "\"force\" = \"mass\" * \"standard gravity\"",
       "latex": "W = mg",
       "assigned_word": "force"
     },
     {
       "name": "definition of Newton's law of gravitation",
       "description": "the attraction between two masses, proportional to the product of the masses and inversely proportional to the square of their distance",
-      "expression": "\"F\" = \"G\" * ( \"m\" * \"m\" ) / ( \"r\" * \"r\" )",
+      "expression": "\"force\" = \"G\" * ( \"mass\"_1 * \"mass\"_2 ) / ( \"r\" * \"r\" )",
       "latex": "F = G \\frac{m_1 m_2}{r^2}",
       "assigned_word": "Newton's law of gravitation"
     },
     {
       "name": "gravitational potential energy near surface",
       "description": "the energy stored by lifting a mass to a height near the surface of the earth, the work needed against the weight",
-      "expression": "\"E\" = \"m\" * \"g\" * \"height\"",
+      "expression": "\"E\" = \"mass\" * \"standard gravity\" * \"height\"",
       "latex": "U = mgh",
       "assigned_word": "gravitational potential energy"
     },
     {
       "name": "gravitational potential energy general",
       "description": "the potential energy of two masses at any distance, negative because energy is needed to separate them completely, e.g. for a satellite orbit or an escape velocity",
-      "expression": "\"E\" = - \"G\" * ( \"m\" * \"m\" ) / \"r\"",
+      "expression": "\"E\" = - \"G\" * ( \"mass\"_1 * \"mass\"_2 ) / \"r\"",
       "latex": "U = -G m_1 m_2 / r",
       "assigned_word": "gravitational potential energy"
     },
     {
       "name": "friction force",
       "description": "the force that resists the sliding of two surfaces, the friction coefficient of the material pair multiplied by the force pressing the surfaces together",
-      "expression": "\"F\" = \"η\" * \"newton\"",
+      "expression": "\"force\" = \"friction coefficient\" * \"normal force\"",
       "latex": "F_f = \\mu N",
       "assigned_word": "friction"
     },
     {
       "name": "definition of linear momentum",
       "description": "the momentum of a moving body, its mass multiplied by its velocity, which is conserved in collisions",
-      "expression": "\"p\" = \"m\" * \"v\"",
+      "expression": "\"p\" = \"mass\" * \"v\"",
       "latex": "p = mv",
       "assigned_word": "linear momentum"
     },
     {
       "name": "impulse momentum theorem",
       "description": "a force acting for a time changes the momentum of a body by the impulse, the force multiplied by the time; why airbags stretch the stopping time to reduce the force",
-      "expression": "\"F\" * \"Δt\" = \"Δp\"",
+      "expression": "\"force\" * \"Δt\" = \"Δp\"",
       "latex": "F \\Delta t = \\Delta p",
       "assigned_word": "impulse"
     },
     {
       "name": "definition of kinetic energy",
       "description": "the energy of a moving body, half its mass multiplied by the square of its velocity; doubling the speed quadruples the energy",
-      "expression": "\"E\" = ( 1 / 2 ) * \"m\" * \"v\" * \"v\"",
+      "expression": "\"E\" = ( 1 / 2 ) * \"mass\" * \"v\" * \"v\"",
       "latex": "E_k = \\tfrac{1}{2} m v^2",
       "assigned_word": "kinetic energy"
     },
     {
       "name": "work done by force",
       "description": "the energy transferred by a force that moves a body, the force multiplied by the distance in the direction of the force",
-      "expression": "\"W\" = \"F\" * \"distance\"",
+      "expression": "\"work\" = \"force\" * \"distance\"",
       "latex": "W = F d",
       "assigned_word": "work"
     },
     {
       "name": "work energy theorem",
       "description": "the work done on a body equals the change of its kinetic energy",
-      "expression": "\"W\" = \"ΔE\"",
+      "expression": "\"work\" = \"ΔE\"",
       "latex": "W_{net} = \\Delta E_k",
       "assigned_word": "work"
     },
     {
       "name": "power from work",
       "description": "the power of a process, the work done or energy transferred per unit of time",
-      "expression": "\"P\" = \"W\" / \"t\"",
+      "expression": "\"P\" = \"work\" / \"t\"",
       "latex": "P = W/t",
       "assigned_word": "power"
     },
     {
       "name": "power from force and velocity",
       "description": "the power needed to move a body against a force at a velocity, e.g. the engine power of a car against the air resistance",
-      "expression": "\"P\" = \"F\" * \"v\"",
+      "expression": "\"P\" = \"force\" * \"v\"",
       "latex": "P = F v",
       "assigned_word": "power"
     },
     {
       "name": "definition of Hooke's law",
       "description": "the restoring force of a spring is proportional to how far it is stretched or compressed, with the spring constant k as the stiffness",
-      "expression": "\"F\" = - \"k\" * \"x\"",
+      "expression": "\"force\" = - \"k\" * \"x\"",
       "latex": "F = -k x",
       "assigned_word": "Hooke's law"
     },
@@ -2874,14 +3239,14 @@
     {
       "name": "spring period",
       "description": "the time of one full oscillation of a mass on a spring, longer for a heavier mass and shorter for a stiffer spring, independent of the amplitude",
-      "expression": "\"T\" = 2 * \"Pi\" * sqrt( \"m\" / \"k\" )",
+      "expression": "\"period\" = 2 * \"Pi\" * sqrt( \"mass\" / \"k\" )",
       "latex": "T = 2\\pi \\sqrt{m/k}",
       "assigned_word": "spring"
     },
     {
       "name": "simple pendulum period",
       "description": "the time of one full swing of a pendulum for small angles, which depends only on its length and the gravitational acceleration, not on its mass",
-      "expression": "\"T\" = 2 * \"Pi\" * sqrt( \"length\" / \"g\" )",
+      "expression": "\"period\" = 2 * \"Pi\" * sqrt( \"length\" / \"standard gravity\" )",
       "latex": "T = 2\\pi \\sqrt{L/g}",
       "assigned_word": "pendulum"
     },
@@ -2916,70 +3281,70 @@
     {
       "name": "definition of centripetal force",
       "description": "the force towards the centre needed to keep a mass on a circular path, e.g. the friction of the tyres in a curve",
-      "expression": "\"F\" = ( \"m\" * \"v\" * \"v\" ) / \"r\"",
+      "expression": "\"force\" = ( \"mass\" * \"v\" * \"v\" ) / \"r\"",
       "latex": "F_c = m v^2 / r",
       "assigned_word": "centripetal force"
     },
     {
       "name": "definition of angular momentum",
       "description": "the rotational counterpart of the momentum, the moment of inertia multiplied by the angular velocity, which is conserved when no torque acts, e.g. a spinning skater pulling in the arms",
-      "expression": "\"L\" = \"I\" * \"ω\"",
+      "expression": "\"angular momentum\" = \"moment of inertia\" * \"ω\"",
       "latex": "L = I \\omega",
       "assigned_word": "angular momentum"
     },
     {
       "name": "definition of torque",
       "description": "the turning effect of a force, the force multiplied by the lever arm and the sine of the angle between them, e.g. of a wrench on a bolt",
-      "expression": "\"torque\" = \"F\" * \"r\" * sin( \"θ\" )",
+      "expression": "\"torque\" = \"force\" * \"r\" * sin( \"θ\" )",
       "latex": "\\tau = F r \\sin\\theta",
       "assigned_word": "torque"
     },
     {
       "name": "torque from angular acceleration",
       "description": "Newton's second law for rotations, the torque is the moment of inertia multiplied by the angular acceleration",
-      "expression": "\"torque\" = \"I\" * \"α\"",
+      "expression": "\"torque\" = \"moment of inertia\" * \"α\"",
       "latex": "\\tau = I \\alpha",
       "assigned_word": "torque"
     },
     {
       "name": "definition of rotational kinetic energy",
       "description": "the energy of a rotating body, half the moment of inertia multiplied by the square of the angular velocity, e.g. of a flywheel",
-      "expression": "\"E\" = ( 1 / 2 ) * \"I\" * \"ω\" * \"ω\"",
+      "expression": "\"E\" = ( 1 / 2 ) * \"moment of inertia\" * \"ω\" * \"ω\"",
       "latex": "E_k = \\tfrac{1}{2} I \\omega^2",
       "assigned_word": "rotational kinetic energy"
     },
     {
       "name": "definition of density",
       "description": "the mass per unit of volume of a substance, e.g. 1000 kilograms per cubic metre for water",
-      "expression": "\"ρ\" = \"m\" / \"volume\"",
+      "expression": "\"ρ\" = \"mass\" / \"volume\"",
       "latex": "\\rho = m/V",
       "assigned_word": "density"
     },
     {
       "name": "pressure from force and area",
       "description": "the force per unit of area on a surface, in pascal; the same force on a smaller area gives a higher pressure, e.g. a needle",
-      "expression": "\"pressure\" = \"F\" / \"area\"",
+      "expression": "\"pressure\" = \"force\" / \"area\"",
       "latex": "P = F/A",
       "assigned_word": "pressure"
     },
     {
       "name": "hydrostatic pressure",
       "description": "the pressure at a depth in a liquid caused by the weight of the liquid above, about one bar more for every 10 metres of water",
-      "expression": "\"pressure\" = \"ρ\" * \"g\" * \"depth\"",
+      "expression": "\"pressure\" = \"ρ\" * \"standard gravity\" * \"depth\"",
       "latex": "P = \\rho g h",
       "assigned_word": "pressure"
     },
     {
       "name": "buoyant force",
       "description": "the upward force on a body in a fluid by Archimedes' principle, the weight of the fluid that the body displaces",
-      "expression": "\"F\" = \"ρ\" * \"g\" * \"volume\"",
+      "expression": "\"force\" = \"ρ\" * \"standard gravity\" * \"volume\"",
       "latex": "F_b = \\rho g V",
       "assigned_word": "force"
     },
     {
       "name": "definition of Bernoulli's equation",
       "description": "the energy conservation of a flowing fluid: the pressure, the kinetic energy per volume and the potential energy per volume add up to a constant along a streamline, so a faster flow has a lower pressure",
-      "expression": "\"pressure\" + ( 1 / 2 ) * \"ρ\" * \"v\" * \"v\" + \"ρ\" * \"g\" * \"height\" = \"constant\"",
+      "expression": "\"pressure\" + ( 1 / 2 ) * \"ρ\" * \"v\" * \"v\" + \"ρ\" * \"standard gravity\" * \"height\" = \"constant\"",
       "latex": "P + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{const}",
       "assigned_word": "Bernoulli's equation"
     },
@@ -2993,140 +3358,140 @@
     {
       "name": "Celsius to Kelvin",
       "description": "convert a temperature in degrees Celsius to the absolute temperature in kelvin, which starts at the absolute zero of -273.15 degrees Celsius",
-      "expression": "\"T\" = \"celsius\" + 273.15",
+      "expression": "\"temperature\" = \"celsius\" + 273.15",
       "latex": "T = T_C + 273.15",
       "assigned_word": "temperature"
     },
     {
       "name": "definition of ideal gas law",
       "description": "the relation of the pressure, the volume, the amount and the temperature of a gas, a good approximation for most gases at everyday conditions",
-      "expression": "\"pressure\" * \"volume\" = \"n\" * \"R\" * \"T\"",
+      "expression": "\"pressure\" * \"volume\" = \"n\" * \"gas constant\" * \"temperature\"",
       "latex": "PV = nRT",
       "assigned_word": "ideal gas law"
     },
     {
       "name": "ideal gas Boltzmann form",
       "description": "the ideal gas law written with the number of particles and the Boltzmann constant instead of the amount in moles and the gas constant",
-      "expression": "\"pressure\" * \"volume\" = \"N\" * \"kB\" * \"T\"",
+      "expression": "\"pressure\" * \"volume\" = \"particle number\" * \"kB\" * \"temperature\"",
       "latex": "PV = N k_B T",
       "assigned_word": "ideal gas law"
     },
     {
       "name": "definition of specific heat",
       "description": "the heat needed to change the temperature of a mass, the mass multiplied by the specific heat capacity of the material and the temperature change",
-      "expression": "\"Q\" = \"m\" * \"c\" * \"ΔT\"",
+      "expression": "\"Q\" = \"mass\" * \"specific heat\" * \"ΔT\"",
       "latex": "Q = m c \\Delta T",
       "assigned_word": "specific heat"
     },
     {
       "name": "definition of first law of thermodynamics",
       "description": "the energy conservation for heat: the internal energy of a system changes by the heat added minus the work the system does",
-      "expression": "\"ΔU\" = \"Q\" - \"W\"",
+      "expression": "\"ΔU\" = \"Q\" - \"work\"",
       "latex": "\\Delta U = Q - W",
       "assigned_word": "first law of thermodynamics"
     },
     {
       "name": "entropy change",
       "description": "the change of entropy of a system when heat is added reversibly at a temperature, the heat divided by the absolute temperature",
-      "expression": "\"ΔS\" = \"Q\" / \"T\"",
+      "expression": "\"ΔS\" = \"Q\" / \"temperature\"",
       "latex": "\\Delta S = Q/T",
       "assigned_word": "entropy"
     },
     {
       "name": "Carnot efficiency",
-      "description": "the highest possible efficiency of a heat engine working between a hot and a cold temperature, one minus the ratio of the cold to the hot absolute temperature",
-      "expression": "\"η\" = 1 - ( \"T\" / \"T\" )",
+      "description": "the highest possible efficiency of a heat engine working between a hot and a cold temperature, one minus the ratio of the cold absolute temperature (index 1) to the hot absolute temperature (index 2)",
+      "expression": "\"η\" = 1 - ( \"temperature\"_1 / \"temperature\"_2 )",
       "latex": "\\eta = 1 - T_c/T_h",
       "assigned_word": "second law of thermodynamics"
     },
     {
       "name": "thermal linear expansion",
       "description": "how much the length of a body grows when it is heated, the expansion coefficient of the material multiplied by the length and the temperature change, e.g. of a bridge in summer",
-      "expression": "\"Δx\" = \"α\" * \"L\" * \"ΔT\"",
+      "expression": "\"Δx\" = \"expansion coefficient\" * \"length\" * \"ΔT\"",
       "latex": "\\Delta L = \\alpha L \\Delta T",
       "assigned_word": "thermal energy"
     },
     {
       "name": "average kinetic energy of gas particle",
       "description": "the average energy of motion of a particle in an ideal gas, which depends only on the absolute temperature, the link between temperature and molecular motion",
-      "expression": "\"E\" = ( 3 / 2 ) * \"kB\" * \"T\"",
+      "expression": "\"E\" = ( 3 / 2 ) * \"kB\" * \"temperature\"",
       "latex": "\\bar E_k = \\tfrac{3}{2} k_B T",
       "assigned_word": "kinetic energy"
     },
     {
       "name": "RMS molecular speed",
       "description": "the typical speed of the particles of a gas, the root mean square, which grows with the temperature and is lower for heavier particles, e.g. about 500 metres per second for air at room temperature",
-      "expression": "\"v\" = sqrt( ( 3 * \"kB\" * \"T\" ) / \"m\" )",
+      "expression": "\"v\" = sqrt( ( 3 * \"kB\" * \"temperature\" ) / \"mass\" )",
       "latex": "v_{rms} = \\sqrt{3 k_B T / m}",
       "assigned_word": "ideal gas law"
     },
     {
       "name": "definition of Stefan-Boltzmann law",
       "description": "the power radiated by a hot surface grows with the fourth power of its absolute temperature, which sets the temperature of stars and planets",
-      "expression": "\"P\" = \"σ\" * \"area\" * \"T\" * \"T\" * \"T\" * \"T\"",
+      "expression": "\"P\" = \"σ\" * \"area\" * \"temperature\" * \"temperature\" * \"temperature\" * \"temperature\"",
       "latex": "P = \\sigma A T^4",
       "assigned_word": "Stefan-Boltzmann law"
     },
     {
       "name": "definition of Wien's displacement law",
       "description": "the wavelength at which a hot body radiates most is inversely proportional to its temperature, why a hotter star looks blue and a cooler one red",
-      "expression": "\"λ\" * \"T\" = 2.898E-3",
+      "expression": "\"λ\" * \"temperature\" = 2.898E-3",
       "latex": "\\lambda_{max} T = b",
       "assigned_word": "Wien's displacement law"
     },
     {
       "name": "definition of Coulomb's law",
       "description": "the force between two electric charges, proportional to the product of the charges and inversely proportional to the square of their distance, like gravity but attracting or repelling",
-      "expression": "\"F\" = \"ke\" * ( \"q\" * \"q\" ) / ( \"r\" * \"r\" )",
+      "expression": "\"force\" = \"ke\" * ( \"q\"_1 * \"q\"_2 ) / ( \"r\" * \"r\" )",
       "latex": "F = k_e q_1 q_2 / r^2",
       "assigned_word": "Coulomb's law"
     },
     {
       "name": "electric field of point charge",
       "description": "the strength of the electric field around a point charge, the force per unit of test charge, falling with the square of the distance",
-      "expression": "\"E\" = \"ke\" * \"q\" / ( \"r\" * \"r\" )",
+      "expression": "\"electric field\" = \"ke\" * \"q\" / ( \"r\" * \"r\" )",
       "latex": "E = k_e q / r^2",
       "assigned_word": "electric field"
     },
     {
       "name": "electric force on charge",
       "description": "the force on a charge in an electric field, the charge multiplied by the field strength",
-      "expression": "\"F\" = \"q\" * \"E\"",
+      "expression": "\"force\" = \"q\" * \"electric field\"",
       "latex": "F = q E",
       "assigned_word": "electric field"
     },
     {
       "name": "electric potential of point charge",
       "description": "the electric potential at a distance from a point charge, the work per unit of charge to bring a test charge there from infinity, falling with the distance",
-      "expression": "\"V\" = \"ke\" * \"q\" / \"r\"",
+      "expression": "\"electric potential\" = \"ke\" * \"q\" / \"r\"",
       "latex": "V = k_e q / r",
       "assigned_word": "electric potential"
     },
     {
       "name": "electric potential energy",
       "description": "the energy stored in the arrangement of two charges at a distance, positive for like charges that repel and negative for unlike charges that attract",
-      "expression": "\"E\" = \"ke\" * ( \"q\" * \"q\" ) / \"r\"",
+      "expression": "\"E\" = \"ke\" * ( \"q\"_1 * \"q\"_2 ) / \"r\"",
       "latex": "U = k_e q_1 q_2 / r",
       "assigned_word": "potential energy"
     },
     {
       "name": "voltage from electric potential",
       "description": "the voltage or electric potential is the potential energy per unit of charge, in volts",
-      "expression": "\"V\" = \"E\" / \"q\"",
+      "expression": "\"voltage\" = \"E\" / \"q\"",
       "latex": "V = U/q",
       "assigned_word": "voltage"
     },
     {
       "name": "definition of Ohm's law",
       "description": "the voltage across a conductor is the current through it multiplied by its resistance, the basic relation of electric circuits",
-      "expression": "\"V\" = \"I\" * \"resistance\"",
+      "expression": "\"voltage\" = \"I\" * \"resistance\"",
       "latex": "V = IR",
       "assigned_word": "Ohm's law"
     },
     {
       "name": "electric power",
       "description": "the power delivered by an electric current, the voltage multiplied by the current, in watts",
-      "expression": "\"P\" = \"V\" * \"I\"",
+      "expression": "\"P\" = \"voltage\" * \"I\"",
       "latex": "P = VI",
       "assigned_word": "power"
     },
@@ -3140,42 +3505,42 @@
     {
       "name": "resistance from resistivity",
       "description": "the resistance of a wire from the resistivity of its material, its length and its cross-section; a longer or thinner wire has a higher resistance",
-      "expression": "\"resistance\" = \"ρ\" * \"length\" / \"area\"",
+      "expression": "\"resistance\" = \"resistivity\" * \"length\" / \"area\"",
       "latex": "R = \\rho L / A",
       "assigned_word": "resistance"
     },
     {
       "name": "resistors in series",
-      "description": "the total resistance of resistors connected one after the other is the sum of the single resistances",
-      "expression": "\"resistance\" = \"resistance\" + \"resistance\"",
+      "description": "the total resistance of resistors connected one after the other is the sum of the single resistances, here of two resistors with the index 1 and 2",
+      "expression": "\"resistance\" = \"resistance\"_1 + \"resistance\"_2",
       "latex": "R = R_1 + R_2 + \\ldots",
       "assigned_word": "resistance"
     },
     {
       "name": "resistors in parallel",
-      "description": "the reciprocal of the total resistance of resistors connected side by side is the sum of the reciprocals, so the total is smaller than the smallest single resistance",
-      "expression": "1 / \"resistance\" = 1 / \"resistance\" + 1 / \"resistance\"",
+      "description": "the reciprocal of the total resistance of resistors connected side by side is the sum of the reciprocals, so the total is smaller than the smallest single resistance, here of two resistors with the index 1 and 2",
+      "expression": "1 / \"resistance\" = 1 / \"resistance\"_1 + 1 / \"resistance\"_2",
       "latex": "1/R = 1/R_1 + 1/R_2 + \\ldots",
       "assigned_word": "resistance"
     },
     {
       "name": "current as charge rate",
       "description": "the electric current is the charge that flows through a cross-section per unit of time, in amperes",
-      "expression": "\"I\" = \"Q\" / \"t\"",
+      "expression": "\"I\" = \"charge\" / \"t\"",
       "latex": "I = Q/t",
       "assigned_word": "current"
     },
     {
       "name": "definition of capacitance",
       "description": "how much charge a capacitor stores per volt of voltage across it, in farads",
-      "expression": "\"capacitance\" = \"Q\" / \"V\"",
+      "expression": "\"capacitance\" = \"charge\" / \"voltage\"",
       "latex": "C = Q/V",
       "assigned_word": "capacitance"
     },
     {
       "name": "energy stored in capacitor",
       "description": "the energy held in the electric field of a charged capacitor, half the capacitance multiplied by the square of the voltage",
-      "expression": "\"E\" = ( 1 / 2 ) * \"capacitance\" * \"V\" * \"V\"",
+      "expression": "\"E\" = ( 1 / 2 ) * \"capacitance\" * \"voltage\" * \"voltage\"",
       "latex": "U = \\tfrac{1}{2} C V^2",
       "assigned_word": "capacitance"
     },
@@ -3188,36 +3553,36 @@
     },
     {
       "name": "capacitors in parallel",
-      "description": "the total capacitance of capacitors connected side by side is the sum of the single capacitances, the opposite of resistors",
-      "expression": "\"capacitance\" = \"capacitance\" + \"capacitance\"",
+      "description": "the total capacitance of capacitors connected side by side is the sum of the single capacitances, the opposite of resistors, here of two capacitors with the index 1 and 2",
+      "expression": "\"capacitance\" = \"capacitance\"_1 + \"capacitance\"_2",
       "latex": "C = C_1 + C_2 + \\ldots",
       "assigned_word": "capacitance"
     },
     {
       "name": "capacitors in series",
-      "description": "the reciprocal of the total capacitance of capacitors connected one after the other is the sum of the reciprocals",
-      "expression": "1 / \"capacitance\" = 1 / \"capacitance\" + 1 / \"capacitance\"",
+      "description": "the reciprocal of the total capacitance of capacitors connected one after the other is the sum of the reciprocals, here of two capacitors with the index 1 and 2",
+      "expression": "1 / \"capacitance\" = 1 / \"capacitance\"_1 + 1 / \"capacitance\"_2",
       "latex": "1/C = 1/C_1 + 1/C_2 + \\ldots",
       "assigned_word": "capacitance"
     },
     {
       "name": "definition of Lorentz force",
       "description": "the total force on a moving charge in an electric and a magnetic field, the electric part plus the magnetic part that depends on the velocity",
-      "expression": "\"F\" = \"q\" * ( \"E\" + \"v\" * \"B\" )",
+      "expression": "\"force\" = \"q\" * ( \"electric field\" + \"v\" * \"B\" )",
       "latex": "F = q(E + v \\times B)",
       "assigned_word": "Lorentz force"
     },
     {
       "name": "magnetic force on charge",
       "description": "the force on a charge moving through a magnetic field, largest when it moves across the field and zero when it moves along it; it bends the path but does no work",
-      "expression": "\"F\" = \"q\" * \"v\" * \"B\" * sin( \"θ\" )",
+      "expression": "\"force\" = \"q\" * \"v\" * \"B\" * sin( \"θ\" )",
       "latex": "F = q v B \\sin\\theta",
       "assigned_word": "magnetic field"
     },
     {
       "name": "magnetic force on current",
       "description": "the force on a wire carrying a current in a magnetic field, the principle of the electric motor",
-      "expression": "\"F\" = \"I\" * \"length\" * \"B\" * sin( \"θ\" )",
+      "expression": "\"force\" = \"I\" * \"length\" * \"B\" * sin( \"θ\" )",
       "latex": "F = I L B \\sin\\theta",
       "assigned_word": "magnetic field"
     },
@@ -3231,7 +3596,7 @@
     {
       "name": "magnetic field in solenoid",
       "description": "the nearly uniform magnetic field inside a long coil, proportional to the current and the number of turns per unit of length",
-      "expression": "\"B\" = \"μ0\" * \"n\" * \"I\"",
+      "expression": "\"B\" = \"μ0\" * \"turns per length\" * \"I\"",
       "latex": "B = \\mu_0 n I",
       "assigned_word": "magnetic field"
     },
@@ -3245,21 +3610,21 @@
     {
       "name": "definition of Faraday's law",
       "description": "a changing magnetic flux through a loop induces a voltage that opposes the change, the principle of the generator and the transformer",
-      "expression": "\"V\" = - \"Δp\" / \"Δt\"",
+      "expression": "\"voltage\" = - \"ΔΦ\" / \"Δt\"",
       "latex": "\\varepsilon = -d\\Phi/dt",
       "assigned_word": "Faraday's law"
     },
     {
       "name": "inductance EMF",
       "description": "the voltage a coil induces in itself when the current through it changes, proportional to its inductance and the rate of the change",
-      "expression": "\"V\" = - \"L\" * \"Δv\" / \"Δt\"",
+      "expression": "\"voltage\" = - \"inductance\" * \"ΔI\" / \"Δt\"",
       "latex": "\\varepsilon = -L\\, dI/dt",
       "assigned_word": "inductance"
     },
     {
       "name": "energy stored in inductor",
       "description": "the energy held in the magnetic field of a coil carrying a current, half the inductance multiplied by the square of the current",
-      "expression": "\"E\" = ( 1 / 2 ) * \"L\" * \"I\" * \"I\"",
+      "expression": "\"E\" = ( 1 / 2 ) * \"inductance\" * \"I\" * \"I\"",
       "latex": "U = \\tfrac{1}{2} L I^2",
       "assigned_word": "inductance"
     },
@@ -3280,42 +3645,42 @@
     {
       "name": "period from frequency",
       "description": "the time of one oscillation is the reciprocal of the number of oscillations per second",
-      "expression": "\"T\" = 1 / \"f\"",
+      "expression": "\"period\" = 1 / \"f\"",
       "latex": "T = 1/f",
       "assigned_word": "period"
     },
     {
       "name": "definition of Snell's law",
-      "description": "how light bends when it passes from one medium into another, the product of the refractive index and the sine of the angle to the normal is the same on both sides",
-      "expression": "\"n\" * sin( \"θ\" ) = \"n\" * sin( \"θ\" )",
+      "description": "how light bends when it passes from one medium into another, the product of the refractive index and the sine of the angle to the normal is the same on both sides, the first medium with the index 1 and the second with the index 2",
+      "expression": "\"refractive index\"_1 * sin( \"θ\"_1 ) = \"refractive index\"_2 * sin( \"θ\"_2 )",
       "latex": "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
       "assigned_word": "Snell's law"
     },
     {
       "name": "index of refraction",
       "description": "how much slower light travels in a medium than in vacuum, e.g. about 1.33 for water and 1.5 for glass",
-      "expression": "\"n\" = \"c\" / \"v\"",
+      "expression": "\"refractive index\" = \"c\" / \"v\"",
       "latex": "n = c/v",
       "assigned_word": "refraction"
     },
     {
       "name": "thin lens equation",
       "description": "the relation between the focal length of a lens, the distance of the object and the distance of the image, used to find where a lens forms a sharp image",
-      "expression": "1 / \"f\" = 1 / \"x\" + 1 / \"y\"",
+      "expression": "1 / \"focal length\" = 1 / \"x\" + 1 / \"y\"",
       "latex": "1/f = 1/d_o + 1/d_i",
       "assigned_word": "lens"
     },
     {
-      "name": "magnification",
+      "name": "magnification (formula)",
       "description": "how many times larger the image of a lens is than the object, the ratio of the image distance to the object distance, negative for an upside-down image",
-      "expression": "\"η\" = - \"y\" / \"x\"",
+      "expression": "\"magnification\" = - \"y\" / \"x\"",
       "latex": "M = -d_i/d_o",
       "assigned_word": "lens"
     },
     {
       "name": "Doppler effect sound",
-      "description": "the change of the pitch of a sound when the source or the listener moves, higher when they approach and lower when they move apart, e.g. a passing siren",
-      "expression": "\"f\" = \"f\" * ( \"v\" + \"v\" ) / ( \"v\" - \"v\" )",
+      "description": "the change of the pitch of a sound when the source or the listener moves, higher when they approach and lower when they move apart, e.g. a passing siren; the heard frequency f from the emitted frequency f_0, the speed of sound v, the speed of the listener towards the source v_1 and the speed of the source towards the listener v_2",
+      "expression": "\"f\" = \"f\"_0 * ( \"v\" + \"v\"_1 ) / ( \"v\" - \"v\"_2 )",
       "latex": "f' = f (v + v_o)/(v - v_s)",
       "assigned_word": "frequency"
     },
@@ -3357,7 +3722,7 @@
     {
       "name": "Heisenberg uncertainty energy time",
       "description": "the energy of a state and the time it exists cannot both be exact, so a short-lived particle has an uncertain mass",
-      "expression": "\"E\" * \"Δt\" >= \"ℏ\" / 2",
+      "expression": "\"ΔE\" * \"Δt\" >= \"ℏ\" / 2",
       "latex": "\\Delta E \\Delta t \\ge \\hbar / 2",
       "assigned_word": "Heisenberg uncertainty principle"
     },
@@ -3371,84 +3736,84 @@
     {
       "name": "photoelectric effect",
       "description": "the kinetic energy of an electron knocked out of a metal by light, the photon energy minus the work needed to free the electron, Einstein's explanation of the quantum nature of light",
-      "expression": "\"E\" = \"h\" * \"f\" - \"W\"",
+      "expression": "\"kinetic energy\" = \"h\" * \"f\" - \"work function\"",
       "latex": "K_{max} = h f - \\phi",
       "assigned_word": "photon"
     },
     {
       "name": "mass-energy equivalence",
       "description": "the energy contained in a mass at rest, the mass multiplied by the square of the speed of light, the source of the energy of nuclear reactions",
-      "expression": "\"E\" = \"m\" * \"c\" * \"c\"",
+      "expression": "\"E\" = \"mass\" * \"c\" * \"c\"",
       "latex": "E = m c^2",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
-      "name": "Lorentz factor",
+      "name": "definition of Lorentz factor",
       "description": "the factor of special relativity by which time slows and lengths shrink for a moving body, close to one at everyday speeds and growing without limit near the speed of light",
-      "expression": "\"η\" = 1 / sqrt( 1 - ( \"v\" * \"v\" ) / ( \"c\" * \"c\" ) )",
+      "expression": "\"Lorentz factor\" = 1 / sqrt( 1 - ( \"v\" * \"v\" ) / ( \"c\" * \"c\" ) )",
       "latex": "\\gamma = 1/\\sqrt{1 - v^2/c^2}",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
       "name": "time dilation",
-      "description": "a clock moving relative to an observer runs slower by the Lorentz factor, measurable for satellites and fast particles",
-      "expression": "\"Δt\" = \"η\" * \"Δt\"",
+      "description": "a clock moving relative to an observer runs slower by the Lorentz factor, measurable for satellites and fast particles; Δt_0 is the time interval measured by the moving clock itself",
+      "expression": "\"Δt\" = \"Lorentz factor\" * \"Δt\"_0",
       "latex": "\\Delta t = \\gamma \\Delta t_0",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
       "name": "length contraction",
-      "description": "a body moving relative to an observer appears shorter in the direction of motion by the Lorentz factor",
-      "expression": "\"length\" = \"length\" / \"η\"",
+      "description": "a body moving relative to an observer appears shorter in the direction of motion by the Lorentz factor; length_0 is the length of the body at rest",
+      "expression": "\"length\" = \"length\"_0 / \"Lorentz factor\"",
       "latex": "L = L_0 / \\gamma",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
       "name": "relativistic energy",
       "description": "the total energy of a moving body, the rest energy multiplied by the Lorentz factor, which includes the kinetic energy",
-      "expression": "\"E\" = \"η\" * \"m\" * \"c\" * \"c\"",
+      "expression": "\"E\" = \"Lorentz factor\" * \"mass\" * \"c\" * \"c\"",
       "latex": "E = \\gamma m c^2",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
       "name": "relativistic momentum",
       "description": "the momentum of a fast body, the classical momentum multiplied by the Lorentz factor, which is why nothing with mass can reach the speed of light",
-      "expression": "\"p\" = \"η\" * \"m\" * \"v\"",
+      "expression": "\"p\" = \"Lorentz factor\" * \"mass\" * \"v\"",
       "latex": "p = \\gamma m v",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
       "name": "energy momentum relation",
       "description": "the relation between the total energy, the momentum and the rest mass of a particle in special relativity, which also holds for massless photons",
-      "expression": "\"E\" * \"E\" = ( \"p\" * \"c\" ) * ( \"p\" * \"c\" ) + ( \"m\" * \"c\" * \"c\" ) * ( \"m\" * \"c\" * \"c\" )",
+      "expression": "\"E\" * \"E\" = ( \"p\" * \"c\" ) * ( \"p\" * \"c\" ) + ( \"mass\" * \"c\" * \"c\" ) * ( \"mass\" * \"c\" * \"c\" )",
       "latex": "E^2 = (pc)^2 + (mc^2)^2",
       "assigned_word": "Einstein mass-energy equivalence"
     },
     {
       "name": "radioactive decay",
-      "description": "the number of radioactive nuclei left after a time, falling exponentially with the decay constant of the isotope",
-      "expression": "\"N\" = \"N\" * exp( - \"η\" * \"t\" )",
+      "description": "the number of radioactive nuclei left after a time, falling exponentially with the decay constant of the isotope from the number of nuclei at the start with the index 0",
+      "expression": "\"particle number\" = \"particle number\"_0 * exp( - \"decay constant\" * \"t\" )",
       "latex": "N = N_0 e^{-\\lambda t}",
       "assigned_word": "nucleus"
     },
     {
-      "name": "half-life",
+      "name": "half-life (formula)",
       "description": "the time until half of the radioactive nuclei have decayed, the natural logarithm of 2 divided by the decay constant, e.g. 5730 years for carbon-14",
-      "expression": "\"t\" = ln( 2 ) / \"η\"",
+      "expression": "\"t\" = ln( 2 ) / \"decay constant\"",
       "latex": "t_{1/2} = \\ln 2 / \\lambda",
       "assigned_word": "nucleus"
     },
     {
       "name": "amount of substance from particles",
       "description": "the amount of substance in moles from the number of particles, using the Avogadro constant of about 6.022 times 10^23 particles per mole",
-      "expression": "\"n\" = \"N\" / \"NA\"",
+      "expression": "\"n\" = \"particle number\" / \"NA\"",
       "latex": "n = N/N_A",
       "assigned_word": "amount"
     },
     {
       "name": "Bohr radius energy levels",
       "description": "the energy of the electron of a hydrogen atom on the n-th orbit in electron volts, negative because the electron is bound, with -13.6 eV for the ground state",
-      "expression": "\"E\" = - 13.6 / ( \"n\" * \"n\" )",
+      "expression": "\"E\" = - 13.6 / ( \"quantum number\" * \"quantum number\" )",
       "latex": "E_n = -13.6/n^2 \\,\\text{eV}",
       "assigned_word": "atom"
     }
@@ -3474,7 +3839,7 @@
     },
     {
       "words": [
-        "g"
+        "standard gravity"
       ],
       "number": "9.80665",
       "share": "public",
@@ -3491,7 +3856,7 @@
     },
     {
       "words": [
-        "R"
+        "gas constant"
       ],
       "number": "8.314462618",
       "share": "public",

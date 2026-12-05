@@ -40,7 +40,9 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::EXPORT . 'phrase_data.php';
+include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -61,10 +63,13 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
+use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
+use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
@@ -78,6 +83,9 @@ class phrase_data_read_tests
 
     // the separator of the parts of a triple or value key e.g. "PV|is an acronym for|photovoltaic"
     const string KEY_SEP = '|';
+    // the context and the source of the conversion of the sample csv of a bank statement (import_tests)
+    const string CSV_CONTEXT = 'portfolio 040270501213';
+    const string CSV_SOURCE = 'bank statement 040270501213 of 06.02.26';
     // the json fields of the objects that the phrase data contains without the results
     const array OBJECT_FIELDS = [
         json_fields::WORDS,
@@ -89,6 +97,8 @@ class phrase_data_read_tests
 
     function run(test_cleanup $t): void
     {
+        global $sys;
+
         // init
         $lib = new library();
         $phd = new phrase_data();
@@ -185,6 +195,8 @@ class phrase_data_read_tests
         $phr_split = new phrase($t->usr1);
         $phr_split->load_by_name(triple_names::EXAMPLE_PORTFOLIO_SPLIT, $msg);
         $split_vars = $phd->export_json($phr_split->id(), phrase_data_walks::FROM, false, $msg);
+        // read before the assert, which starts the next section of the time report
+        $split_times = $sys->times->section_report();
         $split_names = $this->names($split_vars[json_fields::TRIPLES] ?? []);
         $t->assert_contains($test_name, $split_names, [triple_names::FIRST_CHILD_PORTFOLIO_INSTANCE], $t::TIMEOUT_LIMIT_IMPORT);
         $t->assert_msg($test_name, $msg);
@@ -192,6 +204,13 @@ class phrase_data_read_tests
         // negative: the instances are only added for the page that has the repeated input
         $test_name = '... but a page without the repeated input does not';
         $t->assert_contains_not($test_name, $trp_names, [triple_names::FIRST_CHILD_PORTFOLIO_INSTANCE]);
+        // a slow phrase data names in the time report which part of it takes the time besides the database
+        $test_name = 'the time report of the phrase data names the walk';
+        $t->assert_text_contains($test_name, $split_times, system_time_type::PHRASE_DATA_WALK);
+        $test_name = '... and the completion of the phrases';
+        $t->assert_text_contains($test_name, $split_times, system_time_type::PHRASE_DATA_PHRASES);
+        $test_name = '... and the json of the answer';
+        $t->assert_text_contains($test_name, $split_times, system_time_type::PHRASE_DATA_EXPORT);
 
         $t->subheader($ts . 'from walk of a page independent table');
         $test_name = 'the phrase data of a page independent table contains the results of its rows';
@@ -213,6 +232,18 @@ class phrase_data_read_tests
         $test_name = '... but a page without such a table does not';
         $other_row_vals = $this->values_by_phrase($vars[json_fields::VALUES] ?? [], word_names::LISP, true);
         $t->assert($test_name, $this->value_keys($other_row_vals), []);
+
+        // the csv of the rates states a rate per 1 or 100 units of the foreign currency (fx_rate_convention.json)
+        $t->subheader($ts . 'from walk of a page with exchange rates');
+        $test_name = 'the phrase data of a page with a rate in CHF per DKK contains the quotation unit of DKK';
+        $qu_vals = $this->values_by_phrase($split_vals, triples::QUOTATION_UNIT, true);
+        $dkk_qu_vals = $this->values_by_phrase($qu_vals, word_names::DKK, true);
+        $dkk_numbers = array_map(fn(array $val) => (string)($val[json_fields::NUMBER] ?? ''), $dkk_qu_vals);
+        $t->assert($test_name, $dkk_numbers, ['100']);
+        // negative: a page without an exchange rate has no quotation unit
+        $test_name = '... but a page without a rate does not';
+        $other_qu_vals = $this->values_by_phrase($vars[json_fields::VALUES] ?? [], triples::QUOTATION_UNIT, true);
+        $t->assert($test_name, $this->value_keys($other_qu_vals), []);
 
         // the import file is the expected minimum of the walk of a phrase with own columns: the
         // definition of its table, its rows with their abbreviations, parents, values and sources
@@ -252,6 +283,79 @@ class phrase_data_read_tests
         $tbl_frm_names = $this->names($tbl_vars[json_fields::FORMULAS] ?? []);
         $t->assert_contains_not($test_name, $tbl_frm_names, [formula_names::DELIVERED_ELECTRICITY]);
 
+        // a text of a calculator page names its sources by a placeholder, also a source of which the page has no
+        // value e.g. the press release of the sale of Robotics in an argument of the ABB share decision
+        $t->subheader($ts . 'from walk of a page whose texts name sources');
+        $test_name = 'the phrase data of the ABB share decision contains every source that a text names';
+        $phr_abb = new phrase($t->usr1);
+        $phr_abb->load_by_name(triple_names::ABB_SHARE_DECISION, $msg);
+        $abb_vars = $phd->export_json($phr_abb->id(), phrase_data_walks::FROM, false, $msg);
+        $abb_src_names = $this->names($abb_vars[json_fields::SOURCES] ?? []);
+        $abb_text_src_names = $this->text_source_names($abb_vars);
+        $t->assert_contains($test_name, $abb_src_names, $abb_text_src_names, $t::TIMEOUT_LIMIT_IMPORT);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        $test_name = '... also one of which the page has no value';
+        $abb_val_src_names = $this->value_source_names($abb_vars[json_fields::VALUES] ?? []);
+        $t->assert_true($test_name, array_diff($abb_text_src_names, $abb_val_src_names) != []);
+        // negative: no other source of the database e.g. one of the use case file that neither a text nor a value names
+        $test_name = '... but no source that neither a text nor a value names';
+        $other_src_names = array_values(array_diff($abb_src_names, $abb_text_src_names, $abb_val_src_names));
+        $t->assert($test_name, $other_src_names, []);
+        // the page phrase is a kind of decision of the ABB share, so the walk adds the values of its from side
+        $test_name = 'the phrase data of the ABB share decision contains the values of the share e.g. the price';
+        $abb_file = json_decode(file_get_contents(files::SHARE_BUY_SELL_ABB_FILE), true);
+        $abb_file_vals = $abb_file[json_fields::VALUES] ?? [];
+        $abb_vals = $abb_vars[json_fields::VALUES] ?? [];
+        $abb_share_keys = $this->value_keys($this->values_by_phrase($abb_file_vals, triple_names::ABB_SHARE, true));
+        $abb_val_keys = $this->value_keys($abb_vals);
+        $t->assert_contains($test_name, $abb_val_keys, $abb_share_keys);
+        // negative: no value of another triple of the shared word ABB e.g. a row of the table editor sample
+        $test_name = '... but no value of another phrase of ABB';
+        $abb_other_vals = $this->values_by_phrase($abb_vals, triple_names::ABB_ELECTRIFICATION, true);
+        $t->assert($test_name, $abb_other_vals, []);
+
+        // the format of a csv as phrases is a use case file, whose definition convert_csv reads from the database by
+        // the walk of the format phrase, so the import file is the expected minimum of the walk (docs/json_structure.md
+        // "csv format")
+        $t->subheader($ts . 'from walk of a csv format');
+        $test_name = 'the phrase data of a csv format contains every triple of its import file';
+        $fmt_file = json_decode(file_get_contents(files::BANK_POSITION_CSV_FILE), true);
+        $fmt_name = $fmt_file[json_fields::SELECTION][0] ?? '';
+        $phr_fmt = new phrase($t->usr1);
+        $phr_fmt->load_by_name($fmt_name, $msg);
+        $fmt_vars = $phd->export_json($phr_fmt->id(), phrase_data_walks::FROM, false, $msg);
+        $fmt_trp_keys = $this->triple_keys($fmt_vars[json_fields::TRIPLES] ?? []);
+        // the missing triples by name, because the diff of two long sorted lists shows only the end of the longer one
+        $missing_keys = array_values(array_diff($this->triple_keys($fmt_file[json_fields::TRIPLES]), $fmt_trp_keys));
+        $t->assert($test_name, $missing_keys, [], $t::TIMEOUT_LIMIT_IMPORT);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        $test_name = '... and every value template';
+        $fmt_val_keys = $this->value_keys($fmt_vars[json_fields::VALUES] ?? []);
+        $t->assert_contains($test_name, $fmt_val_keys, $this->value_keys($fmt_file[json_fields::VALUES]));
+        $test_name = 'convert_csv converts the sample csv with the exported definition to the values of the import file';
+        $csv_txt = file_get_contents(test_files::IMPORT_PORTFOLIO_CSV_SAMPLE);
+        $db_csv_json = $this->csv_json($fmt_vars, $fmt_name, $csv_txt, $msg);
+        $file_csv_json = $this->csv_json($fmt_file, $fmt_name, $csv_txt, $msg);
+        $db_csv_vals = $this->csv_values($db_csv_json);
+        $file_csv_vals = $this->csv_values($file_csv_json);
+        $t->assert($test_name, $db_csv_vals, $file_csv_vals, $t::TIMEOUT_LIMIT_FILE);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+        // the triples too, because e.g. a missing "is part of" of each position changes no value; at least those of the
+        // file, because the exported definition has also the is a links of other pages between its phrases e.g. stock
+        // price is a price, which the conversion writes as a declared triple between two used phrases
+        $test_name = '... and to at least the triples of the import file';
+        $db_csv_trp_keys = $this->triple_keys($db_csv_json[json_fields::TRIPLES] ?? []);
+        $file_csv_trp_keys = $this->triple_keys($file_csv_json[json_fields::TRIPLES] ?? []);
+        $t->assert_contains($test_name, $db_csv_trp_keys, $file_csv_trp_keys);
+        // negative: the export of a page that is no csv format has no triple to the keywords of a format
+        $test_name = '... but the export of a page is no csv format';
+        $no_fmt_ok = new convert_csv()->set_format($split_vars, triple_names::EXAMPLE_PORTFOLIO_SPLIT, $msg);
+        $t->assert($test_name, $no_fmt_ok, false);
+        $msg->reset();
+
         $t->subheader($ts . 'value walk of the example PV installation');
         $test_name = 'the value walk contains every value of the sample that names the phrase';
         $val_vars = $phd->export_json($phr->id(), phrase_data_walks::VALUE, false, $msg);
@@ -286,7 +390,10 @@ class phrase_data_read_tests
         // negative: a phrase that does not exist has no data and the user is told why
         $test_name = 'the phrase data of a missing phrase is empty';
         $missing_vars = $phd->export_json(triple_names::MISSING_PHRASE_ID, phrase_data_walks::DEFAULT, false, $msg);
+        $missing_times = $sys->times->section_report();
         $t->assert($test_name, $missing_vars, []);
+        $test_name = '... so its time report names no part of the phrase data';
+        $t->assert_text_not_contains($test_name, $missing_times, system_time_type::PHRASE_DATA_WALK);
         $test_name = '... and names the missing phrase id';
         $t->assert_msg_false($test_name, $msg, (string)triple_names::MISSING_PHRASE_ID);
         $msg->reset();
@@ -424,6 +531,39 @@ class phrase_data_read_tests
     }
 
     /**
+     * @param array $vars the phrase data with the words and the triples
+     * @return array the sorted names of the sources that a description names by a placeholder, each once
+     */
+    private function text_source_names(array $vars): array
+    {
+        $texts = [];
+        foreach ([...$vars[json_fields::WORDS] ?? [], ...$vars[json_fields::TRIPLES] ?? []] as $obj) {
+            $texts[] = $obj[json_fields::DESCRIPTION] ?? '';
+        }
+        preg_match_all(phrase_data::SOURCE_PLACEHOLDER_PATTERN, implode(' ', $texts), $found);
+        $result = array_values(array_unique($found[1]));
+        sort($result);
+        return $result;
+    }
+
+    /**
+     * @param array $values the json of values
+     * @return array the sorted names of the sources of the values, each once
+     */
+    private function value_source_names(array $values): array
+    {
+        $result = [];
+        foreach ($values as $val) {
+            $name = $val[json_fields::SOURCE_NAME] ?? '';
+            if ($name != '' and !in_array($name, $result)) {
+                $result[] = $name;
+            }
+        }
+        sort($result);
+        return $result;
+    }
+
+    /**
      * @param array $objects the json of words
      * @return array the sorted name and description of each word with a description
      */
@@ -452,6 +592,39 @@ class phrase_data_read_tests
                 $obj[json_fields::EX_VERB] ?? '',
                 $obj[json_fields::EX_TO] ?? ''
             ]);
+        }
+        sort($result);
+        return $result;
+    }
+
+    /**
+     * @param array $fmt the definition of the csv format e.g. the import file or its export from the database
+     * @param string $format the name of the phrase of the format e.g. bank position csv
+     * @param string $csv the text of the csv
+     * @param user_message $msg to collect the messages of the conversion
+     * @return array the import json that convert_csv writes from the csv by the definition
+     */
+    private function csv_json(array $fmt, string $format, string $csv, user_message $msg): array
+    {
+        $conv = new convert_csv();
+        $conv->set_format($fmt, $format, $msg);
+        return json_decode($conv->convert($csv, [self::CSV_CONTEXT], self::CSV_SOURCE, $msg), true) ?? [];
+    }
+
+    /**
+     * the values of a converted csv compared as text, because the definition exported from the database has the
+     * database id of each declaration, which the json copies
+     *
+     * @param array $json the import json that convert_csv has written (csv_json)
+     * @return array per value its sorted phrase names and its number, sorted
+     */
+    private function csv_values(array $json): array
+    {
+        $result = [];
+        foreach ($json[json_fields::VALUES] ?? [] as $val) {
+            $phr_names = $val[json_fields::WORDS] ?? [];
+            sort($phr_names);
+            $result[] = implode(self::KEY_SEP, $phr_names) . ' = ' . ($val[json_fields::NUMBER] ?? '');
         }
         sort($result);
         return $result;

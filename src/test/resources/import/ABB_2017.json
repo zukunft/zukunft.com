@@ -69,7 +69,10 @@
       "name": "expense"
     },
     {
-      "name": "non-order"
+      "name": "non"
+    },
+    {
+      "name": "order"
     },
     {
       "name": "related"
@@ -246,6 +249,12 @@
           "type": "wikidata"
         }
       ]
+    },
+    {
+      "name": "non-order",
+      "from": "order",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-order related",

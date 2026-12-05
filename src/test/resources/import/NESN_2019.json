@@ -63,9 +63,6 @@
       "name": "liabilities"
     },
     {
-      "name": "non-current"
-    },
-    {
       "name": "total"
     },
     {
@@ -78,7 +75,10 @@
       "name": "parent"
     },
     {
-      "name": "non-controlling"
+      "name": "non"
+    },
+    {
+      "name": "controlling"
     },
     {
       "name": "interests"
@@ -158,6 +158,12 @@
       "to": "current"
     },
     {
+      "name": "non-current",
+      "from": "current",
+      "verb": "kind of",
+      "to": "non"
+    },
+    {
       "name": "non-current assets",
       "from": "assets",
       "verb": "kind of",
@@ -192,6 +198,12 @@
       "from": "equity",
       "verb": "of",
       "to": "shareholders of the parent"
+    },
+    {
+      "name": "non-controlling",
+      "from": "controlling",
+      "verb": "kind of",
+      "to": "non"
     },
     {
       "name": "non-controlling interests",

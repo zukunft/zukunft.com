@@ -19,7 +19,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q331769",
+          "name": "Q723897",
           "type": "wikidata"
         }
       ]
@@ -32,7 +32,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q125414",
+          "name": "Q659974",
           "type": "wikidata"
         }
       ]
@@ -49,7 +49,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q1190554",
+          "name": "Q1331926",
           "type": "wikidata"
         }
       ]
@@ -71,11 +71,11 @@
       "name": "welfare",
       "refs": [
         {
-          "name": "Welfare",
+          "name": "Well-being",
           "type": "wikipedia"
         },
         {
-          "name": "Q189760",
+          "name": "Q7981051",
           "type": "wikidata"
         }
       ]
@@ -115,7 +115,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q159375",
+          "name": "Q66055",
           "type": "wikidata"
         }
       ]
@@ -135,7 +135,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q179805",
+          "name": "Q179289",
           "type": "wikidata"
         }
       ]
@@ -172,7 +172,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q179630",
+          "name": "Q5055020",
           "type": "wikidata"
         }
       ]
@@ -201,7 +201,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q190184",
+          "name": "Q13579947",
           "type": "wikidata"
         }
       ]
@@ -214,7 +214,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q3242413",
+          "name": "Q3082509",
           "type": "wikidata"
         }
       ]
@@ -662,15 +662,6 @@
     },
     {
       "words": [
-        "global welfare baseline",
-        "HTP",
-        "year"
-      ],
-      "number": "4800000000",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
         "bad steering fraction",
         "variance low (system)",
         "assumed"
@@ -689,33 +680,12 @@
     },
     {
       "words": [
-        "bad steering loss",
-        "variance low (system)",
-        "HTP",
-        "year"
-      ],
-      "number": "24000000",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
-        "bad steering loss",
-        "variance high (system)",
-        "HTP",
-        "year"
-      ],
-      "number": "240000000",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
-        "bad steering loss",
+        "bad steering fraction",
         "centre",
-        "HTP",
-        "year"
+        "assumed"
       ],
-      "number": "75894674",
-      "source": "zukunft.com Fermi assumption"
+      "number": "0.0158114",
+      "description": "the geometric centre of the low 0.005 and the high 0.05, like the centre of the other chain links."
     },
     {
       "words": [
@@ -752,6 +722,15 @@
       ],
       "number": "0.0658037",
       "source": "zukunft.com Fermi assumption"
+    },
+    {
+      "words": [
+        "complexity share",
+        "strong",
+        "assumed"
+      ],
+      "number": "0.3",
+      "description": "contra-thesis variant: complexity treated as the primary driver of the trust decline, twice the high end of the range."
     },
     {
       "words": [
@@ -899,56 +878,6 @@
       ],
       "number": "0.263215",
       "source": "Van de Walle Bouckaert 2003"
-    },
-    {
-      "words": [
-        "chain HTP loss",
-        "variance low (system)",
-        "HTP",
-        "year"
-      ],
-      "number": "72000",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
-        "chain HTP loss",
-        "variance high (system)",
-        "HTP",
-        "year"
-      ],
-      "number": "15120000",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
-        "chain HTP loss",
-        "centre",
-        "HTP",
-        "year"
-      ],
-      "number": "1043380",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
-        "chain HTP loss",
-        "evidence",
-        "HTP",
-        "year"
-      ],
-      "number": "602395",
-      "source": "zukunft.com Fermi assumption"
-    },
-    {
-      "words": [
-        "chain HTP loss",
-        "strong",
-        "HTP",
-        "year"
-      ],
-      "number": "3614368",
-      "source": "zukunft.com Fermi assumption"
     }
   ],
   "formulas": [
@@ -987,7 +916,9 @@
     {
       "context": [
         "population",
-        "waking welfare fraction"
+        "world",
+        "waking welfare fraction",
+        "assumed"
       ],
       "formula": "global welfare baseline formula",
       "words": [
@@ -1002,7 +933,10 @@
       "context": [
         "global welfare baseline",
         "bad steering fraction",
-        "variance low (system)"
+        "variance low (system)",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "bad steering loss formula",
       "words": [
@@ -1018,7 +952,10 @@
       "context": [
         "global welfare baseline",
         "bad steering fraction",
-        "variance high (system)"
+        "variance high (system)",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "bad steering loss formula",
       "words": [
@@ -1032,11 +969,33 @@
     },
     {
       "context": [
+        "global welfare baseline",
+        "bad steering fraction",
+        "centre",
+        "HTP",
+        "year",
+        "assumed"
+      ],
+      "formula": "bad steering loss formula",
+      "words": [
+        "bad steering loss",
+        "centre",
+        "HTP",
+        "year"
+      ],
+      "number": "75894720",
+      "note": "4.8e9 * 0.0158114, the geometric centre of the low and the high bad steering fraction"
+    },
+    {
+      "context": [
         "bad steering loss",
         "complexity share",
         "distrust mediation share",
         "avoidable share",
-        "variance low (system)"
+        "variance low (system)",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "chain HTP loss formula",
       "words": [
@@ -1054,7 +1013,10 @@
         "complexity share",
         "distrust mediation share",
         "avoidable share",
-        "variance high (system)"
+        "variance high (system)",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "chain HTP loss formula",
       "words": [
@@ -1072,7 +1034,10 @@
         "complexity share",
         "distrust mediation share",
         "avoidable share",
-        "centre"
+        "centre",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "chain HTP loss formula",
       "words": [
@@ -1081,7 +1046,7 @@
         "HTP",
         "year"
       ],
-      "number": "1043380",
+      "number": "1043379.91",
       "note": "geometric centre with original s_komplex 0.0866 and q 0.3464"
     },
     {
@@ -1090,7 +1055,11 @@
         "complexity share",
         "evidence",
         "distrust mediation share",
-        "avoidable share"
+        "avoidable share",
+        "centre",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "chain HTP loss formula",
       "words": [
@@ -1099,8 +1068,8 @@
         "HTP",
         "year"
       ],
-      "number": "602395",
-      "note": "evidence-adjusted: s_komplex 0.0658 (no causal-identified longitudinal support) and q 0.2632 (reciprocal channels lower avoidability); factor 0.577 vs original centre"
+      "number": "602396.68",
+      "note": "evidence-adjusted: s_komplex 0.0658 (no causal-identified longitudinal support) and q 0.2632 (reciprocal channels lower avoidability), the centre of the bad steering loss and of the distrust mediation; factor 0.577 vs original centre"
     },
     {
       "context": [
@@ -1108,7 +1077,11 @@
         "complexity share",
         "strong",
         "distrust mediation share",
-        "avoidable share"
+        "avoidable share",
+        "centre",
+        "HTP",
+        "year",
+        "assumed"
       ],
       "formula": "chain HTP loss formula",
       "words": [
@@ -1117,8 +1090,8 @@
         "HTP",
         "year"
       ],
-      "number": "3614368",
-      "note": "contra-thesis: complexity as primary driver, s_komplex lifted to 0.30; only 3.46x the original centre, still not dominant"
+      "number": "3614375.70",
+      "note": "contra-thesis: complexity as primary driver, s_komplex lifted to 0.30, the other links at their centre; only 3.46x the original centre, still not dominant"
     }
   ],
   "components": [
@@ -1173,7 +1146,7 @@
   "view-validation": [
     {
       "url": "mask=theses/antitheses&words=complexity,trust",
-      "result": "# Fermi: complexity → trust → bad decisions\n \nCompanion overview to `fermi_complexity_trust.json`. Global scope, ~2005–2025.\nAll numbers reproduced by the `calc-validation` block in the JSON. Provenance is\ncarried by the source of a measured number and by the `assumed` qualifier\nof a set one;\neach competing cause additionally carries a `cause to effect` / `bidirectional`\ndirection triple and an `evidence grade A/B/C` triple.\n \n## Causal direction and evidence grade per channel\n \nGrade A = longitudinal/experimental with causal identification, B = mixed,\nC = predominantly correlational.\n \n| channel | share (mid) | dominant direction | strength | grade | source |\n| --- | ---: | --- | --- | :---: | --- |\n| incompetence / broken promises | 0.32 | cause → trust, but reciprocal | strong | A–B | Devine 2025; Van de Walle Bouckaert 2003 |\n| economic (inequality) | 0.27 | cause → trust, via efficacy | medium–strong | A | Bienstman 2024; Nieuwenhuis 2017 |\n| media / misinformation | 0.20 | mixed, weaker than assumed | weak–medium | B | Tsfati misinformation review 2023 |\n| polarisation / identity | 0.15 | bidirectional, partly trust → polarisation | medium | B | Van Remoortere Vliegenthart 2025 |\n| complexity | 0.09 | weak, mostly an amplifier | very weak | C | zukunft.com Fermi assumption |\n \nShares sum to ~1.03; causes overlap, so they are not disjoint.\n \nKey finding from the literature review: complexity is the only channel **without**\na causal-identified longitudinal study supporting a complexity → trust arrow,\nwhile inequality → trust (via efficacy) and benevolence/competence → trust are\ncausally identified. Several channels (performance ↔ trust, polarisation ↔ trust)\nare reciprocal, so part of what the comment reads as a directed\n\"complexity → distrust → bad decision\" arrow is in fact a feedback loop.\n \n## Chain links and result (HTP per year)\n \n`chain = R_total * s_komplex * t_misstrauen * q_fehlentscheid`\n \n| link | symbol | low | centre | high | role |\n| --- | --- | ---: | ---: | ---: | --- |\n| welfare lost to bad steering | R_total | 2.4e7 | 7.6e7 | 2.4e8 | scale |\n| complexity attribution share | s_komplex | 0.05 | 0.087 | 0.15 | sign-determining |\n| distrust mediation | t_misstrauen | 0.3 | 0.46 | 0.7 | mechanism |\n| avoidable (causal) fraction | q_fehlentscheid | 0.2 | 0.35 | 0.6 | causality |\n| chain result | HTP/yr | 7.2e4 | 1.0e6 | 1.5e7 | product |\n \n## Sensitivity of the sign-determining assumption\n \n| variant | s_komplex | q | result (centre) | factor vs base |\n| --- | ---: | ---: | ---: | ---: |\n| base | 0.087 | 0.346 | 1.0e6 HTP/yr | 1.00x |\n| evidence-adjusted | 0.066 | 0.263 | 6.0e5 HTP/yr | 0.58x |\n| strong (complexity primary) | 0.30 | 0.346 | 3.6e6 HTP/yr | 3.46x |\n \nThe evidence-adjusted centre lowers the original by factor 0.58, reflecting the\nabsence of causal-identified support for complexity and the reciprocal nature of\nthe distrust channel. Even the strong variant lifts the result only 3.46x without\nmaking the thesis dominant: complexity is a third-order amplifier (5–15 %), not a\nprimary driver of the trust decline.\n"
+      "result": "# Fermi: complexity → trust → bad decisions\n \nCompanion overview to `theses_complex_simple.json`. Global scope, ~2005–2025.\nAll results reproduced by the `calc-validation` block in the JSON. Provenance is\ncarried by the source of a measured number and by the `assumed` qualifier\nof a set one;\neach competing cause additionally carries a `cause to effect` / `bidirectional`\ndirection triple and an `evidence grade A/B/C` triple.\n \n## Causal direction and evidence grade per channel\n \nGrade A = longitudinal/experimental with causal identification, B = mixed,\nC = predominantly correlational.\n \n| channel | share (mid) | dominant direction | strength | grade | source |\n| --- | ---: | --- | --- | :---: | --- |\n| incompetence / broken promises | 0.32 | cause → trust, but reciprocal | strong | A–B | Devine 2025; Van de Walle Bouckaert 2003 |\n| economic (inequality) | 0.27 | cause → trust, via efficacy | medium–strong | A | Bienstman 2024; Nieuwenhuis 2017 |\n| media / misinformation | 0.20 | mixed, weaker than assumed | weak–medium | B | Tsfati misinformation review 2023 |\n| polarisation / identity | 0.15 | bidirectional, partly trust → polarisation | medium | B | Van Remoortere Vliegenthart 2025 |\n| complexity | 0.09 | weak, mostly an amplifier | very weak | C | zukunft.com Fermi assumption |\n \nShares sum to ~1.03; causes overlap, so they are not disjoint.\n \nKey finding from the literature review: complexity is the only channel **without**\na causal-identified longitudinal study supporting a complexity → trust arrow,\nwhile inequality → trust (via efficacy) and benevolence/competence → trust are\ncausally identified. Several channels (performance ↔ trust, polarisation ↔ trust)\nare reciprocal, so part of what the comment reads as a directed\n\"complexity → distrust → bad decision\" arrow is in fact a feedback loop.\n \n## Chain links and result (HTP per year)\n \n`chain = R_total * s_komplex * t_misstrauen * q_fehlentscheid`\n \n| link | symbol | low | centre | high | role |\n| --- | --- | ---: | ---: | ---: | --- |\n| welfare lost to bad steering | R_total | 2.4e7 | 7.6e7 | 2.4e8 | scale |\n| complexity attribution share | s_komplex | 0.05 | 0.087 | 0.15 | sign-determining |\n| distrust mediation | t_misstrauen | 0.3 | 0.46 | 0.7 | mechanism |\n| avoidable (causal) fraction | q_fehlentscheid | 0.2 | 0.35 | 0.6 | causality |\n| chain result | HTP/yr | 7.2e4 | 1.0e6 | 1.5e7 | product |\n \n## Sensitivity of the sign-determining assumption\n \n| variant | s_komplex | q | result (centre) | factor vs base |\n| --- | ---: | ---: | ---: | ---: |\n| base | 0.087 | 0.346 | 1.0e6 HTP/yr | 1.00x |\n| evidence-adjusted | 0.066 | 0.263 | 6.0e5 HTP/yr | 0.58x |\n| strong (complexity primary) | 0.30 | 0.346 | 3.6e6 HTP/yr | 3.46x |\n \nThe evidence-adjusted centre lowers the original by factor 0.58, reflecting the\nabsence of causal-identified support for complexity and the reciprocal nature of\nthe distrust channel. Even the strong variant lifts the result only 3.46x without\nmaking the thesis dominant: complexity is a third-order amplifier (5–15 %), not a\nprimary driver of the trust decline.\n"
     }
   ]
 }

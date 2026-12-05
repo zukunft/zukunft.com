@@ -22,6 +22,9 @@
     },
     {
       "name": "apple"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "formulas": [
@@ -40,14 +43,16 @@
       "words": [
         "apple",
         "price",
-        "CHF"
+        "CHF",
+        "assumed"
       ],
       "number": "2"
     },
     {
       "words": [
         "apple",
-        "quantity"
+        "quantity",
+        "assumed"
       ],
       "number": "5"
     }
@@ -58,7 +63,8 @@
         "apple",
         "price",
         "quantity",
-        "CHF"
+        "CHF",
+        "assumed"
       ],
       "formula": "total formula with the measure",
       "words": [

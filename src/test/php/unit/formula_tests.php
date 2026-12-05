@@ -38,6 +38,11 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_FORMULA . 'expression.php';
+include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_RESULT . 'result.php';
+include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::SHARED_CONST . 'chars.php';
 include_once html_paths::ELEMENT . 'element_group.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -46,7 +51,13 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\shared\calc\phrase_kinds;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -61,9 +72,13 @@ use DateTime;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_const;
+use Zukunft\ZukunftCom\test\php\create\test_figures;
 use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
+use Zukunft\ZukunftCom\test\php\create\test_results;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
+use Zukunft\ZukunftCom\test\php\create\test_values;
+use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class formula_tests
@@ -79,6 +94,7 @@ class formula_tests
         $t_frm = new test_formulas($t);
         $t_trm = new test_terms($t);
         $t_phr = new test_phrases($t);
+        $t_wrd = new test_words($t);
         $t->name = 'formula->';
         $t->resource_path = 'db/formula/';
 
@@ -168,6 +184,16 @@ class formula_tests
         $frm->api_mapper([json_fields::ID => formula_names::SCALE_TO_SEC_ID, json_fields::VIEW => 0], $msg);
         $t->assert($test_name, $frm->get_view_id(), 0);
         $msg->reset();
+        // a mapper reads no database, so it takes the user text and the save converts the reference text later
+        $test_name = 'the api mapper takes the user text of a formula';
+        $api_msg = new user_message($t->usr1);
+        $api_msg->log_test_only = true;
+        $frm = new formula($t->usr1);
+        $frm->api_mapper([json_fields::ID => formula_names::SCALE_TO_SEC_ID, json_fields::USR_TEXT => formula_names::SCALE_TO_SEC_EXP], $api_msg);
+        $t->assert($test_name, $frm->usr_text, formula_names::SCALE_TO_SEC_EXP);
+        // negative: no conversion with the terms of the database, which would keep its internal error on the message
+        $test_name = '... without a database read';
+        $t->assert($test_name, $api_msg->log_test_txt, '');
 
         $t->subheader($ts . 'api json array');
 
@@ -304,6 +330,129 @@ class formula_tests
         $t->assert($test_name, $fld_to_url[formula_fields::FLD_LATEX] ?? '', url_var::LATEX);
         $test_name = 'the system-set last update time has no url var, because no form may post it';
         $t->assert_key_not_exists($test_name, fields::FLD_LAST_UPDATE, $fld_to_url);
+
+        // a unit that the formula names on the left side e.g. "annual production" "TWh" is the unit of its result
+        $t->subheader($ts . 'result phrases');
+        $test_name = 'the unit that a formula names stays the unit of its result after a division';
+        $frm_div = $t_frm->formula();
+        $frm_div->ref_text_r = chars::CHAR_CALC . '{w' . word_names::GRAM_ID . '}' . chars::DIV . '{w' . word_names::KWH_ID . '}';
+        $res_unit = new result($t->usr1);
+        $src_lst = new phrase_list($t->usr1);
+        $src_lst->add($t_wrd->word_gram()->phrase());
+        $res_unit->grp()->set_phrase_list($src_lst);
+        $unit_lst = new phrase_list($t->usr1);
+        $unit_lst->add($t_wrd->word_kwh()->phrase());
+        $frm_div->apply_result_phrases($res_unit, $unit_lst, $msg);
+        $res_names = $res_unit->grp()->phrase_list()->names();
+        $t->assert_contains($test_name, $res_names, [word_names::KWH]);
+        $test_name = '... and replaces the unit of the operands';
+        $t->assert_contains_not($test_name, $res_names, [word_names::GRAM]);
+        $msg->reset();
+        // negative: a division without a named unit removes the unit of the operands and adds none
+        $test_name = 'a division without a named unit gives a result without unit';
+        $res_ratio = new result($t->usr1);
+        $res_ratio->grp()->set_phrase_list(clone $src_lst);
+        $frm_div->apply_result_phrases($res_ratio, new phrase_list($t->usr1), $msg);
+        $ratio_names = $res_ratio->grp()->phrase_list()->names();
+        $t->assert_contains_not($test_name, $ratio_names, [word_names::GRAM]);
+        $msg->reset();
+
+        // a list function also sums the results of its operand e.g. the value that a beneficiary receives per row of a walk
+        $t->subheader($ts . 'list numbers');
+        $test_name = 'a list function takes the values and the results of its operand';
+        $t_val = new test_values($t);
+        $t_res = new test_results($t);
+        $frm_sum = $t_frm->formula();
+        $frm_other = new formula($t->usr1);
+        $frm_other->set(formula_names::CITY_POPULATION_ID, formula_names::CITY_POPULATION);
+        $zh = $t_wrd->word_zh()->phrase();
+        $inh = $t_wrd->word_inhabitant()->phrase();
+        // the value and the result differ by a phrase each, so that neither includes all phrases of the other
+        $y19 = $t_wrd->word_2019()->phrase();
+        $val_lst = new value_list($t->usr1);
+        $val_lst->add($t_val->value_for_phrases([$zh, $inh, $y19], 10));
+        $res_lst = new result_list($t->usr1);
+        $res_other = $t_res->result_for_phrases([$zh, $inh, $t_wrd->word_mayor()->phrase()], 20);
+        $res_other->set_formula($frm_other);
+        $res_lst->add($res_other);
+        $no_kinds = new phrase_kinds();
+        $wanted = array_map('strval', [$zh->id(), $inh->id()]);
+        $nums = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted));
+        $t->assert($test_name, $nums, [10.0, 20.0]);
+        // negative: a result of the phrases of a value is the same fact, and the value wins like for one operand
+        $test_name = '... but not a result of the same phrases as a value';
+        $res_lst->add($t_res->result_for_phrases([$zh, $inh, $y19], 30));
+        $nums_fact = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted));
+        $t->assert($test_name, $nums_fact, [10.0, 20.0]);
+        // negative: a number with all phrases of another and more is the same fact with a qualifier e.g. the expected count
+        $test_name = '... and not a number that includes all phrases of another number';
+        $res_lst->add($t_res->result_for_phrases([$zh, $inh, $t_wrd->word_mayor()->phrase(), $t_wrd->word_canton()->phrase()], 50));
+        $nums_more = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted));
+        $t->assert($test_name, $nums_more, [10.0, 20.0]);
+        // negative: the stored number of the formula that is calculated is its result before this calculation
+        $test_name = '... and never a result of the formula that is calculated';
+        $res_own = $t_res->result_for_phrases([$zh, $inh, $t_wrd->word_minor()->phrase()], 40);
+        $res_own->set_formula($frm_sum);
+        $res_lst->add($res_own);
+        $nums_own = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted));
+        $t->assert($test_name, $nums_own, [10.0, 20.0]);
+        // a number of a kind of a wanted phrase e.g. the walk row of LISP for the stocks, here Zurich for the cities
+        $test_name = 'a list function takes the numbers of a kind of a wanted phrase';
+        $city_id = (string)$t_wrd->word_city()->phrase()->id();
+        $knd = new phrase_kinds(phrase_kinds::with_link([], (string)$zh->id(), $city_id));
+        $wanted_city = [$city_id, (string)$inh->id()];
+        $nums_kind = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $knd, $wanted_city));
+        $t->assert($test_name, $nums_kind, [10.0, 20.0]);
+        // negative: without the is a link no number names the city
+        $test_name = '... but only by an is a link';
+        $nums_no_kind = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted_city));
+        $t->assert($test_name, $nums_no_kind, []);
+
+        // a number of the user makes the result one of the user, without a standard result of the same number
+        $t->subheader($ts . 'several figures');
+        $test_name = 'the first figure of a user value makes the result one of the user';
+        $t_fig = new test_figures($t);
+        $fig_usr = $t_fig->figure_value($msg);
+        $fig_usr->obj()->set_symbol(formula_names::SCALE_TO_SEC_MINUTE_SYMBOL);
+        $fig_usr->obj()->usr_cfg_id = $t->usr1->id();
+        $res_first = $t_res->result_simple();
+        $res_first->num_text = formula_names::SCALE_TO_SEC_EXP_REF_R;
+        $frm_sum->fill_first_figure($res_first, $fig_usr);
+        $t->assert_false($test_name, $res_first->is_std());
+        $test_name = '... but a standard value keeps it standard';
+        $fig_std = $t_fig->figure_value($msg);
+        $fig_std->obj()->set_symbol(formula_names::SCALE_TO_SEC_MINUTE_SYMBOL);
+        $res_first_std = $t_res->result_simple();
+        $res_first_std->num_text = formula_names::SCALE_TO_SEC_EXP_REF_R;
+        $frm_sum->fill_first_figure($res_first_std, $fig_std);
+        $t->assert_true($test_name, $res_first_std->is_std());
+        $test_name = 'a next figure of a user value adds only the result of the user';
+        $res_lst_next = new result_list($t->usr1);
+        $res_master = $t_res->result_simple();
+        $res_master->num_text = formula_names::SCALE_TO_SEC_EXP_REF_R;
+        $frm_sum->fill_next_figure($res_lst_next, clone $res_master, $res_master, $fig_usr);
+        $next_count = count($res_lst_next->lst());
+        $t->assert($test_name, $next_count, 1);
+        $test_name = '... which is not standard';
+        $res_next = $res_lst_next->lst()[0];
+        $t->assert_false($test_name, $res_next->is_std());
+        $test_name = '... and the next result of a standard value is standard';
+        $res_lst_std = new result_list($t->usr1);
+        $frm_sum->fill_next_figure($res_lst_std, clone $res_master, $res_master, $fig_std);
+        $res_next_std = $res_lst_std->lst()[0];
+        $t->assert_true($test_name, $res_next_std->is_std());
+
+        $t->subheader($ts . 'stored expression check');
+        // both texts of a formula are stored, so a reference text that the expression does not give any more is reported
+        $test_name = 'a stored reference text that the expression gives is not reported';
+        $frm_chk = $t_frm->formula();
+        $chk_msg = new user_message($t->usr1);
+        $frm_chk->expression($chk_msg, $t_trm->term_list_time());
+        $t->assert_true($test_name, $chk_msg->is_ok());
+        $test_name = '... but a stored reference text that differs is reported with the formula name';
+        $frm_chk->ref_text = formula_names::SCALE_TO_SEC_EXP_REF_SHORT_SYMBOL;
+        $frm_chk->expression($chk_msg, $t_trm->term_list_time());
+        $t->assert_msg_false($test_name, $chk_msg, formula_names::SCALE_TO_SEC);
 
         $t->subheader($ts . 'partial update expression handling');
         // the stored formula as loaded from the database, carrying its expression

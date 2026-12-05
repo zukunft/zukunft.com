@@ -99,7 +99,7 @@
    "id": 105,
    "protection": "admin_protection",
    "name": "year",
-   "description": "A year is the time taken for astronomical objects to complete one orbit. For example, a year on Earth is the time taken for Earth to revolve around the Sun.",
+   "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.",
    "type_code_id": "time",
    "type": "time"
   },
@@ -345,7 +345,7 @@
   {
    "id": 210,
    "name": "group",
-   "description": "the social source of external information, i.e. the four peer actors",
+   "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table",
    "type_code_id": "default"
   },
   {
@@ -426,7 +426,7 @@
   {
    "id": 282,
    "name": "column",
-   "description": "a vertical structural element that carries compressive loads",
+   "description": "a vertical arrangement e.g. the column of a table or a pillar of a building",
    "type_code_id": "default"
   },
   {

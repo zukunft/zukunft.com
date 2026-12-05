@@ -1,8 +1,7 @@
 {
-  "$schema": "https://zukunft.com/json/value?v=0.0.4",
   "description": "How far would the Swiss livestock population have to shrink to work without substantial feed imports? Feed balance, current herd sizes and two published scenarios (domestic-feed-only and optimal-land-use).",
   "version": "0.0.3",
-  "data-version": "0.0.1",
+  "data_version": "0.0.1",
   "words": [
     {
       "name": "switzerland",
@@ -66,8 +65,11 @@
       "name": "industry"
     },
     {
-      "name": "by-product",
-      "description": "a material that a process yields beside its main product"
+      "name": "by",
+      "description": "of a thing, secondary and beside the main one"
+    },
+    {
+      "name": "product"
     },
     {
       "name": "yield"
@@ -165,6 +167,19 @@
     {
       "name": "2025",
       "description": "calendar year 2025"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "tonne"
+    },
+    {
+      "name": "kilogram"
+    },
+    {
+      "name": "percent",
+      "type": "percent"
     }
   ],
   "triples": [
@@ -215,6 +230,13 @@
       "from": "industry",
       "verb": "of",
       "to": "food"
+    },
+    {
+      "name": "by-product",
+      "from": "product",
+      "verb": "kind of",
+      "to": "by",
+      "description": "a material that a process yields beside its main product"
     },
     {
       "name": "food industry by-product",
@@ -416,11 +438,10 @@
         "animal feed",
         "dry matter",
         "mass",
-        "2023"
+        "2023",
+        "tonne"
       ],
       "number": 7744000,
-      "unit": "tonne",
-      "tag": "measured value",
       "source": "agristat feed balance 2023"
     },
     {
@@ -429,11 +450,10 @@
         "animal feed",
         "domestic share",
         "share",
-        "2023"
+        "2023",
+        "percent"
       ],
-      "number": 82.4,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.824,
       "source": "agristat feed balance 2023"
     },
     {
@@ -442,11 +462,10 @@
         "concentrate feed",
         "dry matter",
         "mass",
-        "2023"
+        "2023",
+        "tonne"
       ],
       "number": 1823000,
-      "unit": "tonne",
-      "tag": "measured value",
       "source": "agristat feed balance 2023"
     },
     {
@@ -455,11 +474,10 @@
         "roughage",
         "dry matter",
         "mass",
-        "2023"
+        "2023",
+        "tonne"
       ],
       "number": 5921000,
-      "unit": "tonne",
-      "tag": "measured value",
       "source": "agristat feed balance 2023"
     },
     {
@@ -467,11 +485,10 @@
         "switzerland",
         "roughage",
         "domestic share",
-        "share"
+        "share",
+        "percent"
       ],
-      "number": 98,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.98,
       "source": "blv fact sheet fair food"
     },
     {
@@ -479,11 +496,10 @@
         "switzerland",
         "concentrate feed",
         "domestic share",
-        "share"
+        "share",
+        "percent"
       ],
-      "number": 39,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.39,
       "source": "blv fact sheet fair food"
     },
     {
@@ -491,11 +507,10 @@
         "switzerland",
         "animal feed",
         "import",
-        "mass"
+        "mass",
+        "tonne"
       ],
       "number": 1400000,
-      "unit": "tonne",
-      "tag": "measured value",
       "source": "greenpeace feed report 2023"
     },
     {
@@ -504,11 +519,10 @@
         "concentrate feed",
         "protein",
         "import",
-        "share"
+        "share",
+        "percent"
       ],
-      "number": 70,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.7,
       "source": "greenpeace feed report 2023"
     },
     {
@@ -520,8 +534,6 @@
         "2025"
       ],
       "number": 1528177,
-      "unit": "animal",
-      "tag": "measured value",
       "source": "bfs farm structure survey 2025"
     },
     {
@@ -533,8 +545,6 @@
         "2025"
       ],
       "number": 672000,
-      "unit": "animal",
-      "tag": "measured value",
       "source": "bfs farm structure survey 2025"
     },
     {
@@ -546,8 +556,6 @@
         "2025"
       ],
       "number": 524400,
-      "unit": "animal",
-      "tag": "measured value",
       "source": "bfs farm structure survey 2025"
     },
     {
@@ -559,8 +567,6 @@
         "2025"
       ],
       "number": 1257700,
-      "unit": "animal",
-      "tag": "measured value",
       "source": "bfs farm structure survey 2025"
     },
     {
@@ -568,11 +574,10 @@
         "switzerland",
         "cattle",
         "remaining share",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent"
       ],
-      "number": 85,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.85,
       "source": "greenpeace feed report 2023"
     },
     {
@@ -580,11 +585,10 @@
         "switzerland",
         "sheep and goat",
         "remaining share",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent"
       ],
-      "number": 94,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.94,
       "source": "greenpeace feed report 2023"
     },
     {
@@ -592,11 +596,10 @@
         "switzerland",
         "pig",
         "remaining share",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent"
       ],
-      "number": 39,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.39,
       "source": "greenpeace feed report 2023"
     },
     {
@@ -604,11 +607,10 @@
         "switzerland",
         "poultry",
         "remaining share",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent"
       ],
-      "number": 17,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.17,
       "source": "greenpeace feed report 2023"
     },
     {
@@ -616,11 +618,10 @@
         "switzerland",
         "milk",
         "per capita",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "kilogram"
       ],
       "number": 349,
-      "unit": "kilogram",
-      "tag": "measured value",
       "source": "greenpeace feed report 2023"
     },
     {
@@ -628,11 +629,10 @@
         "switzerland",
         "meat",
         "per capita",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "kilogram"
       ],
       "number": 21,
-      "unit": "kilogram",
-      "tag": "measured value",
       "source": "greenpeace feed report 2023"
     },
     {
@@ -643,8 +643,6 @@
         "optimal land use scenario"
       ],
       "number": 61411,
-      "unit": "livestock unit",
-      "tag": "measured value",
       "source": "probst 2023 optimal land use"
     },
     {
@@ -652,11 +650,10 @@
         "switzerland",
         "pig",
         "remaining share",
-        "optimal land use scenario"
+        "optimal land use scenario",
+        "percent"
       ],
-      "number": 35,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.35,
       "source": "probst 2023 optimal land use"
     },
     {
@@ -667,8 +664,6 @@
         "optimal land use scenario"
       ],
       "number": 545485,
-      "unit": "animal",
-      "tag": "measured value",
       "source": "probst 2023 optimal land use"
     },
     {
@@ -676,11 +671,10 @@
         "switzerland",
         "cow",
         "remaining share",
-        "optimal land use scenario"
+        "optimal land use scenario",
+        "percent"
       ],
-      "number": 80,
-      "unit": "percent",
-      "tag": "measured value",
+      "number": 0.8,
       "source": "probst 2023 optimal land use"
     },
     {
@@ -688,11 +682,10 @@
         "switzerland",
         "poultry",
         "remaining share",
-        "optimal land use scenario"
+        "optimal land use scenario",
+        "percent"
       ],
       "number": 0,
-      "unit": "percent",
-      "tag": "measured value",
       "source": "probst 2023 optimal land use"
     },
     {
@@ -702,11 +695,10 @@
         "animal feed",
         "dry matter",
         "mass",
-        "optimal land use scenario"
+        "optimal land use scenario",
+        "tonne"
       ],
       "number": 5908374,
-      "unit": "tonne",
-      "tag": "measured value",
       "source": "probst 2023 optimal land use"
     },
     {
@@ -714,11 +706,10 @@
         "switzerland",
         "food industry by-product",
         "dry matter",
-        "mass"
+        "mass",
+        "tonne"
       ],
       "number": 321541,
-      "unit": "tonne",
-      "tag": "measured value",
       "source": "probst 2023 optimal land use"
     },
     {
@@ -728,11 +719,10 @@
         "concentrate feed",
         "dry matter",
         "mass",
-        "optimal land use scenario"
+        "optimal land use scenario",
+        "kilogram"
       ],
       "number": 300,
-      "unit": "kilogram",
-      "tag": "measured value",
       "source": "probst 2023 optimal land use"
     },
     {
@@ -740,26 +730,22 @@
         "switzerland",
         "farm animal",
         "livestock unit",
-        "present state"
+        "present state",
+        "assumed"
       ],
       "number": 1380000,
-      "unit": "livestock unit",
-      "tag": "assumed value",
-      "confidence": 0.5,
-      "source": "dialogue 2026-09-01"
+      "description": "estimate of the dialogue 2026-09-01; confidence 0.5"
     },
     {
       "words": [
         "switzerland",
         "pig",
         "livestock unit",
-        "present state"
+        "present state",
+        "assumed"
       ],
       "number": 175460,
-      "unit": "livestock unit",
-      "tag": "assumed value",
-      "confidence": 0.8,
-      "source": "dialogue 2026-09-01"
+      "description": "estimate of the dialogue 2026-09-01; confidence 0.8"
     },
     {
       "words": [
@@ -767,13 +753,12 @@
         "farm animal",
         "livestock unit",
         "reduction",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent",
+        "assumed"
       ],
-      "number": 25,
-      "unit": "percent",
-      "tag": "assumed value",
-      "confidence": 0.55,
-      "source": "dialogue 2026-09-01"
+      "number": 0.25,
+      "description": "estimate of the dialogue 2026-09-01; confidence 0.55"
     },
     {
       "words": [
@@ -781,26 +766,24 @@
         "farm animal",
         "head count",
         "reduction",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent",
+        "assumed"
       ],
-      "number": 70,
-      "unit": "percent",
-      "tag": "assumed value",
-      "confidence": 0.5,
-      "source": "dialogue 2026-09-01"
+      "number": 0.7,
+      "description": "estimate of the dialogue 2026-09-01; confidence 0.5"
     },
     {
       "words": [
         "switzerland",
         "milk yield",
         "reduction",
-        "domestic feed only scenario"
+        "domestic feed only scenario",
+        "percent",
+        "assumed"
       ],
-      "number": 15,
-      "unit": "percent",
-      "tag": "assumed value",
-      "confidence": 0.6,
-      "source": "dialogue 2026-09-01"
+      "number": 0.15,
+      "description": "estimate of the dialogue 2026-09-01; confidence 0.6"
     }
   ]
 }

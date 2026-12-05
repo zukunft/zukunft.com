@@ -58,6 +58,10 @@ class headless_browser
     // file MARIONETTE_PORT_FILE of the profile, and no question of LibreWolf for english pages
     const string MARIONETTE_PREFS = 'user_pref("marionette.port", 0);' . "\n"
         . 'user_pref("privacy.spoof_english", 1);' . "\n";
+    // the settings of the profile for a timer of the page that measures a script, because the protection against
+    // fingerprinting of LibreWolf rounds performance.now() to 16.67 ms, e.g. for the recalc times (recalc_times.php)
+    const string PRECISE_TIME_PREFS = 'user_pref("privacy.resistFingerprinting", false);' . "\n"
+        . 'user_pref("privacy.reduceTimerPrecision", false);' . "\n";
     const string MARIONETTE_PORT_FILE = 'MarionetteActivePort';
     const string MARIONETTE_HOST = '127.0.0.1';
     // the seconds to wait for the start, an answer and the end of the browser
@@ -71,14 +75,36 @@ class headless_browser
     const int DUMP_TIME_BUDGET = 5000;
     // the page that Marionette opens between two pages, so that a page that differs only by the hash is loaded again
     const string BLANK = 'about:blank';
+    // the time zone of every browser, so that a time of a page script e.g. the timestamp of "Download FX" is the same
+    // on each machine and with each browser; LibreWolf reports UTC anyway, because it resists fingerprinting
+    const string TIME_ZONE = 'TZ=UTC';
 
     private string $cmd = '';
     private string $kind = '';
     private string $profile = '';
     private int $pid = 0;
+    private bool $precise_time;
     // the socket of Marionette and the id of the last command
     private mixed $socket = null;
     private int $cmd_id = 0;
+
+    /**
+     * @param bool $precise_time true for a timer of the page that measures a script, false for the settings of the
+     *                           other tests
+     */
+    function __construct(bool $precise_time = false)
+    {
+        $this->precise_time = $precise_time;
+    }
+
+    /**
+     * @return bool true if a page script measures in real time with a precise timer, which only Marionette gives,
+     *              because chromium dumps the page in a virtual time
+     */
+    function has_precise_time(): bool
+    {
+        return $this->precise_time and $this->kind == self::MARIONETTE;
+    }
 
     /**
      * start the first browser found, which for Marionette starts the browser with a temporary profile
@@ -125,7 +151,7 @@ class headless_browser
                 . ' wait();';
             $result = $this->command('WebDriver:ExecuteAsyncScript', ['script' => $script, 'args' => [$id]]);
         } elseif ($this->kind == self::DUMP_DOM) {
-            $cmd = escapeshellarg($this->cmd) . ' --headless --disable-gpu --allow-file-access-from-files'
+            $cmd = self::TIME_ZONE . ' ' . escapeshellarg($this->cmd) . ' --headless --disable-gpu --allow-file-access-from-files'
                 . ' --virtual-time-budget=' . self::DUMP_TIME_BUDGET
                 . ' --dump-dom ' . escapeshellarg($url) . ' 2>/dev/null';
             $dom = shell_exec($cmd) ?? '';
@@ -211,8 +237,9 @@ class headless_browser
     {
         $this->profile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('headless_browser_');
         mkdir($this->profile);
-        file_put_contents($this->profile . DIRECTORY_SEPARATOR . 'user.js', self::MARIONETTE_PREFS);
-        $cmd = escapeshellarg($this->cmd) . ' --headless --marionette --no-remote --profile '
+        file_put_contents($this->profile . DIRECTORY_SEPARATOR . 'user.js',
+            self::MARIONETTE_PREFS . ($this->precise_time ? self::PRECISE_TIME_PREFS : ''));
+        $cmd = self::TIME_ZONE . ' ' . escapeshellarg($this->cmd) . ' --headless --marionette --no-remote --profile '
             . escapeshellarg($this->profile) . ' > /dev/null 2>&1 & echo $!';
         $this->pid = (int)shell_exec($cmd);
         $port_file = $this->profile . DIRECTORY_SEPARATOR . self::MARIONETTE_PORT_FILE;

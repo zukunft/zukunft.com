@@ -35,11 +35,13 @@
       "name": "goal"
     },
     {
+      "name": "hide"
+    },
+    {
       "name": "implementation"
     },
     {
-      "name": "one-click-hide",
-      "description": "Feature that hides a contribution via a single reversible click"
+      "name": "one"
     },
     {
       "name": "Plato"
@@ -95,7 +97,7 @@
     {
       "words": [
         "implementation cost",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.6
     },
@@ -111,7 +113,7 @@
     {
       "words": [
         "P(publishers implement | annoyed)",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.3
     },
@@ -127,7 +129,7 @@
     {
       "words": [
         "P(publishers throttle | annoyed)",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.3
     },
@@ -143,7 +145,7 @@
     {
       "words": [
         "Single-Attempt Failure Rate",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.4
     },
@@ -159,7 +161,7 @@
     {
       "words": [
         "Bus Factor zukunft.com",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.7
     }
@@ -261,6 +263,19 @@
       "from": "Annoyance Test Republik",
       "verb": "is single attempt in",
       "to": "Single-Attempt Failure Rate"
+    },
+    {
+      "name": "one-click",
+      "from": "click",
+      "verb": "kind of",
+      "to": "one"
+    },
+    {
+      "name": "one-click-hide",
+      "from": "hide",
+      "verb": "kind of",
+      "to": "one-click",
+      "description": "Feature that hides a contribution via a single reversible click"
     },
     {
       "from": "Annoyance Test Republik",

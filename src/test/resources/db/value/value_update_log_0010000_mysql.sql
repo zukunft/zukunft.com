@@ -13,4 +13,4 @@ PREPARE value_update_log_0010000_call FROM
     'SELECT value_update_log_0010000 (?)';
 
 SELECT value_update_log_0010000
-       ('06+0S+0U+10+12+1I+1R+');
+       ('07+1V+1X+23+25+2L+2U+');

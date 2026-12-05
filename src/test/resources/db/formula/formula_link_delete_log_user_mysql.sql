@@ -32,5 +32,5 @@ SELECT formula_link_delete_log_user
         'minute',
         1,
         2,
-        100,
+        101,
         1);

@@ -3,11 +3,12 @@
   "data_version": "0.0.1",
   "description": "CO2-eq burden and cost breakdown for recycling aluminium (remelting scrap) using hydropower electricity, compared against primary production and the current market price. Sourced findings carry their source; conjectures are tagged 'assumed value' with numeric confidence.",
   "words": [
-    {"name": "3-month", "description": "the three-month forward contract of the London Metal Exchange"},
+    {"name": "3"},
     {"name": "aluminium"},
     {"name": "assumed"},
     {"name": "burden"},
-    {"name": "CO2-eq", "description": "carbon dioxide equivalent"},
+    {"name": "CO2"},
+    {"name": "equivalent"},
     {"name": "confidence", "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."},
     {"name": "conversion"},
     {"name": "cost"},
@@ -16,22 +17,20 @@
     {"name": "electricity"},
     {"name": "energy"},
     {"name": "EUR", "description": "Is a symbol for euro"},
-    {"name": "EUR/t", "description": "Is a symbol for euros per metric tonne"},
+    {"name": "fired"},
     {"name": "fraction", "description": "Unit basis: a dimensionless share between 0 and 1"},
     {"name": "furnace"},
     {"name": "g", "description": "Is a symbol for gram"},
-    {"name": "gas-fired"},
-    {"name": "gCO2eq/kWh", "description": "Is a symbol for grams of CO2 equivalent per kilowatt-hour"},
+    {"name": "gas"},
     {"name": "hydropower"},
     {"name": "input"},
     {"name": "kg", "description": "Is a symbol for kilogram"},
-    {"name": "kgCO2eq/t", "description": "Is a symbol for kilograms of CO2 equivalent per tonne"},
     {"name": "kWh", "description": "Is a symbol for kilowatt-hour"},
     {"name": "LME", "description": "London Metal Exchange"},
     {"name": "loss"},
     {"name": "melt"},
+    {"name": "month"},
     {"name": "MWh", "description": "Is a symbol for megawatt-hour"},
-    {"name": "MWh/t", "description": "Is a symbol for megawatt-hours per tonne"},
     {"name": "premium"},
     {"name": "price"},
     {"name": "primary"},
@@ -42,13 +41,12 @@
     {"name": "secondary"},
     {"name": "specific"},
     {"name": "t", "description": "Is a symbol for tonne"},
-    {"name": "tCO2eq/t", "description": "Is a symbol for tonnes of CO2 equivalent per tonne"},
     {"name": "tonne"},
     {"name": "USD", "description": "Is a symbol for US dollar"},
-    {"name": "USD/t", "description": "Is a symbol for US dollars per metric tonne"},
     {"name": "value", "description": "a stored number; reference the provenance qualifier triple, not this bare word"}
   ],
   "triples": [
+    {"name": "CO2-eq", "description": "carbon dioxide equivalent", "from": "equivalent", "verb": "of", "to": "CO2"},
     {
       "name": "aluminium recycling",
       "from": "recycling",
@@ -116,6 +114,13 @@
     },
     {"name": "LME price", "from": "price", "verb": "of", "to": "LME"},
     {
+      "name": "3-month",
+      "from": "month",
+      "verb": "of",
+      "to": "3",
+      "description": "the three-month forward contract of the London Metal Exchange"
+    },
+    {
       "name": "LME 3-month price",
       "from": "LME price",
       "verb": "kind of",
@@ -129,6 +134,7 @@
       "to": "regional",
       "description": "Surcharge on top of the LME base for physical delivery, e.g. duty-paid European billet premium"
     },
+    {"name": "gas-fired", "from": "fired", "verb": "with", "to": "gas"},
     {
       "name": "gas-fired furnace",
       "from": "furnace",
@@ -153,25 +159,20 @@
       "description": "Energy used for recycling as a fraction of energy used for primary production"
     },
     {"name": "kg CO2-eq", "from": "kg", "verb": "of", "to": "CO2-eq"},
-    {"from": "kg CO2-eq", "verb": "per", "to": "tonne", "description": "Kilograms of CO2 equivalent per tonne of aluminium output"},
-    {"name": "kgCO2eq/t (unit symbol)", "from": "kgCO2eq/t", "verb": "is symbol for", "to": "kg CO2-eq per tonne"},
+    {"name": "kgCO2eq/t", "from": "kg CO2-eq", "verb": "per", "to": "tonne", "description": "Kilograms of CO2 equivalent per tonne of aluminium output"},
     {"name": "t CO2-eq", "from": "t", "verb": "of", "to": "CO2-eq"},
-    {"from": "t CO2-eq", "verb": "per", "to": "tonne", "description": "Tonnes of CO2 equivalent per tonne of aluminium output"},
-    {"name": "tCO2eq/t (unit symbol)", "from": "tCO2eq/t", "verb": "is symbol for", "to": "t CO2-eq per tonne"},
-    {"from": "MWh", "verb": "per", "to": "tonne", "description": "Megawatt-hours of electricity per tonne of output"},
-    {"name": "MWh/t (unit symbol)", "from": "MWh/t", "verb": "is symbol for", "to": "MWh per tonne"},
+    {"name": "tCO2eq/t", "from": "t CO2-eq", "verb": "per", "to": "tonne", "description": "Tonnes of CO2 equivalent per tonne of aluminium output"},
+    {"name": "MWh/t", "from": "MWh", "verb": "per", "to": "tonne", "description": "Megawatt-hours of electricity per tonne of output"},
     {"name": "g CO2-eq", "from": "g", "verb": "of", "to": "CO2-eq"},
     {
+      "name": "gCO2eq/kWh",
       "from": "g CO2-eq",
       "verb": "per",
       "to": "kWh",
       "description": "Grams of CO2 equivalent per kilowatt-hour of electricity (lifecycle emission factor)"
     },
-    {"name": "gCO2eq/kWh (unit symbol)", "from": "gCO2eq/kWh", "verb": "is symbol for", "to": "g CO2-eq per kWh"},
-    {"from": "USD", "verb": "per", "to": "tonne", "description": "US dollars per metric tonne"},
-    {"name": "USD/t (unit symbol)", "from": "USD/t", "verb": "is symbol for", "to": "USD per tonne"},
-    {"from": "EUR", "verb": "per", "to": "tonne", "description": "Euros per metric tonne"},
-    {"name": "EUR/t (unit symbol)", "from": "EUR/t", "verb": "is symbol for", "to": "EUR per tonne"},
+    {"name": "USD/t", "from": "USD", "verb": "per", "to": "tonne", "description": "US dollars per metric tonne"},
+    {"name": "EUR/t", "from": "EUR", "verb": "per", "to": "tonne", "description": "Euros per metric tonne"},
     {
       "name": "confidence value",
       "from": "value",
@@ -225,7 +226,7 @@
       "description": "Derived from ~5% of ~14 MWh/t primary; remelting electricity typically 0.6-0.7 MWh/t. Range 0.6-0.7."
     },
     {
-      "words": ["specific electricity demand", "aluminium recycling", "MWh/t", "confidence value"],
+      "words": ["specific electricity demand", "aluminium recycling", "MWh/t", "confidence"],
       "number": 0.7,
       "description": "Subjective probability that the assumed 0.65 MWh/t is the right value within the range 0.6-0.7."
     },
@@ -241,7 +242,7 @@
       "description": "Lifecycle emission factor for hydropower, typical range 10-24 gCO2eq/kWh; midpoint used."
     },
     {
-      "words": ["CO2-eq burden", "hydropower electricity", "gCO2eq/kWh", "confidence value"],
+      "words": ["CO2-eq burden", "hydropower electricity", "gCO2eq/kWh", "confidence"],
       "number": 0.6,
       "description": "Subjective probability that the assumed 17 gCO2eq/kWh is the right value within the range 10-24."
     },
@@ -251,7 +252,7 @@
       "description": "Hypothetical case: ALL energy electric from hydropower, only material/dross losses remain. Range 50-150 kg/t."
     },
     {
-      "words": ["CO2-eq burden", "aluminium recycling", "hydropower electricity", "electric furnace", "kgCO2eq/t", "confidence value"],
+      "words": ["CO2-eq burden", "aluminium recycling", "hydropower electricity", "electric furnace", "kgCO2eq/t", "confidence"],
       "number": 0.4,
       "description": "Subjective probability that the assumed 90 kg CO2-eq/t is the right value within the range 50-150."
     },
@@ -276,7 +277,7 @@
         "electric furnace",
         "kgCO2eq/t",
         "specific electricity demand",
-        "confidence value"
+        "confidence"
       ],
       "number": 0.6,
       "description": "Subjective probability that the assumed 12 kg CO2-eq/t is the right value within the range 7-16."
@@ -287,7 +288,7 @@
       "description": "Realistic full balance for secondary aluminium with gas-fired remelt furnace. Range ~300-600 kg/t. Contrast to the hydropower electric case."
     },
     {
-      "words": ["CO2-eq burden", "aluminium recycling", "gas-fired furnace", "kgCO2eq/t", "confidence value"],
+      "words": ["CO2-eq burden", "aluminium recycling", "gas-fired furnace", "kgCO2eq/t", "confidence"],
       "number": 0.5,
       "description": "Subjective probability that the assumed 450 kg CO2-eq/t is the right value within the range 300-600."
     },
@@ -321,7 +322,7 @@
       "description": "Scrap typically 70-95% of LME depending on quality. At LME ~3150 that is ~2200-3000 USD/t. Midpoint used."
     },
     {
-      "words": ["scrap input cost", "aluminium recycling", "USD/t", "confidence value"],
+      "words": ["scrap input cost", "aluminium recycling", "USD/t", "confidence"],
       "number": 0.4,
       "description": "Subjective probability that the assumed 2600 USD/t is the right value within the range 2200-3000."
     },
@@ -331,7 +332,7 @@
       "description": "Total conversion margin excluding metal value: energy ~40-60, melt loss, labour, salts, pretreatment, maintenance. Range ~150-400 EUR/t."
     },
     {
-      "words": ["conversion cost", "aluminium recycling", "EUR/t", "confidence value"],
+      "words": ["conversion cost", "aluminium recycling", "EUR/t", "confidence"],
       "number": 0.4,
       "description": "Subjective probability that the assumed 275 EUR/t is the right value within the range 150-400."
     },
@@ -341,7 +342,7 @@
       "description": "Electricity cost component of conversion: 0.65 MWh/t at ~60-100 EUR/MWh industrial. Small share of total conversion cost."
     },
     {
-      "words": ["CO2-eq burden", "aluminium recycling", "hydropower electricity", "EUR/t", "specific electricity demand", "confidence value"],
+      "words": ["CO2-eq burden", "aluminium recycling", "hydropower electricity", "EUR/t", "specific electricity demand", "confidence"],
       "number": 0.5,
       "description": "Subjective probability that the assumed 50 EUR/t is the right value at 60-100 EUR/MWh industrial electricity."
     },
@@ -351,7 +352,7 @@
       "description": "Dross and oxidation loss during remelting, typically 2-8%. Midpoint used; often the largest hidden cost block."
     },
     {
-      "words": ["melt loss", "aluminium recycling", "fraction", "confidence value"],
+      "words": ["melt loss", "aluminium recycling", "fraction", "confidence"],
       "number": 0.5,
       "description": "Subjective probability that the assumed 5% melt loss is the right value within the range 2-8%."
     }

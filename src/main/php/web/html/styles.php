@@ -98,6 +98,10 @@ class styles
     // centred, so the heading stays prominent while the inline action stays unobtrusive
     const string HEADING_ICON_INLINE = 'heading-icon-inline';
 
+    // bootstrap css classes of the title of a group of rows within a form e.g. the references of the add word
+    // view: bold and with space before it, so that it separates the rows from the fields above
+    const string FORM_SECTION_TITLE = 'mt-4 fw-bold';
+
     // css class for an add or change icon link beside a form field e.g. behind the source selector:
     // the size of the field label, so the icon is easy to hit
     const string FORM_ICON_INLINE = 'form-icon-inline';
@@ -114,6 +118,10 @@ class styles
     const string CALC_BUTTON_SAVE = 'btn-outline-primary btn-space px-3';
     // the button that adds an instance of a repeated input of a calculator page
     const string CALC_BUTTON_ADD = 'btn-outline-primary btn-sm';
+    // a preset of the server page, a link like the preset button of the browser page (calculator_json.js STYLE.addButton)
+    const string CALC_PRESET = 'btn btn-outline-primary btn-sm';
+    // the block of the presets below the heading of the inputs (calculator_json.js STYLE.presets)
+    const string CALC_PRESETS = 'presets';
     // a button of a list or a detail table of a calculator page e.g. download
     const string CALC_BUTTON = 'btn-outline-primary';
     // the same for a link e.g. the pdf report, and the two buttons per line of the input list (style_html.css)
@@ -195,6 +203,8 @@ class styles
     const string CALC_STATUS_OK = 'pill ok';
     const string CALC_STATUS_FAIL = 'pill fail';
     const string CALC_SCROLL = 'scroll';
+    // the result table of a calculator page, whose number columns have the same width e.g. each beneficiary and the total
+    const string CALC_RESULT_TABLE = 'result';
     const string CALC_SECTION = 'sec';
     const string CALC_KEY = 'key';
     const string CALC_SUB = 'sub';
@@ -207,6 +217,14 @@ class styles
     const string CALC_NUM = 'num';
     const string CALC_REF = 'ref';
     const string CALC_REPORT_FRAME = 'report-frame';
+    // the box with a label and an input per value of a field phrase that differ only by their unit e.g. the exchange rates
+    const string CALC_RATE_BOX = 'fx';
+    // the collapsed box with a table as csv, without a css rule of its own, which the pdf report leaves out
+    const string CALC_COPY = 'copy';
+    // the copy buttons of a table e.g. "Copy as zukunft.com JSON" and "Copy as CSV" in one line on the right
+    const string CALC_COPY_ACTIONS = 'copy-actions';
+    // the bootstrap class of an element over the full width of its parent e.g. the text area of the csv box
+    const string FULL_WIDTH = 'w-100';
     const string CALC_VERDICT = 'verdict';
     const string CALC_HEADLINE = 'headline';
     const string CALC_METER = 'meter';
@@ -215,6 +233,9 @@ class styles
     const string CALC_POSITIVE = 'pos';
     const string CALC_NEGATIVE = 'neg';
     const string CALC_MORE = 'more';
+    // the collapsed sensitivity table, the same as STYLE.sensitivity of calculator_json.js and SENSITIVITY_STYLE of
+    // calculator.js, which empties its cells after an input
+    const string CALC_SENSITIVITY = 'sensitivity';
     const string CALC_NOTES = 'notes';
     const string CALC_SOURCES = 'src';
     // the host of the calculator editor, which calculator_editor.css formats

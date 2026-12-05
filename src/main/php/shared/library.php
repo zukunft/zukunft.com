@@ -186,6 +186,10 @@ class library
     const string JSON_SCRIPT_TAG = '/^<script\b[^>]*\btype="application\/json"[^>]*>$/i';
     // the same tag inside a page, behind which the json of the script follows (compact_json_scripts)
     const string JSON_SCRIPT_OPEN = '/<script\b[^>]*\btype="application\/json"[^>]*>/i';
+    // the elements whose start and end a browser shows as a block border and not as a space, so the white space next to
+    // them is only the layout of the source (html_to_markdown)
+    const string MD_BLOCK_TAGS = 'html|head|body|main|nav|table|thead|tbody|tfoot|tr|th|td|caption|ul|ol|li|dl|dt|dd'
+        . '|h[1-6]|p|div|br|hr|section|header|footer|article|aside|details|summary|form|fieldset|pre|blockquote';
 
     // to separate two string for the human-readable format
     const string SEPARATOR = ',';
@@ -215,6 +219,10 @@ class library
     const string PHP_TRACE_FILE_END = '.php(';
     // the sys_log function name used if no script name can be taken from the exception trace
     const string FUNCTION_UNKNOWN = 'unknown function';
+    // the number of functions that an internal error names as its callers (see caller_chain)
+    const int CALLER_DEPTH = 10;
+    // between two callers of the caller chain e.g. "word->load@expression.php:1155 < expression->load_word@..."
+    const string CALLER_SEPARATOR = ' < ';
 
     /*
      * internal const
@@ -899,8 +907,11 @@ class library
                 . 'ALTER TABLE ' . $m[2] . "\n    " . trim($m[3]);
         }
         // the general '-- -- <header> -- <body>' block e.g. 'table structure ...',
-        // 'indexes for table ...' or 'constraints for table ...'
-        if (preg_match('/^-- -- (.+?) -- (.*)$/s', $st, $m)) {
+        // 'indexes for table ...' or 'constraints for table ...';
+        // a table without a statement leaves its header directly before the next one
+        // e.g. 'indexes for table results_standard' before 'indexes for table results',
+        // so each header gets its own block and the statement is not folded into a comment
+        while (preg_match('/^-- -- (.+?) -- (.*)$/s', $st, $m)) {
             $prefix .= "--\n-- " . trim($m[1]) . "\n--\n\n";
             $st = trim($m[2]);
         }
@@ -1933,8 +1944,12 @@ class library
     function html_to_markdown(string $html_string): string
     {
         // collapse the whitespace between tags so the source layout (e.g. the line breaks
-        // and indentation between table rows) cannot add blank lines that break a markdown table
-        $result = preg_replace('/>\s+</', '><', $html_string);
+        // and indentation between table rows) cannot add blank lines that break a markdown table,
+        // but keep one space between two inline elements, which the browser shows e.g. between
+        // the links of the unit "CO2-eq kg"
+        $result = preg_replace('/>\s+</', '> <', $html_string);
+        $result = preg_replace('/(<\/?(?:' . self::MD_BLOCK_TAGS . ')\b[^>]*>) (?=<)/i', '$1', $result);
+        $result = preg_replace('/> (?=<\/?(?:' . self::MD_BLOCK_TAGS . ')\b)/i', '>', $result);
         // keep an icon as an inline-code placeholder of its css class so the next tag
         // removal does not drop it and the result stays valid markdown (an angle-bracket
         // placeholder would be hidden as an unknown html tag) e.g.
@@ -2805,7 +2820,7 @@ class library
     {
         if (is_array($target) and is_array($result)) {
             if ($result !== $target) {
-                $msg = $this->array_explain_missing($result, $target);
+                $msg = $this->array_explain_missing($result, $target, with_values: true);
             } else {
                 $msg = '';
             }
@@ -2825,13 +2840,16 @@ class library
      * @param array $target the part that must at least be part of the result
      * @param string $start_maker to mark the start of the missing part
      * @param string $end_maker to mark the end of the missing part
+     * @param bool $with_values true if a target entry whose key the result has with another value is reported as well;
+     *                          false for diff_msg, which leaves the values to array_diff_msg, because that ignores the order
      * @return string an empty string if all target entries are part of the result
      */
     private function array_explain_missing(
         array  $result,
         array  $target,
         string $start_maker = self::STR_DIFF_ADD_START,
-        string $end_maker = self::STR_DIFF_ADD_END): string
+        string $end_maker = self::STR_DIFF_ADD_END,
+        bool   $with_values = false): string
     {
         $msg = '';
         $more = 0;
@@ -2850,15 +2868,18 @@ class library
                 } else {
                     $more++;
                 }
-            } else {
-                if (!$result[$key] == $value) {
-                    if (is_array($result[$key]) and is_array($value)) {
-                        $msg .= $this->array_explain_missing($result[$key], $value);
+            } elseif ($with_values and $result[$key] != $value) {
+                if (is_array($result[$key]) and is_array($value)) {
+                    $sub_msg = $this->array_explain_missing($result[$key], $value, $start_maker, $end_maker, true);
+                } else {
+                    $sub_msg = $this->str_diff_part_text($value) . ' is not ' . $this->str_diff_part_text($result[$key]);
+                }
+                if ($sub_msg != '') {
+                    if (strlen($msg) < self::STR_DIFF_MSG_LEN) {
+                        $msg .= $this->str_sep($msg);
+                        $msg .= $key . ': ' . $sub_msg;
                     } else {
-                        if ($msg != '') {
-                            $msg .= ', ';
-                        }
-                        $msg .= $value . ' is not ' . $result[$key];
+                        $more++;
                     }
                 }
             }
@@ -3071,6 +3092,28 @@ class library
         return mb_substr($fnc, 0, sql_field_type::NAME_MAX_LEN);
     }
 
+    /**
+     * the functions that have called the current one, for the text of an internal error that the caller has caused,
+     * because the trace of the log entry points only to the log function
+     *
+     * @param string $skip_class the class whose own calls are not named e.g. sql_db for its internal calls, or empty
+     * @return string e.g. "word->load_by_name@expression.php:1155 < ..." with the file and line from which each
+     *                function has been called, so that the caller is found without a debugger
+     */
+    static function caller_chain(string $skip_class = ''): string
+    {
+        $callers = [];
+        foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS) as $frame) {
+            $cls = $frame['class'] ?? '';
+            $is_skipped = ($cls == self::class or ($skip_class != '' and $cls == $skip_class));
+            if (!$is_skipped and count($callers) < self::CALLER_DEPTH) {
+                $call_place = basename($frame['file'] ?? '') . ':' . ($frame['line'] ?? 0);
+                $callers[] = self::class_to_name($cls) . '->' . $frame['function'] . '@' . $call_place;
+            }
+        }
+        return implode(self::CALLER_SEPARATOR, $callers);
+    }
+
     function php_code_use(array $lines): array
     {
         $result = [];
@@ -3155,6 +3198,35 @@ class library
             $fields = $this->csv_line_to_array($csv[$i]);
             $fields[$idx] = '';
             $result[] = $this->csv_line($fields) . "\n";
+        }
+        return $result;
+    }
+
+    /**
+     * remove the rows of a csv list whose value of the given column is one of the given values
+     * e.g. the guest users, which a call from localhost creates on demand with the next free id
+     *
+     * @param array $csv the csv lines starting with the header line
+     * @param string $col the name of the column to check
+     * @param array $values the values of the rows to remove
+     * @return array the csv lines without the removed rows, unchanged if the column is unknown
+     */
+    function csv_remove_rows(array $csv, string $col, array $values): array
+    {
+        if (count($csv) < 2) {
+            return $csv;
+        }
+        $header_cols = $this->csv_line_to_array($csv[0]);
+        $idx = array_search($col, $header_cols);
+        if ($idx === false) {
+            return $csv;
+        }
+        $result = [$csv[0]];
+        for ($i = 1; $i < count($csv); $i++) {
+            $fields = $this->csv_line_to_array($csv[$i]);
+            if (!in_array($fields[$idx] ?? '', $values, true)) {
+                $result[] = $csv[$i];
+            }
         }
         return $result;
     }

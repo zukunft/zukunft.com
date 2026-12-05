@@ -37,14 +37,19 @@ namespace Zukunft\ZukunftCom\main\php\web\helper;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 // including off child objects deactivated to avoid loops in including
+//include_once html_paths::COMPONENT . 'component.php';
 //include_once html_paths::COMPONENT . 'component_list.php';
+//include_once html_paths::FORMULA . 'formula.php';
 //include_once html_paths::FORMULA . 'formula_list.php';
 //include_once html_paths::FORMULA . 'formula_link_list.php';
 //include_once html_paths::LOG . 'change_log_list.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
+//include_once html_paths::REF . 'ref.php';
+//include_once html_paths::REF . 'source.php';
 //include_once html_paths::REF . 'source_list.php';
 //include_once html_paths::REF . 'ref_list.php';
 //include_once html_paths::RESULT . 'result_list.php';
+//include_once html_paths::SANDBOX . 'db_object.php';
 //include_once html_paths::SYSTEM . 'job_list.php';
 //include_once html_paths::SYSTEM . 'sys_log_list.php';
 //include_once html_paths::SYSTEM . 'system_time_list.php';
@@ -55,20 +60,27 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::VIEW . 'view.php';
 //include_once html_paths::VIEW . 'view_list.php';
 //include_once html_paths::USER . 'user.php';
+//include_once html_paths::WORD . 'triple.php';
+//include_once html_paths::WORD . 'word.php';
 //include_once html_paths::WORD . 'word_list.php';
 //include_once html_paths::WORD . 'triple_list.php';
 include_once html_paths::SHARED_CONST . 'chars.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED . 'json_fields.php';
 
+use Zukunft\ZukunftCom\main\php\web\component\component;
 use Zukunft\ZukunftCom\main\php\web\component\component_list;
+use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\web\ref\ref;
 use Zukunft\ZukunftCom\main\php\web\ref\ref_list;
+use Zukunft\ZukunftCom\main\php\web\ref\source;
 use Zukunft\ZukunftCom\main\php\web\ref\source_list;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\db_object;
 use Zukunft\ZukunftCom\main\php\web\system\job_list;
 use Zukunft\ZukunftCom\main\php\web\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\web\system\system_time_list;
@@ -79,11 +91,14 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\web\view\view;
 use Zukunft\ZukunftCom\main\php\web\view\view_list;
+use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\triple_list;
+use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Closure;
 use DateTime;
 
 class data_object
@@ -205,7 +220,9 @@ class data_object
     // per phrase id the contexts within which its results are in the result list (see add_results_within)
     private array $res_ctx_by_phr = [];
     // the children of the list triples of the start page table e.g. every reason that "populism
-    // reason" links, kept out of the phrase list, because it also fills e.g. the phrase selectors
+    // reason" links, and the links to its problems e.g. the calculator that refines global
+    // warming with the links of these calculators e.g. that it also refines potential loss,
+    // kept out of the phrase list, because it also fills e.g. the phrase selectors
     // of later pages; null if not yet loaded (see ui_list::add_start_page_data)
     public ?phrase_list $start_lst_children = null;
     // the view of the page, set by view_exe::show, so that a component can show its name
@@ -213,7 +230,7 @@ class data_object
     // view selectors take as the complete list of views (ui_select::view_list_for)
     public ?view $msk = null;
     private component_list $cmp_lst;
-    // TODO Prio 0 rename to $typ_lst
+    // TODO Prio 2 rename to $typ_lst together with its about 265 uses in src/main and src/test in an own change
     public ?type_lists $typ_lst_cache = null;
 
     // the user-specific frontend configuration (loaded once at request start)
@@ -279,6 +296,9 @@ class data_object
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
+    // called with the name of each step at its end, so that the test log can show what a long page creation does;
+    // null outside the tests
+    public ?Closure $on_step = null;
 
 
     /*
@@ -308,7 +328,8 @@ class data_object
         }
     }
 
-    // TODO Prio 0 add missing objects like view_link_list
+    // TODO Prio 2 add the view link lists to the cache when a page shows them
+    //      (docs/llm/pending_prio_2.md "### view add, view select and view edit")
     function reset(): void
     {
         $this->usr = new user();
@@ -680,6 +701,54 @@ class data_object
     }
 
     /**
+     * the api json of an object completed by the fields of the cached object with the same class and id,
+     * so that e.g. an api message with only the id of a word is mapped with the name of the cached word;
+     * the json is completed before the mapping, because each api_mapper resets the fields that its json lacks
+     *
+     * @param db_object $dbo the frontend object that the json is mapped to e.g. an empty word
+     * @param array $json the api json of the object e.g. with only the id
+     * @param user_message $msg to collect the problems of the api json of the cached object
+     * @return array the api json with the fields of the cached object that the given json lacks
+     */
+    function api_json_with_cache(db_object $dbo, array $json, user_message $msg): array
+    {
+        $result = $json;
+        $cached = $this->cached_by_id($dbo::class, $json[json_fields::ID] ?? 0);
+        if ($cached != null) {
+            // the given fields win, because they are newer than the cache
+            $result = array_merge($cached->api_array([], $msg), $json);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $class the frontend class of the object e.g. word::class
+     * @param int|string $id the database id of the object
+     * @return db_object|null the cached object or null if this cache has none of this class and id
+     */
+    private function cached_by_id(string $class, int|string $id): ?db_object
+    {
+        $lst = match ($class) {
+            word::class => $this->wrd_lst,
+            triple::class => $this->trp_lst,
+            source::class => $this->src_lst,
+            ref::class => $this->ref_lst,
+            formula::class => $this->frm_lst,
+            component::class => $this->cmp_lst,
+            default => null,
+        };
+        $result = null;
+        // a view is cached in the type list or the view list (see get_view_by_id)
+        if ($class == view::class) {
+            $result = $this->get_view_by_id((int)$id);
+        } elseif ($lst != null and $id != 0 and $lst->has_id($id)) {
+            // asked with has_id, because a get of a missing id writes a log entry
+            $result = $lst->get($id);
+        }
+        return $result;
+    }
+
+    /**
      * @return bool true if this context object contains a view list
      */
     function has_view_list(): bool
@@ -899,6 +968,25 @@ class data_object
                 $this->html_step_starts[$outer][2] += $total;
             }
         }
+        if ($this->on_step !== null) {
+            ($this->on_step)($cmp_typ);
+        }
+    }
+
+    /**
+     * time one step of the html creation of a component e.g. the check of the results of a table, which is
+     * then booked under its own name and not under the component type around it (see end_html_step)
+     *
+     * @param string $name the name of the step in the time report e.g. "table result check"
+     * @param callable $step the function of the step
+     * @return mixed the result of the step
+     */
+    function html_step(string $name, callable $step): mixed
+    {
+        $this->start_html_step(microtime(true));
+        $result = $step();
+        $this->end_html_step($name, microtime(true));
+        return $result;
     }
 
 

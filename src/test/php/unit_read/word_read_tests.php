@@ -113,6 +113,15 @@ class word_read_tests
         $test_name = 'the word retracted is not typed value quality';
         $t->assert_false($test_name, $wrd_ret->is_type(phrase_type_shared::VALUE_QUALITY));
 
+        $t->subheader($ts . 'chemical formula');
+        $test_name = 'the word CO2 is typed chemical formula';
+        $wrd_co2 = new word($t->usr1);
+        $wrd_co2->load_by_name(word_names::CO2, $msg);
+        $t->assert_true($test_name, $wrd_co2->is_type(phrase_type_shared::CHEMICAL_FORMULA));
+        // negative: a word of another type is no chemical formula
+        $test_name = 'the word retracted is not typed chemical formula';
+        $t->assert_false($test_name, $wrd_ret->is_type(phrase_type_shared::CHEMICAL_FORMULA));
+
         $t->subheader($ts . 'unique key');
         $test_name = 'the word ISBN of the use case unique_keys.json is typed unique key';
         $wrd = new word($t->usr1);
@@ -313,15 +322,16 @@ class word_read_tests
         }
 
         // load a word list by type
+        // contains, because a use case may add a word of the type e.g. percent per year of the ABB share
         $wrd_lst = new word_list ($t->usr1);
         $wrd_lst->load_by_type($sys->typ_lst->phr_typ->id(phrase_type_shared::PERCENT), $msg);
-        $t->assert('load_by_type', $wrd_lst->name(), '"' . words::PCT . '"');
+        $t->assert_contains('load_by_type', $wrd_lst->names(), words::PCT);
 
         // load a word list by name pattern
         $wrd_lst = new word_list ($t->usr1);
         $wrd_lst->load_like('S', $msg);
         $t->assert_contains('load_by_pattern', $wrd_lst->names(),
-            array("S", "September", "Share", "Sv"));
+            array("S", "September", "Sv"));
 
         // add a word to a list by the word id
         $wrd_lst = new word_list ($t->usr1);

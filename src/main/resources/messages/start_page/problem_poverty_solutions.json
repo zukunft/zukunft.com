@@ -112,7 +112,10 @@
       "name": "measures"
     },
     {
-      "name": "anti-corruption"
+      "name": "corruption"
+    },
+    {
+      "name": "anti"
     },
     {
       "name": "education"
@@ -441,6 +444,12 @@
       "verb": "is a",
       "to": "poverty solution",
       "description": "'rule of law' is one of the compared poverty solutions."
+    },
+    {
+      "name": "anti-corruption",
+      "from": "corruption",
+      "verb": "kind of",
+      "to": "anti"
     },
     {
       "name": "anti-corruption measures",
@@ -906,7 +915,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "billion USD"
+      "to": "billion USD",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -1108,9 +1118,9 @@
     {
       "name": "initial effort of a solution part",
       "description": "the person years needed to set up one part of a solution, its cost in billion USD multiplied by the person years per billion USD",
-      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"billion\",\"USD\" * \"person year per billion USD\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"billion\",\"USD\" * \"person year per billion USD\"",
       "latex": "E_{init} = C \\cdot e",
-      "assigned_word": "initial effort"
+      "assigned_word": "person year per billion USD"
     }
   ],
   "sources": [
@@ -1347,11 +1357,10 @@
       "words": [
         "poverty",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
-      "number": "0.054545",
-      "description": "the person years needed to set up a solution per billion USD of its cost, the 3 person years per 55 billion USD of the carbon border tariff of problem_global_warming.json, so that the effort of a poverty solution is comparable to the effort of a climate solution"
+      "number": "10000",
+      "description": "the person years needed to set up a solution per billion USD of its cost: 1 billion USD divided by an assumed full cost of 100000 USD per person year, the OECD average annual wage of about 61000 USD at purchasing power parity (OECD Pensions at a Glance 2025) plus the employer social charges, the workplace and the project management; the material share of the cost is counted as the work that produces it"
     },
     {
       "words": [
@@ -3236,7 +3245,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -3246,8 +3254,8 @@
         "person year",
         "assumed"
       ],
-      "number": "54.545",
-      "note": "1000 billion USD * 0.054545 person years per billion USD"
+      "number": "10000000",
+      "note": "1000 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -3266,8 +3274,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "21.818",
-      "note": "54.545 * 0.4"
+      "number": "4000000",
+      "note": "10000000 * 0.4"
     },
     {
       "context": [
@@ -3286,8 +3294,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "136.3625",
-      "note": "54.545 * 2.5"
+      "number": "25000000",
+      "note": "10000000 * 2.5"
     },
     {
       "context": [
@@ -3426,7 +3434,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -3436,8 +3443,8 @@
         "person year",
         "assumed"
       ],
-      "number": "1.0909",
-      "note": "20 billion USD * 0.054545 person years per billion USD"
+      "number": "200000",
+      "note": "20 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -3456,8 +3463,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4364",
-      "note": "1.0909 * 0.4"
+      "number": "80000",
+      "note": "200000 * 0.4"
     },
     {
       "context": [
@@ -3476,8 +3483,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.7272",
-      "note": "1.0909 * 2.5"
+      "number": "500000",
+      "note": "200000 * 2.5"
     },
     {
       "context": [
@@ -3616,7 +3623,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -3626,8 +3632,8 @@
         "person year",
         "assumed"
       ],
-      "number": "2.7273",
-      "note": "50 billion USD * 0.054545 person years per billion USD"
+      "number": "500000",
+      "note": "50 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -3646,8 +3652,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0909",
-      "note": "2.7273 * 0.4"
+      "number": "200000",
+      "note": "500000 * 0.4"
     },
     {
       "context": [
@@ -3666,8 +3672,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.8182",
-      "note": "2.7273 * 2.5"
+      "number": "1250000",
+      "note": "500000 * 2.5"
     },
     {
       "context": [
@@ -3806,7 +3812,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -3816,8 +3821,8 @@
         "person year",
         "assumed"
       ],
-      "number": "1.0909",
-      "note": "20 billion USD * 0.054545 person years per billion USD"
+      "number": "200000",
+      "note": "20 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -3836,8 +3841,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4364",
-      "note": "1.0909 * 0.4"
+      "number": "80000",
+      "note": "200000 * 0.4"
     },
     {
       "context": [
@@ -3856,8 +3861,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.7272",
-      "note": "1.0909 * 2.5"
+      "number": "500000",
+      "note": "200000 * 2.5"
     },
     {
       "context": [
@@ -3996,7 +4001,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -4006,8 +4010,8 @@
         "person year",
         "assumed"
       ],
-      "number": "2.7273",
-      "note": "50 billion USD * 0.054545 person years per billion USD"
+      "number": "500000",
+      "note": "50 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -4026,8 +4030,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0909",
-      "note": "2.7273 * 0.4"
+      "number": "200000",
+      "note": "500000 * 0.4"
     },
     {
       "context": [
@@ -4046,8 +4050,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.8182",
-      "note": "2.7273 * 2.5"
+      "number": "1250000",
+      "note": "500000 * 2.5"
     },
     {
       "context": [
@@ -4186,7 +4190,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -4196,8 +4199,8 @@
         "person year",
         "assumed"
       ],
-      "number": "2.7273",
-      "note": "50 billion USD * 0.054545 person years per billion USD"
+      "number": "500000",
+      "note": "50 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -4216,8 +4219,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0909",
-      "note": "2.7273 * 0.4"
+      "number": "200000",
+      "note": "500000 * 0.4"
     },
     {
       "context": [
@@ -4236,8 +4239,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.8182",
-      "note": "2.7273 * 2.5"
+      "number": "1250000",
+      "note": "500000 * 2.5"
     },
     {
       "context": [
@@ -4376,7 +4379,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -4386,8 +4388,8 @@
         "person year",
         "assumed"
       ],
-      "number": "1.6364",
-      "note": "30 billion USD * 0.054545 person years per billion USD"
+      "number": "300000",
+      "note": "30 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -4406,8 +4408,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6546",
-      "note": "1.6364 * 0.4"
+      "number": "120000",
+      "note": "300000 * 0.4"
     },
     {
       "context": [
@@ -4426,8 +4428,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.091",
-      "note": "1.6364 * 2.5"
+      "number": "750000",
+      "note": "300000 * 2.5"
     },
     {
       "context": [
@@ -4566,7 +4568,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -4576,8 +4577,8 @@
         "person year",
         "assumed"
       ],
-      "number": "0.5454",
-      "note": "10 billion USD * 0.054545 person years per billion USD"
+      "number": "100000",
+      "note": "10 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -4596,8 +4597,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2182",
-      "note": "0.5454 * 0.4"
+      "number": "40000",
+      "note": "100000 * 0.4"
     },
     {
       "context": [
@@ -4616,8 +4617,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.3635",
-      "note": "0.5454 * 2.5"
+      "number": "250000",
+      "note": "100000 * 2.5"
     },
     {
       "context": [
@@ -4756,7 +4757,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -4766,8 +4766,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -4786,8 +4786,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -4806,8 +4806,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -4946,7 +4946,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -4956,8 +4955,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -4976,8 +4975,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -4996,8 +4995,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -5136,7 +5135,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -5146,8 +5144,8 @@
         "person year",
         "assumed"
       ],
-      "number": "1.6364",
-      "note": "30 billion USD * 0.054545 person years per billion USD"
+      "number": "300000",
+      "note": "30 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -5166,8 +5164,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6546",
-      "note": "1.6364 * 0.4"
+      "number": "120000",
+      "note": "300000 * 0.4"
     },
     {
       "context": [
@@ -5186,8 +5184,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.091",
-      "note": "1.6364 * 2.5"
+      "number": "750000",
+      "note": "300000 * 2.5"
     },
     {
       "context": [
@@ -5326,7 +5324,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -5336,8 +5333,8 @@
         "person year",
         "assumed"
       ],
-      "number": "16.3635",
-      "note": "300 billion USD * 0.054545 person years per billion USD"
+      "number": "3000000",
+      "note": "300 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -5356,8 +5353,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "6.5454",
-      "note": "16.3635 * 0.4"
+      "number": "1200000",
+      "note": "3000000 * 0.4"
     },
     {
       "context": [
@@ -5376,8 +5373,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "40.9087",
-      "note": "16.3635 * 2.5"
+      "number": "7500000",
+      "note": "3000000 * 2.5"
     },
     {
       "context": [
@@ -5516,7 +5513,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -5526,8 +5522,8 @@
         "person year",
         "assumed"
       ],
-      "number": "10.909",
-      "note": "200 billion USD * 0.054545 person years per billion USD"
+      "number": "2000000",
+      "note": "200 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -5546,8 +5542,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "4.3636",
-      "note": "10.909 * 0.4"
+      "number": "800000",
+      "note": "2000000 * 0.4"
     },
     {
       "context": [
@@ -5566,8 +5562,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "27.2725",
-      "note": "10.909 * 2.5"
+      "number": "5000000",
+      "note": "2000000 * 2.5"
     },
     {
       "context": [
@@ -5706,7 +5702,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -5716,8 +5711,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -5736,8 +5731,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -5756,8 +5751,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -5896,7 +5891,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -5906,8 +5900,8 @@
         "person year",
         "assumed"
       ],
-      "number": "2.7273",
-      "note": "50 billion USD * 0.054545 person years per billion USD"
+      "number": "500000",
+      "note": "50 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -5926,8 +5920,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0909",
-      "note": "2.7273 * 0.4"
+      "number": "200000",
+      "note": "500000 * 0.4"
     },
     {
       "context": [
@@ -5946,8 +5940,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.8182",
-      "note": "2.7273 * 2.5"
+      "number": "1250000",
+      "note": "500000 * 2.5"
     },
     {
       "context": [
@@ -6086,7 +6080,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -6096,8 +6089,8 @@
         "person year",
         "assumed"
       ],
-      "number": "10.909",
-      "note": "200 billion USD * 0.054545 person years per billion USD"
+      "number": "2000000",
+      "note": "200 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -6116,8 +6109,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "4.3636",
-      "note": "10.909 * 0.4"
+      "number": "800000",
+      "note": "2000000 * 0.4"
     },
     {
       "context": [
@@ -6136,8 +6129,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "27.2725",
-      "note": "10.909 * 2.5"
+      "number": "5000000",
+      "note": "2000000 * 2.5"
     },
     {
       "context": [
@@ -6276,7 +6269,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -6286,8 +6278,8 @@
         "person year",
         "assumed"
       ],
-      "number": "54.545",
-      "note": "1000 billion USD * 0.054545 person years per billion USD"
+      "number": "10000000",
+      "note": "1000 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -6306,8 +6298,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "21.818",
-      "note": "54.545 * 0.4"
+      "number": "4000000",
+      "note": "10000000 * 0.4"
     },
     {
       "context": [
@@ -6326,8 +6318,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "136.3625",
-      "note": "54.545 * 2.5"
+      "number": "25000000",
+      "note": "10000000 * 2.5"
     },
     {
       "context": [
@@ -6466,7 +6458,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -6476,8 +6467,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -6496,8 +6487,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -6516,8 +6507,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -6656,7 +6647,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -6666,8 +6656,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -6686,8 +6676,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -6706,8 +6696,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -6846,7 +6836,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -6856,8 +6845,8 @@
         "person year",
         "assumed"
       ],
-      "number": "10.909",
-      "note": "200 billion USD * 0.054545 person years per billion USD"
+      "number": "2000000",
+      "note": "200 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -6876,8 +6865,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "4.3636",
-      "note": "10.909 * 0.4"
+      "number": "800000",
+      "note": "2000000 * 0.4"
     },
     {
       "context": [
@@ -6896,8 +6885,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "27.2725",
-      "note": "10.909 * 2.5"
+      "number": "5000000",
+      "note": "2000000 * 2.5"
     },
     {
       "context": [
@@ -7036,7 +7025,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -7046,8 +7034,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -7066,8 +7054,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -7086,8 +7074,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -7226,7 +7214,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -7236,8 +7223,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -7256,8 +7243,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -7276,8 +7263,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -7416,7 +7403,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -7426,8 +7412,8 @@
         "person year",
         "assumed"
       ],
-      "number": "0.2727",
-      "note": "5 billion USD * 0.054545 person years per billion USD"
+      "number": "50000",
+      "note": "5 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -7446,8 +7432,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.1091",
-      "note": "0.2727 * 0.4"
+      "number": "20000",
+      "note": "50000 * 0.4"
     },
     {
       "context": [
@@ -7466,8 +7452,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.6817",
-      "note": "0.2727 * 2.5"
+      "number": "125000",
+      "note": "50000 * 2.5"
     },
     {
       "context": [
@@ -7606,7 +7592,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -7616,8 +7601,8 @@
         "person year",
         "assumed"
       ],
-      "number": "0.5454",
-      "note": "10 billion USD * 0.054545 person years per billion USD"
+      "number": "100000",
+      "note": "10 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -7636,8 +7621,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2182",
-      "note": "0.5454 * 0.4"
+      "number": "40000",
+      "note": "100000 * 0.4"
     },
     {
       "context": [
@@ -7656,8 +7641,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.3635",
-      "note": "0.5454 * 2.5"
+      "number": "250000",
+      "note": "100000 * 2.5"
     },
     {
       "context": [
@@ -7796,7 +7781,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -7806,8 +7790,8 @@
         "person year",
         "assumed"
       ],
-      "number": "1.0909",
-      "note": "20 billion USD * 0.054545 person years per billion USD"
+      "number": "200000",
+      "note": "20 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -7826,8 +7810,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4364",
-      "note": "1.0909 * 0.4"
+      "number": "80000",
+      "note": "200000 * 0.4"
     },
     {
       "context": [
@@ -7846,8 +7830,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.7272",
-      "note": "1.0909 * 2.5"
+      "number": "500000",
+      "note": "200000 * 2.5"
     },
     {
       "context": [
@@ -7986,7 +7970,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -7996,8 +7979,8 @@
         "person year",
         "assumed"
       ],
-      "number": "0.2727",
-      "note": "5 billion USD * 0.054545 person years per billion USD"
+      "number": "50000",
+      "note": "5 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -8016,8 +7999,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.1091",
-      "note": "0.2727 * 0.4"
+      "number": "20000",
+      "note": "50000 * 0.4"
     },
     {
       "context": [
@@ -8036,8 +8019,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.6817",
-      "note": "0.2727 * 2.5"
+      "number": "125000",
+      "note": "50000 * 2.5"
     },
     {
       "context": [
@@ -8176,7 +8159,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -8186,8 +8168,8 @@
         "person year",
         "assumed"
       ],
-      "number": "0.0545",
-      "note": "1 billion USD * 0.054545 person years per billion USD"
+      "number": "10000",
+      "note": "1 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -8206,8 +8188,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0218",
-      "note": "0.0545 * 0.4"
+      "number": "4000",
+      "note": "10000 * 0.4"
     },
     {
       "context": [
@@ -8226,8 +8208,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.1363",
-      "note": "0.0545 * 2.5"
+      "number": "25000",
+      "note": "10000 * 2.5"
     },
     {
       "context": [
@@ -8366,7 +8348,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -8376,8 +8357,8 @@
         "person year",
         "assumed"
       ],
-      "number": "10.909",
-      "note": "200 billion USD * 0.054545 person years per billion USD"
+      "number": "2000000",
+      "note": "200 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -8396,8 +8377,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "4.3636",
-      "note": "10.909 * 0.4"
+      "number": "800000",
+      "note": "2000000 * 0.4"
     },
     {
       "context": [
@@ -8416,8 +8397,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "27.2725",
-      "note": "10.909 * 2.5"
+      "number": "5000000",
+      "note": "2000000 * 2.5"
     },
     {
       "context": [
@@ -8556,7 +8537,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -8566,8 +8546,8 @@
         "person year",
         "assumed"
       ],
-      "number": "1.0909",
-      "note": "20 billion USD * 0.054545 person years per billion USD"
+      "number": "200000",
+      "note": "20 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -8586,8 +8566,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4364",
-      "note": "1.0909 * 0.4"
+      "number": "80000",
+      "note": "200000 * 0.4"
     },
     {
       "context": [
@@ -8606,8 +8586,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.7272",
-      "note": "1.0909 * 2.5"
+      "number": "500000",
+      "note": "200000 * 2.5"
     },
     {
       "context": [
@@ -8746,7 +8726,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -8756,8 +8735,8 @@
         "person year",
         "assumed"
       ],
-      "number": "2.7273",
-      "note": "50 billion USD * 0.054545 person years per billion USD"
+      "number": "500000",
+      "note": "50 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -8776,8 +8755,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0909",
-      "note": "2.7273 * 0.4"
+      "number": "200000",
+      "note": "500000 * 0.4"
     },
     {
       "context": [
@@ -8796,8 +8775,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.8182",
-      "note": "2.7273 * 2.5"
+      "number": "1250000",
+      "note": "500000 * 2.5"
     },
     {
       "context": [
@@ -8936,7 +8915,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -8946,8 +8924,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -8966,8 +8944,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -8986,8 +8964,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -9126,7 +9104,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -9136,8 +9113,8 @@
         "person year",
         "assumed"
       ],
-      "number": "0.5454",
-      "note": "10 billion USD * 0.054545 person years per billion USD"
+      "number": "100000",
+      "note": "10 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -9156,8 +9133,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2182",
-      "note": "0.5454 * 0.4"
+      "number": "40000",
+      "note": "100000 * 0.4"
     },
     {
       "context": [
@@ -9176,8 +9153,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.3635",
-      "note": "0.5454 * 2.5"
+      "number": "250000",
+      "note": "100000 * 2.5"
     },
     {
       "context": [
@@ -9316,7 +9293,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -9326,8 +9302,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -9346,8 +9322,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -9366,8 +9342,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     },
     {
       "context": [
@@ -9506,7 +9482,6 @@
         "billion",
         "USD",
         "person year per billion USD",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution part",
@@ -9516,8 +9491,8 @@
         "person year",
         "assumed"
       ],
-      "number": "5.4545",
-      "note": "100 billion USD * 0.054545 person years per billion USD"
+      "number": "1000000",
+      "note": "100 billion USD * 10000 person years per billion USD"
     },
     {
       "context": [
@@ -9536,8 +9511,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.1818",
-      "note": "5.4545 * 0.4"
+      "number": "400000",
+      "note": "1000000 * 0.4"
     },
     {
       "context": [
@@ -9556,8 +9531,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.6363",
-      "note": "5.4545 * 2.5"
+      "number": "2500000",
+      "note": "1000000 * 2.5"
     }
   ]
 }

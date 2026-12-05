@@ -147,6 +147,17 @@ its own flow does not explain, a delete earlier in the same run has failed.
   the delete ran, so the row stayed and only an exclusion was written.
 - `write_named_cleanup(..., true)` at the start of `assert_write_named` reports such a row as
   `Unexpected cleanup of ...`; a passing add log check means the object did not exist before.
+- A test object that a workflow lets other users change, e.g. the `System Test Word` with the
+  description overwrite of the normal user, is removed in `test_cleanup::cleanup` with
+  `write_named_cleanup` after its plain delete, and the cleanup asserts that the system user no
+  longer finds it; otherwise it survives into the next `test_part.php` run, which has no database
+  recreate, and appears in the read snapshots, while `test.php` hides it by its recreate. The
+  `csv_leftover_check` of `test_part.php` cannot see such a row, because it is already in the rows
+  read before the write tests.
+- An expected html page is committed only from a run that started on a recreated database
+  (`test.php`, or `reset_db.php` before `test_part.php`), because `test_part.php` alone keeps the
+  rows of a stopped run, and a page written while they are in the database shows them, e.g.
+  Zurich "... and 149 more" or the inhabitants page with Switzerland.
 
 ## An LLM never runs the `/test/*` scripts — the developer does
 
@@ -166,12 +177,46 @@ the environment accidentally reaches a deployment it should not touch.
 
 ## Each change is tested upfront with `test/test_part.php`
 
-A full test run with `test/test.php` takes more than 30 minutes, so the developer
-tests each change first with `test/test_part.php`, which runs only the tests that
-`a_selected_test::run` (`src/test/php/unit_write/a_selected_test.php`) calls.
+A full test run with `test/test.php` takes almost an hour on a normal pc at the moment, so the
+developer tests each change first with `test/test_part.php`, which runs only the tests that
+`a_selected_test::run` (`src/test/php/unit_write/a_selected_test.php`) calls. The order of the
+runs is:
 
-- With every change the LLM activates or adds the tests that cover the change in
-  `a_selected_test::run`, so that the developer can run them right away.
+1. If the change may shift a database id (a new or removed seed object e.g. a word, triple, verb
+   or formula of an imported json), the re-pin first: `test/reset_db.php` and then
+   `test/test_re_pin.php` (see *The steps to a stable test result after a new seed object*).
+2. `test/test_part.php` with the tests that are likely to break by the change, repeated until it
+   runs without error.
+3. Before a commit always a full `test/test.php` run, which must be error free as the final run.
+
+To find the test sections that take the most time, the developer saves the log of a run
+(`php test/test.php > test_run.log`) and runs `php bin/test_timing.php test_run.log`, which writes the
+seconds per first word and per first two words of the section headers and the 25 slowest sections as
+markdown to the standard output (`src/test/php/utils/test_timing.php`); it reads only the log, so it
+also works on the log of a `test_part.php` run, and the report is not committed.
+
+To find the slowest tests, `php bin/test_timeouts.php test_run.log` reads the same saved log and writes
+`docs/test_timeouts.md` (`test_files::DOCS_TEST_TIMEOUTS`): every timeout with its section, its seconds, its limit
+and the time categories with their steps, the most seconds over the limit first, then the seconds per time
+category over all timeouts and the number of timeouts per section. The report states the timeouts of the last
+saved run and is generated, so it is never edited by hand. It reads a timeout line in the form that
+`test_base::time_msg` writes, `timeout: <test name>, took 4.5 of max 2 sec, section db_read: 3.1 sec [steps], ...`,
+where the seconds and the limit end the test name, so that a test name that contains " section " is read back
+in full.
+
+To find a wikidata ref that points to an unrelated item, `php bin/wikidata_ref_check.php` reads every import json
+of `src/main/resources/messages/` and asks wikidata (`wbgetentities`, 50 titles or ids per request) for the item of
+the english wikipedia page of each phrase with a wikidata ref: its wikipedia ref, a redirect resolved to its target
+page, or the phrase name if it has no wikipedia ref. It writes every wikidata ref that is not this item, with the
+label and the page of both items, as a markdown list to the standard output
+(`src/test/php/utils/wikidata_ref_check.php`); the report is not committed. It needs no database, only the
+internet; the parsing of an answer and the comparison are unit tested offline with fixed answers
+(`coding_rule_tests::wikidata_ref_check_tests`).
+
+- With every change the LLM activates or adds the tests that are likely to break by the change
+  in `a_selected_test::run`, so that the developer can run them right away; the report of the
+  change always suggests `test/test_part.php` as the next run, never `test/test.php`, and if
+  the change may shift an id first `test/reset_db.php` and `test/test_re_pin.php`.
 - `a_selected_test::run` always covers every potential fail of all uncommitted changes, not only
   the expected ones: for each changed function the unit, read and write tests that call it, the
   coding rule tests for a changed include, message or generated doc, the test that writes a
@@ -184,8 +229,9 @@ tests each change first with `test/test_part.php`, which runs only the tests tha
   tests; the write tests create their test entries again.
 - In the same edit it deactivates the tests there whose changes are already
   committed, so that the selected run stays short.
-- The full `test/test.php` run is still needed before a commit; `test_part.php`
-  only gives the fast feedback for one change.
+- The full `test/test.php` run is still needed before a commit, and the final run before a
+  commit is always an error free `test/test.php`; `test_part.php` only gives the fast feedback for
+  one change.
 - `a_selected_test::run` calls the tests of `test/test.php` in the same order and
   switches off the tests that are not needed as a comment; `php bin/test_differences.php`
   writes every test that is missing, added or in another order to `docs/test_differences.md`.
@@ -199,6 +245,38 @@ tests each change first with `test/test_part.php`, which runs only the tests tha
 So the target is to keep the number of changes low: every change has to be
 covered by the selected tests and confirmed by a `test_part.php` run, and a short
 list of changes keeps both the selected run and the next full run short.
+
+## The test log shows a new line every two seconds
+
+The log of a test run gets a new entry at least after twice the `behaviour > response time >
+target` period of `config.yaml` (2 seconds, `test_base::PROGRESS_FACTOR`), so that a step that
+logs its own progress after each target period, e.g. an import, is never interrupted by a
+progress line, like the status of a slow api call
+(`docs/llm/frontend.md` "A slow api call tells what it is doing"), so that the developer always
+sees what the run is doing and never waits without knowing why. A test step that takes
+longer, e.g. the import of the db setup or the snapshots of a long page, writes its progress:
+the step and the seconds so far, never more often than `response time > min`.
+
+- A gap between two log entries that is much longer than the target is a missing progress
+  entry and is fixed with priority, because the developer has no reason to wait longer for the
+  next line.
+- A gap that is much shorter is only an indication of a missing throttle, because a new
+  section or a test result is logged at once.
+- `bin/test_timing.php` reads the same log, so the progress entries also show which part of a
+  slow section takes the time.
+- `test_base::progress` writes the line through `text_log::progress`, which writes only if the test
+  log and the system log (`$sys->log_txt`, which also stamps the lines of an import) have had no
+  line for these seconds. It is checked after each assert ("312 tests, the
+  last ...") and by the listeners that the test sets after each assert: `system_time_list::on_switch`
+  for each backend time category and `data_object::on_step` for the end of each frontend step
+  (`ui_list::html_step`), e.g. "running calculator recalculation, 34.2 sec after ...". Outside the
+  tests both listeners are null.
+- A progress line is never written into a collected output (`ob_start`), e.g. the echoed answer
+  of an api call, because it would change the answer.
+- A single long call without a step within it, e.g. one curl request, one database query or the
+  headless browser, still shows its line only after it has ended; there a step within the call is
+  the fix, not a timer signal, because a signal breaks a waiting `file_get_contents` (see
+  `import::without_note_timer`).
 
 ## Test object creation
 
@@ -864,6 +942,35 @@ file (e.g. `system_unit_test_data/country.json`, `base_phrases.json`, `base_data
 `solution_prio.json`), not even when a review or an import fills the descriptions and the
 wikidata ids of all other phrases: without the gap the workflow has nothing to take over.
 
+The gap must also be back after every test run, so that the data set is the same for the
+next run: the workflow confirms the description of Geneva (city) and the description and the
+wikidata reference of health as usr1, and `ref_url_tests::cleanup_wikipedia_refresh` and
+`cleanup_wikidata_refresh` remove these user overlays, the added reference row and their
+change log again. `ref_write_url_tests` calls each cleanup before its workflow (for the
+leftovers of an interrupted run) and after it. A new step that writes on these two phrases
+needs the same undo in these cleanups, never a change of the seed rows.
+
+Both workflows and `ref_url_tests::wikipedia_page_tests` read the live wikipedia page, so
+they need the network. Each run that reaches wikipedia writes the summary of the page to
+`test_files::IMPORT_WIKIPEDIA_LIVE_*` (`import/wikipedia/cache/live_<page>.json`); if the live
+read fails, e.g. with "getaddrinfo for en.wikipedia.org failed: Temporary failure in name
+resolution" when the machine has lost its network or dns server, the page test compares this
+copy instead and names the reason (via `import_wikidata::request_failure`) in a step line.
+The refresh workflows are then skipped with one step line, because their backend reads the live
+page too and every step would fail as a follow-up; their cleanups still run. The same way the
+`wikidata_import` workflow (`workflows::WF_WIKIDATA_IMPORT`) is skipped with a step line that names
+the reason if `ref_url_tests::wikidata_import_live` cannot read the live wikidata item Q72. Without a copy, e.g.
+before the first run with network, the failed read is an error that names the reason. An
+unreadable page never updates the expected import json of the last run
+(`test_files::IMPORT_WIKIPEDIA_REFRESH_*`). The hand made `summary_Geneva.json` and
+`summary_Zurich.json` of the unit tests are no such copy and are never written by a run.
+
+So these live copies change every time a test run updates the data from the internet, e.g. a
+new `tid` of the page: `import/wikipedia/cache/live_Geneva.json`, `import/wikipedia/cache/live_Health.json`
+and the wikidata property `import/wikidata/cache/P1082.json`. That is expected and fine: they are
+committed as the last run has written them, never reported as a polluted snapshot and never
+restored together with the html snapshots of a run on a database with leftovers.
+
 ## Phrase id consts are re-baselined from the regenerated list.csv, never guessed
 
 `src/test/php/const/{word,triple,verb}_names.php` pin the **seed database ids**
@@ -887,6 +994,16 @@ file or a grown one shifts few pinned ids, and importing more data on every
 setup keeps the pressure high to speed up the import. A re-baseline is the
 normal follow-up of such a change, done by the reviewer with the sequence
 below, never avoided by leaving data out.
+
+The db setup (`sql_db::setup_db`) imports the seed files one after another, also the
+use case files (`files::USE_CASE_FILES`, `USE_CASE_FILES_APPENDED`, `USE_CASE_FILES_AFTER_XBRL`).
+A parallel import of the initial load is probably not a good idea: the ids come
+from the database sequences, so files imported at the same time take their ids in
+the order in which their inserts happen to arrive, and every pinned id becomes
+volatile. In addition the use case files declare the same phrases, e.g. most
+loss and gain calculators define the triple `potential loss` or `calculator headline`
+with more than the name, so two files in parallel would add or update the same
+phrase at the same time. The import is made faster within one file instead.
 
 The authority for the new ids is `src/test/resources/unit/<class>/list.csv`. That
 file is not hand-maintained: `test_db_load::csv_recreate()` dumps the whole table
@@ -942,11 +1059,14 @@ Both flags are in `src/test/php/const/files.php`.
    `test/test_re_pin.php` again, which checks the re-pinned consts and writes the re-pin report
    again. If the report does not show "all ids are fine" for every class, repeat from step 2;
    a const that the report names as "re-pin by hand" is fixed in the code before the next run.
-5. Run the full `test/test.php` and fix any errors, if needed step by step in a debug run
-   with a break on the error.
-6. Once all errors are fixed, set `AUTO_UPDATE_TEST_FILES` to `false` and do a final run to
-   double-check that no test case is volatile. If it is fine, do a final code review, which an
-   LLM may support, and commit with a matching commit message.
+5. Run `test/test_part.php` with the tests that are likely to break by the change (see *Each
+   change is tested upfront with `test/test_part.php`*) and fix any errors, if needed step by
+   step in a debug run with a break on the error; a full `test/test.php` takes almost an hour, so
+   it is not the run to find the errors of one change.
+6. Once all errors are fixed, set `AUTO_UPDATE_TEST_FILES` to `false` and do the final run with
+   the full `test/test.php`, which must be error free and also shows that no test case is
+   volatile. If it is fine, do a final code review, which an LLM may support, and commit with a
+   matching commit message.
 
 Two traps that make the drift look smaller than it is:
 
@@ -1125,7 +1245,10 @@ differences of the two as a markdown report next to the page (`html_page_diff`,
 `pv_lifetime_balance_diff.md` for the server page without javascript) and after the input cases
 standard, high and low for the page of the browser (`pv_lifetime_balance_diff_standard.md`,
 `_high.md` and `_low.md`). The table in `docs/deployment.md` "use case pages and their samples" lists which sample has
-this setup and how to add it. The folder is not
+this setup and how to add it. A case of `src/test/js/<name>_cases.js` types its numbers by the label of the field
+(`src/test/js/use_case_cases.js`); its key `press` lists the buttons that the case presses before, by their text,
+title or aria label, e.g. `"press": ["Add child", "Remove the second child"]` of the portfolio split cases
+`add_child` and `remove_child`, and a button or a field that the page lacks is listed as missing. The folder is not
 below `views_by_object`, because the view test deletes every snapshot there that it has
 not written, which would remove the sample.
 

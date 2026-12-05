@@ -108,8 +108,10 @@ out of `cfg/const/files.php`:
 4. `SYSTEM_DATA_APPENDED_FILES` — the system data added after the test ids have
    been pinned, e.g. `process_catch_fields` and `calculator_keywords`
 5. `USE_CASE_FILES_APPENDED` — the use cases that build on the appended system
-   data, e.g. `pv_lifetime_balance` with the calculator keywords; the last step
-   of the database setup
+   data, e.g. `pv_lifetime_balance` with the calculator keywords; then the XBRL
+   fileset of ABB, and as the last step of the database setup
+   `USE_CASE_FILES_AFTER_XBRL`, e.g. `bank_position_csv`, so that a new use case
+   file moves no id of the XBRL fileset
 6. `BASE_DATA_FILES` — `math`, `physics`, `chemistry`, `economics`, … which the
    const block itself labels *"loaded at the end not to change the id of objects
    used by the system tests"*
@@ -156,7 +158,7 @@ in a second and `gas of climate` in a third.
 
 ### Use case files never carry a `code_id` and import for a normal user
 
-A use case file (`files::USE_CASE_FILES` or `files::USE_CASE_FILES_APPENDED`, `src/main/resources/messages/use_cases/`,
+A use case file (`files::USE_CASE_FILES`, `files::USE_CASE_FILES_APPENDED` or `files::USE_CASE_FILES_AFTER_XBRL`, `src/main/resources/messages/use_cases/`,
 e.g. `pv_switzerland_co2.json`) answers a question with the data — the kind of file
 any user may add. So it is user data, not system data:
 
@@ -325,6 +327,11 @@ A word is the atomic phrase:
   file that re-declares the unit either repeats the type verbatim (`{ "name": "watt", "type":
   "unit" }` in `physics.json`) or stays name-only; an untyped unit in a value is a smell
   that the home definition is missing.
+- The formula of a chemical compound gets the type `chemical_formula` (`{ "name": "CO2", "type":
+  "chemical_formula" }` in `global_warming.json`): the name stays plain text, so that it can be
+  typed and searched (`CO2-eq`, `gigatonne CO2-eq per year`), and every page shows its digits as
+  subscript, also inside a longer name (CO<sub>2</sub>-eq, see `html_base::chemical_formula_subscript`).
+  Only the type decides, because a name like `H4`, `Q1` or `GPT-4` has digits too.
 - `refs` lists external citations (Wikipedia article slug, Wikidata Q-id).
 
 ### Prefer a Wikipedia link over a free-text description
@@ -403,7 +410,7 @@ shared by `participant count`, `actor count`, `scan count`, `laptop count`,
 etc., each expressed as `{from: "count", verb: "of", to: "<thing>"}`. A
 multi-word word would lock that reuse away.
 
-Three narrow exceptions where a space inside a word name is unavoidable:
+Four narrow exceptions where a space inside a word name is unavoidable:
 
 1. **Parenthetical disambiguation labels** (`second (time)`, `year (unit)`,
    `degree (angle)`) are **triple names**, not word names — they are the
@@ -411,10 +418,39 @@ Three narrow exceptions where a space inside a word name is unavoidable:
    (`second`, `year`, `degree`) is still defined without a space.
 2. **External proper nouns** that are written with a space in the real world
    (`Bosnia and Herzegovina`, `Burkina Faso`) stay as a single word — they have
-   no atomic decomposition that is also a useful zukunft.com phrase.
+   no atomic decomposition that is also a useful zukunft.com phrase. A proper
+   noun whose parts are all known words is a triple, so that each part can be
+   connected: `South Africa` = `{from: "south", verb: "of", to: "Africa"}`. An
+   abbreviated part is a word of its own and makes the name a triple:
+   `St.` is an acronym for `Sankt` and `St. Gallen` = `{from: "Gallen", verb:
+   "is a", to: "Sankt"}`.
 3. **External identifiers** carried verbatim (a Wikipedia slug used in a `refs`
    entry, e.g. `Mental_chronometry`) are not word names and are not subject to
    this rule.
+4. **Percent typed words** (`percent per year`) stay a word, because a percent
+   typed triple is a ratio unit, which is never shown times 100
+   (`phrase::is_ratio_unit`).
+
+A hyphen (`smoke-free`), a slash or a dot of a unit (`CHF/MWh`), a number
+followed by letters (`CO2eq`) or parts by case (`CHFPerShare`) join words like a
+space, so the same rule applies: `smoke-free` is the triple
+`{from: "free", verb: "of", to: "smoke"}` and a compound follows the seed pattern
+`{main part kind of qualifier}`, with the old name as the name of the triple:
+- an adjective: `low-income` = `{from: "income", verb: "kind of", to: "low"}`
+- a prefix is a word with a description (`pre` = before, `self` = of oneself):
+  `pre-carriage` = `{from: "carriage", verb: "kind of", to: "pre"}`
+- a fixed term is split too, so that e.g. `half-life` is connected to `life`:
+  `{from: "life", verb: "kind of", to: "half"}`
+- a direction: `south-east` = `{from: "south", verb: "and", to: "east"}`
+- a duration: `15-year` = `{from: "year", verb: "of", to: "15"}`
+- a unit of a quotient is no word but the symbol of its per triple, built from
+  the symbols of its parts (`CHF/MWh` of `{CHF per MWh}`, `kWh/kWp·a` of
+  `{{kWh per kWp} per year}`)
+
+Such a name stays a word only if
+`src/test/resources/unit/json/word_join_exceptions.txt` lists it: a unit symbol
+(`kWh`), an external key (a postal code, a bank position key, a currency symbol
+like `S/`) or an acronym written with a slash (`P/E`).
 
 If you find yourself adding a multi-word `name` to the `words` array, stop and
 decompose first — add the missing single-word atoms (often half are already in
@@ -671,6 +707,7 @@ at the moment:
 | `is term jump for` | `term_jump` | the default term jump |
 | `is measure type for` | `measure_type` | the default measure type |
 | `is follower of` | `follow` | ordering: the successor in time (2025 is follower of 2024) or in a list (the next input of a calculator page) |
+| `is alternative follower of` | `alternative_follow` | a second order of the same phrases (the bank report order of the holdings); a phrase without it keeps its `is follower of` step |
 | `is next main column after` | `before` | **table column** ordering: this main column follows the other main column and all columns explaining it |
 | `is explaining column for` | `after` | **table column** ordering: this column explains the other one, so it is shown between its main column and the next main column |
 | `term type needed` | `term_needed` | the formula needs the linked term type |
@@ -716,6 +753,35 @@ the new verb. The confirmation also raises a **request to the developer** to add
 fixed (coded) functionality for the verb — or at least to link it to an existing
 verb's code functionality — so the new predicate behaves consistently across the
 app rather than being a name-only relation.
+
+### Verbs without code
+
+A seeded verb that no code reads stays seeded: it either names a relation that
+the data shows but does not calculate, or it waits for its code. The coding rule
+test `verb_code_read_tests` lists every seeded verb that no php code reads and
+compares the list with `coding_rule_tests::VERBS_WITHOUT_CODE`, so a new verb
+without code and a listed verb that gets its code both show up; a verb counts as
+read if the code names its const or a list of `verbs.php` that the code reads,
+not if only the dummy verb list of the unit tests names it.
+
+These verbs wait for their code, which is why they are seeded although neither
+code nor the main data uses them yet:
+
+| name | code_id | waits for |
+|---|---|---|
+| `is selector for` | `selector` | grouping a selection list to shorten it |
+| `term type needed` | `term_needed` | the formula check that the linked term type is given |
+| `is time jump for` | `time_jump` | the default time period of a formula (`formula_name` "time jump") |
+| `is term jump for` | `term_jump` | the default term jump of a formula |
+| `can be made of` | `can_be_made_of` | the material or composition of a product |
+| `can be packed in` | `can_be_packed_in` | the packaging options of a product |
+| `is used by` | `used_by` | the passive reading of `uses` |
+| `enables` | `enables` | the property renderer (`verbs::PROPERTY_VERBS`) |
+| `is analogous to` | `analogous` | the argument renderer (`verbs::ARGUMENT_VERBS`) |
+| `adds to` | `adds_to` | adding one amount to another to form the total |
+| `aims to trigger` | `aims_to_trigger` | the intended effect of an action |
+| `lowers barrier for` | `lowers_barrier` | making another phrase easier to reach |
+| `is single attempt in` | `single_attempt` | the ensemble rate computed from its attempts |
 
 ### `from`/`verb`/`to` is unique within an import
 
@@ -883,6 +949,24 @@ the end of the block of related triples.
 `test/json_validation.php` reports a forward reference as *"triple uses a phrase
 that is defined later"*.
 
+### Converted data uses the existing phrases
+
+A converter that writes an import json from external data (`import_convert_xbrl`,
+`convert_wikipedia_table`; `convert_csv` only for a triple of exactly the name of a
+row or of the context, e.g. `CHF cash` = `cash` of `CHF`) uses the phrases of the main data
+(`known_phrases::main_data`, all json of `src/main/resources/messages` except the
+XBRL output itself) instead of creating its own:
+
+- a name that the main data defines as a triple is declared as that triple, with
+  the phrases that it links, e.g. `South Africa` = `south` of `Africa` and
+  `low voltage` of a concept name = `low-voltage` = `voltage` kind of `low`;
+- a word that the main data writes with other capitals takes that spelling, e.g.
+  `africa` becomes `Africa`; an all-caps abbreviation never stands for a lower
+  case token, so `fin` stays `fin` and is not `FIN`;
+- a triple whose link the main data names keeps that name, e.g. `ETH` is symbol
+  for `Ethiopia` is `ETH (Ethiopia)`;
+- a name that the main data has exactly as it is stays as it is, e.g. `other`.
+
 ### A system keyword with properties and types: define it by triples, not by code
 
 When the code needs a structure that each question or table fills with its own
@@ -925,6 +1009,12 @@ size` and `field limit up`.
 The keywords of the process catch pages, fields and buttons are in `process_catch_fields.json`
 (`files::SYSTEM_DATA_APPENDED_FILES`); a use case file repeats a borrowed system
 triple without its `code_id` (see *Use case files never carry a `code_id`*).
+
+The keywords of a csv format are in `csv_keywords.json`: a cell text of the csv is the description of a triple,
+compared with the complete cell, and the description of a triple template or of its triple to `csv name` may name a
+cell by `{<header text>}`, the only placeholder of a csv format, which the conversion replaces by the cell of that
+column of the same row; a written triple gets a name only by `csv name`, never by a part of the template name; the
+rules of the templates are in `docs/json_structure.md` *csv format*.
 
 ## Formulas
 
@@ -1155,6 +1245,13 @@ named `l (unit symbol)`, `km (unit symbol)`, `t (unit symbol)`:
 The same applies across files: a phrase that is a triple in its home file must
 not be re-declared as a word in a consumer file.
 
+### A word may share its name with a verb
+
+A verb is not a phrase, so a word may have the name of a verb, e.g. the words
+`in`, `on` and `limits` next to the verbs of the same name. The position in the
+triple tells them apart: the verb is always the `verb` of a triple, the word is
+its `from`, its `to` or a name of a value.
+
 ## Sources
 
 ```json
@@ -1180,8 +1277,8 @@ Because the namespaces are separate, a source name put into `words` is not a
 phrase and cannot resolve. Provenance goes in `source`; the phrase group names
 the **claim the number is about**.
 
-- **Wrong**: `{"words": ["confidence", "Berns paper", "assumed"], "number": "0.7"}`
-- **Right**: `{"words": ["confidence", "model harm weight", "assumed"], "number": "0.7", "source": "Berns paper"}`
+- **Wrong**: `{"words": ["confidence", "Berns paper"], "number": "0.7"}`
+- **Right**: `{"words": ["confidence", "model harm weight"], "number": "0.7", "source": "Berns paper"}`
 
 If two values would then share one phrase group, that is the signal that the
 group is under-qualified — name the distinct claim, do not fall back to the

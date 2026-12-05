@@ -1,0 +1,4325 @@
+{
+  "user": "heang",
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-03 08:16:00",
+  "selection": [
+    {
+      "name": "global climate change cost 2026",
+      "description": "the page phrase of the cost calculator, which finds the lists and the texts of the page through climate change cost"
+    }
+  ],
+  "words": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "rate"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "climate"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "cost"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "section"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "average"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "scenario"
+    },
+    {
+      "name": "low"
+    },
+    {
+      "name": "high"
+    },
+    {
+      "name": "moderate"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "preset"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "cell"
+    },
+    {
+      "name": "sensitivity"
+    },
+    {
+      "name": "change"
+    },
+    {
+      "name": "warming"
+    },
+    {
+      "name": "warmer"
+    },
+    {
+      "name": "°C"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "million"
+    },
+    {
+      "name": "billion"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "tn",
+      "description": "the ambiguous symbol for trillion and for tonne, which a page uses for one of them only"
+    },
+    {
+      "name": "a"
+    },
+    {
+      "name": "unit"
+    },
+    {
+      "name": "row"
+    },
+    {
+      "name": "short"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "Germany"
+    },
+    {
+      "name": "growth"
+    },
+    {
+      "name": "damage"
+    },
+    {
+      "name": "linear"
+    },
+    {
+      "name": "deaths"
+    },
+    {
+      "name": "life"
+    },
+    {
+      "name": "statistical"
+    },
+    {
+      "name": "reference"
+    },
+    {
+      "name": "estimate"
+    },
+    {
+      "name": "discount"
+    },
+    {
+      "name": "discounted"
+    },
+    {
+      "name": "present"
+    },
+    {
+      "name": "period"
+    },
+    {
+      "name": "start"
+    },
+    {
+      "name": "middle"
+    },
+    {
+      "name": "end"
+    },
+    {
+      "name": "length",
+      "description": "the extent of something from its start to its end"
+    },
+    {
+      "name": "total"
+    },
+    {
+      "name": "target"
+    },
+    {
+      "name": "cumulative"
+    },
+    {
+      "name": "current"
+    },
+    {
+      "name": "pledged"
+    },
+    {
+      "name": "overshoot",
+      "description": "a temporary rise of the warming above a limit before it falls back below it"
+    },
+    {
+      "name": "extreme"
+    },
+    {
+      "name": "headline",
+      "description": "the key figure and its text at the top of a result page"
+    },
+    {
+      "name": "1.5"
+    },
+    {
+      "name": "2"
+    },
+    {
+      "name": "2.6"
+    },
+    {
+      "name": "2.8"
+    },
+    {
+      "name": "4"
+    },
+    {
+      "name": "3.1"
+    },
+    {
+      "name": "7.1"
+    },
+    {
+      "name": "12.6"
+    },
+    {
+      "name": "43.2"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator section",
+      "description": "flag: a detail table with a triple to this keyword gets a collapsed section of its own with its label as the summary, in the order of the is follower of chain e.g. splitting walk and holdings",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "section"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator preset",
+      "description": "PROPOSED NEW ELEMENT: list: each item is a button with the label and the hint of the item that sets the inputs to the values of the item phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "preset"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator cell",
+      "description": "PROPOSED NEW ELEMENT: list: the items of a row are the phrases of its cell of the column of their with triple instead of the row phrase; the items of a sensitivity table are the numbers of each of its cells",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "cell"
+    },
+    {
+      "name": "calculator sensitivity",
+      "description": "PROPOSED NEW ELEMENT: block: a table that calculates the page again for each cell; its first has a item names the input of the rows and the second the input of the columns; their has a items are the levels, whose value replaces the number of the input; the verdict of the page colours the cell",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sensitivity"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "row unit",
+      "from": "unit",
+      "verb": "of",
+      "to": "row"
+    },
+    {
+      "name": "short unit",
+      "from": "unit",
+      "verb": "kind of",
+      "to": "short"
+    },
+    {
+      "name": "calculator unit in row",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword shows the unit of its numbers only below the label of the row and never in a cell",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "row unit"
+    },
+    {
+      "name": "calculator unit short",
+      "description": "flag: a row of the result table, its row group or the page phrase with a triple to this keyword names the scaling and the unit by their symbols e.g. tn USD/a; a unit of the verb per without a symbol is the symbols of its parts with a slash",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "short unit"
+    },
+    {
+      "name": "USD per year",
+      "description": "the unit of an annual amount of money",
+      "type": "measure_unit",
+      "from": "USD",
+      "verb": "per",
+      "to": "year"
+    },
+    {
+      "name": "a (year)",
+      "from": "a",
+      "verb": "is symbol for",
+      "to": "year"
+    },
+    {
+      "name": "tn (scaling)",
+      "description": "tn as the symbol for trillion",
+      "from": "tn",
+      "verb": "is symbol for",
+      "to": "trillion"
+    },
+    {
+      "name": "climate change",
+      "from": "change",
+      "verb": "of",
+      "to": "climate",
+      "description": "the long-term shifts in temperatures and weather patterns, caused since the 1800s mainly by the burning of fossil fuels.",
+      "refs": [
+        {
+          "name": "Climate_change",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "global warming",
+      "from": "climate",
+      "verb": "can get",
+      "to": "warmer",
+      "refs": [
+        {
+          "name": "Climate_change",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q7942",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "climate change cost",
+      "description": "the world GDP lost because of the warming since pre-industrial times; the base phrase of the cost calculator with its lists and texts",
+      "from": "cost",
+      "verb": "of",
+      "to": "climate change"
+    },
+    {
+      "name": "global climate change cost 2026",
+      "description": "the page phrase of the cost calculator, which finds the lists and the texts of the page through climate change cost",
+      "from": "climate change cost",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "global warming cost calculator",
+      "description": "the cost calculator makes the global warming row of the start page more precise by the cost of the warming",
+      "from": "global climate change cost 2026",
+      "verb": "refines",
+      "to": "global warming"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "global warming cost calculator loss",
+      "description": "the cost calculator explains the potential loss of the global warming row of the start page and not its potential gain",
+      "from": "global climate change cost 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "world GDP growth",
+      "description": "the real annual growth rate of the world GDP",
+      "from": "growth",
+      "verb": "of",
+      "to": "world GDP"
+    },
+    {
+      "name": "damage share",
+      "description": "the share of the world GDP that the warming destroys in one year",
+      "from": "share",
+      "verb": "of",
+      "to": "damage"
+    },
+    {
+      "name": "damage estimate",
+      "description": "a published estimate of the damage share at the reference warming",
+      "from": "estimate",
+      "verb": "of",
+      "to": "damage"
+    },
+    {
+      "name": "reference warming",
+      "description": "the warming at which a damage estimate states its damage share, 3 °C in the meta-analyses",
+      "from": "warming",
+      "verb": "kind of",
+      "to": "reference"
+    },
+    {
+      "name": "reference damage",
+      "description": "the damage share at the reference warming; it sets the steepness of the quadratic damage function",
+      "from": "damage share",
+      "verb": "kind of",
+      "to": "reference"
+    },
+    {
+      "name": "linear damage",
+      "description": "the share of the world GDP lost in addition for every 0.1 °C of warming; the linear term next to the quadratic term of the damage function",
+      "from": "damage share",
+      "verb": "kind of",
+      "to": "linear"
+    },
+    {
+      "name": "discount rate",
+      "description": "the real annual rate by which a future cost is reduced to its present value",
+      "from": "rate",
+      "verb": "of",
+      "to": "discount"
+    },
+    {
+      "name": "discount factor",
+      "description": "the value in the base year of one unit of money of a given year",
+      "from": "factor",
+      "verb": "of",
+      "to": "discount"
+    },
+    {
+      "name": "present value",
+      "from": "value",
+      "verb": "kind of",
+      "to": "present"
+    },
+    {
+      "name": "base year",
+      "description": "the year of the measured starting values, 2025",
+      "from": "year",
+      "verb": "kind of",
+      "to": "base"
+    },
+    {
+      "name": "target year",
+      "description": "the year for which the warming scenarios state their warming, 2100",
+      "from": "year",
+      "verb": "kind of",
+      "to": "target"
+    },
+    {
+      "name": "base year warming",
+      "description": "the human-induced warming in the base year",
+      "from": "warming",
+      "verb": "of",
+      "to": "base year"
+    },
+    {
+      "name": "target year warming",
+      "description": "the warming that a scenario reaches in the target year",
+      "from": "warming",
+      "verb": "of",
+      "to": "target year"
+    },
+    {
+      "name": "base year world GDP",
+      "description": "the world GDP of the base year at current prices",
+      "from": "world GDP",
+      "verb": "of",
+      "to": "base year"
+    },
+    {
+      "name": "period start",
+      "description": "the first year whose climate change cost is counted",
+      "from": "start",
+      "verb": "of",
+      "to": "period"
+    },
+    {
+      "name": "period middle",
+      "description": "the year halfway between the period start and the period end",
+      "from": "middle",
+      "verb": "of",
+      "to": "period"
+    },
+    {
+      "name": "period end",
+      "description": "the last year whose climate change cost is counted",
+      "from": "end",
+      "verb": "of",
+      "to": "period"
+    },
+    {
+      "name": "period length",
+      "description": "the years from the period start to the period end",
+      "from": "length",
+      "verb": "of",
+      "to": "period"
+    },
+    {
+      "name": "period sum",
+      "description": "the sum of a yearly amount over all years of the period",
+      "from": "total",
+      "verb": "of",
+      "to": "period"
+    },
+    {
+      "name": "annual climate change cost",
+      "description": "the climate change cost of one year: the damage share times the world GDP",
+      "from": "climate change cost",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "discounted annual cost",
+      "description": "the annual climate change cost times the discount factor of its year",
+      "from": "annual climate change cost",
+      "verb": "kind of",
+      "to": "discounted"
+    },
+    {
+      "name": "warming at period start",
+      "from": "warming",
+      "verb": "of",
+      "to": "period start"
+    },
+    {
+      "name": "world GDP at period start",
+      "from": "world GDP",
+      "verb": "of",
+      "to": "period start"
+    },
+    {
+      "name": "damage share at period start",
+      "from": "damage share",
+      "verb": "of",
+      "to": "period start"
+    },
+    {
+      "name": "annual cost at period start",
+      "from": "annual climate change cost",
+      "verb": "of",
+      "to": "period start"
+    },
+    {
+      "name": "discount factor at period start",
+      "from": "discount factor",
+      "verb": "of",
+      "to": "period start"
+    },
+    {
+      "name": "discounted cost at period start",
+      "from": "discounted annual cost",
+      "verb": "of",
+      "to": "period start"
+    },
+    {
+      "name": "warming at period middle",
+      "from": "warming",
+      "verb": "of",
+      "to": "period middle"
+    },
+    {
+      "name": "world GDP at period middle",
+      "from": "world GDP",
+      "verb": "of",
+      "to": "period middle"
+    },
+    {
+      "name": "damage share at period middle",
+      "from": "damage share",
+      "verb": "of",
+      "to": "period middle"
+    },
+    {
+      "name": "annual cost at period middle",
+      "from": "annual climate change cost",
+      "verb": "of",
+      "to": "period middle"
+    },
+    {
+      "name": "discount factor at period middle",
+      "from": "discount factor",
+      "verb": "of",
+      "to": "period middle"
+    },
+    {
+      "name": "discounted cost at period middle",
+      "from": "discounted annual cost",
+      "verb": "of",
+      "to": "period middle"
+    },
+    {
+      "name": "warming at period end",
+      "from": "warming",
+      "verb": "of",
+      "to": "period end"
+    },
+    {
+      "name": "world GDP at period end",
+      "from": "world GDP",
+      "verb": "of",
+      "to": "period end"
+    },
+    {
+      "name": "damage share at period end",
+      "from": "damage share",
+      "verb": "of",
+      "to": "period end"
+    },
+    {
+      "name": "annual cost at period end",
+      "from": "annual climate change cost",
+      "verb": "of",
+      "to": "period end"
+    },
+    {
+      "name": "discount factor at period end",
+      "from": "discount factor",
+      "verb": "of",
+      "to": "period end"
+    },
+    {
+      "name": "discounted cost at period end",
+      "from": "discounted annual cost",
+      "verb": "of",
+      "to": "period end"
+    },
+    {
+      "name": "total climate change cost",
+      "description": "the sum of the annual climate change cost over all years of the period, undiscounted",
+      "from": "climate change cost",
+      "verb": "kind of",
+      "to": "total"
+    },
+    {
+      "name": "climate change cost present value",
+      "description": "the sum of the discounted annual cost over all years of the period",
+      "from": "present value",
+      "verb": "of",
+      "to": "climate change cost"
+    },
+    {
+      "name": "average annual climate change cost",
+      "description": "the total climate change cost divided by the period length",
+      "from": "annual climate change cost",
+      "verb": "kind of",
+      "to": "average"
+    },
+    {
+      "name": "cumulative world GDP",
+      "description": "the world GDP summed over all years of the period",
+      "from": "world GDP",
+      "verb": "kind of",
+      "to": "cumulative"
+    },
+    {
+      "name": "climate change cost share",
+      "description": "the total climate change cost as share of the cumulative world GDP of the period",
+      "from": "share",
+      "verb": "of",
+      "to": "climate change cost"
+    },
+    {
+      "name": "climate change deaths",
+      "description": "the additional deaths per year in the world caused by climate change",
+      "from": "deaths",
+      "verb": "of",
+      "to": "climate change"
+    },
+    {
+      "name": "statistical life",
+      "from": "life",
+      "verb": "kind of",
+      "to": "statistical"
+    },
+    {
+      "name": "value of a statistical life",
+      "from": "value",
+      "verb": "of",
+      "to": "statistical life"
+    },
+    {
+      "name": "climate change mortality cost",
+      "description": "the climate change deaths of one year valued at the value of a statistical life",
+      "from": "cost",
+      "verb": "of",
+      "to": "climate change deaths"
+    },
+    {
+      "name": "Germany climate change cost",
+      "description": "the climate change cost of Germany in one year",
+      "from": "annual climate change cost",
+      "verb": "of",
+      "to": "Germany"
+    },
+    {
+      "name": "Germany GDP",
+      "description": "the GDP of Germany at current prices",
+      "from": "GDP",
+      "verb": "of",
+      "to": "Germany"
+    },
+    {
+      "name": "Germany climate change cost share",
+      "description": "the climate change cost of Germany as share of the GDP of Germany",
+      "from": "share",
+      "verb": "of",
+      "to": "Germany climate change cost"
+    },
+    {
+      "name": "warming scenario",
+      "description": "a path of the global warming that follows from a set of climate policies",
+      "from": "scenario",
+      "verb": "of",
+      "to": "warming"
+    },
+    {
+      "name": "current policies scenario",
+      "description": "warming if the current policies continue: 2.8 °C within this century, increasing thereafter",
+      "from": "warming scenario",
+      "verb": "kind of",
+      "to": "current"
+    },
+    {
+      "name": "pledges scenario",
+      "description": "warming if all nationally determined contributions are delivered and similar efforts continue: 2.6 °C",
+      "from": "warming scenario",
+      "verb": "kind of",
+      "to": "pledged"
+    },
+    {
+      "name": "lowest overshoot scenario",
+      "description": "the lowest possible 1.5 °C overshoot: peak warming of 1.7 to 1.8 °C around the middle of the century, back to 1.5 °C or below by 2100",
+      "from": "warming scenario",
+      "verb": "kind of",
+      "to": "overshoot"
+    },
+    {
+      "name": "DICE-2023 damage estimate",
+      "description": "the damage function of the DICE-2023 model of Barrage and Nordhaus: 3.1 % of output at 3 °C",
+      "from": "damage estimate",
+      "verb": "kind of",
+      "to": "low"
+    },
+    {
+      "name": "narrow meta-analysis damage estimate",
+      "description": "the best estimate of the meta-analysis of Howard and Sterner 2025 with catastrophic damage defined narrowly as tipping points: 7.1 % at 3 °C",
+      "from": "damage estimate",
+      "verb": "kind of",
+      "to": "moderate"
+    },
+    {
+      "name": "broad meta-analysis damage estimate",
+      "description": "the best estimate of the meta-analysis of Howard and Sterner 2025 with catastrophic damage defined broadly: 12.6 % at 3 °C",
+      "from": "damage estimate",
+      "verb": "kind of",
+      "to": "high"
+    },
+    {
+      "name": "global temperature damage estimate",
+      "description": "the quadratic fit of the OECD (0.048 per square degree) to the estimate of Bilal and Känzig 2026 from global temperature shocks: 43.2 % at 3 °C",
+      "from": "damage estimate",
+      "verb": "kind of",
+      "to": "extreme"
+    },
+    {
+      "name": "target year warming 1.5",
+      "from": "target year warming",
+      "verb": "of",
+      "to": "1.5"
+    },
+    {
+      "name": "target year warming 2",
+      "from": "target year warming",
+      "verb": "of",
+      "to": "2"
+    },
+    {
+      "name": "target year warming 2.6",
+      "from": "target year warming",
+      "verb": "of",
+      "to": "2.6"
+    },
+    {
+      "name": "target year warming 2.8",
+      "from": "target year warming",
+      "verb": "of",
+      "to": "2.8"
+    },
+    {
+      "name": "target year warming 4",
+      "from": "target year warming",
+      "verb": "of",
+      "to": "4"
+    },
+    {
+      "name": "reference damage 3.1 percent",
+      "from": "reference damage",
+      "verb": "of",
+      "to": "3.1"
+    },
+    {
+      "name": "reference damage 7.1 percent",
+      "from": "reference damage",
+      "verb": "of",
+      "to": "7.1"
+    },
+    {
+      "name": "reference damage 12.6 percent",
+      "from": "reference damage",
+      "verb": "of",
+      "to": "12.6"
+    },
+    {
+      "name": "reference damage 43.2 percent",
+      "from": "reference damage",
+      "verb": "of",
+      "to": "43.2"
+    },
+    {
+      "name": "field period start",
+      "from": "period start",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field period end",
+      "from": "period end",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field target year warming",
+      "from": "target year warming",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field reference damage",
+      "from": "reference damage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field linear damage",
+      "from": "linear damage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field discount rate",
+      "from": "discount rate",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field base year warming",
+      "from": "base year warming",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field base year world GDP",
+      "from": "base year world GDP",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field GDP growth",
+      "from": "world GDP growth",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field climate change deaths",
+      "from": "climate change deaths",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "climate change cost label",
+      "description": "Global cost of climate change",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost more",
+      "description": "How much does the warming cost the world economy over a period you choose? The calculator applies a damage function from the economic literature to the world GDP of every year of the period: the share of the GDP that is lost grows with the square of the warming above 1850-1900. The warming reached 1.37 °C in 2025 {source:Indicators of Global Climate Change 2025} and rises to 2.8 °C by 2100 if the current policies continue {source:UNEP Emissions Gap Report 2026}. How much each degree costs is the largest uncertainty: published estimates for 3 °C range from 3.1 % of the world GDP {source:DICE-2023 PNAS 2024} to 43.2 % {source:OECD South Africa investment report 2026}. Set the period, the warming and the damage estimate with the sliders; the result is the sum of the yearly costs in trillion US dollars at prices of 2025, undiscounted and discounted to 2025.",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "climate change cost sources",
+      "description": "{source:Indicators of Global Climate Change 2025}{source:UNEP Emissions Gap Report 2026}{source:DICE-2023 PNAS 2024}{source:Howard Sterner meta-analysis 2025}{source:Howard Sterner meta-analysis 2017}{source:Bilal Känzig QJE 2026}{source:OECD South Africa investment report 2026}{source:Rennert 2022 Nature}{source:IMF World Economic Outlook October 2026}{source:Economy Insights world GDP 2025}{source:WHO climate change and health fact sheet 2023}{source:OECD value of statistical life meta-analysis 2025}{source:Allianz Trade heat wave press release 2026}{source:Destatis GDP 2025}{source:Kotz 2024 retraction note}",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "climate change cost inputs",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "climate change cost inputs label",
+      "description": "Your assumptions",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input period start",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost input period start label",
+      "description": "Start of the period",
+      "from": "climate change cost input period start",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input period start hint",
+      "description": "First year whose cost is counted; before 2025 the straight warming line and the GDP growth are extended backwards",
+      "from": "climate change cost input period start",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input period start slider",
+      "from": "climate change cost input period start",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input period end",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost input period end label",
+      "description": "End of the period",
+      "from": "climate change cost input period end",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input period end hint",
+      "description": "Last year whose cost is counted; after 2100 the warming line continues with the same slope",
+      "from": "climate change cost input period end",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input period end slider",
+      "from": "climate change cost input period end",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input period end order",
+      "from": "climate change cost input period end",
+      "verb": "is follower of",
+      "to": "climate change cost input period start"
+    },
+    {
+      "name": "climate change cost input target year warming",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "target year warming"
+    },
+    {
+      "name": "climate change cost input target year warming label",
+      "description": "Warming in 2100",
+      "from": "climate change cost input target year warming",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input target year warming hint",
+      "description": "UNEP 2026: 2.8 °C with the current policies and rising thereafter, 2.6 °C if all NDCs are delivered, 1.5 °C in the lowest overshoot path after a peak of 1.7-1.8 °C around 2050 {source:UNEP Emissions Gap Report 2026}",
+      "from": "climate change cost input target year warming",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input target year warming slider",
+      "from": "climate change cost input target year warming",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input target year warming tag",
+      "description": "measured 1.5-2.8 °C",
+      "from": "climate change cost input target year warming",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "climate change cost input target year warming order",
+      "from": "climate change cost input target year warming",
+      "verb": "is follower of",
+      "to": "climate change cost input period end"
+    },
+    {
+      "name": "climate change cost input reference damage",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "reference damage"
+    },
+    {
+      "name": "climate change cost input reference damage label",
+      "description": "Damage at 3 °C warming",
+      "from": "climate change cost input reference damage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input reference damage hint",
+      "description": "Share of the world GDP lost per year at 3 °C: DICE-2023 3.1 % {source:DICE-2023 PNAS 2024}; meta-analysis 3.2-9.2 % without and 12.5-18.5 % with catastrophic damage, best estimate 7.1-12.6 % {source:Howard Sterner meta-analysis 2025}; OECD fit of the global temperature estimate 43.2 % {source:OECD South Africa investment report 2026}",
+      "from": "climate change cost input reference damage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input reference damage slider",
+      "from": "climate change cost input reference damage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input reference damage tag",
+      "description": "measured 3.1-43.2 %",
+      "from": "climate change cost input reference damage",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "climate change cost input reference damage order",
+      "from": "climate change cost input reference damage",
+      "verb": "is follower of",
+      "to": "climate change cost input target year warming"
+    },
+    {
+      "name": "climate change cost input linear damage",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "linear damage"
+    },
+    {
+      "name": "climate change cost input linear damage label",
+      "description": "Extra damage per 0.1 °C",
+      "from": "climate change cost input linear damage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input linear damage hint",
+      "description": "Share of the world GDP lost in addition for every 0.1 °C of warming above 1850-1900. It is added as a linear term to the quadratic damage of the estimate, the simplest form of a damage function with a linear and a quadratic term, so that each 0.1 °C adds the same share on top; 0 keeps the damage of the estimate unchanged",
+      "from": "climate change cost input linear damage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input linear damage slider",
+      "from": "climate change cost input linear damage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input linear damage order",
+      "from": "climate change cost input linear damage",
+      "verb": "is follower of",
+      "to": "climate change cost input reference damage"
+    },
+    {
+      "name": "climate change cost input discount rate",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "discount rate"
+    },
+    {
+      "name": "climate change cost input discount rate label",
+      "description": "Discount rate (real)",
+      "from": "climate change cost input discount rate",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input discount rate hint",
+      "description": "Expresses future costs in money of 2025: 2 % for the social cost of carbon of Rennert et al. {source:Rennert 2022 Nature}; DICE-2023 starts at 4.5 % {source:DICE-2023 PNAS 2024}; 0 % weighs every year alike",
+      "from": "climate change cost input discount rate",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input discount rate slider",
+      "from": "climate change cost input discount rate",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input discount rate tag",
+      "description": "measured 2-4.5 %",
+      "from": "climate change cost input discount rate",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "climate change cost input discount rate order",
+      "from": "climate change cost input discount rate",
+      "verb": "is follower of",
+      "to": "climate change cost input linear damage"
+    },
+    {
+      "name": "climate change cost input deaths",
+      "from": "climate change cost inputs",
+      "verb": "has a",
+      "to": "climate change deaths"
+    },
+    {
+      "name": "climate change cost input deaths label",
+      "description": "Deaths per year caused by the warming",
+      "from": "climate change cost input deaths",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost input deaths hint",
+      "description": "WHO: about 250 000 additional deaths per year between 2030 and 2050 from undernutrition, malaria, diarrhoea and heat stress alone, a conservative estimate {source:WHO climate change and health fact sheet 2023}. Valued at the value of a statistical life they give the mortality cost, which is added to the annual cost; the damage estimates may already contain a part of the health effects, so the sum is an upper bound",
+      "from": "climate change cost input deaths",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost input deaths slider",
+      "from": "climate change cost input deaths",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost input deaths order",
+      "from": "climate change cost input deaths",
+      "verb": "is follower of",
+      "to": "climate change cost input discount rate"
+    },
+    {
+      "name": "climate change cost assumptions",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "climate change cost assumptions label",
+      "description": "Assumptions",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption base year warming",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "base year warming"
+    },
+    {
+      "name": "climate change cost assumption base year warming label",
+      "description": "Warming in 2025",
+      "from": "climate change cost assumption base year warming",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption base year warming hint",
+      "description": "Human-induced warming above 1850-1900 in 2025, rising by 0.27 °C per decade {source:Indicators of Global Climate Change 2025}",
+      "from": "climate change cost assumption base year warming",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost assumption base year warming slider",
+      "from": "climate change cost assumption base year warming",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost assumption base year warming tag",
+      "description": "measured 1.37 °C",
+      "from": "climate change cost assumption base year warming",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "climate change cost assumption base year world GDP",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "base year world GDP"
+    },
+    {
+      "name": "climate change cost assumption base year world GDP label",
+      "description": "World GDP 2025",
+      "from": "climate change cost assumption base year world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption base year world GDP hint",
+      "description": "Trillion USD at current prices and market exchange rates, IMF database of October 2026 as summed by Economy Insights {source:Economy Insights world GDP 2025}",
+      "from": "climate change cost assumption base year world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost assumption base year world GDP slider",
+      "from": "climate change cost assumption base year world GDP",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost assumption base year world GDP tag",
+      "description": "measured 118.5",
+      "from": "climate change cost assumption base year world GDP",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "climate change cost assumption base year world GDP order",
+      "from": "climate change cost assumption base year world GDP",
+      "verb": "is follower of",
+      "to": "climate change cost assumption base year warming"
+    },
+    {
+      "name": "climate change cost assumption GDP growth",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "world GDP growth"
+    },
+    {
+      "name": "climate change cost assumption GDP growth label",
+      "description": "Real growth of the world GDP",
+      "from": "climate change cost assumption GDP growth",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption GDP growth hint",
+      "description": "One constant real rate for the whole period; the IMF expects 3.1 % for 2026 {source:IMF World Economic Outlook October 2026}, the long-run rate is assumed lower",
+      "from": "climate change cost assumption GDP growth",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost assumption GDP growth slider",
+      "from": "climate change cost assumption GDP growth",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "climate change cost assumption GDP growth tag",
+      "description": "assumed 0.4",
+      "from": "climate change cost assumption GDP growth",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "climate change cost assumption GDP growth order",
+      "from": "climate change cost assumption GDP growth",
+      "verb": "is follower of",
+      "to": "climate change cost assumption base year world GDP"
+    },
+    {
+      "name": "climate change cost assumption value of a statistical life",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "value of a statistical life"
+    },
+    {
+      "name": "climate change cost assumption value of a statistical life label",
+      "description": "Value of a statistical life",
+      "from": "climate change cost assumption value of a statistical life",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption value of a statistical life hint",
+      "description": "Million USD; the OECD global mean of 2.7 (range 1.9-3.6) in USD of 2022 at purchasing power parities, weighted by population {source:OECD value of statistical life meta-analysis 2025}",
+      "from": "climate change cost assumption value of a statistical life",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost assumption value of a statistical life order",
+      "from": "climate change cost assumption value of a statistical life",
+      "verb": "is follower of",
+      "to": "climate change cost assumption GDP growth"
+    },
+    {
+      "name": "climate change cost assumption Germany cost",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "Germany climate change cost"
+    },
+    {
+      "name": "climate change cost assumption Germany cost label",
+      "description": "Cost of the warming in Germany 2026",
+      "from": "climate change cost assumption Germany cost",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption Germany cost hint",
+      "description": "Billion EUR; the loss of economic output of Germany by the heat waves of the summer of 2026, which Allianz Trade estimates at about 25 billion EUR {source:Allianz Trade heat wave press release 2026}",
+      "from": "climate change cost assumption Germany cost",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost assumption Germany cost order",
+      "from": "climate change cost assumption Germany cost",
+      "verb": "is follower of",
+      "to": "climate change cost assumption value of a statistical life"
+    },
+    {
+      "name": "climate change cost assumption Germany GDP",
+      "from": "climate change cost assumptions",
+      "verb": "has a",
+      "to": "Germany GDP"
+    },
+    {
+      "name": "climate change cost assumption Germany GDP label",
+      "description": "GDP of Germany 2025",
+      "from": "climate change cost assumption Germany GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost assumption Germany GDP hint",
+      "description": "Billion EUR at current prices; the last complete year as the reference for the cost of 2026 {source:Destatis GDP 2025}",
+      "from": "climate change cost assumption Germany GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost assumption Germany GDP order",
+      "from": "climate change cost assumption Germany GDP",
+      "verb": "is follower of",
+      "to": "climate change cost assumption Germany cost"
+    },
+    {
+      "name": "reference warming label",
+      "description": "Warming of the damage estimates",
+      "from": "reference warming",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "base year label",
+      "description": "Base year",
+      "from": "base year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "target year label",
+      "description": "Target year of the warming scenarios",
+      "from": "target year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "climate change cost headline label",
+      "description": "Cost of the warming over your period",
+      "from": "climate change cost headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline hint",
+      "description": "From {result:period start:0} to {result:period end:0} the warming costs the world about {result:total climate change cost:0} trillion USD at prices of 2025, {result:climate change cost share:1} % of the world GDP of these years or {result:average annual climate change cost:1} trillion USD per year on average. Discounted to 2025 at {result:discount rate:1} % per year this cost is worth {result:climate change cost present value:0} trillion USD today. This includes the {result:climate change deaths:0} deaths per year, valued at {result:value of a statistical life:1} million USD each, which add {result:climate change mortality cost:2} trillion USD per year. In Germany the heat waves of 2026 alone cost {result:Germany climate change cost share:2} % of the GDP.",
+      "from": "climate change cost headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost headline total",
+      "from": "climate change cost headline",
+      "verb": "with",
+      "to": "total climate change cost"
+    },
+    {
+      "name": "climate change cost headline total label",
+      "description": "Total, undiscounted",
+      "from": "climate change cost headline total",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline present value",
+      "from": "climate change cost headline",
+      "verb": "with",
+      "to": "climate change cost present value"
+    },
+    {
+      "name": "climate change cost headline present value label",
+      "description": "Present value in 2025",
+      "from": "climate change cost headline present value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline present value order",
+      "from": "climate change cost headline present value",
+      "verb": "is follower of",
+      "to": "climate change cost headline total"
+    },
+    {
+      "name": "climate change cost headline average",
+      "from": "climate change cost headline",
+      "verb": "with",
+      "to": "average annual climate change cost"
+    },
+    {
+      "name": "climate change cost headline average label",
+      "description": "Per year on average",
+      "from": "climate change cost headline average",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline average order",
+      "from": "climate change cost headline average",
+      "verb": "is follower of",
+      "to": "climate change cost headline present value"
+    },
+    {
+      "name": "climate change cost headline share",
+      "from": "climate change cost headline",
+      "verb": "with",
+      "to": "climate change cost share"
+    },
+    {
+      "name": "climate change cost headline share label",
+      "description": "Share of the world GDP",
+      "from": "climate change cost headline share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline share order",
+      "from": "climate change cost headline share",
+      "verb": "is follower of",
+      "to": "climate change cost headline average"
+    },
+    {
+      "name": "climate change cost headline mortality",
+      "from": "climate change cost headline",
+      "verb": "with",
+      "to": "climate change mortality cost"
+    },
+    {
+      "name": "climate change cost headline mortality label",
+      "description": "Deaths valued per year",
+      "from": "climate change cost headline mortality",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline mortality order",
+      "from": "climate change cost headline mortality",
+      "verb": "is follower of",
+      "to": "climate change cost headline share"
+    },
+    {
+      "name": "climate change cost headline Germany",
+      "from": "climate change cost headline",
+      "verb": "with",
+      "to": "Germany climate change cost share"
+    },
+    {
+      "name": "climate change cost headline Germany label",
+      "description": "Germany 2026, share of the GDP",
+      "from": "climate change cost headline Germany",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost headline Germany order",
+      "from": "climate change cost headline Germany",
+      "verb": "is follower of",
+      "to": "climate change cost headline mortality"
+    },
+    {
+      "name": "climate change cost columns",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "climate change cost columns label",
+      "description": "Path of the cost",
+      "from": "climate change cost columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost column start",
+      "from": "climate change cost columns",
+      "verb": "has a",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost column start label",
+      "description": "Period start",
+      "from": "climate change cost column start",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost column middle",
+      "from": "climate change cost columns",
+      "verb": "has a",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost column middle label",
+      "description": "Middle of the period",
+      "from": "climate change cost column middle",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost column middle order",
+      "from": "climate change cost column middle",
+      "verb": "is follower of",
+      "to": "climate change cost column start"
+    },
+    {
+      "name": "climate change cost column end",
+      "from": "climate change cost columns",
+      "verb": "has a",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost column end label",
+      "description": "Period end",
+      "from": "climate change cost column end",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost column end order",
+      "from": "climate change cost column end",
+      "verb": "is follower of",
+      "to": "climate change cost column middle"
+    },
+    {
+      "name": "climate change cost column total",
+      "from": "climate change cost columns",
+      "verb": "has a",
+      "to": "period sum"
+    },
+    {
+      "name": "climate change cost column total label",
+      "description": "Sum over the period",
+      "from": "climate change cost column total",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost column total hint",
+      "description": "the yearly values added up over all years of the period",
+      "from": "climate change cost column total",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost column total order",
+      "from": "climate change cost column total",
+      "verb": "is follower of",
+      "to": "climate change cost column end"
+    },
+    {
+      "name": "climate change cost row groups",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "climate change cost unit in row",
+      "description": "each row of the result table shows the unit of its numbers once below its label",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator unit in row"
+    },
+    {
+      "name": "climate change cost unit short",
+      "description": "the units of the result table are shown by their symbols e.g. tn USD/a",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator unit short"
+    },
+    {
+      "name": "climate change cost rows climate",
+      "from": "climate change cost row groups",
+      "verb": "has a",
+      "to": "climate"
+    },
+    {
+      "name": "climate change cost rows climate label",
+      "description": "Climate and economy",
+      "from": "climate change cost rows climate",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row warming",
+      "from": "climate change cost rows climate",
+      "verb": "has a",
+      "to": "warming"
+    },
+    {
+      "name": "climate change cost row warming label",
+      "description": "Warming above 1850-1900",
+      "from": "climate change cost row warming",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row warming hint",
+      "description": "straight line from 2025 to the warming in 2100",
+      "from": "climate change cost row warming",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost row warming cells",
+      "from": "climate change cost row warming",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost row warming cell start",
+      "from": "climate change cost row warming cells",
+      "verb": "has a",
+      "to": "warming at period start"
+    },
+    {
+      "name": "climate change cost row warming cell start column",
+      "from": "climate change cost row warming cell start",
+      "verb": "with",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost row warming cell middle",
+      "from": "climate change cost row warming cells",
+      "verb": "has a",
+      "to": "warming at period middle"
+    },
+    {
+      "name": "climate change cost row warming cell middle column",
+      "from": "climate change cost row warming cell middle",
+      "verb": "with",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost row warming cell end",
+      "from": "climate change cost row warming cells",
+      "verb": "has a",
+      "to": "warming at period end"
+    },
+    {
+      "name": "climate change cost row warming cell end column",
+      "from": "climate change cost row warming cell end",
+      "verb": "with",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost row world GDP",
+      "from": "climate change cost rows climate",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "climate change cost row world GDP label",
+      "description": "World GDP",
+      "from": "climate change cost row world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row world GDP hint",
+      "description": "the sum column adds up all years",
+      "from": "climate change cost row world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost row world GDP order",
+      "from": "climate change cost row world GDP",
+      "verb": "is follower of",
+      "to": "climate change cost row warming"
+    },
+    {
+      "name": "climate change cost row world GDP cells",
+      "from": "climate change cost row world GDP",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost row world GDP cell start",
+      "from": "climate change cost row world GDP cells",
+      "verb": "has a",
+      "to": "world GDP at period start"
+    },
+    {
+      "name": "climate change cost row world GDP cell start column",
+      "from": "climate change cost row world GDP cell start",
+      "verb": "with",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost row world GDP cell middle",
+      "from": "climate change cost row world GDP cells",
+      "verb": "has a",
+      "to": "world GDP at period middle"
+    },
+    {
+      "name": "climate change cost row world GDP cell middle column",
+      "from": "climate change cost row world GDP cell middle",
+      "verb": "with",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost row world GDP cell end",
+      "from": "climate change cost row world GDP cells",
+      "verb": "has a",
+      "to": "world GDP at period end"
+    },
+    {
+      "name": "climate change cost row world GDP cell end column",
+      "from": "climate change cost row world GDP cell end",
+      "verb": "with",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost row world GDP cell total",
+      "from": "climate change cost row world GDP cells",
+      "verb": "has a",
+      "to": "cumulative world GDP"
+    },
+    {
+      "name": "climate change cost row world GDP cell total column",
+      "from": "climate change cost row world GDP cell total",
+      "verb": "with",
+      "to": "period sum"
+    },
+    {
+      "name": "climate change cost row damage share",
+      "from": "climate change cost rows climate",
+      "verb": "has a",
+      "to": "damage share"
+    },
+    {
+      "name": "climate change cost row damage share label",
+      "description": "Share of the GDP lost",
+      "from": "climate change cost row damage share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row damage share hint",
+      "description": "damage at 3 °C times (warming / 3 °C)² plus the extra damage per 0.1 °C times the warming in tenths of a degree; the sum column is the share of the GDP of the whole period",
+      "from": "climate change cost row damage share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost row damage share order",
+      "from": "climate change cost row damage share",
+      "verb": "is follower of",
+      "to": "climate change cost row world GDP"
+    },
+    {
+      "name": "climate change cost row damage share cells",
+      "from": "climate change cost row damage share",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost row damage share cell start",
+      "from": "climate change cost row damage share cells",
+      "verb": "has a",
+      "to": "damage share at period start"
+    },
+    {
+      "name": "climate change cost row damage share cell start column",
+      "from": "climate change cost row damage share cell start",
+      "verb": "with",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost row damage share cell middle",
+      "from": "climate change cost row damage share cells",
+      "verb": "has a",
+      "to": "damage share at period middle"
+    },
+    {
+      "name": "climate change cost row damage share cell middle column",
+      "from": "climate change cost row damage share cell middle",
+      "verb": "with",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost row damage share cell end",
+      "from": "climate change cost row damage share cells",
+      "verb": "has a",
+      "to": "damage share at period end"
+    },
+    {
+      "name": "climate change cost row damage share cell end column",
+      "from": "climate change cost row damage share cell end",
+      "verb": "with",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost row damage share cell total",
+      "from": "climate change cost row damage share cells",
+      "verb": "has a",
+      "to": "climate change cost share"
+    },
+    {
+      "name": "climate change cost row damage share cell total column",
+      "from": "climate change cost row damage share cell total",
+      "verb": "with",
+      "to": "period sum"
+    },
+    {
+      "name": "climate change cost rows cost",
+      "from": "climate change cost row groups",
+      "verb": "has a",
+      "to": "cost"
+    },
+    {
+      "name": "climate change cost rows cost label",
+      "description": "Cost of climate change",
+      "from": "climate change cost rows cost",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost rows cost order",
+      "from": "climate change cost rows cost",
+      "verb": "is follower of",
+      "to": "climate change cost rows climate"
+    },
+    {
+      "name": "climate change cost row annual cost",
+      "from": "climate change cost rows cost",
+      "verb": "has a",
+      "to": "annual climate change cost"
+    },
+    {
+      "name": "climate change cost row annual cost label",
+      "description": "Cost of climate change",
+      "from": "climate change cost row annual cost",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row annual cost hint",
+      "description": "the sum column is the total of the period",
+      "from": "climate change cost row annual cost",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost row annual cost highlight",
+      "from": "climate change cost row annual cost",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "climate change cost row annual cost cells",
+      "from": "climate change cost row annual cost",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost row annual cost cell start",
+      "from": "climate change cost row annual cost cells",
+      "verb": "has a",
+      "to": "annual cost at period start"
+    },
+    {
+      "name": "climate change cost row annual cost cell start column",
+      "from": "climate change cost row annual cost cell start",
+      "verb": "with",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost row annual cost cell middle",
+      "from": "climate change cost row annual cost cells",
+      "verb": "has a",
+      "to": "annual cost at period middle"
+    },
+    {
+      "name": "climate change cost row annual cost cell middle column",
+      "from": "climate change cost row annual cost cell middle",
+      "verb": "with",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost row annual cost cell end",
+      "from": "climate change cost row annual cost cells",
+      "verb": "has a",
+      "to": "annual cost at period end"
+    },
+    {
+      "name": "climate change cost row annual cost cell end column",
+      "from": "climate change cost row annual cost cell end",
+      "verb": "with",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost row annual cost cell total",
+      "from": "climate change cost row annual cost cells",
+      "verb": "has a",
+      "to": "total climate change cost"
+    },
+    {
+      "name": "climate change cost row annual cost cell total column",
+      "from": "climate change cost row annual cost cell total",
+      "verb": "with",
+      "to": "period sum"
+    },
+    {
+      "name": "climate change cost row discount factor",
+      "from": "climate change cost rows cost",
+      "verb": "has a",
+      "to": "discount factor"
+    },
+    {
+      "name": "climate change cost row discount factor label",
+      "description": "Discount factor to 2025",
+      "from": "climate change cost row discount factor",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row discount factor order",
+      "from": "climate change cost row discount factor",
+      "verb": "is follower of",
+      "to": "climate change cost row annual cost"
+    },
+    {
+      "name": "climate change cost row discount factor cells",
+      "from": "climate change cost row discount factor",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost row discount factor cell start",
+      "from": "climate change cost row discount factor cells",
+      "verb": "has a",
+      "to": "discount factor at period start"
+    },
+    {
+      "name": "climate change cost row discount factor cell start column",
+      "from": "climate change cost row discount factor cell start",
+      "verb": "with",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost row discount factor cell middle",
+      "from": "climate change cost row discount factor cells",
+      "verb": "has a",
+      "to": "discount factor at period middle"
+    },
+    {
+      "name": "climate change cost row discount factor cell middle column",
+      "from": "climate change cost row discount factor cell middle",
+      "verb": "with",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost row discount factor cell end",
+      "from": "climate change cost row discount factor cells",
+      "verb": "has a",
+      "to": "discount factor at period end"
+    },
+    {
+      "name": "climate change cost row discount factor cell end column",
+      "from": "climate change cost row discount factor cell end",
+      "verb": "with",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost row discounted cost",
+      "from": "climate change cost rows cost",
+      "verb": "has a",
+      "to": "discounted annual cost"
+    },
+    {
+      "name": "climate change cost row discounted cost label",
+      "description": "Discounted cost",
+      "from": "climate change cost row discounted cost",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost row discounted cost hint",
+      "description": "in money of 2025; the sum column is the present value",
+      "from": "climate change cost row discounted cost",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost row discounted cost highlight",
+      "from": "climate change cost row discounted cost",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "climate change cost row discounted cost order",
+      "from": "climate change cost row discounted cost",
+      "verb": "is follower of",
+      "to": "climate change cost row discount factor"
+    },
+    {
+      "name": "climate change cost row discounted cost cells",
+      "from": "climate change cost row discounted cost",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost row discounted cost cell start",
+      "from": "climate change cost row discounted cost cells",
+      "verb": "has a",
+      "to": "discounted cost at period start"
+    },
+    {
+      "name": "climate change cost row discounted cost cell start column",
+      "from": "climate change cost row discounted cost cell start",
+      "verb": "with",
+      "to": "period start"
+    },
+    {
+      "name": "climate change cost row discounted cost cell middle",
+      "from": "climate change cost row discounted cost cells",
+      "verb": "has a",
+      "to": "discounted cost at period middle"
+    },
+    {
+      "name": "climate change cost row discounted cost cell middle column",
+      "from": "climate change cost row discounted cost cell middle",
+      "verb": "with",
+      "to": "period middle"
+    },
+    {
+      "name": "climate change cost row discounted cost cell end",
+      "from": "climate change cost row discounted cost cells",
+      "verb": "has a",
+      "to": "discounted cost at period end"
+    },
+    {
+      "name": "climate change cost row discounted cost cell end column",
+      "from": "climate change cost row discounted cost cell end",
+      "verb": "with",
+      "to": "period end"
+    },
+    {
+      "name": "climate change cost row discounted cost cell total",
+      "from": "climate change cost row discounted cost cells",
+      "verb": "has a",
+      "to": "climate change cost present value"
+    },
+    {
+      "name": "climate change cost row discounted cost cell total column",
+      "from": "climate change cost row discounted cost cell total",
+      "verb": "with",
+      "to": "period sum"
+    },
+    {
+      "name": "climate change cost presets",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator preset"
+    },
+    {
+      "name": "climate change cost preset current policies",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "current policies scenario"
+    },
+    {
+      "name": "climate change cost preset current policies label",
+      "description": "Current policies (2.8 °C)",
+      "from": "climate change cost preset current policies",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset current policies hint",
+      "description": "UNEP 2026: warming of 2.8 °C within this century, increasing thereafter",
+      "from": "climate change cost preset current policies",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset pledges",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "pledges scenario"
+    },
+    {
+      "name": "climate change cost preset pledges label",
+      "description": "All pledges kept (2.6 °C)",
+      "from": "climate change cost preset pledges",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset pledges hint",
+      "description": "UNEP 2026: all nationally determined contributions delivered and similar efforts afterwards",
+      "from": "climate change cost preset pledges",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset pledges order",
+      "from": "climate change cost preset pledges",
+      "verb": "is follower of",
+      "to": "climate change cost preset current policies"
+    },
+    {
+      "name": "climate change cost preset lowest overshoot",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "lowest overshoot scenario"
+    },
+    {
+      "name": "climate change cost preset lowest overshoot label",
+      "description": "Back to 1.5 °C",
+      "from": "climate change cost preset lowest overshoot",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset lowest overshoot hint",
+      "description": "UNEP 2026: peak of 1.7-1.8 °C around 2050 and back to 1.5 °C by 2100; the straight line misses the peak and understates the cost",
+      "from": "climate change cost preset lowest overshoot",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset lowest overshoot order",
+      "from": "climate change cost preset lowest overshoot",
+      "verb": "is follower of",
+      "to": "climate change cost preset pledges"
+    },
+    {
+      "name": "climate change cost preset DICE-2023",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "DICE-2023 damage estimate"
+    },
+    {
+      "name": "climate change cost preset DICE-2023 label",
+      "description": "DICE-2023 (3.1 %)",
+      "from": "climate change cost preset DICE-2023",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset DICE-2023 hint",
+      "description": "Barrage and Nordhaus: 1.6 % from the literature, 1 % for tipping points and 0.5 % for omitted damage at 3 °C",
+      "from": "climate change cost preset DICE-2023",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset DICE-2023 order",
+      "from": "climate change cost preset DICE-2023",
+      "verb": "is follower of",
+      "to": "climate change cost preset lowest overshoot"
+    },
+    {
+      "name": "climate change cost preset narrow meta-analysis",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "narrow meta-analysis damage estimate"
+    },
+    {
+      "name": "climate change cost preset narrow meta-analysis label",
+      "description": "Meta-analysis (7.1 %)",
+      "from": "climate change cost preset narrow meta-analysis",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset narrow meta-analysis hint",
+      "description": "Howard and Sterner 2025: best estimate with catastrophic damage defined narrowly as tipping points",
+      "from": "climate change cost preset narrow meta-analysis",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset narrow meta-analysis order",
+      "from": "climate change cost preset narrow meta-analysis",
+      "verb": "is follower of",
+      "to": "climate change cost preset DICE-2023"
+    },
+    {
+      "name": "climate change cost preset broad meta-analysis",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "broad meta-analysis damage estimate"
+    },
+    {
+      "name": "climate change cost preset broad meta-analysis label",
+      "description": "Meta-analysis broad (12.6 %)",
+      "from": "climate change cost preset broad meta-analysis",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset broad meta-analysis hint",
+      "description": "Howard and Sterner 2025: best estimate with catastrophic damage defined broadly",
+      "from": "climate change cost preset broad meta-analysis",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset broad meta-analysis order",
+      "from": "climate change cost preset broad meta-analysis",
+      "verb": "is follower of",
+      "to": "climate change cost preset narrow meta-analysis"
+    },
+    {
+      "name": "climate change cost preset global temperature",
+      "from": "climate change cost presets",
+      "verb": "has a",
+      "to": "global temperature damage estimate"
+    },
+    {
+      "name": "climate change cost preset global temperature label",
+      "description": "Global temperature shocks (43.2 %)",
+      "from": "climate change cost preset global temperature",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost preset global temperature hint",
+      "description": "OECD quadratic fit of Bilal and Känzig 2026, who find that 1 °C of warming lowers world GDP by over 20 % in the long run",
+      "from": "climate change cost preset global temperature",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost preset global temperature order",
+      "from": "climate change cost preset global temperature",
+      "verb": "is follower of",
+      "to": "climate change cost preset broad meta-analysis"
+    },
+    {
+      "name": "climate change cost sensitivity",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator sensitivity"
+    },
+    {
+      "name": "climate change cost sensitivity label",
+      "description": "Sensitivity: total cost by warming and damage estimate",
+      "from": "climate change cost sensitivity",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity hint",
+      "description": "Each cell: the total cost and below it the present value in trillion USD for the period and the other assumptions as set above.",
+      "from": "climate change cost sensitivity",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate change cost sensitivity section",
+      "from": "climate change cost sensitivity",
+      "verb": "has a",
+      "to": "calculator section"
+    },
+    {
+      "name": "climate change cost sensitivity rows",
+      "from": "climate change cost sensitivity",
+      "verb": "has a",
+      "to": "target year warming"
+    },
+    {
+      "name": "climate change cost sensitivity rows label",
+      "description": "Warming in 2100",
+      "from": "climate change cost sensitivity rows",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity columns",
+      "from": "climate change cost sensitivity",
+      "verb": "has a",
+      "to": "reference damage"
+    },
+    {
+      "name": "climate change cost sensitivity columns label",
+      "description": "Damage at 3 °C",
+      "from": "climate change cost sensitivity columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity columns order",
+      "from": "climate change cost sensitivity columns",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity rows"
+    },
+    {
+      "name": "climate change cost sensitivity row 1.5",
+      "from": "climate change cost sensitivity rows",
+      "verb": "has a",
+      "to": "target year warming 1.5"
+    },
+    {
+      "name": "climate change cost sensitivity row 1.5 label",
+      "description": "1.5 °C",
+      "from": "climate change cost sensitivity row 1.5",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity row 2",
+      "from": "climate change cost sensitivity rows",
+      "verb": "has a",
+      "to": "target year warming 2"
+    },
+    {
+      "name": "climate change cost sensitivity row 2 label",
+      "description": "2 °C",
+      "from": "climate change cost sensitivity row 2",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity row 2 order",
+      "from": "climate change cost sensitivity row 2",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity row 1.5"
+    },
+    {
+      "name": "climate change cost sensitivity row 2.6",
+      "from": "climate change cost sensitivity rows",
+      "verb": "has a",
+      "to": "target year warming 2.6"
+    },
+    {
+      "name": "climate change cost sensitivity row 2.6 label",
+      "description": "2.6 °C",
+      "from": "climate change cost sensitivity row 2.6",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity row 2.6 order",
+      "from": "climate change cost sensitivity row 2.6",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity row 2"
+    },
+    {
+      "name": "climate change cost sensitivity row 2.8",
+      "from": "climate change cost sensitivity rows",
+      "verb": "has a",
+      "to": "target year warming 2.8"
+    },
+    {
+      "name": "climate change cost sensitivity row 2.8 label",
+      "description": "2.8 °C",
+      "from": "climate change cost sensitivity row 2.8",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity row 2.8 order",
+      "from": "climate change cost sensitivity row 2.8",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity row 2.6"
+    },
+    {
+      "name": "climate change cost sensitivity row 4",
+      "from": "climate change cost sensitivity rows",
+      "verb": "has a",
+      "to": "target year warming 4"
+    },
+    {
+      "name": "climate change cost sensitivity row 4 label",
+      "description": "4 °C",
+      "from": "climate change cost sensitivity row 4",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity row 4 order",
+      "from": "climate change cost sensitivity row 4",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity row 2.8"
+    },
+    {
+      "name": "climate change cost sensitivity column 3.1",
+      "from": "climate change cost sensitivity columns",
+      "verb": "has a",
+      "to": "reference damage 3.1 percent"
+    },
+    {
+      "name": "climate change cost sensitivity column 3.1 label",
+      "description": "3.1 %",
+      "from": "climate change cost sensitivity column 3.1",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity column 7.1",
+      "from": "climate change cost sensitivity columns",
+      "verb": "has a",
+      "to": "reference damage 7.1 percent"
+    },
+    {
+      "name": "climate change cost sensitivity column 7.1 label",
+      "description": "7.1 %",
+      "from": "climate change cost sensitivity column 7.1",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity column 7.1 order",
+      "from": "climate change cost sensitivity column 7.1",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity column 3.1"
+    },
+    {
+      "name": "climate change cost sensitivity column 12.6",
+      "from": "climate change cost sensitivity columns",
+      "verb": "has a",
+      "to": "reference damage 12.6 percent"
+    },
+    {
+      "name": "climate change cost sensitivity column 12.6 label",
+      "description": "12.6 %",
+      "from": "climate change cost sensitivity column 12.6",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity column 12.6 order",
+      "from": "climate change cost sensitivity column 12.6",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity column 7.1"
+    },
+    {
+      "name": "climate change cost sensitivity column 43.2",
+      "from": "climate change cost sensitivity columns",
+      "verb": "has a",
+      "to": "reference damage 43.2 percent"
+    },
+    {
+      "name": "climate change cost sensitivity column 43.2 label",
+      "description": "43.2 %",
+      "from": "climate change cost sensitivity column 43.2",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost sensitivity column 43.2 order",
+      "from": "climate change cost sensitivity column 43.2",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity column 12.6"
+    },
+    {
+      "name": "climate change cost sensitivity cells",
+      "from": "climate change cost sensitivity",
+      "verb": "has a",
+      "to": "calculator cell"
+    },
+    {
+      "name": "climate change cost sensitivity cell total",
+      "from": "climate change cost sensitivity cells",
+      "verb": "has a",
+      "to": "total climate change cost"
+    },
+    {
+      "name": "climate change cost sensitivity cell present value",
+      "from": "climate change cost sensitivity cells",
+      "verb": "has a",
+      "to": "climate change cost present value"
+    },
+    {
+      "name": "climate change cost sensitivity cell present value order",
+      "from": "climate change cost sensitivity cell present value",
+      "verb": "is follower of",
+      "to": "climate change cost sensitivity cell total"
+    },
+    {
+      "name": "climate change cost detail tables",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "climate change cost detail tables label",
+      "description": "Formulas and sources",
+      "from": "climate change cost detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost notes",
+      "from": "climate change cost",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "climate change cost notes label",
+      "description": "Notes",
+      "from": "climate change cost notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost note damage estimate",
+      "description": "Estimates of the damage at 3 °C differ by a factor of more than ten. DICE-2023 adds 1.6 % from the literature, 1 % for tipping points and 0.5 % for omitted damage to 3.1 % of output {source:DICE-2023 PNAS 2024}. The meta-analysis of Howard and Sterner finds 3.2 % to 9.2 % without catastrophic damage, depending on whether the damage also lowers the growth rate, and 12.5 % to 18.5 % with it; weighting these structural assumptions by their probability gives a best estimate of 7.1 % to 12.6 % {source:Howard Sterner meta-analysis 2025}. Their earlier meta-analysis, which the OECD still uses as the middle case, gives about 9 % {source:Howard Sterner meta-analysis 2017}. Bilal and Känzig use global instead of local temperature shocks and find that 1 °C of warming lowers world GDP by over 20 % in the long run {source:Bilal Känzig QJE 2026}; the OECD fits a quadratic coefficient of 0.048 per square degree to it, which is 43.2 % at 3 °C {source:OECD South Africa investment report 2026}. The subnational estimate of Kotz, Levermann and Wenz (2024) was retracted in December 2025 and is not used {source:Kotz 2024 retraction note}.",
+      "from": "climate change cost notes",
+      "verb": "has a",
+      "to": "damage estimate"
+    },
+    {
+      "name": "climate change cost note damage estimate label",
+      "description": "Why the damage estimates differ",
+      "from": "climate change cost note damage estimate",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost note period total",
+      "description": "The yearly cost is summed with Simpson's rule: the period length times the cost at the start plus four times the cost in the middle plus the cost at the end, divided by six. Because the warming, the GDP and the discount factor change smoothly, this stays within 1.4 % of a year-by-year sum for periods that end by 2100 and within 5.7 % for the longest period to 2150 and the formulas need no loop over the years.",
+      "from": "climate change cost notes",
+      "verb": "has a",
+      "to": "period sum"
+    },
+    {
+      "name": "climate change cost note period total label",
+      "description": "Sum over the period",
+      "from": "climate change cost note period total",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost note period total order",
+      "from": "climate change cost note period total",
+      "verb": "is follower of",
+      "to": "climate change cost note damage estimate"
+    },
+    {
+      "name": "climate change cost note model limits",
+      "description": "a quadratic level damage function of the global warming, applied to the world GDP at prices and market exchange rates of 2025; growth effects and catastrophic damage only as far as the chosen estimate contains them; the warming follows a straight line from the base year to the target year and keeps its slope before 2025 and after 2100, so a path that peaks and falls, like the return to 1.5 °C, is understated; the world GDP grows at one constant real rate and the damage does not lower the GDP path it is applied to; no adaptation cost, no non-market damage beyond the estimates, no distribution between countries and no uncertainty of the climate response; the GDP growth and the discount factor need the power operator ^, which the engine does not evaluate yet",
+      "from": "climate change cost notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "climate change cost note model limits label",
+      "description": "Model limits",
+      "from": "climate change cost note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate change cost note model limits order",
+      "from": "climate change cost note model limits",
+      "verb": "is follower of",
+      "to": "climate change cost note period total"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "period length formula",
+      "description": "the years of the period; at least one year, so that the average stays defined",
+      "expression": "\"period length\" = max( \"period end\" - \"period start\" ; 1 )",
+      "latex": "n = \\max(y_{end} - y_{start}, 1)",
+      "assigned": [
+        "period end",
+        "period start"
+      ]
+    },
+    {
+      "name": "period middle formula",
+      "description": "the year halfway between the start and the end",
+      "expression": "\"period middle\" = ( \"period start\" + \"period end\" ) / 2",
+      "latex": "y_{mid} = (y_{start} + y_{end}) / 2",
+      "assigned": [
+        "period end",
+        "period start"
+      ]
+    },
+    {
+      "name": "warming at period start formula",
+      "description": "the warming on the straight line from the base year warming to the target year warming, extended beyond both years; never below zero",
+      "expression": "\"warming at period start\" = max( \"base year warming\" + ( \"target year warming\" - \"base year warming\" ) * ( \"period start\" - \"base year\" ) / ( \"target year\" - \"base year\" ) ; 0 )",
+      "latex": "T(y_{start}) = \\max(T_0 + (T_{2100} - T_0) \\frac{y_{start} - y_0}{y_{2100} - y_0}, 0)",
+      "assigned": [
+        "base year warming",
+        "target year warming"
+      ]
+    },
+    {
+      "name": "world GDP at period start formula",
+      "description": "the world GDP of the base year grown at the constant real rate",
+      "expression": "\"world GDP at period start\" = \"base year world GDP\" * ( 1 + \"world GDP growth\" ) ^ ( \"period start\" - \"base year\" )",
+      "latex": "Y(y_{start}) = Y_0 (1 + g)^{y_{start} - y_0}",
+      "assigned": [
+        "base year world GDP",
+        "world GDP growth"
+      ]
+    },
+    {
+      "name": "damage share at period start formula",
+      "description": "damage function: the reference damage times the square of the warming divided by the reference warming, plus the linear damage for every 0.1 °C of the warming",
+      "expression": "\"damage share at period start\" = \"reference damage\" * ( \"warming at period start\" / \"reference warming\" ) * ( \"warming at period start\" / \"reference warming\" ) + \"linear damage\" * \"warming at period start\" * 10",
+      "latex": "D(y_{start}) = D_{ref} \\left(\\frac{T(y_{start})}{T_{ref}}\\right)^2 + d_{0.1} \\cdot 10 \\cdot T(y_{start})",
+      "assigned_word": "reference damage"
+    },
+    {
+      "name": "annual cost at period start formula",
+      "description": "the share of the world GDP lost times the world GDP of the year plus the mortality cost of the year",
+      "expression": "\"annual cost at period start\" = \"damage share at period start\" * \"world GDP at period start\" + \"climate change mortality cost\"",
+      "latex": "C(y_{start}) = D(y_{start}) \\cdot Y(y_{start}) + M",
+      "assigned_word": "damage share at period start"
+    },
+    {
+      "name": "discount factor at period start formula",
+      "description": "the value in the base year of one USD of the year",
+      "expression": "\"discount factor at period start\" = ( 1 + \"discount rate\" ) ^ ( \"base year\" - \"period start\" )",
+      "latex": "\\delta(y_{start}) = (1 + r)^{y_0 - y_{start}}",
+      "assigned_word": "discount rate"
+    },
+    {
+      "name": "discounted cost at period start formula",
+      "description": "the annual cost of the year in money of the base year",
+      "expression": "\"discounted cost at period start\" = \"annual cost at period start\" * \"discount factor at period start\"",
+      "latex": "C_d(y_{start}) = C(y_{start}) \\cdot \\delta(y_{start})",
+      "assigned_word": "annual cost at period start"
+    },
+    {
+      "name": "warming at period middle formula",
+      "description": "the warming on the straight line from the base year warming to the target year warming, extended beyond both years; never below zero",
+      "expression": "\"warming at period middle\" = max( \"base year warming\" + ( \"target year warming\" - \"base year warming\" ) * ( \"period middle\" - \"base year\" ) / ( \"target year\" - \"base year\" ) ; 0 )",
+      "latex": "T(y_{mid}) = \\max(T_0 + (T_{2100} - T_0) \\frac{y_{mid} - y_0}{y_{2100} - y_0}, 0)",
+      "assigned": [
+        "base year warming",
+        "target year warming"
+      ]
+    },
+    {
+      "name": "world GDP at period middle formula",
+      "description": "the world GDP of the base year grown at the constant real rate",
+      "expression": "\"world GDP at period middle\" = \"base year world GDP\" * ( 1 + \"world GDP growth\" ) ^ ( \"period middle\" - \"base year\" )",
+      "latex": "Y(y_{mid}) = Y_0 (1 + g)^{y_{mid} - y_0}",
+      "assigned": [
+        "base year world GDP",
+        "world GDP growth"
+      ]
+    },
+    {
+      "name": "damage share at period middle formula",
+      "description": "damage function: the reference damage times the square of the warming divided by the reference warming, plus the linear damage for every 0.1 °C of the warming",
+      "expression": "\"damage share at period middle\" = \"reference damage\" * ( \"warming at period middle\" / \"reference warming\" ) * ( \"warming at period middle\" / \"reference warming\" ) + \"linear damage\" * \"warming at period middle\" * 10",
+      "latex": "D(y_{mid}) = D_{ref} \\left(\\frac{T(y_{mid})}{T_{ref}}\\right)^2 + d_{0.1} \\cdot 10 \\cdot T(y_{mid})",
+      "assigned_word": "reference damage"
+    },
+    {
+      "name": "annual cost at period middle formula",
+      "description": "the share of the world GDP lost times the world GDP of the year plus the mortality cost of the year",
+      "expression": "\"annual cost at period middle\" = \"damage share at period middle\" * \"world GDP at period middle\" + \"climate change mortality cost\"",
+      "latex": "C(y_{mid}) = D(y_{mid}) \\cdot Y(y_{mid}) + M",
+      "assigned_word": "damage share at period middle"
+    },
+    {
+      "name": "discount factor at period middle formula",
+      "description": "the value in the base year of one USD of the year",
+      "expression": "\"discount factor at period middle\" = ( 1 + \"discount rate\" ) ^ ( \"base year\" - \"period middle\" )",
+      "latex": "\\delta(y_{mid}) = (1 + r)^{y_0 - y_{mid}}",
+      "assigned_word": "discount rate"
+    },
+    {
+      "name": "discounted cost at period middle formula",
+      "description": "the annual cost of the year in money of the base year",
+      "expression": "\"discounted cost at period middle\" = \"annual cost at period middle\" * \"discount factor at period middle\"",
+      "latex": "C_d(y_{mid}) = C(y_{mid}) \\cdot \\delta(y_{mid})",
+      "assigned_word": "annual cost at period middle"
+    },
+    {
+      "name": "warming at period end formula",
+      "description": "the warming on the straight line from the base year warming to the target year warming, extended beyond both years; never below zero",
+      "expression": "\"warming at period end\" = max( \"base year warming\" + ( \"target year warming\" - \"base year warming\" ) * ( \"period end\" - \"base year\" ) / ( \"target year\" - \"base year\" ) ; 0 )",
+      "latex": "T(y_{end}) = \\max(T_0 + (T_{2100} - T_0) \\frac{y_{end} - y_0}{y_{2100} - y_0}, 0)",
+      "assigned": [
+        "base year warming",
+        "target year warming"
+      ]
+    },
+    {
+      "name": "world GDP at period end formula",
+      "description": "the world GDP of the base year grown at the constant real rate",
+      "expression": "\"world GDP at period end\" = \"base year world GDP\" * ( 1 + \"world GDP growth\" ) ^ ( \"period end\" - \"base year\" )",
+      "latex": "Y(y_{end}) = Y_0 (1 + g)^{y_{end} - y_0}",
+      "assigned": [
+        "base year world GDP",
+        "world GDP growth"
+      ]
+    },
+    {
+      "name": "damage share at period end formula",
+      "description": "damage function: the reference damage times the square of the warming divided by the reference warming, plus the linear damage for every 0.1 °C of the warming",
+      "expression": "\"damage share at period end\" = \"reference damage\" * ( \"warming at period end\" / \"reference warming\" ) * ( \"warming at period end\" / \"reference warming\" ) + \"linear damage\" * \"warming at period end\" * 10",
+      "latex": "D(y_{end}) = D_{ref} \\left(\\frac{T(y_{end})}{T_{ref}}\\right)^2 + d_{0.1} \\cdot 10 \\cdot T(y_{end})",
+      "assigned_word": "reference damage"
+    },
+    {
+      "name": "annual cost at period end formula",
+      "description": "the share of the world GDP lost times the world GDP of the year plus the mortality cost of the year",
+      "expression": "\"annual cost at period end\" = \"damage share at period end\" * \"world GDP at period end\" + \"climate change mortality cost\"",
+      "latex": "C(y_{end}) = D(y_{end}) \\cdot Y(y_{end}) + M",
+      "assigned_word": "damage share at period end"
+    },
+    {
+      "name": "discount factor at period end formula",
+      "description": "the value in the base year of one USD of the year",
+      "expression": "\"discount factor at period end\" = ( 1 + \"discount rate\" ) ^ ( \"base year\" - \"period end\" )",
+      "latex": "\\delta(y_{end}) = (1 + r)^{y_0 - y_{end}}",
+      "assigned_word": "discount rate"
+    },
+    {
+      "name": "discounted cost at period end formula",
+      "description": "the annual cost of the year in money of the base year",
+      "expression": "\"discounted cost at period end\" = \"annual cost at period end\" * \"discount factor at period end\"",
+      "latex": "C_d(y_{end}) = C(y_{end}) \\cdot \\delta(y_{end})",
+      "assigned_word": "annual cost at period end"
+    },
+    {
+      "name": "total climate change cost formula",
+      "description": "the sum of the annual cost over the period by Simpson's rule over the period: the period length times the value at the start plus four times the value in the middle plus the value at the end, divided by six",
+      "expression": "\"total climate change cost\" = \"period length\" * ( \"annual cost at period start\" + 4 * \"annual cost at period middle\" + \"annual cost at period end\" ) / 6",
+      "latex": "C_{total} = n \\frac{C(y_{start}) + 4 C(y_{mid}) + C(y_{end})}{6}",
+      "assigned": [
+        "annual cost at period end",
+        "annual cost at period middle",
+        "annual cost at period start"
+      ]
+    },
+    {
+      "name": "climate change cost present value formula",
+      "description": "the sum of the discounted annual cost over the period by Simpson's rule over the period: the period length times the value at the start plus four times the value in the middle plus the value at the end, divided by six",
+      "expression": "\"climate change cost present value\" = \"period length\" * ( \"discounted cost at period start\" + 4 * \"discounted cost at period middle\" + \"discounted cost at period end\" ) / 6",
+      "latex": "PV = n \\frac{C_d(y_{start}) + 4 C_d(y_{mid}) + C_d(y_{end})}{6}",
+      "assigned": [
+        "discounted cost at period end",
+        "discounted cost at period middle",
+        "discounted cost at period start"
+      ]
+    },
+    {
+      "name": "cumulative world GDP formula",
+      "description": "the sum of the world GDP over the period by Simpson's rule over the period: the period length times the value at the start plus four times the value in the middle plus the value at the end, divided by six",
+      "expression": "\"cumulative world GDP\" = \"period length\" * ( \"world GDP at period start\" + 4 * \"world GDP at period middle\" + \"world GDP at period end\" ) / 6",
+      "latex": "Y_{total} = n \\frac{Y(y_{start}) + 4 Y(y_{mid}) + Y(y_{end})}{6}",
+      "assigned": [
+        "world GDP at period end",
+        "world GDP at period middle",
+        "world GDP at period start"
+      ]
+    },
+    {
+      "name": "climate change cost share formula",
+      "description": "the total cost as share of the world GDP of the whole period",
+      "expression": "\"climate change cost share\" = \"total climate change cost\" / \"cumulative world GDP\"",
+      "latex": "s = C_{total} / Y_{total}",
+      "assigned": [
+        "cumulative world GDP",
+        "total climate change cost"
+      ]
+    },
+    {
+      "name": "average annual climate change cost formula",
+      "description": "the total cost divided by the years of the period",
+      "expression": "\"average annual climate change cost\" = \"total climate change cost\" / \"period length\"",
+      "latex": "\\bar{C} = C_{total} / n",
+      "assigned_word": "total climate change cost"
+    },
+    {
+      "name": "climate change mortality cost formula",
+      "description": "the deaths of one year times the value of a statistical life in million USD, divided by one million to get trillion USD per year",
+      "expression": "\"climate change mortality cost\" = \"climate change deaths\" * \"value of a statistical life\" / 1000000",
+      "latex": "M = N \\cdot VSL / 10^6",
+      "assigned": [
+        "climate change deaths",
+        "value of a statistical life"
+      ]
+    },
+    {
+      "name": "Germany climate change cost share formula",
+      "description": "the climate change cost of Germany divided by the GDP of Germany, both in billion EUR",
+      "expression": "\"Germany climate change cost share\" = \"Germany climate change cost\" / \"Germany GDP\"",
+      "latex": "s_{DE} = C_{DE} / Y_{DE}",
+      "assigned_word": "Germany climate change cost"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Indicators of Global Climate Change 2025",
+      "description": "Forster PM, Walsh T, Smith C, Lamb WF, Lamboll R et al. (2026). Indicators of Global Climate Change 2025: annual update of key indicators of the state of the climate system and human influence. Earth System Science Data 18, 3889-3933. Human-induced warming of 1.37 °C relative to 1850-1900 in the year 2025, increasing at 0.27 [0.2-0.4] °C per decade over 2016-2025.",
+      "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+      "doi": "10.5194/essd-18-3889-2026"
+    },
+    {
+      "name": "UNEP Emissions Gap Report 2026",
+      "description": "United Nations Environment Programme (21 October 2026). Emissions Gap Report 2026: The Point of Return. Current policies: 2.8 °C within this century and increasing thereafter; full implementation of all NDCs: 2.6 °C; lowest possible 1.5 °C overshoot scenario: peak of 1.7-1.8 °C around mid-century and back to 1.5 °C or below by 2100. Numbers taken from the report page and the UNEP and PBL media releases.",
+      "url": "https://www.unep.org/en/publications/report/emissions-gap-report-2026"
+    },
+    {
+      "name": "DICE-2023 PNAS 2024",
+      "description": "Barrage L, Nordhaus W (2024). Policies, projections, and the social cost of carbon: Results from the DICE-2023 model. PNAS 121(13), e2312030121. Damage of 3.1 % of output at 3 °C (1.6 % literature synthesis, 1 % tipping points, 0.5 % judgmental adjustment), 7.0 % at 4.5 °C; near-term real discount rate of 4.5 % per year, declining over time.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10990119",
+      "doi": "10.1073/pnas.2312030121"
+    },
+    {
+      "name": "Howard Sterner meta-analysis 2025",
+      "description": "Howard PH, Sterner T (2025). Methodology Matters: A Careful Meta-Analysis of Climate Damages. Environmental and Resource Economics. Damage at 3 °C: 3.2 % to 9.2 % of GDP without catastrophic impacts (level or growth effects), 12.5 % to 18.5 % with them; probability-weighted best estimate 7.1 % to 12.6 %, depending on how narrowly catastrophic damage is defined.",
+      "url": "https://link.springer.com/article/10.1007/s10640-025-01016-7",
+      "doi": "10.1007/s10640-025-01016-7"
+    },
+    {
+      "name": "Howard Sterner meta-analysis 2017",
+      "description": "Howard PH, Sterner T (2017). Few and Not So Far Between: A Meta-analysis of Climate Damage Estimates. Environmental and Resource Economics 68(1), 197-225. Used by the OECD as the middle damage function, 0.010038 times the square of the warming (9.0 % at 3 °C).",
+      "url": "https://link.springer.com/article/10.1007/s10640-017-0166-z",
+      "doi": "10.1007/s10640-017-0166-z"
+    },
+    {
+      "name": "Bilal Känzig QJE 2026",
+      "description": "Bilal A, Känzig DR (2026). The Macroeconomic Impact of Climate Change: Global Versus Local Temperature. The Quarterly Journal of Economics 141(2), 889-944. 1 °C of global warming reduces world GDP by over 20 % in the long run; business-as-usual warming implies a present welfare loss of more than 30 %.",
+      "url": "https://academic.oup.com/qje/issue/141/2",
+      "doi": "10.1093/qje/qjag011"
+    },
+    {
+      "name": "OECD South Africa investment report 2026",
+      "description": "OECD (2026). Investment, growth and development in South Africa. OECD Environment Policy Papers, OECD Publishing, Paris. Annex A uses three quadratic damage functions of the warming above 1850-1900: DICE-2023 0.003467, Howard and Sterner (2017) 0.010038 and Bilal and Känzig (2026) 0.048, the last from the latest update of the OECD Long-Term Macroeconomic Model.",
+      "url": "https://www.oecd.org/en/publications/investment-growth-and-development-in-south-africa_eef5522d-en/full-report/component-8.html",
+      "doi": "10.1787/eef5522d-en"
+    },
+    {
+      "name": "Rennert 2022 Nature",
+      "description": "Rennert K, Errickson F, Prest BC, Rennels L, Newell RG, Pizer W et al. (2022). Comprehensive evidence implies a higher social cost of CO2. Nature 610, 687-692. Preferred mean social cost of CO2 of 185 USD per tonne (2020 USD) at a near-term risk-free discount rate of 2 %.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605864",
+      "doi": "10.1038/s41586-022-05224-9"
+    },
+    {
+      "name": "IMF World Economic Outlook October 2026",
+      "description": "International Monetary Fund (October 2026). World Economic Outlook: Resilience Under Strain, Urgent Choices. Global growth of 3.1 % projected for 2026 and 3.2 % for 2027 (PPP weights).",
+      "url": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
+    },
+    {
+      "name": "Economy Insights world GDP 2025",
+      "description": "Economy Insights: The world's largest economies ranked by GDP, based on the 2025 values of GDP at current prices in USD of the IMF October 2026 WEO database: global total of about 118.49 trillion USD. Secondary summary of the IMF database; reliability medium.",
+      "url": "https://www.economyinsights.com/p/the-worlds-largest-economies-ranked-by-gdp"
+    },
+    {
+      "name": "WHO climate change and health fact sheet 2023",
+      "description": "World Health Organization (12 October 2023). Climate change (fact sheet). Between 2030 and 2050, climate change is expected to cause approximately 250 000 additional deaths per year from undernutrition, malaria, diarrhoea and heat stress alone; a conservative estimate that covers only a subset of the health effects.",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-and-health"
+    },
+    {
+      "name": "OECD value of statistical life meta-analysis 2025",
+      "description": "OECD (2025). Mortality Risk Valuation in Policy Assessment: A Global Meta-Analysis of Value of Statistical Life Studies. OECD Publishing, Paris. Table 6.1, population-weighted base VSL in million USD of 2022 at purchasing power parities: global mean 2.7 (median 2.2, 95 % range 1.9-3.6), OECD 7.1, EU 8.4, United States 8.5, low- and middle-income countries 1.1.",
+      "url": "https://www.oecd.org/en/publications/mortality-risk-valuation-in-policy-assessment_76ca89a2-en.html",
+      "doi": "10.1787/76ca89a2-en"
+    },
+    {
+      "name": "Allianz Trade heat wave press release 2026",
+      "description": "Allianz Trade (24 September 2026). Klimawandel als Wirtschaftsfaktor: Hitzewelle 2026 kostet Deutschland rund 25 Mrd. EUR. Press release on the Allianz Climate Economics Report 2026: the heat waves of the summer of 2026 reduce the economic output of Germany by about 25 billion EUR, of Italy by 28 and of France by 20 billion EUR.",
+      "url": "https://www.allianz-trade.de/presse/pressemitteilungen/klimawandel-als-wirtschaftsfaktor-hitzewelle-2026-kostet-deutschland-rund-25-milliarden-euro.html"
+    },
+    {
+      "name": "Destatis GDP 2025",
+      "description": "Statistisches Bundesamt (Destatis). Volkswirtschaftliche Gesamtrechnungen, Bruttoinlandsprodukt (BIP), status 25 November 2026: GDP of Germany in 2025 at current prices of 4529.7 billion EUR.",
+      "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Tabellen/bip-bubbles.html"
+    },
+    {
+      "name": "Kotz 2024 retraction note",
+      "description": "Retraction Note to: Kotz M, Levermann A, Wenz L (2024). The economic commitment of climate change. Nature, 3 December 2025. Cited only to explain why the estimate is not used.",
+      "url": "https://doi.org/10.1038/s41586-025-09726-0",
+      "doi": "10.1038/s41586-025-09726-0"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "period start"
+      ],
+      "number": 2100
+    },
+    {
+      "words": [
+        "field limit down",
+        "period start"
+      ],
+      "number": 2000
+    },
+    {
+      "words": [
+        "field step",
+        "period start"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit up",
+        "period end"
+      ],
+      "number": 2150
+    },
+    {
+      "words": [
+        "field limit down",
+        "period end"
+      ],
+      "number": 2026
+    },
+    {
+      "words": [
+        "field step",
+        "period end"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit up",
+        "target year warming"
+      ],
+      "number": 5
+    },
+    {
+      "words": [
+        "field limit down",
+        "target year warming"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field step",
+        "target year warming"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "field limit up",
+        "reference damage"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit down",
+        "reference damage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "reference damage"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "discount rate",
+        "field limit up"
+      ],
+      "number": 0.07
+    },
+    {
+      "words": [
+        "discount rate",
+        "field limit down"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "discount rate",
+        "field step"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "base year warming",
+        "field limit up"
+      ],
+      "number": 1.7
+    },
+    {
+      "words": [
+        "base year warming",
+        "field limit down"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "base year warming",
+        "field step"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "base year world GDP",
+        "field limit up"
+      ],
+      "number": 160
+    },
+    {
+      "words": [
+        "base year world GDP",
+        "field limit down"
+      ],
+      "number": 80
+    },
+    {
+      "words": [
+        "base year world GDP",
+        "field step"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "field limit up",
+        "world GDP growth"
+      ],
+      "number": 0.05
+    },
+    {
+      "words": [
+        "field limit down",
+        "world GDP growth"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "world GDP growth"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "field limit up",
+        "linear damage"
+      ],
+      "number": 0.005
+    },
+    {
+      "words": [
+        "field limit down",
+        "linear damage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "linear damage"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "field limit up",
+        "climate change deaths"
+      ],
+      "number": 2000000
+    },
+    {
+      "words": [
+        "field limit down",
+        "climate change deaths"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "climate change deaths"
+      ],
+      "number": 10000
+    },
+    {
+      "words": [
+        "warming",
+        "calculator decimals"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "world GDP"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "damage share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "annual climate change cost",
+        "calculator decimals"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "discount factor"
+      ],
+      "number": 3
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "discounted annual cost"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "total climate change cost"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "climate change cost present value"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "average annual climate change cost",
+        "calculator decimals"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "climate change cost share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "cumulative world GDP"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "period length"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "climate change mortality cost"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "Germany climate change cost share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "assumed",
+        "global climate change cost 2026",
+        "period start"
+      ],
+      "description": "the base year, so that the period covers the future cost",
+      "number": 2025
+    },
+    {
+      "words": [
+        "assumed",
+        "global climate change cost 2026",
+        "period end"
+      ],
+      "description": "the target year of the warming scenarios",
+      "number": 2100
+    },
+    {
+      "words": [
+        "base year",
+        "global climate change cost 2026"
+      ],
+      "source": "Indicators of Global Climate Change 2025",
+      "description": "the last year with a published human-induced warming",
+      "number": 2025
+    },
+    {
+      "words": [
+        "global climate change cost 2026",
+        "target year"
+      ],
+      "source": "UNEP Emissions Gap Report 2026",
+      "number": 2100
+    },
+    {
+      "words": [
+        "°C",
+        "base year warming",
+        "global climate change cost 2026"
+      ],
+      "source": "Indicators of Global Climate Change 2025",
+      "number": 1.37
+    },
+    {
+      "words": [
+        "°C",
+        "global climate change cost 2026",
+        "target year warming"
+      ],
+      "source": "UNEP Emissions Gap Report 2026",
+      "description": "current policies; increasing after 2100",
+      "number": 2.8
+    },
+    {
+      "words": [
+        "°C",
+        "global climate change cost 2026",
+        "reference warming"
+      ],
+      "source": "Howard Sterner meta-analysis 2025",
+      "description": "the warming at which the meta-analyses and DICE-2023 state their damage",
+      "number": 3
+    },
+    {
+      "words": [
+        "percent",
+        "global climate change cost 2026",
+        "reference damage"
+      ],
+      "source": "Howard Sterner meta-analysis 2025",
+      "description": "lower end of the best estimate of 7.1 to 12.6 percent, catastrophic damage defined narrowly",
+      "number": 0.071
+    },
+    {
+      "words": [
+        "trillion",
+        "base year world GDP",
+        "global climate change cost 2026",
+        "USD per year"
+      ],
+      "source": "Economy Insights world GDP 2025",
+      "description": "at current prices and market exchange rates",
+      "number": 118.49
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "global climate change cost 2026"
+      ],
+      "description": "one real rate for 2025 to 2150; below the 3.1 percent the IMF expects for 2026, because growth is expected to slow over the century",
+      "number": 0.02
+    },
+    {
+      "words": [
+        "assumed",
+        "confidence",
+        "percent",
+        "world GDP growth",
+        "global climate change cost 2026"
+      ],
+      "number": 0.4
+    },
+    {
+      "words": [
+        "percent",
+        "discount rate",
+        "global climate change cost 2026"
+      ],
+      "source": "Rennert 2022 Nature",
+      "description": "near-term risk-free rate of the social cost of CO2",
+      "number": 0.02
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "linear damage",
+        "global climate change cost 2026"
+      ],
+      "description": "no extra linear damage, so that the damage of the chosen estimate is used unchanged",
+      "number": 0
+    },
+    {
+      "words": [
+        "climate change deaths",
+        "global climate change cost 2026"
+      ],
+      "source": "WHO climate change and health fact sheet 2023",
+      "description": "additional deaths per year expected between 2030 and 2050 from undernutrition, malaria, diarrhoea and heat stress alone",
+      "number": 250000
+    },
+    {
+      "words": [
+        "million",
+        "USD",
+        "value of a statistical life",
+        "global climate change cost 2026"
+      ],
+      "source": "OECD value of statistical life meta-analysis 2025",
+      "description": "global population-weighted mean in USD of 2022 at purchasing power parities",
+      "number": 2.7
+    },
+    {
+      "words": [
+        "billion",
+        "EUR",
+        "Germany climate change cost",
+        "global climate change cost 2026"
+      ],
+      "source": "Allianz Trade heat wave press release 2026",
+      "description": "the loss of economic output of Germany by the heat waves of the summer of 2026",
+      "number": 25
+    },
+    {
+      "words": [
+        "billion",
+        "EUR",
+        "Germany GDP",
+        "global climate change cost 2026"
+      ],
+      "source": "Destatis GDP 2025",
+      "description": "GDP of 2025 at current prices, status 25 November 2026",
+      "number": 4529.7
+    },
+    {
+      "words": [
+        "°C",
+        "current policies scenario",
+        "target year warming"
+      ],
+      "source": "UNEP Emissions Gap Report 2026",
+      "number": 2.8
+    },
+    {
+      "words": [
+        "°C",
+        "pledges scenario",
+        "target year warming"
+      ],
+      "source": "UNEP Emissions Gap Report 2026",
+      "number": 2.6
+    },
+    {
+      "words": [
+        "°C",
+        "lowest overshoot scenario",
+        "target year warming"
+      ],
+      "source": "UNEP Emissions Gap Report 2026",
+      "description": "the value in 2100 after a peak of 1.7 to 1.8 °C around mid-century",
+      "number": 1.5
+    },
+    {
+      "words": [
+        "percent",
+        "DICE-2023 damage estimate",
+        "reference damage"
+      ],
+      "source": "DICE-2023 PNAS 2024",
+      "number": 0.031
+    },
+    {
+      "words": [
+        "percent",
+        "narrow meta-analysis damage estimate",
+        "reference damage"
+      ],
+      "source": "Howard Sterner meta-analysis 2025",
+      "number": 0.071
+    },
+    {
+      "words": [
+        "percent",
+        "broad meta-analysis damage estimate",
+        "reference damage"
+      ],
+      "source": "Howard Sterner meta-analysis 2025",
+      "number": 0.126
+    },
+    {
+      "words": [
+        "percent",
+        "global temperature damage estimate",
+        "reference damage"
+      ],
+      "source": "OECD South Africa investment report 2026",
+      "description": "the OECD coefficient of 0.048 per square degree times 3 °C squared",
+      "number": 0.432
+    },
+    {
+      "words": [
+        "assumed",
+        "°C",
+        "climate change cost sensitivity",
+        "target year warming 1.5"
+      ],
+      "number": 1.5
+    },
+    {
+      "words": [
+        "assumed",
+        "°C",
+        "climate change cost sensitivity",
+        "target year warming 2"
+      ],
+      "number": 2.0
+    },
+    {
+      "words": [
+        "assumed",
+        "°C",
+        "climate change cost sensitivity",
+        "target year warming 2.6"
+      ],
+      "number": 2.6
+    },
+    {
+      "words": [
+        "assumed",
+        "°C",
+        "climate change cost sensitivity",
+        "target year warming 2.8"
+      ],
+      "number": 2.8
+    },
+    {
+      "words": [
+        "assumed",
+        "°C",
+        "climate change cost sensitivity",
+        "target year warming 4"
+      ],
+      "number": 4.0
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "climate change cost sensitivity",
+        "reference damage 3.1 percent"
+      ],
+      "number": 0.031
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "climate change cost sensitivity",
+        "reference damage 7.1 percent"
+      ],
+      "number": 0.071
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "climate change cost sensitivity",
+        "reference damage 12.6 percent"
+      ],
+      "number": 0.126
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "climate change cost sensitivity",
+        "reference damage 43.2 percent"
+      ],
+      "number": 0.432
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "global climate change cost 2026",
+        "assumed",
+        "period start",
+        "period end"
+      ],
+      "formula": "period length formula",
+      "words": [
+        "global climate change cost 2026",
+        "period length"
+      ],
+      "number": "75",
+      "note": "2100 minus 2025"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "assumed",
+        "period start",
+        "period end"
+      ],
+      "formula": "period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "period middle"
+      ],
+      "number": "2062.5",
+      "note": "the year halfway between 2025 and 2100"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year warming",
+        "target year warming",
+        "°C",
+        "assumed",
+        "period start",
+        "base year",
+        "target year"
+      ],
+      "formula": "warming at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "warming at period start",
+        "°C"
+      ],
+      "number": "1.37",
+      "note": "the period starts in the base year, so the warming of the base year"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year warming",
+        "target year warming",
+        "°C",
+        "period middle",
+        "base year",
+        "target year"
+      ],
+      "formula": "warming at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "warming at period middle",
+        "°C"
+      ],
+      "number": "2.085",
+      "note": "1.37 plus 1.43 times 37.5 divided by 75 years"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year warming",
+        "target year warming",
+        "°C",
+        "assumed",
+        "period end",
+        "base year",
+        "target year"
+      ],
+      "formula": "warming at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "warming at period end",
+        "°C"
+      ],
+      "number": "2.8",
+      "note": "the period ends in the target year, so the warming of the target year"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year world GDP",
+        "trillion",
+        "USD per year",
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "period start",
+        "base year"
+      ],
+      "formula": "world GDP at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "world GDP at period start",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "118.4900",
+      "note": "the world GDP of the base year"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year world GDP",
+        "trillion",
+        "USD per year",
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "period middle",
+        "base year"
+      ],
+      "formula": "world GDP at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "world GDP at period middle",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "248.9936",
+      "note": "118.49 times 1.02 to the power of 37.5"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "base year world GDP",
+        "trillion",
+        "USD per year",
+        "assumed",
+        "percent",
+        "world GDP growth",
+        "period end",
+        "base year"
+      ],
+      "formula": "world GDP at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "world GDP at period end",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "523.2323",
+      "note": "118.49 times 1.02 to the power of 75"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "world GDP at period start",
+        "world GDP at period middle",
+        "world GDP at period end",
+        "trillion",
+        "USD per year",
+        "period length"
+      ],
+      "formula": "cumulative world GDP formula",
+      "words": [
+        "global climate change cost 2026",
+        "cumulative world GDP",
+        "trillion",
+        "USD"
+      ],
+      "number": "20471.2080",
+      "note": "75 years times (118.49 plus 4 times 248.99 plus 523.23) divided by 6"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "reference damage",
+        "percent",
+        "warming at period start",
+        "°C",
+        "reference warming",
+        "assumed",
+        "linear damage"
+      ],
+      "formula": "damage share at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "damage share at period start",
+        "percent"
+      ],
+      "number": "0.014807",
+      "note": "7.1 percent times (1.37 / 3) squared; the extra damage per 0.1 °C is 0"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "reference damage",
+        "percent",
+        "warming at period middle",
+        "°C",
+        "reference warming",
+        "assumed",
+        "linear damage"
+      ],
+      "formula": "damage share at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "damage share at period middle",
+        "percent"
+      ],
+      "number": "0.034295",
+      "note": "7.1 percent times (2.085 / 3) squared"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "reference damage",
+        "percent",
+        "warming at period end",
+        "°C",
+        "reference warming",
+        "assumed",
+        "linear damage"
+      ],
+      "formula": "damage share at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "damage share at period end",
+        "percent"
+      ],
+      "number": "0.061849",
+      "note": "7.1 percent times (2.8 / 3) squared"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "climate change deaths",
+        "million",
+        "USD",
+        "value of a statistical life"
+      ],
+      "formula": "climate change mortality cost formula",
+      "words": [
+        "global climate change cost 2026",
+        "climate change mortality cost",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "0.675",
+      "note": "250000 deaths times 2.7 million USD"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "damage share at period start",
+        "percent",
+        "world GDP at period start",
+        "trillion",
+        "USD per year",
+        "climate change mortality cost"
+      ],
+      "formula": "annual cost at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "annual cost at period start",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "2.4294",
+      "note": "1.4807 percent of 118.49 plus the mortality cost of 0.675"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "damage share at period middle",
+        "percent",
+        "world GDP at period middle",
+        "trillion",
+        "USD per year",
+        "climate change mortality cost"
+      ],
+      "formula": "annual cost at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "annual cost at period middle",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "9.2142",
+      "note": "3.4295 percent of 248.99 plus the mortality cost of 0.675"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "damage share at period end",
+        "percent",
+        "world GDP at period end",
+        "trillion",
+        "USD per year",
+        "climate change mortality cost"
+      ],
+      "formula": "annual cost at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "annual cost at period end",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "33.0363",
+      "note": "6.1849 percent of 523.23 plus the mortality cost of 0.675"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period start",
+        "annual cost at period middle",
+        "annual cost at period end",
+        "trillion",
+        "USD per year",
+        "period length"
+      ],
+      "formula": "total climate change cost formula",
+      "words": [
+        "global climate change cost 2026",
+        "total climate change cost",
+        "trillion",
+        "USD"
+      ],
+      "number": "904.0312",
+      "note": "75 years times (2.43 plus 4 times 9.21 plus 33.04) divided by 6"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "total climate change cost",
+        "cumulative world GDP",
+        "trillion",
+        "USD"
+      ],
+      "formula": "climate change cost share formula",
+      "words": [
+        "global climate change cost 2026",
+        "climate change cost share",
+        "percent"
+      ],
+      "number": "0.044161",
+      "note": "904.03 divided by 20471.21 trillion USD"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "total climate change cost",
+        "trillion",
+        "USD",
+        "period length"
+      ],
+      "formula": "average annual climate change cost formula",
+      "words": [
+        "global climate change cost 2026",
+        "average annual climate change cost",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "12.0537",
+      "note": "904.03 trillion USD divided by 75 years"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "percent",
+        "discount rate",
+        "assumed",
+        "period start",
+        "base year"
+      ],
+      "formula": "discount factor at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "discount factor at period start"
+      ],
+      "number": "1",
+      "note": "the period starts in the base year, so nothing is discounted"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "percent",
+        "discount rate",
+        "period middle",
+        "base year"
+      ],
+      "formula": "discount factor at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "discount factor at period middle"
+      ],
+      "number": "0.475876",
+      "note": "1.02 to the power of -37.5"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "percent",
+        "discount rate",
+        "assumed",
+        "period end",
+        "base year"
+      ],
+      "formula": "discount factor at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "discount factor at period end"
+      ],
+      "number": "0.226458",
+      "note": "1.02 to the power of -75"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period start",
+        "trillion",
+        "USD per year",
+        "discount factor at period start"
+      ],
+      "formula": "discounted cost at period start formula",
+      "words": [
+        "global climate change cost 2026",
+        "discounted cost at period start",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "2.4294",
+      "note": "2.43 times 1"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period middle",
+        "trillion",
+        "USD per year",
+        "discount factor at period middle"
+      ],
+      "formula": "discounted cost at period middle formula",
+      "words": [
+        "global climate change cost 2026",
+        "discounted cost at period middle",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "4.3848",
+      "note": "9.21 times 0.4759"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "annual cost at period end",
+        "trillion",
+        "USD per year",
+        "discount factor at period end"
+      ],
+      "formula": "discounted cost at period end formula",
+      "words": [
+        "global climate change cost 2026",
+        "discounted cost at period end",
+        "trillion",
+        "USD per year"
+      ],
+      "number": "7.4813",
+      "note": "33.04 times 0.2265"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "discounted cost at period start",
+        "discounted cost at period middle",
+        "discounted cost at period end",
+        "trillion",
+        "USD per year",
+        "period length"
+      ],
+      "formula": "climate change cost present value formula",
+      "words": [
+        "global climate change cost 2026",
+        "climate change cost present value",
+        "trillion",
+        "USD"
+      ],
+      "number": "343.1249",
+      "note": "75 years times (2.43 plus 4 times 4.38 plus 7.48) divided by 6"
+    },
+    {
+      "context": [
+        "global climate change cost 2026",
+        "Germany climate change cost",
+        "Germany GDP",
+        "billion",
+        "EUR"
+      ],
+      "formula": "Germany climate change cost share formula",
+      "words": [
+        "global climate change cost 2026",
+        "Germany climate change cost share",
+        "percent"
+      ],
+      "number": "0.005519",
+      "note": "25 billion EUR divided by 4529.7 billion EUR"
+    }
+  ]
+}
