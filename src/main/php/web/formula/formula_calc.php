@@ -46,6 +46,7 @@ include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VALUE . 'value.php';
 include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::SHARED_CALC . 'arithmetic.php';
+include_once html_paths::SHARED_CALC . 'phrase_kinds.php';
 include_once html_paths::SHARED_CALC . 'prior_operand.php';
 include_once html_paths::SHARED_CONST . 'chars.php';
 include_once html_paths::SHARED_CONST . 'words.php';
@@ -57,10 +58,12 @@ use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\value\value;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
 use Zukunft\ZukunftCom\main\php\shared\calc\arithmetic;
+use Zukunft\ZukunftCom\main\php\shared\calc\phrase_kinds;
 use Zukunft\ZukunftCom\main\php\shared\calc\prior_operand;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use WeakMap;
 
 class formula_calc
 {
@@ -75,22 +78,31 @@ class formula_calc
     // one number, one char of the arithmetic or of a condition or a math function between the operands
     const string TOKEN_PATTERN = '/\G\s*(\d+(?:\.\d+)?|[-+*\/()^=&|' . chars::FUNC_ARG_SEPARATOR . ']|'
         . chars::FUNC_MIN . '|' . chars::FUNC_MAX . '|' . chars::FUNC_IF . '|' . chars::FUNC_ABS . '|' . chars::FUNC_COS . '|'
-        . chars::FUNC_EXP . '|' . chars::FUNC_LN . '|' . chars::FUNC_LOG . '|' . chars::FUNC_ROUND . '|' . chars::FUNC_SEC . '|'
-        . chars::FUNC_SIN . '|' . chars::FUNC_SQRT . '|' . chars::FUNC_SUM . '|' . chars::FUNC_COUNT . '|' . chars::FUNC_MEAN . ')/';
+        . chars::FUNC_EXP . '|' . chars::FUNC_FLOOR . '|' . chars::FUNC_LN . '|' . chars::FUNC_LOG . '|' . chars::FUNC_ROUND . '|' . chars::FUNC_SEC . '|'
+        . chars::FUNC_SIN . '|' . chars::FUNC_SQRT . '|' . chars::FUNC_SUM . '|' . chars::FUNC_COUNT . '|' . chars::FUNC_MEAN . '|'
+        . chars::FUNC_LARGEST . '|' . chars::FUNC_SMALLEST . ')/';
 
     // per value object the value itself and its phrase names, because each operand of each
     // result is searched in all values of the page, but the phrases of a value do not change;
     // the value is kept with its names, so a new object with a reused object id is not mixed up
     private array $names_by_val = [];
+    // per list of the page its values and results by phrase name with the number of changes of the list when the
+    // index was built, because each operand of each result is searched in the same lists (see candidates)
+    private WeakMap $index_by_lst;
     // reads the number of the previous row for an operand with the name prior
     private prior_operand $pri;
+    // the kinds of the phrases of a number e.g. stock for LISP, so that a list takes the rows of a kind
+    private phrase_kinds $knd;
 
     /**
      * @param array $prior per phrase name of the page the phrase before it in its "is follower of" chain
+     * @param array $kinds per phrase name of the page the phrases that it is a kind of (phrase_kinds::with_link)
      */
-    function __construct(array $prior = [])
+    function __construct(array $prior = [], array $kinds = [])
     {
         $this->pri = new prior_operand($prior);
+        $this->knd = new phrase_kinds($kinds);
+        $this->index_by_lst = new WeakMap();
     }
 
     /**
@@ -300,6 +312,12 @@ class formula_calc
                     $missing = ($missing or !$this->pri->is_first($names, $ctx));
                     return '0';
                 }
+                // the copy of a result for an instance without results that is not calculated yet
+                // (ui_list::calculate_copies) is missing and never the number 0
+                if (array_any($vals, fn($val) => $this->is_open_copy($val))) {
+                    $missing = true;
+                    return '0';
+                }
                 $nums = array_map($number_text, $vals);
                 return implode(chars::FUNC_ARG_SEPARATOR, $nums);
             }, $exp, -1, $count, PREG_OFFSET_CAPTURE);
@@ -322,8 +340,7 @@ class formula_calc
      */
     private function is_list_argument(string $exp, int $start): bool
     {
-        $names = implode('|', chars::FUNC_LIST);
-        return preg_match('/\b(?:' . $names . ')\s*\([^()]*$/', substr($exp, 0, $start)) === 1;
+        return arithmetic::is_list_argument(substr($exp, 0, $start));
     }
 
     /**
@@ -338,7 +355,7 @@ class formula_calc
     {
         [$sel_names, $sel_ctx] = $this->pri->select($names, $ctx);
         if ($is_list) {
-            $result = $this->list_values($sel_names, $sel_ctx, $val_lst);
+            $result = $this->list_values($sel_names, $sel_ctx, $res, $val_lst);
         } else {
             $val = $this->value_of($sel_names, $sel_ctx, $res, $val_lst);
             $result = $val == null ? [] : [$val];
@@ -347,26 +364,43 @@ class formula_calc
     }
 
     /**
-     * the same selection as the backend (formula::fill_list_element_group): all stored values that
-     * name the operand and the context, without a second number of the same fact
+     * the same selection as the backend (formula::list_numbers): all values and results that name the operand and
+     * the context or a kind of it (phrase_kinds) e.g. the walk rows of LISP for the stocks, without a second number
+     * of the same fact, without a number that includes all phrases of another number of the list
+     * (phrase_kinds::with_fewest_phrases) and never a result of the formula that is calculated,
+     * because its stored number is the result before this calculation; a value and a result of the same phrases are
+     * never both in the list, because the list keeps one number per phrase group (value_list::add_results)
      *
      * @param array $names the phrase names of one operand
      * @param array $ctx the phrase names of the context of the result
+     * @param result $res the result that is calculated
      * @param value_list $val_lst the values and results of the page
-     * @return array the values of the list
+     * @return array the values and results of the list
      */
-    private function list_values(array $names, array $ctx, value_list $val_lst): array
+    private function list_values(array $names, array $ctx, result $res, value_list $val_lst): array
     {
-        $result = [];
+        $vals = [];
+        $phrase_sets = [];
         foreach ($val_lst->lst() as $val) {
             $phr_names = $this->phrase_names($val);
-            $has_all = array_diff([...$names, ...$ctx], $phr_names) == [];
+            $has_all = $this->knd->has_all($phr_names, [...$names, ...$ctx]);
             $is_excluded = array_intersect($phr_names, words::LIST_FUNCTION_EXCLUDED) != [];
-            if ($val instanceof value and $has_all and !$is_excluded) {
-                $result[] = $val;
+            if ($has_all and !$is_excluded and !$this->is_same_formula($val, $res)) {
+                $vals[] = $val;
+                $phrase_sets[] = $phr_names;
             }
         }
-        return $result;
+        return phrase_kinds::with_fewest_phrases($vals, $phrase_sets);
+    }
+
+    /**
+     * @param value|result $val a number of the page
+     * @param result $res the result that is calculated
+     * @return bool true if the number is a result of the formula of the result
+     */
+    private function is_same_formula(value|result $val, result $res): bool
+    {
+        return ($val instanceof result and $val->frm?->id() == $res->frm?->id());
     }
 
     /**
@@ -472,18 +506,103 @@ class formula_calc
      * @param array $ctx the phrase names of the context of the result
      * @param result $res the result that is calculated
      * @param value_list $val_lst the values and results of the page
-     * @return value|result|null the matching value or result, the values before the results like in the import validation
+     * @return value|result|null the matching value or result with the fewest phrases that neither the operand nor the
+     *                           result names, because the context can hold the phrases of several operands (e.g. the
+     *                           target share of a child and the one of the whole portfolio) and a number can name the
+     *                           operand but be about something else (e.g. the gross avoided emission over the
+     *                           lifetime); on a tie the first, so the values before the results like in the import
+     *                           validation (data_object::number_by_names)
      */
     private function value_of(array $names, array $ctx, result $res, value_list $val_lst): value|result|null
     {
-        foreach ($val_lst->lst() as $val) {
+        $result = null;
+        $fewest_foreign = PHP_INT_MAX;
+        $res_names = $this->phrase_names($res);
+        foreach ($this->candidates($names, $val_lst) as $val) {
             $phr_names = $this->phrase_names($val);
             $matches = (array_diff($names, $phr_names) == [] and array_diff($phr_names, $ctx) == []);
-            if ($val->id() != $res->id() and $matches) {
-                return $val;
+            $foreign = count(array_diff($phr_names, $names, $res_names));
+            if (!$this->is_same_result($val, $res) and $matches and $foreign < $fewest_foreign) {
+                $result = $val;
+                $fewest_foreign = $foreign;
             }
         }
-        return null;
+        return $result;
+    }
+
+    /**
+     * a number is an operand only if it names every phrase of the operand, so the numbers of the phrase with the fewest
+     * numbers hold every operand, in the order of the list, because value_of takes the first on a tie
+     *
+     * @param array $names the phrase names of one operand
+     * @param value_list $val_lst the values and results of the page
+     * @return array the values and results of the list that name the phrase of the operand with the fewest numbers
+     */
+    private function candidates(array $names, value_list $val_lst): array
+    {
+        $index = $this->name_index($val_lst);
+        $result = null;
+        foreach ($names as $name) {
+            $bucket = $index[$name] ?? [];
+            if ($result === null or count($bucket) < count($result)) {
+                $result = $bucket;
+            }
+        }
+        return $result ?? [];
+    }
+
+    /**
+     * @param value_list $val_lst the values and results of the page
+     * @return array per phrase name the values and results of the list that name it, in the order of the list; built
+     *               again if the list has changed since (ListOf::changes)
+     */
+    private function name_index(value_list $val_lst): array
+    {
+        $cached = $this->index_by_lst[$val_lst] ?? null;
+        if ($cached === null or $cached[0] != $val_lst->changes()) {
+            $index = [];
+            foreach ($val_lst->lst() as $val) {
+                foreach (array_unique($this->phrase_names($val)) as $name) {
+                    $index[$name][] = $val;
+                }
+            }
+            $cached = [$val_lst->changes(), $index];
+            $this->index_by_lst[$val_lst] = $cached;
+        }
+        return $cached[1];
+    }
+
+    /**
+     * @param value|result $val a number of the page
+     * @param result $res the result that is calculated
+     * @return bool true if the number is the result itself: the same object, or the same database id e.g. the stored
+     *              result in another list; a result without a database id, e.g. the copy of a result for an instance
+     *              without results (ui_list::add_instance_results), is only itself, so the copies are operands of
+     *              each other
+     */
+    private function is_same_result(value|result $val, result $res): bool
+    {
+        return $val === $res or ($this->has_db_id($res) and $val->id() == $res->id());
+    }
+
+    /**
+     * @param value|result $val a number of the page
+     * @return bool true if the number has a database id, so not a copy of a result (ui_list::add_instance_results)
+     */
+    private function has_db_id(value|result $val): bool
+    {
+        return $val->id() != 0 and $val->id() !== '';
+    }
+
+    /**
+     * @param value|result $val a number of the page
+     * @return bool true for a result without a number and without a database id, which is a copy of a result for an
+     *              instance without results that is not calculated yet (ui_list::calculate_copies); a stored result
+     *              without a number keeps the number 0 as an operand, as before the copies
+     */
+    private function is_open_copy(value|result $val): bool
+    {
+        return $val instanceof result and $val->number() === null and !$this->has_db_id($val);
     }
 
     /**

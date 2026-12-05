@@ -32,6 +32,7 @@
 
 namespace Zukunft\ZukunftCom\main\php\shared;
 
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 
 class api
@@ -79,6 +80,19 @@ class api
     const string CSRF_TOKEN_HEADER = 'X-CSRF-Token';
     // the key of the anti csrf header in the server vars of php, which is the header name in upper case with HTTP_
     const string CSRF_TOKEN_SERVER_KEY = 'HTTP_X_CSRF_TOKEN';
+    // the http header with which a client asks for a status line of a slow api call before the answer
+    // (see api_status), so that a client that does not read them gets the answer as before
+    const string STATUS_HEADER = 'X-Zukunft-Status';
+    const string STATUS_SERVER_KEY = 'HTTP_X_ZUKUNFT_STATUS';
+    const string STATUS_REQUESTED = '1';
+    // the http header that asks a proxy to pass each part of an answer at once e.g. the start of a slow page
+    const string HEADER_NO_BUFFERING = 'X-Accel-Buffering: no';
+    // the http headers of every api answer, sent with its first part, which is the first status line of a slow call
+    const array ANSWER_HEADERS = [
+        'Access-Control-Allow-Origin: *',
+        'Content-Type: application/json; charset=' . def::ENCODING,
+        'Access-Control-Allow-Methods: GET,POST,PUT,DELETE'
+    ];
     // the http header that names if an api answer comes from the cache, sent only if def::DEBUG_API_CACHE is true
     const string CACHE_HEADER = 'X-Zukunft-Cache';
     const string CACHE_HIT = 'hit';

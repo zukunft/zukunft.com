@@ -1,25 +1,25 @@
 phrase_id,phrase_name
--680,cash flow statement
--678,income taxes
--677,cash flow
--511,CHF is symbol for Swiss franc
--342,Zurich Insurance
--236,global warming (global problem)
--233,happy time points
--180,education can be global problem
--179,poverty (global problem)
--177,health can be a global problem
--176,populism (global problem)
--171,time points
--168,global warming potential
--167,global warming
--144,Geneva (city)
--143,Bern (city)
--142,Zurich (canton)
--141,Zurich (city)
--139,global problem
--59,𝑒 (unit symbol)
--57,Pi (math)
+-740,cash flow statement
+-738,income taxes
+-737,cash flow
+-579,CHF is symbol for Swiss franc
+-411,Zurich Insurance
+-299,global warming (global problem)
+-296,happy time points
+-238,education can be global problem
+-237,poverty (global problem)
+-235,health can be a global problem
+-234,populism (global problem)
+-229,time points
+-226,global warming potential
+-225,global warming
+-202,Geneva (city)
+-201,Bern (city)
+-200,Zurich (canton)
+-199,Zurich (city)
+-197,global problem
+-109,𝑒 (unit symbol)
+-107,Pi (math)
 -5,π (unit symbol)
 -1,mathematical constant
 1,mathematics
@@ -31,64 +31,64 @@ phrase_id,phrase_name
 16,diameter
 17,Pi
 22,second
-97,flow
-100,minute
-102,day
-103,week
-135,2019
-136,2020
-137,number
-158,million
-159,billion
-160,percent
-200,Bern
-201,canton
-203,city
-204,company
-206,fact
-207,Geneva
-208,government
-209,global
-210,group
-211,hand
-212,inhabitants
-214,man
-215,part
-216,person
-217,place
-220,problem
-221,Switzerland
-223,way
-224,woman
-225,work
-226,world
-228,Zurich
-241,solution
-249,potential
-253,climate
-256,warmer
-260,populism
-276,health
-278,poverty
-280,education
-292,happy
-294,points
-297,htp
-298,trillion
-328,income
-331,tax
-403,2013
-404,2014
-405,2015
-406,2016
-407,2017
-408,2018
-411,total
-470,USD
-484,CHF
-625,ABB
-626,Vestas
-627,sales
-628,cash
-629,statement
-631,parts
+98,flow
+101,minute
+103,day
+104,week
+136,2019
+137,2020
+138,number
+225,million
+226,billion
+227,percent
+267,Bern
+268,canton
+270,city
+271,company
+273,fact
+274,Geneva
+275,government
+276,global
+277,group
+278,hand
+279,inhabitants
+281,man
+282,part
+283,person
+284,place
+287,problem
+288,Switzerland
+290,way
+291,woman
+292,work
+293,world
+295,Zurich
+308,solution
+316,potential
+320,climate
+323,warmer
+327,populism
+343,health
+345,poverty
+347,education
+359,happy
+361,points
+364,htp
+365,trillion
+396,income
+399,tax
+476,2013
+477,2014
+478,2015
+479,2016
+480,2017
+481,2018
+484,total
+542,USD
+555,CHF
+694,ABB
+695,Vestas
+696,sales
+697,cash
+698,statement
+700,parts

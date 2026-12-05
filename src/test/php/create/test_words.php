@@ -1481,6 +1481,17 @@ class test_words extends test_objects
     }
 
     /**
+     * @return word "CO2", a word of the type chemical formula, whose digits every page shows as subscript
+     */
+    function word_co2(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::CO2_ID, word_names::CO2);
+        $wrd->set_type(phrase_types::CHEMICAL_FORMULA, new user_message($this->env->usr1));
+        return $wrd;
+    }
+
+    /**
      * @return word "kWh", a measure word and the to of the unit triple "gram per kWh"
      */
     function word_kwh(): word
@@ -1488,6 +1499,66 @@ class test_words extends test_objects
         $wrd = new word($this->env->usr1);
         $wrd->set(word_names::KWH_ID, word_names::KWH);
         $wrd->set_type(phrase_types::MEASURE, new user_message($this->env->usr1));
+        return $wrd;
+    }
+
+    /**
+     * @return word "kWp", the to of the unit triple "kWh per kWp"
+     */
+    function word_kwp(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::KWP_ID, word_names::KWP);
+        return $wrd;
+    }
+
+    /**
+     * @return word "MWh", the to of the unit triple "CHF per MWh"
+     */
+    function word_mwh(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::MWH_ID, word_names::MWH);
+        return $wrd;
+    }
+
+    /**
+     * @return word "kilowatt", the from of the product unit "kilowatt hour"
+     */
+    function word_kilowatt(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::KILOWATT_ID, word_names::KILOWATT);
+        return $wrd;
+    }
+
+    /**
+     * @return word "a", the symbol of year
+     */
+    function word_year_symbol(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::YEAR_SYMBOL_ID, word_names::YEAR_SYMBOL);
+        return $wrd;
+    }
+
+    /**
+     * @return word "duration unit", the to side of the qualifier year (duration unit)
+     */
+    function word_duration_unit(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::DURATION_UNIT_ID, word_names::DURATION_UNIT);
+        return $wrd;
+    }
+
+    /**
+     * @return word "kWh/kWp·a", the own symbol of the unit "kilowatthours per kilowatt peak and year"
+     */
+    function word_kwh_per_kwp_year_symbol(): word
+    {
+        $wrd = new word($this->env->usr1);
+        $wrd->set(word_names::KWH_PER_KWP_YEAR_SYMBOL_ID, word_names::KWH_PER_KWP_YEAR_SYMBOL);
         return $wrd;
     }
 

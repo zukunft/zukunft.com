@@ -46,10 +46,18 @@ include_once WEB . 'component/execute/calculator_definition_report.php';
 include_once WEB . 'component/execute/calculator_report.php';
 include_once WEB . 'html/pdf_writer.php';
 
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+
+include_once html_paths::SHARED_HELPER . 'api_status.php';
+
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\api_status;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_definition_report;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_report;
 use Zukunft\ZukunftCom\main\php\web\frontend;
@@ -64,6 +72,8 @@ global $ui_sys;
 // the request is read once here and passed on as parameters: the session token that the editor sends in the
 // csrf header (api::CSRF_TOKEN_HEADER) and the posted json, of which at most one byte more than allowed is read
 $url_arr = [url_var::SESSION_TOKEN => (string)($_SERVER[api::CSRF_TOKEN_SERVER_KEY] ?? '')];
+// and if the editor asks for the status lines of a slow pdf (api::STATUS_HEADER)
+$with_status = api_status::requested($_SERVER);
 $body = (string)file_get_contents('php://input', false, null, 0, calculator_definition_report::MAX_BYTES + 1);
 
 // open the session and the database for the user and the translations
@@ -97,9 +107,21 @@ if ($usr_id <= 0 or $url_arr[url_var::SESSION_TOKEN] == '' or !$app->session_tok
     $ui_sys->cfg = new config();
     $ui_sys->cfg->load($sys, $msg_ui);
     $def_rpt = new calculator_definition_report();
+    $pdf_headers = ['Content-Type: ' . pdf_writer::MIME_TYPE, calculator_report::attachment_header($def_rpt->page_name($doc))];
+    // the end of each step of the pdf may send a status line before the pdf, so that the editor shows the step
+    // that takes the time; the first status line sends the headers of the pdf
+    if ($with_status) {
+        $target_names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        $after_sec = (float)$ui_sys->cfg->get_by($target_names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        $sts = new api_status($start_time, $after_sec, $pdf_headers);
+        $ui_sys->on_step = fn(string $step) => $sts->send($step);
+    }
     $pdf = $def_rpt->pdf($doc, new DateTime(), $msg_ui);
-    header('Content-Type: ' . pdf_writer::MIME_TYPE);
-    header(calculator_report::attachment_header($def_rpt->page_name($doc)));
+    if (!headers_sent()) {
+        foreach ($pdf_headers as $header) {
+            header($header);
+        }
+    }
     echo $pdf;
 }
 

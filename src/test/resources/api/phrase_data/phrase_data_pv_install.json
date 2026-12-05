@@ -39,7 +39,7 @@
       "name": "Apr"
     },
     {
-      "id": 173,
+      "id": 240,
       "name": "April"
     },
     {
@@ -47,26 +47,18 @@
       "name": "Aug"
     },
     {
-      "id": 177,
+      "id": 244,
       "name": "August"
     },
     {
-      "id": 1799,
-      "name": "CO2-eq",
-      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
-      "refs": [
-        {
-          "name": "Global_warming_potential",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "CO2"
     },
     {
       "id": 192,
       "name": "Dec"
     },
     {
-      "id": 181,
+      "id": 248,
       "name": "December"
     },
     {
@@ -75,19 +67,19 @@
       "description": "the continent west of Asia, north of Africa and east of the Atlantic Ocean"
     },
     {
-      "id": 183,
+      "id": 250,
       "name": "Feb"
     },
     {
-      "id": 171,
+      "id": 238,
       "name": "February"
     },
     {
-      "id": 182,
+      "id": 249,
       "name": "Jan"
     },
     {
-      "id": 170,
+      "id": 237,
       "name": "January"
     },
     {
@@ -95,7 +87,7 @@
       "name": "Jul"
     },
     {
-      "id": 176,
+      "id": 243,
       "name": "July"
     },
     {
@@ -103,19 +95,19 @@
       "name": "Jun"
     },
     {
-      "id": 175,
+      "id": 242,
       "name": "June"
     },
     {
-      "id": 184,
+      "id": 251,
       "name": "Mar"
     },
     {
-      "id": 172,
+      "id": 239,
       "name": "March"
     },
     {
-      "id": 174,
+      "id": 241,
       "name": "May"
     },
     {
@@ -123,7 +115,7 @@
       "name": "Nov"
     },
     {
-      "id": 180,
+      "id": 247,
       "name": "November"
     },
     {
@@ -131,7 +123,7 @@
       "name": "Oct"
     },
     {
-      "id": 179,
+      "id": 246,
       "name": "October"
     },
     {
@@ -144,7 +136,7 @@
       "name": "Sep"
     },
     {
-      "id": 178,
+      "id": 245,
       "name": "September"
     },
     {
@@ -224,7 +216,7 @@
     {
       "id": 282,
       "name": "column",
-      "description": "a vertical structural element that carries compressive loads"
+      "description": "a vertical arrangement e.g. the column of a table or a pillar of a building"
     },
     {
       "id": 341,
@@ -246,7 +238,7 @@
       "name": "cycle"
     },
     {
-      "id": 102,
+      "id": 103,
       "name": "day",
       "description": "A day is a unit of time equal to 24 hours, approximately the period of one rotation of the Earth about its own axis."
     },
@@ -302,6 +294,9 @@
       "description": "the release of greenhouse gases into the atmosphere, chiefly from burning fossil fuels and land-use change."
     },
     {
+      "name": "equivalent"
+    },
+    {
       "id": 1832,
       "name": "example"
     },
@@ -311,16 +306,15 @@
       "description": "a good or service produced in one country and sold into another country."
     },
     {
-      "id": 163,
+      "id": 230,
       "name": "factor",
       "description": "how many times bigger one number is than the number it is compared with"
     },
     {
-      "id": 2112,
-      "name": "g/kWh"
+      "name": "g"
     },
     {
-      "id": 123,
+      "id": 124,
       "name": "gram",
       "description": "The gram is a unit of mass in the International System of Units (SI) equal to one thousandth of a kilogram."
     },
@@ -336,7 +330,7 @@
     {
       "id": 210,
       "name": "group",
-      "description": "the social source of external information, i.e. the four peer actors"
+      "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table"
     },
     {
       "id": 882,
@@ -367,7 +361,7 @@
       "description": "Expansion and modernization of hydroelectric generation, limited by sites, ecology and drought risk. Translation of the German keyword 'Wasserkraft'."
     },
     {
-      "id": 725,
+      "id": 798,
       "name": "import",
       "description": "a good or service brought into one country from another."
     },
@@ -385,17 +379,12 @@
       "name": "intensity"
     },
     {
-      "id": 122,
+      "name": "ion"
+    },
+    {
+      "id": 123,
       "name": "kWh",
       "description": "A kilowatt-hour is a non-SI unit of energy equal to 3.6 megajoules in SI units, which is the energy delivered by one kilowatt of power for one hour."
-    },
-    {
-      "id": 2110,
-      "name": "kWh/a"
-    },
-    {
-      "id": 2111,
-      "name": "kWh/kWp·a"
     },
     {
       "id": 1825,
@@ -414,10 +403,6 @@
       "description": "The symbol for the kilogram. The kilogram was originally defined in 1795 during the French Revolution as the mass of one litre of water."
     },
     {
-      "id": 2113,
-      "name": "kg/kWh"
-    },
-    {
       "id": 886,
       "name": "label",
       "description": "the text that names an input field for the user"
@@ -428,13 +413,13 @@
       "description": "Life, sometimes referred to as biota, is a quality that distinguishes matter that has biological processes, such as signaling and self-sustaining processes, from matter that does not."
     },
     {
-      "id": 822,
+      "id": 899,
       "name": "lifetime",
       "description": "the years a system is operated before it is dismantled"
     },
     {
-      "id": 2095,
-      "name": "lithium-ion"
+      "name": "lithium",
+      "description": "the lightest metal, whose ions carry the charge in most rechargeable batteries"
     },
     {
       "id": 2108,
@@ -458,7 +443,7 @@
       "description": "the combination of generation technologies behind one kWh of electricity, weighted by their share"
     },
     {
-      "id": 104,
+      "id": 105,
       "name": "month",
       "description": "A month is a unit of time, used with calendars, that is approximately as long as a natural orbital period of the Moon, roughly 30 days."
     },
@@ -487,7 +472,7 @@
       "description": "the time until the saving has repaid the initial cost; for emissions the operating years until the avoided emission equals the embodied emission"
     },
     {
-      "id": 160,
+      "id": 227,
       "name": "percent",
       "description": "A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100."
     },
@@ -496,7 +481,7 @@
       "name": "photovoltaic"
     },
     {
-      "id": 732,
+      "id": 805,
       "name": "phrase",
       "description": "a word or a triple, which selects or stores a value"
     },
@@ -526,9 +511,7 @@
       "description": "what remains after the tracked part is taken out; for electricity the mix that is left after all guarantees of origin have been assigned"
     },
     {
-      "id": 2098,
-      "name": "round-trip",
-      "description": "charge and discharge taken together"
+      "name": "round"
     },
     {
       "id": 2071,
@@ -536,9 +519,7 @@
       "description": "an input field to select one phrase of a list of phrases"
     },
     {
-      "id": 1828,
-      "name": "self-consumption",
-      "description": "the use of self-produced electricity in the own house, which saves the purchase of the same kWh from the grid"
+      "name": "self"
     },
     {
       "id": 330,
@@ -559,14 +540,6 @@
       "name": "south"
     },
     {
-      "id": 2103,
-      "name": "south-east"
-    },
-    {
-      "id": 2104,
-      "name": "south-west"
-    },
-    {
       "id": 2068,
       "name": "step",
       "description": "the increment by which the number of an input field changes"
@@ -581,11 +554,14 @@
       "description": "A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole."
     },
     {
-      "id": 742,
+      "id": 815,
       "name": "table"
     },
     {
-      "id": 744,
+      "name": "trip"
+    },
+    {
+      "id": 460,
       "name": "type"
     },
     {
@@ -597,7 +573,7 @@
       "name": "use"
     },
     {
-      "id": 747,
+      "id": 819,
       "name": "value"
     },
     {
@@ -605,16 +581,16 @@
       "name": "west"
     },
     {
-      "id": 105,
+      "id": 106,
       "name": "year",
-      "description": "A year is the time taken for astronomical objects to complete one orbit. For example, a year on Earth is the time taken for Earth to revolve around the Sun."
+      "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days."
     },
     {
       "id": 1545,
       "name": "yield"
     },
     {
-      "id": 227,
+      "id": 294,
       "name": "zukunft.com",
       "description": "the name of this system, used to mark its internal keywords"
     }
@@ -646,10 +622,24 @@
       "to": "year (duration unit)"
     },
     {
-      "id": 2750,
-      "from": "g/kWh",
+      "name": "a (year)",
+      "description": "a as the symbol of the year in a unit per year e.g. kWh/kWp·a",
+      "from": "a",
       "verb": "is symbol for",
-      "to": "gram per kWh"
+      "to": "year"
+    },
+    {
+      "name": "CO2-eq",
+      "description": "carbon dioxide equivalent: the amount of CO2 with the same global warming effect as the mix of climate gases released",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
+      "name": "g (unit symbol)",
+      "from": "g",
+      "verb": "is symbol for",
+      "to": "gram"
     },
     {
       "id": 2027,
@@ -667,30 +657,12 @@
       "type": "measure_unit"
     },
     {
-      "id": 2797,
-      "from": "kWh/a",
-      "verb": "is symbol for",
-      "to": "kilowatthours per year"
-    },
-    {
-      "id": 2798,
-      "from": "kWh/kWp·a",
-      "verb": "is symbol for",
-      "to": "kilowatthours per kilowatt peak and year"
-    },
-    {
       "id": 2717,
       "from": "kg",
       "verb": "per",
       "to": "kWh",
       "type": "measure_unit",
       "description": "the unit of the production emission of a battery per kWh of storage capacity"
-    },
-    {
-      "id": 2801,
-      "from": "kg/kWh",
-      "verb": "is symbol for",
-      "to": "kg per kWh"
     },
     {
       "id": 2765,
@@ -727,7 +699,7 @@
       "to": "month"
     },
     {
-      "id": 119,
+      "id": 177,
       "name": "April is follower of March",
       "from": "April",
       "verb": "is follower of",
@@ -741,14 +713,14 @@
       "to": "August"
     },
     {
-      "id": 112,
+      "id": 170,
       "name": "August (month)",
       "from": "August",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 123,
+      "id": 181,
       "name": "August is follower of July",
       "from": "August",
       "verb": "is follower of",
@@ -769,7 +741,7 @@
       "to": "month"
     },
     {
-      "id": 127,
+      "id": 185,
       "name": "December is follower of November",
       "from": "December",
       "verb": "is follower of",
@@ -797,35 +769,35 @@
       "to": "January"
     },
     {
-      "id": 128,
+      "id": 186,
       "name": "Jan is an acronym for January",
       "from": "Jan",
       "verb": "is an acronym for",
       "to": "January"
     },
     {
-      "id": 105,
+      "id": 163,
       "name": "January (month)",
       "from": "January",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 133,
+      "id": 191,
       "name": "Jul is an acronym for July",
       "from": "Jul",
       "verb": "is an acronym for",
       "to": "July"
     },
     {
-      "id": 111,
+      "id": 169,
       "name": "July (month)",
       "from": "July",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 122,
+      "id": 180,
       "name": "July is follower of June",
       "from": "July",
       "verb": "is follower of",
@@ -846,7 +818,7 @@
       "to": "month"
     },
     {
-      "id": 121,
+      "id": 179,
       "name": "June is follower of May",
       "from": "June",
       "verb": "is follower of",
@@ -881,7 +853,7 @@
       "to": "month"
     },
     {
-      "id": 120,
+      "id": 178,
       "name": "May is follower of April",
       "from": "May",
       "verb": "is follower of",
@@ -895,14 +867,14 @@
       "to": "November"
     },
     {
-      "id": 115,
+      "id": 173,
       "name": "November (month)",
       "from": "November",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 126,
+      "id": 184,
       "name": "November is follower of October",
       "from": "November",
       "verb": "is follower of",
@@ -916,14 +888,14 @@
       "to": "October"
     },
     {
-      "id": 114,
+      "id": 172,
       "name": "October (month)",
       "from": "October",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 125,
+      "id": 183,
       "name": "October is follower of September",
       "from": "October",
       "verb": "is follower of",
@@ -1896,14 +1868,14 @@
       "to": "September"
     },
     {
-      "id": 113,
+      "id": 171,
       "name": "September (month)",
       "from": "September",
       "verb": "is a",
       "to": "month"
     },
     {
-      "id": 124,
+      "id": 182,
       "name": "September is follower of August",
       "from": "September",
       "verb": "is follower of",
@@ -2225,6 +2197,18 @@
       "description": "half the modules facing east, half facing west, the usual layout on a flat roof"
     },
     {
+      "name": "south-east",
+      "from": "south",
+      "verb": "and",
+      "to": "east"
+    },
+    {
+      "name": "south-west",
+      "from": "south",
+      "verb": "and",
+      "to": "west"
+    },
+    {
       "id": 2712,
       "name": "embodied emission",
       "from": "emission",
@@ -2467,6 +2451,12 @@
       ]
     },
     {
+      "name": "lithium-ion",
+      "from": "ion",
+      "verb": "kind of",
+      "to": "lithium"
+    },
+    {
       "id": 2707,
       "name": "lithium-ion cell",
       "description": "the battery cells alone, without the housing, the inverter and the control of a home storage system",
@@ -2608,12 +2598,26 @@
       "description": "the European mix that remains after all guarantees of origin have been taken out, so the generation a consumer without a certificate gets; used on the page as the replacement mix, the second reference next to the Swiss consumption mix"
     },
     {
+      "name": "round-trip",
+      "description": "charge and discharge taken together",
+      "from": "trip",
+      "verb": "kind of",
+      "to": "round"
+    },
+    {
       "id": 2726,
       "name": "round-trip efficiency",
       "from": "efficiency",
       "verb": "kind of",
       "to": "round-trip",
       "description": "the share of the charged energy that comes back out of the battery"
+    },
+    {
+      "name": "self-consumption",
+      "description": "the use of self-produced electricity in the own house, which saves the purchase of the same kWh from the grid",
+      "from": "consumption",
+      "verb": "kind of",
+      "to": "self"
     },
     {
       "id": 2055,
@@ -3227,7 +3231,7 @@
         "assumed"
       ],
       "number": "4500",
-      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car"
+      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment"
     },
     {
       "id": 9028031777439,
@@ -3612,7 +3616,7 @@
         "assumed"
       ],
       "number": "0.9",
-      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses"
+      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
     },
     {
       "id": "ex-ea-3G+3J+Ui+",
@@ -3717,7 +3721,7 @@
         "assumed"
       ],
       "number": "0.03",
-      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1"
+      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025"
     },
     {
       "id": "ej-eW-0U+0f+1R+3G+",

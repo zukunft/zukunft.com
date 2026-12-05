@@ -18,10 +18,12 @@ The recommended steps to test any code changes are
 3. if all unit tests are fine and something on the database has changed run /test/reset_db.php to update the database and prepare for the db read tests
 4. if this also fails, try to fix the issue and worst case try /test/reset_db_forced.php to rebuild the database without any parameters from the database
 5. if the database update is fine use rsync to move the updates to http://localhost/ for the api tests
-6. run /test/test.php to perform all tests required for deployment 
-7. in case of errors fix them and repeat step 6 or worst case even step 1
-8. if /test/test.php is fine the commit can be done
-9. to fill the local server with all data run /test/test_full_load.php
+6. if a database id may have shifted e.g. by a new word or triple in an imported json, run /test/reset_db.php and then /test/test_re_pin.php for the re-pin (see "The steps to a stable test result after a new seed object" in docs/llm/testing.md)
+7. activate the tests that are likely to break by the change in src/test/php/unit_write/a_selected_test.php and run /test/test_part.php, because the full /test/test.php takes almost an hour on a normal pc at the moment
+8. in case of errors fix them and repeat step 7 or worst case even step 1
+9. before the commit run the full /test/test.php to perform all tests required for deployment; this final run must be error free
+10. if /test/test.php is fine the commit can be done
+11. to fill the local server with all data run /test/test_full_load.php
 
 ### additional line in src/main/resources/db_code_links
 
@@ -41,8 +43,8 @@ two pages yourself in a browser, unless the page has the sample setup of the tab
 | portfolio_split_calculator_sample.html | portfolio_split_calculator_no_js.html, portfolio_split_calculator_js.html | use_cases/portfolio_split_calculator.json, calculator files | portfolio_split_calculator_diff.md | standard, high, low | portfolio_split_calculator_diff_standard.md, _high.md, _low.md |
 | CBAM_tree_calculator_sample.html | CBAM_tree_calculator.html | use_cases/cbam_calculator.json with its view CBAM Part Tree Calculator | none yet | none yet | none yet |
 | ahv_vat_vote_sample.html | ahv_vat_vote.html, ahv_vat_vote_single.html (no test writes them yet) | use_cases/ahv_vat_vote.json, calculator files | none yet | none yet | none yet |
-| npp_ch_vote_sample.html | npp_ch_vote.html, npp_ch_vote_js.html, npp_ch_vote_editor.html | use_cases/npp_ch_vote.json, calculator files, editor_views.json | npp_ch_vote_diff.md, npp_ch_vote_editor_diff.md | none yet | none yet |
-| share_buy_sell_abb_sample.html | share_buy_sell_abb.html (no test writes it yet) | use_cases/share_buy_sell_abb.json, calculator files | none yet | none yet | none yet |
+| npp_ch_vote_sample.html | npp_ch_vote.html, npp_ch_vote_js.html, npp_ch_vote_editor.html | use_cases/npp_ch_vote.json, calculator files, editor_views.json | npp_ch_vote_diff.md, npp_ch_vote_editor_diff.md | the presets optimistic, base, recent, pessimistic | npp_ch_vote_diff_optimistic.md, _base.md, _recent.md, _pessimistic.md |
+| share_buy_sell_abb_sample.html | share_buy_sell_abb_no_js.html, share_buy_sell_abb_js.html | use_cases/share_buy_sell_abb.json, calculator files | share_buy_sell_abb_diff.md | standard, high, low | share_buy_sell_abb_diff_standard.md, _high.md, _low.md |
 | calculator_editor_sample.html | calculator_editor.html | use_cases/pv_lifetime_balance.json, editor_views.json, calculator_views.json | none yet | none yet | none yet |
 | formula_editor_sample.html | formula_editor.html | use_cases/pv_lifetime_balance.json, calculator_views.json | none yet | none yet | none yet |
 
@@ -149,7 +151,9 @@ the first step is to update the database, so
 
 1. run /test/reset_db.php and confirm the file changes if they are fine to update the database and the fixed csv data snaps like src/test/resources/unit/component/list.csv
 2. update the local www files using a rsync command like 'rsync -av --delete /home/timon/PhpstormProjects/zukunft.com/ /var/www/html' to fix the local api tests
-3. run /test/test.php and update the test files if needed to finish the test
+3. if a database id may have shifted, run /test/test_re_pin.php for the re-pin
+4. run /test/test_part.php with the tests that are likely to break by the change and update the test files if needed
+5. finish with an error free run of the full /test/test.php before the commit
 
 ## backend job scheduler
 

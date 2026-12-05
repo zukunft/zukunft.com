@@ -329,7 +329,7 @@ CREATE TABLE IF NOT EXISTS jobs
     end_time        timestamp DEFAULT NULL,
     parameter       bigint    DEFAULT NULL,
     change_field_id smallint  DEFAULT NULL,
-    row_id          bigint    DEFAULT NULL,
+    row_id          text      DEFAULT NULL,
     source_id       bigint    DEFAULT NULL,
     ref_id          bigint    DEFAULT NULL,
     priority        smallint  DEFAULT NULL

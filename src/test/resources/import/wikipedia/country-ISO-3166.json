@@ -11,13 +11,7 @@
       "name": "ISO 3166"
     },
     {
-      "name": "ISO 3166 Alpha-3 code"
-    },
-    {
       "name": "English short name  (using title case)"
-    },
-    {
-      "name": "Alpha-3 code"
     },
     {
       "name": "Afghanistan"
@@ -177,7 +171,12 @@
     },
     {
       "name": "Bolivia, Plurinational State of",
-      "link": "Bolivia"
+      "refs": [
+        {
+          "name": "Bolivia",
+          "type": "wikipedia"
+        }
+      ]
     },
     {
       "name": "BOL"
@@ -1137,7 +1136,7 @@
       "name": "BLM"
     },
     {
-      "name": "Saint Helena, Ascension and Tristan da Cunha[lower-alpha 4]"
+      "name": "Saint Helena, Ascension and Tristan da Cunha"
     },
     {
       "name": "SHN"
@@ -1257,9 +1256,6 @@
       "name": "SOM"
     },
     {
-      "name": "South Africa"
-    },
-    {
       "name": "ZAF"
     },
     {
@@ -1267,9 +1263,6 @@
     },
     {
       "name": "SGS"
-    },
-    {
-      "name": "South Sudan"
     },
     {
       "name": "SSD"
@@ -1437,7 +1430,7 @@
       "name": "USA"
     },
     {
-      "name": "United States Minor Outlying Islands[lower-alpha 6]"
+      "name": "United States Minor Outlying Islands"
     },
     {
       "name": "UMI"
@@ -1513,9 +1506,45 @@
     },
     {
       "name": "ZWE"
+    },
+    {
+      "name": "code"
+    },
+    {
+      "name": "Alpha-3"
+    },
+    {
+      "name": "south"
+    },
+    {
+      "name": "Africa"
     }
   ],
   "triples": [
+    {
+      "name": "Alpha-3 code",
+      "from": "code",
+      "verb": "kind of",
+      "to": "Alpha-3"
+    },
+    {
+      "name": "ISO 3166 Alpha-3 code",
+      "from": "Alpha-3 code",
+      "verb": "of",
+      "to": "ISO 3166"
+    },
+    {
+      "name": "South Africa",
+      "from": "south",
+      "verb": "of",
+      "to": "Africa"
+    },
+    {
+      "name": "South Sudan",
+      "from": "south",
+      "verb": "of",
+      "to": "Sudan"
+    },
     {
       "from": "Afghanistan",
       "verb": "is a",
@@ -2592,6 +2621,7 @@
       "to": "ISO 3166 Alpha-3 code"
     },
     {
+      "name": "ETH (Ethiopia)",
       "from": "ETH",
       "verb": "is symbol for",
       "to": "Ethiopia"
@@ -4307,7 +4337,7 @@
       "to": "Saint Barth\u00e9lemy"
     },
     {
-      "from": "Saint Helena, Ascension and Tristan da Cunha[lower-alpha 4]",
+      "from": "Saint Helena, Ascension and Tristan da Cunha",
       "verb": "is a",
       "to": "country"
     },
@@ -4319,7 +4349,7 @@
     {
       "from": "SHN",
       "verb": "is symbol for",
-      "to": "Saint Helena, Ascension and Tristan da Cunha[lower-alpha 4]"
+      "to": "Saint Helena, Ascension and Tristan da Cunha"
     },
     {
       "from": "Saint Kitts and Nevis",
@@ -5057,7 +5087,7 @@
       "to": "United States of America"
     },
     {
-      "from": "United States Minor Outlying Islands[lower-alpha 6]",
+      "from": "United States Minor Outlying Islands",
       "verb": "is a",
       "to": "country"
     },
@@ -5069,7 +5099,7 @@
     {
       "from": "UMI",
       "verb": "is symbol for",
-      "to": "United States Minor Outlying Islands[lower-alpha 6]"
+      "to": "United States Minor Outlying Islands"
     },
     {
       "from": "Uruguay",

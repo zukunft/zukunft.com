@@ -229,7 +229,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -321,9 +322,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -345,7 +346,7 @@
       "name": "Brynjolfsson et al. (2019) GDP-B",
       "description": "Brynjolfsson, E., Collis, A., Diewert, W. E., Eggers, F. & Fox, K. J. (2019): GDP-B: Accounting for the Value of New and Free Goods in the Digital Economy. NBER Working Paper 25695.",
       "url": "https://ssrn.com/abstract=3356697",
-      "type": "pdf"
+      "type": "PDF"
     },
     {
       "name": "IMF World Economic Outlook 2024"
@@ -442,7 +443,6 @@
       "words": [
         "GDP mismeasurement",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "16",
@@ -694,7 +694,6 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",

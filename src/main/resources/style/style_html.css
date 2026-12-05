@@ -257,6 +257,20 @@ body {
     margin-bottom: 3rem; /* Adds a large gap (approx. 48px) below the logo section */
 }
 
+/* the smaller logo of the start page, so that the welcome text below it is seen at once */
+.logo-section.logo-small {
+    width: 25%;
+    max-width: 500px;
+    margin-bottom: 1rem; /* Adds a gap (approx. 16px) between the logo and the welcome text */
+}
+
+/* the welcome text below the logo of the start page */
+.welcome-section {
+    width: 60%; /* As wide as the search section below */
+    text-align: center;
+    margin: 0 0 1rem 0;
+}
+
 /* search section */
 .search-section {
     width: 60%; /* Sets the container for the logo to 60% of the screen width */
@@ -274,14 +288,30 @@ body {
     width: 100%;
 }
 
-/* the links to the pinned views below the search field of the start page */
+/* the links to the pinned views below the welcome text of the start page, one line per link with its tooltip */
 .pinned-section {
+    width: 60%; /* As wide as the search section below */
+    margin: 0 0 1rem 0;
+}
+
+.pinned-section p {
+    margin: 0 0 0.5rem 0;
+}
+
+/* the links to the pinned views in one row below the search field of a start page without texts */
+.pinned-links {
     width: 60%; /* As wide as the search section above */
     display: flex;
     flex-wrap: wrap; /* Moves a link to the next line if the screen is too narrow */
     justify-content: center;
     gap: 10px 20px;
     margin: 1rem 0;
+}
+
+/* the text above the search field of the start page */
+.search-text-section {
+    width: 60%; /* As wide as the search section below */
+    margin: 0;
 }
 
 /* signup and login section */
@@ -546,6 +576,11 @@ a:hover {
     margin-top: auto; /* Pushes the footer to the bottom when content is short */
     padding: 20px; /* Adds space inside the footer */
     font-size: 0.8rem; /* Makes the footer text slightly smaller than main text */
+}
+
+/* the line of the links to the major languages above About and Privacy Policy in the footer of the start page */
+.language-links {
+    margin-bottom: 0.5rem;
 }
 
 /* formula fraction: render a latex \frac as the numerator over the denominator */
@@ -1070,6 +1105,36 @@ a:hover {
     width: 100%;
     margin-left: 0;
 }
+/* the copy buttons of a table e.g. "Copy as zukunft.com JSON" and "Copy as CSV" in one line on the right with a small
+   gap; the open box of the csv takes the whole line for its text, with its button on the right */
+.use-case .copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+}
+.use-case .copy-actions .btn {
+    margin-left: 0;
+}
+.use-case .copy-actions details[open] {
+    flex-basis: 100%;
+}
+.use-case .copy-actions details[open] summary {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+}
+/* the values of a field that differ only by their unit e.g. the exchange rates: a label and an input per line */
+.use-case .fx {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: center;
+    font-size: .85rem;
+    margin-bottom: 16px;
+}
 /* the last step of the report below the buttons, so that the page stays while the report is created */
 .use-case .report-frame {
     display: block;
@@ -1131,14 +1196,16 @@ a:hover {
     white-space: nowrap;
     min-width: 3.5em;
 }
-/* the tag behind a label: m for a measured value with a source, a for an assumed value */
+/* the tag below a label, as wide as its text: m for a measured value with a source, a for an assumed value */
 .use-case .tag {
+    display: block;
+    width: fit-content;
+    margin-top: 2px;
     font-size: .68rem;
     padding: 1px 6px;
     border-radius: 4px;
     border: 1px solid var(--page-border);
     color: var(--page-grey);
-    margin-left: 6px;
     font-weight: 400;
 }
 .use-case .tag.m {
@@ -1195,6 +1262,11 @@ a:hover {
     text-align: right;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+/* the number columns of the result table have the same width e.g. each beneficiary and the total, and the labels take
+   the rest; with many columns the browser shrinks them alike, but never below their numbers */
+.use-case table.result th.n {
+    width: 18%;
 }
 /* the section row of a row group and the key row of a highlighted item */
 .use-case tr.sec td {
@@ -1267,6 +1339,10 @@ a:hover {
     font-size: 11px;
     fill: var(--page-grey);
 }
+/* the three numbers of the scale are the first texts of the svg (html_base::line_diagram, lineDiagram of calculator_json.js) */
+.use-case .chart text:nth-of-type(-n+3) {
+    font-family: ui-monospace, monospace;
+}
 .use-case .legend {
     display: flex;
     flex-wrap: wrap;
@@ -1336,6 +1412,11 @@ a:hover {
     border: 0;
     padding: 0;
     background: none;
+    flex: 1 1 100%;
+}
+/* the slider in its own line and the number with its unit in the line below */
+.use-case .field .row:has(> input[type=range]) {
+    flex-wrap: wrap;
 }
 .use-case .field .row > input[type=range] + input[type=number] {
     flex: 0 0 6.5rem;

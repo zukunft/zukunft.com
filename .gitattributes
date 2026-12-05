@@ -1,0 +1,3 @@
+# the pdf test resources e.g. the calculator editor pdf as text in git diff, after setting the converter once per clone:
+# git config diff.pdf.textconv "sh -c 'pdftotext -layout \"\$0\" -'"
+*.pdf diff=pdf

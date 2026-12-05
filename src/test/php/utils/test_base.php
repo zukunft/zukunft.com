@@ -119,7 +119,10 @@ use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\pod;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_base;
@@ -167,6 +170,8 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_users;
+use DOMDocument;
+use DOMElement;
 use Exception;
 use Zukunft\ZukunftCom\test\php\unit\component_link_list_tests;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
@@ -192,8 +197,11 @@ include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_LOG . 'change_log_link_list.php';
 include_once paths::MODEL_PHRASE . 'phrase_types.php';
 include_once paths::MODEL_SYSTEM . 'job_type.php';
+include_once paths::MODEL_SYSTEM . 'sys_log.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_level.php';
+include_once paths::SHARED_ENUM . 'sys_log_functions.php';
 include_once paths::MODEL_SYSTEM . 'system_time_list.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::MODEL_REF . 'ref_list.php';
@@ -334,6 +342,7 @@ include_once test_paths::UNIT_READ . 'formula_read_tests.php';
 include_once test_paths::UNIT_READ . 'formula_list_read_tests.php';
 include_once test_paths::UNIT_READ . 'expression_read_tests.php';
 include_once test_paths::UNIT_READ . 'element_list_read_tests.php';
+include_once test_paths::UNIT_READ . 'element_group_read_tests.php';
 include_once test_paths::UNIT_READ . 'result_list_read_tests.php';
 include_once test_paths::UNIT_READ . 'view_read_tests.php';
 include_once test_paths::UNIT_READ . 'view_list_read_tests.php';
@@ -418,9 +427,16 @@ class test_base
     const string TEST_TYPE_NOT = 'not';
     // the chars shown before and after an unexpected hit of assert_text_not_contains
     const int NOT_CONTAINS_CONTEXT = 100;
+    // the test log shows a progress line after twice the response time target of config.yaml without a line,
+    // so that a step that logs its own progress after each target period e.g. an import is not interrupted
+    const int PROGRESS_FACTOR = 2;
     // the chars shown of the diff, the actual and the expected part of a failed test, so that a long json does not
     // flood the console; only the display is cut, the test always compares the complete result
     const int ERROR_PART_MAX_CHARS = 2000;
+    // the result of the compare of a binary file e.g. a pdf if all bytes are the same, and the chars shown of both
+    // files from the first differing byte, because a char diff of a large binary file can take hours
+    const string BINARY_SAME = 'the same bytes';
+    const int BINARY_DIFF_CONTEXT = 60;
     const string FILE_EXT = '.sql';
     const string FILE_MYSQL = '_mysql';
 
@@ -463,6 +479,8 @@ class test_base
     const int TIMEOUT_LIMIT_LOGIN = 1;    // time limit for the admin login curl; kept short because a login that the pod does not accept (e.g. no session support in the test env) should fail fast instead of blocking every dependent test for the full curl timeout
     const int TIMEOUT_LIMIT_IMPORT = 12;    // time limit for complex import tests in seconds
     const float TIMEOUT_TEST_INIT = 0.7;  // time limit to switch to a new test (maily to reset the timer)
+    // the test name of the timeout of a section switch, which test_timing::timeouts reads back
+    const string SWITCH_NAME = 'in switch from previous test';
     // TODO Prio 1 reduce!
     const float TIMEOUT_LOCALHOST = 1;  // max seconds that it should take to generate a view on localhost
     const int TIMEOUT_LIMIT_REST = 5;  // max seconds for a REST api call over http including the connection warmup of the first call and the config loading
@@ -488,6 +506,11 @@ class test_base
 
     private float $exe_start_time; // time when the test run has started (end the end time of all tests)
     private float $section_start_time; // time when the test section has been started
+    // the seconds without a test log line after which the log shows what runs: the response time target of config.yaml
+    // times PROGRESS_FACTOR, so that the own progress lines of a step e.g. of an import are not interrupted
+    private float $progress_sec = 0;
+    private int $progress_ob_level = 0; // the output buffers of the test run itself, so that a progress line is never collected
+    private string $last_test_name = ''; // so that a progress line names where the test run is
 
     // the counter of the error for the summery
     private int $error_counter;
@@ -537,6 +560,51 @@ class test_base
         // load the test config
         //$this->format = text_log_format::from($cfg->get_by([words::TEST, triples::OUTPUT_FORMAT]));
         //$this->level = level::from($cfg->get_by([words::TEST, words::LEVEL]));
+        $target_names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        $this->progress_sec = self::PROGRESS_FACTOR * (float)($cfg?->get_by($target_names,
+                def_shared::FALLBACK_RESPONSE_TIME_TARGET) ?? def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        $this->progress_ob_level = ob_get_level();
+        $this->attach_progress();
+    }
+
+    /**
+     * let the backend timing and the frontend steps write a progress line to the test log, so that the log shows
+     * what a long test does; called again by each assert, because a test may replace the frontend cache and the
+     * line names the test object that runs
+     *
+     * @return void
+     */
+    private function attach_progress(): void
+    {
+        global $sys;
+        global $ui_sys;
+        $running = fn(string $step) => $this->progress('running ' . $step . ', '
+            . round(microtime(true) - $this->section_start_time, 1) . ' sec after "' . $this->last_test_name . '"');
+        if ($sys?->times != null) {
+            $sys->times->on_switch = $running;
+        }
+        if ($ui_sys != null) {
+            $ui_sys->on_step = $running;
+        }
+    }
+
+    /**
+     * write a progress line if the test log has had no line for twice the response time target of config.yaml
+     *
+     * @param string $text what runs at the moment
+     * @return bool true if the progress line has been written
+     */
+    function progress(string $text): bool
+    {
+        global $log_txt;
+        global $sys;
+        // never within a collected output e.g. the echoed answer of an api call, which the line would change
+        if (ob_get_level() > $this->progress_ob_level) {
+            return false;
+        }
+        // and not shortly after a line of the system log e.g. the own progress of an import
+        $sys_log = isset($sys->log_txt) ? $sys->log_txt : null;
+        return $log_txt?->progress('progress: ' . $text, $this->progress_sec, $sys_log) ?? false;
     }
 
     function set_users(): void
@@ -626,9 +694,7 @@ class test_base
         // so a long timeout is used to avoid a false timeout
         $exe_max_time = test_base::TIMEOUT_LIMIT_LONG;
         if ($this->is_timeout($since_start, $exe_max_time)) {
-            $msg = $this->time_msg('in switch from previous test', $since_start, $exe_max_time);
-            $msg .= $this->duration_text($since_start);
-            $log_txt->echo_log($msg);
+            $log_txt->echo_log($this->time_msg(self::SWITCH_NAME, $since_start, $exe_max_time));
         }
         $this->section_start($new_start_time);
     }
@@ -666,7 +732,9 @@ class test_base
     {
         $msg = '';
         if ($this->is_timeout($duration, $exe_max_time)) {
-            $msg .= $this->timeout_msg() . $test_name . ' ' . $this->timeout_explain($duration);
+            // the seconds and the limit end the test name, so that test_timing::timeouts can read the name back
+            $msg .= $this->timeout_msg() . $test_name . $this->limit_text($duration, $exe_max_time);
+            $msg .= $this->timeout_explain($duration);
             $this->timeout_counter++;
         } else {
             $msg .= $this->ok_msg($test_name);
@@ -685,10 +753,25 @@ class test_base
         return $msg;
     }
 
+    /**
+     * @param float $expected the seconds of the test
+     * @return string the time categories of the test e.g. ", section db_read: 3.1 sec", empty if none is measured
+     */
     private function timeout_explain(float $expected): string
     {
         global $sys;
-        return $sys->times->section_report($expected);
+        $report = $sys?->times?->section_report($expected) ?? '';
+        return $report == '' ? '' : ', ' . $report;
+    }
+
+    /**
+     * @param float $duration the seconds of the test
+     * @param float $exe_max_time the seconds that the test may take
+     * @return string the seconds and the limit of a timeout e.g. ", took 4.5 of max 2 sec"
+     */
+    private function limit_text(float $duration, float $exe_max_time): string
+    {
+        return ', took ' . round($duration, 4) . ' of max ' . round($exe_max_time, 4) . ' sec';
     }
 
     private function ok_msg(string $test_name): string
@@ -944,6 +1027,28 @@ class test_base
     }
 
     /**
+     * check that the result is not null e.g. that a search has found an object
+     *
+     * @param string $msg (unique) description of the test
+     * @param mixed $result the result of the previously called test
+     * @param string $searched what the test has searched e.g. the name of the object, shown if the result is null
+     * @return bool true is the result is fine
+     */
+    function assert_not_null(
+        string $msg,
+        mixed  $result,
+        string $searched,
+        float  $exe_max_time = self::TIMEOUT_LIMIT
+    ): bool
+    {
+        $ok = true;
+        if ($result === null) {
+            $ok = $this->assert_dsp($msg, false, $searched, 'null', '', $exe_max_time);
+        }
+        return $ok;
+    }
+
+    /**
      * check if the user message does not contain any error messages
      *
      * @param string $msg (unique) description of the test
@@ -1057,6 +1162,56 @@ class test_base
         } else {
             return $this->assert_dsp($msg . ' ' . $err_message, false, $target_str, $result_str, $err_message);
         }
+    }
+
+    /**
+     * the url vars that a browser posts for the given form fields: an input with its value, a checkbox only
+     * if it is checked and a selector with its selected entry, but no disabled field and no field of a disabled
+     * fieldset; a later field with the same name wins
+     * e.g. to check the reference and triple rows of an edit or add form (see reference_ui_tests and word_ui_tests)
+     *
+     * @param string $html the html code of the form fields
+     * @return array the posted url vars e.g. ['6a1' => 'u', '6ek1' => 'Q395']
+     */
+    function posted_vars(string $html): array
+    {
+        $dom = new DOMDocument();
+        // the html5 tags are unknown to libxml, which reports them but reads the fields anyway
+        $use_errors = libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="utf-8"?>' . $html);
+        libxml_clear_errors();
+        libxml_use_internal_errors($use_errors);
+        $result = [];
+        foreach ($dom->getElementsByTagName('input') as $input) {
+            $is_box = $input->getAttribute('type') == html_base::INPUT_CHECKBOX;
+            if ($input->getAttribute('name') != '' and (!$is_box or $input->hasAttribute('checked'))
+                and !$this->is_disabled_field($input)) {
+                $result[$input->getAttribute('name')] = $input->getAttribute('value');
+            }
+        }
+        foreach ($dom->getElementsByTagName('select') as $select) {
+            foreach ($select->getElementsByTagName('option') as $option) {
+                if ($option->hasAttribute('selected') and !$this->is_disabled_field($select)) {
+                    $result[$select->getAttribute('name')] = $option->getAttribute('value');
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param DOMElement $field an input or select of the form
+     * @return bool true if the browser does not post the field, because it or a fieldset around it is disabled
+     */
+    private function is_disabled_field(DOMElement $field): bool
+    {
+        $result = $field->hasAttribute(html_base::DISABLED);
+        $parent = $field->parentNode;
+        while (!$result and $parent instanceof DOMElement) {
+            $result = ($parent->tagName == html_base::FIELDSET and $parent->hasAttribute(html_base::DISABLED));
+            $parent = $parent->parentNode;
+        }
+        return $result;
     }
 
     /**
@@ -1339,11 +1494,10 @@ class test_base
         } else {
             $needles = $needle;
         }
-        // the array keys are not relevant if only a few elements should be checked
-        $found = array_intersect($haystack, $needles);
-        // a needle that the haystack holds several times is contained once
-        $haystack = array_values(array_unique($found));
-        return $this->assert($msg, $haystack, $needles, $exe_max_time, $comment, $test_type);
+        // the needles that the haystack holds, each once and with the key of the needle, so that the
+        // diff names the needles that are missing and not the last positions of the needle list
+        $found = array_intersect($needles, $haystack);
+        return $this->assert($msg, $found, $needles, $exe_max_time, $comment, $test_type);
     }
 
     /**
@@ -2091,11 +2245,50 @@ class test_base
      */
     private function pinned_views_all(): array
     {
-        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
-        $pin_lst = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW]
-        [words::STARTUP][triples::PINNED_VIEWS] ?? [];
+        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
         unset($pin_lst[words::TOOLTIP_COMMENT]);
         return $pin_lst;
+    }
+
+    /**
+     * @return array the texts of the start page of config.yaml by their key of triples::START_TEXTS e.g. the welcome
+     *               text below the logo, '' for a text that config.yaml does not have
+     */
+    function start_texts(): array
+    {
+        $startup = $this->startup_config();
+        $result = [];
+        foreach (triples::START_TEXTS as $key) {
+            $result[$key] = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
+        }
+        return $result;
+    }
+
+    /**
+     * the major languages for the footer of the start page: every language of the database but a regional variant,
+     * whose code id has a "_" e.g. en_us for US English, in the order of the database
+     *
+     * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     */
+    function start_languages(): array
+    {
+        global $sys;
+        $result = [];
+        foreach ($sys->typ_lst->lan->lst() as $lan) {
+            if ($lan->code_id != null and !str_contains($lan->code_id, '_')) {
+                $result[$lan->code_id] = $lan->local_name ?? $lan->name();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the config.yaml part of the start page with e.g. the pinned views and the welcome text
+     */
+    private function startup_config(): array
+    {
+        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
+        return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
     }
 
     /**
@@ -2191,8 +2384,43 @@ class test_base
         } elseif ($file_type == test_files::JSON) {
             $actual = $lib->trim_json($actual);
             $expected = $lib->trim_json($expected);
+        } elseif ($file_type == test_files::PDF) {
+            $actual = $this->binary_compare_text($actual, $expected);
+            $expected = self::BINARY_SAME;
         }
         return $this->assert($test_name, $actual, $expected, $exe_max_time);
+    }
+
+    /**
+     * compare a binary file e.g. a pdf as a whole, because the char diff of the assert searches the rest of the actual
+     * file for each char that only the expected file has, which takes hours for a large change of a large file;
+     * the details of a changed pdf are shown by git diff, which shows a pdf as text
+     *
+     * @param string $actual the actual bytes e.g. the created pdf
+     * @param string $expected the expected bytes read from the test resource file
+     * @return string BINARY_SAME if all bytes are the same, otherwise the sizes and both parts from the first differing byte
+     */
+    private function binary_compare_text(string $actual, string $expected): string
+    {
+        if ($actual === $expected) {
+            return self::BINARY_SAME;
+        }
+        // the xor of the shorter length is zero up to the first differing byte
+        $pos = strspn($actual ^ $expected, "\0");
+        $actual_part = $this->binary_printable(substr($actual, $pos, self::BINARY_DIFF_CONTEXT));
+        $expected_part = $this->binary_printable(substr($expected, $pos, self::BINARY_DIFF_CONTEXT));
+        return strlen($actual) . ' bytes instead of ' . strlen($expected)
+            . ', first difference at byte ' . $pos
+            . ': "' . $actual_part . '" instead of "' . $expected_part . '"';
+    }
+
+    /**
+     * @param string $bytes a part of a binary file
+     * @return string the part with each char that is not printable ascii shown as a question mark
+     */
+    private function binary_printable(string $bytes): string
+    {
+        return preg_replace('/[^\x20-\x7E]/', '?', $bytes);
     }
 
     /**
@@ -3686,15 +3914,8 @@ class test_base
         $test_name = 'load ' . $usr_obj::class . ' by id ' . $id;
         $usr_obj->reset(true);
         $usr_obj->id = 0;
-        // TODO Prio 0 add test view relation
-        //      but first finish the dto based import
-        //      and before that use the global $cac as the main backend cache var
-        if ($usr_obj::class == view_relation::class) {
-            return true;
-        } else {
-            $usr_obj->load_by_id($id, $msg);
-            return $this->assert($test_name, $usr_obj->id(), $id);
-        }
+        $usr_obj->load_by_id($id, $msg);
+        return $this->assert($test_name, $usr_obj->id(), $id);
     }
 
     /**
@@ -3897,7 +4118,7 @@ class test_base
             $db_obj = $dbo->clone_reset();
             $db_obj->load_by_id($dbo->id(), $msg);
             $diff = $db_obj->diff_msg($dbo);
-            $this->assert_true($test_name, $diff->is_ok());
+            $this->assert_msg($test_name, $diff);
         }
         return $msg->is_ok();
     }
@@ -4577,6 +4798,7 @@ class test_base
                 $result = $this->write_link_check_order_nbr($lnk, $this->usr2, $new_order_nbr);
             }
         } elseif ($lnk::class == term_view::class
+            or $lnk::class == view_relation::class
             or $lnk::class == ref::class
             or $lnk::class == triple::class) {
             $old_description = $lnk->description;
@@ -4744,15 +4966,17 @@ class test_base
         // raise the default page limit so all change log entries of the test row are removed at once
         $log_lst->limit = sql_db::ROW_MAX;
         $log_lst->load_by_obj_fld($class, $msg, $id, $this->usr_system);
-        // a value logs to a change_values_* table and a named object to the changes table, so group the
-        // change log ids by their change log class and delete each group from its own table
-        $ids_by_class = [];
+        // the entries are deleted from the table that they are loaded from e.g. a change_values_* table for a
+        // value, because the list loads every entry as a change and a change id is unique only within its table,
+        // so a delete by the class of the loaded entry removes the changes of other objects with the same ids
+        $chg_class = $log_lst->change_class($class, $id);
+        $ids = [];
         foreach ($log_lst->lst() as $chg) {
             if ($chg->id() != 0 and $this->is_change_of($chg, $chg_usr)) {
-                $ids_by_class[$chg::class][] = $chg->id();
+                $ids[] = $chg->id();
             }
         }
-        foreach ($ids_by_class as $chg_class => $ids) {
+        if ($ids != []) {
             $msg = new user_message($this->usr_system);
             $qp = $db_con->sql_creator()->del_sql_list_without_log($chg_class, change_log::FLD_ID, $ids);
             $db_con->delete($qp, 'cleanup change log of ' . $chg_class, $msg);
@@ -4817,6 +5041,48 @@ class test_base
     }
 
     /**
+     * remove the failed login entries of the system log that a login test with a wrong password has written for
+     * the typed name (see user::login), so that the admin dashboard never lists a test user as the target of a
+     * brute force attack, because the failed logins of a name sum up over all test runs
+     *
+     * @param string $usr_name the name that the test has typed e.g. users::SYSTEM_TEST_NAME
+     * @return void
+     */
+    function cleanup_login_fail_log(string $usr_name): void
+    {
+        global $db_con;
+        $msg = new user_message($this->usr_system); // not reported: a cleanup of the test, like cleanup_change_log_deleted
+        $qp = $this->login_fail_log_del_qp($db_con->sql_creator(), $usr_name);
+        $db_con->delete($qp, 'cleanup failed login log of ' . $usr_name, $msg);
+    }
+
+    /**
+     * build the sql statement to delete the failed login entries of the system log for a typed name
+     * public only so that the sql creation can be checked by a unit test (see sys_log_tests)
+     *
+     * @param sql_creator $sc the sql creator with the target db type set
+     * @param string $usr_name the name that the failed login has typed, which the entry has as its description
+     * @return sql_par the delete statement, its name and the parameter list
+     */
+    function login_fail_log_del_qp(sql_creator $sc, string $usr_name): sql_par
+    {
+        $lib = new library();
+        $sc->set_class(sys_log::class);
+        $tbl = $sc->name_sql_esc($sc->get_table());
+        $qp = new sql_par(sys_log::class, new sql_type_list([sql_type::DELETE]));
+        $qp->name = $lib->class_to_name(sys_log::class) . '_del_login_fails';
+        // register both parameters via add_where so the prepared statement declares their types
+        $sc->add_where(sys_log_db::FLD_TEXT, sys_log_functions::LOGIN_FAILED_TEXT, sql_par_type::TEXT);
+        $sc->add_where(sys_log_db::FLD_DESCRIPTION, $usr_name, sql_par_type::TEXT);
+        $sql = sql::DELETE . ' ' . $tbl
+            . ' ' . sql::WHERE . ' ' . sys_log_db::FLD_TEXT . ' = ' . $sc->par_name(1)
+            . ' ' . sql::AND . ' ' . sys_log_db::FLD_DESCRIPTION . ' = ' . $sc->par_name(2);
+        $qp->sql = $sc->prepare_sql($sql, $qp->name, [sql_par_type::TEXT, sql_par_type::TEXT]);
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
      * remove the change log entries of rows that a test has added and deleted again, identified by their
      * database id, because e.g. an added order triple or a value of seed phrases has no reserved test name;
      * a row that can still be loaded keeps its change log, so that the log of a live row is never removed
@@ -4828,7 +5094,12 @@ class test_base
     {
         foreach ($dbo_lst as $dbo) {
             $class = $dbo::class;
-            $chk = new $class($this->usr_system);
+            // a verb is a type object without user, so its constructor takes the id and not the user
+            if ($dbo instanceof verb) {
+                $chk = new verb();
+            } else {
+                $chk = new $class($this->usr_system);
+            }
             $msg = new user_message($this->usr_system);
             $deleted = $chk->load_by_id($dbo->id(), $msg) == 0;
             if ($deleted and $dbo instanceof value) {
@@ -4847,15 +5118,23 @@ class test_base
      *
      * @param group $grp the phrase group that identifies the value whose change log should be removed
      * @param phrase_list $phr_lst the phrases of the value, checked to contain at least one test row
+     * @param array $names the phrase names of the value as the test names it, checked like the phrases
      * @return void
      */
-    function cleanup_change_log_value(group $grp, phrase_list $phr_lst): void
+    function cleanup_change_log_value(group $grp, phrase_list $phr_lst, array $names = []): void
     {
-        if ($this->phrase_list_has_test_row($phr_lst)) {
+        // the names of the test value as the test names it, because a phrase of a list loaded by the names may not
+        // carry its name, and then the history of the value would stay for the next run with the same group id
+        $has_test_name = array_filter($names, fn(string $name) => $this->is_test_phrase_name($name)) != [];
+        if ($has_test_name or $this->phrase_list_has_test_row($phr_lst)) {
             if ($grp->id() != 0 and $grp->id() != '') {
                 $this->delete_value_change_log($grp->id());
                 $this->delete_value_link_change_log($grp->id());
                 $this->delete_value_time_series_change_log($grp);
+            } else {
+                // e.g. a group whose id a value cleanup has reset, so the history would stay for the next run
+                log_err('the change log of the test value of ' . implode(', ', $phr_lst->names())
+                    . ' is not removed, because its group has no id');
             }
         }
     }
@@ -4956,6 +5235,9 @@ class test_base
     private function delete_value_change_log(int|string $grp_id): void
     {
         global $db_con;
+        // the entries that the history of the value shows, removed by their ids like the log of a named object,
+        // because the delete by the group id below has left them (value_write_url_tests::assert_no_value_history)
+        $this->delete_change_log_of_obj(value::class, $grp_id);
         $size = $this->value_change_log_size($grp_id);
         foreach (change_log::LOG_CLASSES as $chg_class) {
             if (is_subclass_of($chg_class, change_value::class)) {
@@ -4968,9 +5250,26 @@ class test_base
                     $msg = new user_message($this->usr_system);
                     $qp = $this->value_change_log_del_qp($sc, $chg_class, $tbl, $grp_id);
                     $db_con->delete($qp, 'cleanup value change log of ' . $chg_class, $msg);
+                    // a failed delete leaves the history of a test value for the next run, so it fails the test
+                    $this->assert_msg('the change log of the test value ' . $grp_id . ' in ' . $tbl
+                        . ' is removed', $msg);
                 }
             }
         }
+    }
+
+    /**
+     * @param int|string $grp_id the group id of a test value
+     * @param user_message $msg to collect a failed read, which the caller asserts, because a failed read counts 0
+     * @return int the number of change log entries of the value e.g. to check that a cleanup has removed them all
+     */
+    function value_change_log_count(int|string $grp_id, user_message $msg): int
+    {
+        $log_lst = new change_log_list();
+        // raise the default page limit so that every entry of the value is counted
+        $log_lst->limit = sql_db::ROW_MAX;
+        $log_lst->load_by_obj_fld(value::class, $msg, $grp_id, $this->usr_system);
+        return count($log_lst->lst());
     }
 
     /**
@@ -5294,6 +5593,8 @@ class test_base
             $this->write_type_cleanup_one($sbx, $name, $check);
             $this->write_type_cleanup_one($sbx, $name . self::EXT_RENAME, $check);
         } else {
+            // the test rows before the deletes below, whose change log is removed once they are deleted
+            $removed = $this->named_test_rows($sbx, [$name, $name . self::EXT_RENAME]);
             $this->write_named_cleanup_one($sbx, $this->usr1, $name, $check);
             $this->write_named_cleanup_one($sbx, $this->usr2, $name, $check);
             // the protection tests write with the normal user, so rows owned by the normal user
@@ -5307,7 +5608,35 @@ class test_base
             // remove rows that resist the single user cleanups above
             $this->write_named_cleanup_force($sbx, $name);
             $this->write_named_cleanup_force($sbx, $name . self::EXT_RENAME);
+            // the deletes above write change log entries themselves e.g. "set owner to ..." of the hand over to
+            // another user, which have no test name in their value (see cleanup_change_log_deleted), and the
+            // cleanup resets the sequence, so the next run adds the row with the same id and shows them
+            $this->cleanup_change_log_of_deleted($removed);
         }
+    }
+
+    /**
+     * @param sandbox_named|sandbox_link_named|verb|phrase|ref|group|type_object $sbx the named test object e.g. a word
+     * @param array $names the reserved test names of the rows
+     * @return array the test rows with these names as the system user loads them, which only a sandbox object has
+     */
+    private function named_test_rows(
+        sandbox_named|sandbox_link_named|verb|phrase|ref|group|type_object $sbx,
+        array                                                              $names
+    ): array
+    {
+        $result = [];
+        if ($sbx instanceof sandbox) {
+            foreach ($names as $name) {
+                $row = clone $sbx;
+                $row->reset();
+                $row->set_user($this->usr_system);
+                if ($row->load_by_name($name, new user_message($this->usr_system)) != 0) {
+                    $result[] = $row;
+                }
+            }
+        }
+        return $result;
     }
 
     /**
@@ -5334,21 +5663,34 @@ class test_base
             $sbx_sys->set_user($this->usr_system);
             $sbx_sys->load_by_name($name, $msg);
             if ($sbx_sys->id() != 0) {
-                // remove the overlay rows of all test users and of the system user, so that the delete below is not
-                // diverted to yet another exclusion overlay by the used by someone else check
-                $owner = $sbx_sys->owner($msg);
-                if ($owner == null) {
-                    $owner = $this->usr_system;
-                }
-                foreach ([$this->usr1, $this->usr2, $this->usr_normal, $this->usr_system] as $usr) {
-                    $sbx_sys->set_user($usr);
-                    $sbx_sys->del_usr_cfg($msg);
-                }
-                // deleted by the owner, because the delete of any other user is only an exclusion for this user
-                $sbx_sys->set_user($owner);
-                $sbx_sys->del(new user_message($owner));
+                $this->del_by_owner($sbx_sys, $msg);
             }
         }
+    }
+
+    /**
+     * delete a loaded test row of a user sandbox object independent of the user who owns it, e.g. a
+     * triple that a workflow has written for another test user than the user of the cleanup
+     *
+     * @param sandbox $sbx the loaded user sandbox object e.g. a triple
+     * @param user_message $msg to report an overlay row that cannot be removed
+     * @return void
+     */
+    function del_by_owner(sandbox $sbx, user_message $msg): void
+    {
+        // remove the overlay rows of all test users and of the system user, so that the delete below is not
+        // diverted to yet another exclusion overlay by the used by someone else check
+        $owner = $sbx->owner($msg);
+        if ($owner == null) {
+            $owner = $this->usr_system;
+        }
+        foreach ([$this->usr1, $this->usr2, $this->usr_normal, $this->usr_system] as $usr) {
+            $sbx->set_user($usr);
+            $sbx->del_usr_cfg($msg);
+        }
+        // deleted by the owner, because the delete of any other user is only an exclusion for this user
+        $sbx->set_user($owner);
+        $sbx->del(new user_message($owner));
     }
 
     /**
@@ -5362,10 +5704,13 @@ class test_base
      */
     function write_value_cleanup(value_base|sandbox_multi $sbx, group $grp, bool $check = false): void
     {
-        $this->write_value_cleanup_one($sbx, $this->usr1, $grp, $check);
-        $this->write_value_cleanup_one($sbx, $this->usr2, $grp, $check);
+        // each step gets its own copy of the group, because the loaded value takes the group (load_by_grp) and its
+        // reset and its delete set the group id with the value id to 0 (sandbox_multi::$id), which would make the
+        // next step and the cleanup of the change log of the value miss it
+        $this->write_value_cleanup_one($sbx, $this->usr1, clone $grp, $check);
+        $this->write_value_cleanup_one($sbx, $this->usr2, clone $grp, $check);
         // remove a value that resists the single user cleanups above
-        $this->write_value_cleanup_force($sbx, $grp);
+        $this->write_value_cleanup_force($sbx, clone $grp);
     }
 
     /**
@@ -5499,6 +5844,12 @@ class test_base
                 log_warning('cleanup of type row ' . $typ->dsp_id() . ' is not allowed');
             } elseif ($msg->is_ok()) {
                 $db_con->delete($qp, 'cleanup ' . $typ->dsp_id(), $msg);
+                // like verb::del, so that a later test does not find the removed test verb in the
+                // verb cache of the test run and links a triple to an id that no longer exists
+                if ($msg->is_ok() and $typ instanceof verb) {
+                    global $sys;
+                    $sys->typ_lst->vrb->unset_by_id($typ->id());
+                }
             }
         }
     }
@@ -5980,7 +6331,7 @@ class test_base
     }
 
     private
-    function write_link_update_description(term_view|ref|triple $lnk, user $usr, string $new_description): bool
+    function write_link_update_description(term_view|view_relation|ref|triple $lnk, user $usr, string $new_description): bool
     {
         $msg = new user_message($usr);
         $id = $lnk->id();
@@ -6000,7 +6351,7 @@ class test_base
     }
 
     private
-    function write_link_check_description(term_view|ref|triple $lnk, user $usr, ?string $description): bool
+    function write_link_check_description(term_view|view_relation|ref|triple $lnk, user $usr, ?string $description): bool
     {
         $msg = new user_message();
         $id = $lnk->id();
@@ -6445,14 +6796,20 @@ class test_base
             // TODO Prio 3 create a ticket after version 0.1 where hopefully more than one developer is working on the project
         }
 
-        // show the execution time
-        if ($final_msg != '') {
+        // show the execution time, which a timeout line names already after the test name
+        $is_timeout_line = ($test_result and $this->is_timeout($since_start, $exe_max_time));
+        if ($final_msg != '' and !$is_timeout_line) {
             $final_msg .= $this->duration_text($since_start);
+        }
+        if ($final_msg != '') {
             $log_txt->echo_log($final_msg);
         }
-        flush();
-
         $this->total_tests++;
+        $this->last_test_name = $test_name;
+        // many fast tests that write no line are shown as one progress line per response time target
+        $this->progress($this->total_tests . ' tests, the last "' . $test_name . '"');
+        $this->attach_progress();
+        flush();
         $this->section_start($new_start_time);
 
         return $test_result;
@@ -6777,6 +7134,43 @@ class test_base
         curl_close($curl);
         $sys->times->switch();
         return $page;
+    }
+
+    /**
+     * delete by an api entry point of this pod with or without the session cookie of api_login, like a request of
+     * another page or program that has no session of this pod, to test the session check of a change
+     *
+     * @param string $url the complete url of the entry point with the id e.g. api/word/0
+     * @param string $token the anti csrf token sent in its header, empty to send none
+     * @param bool $with_session false to send the request without the session cookie
+     * @return array the http status code as text e.g. "401", which an assert compares, and the answer
+     */
+    function delete_with_session(string $url, string $token, bool $with_session = true): array
+    {
+        global $sys;
+
+        $sys->times->switch(system_time_type::LOCALHOST_VIEWS);
+        $headers = [];
+        if ($token != '') {
+            $headers[] = api::CSRF_TOKEN_HEADER . ': ' . $token;
+        }
+        $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        if ($with_session) {
+            curl_setopt($curl, CURLOPT_COOKIEFILE, $this->api_login_cookie_file);
+        }
+        curl_setopt($curl, CURLOPT_TIMEOUT, self::TIMEOUT_LIMIT_LONG);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, rest_ctrl::DELETE);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        $answer = curl_exec($curl);
+        if ($answer === false) {
+            $this->dsp_warning('deleting by ' . $url . ' failed due to ' . curl_error($curl));
+            $answer = '';
+        }
+        $status = (string)curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        curl_close($curl);
+        $sys->times->switch();
+        return [$status, $answer];
     }
 
     /**
@@ -7135,6 +7529,49 @@ class test_base
             }
         } else {
             log_err('file ' . $file_path . ' does not exist');
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $html a snapshot of a calculator page, whose script gets the data of the page as its seed
+     * @return array the seed as the decoded phrase data, a long id as a text like the page script reads it,
+     *               empty if the page has no seed
+     */
+    function page_seed(string $html): array
+    {
+        [$start, $end] = $this->page_seed_range($html);
+        $tag = 'id="' . system_page::CALC_EDITOR_SEED_ID . '">';
+        $json = $start == $end ? '' : substr($html, $start, $end - $start);
+        $json = substr($json, (int)strpos($json, $tag) + strlen($tag), -strlen('</script>'));
+        return json_decode($json, true, 512, JSON_BIGINT_AS_STRING) ?? [];
+    }
+
+    /**
+     * @param string $html a snapshot of a calculator page with its seed
+     * @param array $seed the data of the page e.g. without the results of an instance
+     * @return string the page with the given seed, written like the page writes it (html_base::script_data)
+     */
+    function with_page_seed(string $html, array $seed): string
+    {
+        [$start, $end] = $this->page_seed_range($html);
+        $script = new html_base()->script_data(system_page::CALC_EDITOR_SEED_ID, $seed);
+        return $start == $end ? $html : substr($html, 0, $start) . $script . substr($html, $end);
+    }
+
+    /**
+     * @param string $html a snapshot of a calculator page
+     * @return array the start and the end of the script element of the seed, both 0 if the page has none
+     */
+    private function page_seed_range(string $html): array
+    {
+        $tag = 'id="' . system_page::CALC_EDITOR_SEED_ID . '">';
+        $tag_pos = strpos($html, $tag);
+        $start = $tag_pos === false ? false : strrpos(substr($html, 0, $tag_pos), '<script');
+        $end = $start === false ? false : strpos($html, '</script>', $tag_pos);
+        $result = [0, 0];
+        if ($start !== false and $end !== false) {
+            $result = [$start, $end + strlen('</script>')];
         }
         return $result;
     }

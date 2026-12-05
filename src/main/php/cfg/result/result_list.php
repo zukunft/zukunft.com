@@ -51,6 +51,10 @@ include_once paths::MODEL_GROUP . 'group_db.php';
 include_once paths::MODEL_GROUP . 'group_id.php';
 include_once paths::MODEL_GROUP . 'group_list.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
+// after data_object, which formula_list includes too, so that the include does not start a new chain of includes
+include_once paths::MODEL_FORMULA . 'formula_list.php';
+// after formula_list, which it includes, for the same reason
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
@@ -84,7 +88,9 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_map;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
@@ -173,6 +179,90 @@ class result_list extends sandbox_value_list
         $sc = $db_con->sql_creator();
         $qp = $this->load_sql_by_frm($sc, $frm);
         return $this->load($qp, $msg);
+    }
+
+    /**
+     * add the stored results whose source group has all given phrases e.g. the holding value of LISP for the stock
+     * price of LISP: the results of every formula that reads one of the phrases, because the source group of a result
+     * is the context of its calculation; a result without a source group, e.g. of a standard table, is not found,
+     * because nothing says what it is calculated of
+     *
+     * @param phrase_list $phr_lst the phrases of the changed value or result, with their words and triples loaded
+     * @param bool $prior true for the results of the follower row, whose formula reads a phrase in the row before,
+     *                    false for those that read it in their own row (formula::operand_names)
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
+     * @param user_message $msg to report a problem of the load
+     * @return bool true if at least one result has been added
+     */
+    function load_depending(phrase_list $phr_lst, bool $prior, formula_cache $frm_cac, user_message $msg): bool
+    {
+        $added = false;
+        // with a negative id for a triple, as group_id::get_array decodes the source group
+        $phr_ids = $phr_lst->id_lst();
+        foreach ($frm_cac->formulas_using($phr_lst, $prior, $msg) as $frm) {
+            foreach ($frm_cac->results_of_formula($frm, $msg) as $res) {
+                if ($res->has_source_phrases($phr_ids) and $this->add($res)) {
+                    $added = true;
+                }
+            }
+        }
+        return $added;
+    }
+
+    /**
+     * set this list to all results that depend on the number directly or by other results, each once and after all
+     * results that it uses, so that one update of each in the list order gives the right numbers, e.g. the deviation
+     * of LISP after the unit value and the split count of LISP; results that use each other e.g. by a loop of the
+     * "is follower of" chain have no order, so they are reported and left out (job::exe_val_upd)
+     *
+     * @param value_base|result $num the changed value or result
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
+     * @param user_message $msg to report a loop and a problem of the load
+     * @return void
+     */
+    function load_chain(value_base|result $num, formula_cache $frm_cac, user_message $msg): void
+    {
+        [$by_key, $uses] = $this->dependency_graph($num, $frm_cac, $msg);
+        $order = self::dependency_order($uses);
+        $lst = [];
+        foreach ($order as $key) {
+            $lst[] = $by_key[$key];
+        }
+        $this->set_lst($lst);
+        $loop_keys = array_diff(array_keys($by_key), $order);
+        if ($loop_keys != []) {
+            $loop_names = [];
+            foreach ($loop_keys as $key) {
+                $loop_names[] = $by_key[$key]->name();
+            }
+            $msg->add(msg_id::RESULT_CHAIN_CYCLE, [msg_id::VAR_NAME => implode('; ', $loop_names)]);
+        }
+    }
+
+    /**
+     * public and static, because the order is the base of the value update job, so it is unit tested
+     *
+     * @param array $uses per result key the keys of the results of the chain that it uses as the keys of a set
+     * @return array the keys in an order in which every result comes after the results that it uses; the keys of
+     *               results that use each other are missing, because they have no such order
+     */
+    static function dependency_order(array $uses): array
+    {
+        $done = [];
+        $open = $uses;
+        $progress = true;
+        while ($progress and $open != []) {
+            $progress = false;
+            foreach ($open as $key => $used) {
+                $is_ready = (array_diff_key($used, $done) == []);
+                if ($is_ready) {
+                    $done[$key] = $key;
+                    unset($open[$key]);
+                    $progress = true;
+                }
+            }
+        }
+        return array_values($done);
     }
 
     /**
@@ -689,6 +779,40 @@ class result_list extends sandbox_value_list
             $qp = $this->load_sql_by_src_grp($db_con->sql_creator(), $grp);
         }
         return $this->load($qp, $msg);
+    }
+
+    /**
+     * the results that depend on the number directly or by other results, each read once
+     *
+     * @param value_base|result $num the changed value or result (load_chain)
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
+     * @param user_message $msg to report a problem of the load
+     * @return array the results by their key and per result key the keys of the results of the chain that it uses as
+     *               the keys of a set (dependency_order)
+     */
+    private function dependency_graph(value_base|result $num, formula_cache $frm_cac, user_message $msg): array
+    {
+        $by_key = [];
+        $uses = [];
+        $queue = $num->res_lst_depending($frm_cac, $msg)->lst();
+        foreach ($queue as $res) {
+            $by_key[(string)$res->id()] = $res;
+            $uses[(string)$res->id()] = [];
+        }
+        while ($queue != []) {
+            $res = array_shift($queue);
+            $key = (string)$res->id();
+            foreach ($res->res_lst_depending($frm_cac, $msg)->lst() as $dep) {
+                $dep_key = (string)$dep->id();
+                if (!array_key_exists($dep_key, $by_key)) {
+                    $by_key[$dep_key] = $dep;
+                    $uses[$dep_key] = [];
+                    $queue[] = $dep;
+                }
+                $uses[$dep_key][$key] = $key;
+            }
+        }
+        return [$by_key, $uses];
     }
 
 
@@ -1279,9 +1403,12 @@ class result_list extends sandbox_value_list
             $imp->step_start(msg_id::SAVE, result::class);
             foreach ($this->lst() as $res) {
                 if ($res->grp()->id() == 0) {
-                    $res->set_grp($res->grp()->phrase_list()->get_grp_id(false));
+                    $res->set_grp($res->grp()->phrase_list()->get_grp_id($msg, false));
                 }
-                $res->save($msg);
+                // a message per result, so that an issue of one result does not prevent the next one from being saved
+                $res_usr_msg = $msg->clone_reset();
+                $res->save($res_usr_msg);
+                $msg->merge($res_usr_msg);
                 $i++;
                 $imp->display_progress($i, $est_per_sec, $res->dsp_id());
             }

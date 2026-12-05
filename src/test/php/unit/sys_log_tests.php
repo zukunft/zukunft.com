@@ -44,10 +44,14 @@ include_once paths::MODEL_SYSTEM . 'system_time_list.php';
 include_once paths::MODEL_SYSTEM . 'system_time_slow_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED_CONST . 'def.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\helper\system_object;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log;
@@ -166,6 +170,47 @@ class sys_log_tests
         $test_name = 'an empty text has no time stamp line';
         $stamped_empty = $log_txt->time_stamp_lines('');
         $t->assert($test_name, $stamped_empty, '');
+        // the test log shows what a long step does, if it has had no line for the response time target
+        $test_name = 'a progress line is written after the given seconds without a line';
+        usleep(self::STEP_PAUSE_USEC);
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC);
+        $progress_out = ob_get_clean();
+        $t->assert_true($test_name, $written);
+        $test_name = '... with its text';
+        $t->assert_text_contains($test_name, $progress_out, self::TV_LOG_TEXT);
+        // negative: right after a line no progress line is written, so that the log is not filled with them
+        $test_name = '... but not right after a line';
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC);
+        $t->assert($test_name, ob_get_clean(), '');
+        $test_name = '... which is reported as not written';
+        $t->assert_false($test_name, $written);
+        // negative: without seconds the progress is switched off
+        $test_name = '... and never without seconds';
+        usleep(self::STEP_PAUSE_USEC);
+        ob_start();
+        $log_txt->progress(self::TV_LOG_TEXT, 0);
+        $t->assert($test_name, ob_get_clean(), '');
+        // the own progress lines of an import are written by the system log, which the progress line waits for
+        $sys_log = new text_log();
+        usleep(self::STEP_PAUSE_USEC);
+        $sys_log->time_stamp();
+        $test_name = 'no progress line right after a line of the other log e.g. of an import';
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC, $sys_log);
+        $t->assert($test_name, ob_get_clean(), '');
+        $test_name = '... which is reported as not written';
+        $t->assert_false($test_name, $written);
+        // positive: if both logs have had no line for the seconds, the progress line is written
+        $test_name = '... but after the seconds without a line in both logs';
+        usleep(self::STEP_PAUSE_USEC);
+        ob_start();
+        $written = $log_txt->progress(self::TV_LOG_TEXT, self::STEP_PAUSE_SEC, $sys_log);
+        ob_get_clean();
+        $t->assert_true($test_name, $written);
+        $test_name = 'the test log waits twice the response time target for a progress line';
+        $t->assert($test_name, test_base::PROGRESS_FACTOR, 2);
 
         $t->subheader($ts . 'sys_log insert throttle');
 
@@ -213,6 +258,20 @@ class sys_log_tests
         $log_db = $t_sys->sys_log_filled();
         $log = $t_sys->sys_log_closed();
         $t->assert_sql_update($sc, $log, $log_db, [sql_type::LOG]);
+
+        // the test cleanup removes the failed logins of a test user by the typed name (see test_base::cleanup_login_fail_log)
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $t->login_fail_log_del_qp($sc, users::SYSTEM_TEST_NAME);
+        $test_name = 'delete the failed logins of a typed name (postgres)';
+        $t->assert_sql($test_name, $qp->sql,
+            'PREPARE sys_log_del_login_fails (text, text) AS DELETE FROM sys_log WHERE sys_log_text = $1 AND sys_log_description = $2;');
+        $test_name = '... only of the failed logins and only of the typed name';
+        $t->assert($test_name, implode(',', $qp->par), sys_log_functions::LOGIN_FAILED_TEXT . ',' . users::SYSTEM_TEST_NAME);
+        $sc->reset(sql_db::MYSQL);
+        $qp = $t->login_fail_log_del_qp($sc, users::SYSTEM_TEST_NAME);
+        $test_name = 'delete the failed logins of a typed name (mysql)';
+        $t->assert_sql($test_name, $qp->sql,
+            "PREPARE sys_log_del_login_fails FROM 'DELETE FROM sys_log WHERE sys_log_text = ? AND sys_log_description = ?';");
 
 
         $t->subheader($ts . 'api');
@@ -378,6 +437,17 @@ class sys_log_tests
             system_time_type::API_WAIT . ': ' . round(self::TV_SLOW_SEC, 4) . ' sec ['
             . system_time_type::DB_READ . ': ' . round(self::TV_STEP_DB_READ_SEC, 4) . ' sec, '
             . system_time_list::GROUP_REST . ': ' . round(self::TV_SLOW_SEC - self::TV_STEP_DB_READ_SEC, 4) . ' sec]');
+        // a timeout line starts with the part that has taken the most time, also if it has been booked last
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->add(self::TV_STEP_LOAD_TYPES_SEC, system_time_type::URL_TO_HTML);
+        $sys_tim_lst->add(self::TV_SLOW_SEC, system_time_type::API_WAIT);
+        $test_name = 'the report of the section starts with the longest category';
+        $t->assert_text_contains($test_name, $sys_tim_lst->section_report(),
+            'section ' . system_time_type::API_WAIT . ': ');
+        // negative: a shorter category follows the longest one
+        $test_name = '... and not with a shorter one';
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->section_report(),
+            'section ' . system_time_type::URL_TO_HTML . ': ');
         // negative: an answer without backend steps leaves the api wait as it is
         $sys_tim_lst = new system_time_list();
         $sys_tim_lst->add(self::TV_SLOW_SEC, system_time_type::API_WAIT);
@@ -428,6 +498,21 @@ class sys_log_tests
         $sys_tim_lst->book_frontend(self::TV_STEP_DB_READ_SEC, [], []);
         $test_name = 'without a counted category no frontend time is booked';
         $t->assert_text_not_contains($test_name, $sys_tim_lst->report(), system_time_type::API_WAIT);
+        // the test log shows the category that a long test counts at the moment
+        $sys_tim_lst = new system_time_list();
+        $switched = [];
+        $sys_tim_lst->on_switch = function (string $cat) use (&$switched): void {
+            $switched[] = $cat;
+        };
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $sys_tim_lst->switch();
+        $test_name = 'each switch names the category counted then to the listener of the test log';
+        $t->assert($test_name, $switched, [system_time_type::DB_READ, '']);
+        // negative: a time list without a listener e.g. of an api request counts as before
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $test_name = '... but without a listener it only counts';
+        $t->assert($test_name, $sys_tim_lst->current(), system_time_type::DB_READ);
         // the includes of an api script are done before the timing starts, so they are added afterwards
         $sys_tim_lst = new system_time_list();
         $sys_tim_lst->add_script_loading(self::TV_FAST_SEC, self::TV_SLOW_SEC);
@@ -443,8 +528,8 @@ class sys_log_tests
         $t->subheader($ts . 'system time of a slow request');
         $sys_tim_typ_lst = $t_sys->system_time_types();
         $start = (float)strtotime(self::TV_TIME);
-        $log_limit = def::FALLBACK_RESPONSE_TIME_LOG;
-        $detail_limit = def::FALLBACK_RESPONSE_TIME_DETAIL;
+        $log_limit = def_shared::FALLBACK_RESPONSE_TIME_LOG;
+        $detail_limit = def_shared::FALLBACK_RESPONSE_TIME_DETAIL;
 
         $test_name = 'a request faster than the log limit writes no system time';
         $end = $start + self::TV_FAST_SEC;

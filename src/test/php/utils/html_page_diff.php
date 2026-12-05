@@ -42,7 +42,9 @@
 namespace Zukunft\ZukunftCom\test\php\utils;
 
 use DOMDocument;
+use DOMElement;
 use DOMNode;
+use DOMText;
 use DOMXPath;
 
 class html_page_diff
@@ -51,6 +53,15 @@ class html_page_diff
     // the html classes that the generated page and the sample use for the same parts
     // the separator of the numbers of the generated pages, which a number input of a sample cannot hold
     const string THOUSAND_SEP = "'";
+    // the white space between two source numbers e.g. [1] [3]
+    const string SOURCE_NUMBER_SPACE = '/(\[\d+\]) (?=\[\d+\])/u';
+    // the white space before a punctuation mark e.g. behind a source number or a number of a sample "3.2 TWh ."
+    const string PUNCTUATION_SPACE = '/ (?=[;,.:)])/u';
+    // the white space after an opening bracket e.g. before a number of a snapshot "( 28 % in 2024)"
+    const string BRACKET_SPACE = '/(?<=\() /u';
+    // the elements that a browser shows as part of the word around them e.g. the subscript of "CO₂-eq", which the
+    // snapshot puts on its own lines (library::format_html)
+    const array JOINED_ELEMENTS = ['sub', 'sup'];
     const string CLASS_FIELD = 'field';
     const string CLASS_BUTTON = 'btn';
     const string CLASS_CHECK = 'check';
@@ -122,15 +133,18 @@ class html_page_diff
         $xpath = $this->xpath($html);
         if ($xpath != null) {
             $this->add_header_items($xpath, $result);
-            $this->add_text_items($xpath, '//main//h2 | //main//summary', self::KIND_HEADING, $result);
+            $button_style = $this->has_class(self::CLASS_BUTTON);
+            $this->add_text_items($xpath, '//main//h2 | //main//summary[not(' . $button_style . ')]', self::KIND_HEADING, $result);
             $this->add_field_items($xpath, $result);
             // only a warning that the reader sees, because the sample hides the others
             $warnings = '//main//div[' . $this->has_class(self::CLASS_WARNING) . '][not(@hidden)]';
             $this->add_text_items($xpath, $warnings, self::KIND_WARNING, $result);
             $this->add_verdict_items($xpath, $result);
             $this->add_table_items($xpath, $result);
-            // a link that looks like a button is a button for the reader e.g. the pdf report
-            $this->add_text_items($xpath, '//main//button | //main//a[' . $this->has_class(self::CLASS_BUTTON) . ']', self::KIND_BUTTON, $result);
+            // a link or the toggle of a collapsed box that looks like a button is a button for the reader e.g. the pdf
+            // report or copy as csv
+            $buttons = '//main//button | //main//a[' . $button_style . '] | //main//summary[' . $button_style . ']';
+            $this->add_text_items($xpath, $buttons, self::KIND_BUTTON, $result);
             $this->add_text_items($xpath, '//main//li', self::KIND_LIST_ITEM, $result);
         }
         return $result;
@@ -358,11 +372,51 @@ class html_page_diff
 
     /**
      * @param DOMNode $node any node of the page
-     * @return string the text of the node as the reader sees it, with single spaces
+     * @return string the text of the node as the reader sees it, with single spaces and without a space between two
+     *                source numbers, before a punctuation mark or after an opening bracket e.g. "[1][3];", "3.2 TWh."
+     *                or "(28 %", because the snapshot puts each number on its own line (library::format_html) and a
+     *                sample may write a space there
      */
     private function text(DOMNode $node): string
     {
-        return trim(preg_replace('/\s+/u', ' ', $node->textContent));
+        $txt = trim(preg_replace('/\s+/u', ' ', $this->joined_text($node)));
+        $txt = preg_replace(self::SOURCE_NUMBER_SPACE, '$1', $txt);
+        $txt = preg_replace(self::BRACKET_SPACE, '', $txt);
+        return preg_replace(self::PUNCTUATION_SPACE, '', $txt);
+    }
+
+    /**
+     * @param DOMNode $node any node of the page
+     * @return string the text content of the node without the white space around and within a subscript or a
+     *                superscript, so that e.g. "CO", "2" and "-eq" on three lines read as "CO2-eq" like in the browser
+     */
+    private function joined_text(DOMNode $node): string
+    {
+        $copy = $node->cloneNode(true);
+        if ($copy instanceof DOMElement) {
+            foreach (self::JOINED_ELEMENTS as $tag) {
+                foreach (iterator_to_array($copy->getElementsByTagName($tag)) as $elm) {
+                    $this->trim_text_node($elm->previousSibling, false, true);
+                    $this->trim_text_node($elm->firstChild, true, false);
+                    $this->trim_text_node($elm->lastChild, false, true);
+                    $this->trim_text_node($elm->nextSibling, true, false);
+                }
+            }
+        }
+        return $copy->textContent;
+    }
+
+    /**
+     * @param DOMNode|null $node a node next to or within a subscript
+     * @param bool $start true to remove the white space at the start of a text node
+     * @param bool $end true to remove the white space at the end of a text node
+     */
+    private function trim_text_node(?DOMNode $node, bool $start, bool $end): void
+    {
+        if ($node instanceof DOMText) {
+            $txt = $start ? preg_replace('/^\s+/u', '', $node->nodeValue) : $node->nodeValue;
+            $node->nodeValue = $end ? preg_replace('/\s+$/u', '', $txt) : $txt;
+        }
     }
 
     /**

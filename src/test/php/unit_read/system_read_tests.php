@@ -44,8 +44,11 @@ include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_SYSTEM . 'system_time_slow_list.php';
 include_once paths::MODEL_SYSTEM . 'system_time_type_list.php';
 include_once paths::DB . 'db_check.php';
+include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
+include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
@@ -53,6 +56,8 @@ include_once test_paths::UNIT . 'sys_log_tests.php';
 
 use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
@@ -65,6 +70,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\job_types;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -196,6 +202,23 @@ class system_read_tests
         $t->assert_contains($test_name, $frm_names, formula_names::SCALE_MIO_TO_ONE);
         $test_name = '... and with the formula of a measure unit';
         $t->assert_contains($test_name, $frm_names, formula_names::SCALE_TONNE);
+        // the unit of the conversion of kWh to MWh is a triple, so both the triple and its formula must be preloaded
+        $test_name = '... and the measure unit that is a triple e.g. ' . formula_names::MEGAWATT_HOUR;
+        $t->assert_contains($test_name, $sys_names, formula_names::MEGAWATT_HOUR);
+        // the formulas are loaded for the measure units of the system phrases, so the triple must keep its type
+        $test_name = '... typed as a measure unit';
+        $unit_names = $cac_sys->sys_phr->get_by_type(phrase_types::MEASURE)->names();
+        $t->assert_contains($test_name, $unit_names, formula_names::MEGAWATT_HOUR);
+        // the formula link of a triple has the negative phrase id of the triple
+        $test_name = '... whose formula loads by the phrase of the triple';
+        $mwh_lst = new phrase_list($t->usr1);
+        $mwh_lst->add($cac_sys->sys_phr->get_by_name(formula_names::MEGAWATT_HOUR, $msg));
+        $mwh_frm_lst = new formula_list($t->usr1);
+        $mwh_frm_lst->load_by_phr_lst($mwh_lst, $msg);
+        $msg->reset();
+        $t->assert_contains($test_name, $mwh_frm_lst->names(), formula_names::SCALE_MWH);
+        $test_name = '... with its formula';
+        $t->assert_contains($test_name, $frm_names, formula_names::SCALE_MWH);
         // negative: a formula that is not linked to a unit or a scaling word is not preloaded
         $test_name = '... but without a formula of another phrase';
         $t->assert_contains_not($test_name, $frm_names, formula_names::PRIOR);

@@ -17,7 +17,8 @@
     {"name": "cbam", "description": "carbon border adjustment mechanism: levy on embedded emissions of imports"},
     {"name": "climate"},
     {"name": "club"},
-    {"name": "CO2-eq", "description": "carbon dioxide equivalent"},
+    {"name": "CO2"},
+    {"name": "equivalent"},
     {"name": "coverage"},
     {"name": "effectiveness"},
     {"name": "free"},
@@ -38,6 +39,7 @@
     {"name": "USD", "description": "Is a symbol for US dollar"}
   ],
   "triples": [
+    {"name": "CO2-eq", "description": "carbon dioxide equivalent", "from": "equivalent", "verb": "of", "to": "CO2"},
     {"name": "climate policy", "from": "policy", "verb": "of", "to": "climate"},
     {"name": "policy effectiveness", "from": "effectiveness", "verb": "of", "to": "policy"},
     {

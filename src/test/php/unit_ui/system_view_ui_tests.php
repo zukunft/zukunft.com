@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
 include_once html_paths::EXECUTE . 'system_page.php';
+include_once html_paths::EXECUTE . 'ui_list.php';
 include_once html_paths::SYSTEM . 'sys_log_list.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -136,6 +137,11 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views as view_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
+use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
@@ -178,6 +184,11 @@ class system_view_ui_tests
     // and the cleanup of the snapshots below keeps it
     const string START_PAGE_DETAILS_FILE = test_paths::VIEWS_BY_ID . self::START_PAGE_FILE_NAME . DIRECTORY_SEPARATOR
         . views::START_ID . '_' . self::START_PAGE_FILE_NAME . self::DETAILS_LIST_FILE_POSTFIX;
+    // the classes and the views whose sample object has an id that follows the pinned seed ids, e.g. the group id
+    // of a result is made of its phrase ids, so their snapshot is named without the object id, because every new
+    // seed phrase would rename the snapshot at each re-pin; the view id at the start keeps the name unique
+    const array SNAPSHOT_WITHOUT_ID_CLASSES = [result::class, group::class];
+    const array SNAPSHOT_WITHOUT_ID_VIEWS = [views::TABLE_ID];
 
     function run(test_cleanup $t): void
     {
@@ -300,6 +311,13 @@ class system_view_ui_tests
         $t->assert($test_name,
             $ui->url_to_html([url_var::ID => word_names::ZH_ID], new user_message(), $ui->dto, true),
             $ui->url_to_html([url_var::MASK => views::WORD_ID, url_var::ID => word_names::ZH_ID], new user_message(), $ui->dto, true));
+        // the first render of the start page loads its data into the request cache and a later
+        // render reuses it, so a problem of that load is checked on its own with the full message,
+        // and the two renders below compare the page and not the load
+        $test_name = 'the data of the start page loads without a problem';
+        $load_msg = new user_message();
+        $ui->url_to_html([url_var::MASK => views::START_ID], $load_msg, $ui->dto, true);
+        $t->assert_msg($test_name, $load_msg);
         // negative: a url without a view and without an object still shows the start view
         $test_name = 'a url without a view and without an object shows the start view';
         $t->assert($test_name,
@@ -579,6 +597,21 @@ class system_view_ui_tests
         $msg->add_id(msg_id::CONFIG_NOT_LOADED);
         $t->assert_text_not_contains($test_name, $ui->user_msg_html($msg), $info_html);
         $msg->reset();
+        // but the confirmation of a write that has succeeded is shown also below an issue of the same request, e.g.
+        // the saved numbers of a calculator save next to the error of another write
+        $test_name = 'the confirmation of a done write is shown below an issue of the request';
+        $msg->add_done_html($info_html);
+        $msg->add_id(msg_id::CONFIG_NOT_LOADED);
+        $done_html = $ui->user_msg_html($msg);
+        $issue_html = htmlspecialchars($mtr->txt(msg_id::CONFIG_NOT_LOADED));
+        $t->assert_text_order($test_name, $done_html, $issue_html, $info_html);
+        $test_name = '... in green';
+        $t->assert_text_contains($test_name, $done_html, html_base::CLASS_NOTIFICATION_SUCCESS);
+        $msg->reset();
+        $test_name = '... and alone without an issue';
+        $msg->add_done_html($info_html);
+        $t->assert_text_contains($test_name, $ui->user_msg_html($msg), $info_html);
+        $msg->reset();
         // e.g. the refused save of a setting of the pod, which the backend reports without vars
         $test_name = 'a message without vars of a write is kept when merged into the message of the request';
         $refused_msg = new user_message();
@@ -638,7 +671,7 @@ class system_view_ui_tests
         ];
         $fail_msg = new user_message();
         $fail_msg->usr = $usr_sys_ui;
-        $result_url = $ui->url_to_action($url_with_back, $t->usr1, $fail_msg, $ui->dto, false);
+        $result_url = $ui->url_to_action($url_with_back, $fail_msg, $ui->dto, false);
 
         $test_name = 'failed login preserves back mask param in returned url';
         $t->assert($test_name, $result_url[$back_mask_key] ?? '', views::WORD_ID);
@@ -662,14 +695,11 @@ class system_view_ui_tests
         $test_name = 'signup page with name exists notification matches snapshot';
         $t->assert_html_page($test_name, $signup_html, $file_path);
 
-        // test that url_to_action on logout resets both user objects to anonymous state:
-        // the backend user by reference and the frontend user via the message (docs/llm/state-and-messages.md)
-        $logout_backend = clone $t->usr1;
+        // test that url_to_action on logout resets the message user to the anonymous state (docs/llm/state-and-messages.md)
         $logout_msg = new user_message();
-        $logout_msg->usr = $tl->cast_user($logout_backend);
+        $logout_msg->usr = $tl->cast_user($t->usr1);
         $logout_result_url = $ui->url_to_action(
             [url_var::MASK => views::LOGOUT_ID],
-            $logout_backend,
             $logout_msg,
             $ui->dto,
             false
@@ -677,13 +707,6 @@ class system_view_ui_tests
 
         $test_name = 'logout action returns logout view url';
         $t->assert($test_name, $logout_result_url[url_var::MASK] ?? 0, views::LOGOUT_ID);
-
-        $test_name = 'logout action resets backend user to anonymous';
-        $t->assert($test_name, $logout_backend->has_db_id(), false);
-
-        $test_name = '... but the logged in user keeps the database id';
-        $logged_in = $t->usr1->has_db_id();
-        $t->assert_true($test_name, $logged_in);
 
         $test_name = 'logout action resets the message user to ip-only';
         $t->assert($test_name, $logout_msg->usr->is_ip_only(), true);
@@ -839,9 +862,8 @@ class system_view_ui_tests
         // negative: url_to_action refuses an admin mask action for a non-admin user and returns the
         // start view instead of acting on it (a fresh frontend user has the ip-only profile)
         $act_msg = new user_message();
-        $act_backend = clone $t->usr1;
         $act_msg->usr = new user_ui();
-        $act_url = $ui->url_to_action($admin_url, $act_backend, $act_msg, $ui->dto, false);
+        $act_url = $ui->url_to_action($admin_url, $act_msg, $ui->dto, false);
         $test_name = 'url_to_action sends a non-admin admin mask request to the start view';
         $t->assert($test_name, $act_url[url_var::MASK] ?? 0, views::START_ID);
 
@@ -1027,6 +1049,23 @@ class system_view_ui_tests
         $usr_log_sum = new user_log_sum();
         $api_json = [json_fields::NAME => test_admin_dashboard::LOAD_LIGHT_NAME];
         $t->assert_false($test_name, $usr_log_sum->api_mapper($api_json));
+
+        // the refusal of the backend is shown to the user instead of being mapped as summed sessions
+        $test_name = 'a refused summed sessions api answer loads no sessions';
+        $only_admin = $mtr->txt(msg_id::USER_LOG_SUM_LIST_ONLY_ADMIN);
+        $usr_log_sum_lst = new user_log_sum_list();
+        $t->assert_false($test_name, $usr_log_sum_lst->api_load([json_fields::MSG => $only_admin], $msg));
+        $test_name = '... but tells the user why';
+        $t->assert($test_name, $msg->get_last_message_translated(), $only_admin);
+        $msg->reset();
+        // negative: the answer with the summed sessions has no message for the user
+        $test_name = 'the summed sessions api answer is loaded';
+        $usr_log_sum_lst = new user_log_sum_list();
+        $api_json = [[json_fields::ID => test_admin_dashboard::LOAD_LIGHT_ID, json_fields::NAME => test_admin_dashboard::LOAD_LIGHT_NAME]];
+        $t->assert_true($test_name, $usr_log_sum_lst->api_load($api_json, $msg));
+        $test_name = '... without a message for the user';
+        $t->assert($test_name, $msg->text(), '');
+        $msg->reset();
     }
 
     /**
@@ -1153,6 +1192,13 @@ class system_view_ui_tests
         $dto_smp = clone $ui->dto;
         $dto_smp->phr_lst = clone $ui->dto->phr_lst;
         $dto_smp->add_phrases(new phrase_list_ui($smp_lst->api_json()), $msg);
+        // the start view explains the global problems below its title by the description of its pinned view in the
+        // config (ui_list::START_INTRO_NAMES); the unit test cache has an empty config for stable snapshots, so only
+        // the renders of the start view get a config with the description of config.yaml
+        global $ui_sys;
+        $cfg_keep = $ui_sys->cfg;
+        $start_cfg = new config_ui($t_val->value_list_config_start_intro(
+            $t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '')->api_json([api_types::INCL_PHRASES]));
         // TODO Prio 3 review and use random?
         for ($msk_typ = 1; $msk_typ < 2; $msk_typ++) {
             for ($id = views::MIN_TEST_ID; $id <= views::MAX_TEST_ID; $id++) {
@@ -1188,7 +1234,9 @@ class system_view_ui_tests
                     $dto = clone $ui->dto;
                     $dto->snap_time = new DateTime(test_admin_dashboard::SNAP_TIME);
                 }
+                $ui_sys->cfg = $id == views::START_ID ? $start_cfg : $cfg_keep;
                 $html = $ui->url_to_html($url_array, $msg, $dto, true);
+                $ui_sys->cfg = $cfg_keep;
                 [$folder, $dbo_name, $test_name] = $this->view_id_to_file_info($id, $dbo::class, $action, $url_array, $lib);
                 $file_path = test_paths::VIEWS_BY_ID . $folder . $dbo_name;
                 $updated_files[] = test_paths::RESOURCE . $file_path . test_files::HTML;
@@ -1208,8 +1256,14 @@ class system_view_ui_tests
         $test_name = 'the more list of the start page reports no missing id';
         $msg->usr = null;
         $more_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST];
+        $ui_sys->cfg = $start_cfg;
         $more_html = $ui->url_to_html($more_url, $msg, $dto_start, true);
+        $ui_sys->cfg = $cfg_keep;
         $t->assert_msg($test_name, $msg);
+        // the explanation of the start view between its title and its table
+        $test_name = '... and explains the global problems below the title';
+        $t->assert_text_contains($test_name, $more_html,
+            new ui_list()->start_intro($t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? ''));
         $msg->reset();
 
         $test_name = '... and matches the snapshot of the more list';
@@ -1256,6 +1310,9 @@ class system_view_ui_tests
             $tbl_dbo = $this->view_id_to_dbo(views::TABLE_ID, $t->usr1);
             [$folder, $dbo_name,] = $this->view_id_to_file_info(views::TABLE_ID, $tbl_dbo::class,
                 $this->view_id_to_url_action(views::TABLE_ID), $page_url, $lib);
+            // named by the page, because the table view is named without the id of its phrase
+            // (see SNAPSHOT_WITHOUT_ID_VIEWS), which would rename the snapshot at each re-pin
+            $dbo_name .= '_global_warming_' . $page_name;
             $file_path = test_paths::VIEWS_BY_ID . $folder . $dbo_name;
             $updated_files[] = test_paths::RESOURCE . $file_path . test_files::HTML;
             $t->assert_html_page($test_name, $t->link_to_pod($page_html, THIS_URL), $file_path);
@@ -1320,9 +1377,12 @@ class system_view_ui_tests
             }
             if ($dbo_id != 0) {
                 if ($class == phrase::class or $class == term::class) {
-                    $dbo_name .= '_' . views::TEST_VIEW_IDS[$id] ?? 'not_found';
+                    $dbo_name .= '_' . (views::TEST_VIEW_IDS[$id] ?? 'not_found');
                 }
-                $dbo_name .= '_' . $lib->str_to_file($dbo_id);
+                if (!in_array($class, self::SNAPSHOT_WITHOUT_ID_CLASSES)
+                    and !in_array($id, self::SNAPSHOT_WITHOUT_ID_VIEWS)) {
+                    $dbo_name .= '_' . $lib->str_to_file($dbo_id);
+                }
             }
             $result = [$domain_class . DIRECTORY_SEPARATOR, $dbo_name, $action . ' ' . $domain_class . ' view'];
         }

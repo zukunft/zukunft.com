@@ -1254,14 +1254,18 @@
     /* one call that saves all changes with the session token of the page; never throws, the text of a problem or empty */
     async function sendPut(message) {
         const token = document.querySelector('input[name="' + SESSION_TOKEN_NAME + '"]');
-        const headers = {"Content-Type": "application/json", Accept: "application/json"};
+        const headers = apiStatus.headers({"Content-Type": "application/json", Accept: "application/json"}, URLS.put);
         if (token) {
             headers[CSRF_HEADER] = token.value;
         }
         let result = "";
         try {
             const resp = await fetch(URLS.put, {method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify(message)});
-            const reason = refusal(resp, parseAnswer(await resp.text()));
+            /* the step of a slow save until its answer, which the reload or the refusal then replaces */
+            const text = await apiStatus.answerText(resp, function (status) {
+                notice(escapeHtml(status), "");
+            });
+            const reason = refusal(resp, parseAnswer(text));
             result = reason === "" ? "" : txt(TXT.refused) + " " + reason;
         } catch (e) {
             result = txt(TXT.unreachable) + " (" + e.message + ")";

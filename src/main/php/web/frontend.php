@@ -135,6 +135,7 @@ include_once html_paths::SHARED_CONST . 'words.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'language_codes.php';
+include_once html_paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once html_paths::SHARED_ENUM . 'table_orders.php';
 include_once html_paths::SHARED_ENUM . 'user_profiles.php';
 include_once html_paths::SHARED_HELPER . 'MapObject.php';
@@ -160,6 +161,7 @@ include_once html_paths::MODEL_SYSTEM . 'sys_log.php';
 include_once html_paths::MODEL_USER . 'user.php';
 include_once html_paths::MODEL_USER . 'user_message.php';
 include_once html_paths::SHARED_TYPES . 'job_types.php';
+include_once html_paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::SHARED_TYPES . 'view_types.php';
 
 // cfg group (alphabetic by FQN)
@@ -235,6 +237,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
@@ -245,6 +248,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\view_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
@@ -260,8 +264,6 @@ class frontend
      */
 
     const string PAR_VIEW_ID = 'view'; // if the user has selected a special view, use it
-    // the http header that asks a proxy to pass the start of a page at once (see send_loading_start)
-    const string HEADER_NO_BUFFERING = 'X-Accel-Buffering: no';
     // the php errors that end a request e.g. the time or the memory limit
     const array FATAL_ERRORS = [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_PARSE];
 
@@ -758,9 +760,14 @@ class frontend
         } else {
             $duration = microtime(true) - $this->start_time;
         }
-        // TODO Prio 0 review
-        if ($duration > 1) {
-            log_debug();
+        // a slow page is logged, so that the developer can start improving the really time critical parts
+        $msg_ui = new user_message_ui(); // not reported: the page has been sent already, so a config problem only means that the fallback limits are used
+        $log_level = $this->slow_request_log_level($duration, $msg_ui);
+        $slow_txt = 'script ' . $sys->script . ' took ' . round($duration, 3) . ' seconds';
+        if ($log_level == sys_log_levels::WARNING_ID) {
+            log_warning($slow_txt, 'frontend->end');
+        } elseif ($log_level == sys_log_levels::DEBUG_ID) {
+            log_debug($slow_txt);
         }
 
         // Free result test
@@ -776,6 +783,30 @@ class frontend
         } else {
             return '';
         }
+    }
+
+    /**
+     * the log level of a page of the given duration, based on the response time limits of the frontend behaviour
+     * (config.yaml user > default > frontend > behaviour > response time > log resp. detail)
+     *
+     * @param float $duration the seconds that the page has taken
+     * @param user_message_ui $msg_ui to report a problem of reading the config
+     * @return int|null the warning id above the detail limit, the debug id above the log limit or null if fast enough
+     */
+    function slow_request_log_level(float $duration, user_message_ui $msg_ui): ?int
+    {
+        global $ui_sys;
+        $log_names = [triples::RESPONSE_TIME, words::LOG, words::FRONTEND, words::BEHAVIOUR];
+        $detail_names = [triples::RESPONSE_TIME, words::DETAIL, words::FRONTEND, words::BEHAVIOUR];
+        $log_limit = (float)($ui_sys?->cfg?->get_by($log_names, $msg_ui, def::FALLBACK_RESPONSE_TIME_LOG) ?? def::FALLBACK_RESPONSE_TIME_LOG);
+        $detail_limit = (float)($ui_sys?->cfg?->get_by($detail_names, $msg_ui, def::FALLBACK_RESPONSE_TIME_DETAIL) ?? def::FALLBACK_RESPONSE_TIME_DETAIL);
+        $result = null;
+        if ($duration > $detail_limit) {
+            $result = sys_log_levels::WARNING_ID;
+        } elseif ($duration > $log_limit) {
+            $result = sys_log_levels::DEBUG_ID;
+        }
+        return $result;
     }
 
     /**
@@ -896,10 +927,8 @@ class frontend
     /**
      * execute the user request e.g. a database update and create the url for the next page
      * the execution should be done via api
-     * TODO Prio 0 deprecate $usr_backend and find another way to switch the user after login or signup
      *
      * @param array $url_array the parsed url as an array
-     * @param user_backend $usr_backend the backend user object updated in-place on successful login
      * @param user_message_ui $msg_ui to enrich with potential errors; carries the requesting user, which is replaced on successful login
      * @param data_object $dto the frontend cache used to reduce the backend loading for the html code creation
      * @param bool $do_it can be set to false for unit testing without executing the exaction
@@ -909,7 +938,6 @@ class frontend
      */
     function url_to_action(
         array           $url_array,
-        user_backend    &$usr_backend,
         user_message_ui $msg_ui,
         data_object     $dto = new data_object(),
         bool            $do_it = true,
@@ -993,10 +1021,10 @@ class frontend
         }
 
         match (true) {
-            $view == views::LOGIN_ID => $url = $this->action_login($url_array, $msg_ui, $usr_backend, $usr_ui, $do_it),
-            $view == views::SIGNUP_ID => $url = $this->action_signup($url_array, $msg_ui, $usr_backend, $usr_ui, $do_it),
-            $view == views::LOGIN_ACTIVATE_ID => $url = $this->action_login_activate($url_array, $msg_ui, $usr_backend, $usr_ui, $do_it),
-            $view == views::LOGOUT_ID => $url = $this->action_logout($usr_backend, $usr_ui, $msg_ui, $do_it, $url_array),
+            $view == views::LOGIN_ID => $url = $this->action_login($url_array, $msg_ui, $usr_ui, $do_it),
+            $view == views::SIGNUP_ID => $url = $this->action_signup($url_array, $msg_ui, $usr_ui, $do_it),
+            $view == views::LOGIN_ACTIVATE_ID => $url = $this->action_login_activate($url_array, $msg_ui, $usr_ui, $do_it),
+            $view == views::LOGOUT_ID => $url = $this->action_logout($usr_ui, $msg_ui, $do_it, $url_array),
             $view == views::LOGIN_RESET_ID => $url = $this->action_login_reset($url_array, $msg_ui, $do_it),
             $view == views::ERROR_UPDATE_ID => $url = $this->action_error_update($url_array, $msg_ui, $do_it),
             // a button of the job lists changes the priority of a job or cancels it without a confirm view
@@ -1179,6 +1207,8 @@ class frontend
         $url_array = $this->url_with_wikipedia_refresh($url_array, $msg_ui, $test_mode);
         // the refresh icon of a wikidata reference leads to the preview of the values that wikidata would add
         $url_array = $this->url_with_wikidata_refresh($url_array, $msg_ui, $test_mode);
+        // the add word button of a search leads to the add view filled with the suggestions
+        $url_array = $this->url_with_word_suggestions($url_array, $msg_ui, $test_mode);
 
         // get vars for the main entries just to make code more readable
         $view = $url_array[url_var::MASK];
@@ -1453,7 +1483,7 @@ class frontend
     private function send_at_once(string $html): void
     {
         // e.g. nginx would otherwise hold back the start until the page is complete
-        header(self::HEADER_NO_BUFFERING);
+        header(api::HEADER_NO_BUFFERING);
         while (ob_get_level() > 0) {
             ob_end_flush();
         }
@@ -2012,6 +2042,12 @@ class frontend
                     $result = $html->dsp_notification($msg_txt, $is_success);
                 }
             }
+            // the confirmation of the writes that have succeeded is shown also below the message of an issue, e.g. of
+            // another write of a calculator save, so that the user sees what has been saved; an html info is not
+            $done_html = $msg_ui->get_last_done_html();
+            if ($done_html !== '') {
+                $result .= $html->dsp_notification_html($done_html, true);
+            }
         }
         return $result;
     }
@@ -2224,7 +2260,7 @@ class frontend
      * This is the two step dispatch of http/view.php wrapped in one call for the workflow tests.
      *
      * @param array $url_arr the parsed url of the user action e.g. the submitted edit form
-     * @param user_request $req the bundled request context (users, message, cache and the do_it flag)
+     * @param user_request $req the bundled request context (message with the requesting user, cache and the do_it flag)
      * @return string the html code of the next page shown to the user
      */
     function execute_and_next(
@@ -2238,7 +2274,7 @@ class frontend
         // is slow; an interleaved db read or write still counts as db_read / db_write because its
         // own switch() restores this section
         $sys->times->switch(system_time_type::URL_TO_ACTION);
-        $next_url = $this->url_to_action($url_arr, $req->usr_backend, $req->msg, $req->dto, $req->do_it);
+        $next_url = $this->url_to_action($url_arr, $req->msg, $req->dto, $req->do_it);
         $sys->times->switch();
         // url_to_html counts the rendering and the api wait itself
         return $this->url_to_html($next_url, $req->msg, $req->dto, $req->test_mode);
@@ -2255,7 +2291,6 @@ class frontend
      *
      * @param array $url_array the normalised URL params including username and password
      * @param user_message_ui $msg_ui collects errors if login fails
-     * @param user_backend $usr_backend updated in-place with the logged-in user on success
      * @param user_ui $usr_ui updated in-place from the backend user's api_json on success
      * @param bool $do_it false for unit tests that should not touch the session
      * @return array URL array pointing to the back page (or the start view if no back target) on success, or the original login URL (minus credentials) on failure
@@ -2263,7 +2298,6 @@ class frontend
     private function action_login(
         array           $url_array,
         user_message_ui $msg_ui,
-        user_backend    &$usr_backend,
         user_ui         &$usr_ui,
         bool            $do_it
     ): array
@@ -2280,7 +2314,6 @@ class frontend
             $logged_in = $db_usr->login($usr_name, $pw, $login_msg);
             if ($logged_in) {
                 $this->start_user_session($db_usr->id(), $db_usr->name());
-                $usr_backend = $db_usr;
                 $usr_ui->set_from_json($db_usr->api_json([], $login_msg), $msg_ui);
             } else {
                 $msg_login_ui = new user_message_ui();
@@ -2291,7 +2324,7 @@ class frontend
 
         if ($logged_in) {
             // reject at once if a user whitelist is active and this user is not on it
-            server_guard::enforce_user((string)$usr_backend->id(), $usr_name);
+            server_guard::enforce_user((string)$usr_ui->id(), $usr_name);
             // without a back target show the start view after the login, not the login view again
             $back_array = html_base::url_par_from_back_part($url_array);
             $next_url = empty($back_array) ? [url_var::MASK => views::START_ID] : $back_array;
@@ -2310,7 +2343,6 @@ class frontend
      *
      * @param array $url_array the normalised URL params including username, email, and passwords
      * @param user_message_ui $msg_ui collects validation errors or save failures
-     * @param user_backend $usr_backend updated in-place with the new user on success
      * @param user_ui $usr_ui updated in-place from the new user's api_json on success
      * @param bool $do_it false for unit tests that should not touch the database or session
      * @return array URL array pointing to the back page on success, or the signup page (minus passwords) on failure
@@ -2318,7 +2350,6 @@ class frontend
     private function action_signup(
         array           $url_array,
         user_message_ui $msg_ui,
-        user_backend    &$usr_backend,
         user_ui         &$usr_ui,
         bool            $do_it
     ): array
@@ -2389,7 +2420,6 @@ class frontend
                     $usr_id = $usr_by_name->id();
                     if ($usr_id > 0) {
                         $this->start_user_session($usr_id, $usr_name);
-                        $usr_backend = $usr_by_name;
                         $usr_ui->set_from_json($usr_by_name->api_json([], $signup_msg), $msg_ui);
                         $signed_up = true;
                         $this->send_signup_mail($usr_by_name, $key, $msg_ui);
@@ -2504,7 +2534,6 @@ class frontend
      * validate the activation key, confirm the email, set the new password if given and auto-login the user
      * @param array $url_array the normalised URL params; expects id, key and optionally the two password fields
      * @param user_message_ui $msg_ui collects validation and save errors shown to the user
-     * @param user_backend $usr_backend updated in-place with the activated user on success
      * @param user_ui $usr_ui updated in-place from the activated user's api_json on success
      * @param bool $do_it false for unit tests that should not touch the database or session
      * @return array URL array pointing to the back page on success, or the activate page (minus passwords) on failure
@@ -2512,7 +2541,6 @@ class frontend
     private function action_login_activate(
         array           $url_array,
         user_message_ui $msg_ui,
-        user_backend    &$usr_backend,
         user_ui         &$usr_ui,
         bool            $do_it
     ): array
@@ -2570,7 +2598,6 @@ class frontend
                                 $this->start_user_session($usr_id, $usr_by_id->name());
                                 // reject at once if a user whitelist is active and this user is not on it
                                 server_guard::enforce_user((string)$usr_id, $usr_by_id->name());
-                                $usr_backend = $usr_by_id;
                                 $usr_ui->set_from_json($usr_by_id->api_json([], $activate_msg), $msg_ui);
                                 $activated = true;
                             } else {
@@ -2607,16 +2634,14 @@ class frontend
     }
 
     /**
-     * record the logoff time, clear the session and reset both user objects to anonymous IP-only state
-     * mirrors the login process: on login the users are set to the DB user; on logout they are reset to empty
-     * @param user_backend $usr_backend the currently logged-in backend user; last_logoff is saved and object is reset
-     * @param user_ui $usr_ui the frontend user object; reset to an empty (IP-only) object after logout
+     * record the logoff time, clear the session and reset the requesting user to the anonymous IP-only state
+     * mirrors the login process: on login the user is set to the DB user; on logout it is reset to empty
+     * @param user_ui $usr_ui the requesting user whose account gets the last_logoff; reset to an empty (IP-only) object after logout
      * @param user_message_ui $msg_ui collects errors from saving the logoff time
      * @param bool $do_it false for unit tests that should not touch the database or session
      * @return array URL array pointing to the logout confirmation view
      */
     private function action_logout(
-        user_backend    &$usr_backend,
         user_ui         &$usr_ui,
         user_message_ui $msg_ui,
         bool            $do_it,
@@ -2624,20 +2649,12 @@ class frontend
     ): array
     {
         if ($do_it) {
-            if ($usr_backend->has_db_id()) {
-                $logoff_msg = new backend_user_message($usr_backend);
-                $usr_backend->last_logoff = new DateTime();
-                $usr_backend->save($logoff_msg);
-                $msg_logoff_ui = new user_message_ui();
-                $msg_logoff_ui->api_mapper($logoff_msg->api_array($logoff_msg), $msg_ui);
-                $msg_ui->merge($msg_logoff_ui);
-            }
+            $this->save_logoff($usr_ui, $msg_ui);
             if (isset($_SESSION)) {
                 $_SESSION = [];
                 session_destroy();
             }
         }
-        $usr_backend = new user_backend();
         $usr_ui = new user_ui();
         // keep the '9'-prefixed back target of the logout request in the logout page url, so the
         // logout page (and a login from there) can send the user back to the original page
@@ -2648,6 +2665,34 @@ class frontend
             }
         }
         return $url;
+    }
+
+    /**
+     * write the logoff time of the requesting user to the account; separated from action_logout, which also
+     * destroys the session, so that a test can check the write
+     *
+     * @param user_ui $usr_ui the requesting user whose account gets the last_logoff
+     * @param user_message_ui $msg_ui collects the errors of saving the logoff time
+     * @return bool true if the logoff time has been written, false e.g. for an anonymous user, who has no account
+     */
+    function save_logoff(user_ui $usr_ui, user_message_ui $msg_ui): bool
+    {
+        $result = false;
+        // an anonymous user has no account, so the logout of a visitor starts no query
+        if ($usr_ui->id() > 0) {
+            // the account is loaded by the id of the requesting user like in action_login_activate
+            $usr = new user_backend();
+            $logoff_msg = new backend_user_message($usr); // the user saves its own logoff time, merged into $msg_ui below
+            $usr->load_by_id($usr_ui->id(), $logoff_msg);
+            if ($usr->has_db_id()) {
+                $usr->last_logoff = new DateTime();
+                $result = $usr->save($logoff_msg);
+            }
+            $msg_logoff_ui = new user_message_ui();
+            $msg_logoff_ui->api_mapper($logoff_msg->api_array($logoff_msg), $msg_ui);
+            $msg_ui->merge($msg_logoff_ui);
+        }
+        return $result;
     }
 
     /**
@@ -2882,7 +2927,8 @@ class frontend
                 and $key != rest_ctrl::PAR_VIEW_NEW_ID
                 and !str_starts_with($key, url_var::BACK)
                 and !str_starts_with($key, url_var::LINK)
-                and !str_starts_with($key, url_var::REF_ROW)) {
+                and !str_starts_with($key, url_var::REF_ROW)
+                and !str_starts_with($key, url_var::TRIPLE_ROW)) {
                 $result[$key] = $val;
             }
         }
@@ -2950,10 +2996,17 @@ class frontend
             if ($crud == url_var::CRUD_CREATE) {
                 $this->add_link_of_new($dbo, $url_array, $msg_ui, $dto);
             }
-            // the references that the confirm page has shown with the phrase change (see url_var::REF_ROW)
+            // the references that the confirm page has shown with the phrase change (see url_var::REF_ROW),
+            // and for a new word also the suggested references and 'is a' triples (see url_var::TRIPLE_ROW),
+            // which are written after the word, because they need its id; a retry of the open rows of a
+            // new word is an update (see below)
             $open_url = $url_array;
-            if ($crud == url_var::CRUD_UPDATE and ($dbo instanceof word_ui or $dbo instanceof triple_ui)) {
+            $is_phrase = ($dbo instanceof word_ui or $dbo instanceof triple_ui);
+            if ($is_phrase and in_array($crud, [url_var::CRUD_CREATE, url_var::CRUD_UPDATE])) {
                 $open_url = $dbo->phrase()->save_ref_rows($url_array, $msg_ui);
+                if ($dbo instanceof word_ui) {
+                    $open_url = $dbo->phrase()->save_triple_rows($open_url, $msg_ui);
+                }
             }
             // every page that shows the written data is now outdated, so the cached pages are
             // removed and rendered again on the next request
@@ -2965,8 +3018,13 @@ class frontend
                 $msg_ui->add_info($this->setting_saved_text($url_array));
             }
             // the api calls of the rows have no common transaction, so the confirm page shows the
-            // reference rows again that could not be written, together with the message why
-            if (url_var::ref_rows($open_url) != []) {
+            // reference and triple rows again that could not be written, together with the message why
+            if (url_var::ref_rows($open_url) != [] or url_var::triple_rows($open_url) != []) {
+                // the new phrase exists now, so the retry of its open rows changes it instead of adding it again
+                if ($is_phrase and $crud == url_var::CRUD_CREATE) {
+                    $open_url[url_var::MASK] = $dbo instanceof triple_ui ? views::TRIPLE_EDIT_ID : views::WORD_EDIT_ID;
+                    $open_url[url_var::ID] = $dbo->id();
+                }
                 return $open_url;
             }
         }
@@ -3016,9 +3074,38 @@ class frontend
     private function action_calculator_save(array $url_array, user_message_ui $msg_ui, bool $do_it): array
     {
         global $mtr;
+        $links = $this->calculator_new_links($url_array, $msg_ui);
+        $new_values = $this->calculator_new_values($url_array, $msg_ui);
         $changes = $this->calculator_changes($url_array, $msg_ui);
+        $removed = $this->calculator_excluded_values($url_array, $msg_ui);
         $saved = [];
         if ($do_it) {
+            // the is a triples first, because they make the phrases of the new values instances of the page, so the
+            // number of an instance whose triple has failed is not added, which the message of the triple explains
+            $link_ok = [];
+            foreach ($links as $field => $trp) {
+                $link_msg = $trp->add_via_api($msg_ui);
+                $msg_ui->merge($link_msg);
+                $link_ok[$field] = $link_msg->is_ok();
+            }
+            $saved_new = [];
+            foreach ($new_values as $field => $val) {
+                if ($link_ok[$field] ?? true) {
+                    $result_msg = $val->add_via_api($msg_ui);
+                    if ($result_msg->is_ok()) {
+                        $saved[] = $this->calculator_saved_new_text($url_array, (string)$field, $val);
+                        $saved_new[] = (string)$field;
+                    } else {
+                        $msg_ui->merge($result_msg);
+                    }
+                }
+            }
+            // an added instance without a saved number would be saved silently, so its triple is confirmed
+            foreach ($link_ok as $field => $is_ok) {
+                if ($is_ok and !in_array((string)$field, $saved_new, true)) {
+                    $saved[] = $this->calculator_added_text($url_array, (string)$field);
+                }
+            }
             foreach ($changes as $field => $val) {
                 $result_msg = $val->update($msg_ui);
                 if ($result_msg->is_ok()) {
@@ -3027,21 +3114,39 @@ class frontend
                     $msg_ui->merge($result_msg);
                 }
             }
-            // the pages that show the saved numbers are outdated
-            if ($saved != []) {
-                $cfg_outdated = array_any($changes, fn(value_ui $val) => self::config_outdated_by($val));
+            // a removed instance is no instance of the page any more without its numbers of the page, so they are
+            // excluded with the logged delete; its is a triple stays for the other pages e.g. the other cases
+            foreach ($removed as $field => $val_lst) {
+                $del_ok = true;
+                foreach ($val_lst as $val) {
+                    $result_msg = $val->del($msg_ui);
+                    if (!$result_msg->is_ok()) {
+                        $msg_ui->merge($result_msg);
+                        $del_ok = false;
+                    }
+                }
+                if ($del_ok) {
+                    $saved[] = $this->calculator_removed_text($url_array, (string)$field);
+                }
+            }
+            // the pages that show the saved numbers and instances are outdated
+            if ($saved != [] or $links != []) {
+                $cfg_outdated = array_any([...$new_values, ...$changes], fn(value_ui $val) => self::config_outdated_by($val));
                 $this->drop_cached_pages($msg_ui, false, value_ui::class, $cfg_outdated);
             }
         }
         $url = [url_var::MASK => $url_array[url_var::MASK], url_var::ID => $url_array[url_var::ID] ?? 0];
+        $has_writes = ($links != [] or $new_values != [] or $changes != [] or $removed != []);
         if (!$msg_ui->is_ok()) {
             $url = array_merge($this->calculator_numbers($url_array), $url);
-        } elseif ($changes == []) {
+        } elseif (!$has_writes) {
             $msg_ui->add_info($mtr->txt(msg_id::CALCULATOR_NOTHING_CHANGED));
-        } elseif ($saved != []) {
+        }
+        // also below the error of a failed write, so that the user sees which writes have succeeded
+        if ($saved != []) {
             $lib = new library();
             // the texts are translated and escaped already
-            $msg_ui->add_info_html($lib->msg_var_text($saved));
+            $msg_ui->add_done_html($lib->msg_var_text($saved));
         }
         return $url;
     }
@@ -3058,10 +3163,7 @@ class frontend
     {
         global $mtr;
         $html = new html_base();
-        $unit = (string)($url_array[url_var::PHRASE . $field] ?? '');
-        if ($unit != '') {
-            $unit = sandbox_value_ui::UNIT_SEPARATOR . $unit;
-        }
+        $unit = $this->calculator_unit_text($url_array, $field);
         $val_url = $html->url_back(views::VALUE, (string)$url_array[url_var::GROUP . $field], $url_array);
         // both numbers in the same format, because the entered one can be e.g. "1e1" or "9.50"
         $new_num = $html->number_value((float)$url_array[url_var::NUMERIC_VALUE . $field]);
@@ -3100,10 +3202,186 @@ class frontend
                 } elseif ((float)$number != (float)$shown) {
                     $val = new value_ui();
                     $val->set_id(is_numeric($grp_id) ? (int)$grp_id : $grp_id);
-                    $is_percent = ($url_array[url_var::PHRASE . $field] ?? '') == sandbox_value_ui::UNIT_PERCENT;
-                    // a share is entered in percent and stored as the ratio
-                    $val->number = $is_percent ? (float)$number / 100 : (float)$number;
+                    $val->number = $this->calculator_stored_number($url_array, $field, (float)$number);
                     $result[$field] = $val;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the new values of a calculator save: a number without a database row, e.g. of an instance that the add button
+     * has added, sends the phrase ids of its value instead of a group id and a shown number (see calculator_json.js
+     * newSaveVars)
+     *
+     * @param array $url_array the submitted calculator form
+     * @param user_message_ui $msg_ui to report a phrase id or an entered text that is not a number
+     * @return value_ui[] per field key the value to add, without a field that the user has emptied
+     */
+    function calculator_new_values(array $url_array, user_message_ui $msg_ui): array
+    {
+        $result = [];
+        foreach ($this->calculator_field_vars($url_array, url_var::PHRASE_LIST) as $field => $id_txt) {
+            $ids = explode(',', (string)$id_txt);
+            $number = $url_array[url_var::NUMERIC_VALUE . $field] ?? null;
+            $ids_ok = array_all($ids, fn(string $id) => filter_var($id, FILTER_VALIDATE_INT) !== false);
+            if (!$ids_ok) {
+                $msg_ui->add(msg_id::URL_VALUE_NOT_NUMERIC, [msg_id::VAR_VALUE => $id_txt]);
+            } elseif ($number === null) {
+                log_err_msg_ui('the new calculator field ' . $field . ' has been sent without its number', $msg_ui);
+            } elseif ($number !== '' and !is_numeric($number)) {
+                $msg_ui->add(msg_id::URL_VALUE_NOT_NUMERIC, [msg_id::VAR_VALUE => $number]);
+            } elseif ($number !== '') {
+                $val = new value_ui();
+                $val->set_phrases_by_is_list($ids, $msg_ui);
+                $val->number = $this->calculator_stored_number($url_array, (string)$field, (float)$number);
+                $result[$field] = $val;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the is a triples of the instances that the add button of a repeated input has added: each added instance sends
+     * the phrase id of the repeated phrase behind the phrase id of the instance (see calculator_json.js numberField)
+     *
+     * @param array $url_array the submitted calculator form
+     * @param user_message_ui $msg_ui to report a phrase id that is not a number
+     * @return triple_ui[] per field key, which is the phrase id of the instance, the triple "instance is a repeated phrase"
+     */
+    function calculator_new_links(array $url_array, user_message_ui $msg_ui): array
+    {
+        $result = [];
+        foreach ($this->calculator_field_vars($url_array, url_var::PHRASE_TO) as $field => $to_id) {
+            if (filter_var($to_id, FILTER_VALIDATE_INT) === false) {
+                $msg_ui->add(msg_id::URL_VALUE_NOT_NUMERIC, [msg_id::VAR_VALUE => $to_id]);
+            } else {
+                $trp = new triple_ui();
+                $trp->set_from_by_id((int)$field, $msg_ui);
+                $trp->set_verb_by_id(verbs::IS_ID);
+                $trp->set_to_by_id((int)$to_id, $msg_ui);
+                $result[$field] = $trp;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the submitted calculator form
+     * @param string $prefix the url var in front of the field key e.g. url_var::PHRASE_LIST
+     * @return array per field key, which is a phrase id e.g. "-4812" of "pl-4812", the value of the var
+     */
+    private function calculator_field_vars(array $url_array, string $prefix): array
+    {
+        $result = [];
+        $pattern = '/^' . preg_quote($prefix, '/') . '(-?\d+)$/';
+        foreach ($url_array as $key => $val) {
+            if (preg_match($pattern, (string)$key, $match)) {
+                $result[$match[1]] = $val;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $url_array the submitted calculator form with the unit of each field
+     * @param string $field the field key behind the number var
+     * @param float $number the entered number
+     * @return float the number to store: a share is entered in percent and stored as the ratio
+     */
+    private function calculator_stored_number(array $url_array, string $field, float $number): float
+    {
+        $is_percent = ($url_array[url_var::PHRASE . $field] ?? '') == sandbox_value_ui::UNIT_PERCENT;
+        return $is_percent ? $number / 100 : $number;
+    }
+
+    /**
+     * @param array $url_array the submitted calculator form with the unit of each field
+     * @param string $field the field key behind the number var
+     * @return string the unit of the field with its separator behind a number, '' for a field without unit
+     */
+    private function calculator_unit_text(array $url_array, string $field): string
+    {
+        $unit = (string)($url_array[url_var::PHRASE . $field] ?? '');
+        return $unit == '' ? '' : sandbox_value_ui::UNIT_SEPARATOR . $unit;
+    }
+
+    /**
+     * the confirmation of one added number as html, because the number links to the default view of the new value
+     *
+     * @param array $url_array the submitted calculator form with the label, the unit and the number of each field
+     * @param string $field the field key behind the number var
+     * @param value_ui $val the added value with the id that the save has given it
+     * @return array the escaped translated message and its html vars e.g. for "Target weight third child saved as 30 %"
+     */
+    function calculator_saved_new_text(array $url_array, string $field, value_ui $val): array
+    {
+        global $mtr;
+        $html = new html_base();
+        $val_url = $html->url_back(views::VALUE, (string)$val->id(), $url_array);
+        $new_num = $html->number_value((float)$url_array[url_var::NUMERIC_VALUE . $field]);
+        // the label is the only free text and therefore filled in last, so it never fills a placeholder itself
+        $vars = [
+            msg_id::VAR_VALUE => $html->ref($val_url, $new_num . $this->calculator_unit_text($url_array, $field)),
+            msg_id::VAR_NAME => $html->esc((string)($url_array[url_var::NAME . $field] ?? '')),
+        ];
+        return [$html->esc($mtr->txt(msg_id::CALCULATOR_SAVED_NEW)), $vars];
+    }
+
+    /**
+     * the confirmation of an instance that the add button has added and whose number the save has not added, e.g.
+     * because the user has emptied it, so that the save of its is a triple is not silent
+     *
+     * @param array $url_array the submitted calculator form with the label of each added instance
+     * @param string $field the phrase id of the added instance
+     * @return array the escaped translated message and its html vars e.g. for "Target weight third child added without
+     *               a number"
+     */
+    function calculator_added_text(array $url_array, string $field): array
+    {
+        global $mtr;
+        $html = new html_base();
+        $vars = [msg_id::VAR_NAME => $html->esc((string)($url_array[url_var::NAME . $field] ?? ''))];
+        return [$html->esc($mtr->txt(msg_id::CALCULATOR_ADDED_SAVED)), $vars];
+    }
+
+    /**
+     * the confirmation of an instance of the database whose numbers of the page the save has excluded
+     *
+     * @param array $url_array the submitted calculator form with the label of each removed instance
+     * @param string $field the phrase id of the removed instance
+     * @return array the escaped translated message and its html vars e.g. for "second child removed"
+     */
+    function calculator_removed_text(array $url_array, string $field): array
+    {
+        global $mtr;
+        $html = new html_base();
+        $vars = [msg_id::VAR_NAME => $html->esc((string)($url_array[url_var::NAME . $field] ?? ''))];
+        return [$html->esc($mtr->txt(msg_id::CALCULATOR_REMOVED_SAVED)), $vars];
+    }
+
+    /**
+     * the numbers of the page of the instances of the database that the remove button has taken from the page, which
+     * the save excludes, so that they are no instances of the page any more: each sends the group ids of its numbers
+     * as a comma list behind the phrase id of the instance (see calculator_json.js removedHint)
+     *
+     * @param array $url_array the submitted calculator form
+     * @param user_message_ui $msg_ui to report an instance that has been sent without a group id
+     * @return array per field key, which is the phrase id of the instance, the values to exclude with only their group id
+     */
+    function calculator_excluded_values(array $url_array, user_message_ui $msg_ui): array
+    {
+        $result = [];
+        foreach ($this->calculator_field_vars($url_array, url_var::GROUP_EXCLUDE) as $field => $id_txt) {
+            $grp_ids = array_map('trim', explode(',', (string)$id_txt));
+            if (in_array('', $grp_ids, true)) {
+                log_err_msg_ui('the removed calculator instance ' . $field . ' has been sent without the group id of a number', $msg_ui);
+            } else {
+                foreach ($grp_ids as $grp_id) {
+                    $val = new value_ui();
+                    $val->set_id(is_numeric($grp_id) ? (int)$grp_id : $grp_id);
+                    $result[$field][] = $val;
                 }
             }
         }
@@ -3449,6 +3727,30 @@ class frontend
                 $result = $dbo->phrase()->wikipedia_confirm_url($url_array, $msg_ui);
             } else {
                 log_err_msg_ui('the wikipedia refresh of view ' . $view . ' that shows no phrase is ignored', $msg_ui);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the add view of a new word filled with the description, the references and the 'is a' triples that
+     * wikipedia and conceptnet suggest, because the add word button of a search writes nothing before the
+     * user has adjusted and confirmed them (see word::suggestion_url)
+     *
+     * @param array $url_array the parsed url in the standard format
+     * @param user_message_ui $msg_ui with the requesting user and to tell which suggestion is missing
+     * @param bool $test_mode true to render without a backend call, so the add view gets only the name
+     * @return array the url of the filled add view, unchanged if no suggestions are requested
+     */
+    function url_with_word_suggestions(array $url_array, user_message_ui $msg_ui, bool $test_mode): array
+    {
+        $result = $url_array;
+        if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_SUGGEST) {
+            unset($result[url_var::REFRESH]);
+            if (html_base::change_blocked()) {
+                $msg_ui->add_id(msg_id::CHANGE_LOGIN_REQUIRED);
+            } elseif (!$test_mode) {
+                $result = new word_ui()->suggestion_url($result, $msg_ui);
             }
         }
         return $result;

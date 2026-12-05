@@ -97,6 +97,15 @@ class values
     CONST float EARNINGS_PER_SHARE = 1.22;
     CONST string SALES_INCREASE_2017_FORM = '90.03 %';
     const string NESN_SALES_2016_FORM = '89\'469';
+    // numbers of the test import file travel_scoring_value_list.json: the latest edition of each
+    // index for Switzerland, the GDP per capita in US dollar of the latest year with actual IMF
+    // data, the 2019 Democracy Index of the United Kingdom before the personal adjustment and
+    // the 2019 Global Peace Index of Switzerland as printed in the report
+    CONST float TRAVEL_DI_CH_2025 = 9.32;
+    CONST float TRAVEL_GPI_CH_2026 = 1.363;
+    CONST float TRAVEL_GDP_CH_2025 = 117191.0;
+    CONST float TRAVEL_DI_UK_2019 = 8.52;
+    CONST float TRAVEL_GPI_CH_2019 = 1.383;
 
     CONST string TIME = '2025-06-07 12:30:00 UTC'; // to test time values
     CONST string TEXT = POD_NAME; // to test text values

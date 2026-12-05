@@ -109,5 +109,7 @@ class files
     const string CALCULATOR_EDITOR_STYLE = self::STYLE_PATH . 'calculator_editor' . self::CSS;
     const string TABLE_EDITOR_SCRIPT = self::SCRIPT_PATH . 'table_editor' . self::JS;
     const string TABLE_EDITOR_STYLE = self::STYLE_PATH . 'table_editor' . self::CSS;
+    // loaded before the scripts that call the api, so that they show the status lines of a slow call
+    const string API_STATUS_SCRIPT = self::SCRIPT_PATH . 'api_status' . self::JS;
 
 }

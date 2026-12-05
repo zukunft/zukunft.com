@@ -208,7 +208,7 @@
     },
     {
       "name": "left",
-      "description": "on the left side of the brain",
+      "description": "the side or direction opposite to right, also the political left",
       "refs": [
         {
           "name": "Left_(direction)",
@@ -244,12 +244,12 @@
       "description": "the period following an event, in which its consequences are measured"
     },
     {
-      "name": "5-year",
-      "description": "covering the five years after the event"
+      "name": "5",
+      "description": "the number five"
     },
     {
-      "name": "15-year",
-      "description": "covering the fifteen years after the event"
+      "name": "15",
+      "description": "the number fifteen"
     },
     {
       "name": "avoid",
@@ -346,7 +346,7 @@
     },
     {
       "name": "column",
-      "description": "a vertical structural element that carries compressive loads"
+      "description": "a vertical arrangement e.g. the column of a table or a pillar of a building"
     },
     {
       "name": "prime",
@@ -361,7 +361,7 @@
     },
     {
       "name": "main",
-      "description": "primary, isolated from interactions"
+      "description": "the most important or principal one of several"
     },
     {
       "name": "minor"
@@ -541,7 +541,7 @@
     },
     {
       "name": "concentration",
-      "description": "the amount of a substance in a defined volume or mass"
+      "description": "the gathering of something in one place or in few hands, e.g. of wealth, or the amount of a substance in a volume"
     },
     {
       "name": "market",
@@ -563,7 +563,7 @@
     },
     {
       "name": "information",
-      "description": "message provided to the participant about the correct response",
+      "description": "facts or messages that tell something to the receiver and are the basis of a decision",
       "refs": [
         {
           "name": "Information",
@@ -576,8 +576,12 @@
       "description": "the symbol used in formulas for artificial intelligence"
     },
     {
-      "name": "black-box",
-      "description": "usable from the outside while the inner working stays hidden"
+      "name": "box",
+      "description": "a closed container whose content is not seen from the outside"
+    },
+    {
+      "name": "black",
+      "description": "of the darkest colour, which lets no light through"
     },
     {
       "name": "citizen",
@@ -617,7 +621,7 @@
     },
     {
       "name": "reduction",
-      "description": "the gain of electrons by a species during a reaction"
+      "description": "the act or the amount of making something smaller, e.g. of a loss or of emissions"
     },
     {
       "name": "avoidance",
@@ -679,7 +683,7 @@
     },
     {
       "name": "free",
-      "description": "usable, studyable, shareable and improvable by everyone"
+      "description": "not restricted or bound by something; the triple names by what e.g. free software is usable, studyable, shareable and improvable by everyone, a smoke-free place is without smoke"
     },
     {
       "name": "fluid",
@@ -724,7 +728,7 @@
     },
     {
       "name": "source",
-      "description": "The origin or starting point of something. In a currency conversion, the source side refers to the currency being converted from."
+      "description": "The origin or starting point of something, e.g. the publication a number is taken from."
     },
     {
       "name": "confidence",
@@ -810,9 +814,11 @@
       "description": "an account of an observation given by an interested or a single party"
     },
     {
-      "name": "self-reported",
-      "description": "value quality: stated by the party it is about e.g. a survey answer, a company disclosure or a questionnaire",
-      "type": "value_quality"
+      "name": "reported",
+      "description": "stated or published by someone"
+    },
+    {
+      "name": "self"
     },
     {
       "name": "measurement",
@@ -856,8 +862,12 @@
       "description": "based on observing a cohort, a case-control group or a cross-section without assigning a treatment"
     },
     {
-      "name": "peer-reviewed",
-      "description": "checked by independent experts of the same field before the publication"
+      "name": "reviewed",
+      "description": "examined by someone else before it is accepted"
+    },
+    {
+      "name": "peer",
+      "description": "a person of the same rank, age or field"
     },
     {
       "name": "journal",
@@ -868,8 +878,12 @@
       "description": "the degree to which something is good"
     },
     {
-      "name": "pre-registered",
-      "description": "with the hypothesis and the method fixed before the data is collected"
+      "name": "registered",
+      "description": "recorded in an official list"
+    },
+    {
+      "name": "pre",
+      "description": "prefix: before, earlier than the part that follows"
     },
     {
       "name": "trial",
@@ -884,8 +898,11 @@
       "description": "with the participants assigned to the groups by chance"
     },
     {
-      "name": "double-blind",
-      "description": "neither the participants nor the researchers know who is in which group"
+      "name": "blind",
+      "description": "not able to see; in a trial not knowing who is in which group"
+    },
+    {
+      "name": "double"
     },
     {
       "name": "replicated",
@@ -896,9 +913,12 @@
       "description": "by a different team without the influence of the first one"
     },
     {
-      "name": "meta-analysis",
-      "description": "combining the numbers of many studies into one estimate with its uncertainty",
-      "type": "value_quality"
+      "name": "analysis",
+      "description": "a detailed examination of the parts of something"
+    },
+    {
+      "name": "meta",
+      "description": "about something of the same kind e.g. a study of studies"
     },
     {
       "name": "convention",
@@ -1041,7 +1061,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q65117122",
+          "name": "Q2629720",
           "type": "wikidata"
         }
       ]
@@ -1244,6 +1264,20 @@
       "to": "ordinary least squares"
     },
     {
+      "name": "5-year",
+      "description": "covering the five years after the event",
+      "from": "year",
+      "verb": "of",
+      "to": "5"
+    },
+    {
+      "name": "15-year",
+      "description": "covering the fifteen years after the event",
+      "from": "year",
+      "verb": "of",
+      "to": "15"
+    },
+    {
       "from": "populism",
       "verb": "can cause",
       "to": "GDP decline"
@@ -1390,7 +1424,7 @@
     },
     {
       "name": "expected return",
-      "description": "Derived criterion: reduction potential multiplied by fulfillment probability. Unit: Gt CO2eq per year (expected value).",
+      "description": "Derived criterion: reduction potential multiplied by fulfillment probability. Unit: Gt CO2-eq per year (expected value).",
       "from": "return",
       "verb": "can be",
       "to": "expected",
@@ -1499,6 +1533,13 @@
       "to": "artificial intelligence"
     },
     {
+      "name": "black-box",
+      "description": "usable from the outside while the inner working stays hidden",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
+    },
+    {
       "name": "black-box AI",
       "description": "proprietary AI systems without disclosed training data, open source code or accountability chain, which reproduce a text in its intended reading instead of exposing its weaknesses (concept paper section 6)",
       "from": "artificial intelligence",
@@ -1589,17 +1630,38 @@
       "to": "solution"
     },
     {
+      "name": "poverty research",
+      "description": "research into which measures actually lift people above the extreme poverty line; the solution shown for poverty on the start page",
       "from": "research",
-      "verb": "is a",
-      "to": "solution"
+      "verb": "of",
+      "to": "poverty"
     },
     {
+      "name": "health taxes",
+      "description": "health insurance contributions linked to the economic capacity, so that the healthcare expenditure does not exceed a certain share of the household income (concept paper section 8)",
       "from": "taxes",
+      "verb": "of",
+      "to": "health"
+    },
+    {
+      "name": "education spending",
+      "description": "the public spending on education; the solution shown for education on the start page",
+      "from": "spending",
+      "verb": "of",
+      "to": "education"
+    },
+    {
+      "from": "poverty research",
       "verb": "is a",
       "to": "solution"
     },
     {
-      "from": "spending",
+      "from": "health taxes",
+      "verb": "is a",
+      "to": "solution"
+    },
+    {
+      "from": "education spending",
       "verb": "is a",
       "to": "solution"
     },
@@ -1932,6 +1994,14 @@
       "type": "value_quality"
     },
     {
+      "name": "self-reported",
+      "description": "value quality: stated by the party it is about e.g. a survey answer, a company disclosure or a questionnaire",
+      "from": "reported",
+      "verb": "kind of",
+      "to": "self",
+      "type": "value_quality"
+    },
+    {
       "name": "single measurement",
       "description": "value quality: one observation without a repetition",
       "from": "measurement",
@@ -1971,12 +2041,26 @@
       "to": "quality"
     },
     {
+      "name": "peer-reviewed",
+      "description": "checked by independent experts of the same field before the publication",
+      "from": "reviewed",
+      "verb": "kind of",
+      "to": "peer"
+    },
+    {
       "name": "peer reviewed by quality journal",
       "description": "value quality: published after passing the review of a quality journal",
       "from": "peer-reviewed",
       "verb": "in",
       "to": "quality journal",
       "type": "value_quality"
+    },
+    {
+      "name": "pre-registered",
+      "description": "with the hypothesis and the method fixed before the data is collected",
+      "from": "registered",
+      "verb": "kind of",
+      "to": "pre"
     },
     {
       "name": "pre-registered study",
@@ -2002,6 +2086,13 @@
       "type": "value_quality"
     },
     {
+      "name": "double-blind",
+      "description": "neither the participants nor the researchers know who is in which group",
+      "from": "blind",
+      "verb": "kind of",
+      "to": "double"
+    },
+    {
       "name": "double-blind randomized controlled trial",
       "description": "value quality: a randomized controlled trial where neither the participants nor the researchers know who is in which group",
       "from": "randomized controlled trial",
@@ -2015,6 +2106,14 @@
       "from": "replicated",
       "verb": "kind of",
       "to": "independently",
+      "type": "value_quality"
+    },
+    {
+      "name": "meta-analysis",
+      "description": "combining the numbers of many studies into one estimate with its uncertainty",
+      "from": "analysis",
+      "verb": "kind of",
+      "to": "meta",
       "type": "value_quality"
     },
     {
@@ -2264,10 +2363,11 @@
   ],
   "sources": [
     {
-      "name": "Populist Leaders and the Economy (Kiel Working Paper)",
-      "description": "Journal Article\nPopulist Leaders and the Economy\n\nAmerican Economic Review, 113 (2): 3249-3288 ",
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
-      "type": "pdf"
+      "doi": "10.1257/aer.20202045",
+      "type": "PDF"
     },
     {
       "name": "IMF World Economic Outlook 2024",
@@ -2316,7 +2416,7 @@
         "OLS"
       ],
       "number": "-0.0097",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)"
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)"
     },
     {
       "words": [
@@ -2330,7 +2430,7 @@
         "OLS"
       ],
       "number": "-0.0104",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)"
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)"
     },
     {
       "words": [
@@ -2668,7 +2768,7 @@
         "variance low (system)"
       ],
       "number": "-0.0116",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "80 percent probability range, factor 1.2 on the centre"
     },
     {
@@ -2684,7 +2784,7 @@
         "variance high (system)"
       ],
       "number": "-0.0081",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "80 percent probability range, factor 1.2 on the centre"
     },
     {
@@ -2700,7 +2800,7 @@
         "variance low (system)"
       ],
       "number": "-0.0125",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "80 percent probability range, factor 1.2 on the centre"
     },
     {
@@ -2716,7 +2816,7 @@
         "variance high (system)"
       ],
       "number": "-0.0087",
-      "source": "Populist Leaders and the Economy (Kiel Working Paper)",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "80 percent probability range, factor 1.2 on the centre"
     },
     {
@@ -2973,21 +3073,28 @@
       "name": "global happy time points",
       "description": "convert a share of the global welfare given in percent into happy time points by multiplying it with the number of humans on earth, so that a percent loss or gain can be compared with absolute welfare numbers",
       "expression": "\"htp\" = \"htp\",\"percent\" * \"global\",\"human\",\"population\"",
-      "assigned_word": "htp"
+      "assigned_word": "population"
     },
     {
       "name": "avoided potential loss",
       "description": "the reward of a solution in trillion EUR, the potential loss of the problem multiplied by the share of the loss that the solution is expected to avoid",
       "expression": "\"reward\",\"trillion\",\"EUR\" = \"potential loss\",\"trillion\",\"EUR\" * \"loss reduction\",\"percent\"",
       "latex": "R = L_{pot} \\cdot r",
-      "assigned_word": "reward"
+      "assigned": [
+        "potential loss",
+        "loss reduction"
+      ]
     },
     {
       "name": "reward ratio (formula)",
       "description": "the avoided loss per person year of effort, the potential loss multiplied by the expected loss reduction and divided by the effort needed, to rank the solutions by their leverage",
       "expression": "\"reward ratio\",\"trillion\",\"EUR per person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"loss reduction\",\"percent\" / \"initial effort\",\"person year\"",
       "latex": "\\rho = \\frac{L_{pot} \\cdot r}{E_{init}}",
-      "assigned_word": "reward ratio"
+      "assigned": [
+        "potential loss",
+        "loss reduction",
+        "initial effort"
+      ]
     }
   ],
   "results": [
@@ -3280,8 +3387,8 @@
         "trillion",
         "EUR per person year"
       ],
-      "number": "0.005",
-      "note": "0.55 * 0.05 / 6"
+      "number": "0.009",
+      "note": "0.55 * 0.1 / 6"
     },
     {
       "context": [
@@ -3299,8 +3406,8 @@
         "EUR per person year",
         "variance low (system)"
       ],
-      "number": "0.0003",
-      "note": "0.22 * 0.02 / 15.0"
+      "number": "0.0006",
+      "note": "0.22 * 0.04 / 15.0"
     },
     {
       "context": [
@@ -3318,8 +3425,8 @@
         "EUR per person year",
         "variance high (system)"
       ],
-      "number": "0.0719",
-      "note": "1.38 * 0.125 / 2.4"
+      "number": "0.1438",
+      "note": "1.38 * 0.25 / 2.4"
     },
     {
       "context": [
@@ -3690,7 +3797,7 @@
   "view-validation": [
     {
       "url": "mask=solution priority validation&words=problem,global",
-      "result": "# Global problems ranked by potential loss\n \nCompanion overview to `solution_prio.json`. Global scope, annual values.\nEvery figure is given as centre (low - high). The bounds are the 80 percent\nprobability range and are stored as separate values tagged `variance low (system)` and `variance high (system)`;\na value without a variance bound is the centre.\n \n## Ranking\n \n| rank | problem | potential loss (trillion EUR / year) | solution | loss reduction | initial effort (person year) | reward ratio |\n| ---: | --- | --- | --- | --- | --- | --- |\n| 1 | health | 5.5 (2.2 – 14) | taxes | 10% (4% – 25%) | 6.0 (2.4 – 15) | 0.09 (0.006 – 1.4) |\n| 2 | populism | 4.0 (2.0 – 8.0) | avoid wrong decisions | 100% (40% – 100%) | 8.0 (3.2 – 20) | 0.5 (0.04 – 2.5) |\n| 3 | global warming | 2.2 (0.88 – 5.5) | reduce climate gas emissions | 72.7% (29% – 100%) | 3.0 (1.2 – 7.5) | 0.53 (0.03 – 4.6) |\n| 4 | poverty | 2.0 (1.0 – 4.0) | research | 1% (0.4% – 2.5%) | 10 (4.0 – 25) | 0.002 (0.0002 – 0.03) |\n| 5 | market power | 1.6 (0.64 – 4.0) | market share tax | 30% (12% – 75%) | 2.0 (0.8 – 5.0) | 0.24 (0.02 – 3.8) |\n| 6 | wealth concentration | 1.4 (0.47 – 4.2) | basic income | 30% (12% – 75%) | 5.0 (2.0 – 12) | 0.08 (0.004 – 1.6) |\n| 7 | education | 0.55 (0.22 – 1.4) | spending | 5% (2% – 12.5%) | 6.0 (2.4 – 15) | 0.005 (0.0003 – 0.07) |\n| 8 | biased information | 0.45 (0.15 – 1.4) | Delphi method | 15% (6% – 37.5%) | 4.0 (1.6 – 10) | 0.02 (0.0009 – 0.32) |\n| 9 | disinformation | 0.35 (0.12 – 1.1) | platform regulation | 10% (4% – 25%) | 12 (4.8 – 30) | 0.003 (0.0002 – 0.05) |\n| 10 | GDP mismeasurement | 0.25 (0.1 – 0.62) | gross domestic usage | 100% (40% – 100%) | 4.0 (1.6 – 10) | 0.06 (0.004 – 0.39) |\n| 11 | black-box AI | 0.22 (0.07 – 0.66) | public AI | 50% (20% – 100%) | 20 (8.0 – 50) | 0.005 (0.0003 – 0.08) |\n| 12 | citizen participation | 0.18 (0.06 – 0.54) | fluid democracy | 50% (20% – 100%) | 6.0 (2.4 – 15) | 0.01 (0.0008 – 0.23) |\n| 13 | proprietary software | 0.1 (0.04 – 0.25) | free software | 50% (20% – 100%) | 1.0 (0.4 – 2.5) | 0.05 (0.003 – 0.62) |\n \n## Probability range\n \nThe range is not a measured dispersion. It is derived from the confidence of the\nvalue by a multiplicative factor around the centre, `[x / f, x * f]`:\n \n| kind of value | factor |\n| --- | ---: |\n| taken from a source, not assumed | 1.2 |\n| assumed, confidence at least 0.25 | 2.0 |\n| assumed, confidence 0.15 to 0.25 | 2.5 |\n| assumed, confidence below 0.15 | 3.0 |\n| definitional or structural | 1.5 |\n \nShares are clamped at 1, which is why the loss reduction of populism and of GDP\nmismeasurement has an upper bound equal to its centre and the one of global\nwarming an upper bound of 100%. Confidence values carry no\nrange of their own. The factor table is itself an assumption: it makes the ranges\ncomparable across the file, but it does not make any single range empirical, and\ntwo values with the same factor are not equally well known.\n \n## Reward ratio\n \n`reward ratio = potential loss * loss reduction / initial effort`\n \nThe range of the ratio combines the worst corner (low loss, low reduction, high\neffort) with the best corner (high loss, high reduction, low effort). This is a\ncorner combination and not a convolution, so the interval is far wider than 80\npercent: it assumes the three errors move together, which is the pessimistic\nreading. The ranges of all thirteen problems overlap, so the ranking by reward\nratio is not resolved by this data. Only the distance between populism at the top\nand poverty at the bottom survives the overlap.\n \nThe initial effort remains the weakest column: no source contains it, every\nfigure is an own order of magnitude estimate with a uniform confidence of 0.2.\nThe two loss reduction figures at the share limit are the weakest rows: populism\nassumes that the solution fully offsets the measured GDP decline, which is what\nthe value in `problem_populism.json` implies but is a very strong claim for a\nknowledge infrastructure.\n \nTwo errors of the earlier data should be corrected independently of this table:\nhealth and poverty are swapped both in the potential loss and in the potential\ngain. The htp shares give -0.24 for health and -0.16 for poverty, which yield\n20.4 and 13.6, while the file carried 13.6 for health and 20.4 for poverty.\n"
+      "result": "# Global problems ranked by potential loss\n \nCompanion overview to `solution_prio.json`. Global scope, annual values.\nEvery figure is given as centre (low - high). The bounds are the 80 percent\nprobability range and are stored as separate values tagged `variance low (system)` and `variance high (system)`;\na value without a variance bound is the centre.\n \n## Ranking\n \n| rank | problem | potential loss (trillion EUR / year) | solution | loss reduction | initial effort (person year) | reward ratio |\n| ---: | --- | --- | --- | --- | --- | --- |\n| 1 | health | 5.5 (2.2 – 14) | health taxes | 10% (4% – 25%) | 6.0 (2.4 – 15) | 0.09 (0.006 – 1.4) |\n| 2 | populism | 4.0 (2.0 – 8.0) | avoid wrong decisions | 100% (40% – 100%) | 8.0 (3.2 – 20) | 0.5 (0.04 – 2.5) |\n| 3 | global warming | 2.2 (0.88 – 5.5) | reduce climate gas emissions | 72.7% (29% – 100%) | 3.0 (1.2 – 7.5) | 0.53 (0.03 – 4.6) |\n| 4 | poverty | 2.0 (1.0 – 4.0) | poverty research | 1% (0.4% – 2.5%) | 10 (4.0 – 25) | 0.002 (0.0002 – 0.03) |\n| 5 | market power | 1.6 (0.64 – 4.0) | market share tax | 30% (12% – 75%) | 2.0 (0.8 – 5.0) | 0.24 (0.02 – 3.8) |\n| 6 | wealth concentration | 1.4 (0.47 – 4.2) | basic income | 30% (12% – 75%) | 5.0 (2.0 – 12) | 0.08 (0.004 – 1.6) |\n| 7 | education | 0.55 (0.22 – 1.4) | education spending | 10% (4% – 25%) | 6.0 (2.4 – 15) | 0.009 (0.0006 – 0.14) |\n| 8 | biased information | 0.45 (0.15 – 1.4) | Delphi method | 15% (6% – 37.5%) | 4.0 (1.6 – 10) | 0.02 (0.0009 – 0.32) |\n| 9 | disinformation | 0.35 (0.12 – 1.1) | platform regulation | 10% (4% – 25%) | 12 (4.8 – 30) | 0.003 (0.0002 – 0.05) |\n| 10 | GDP mismeasurement | 0.25 (0.1 – 0.62) | gross domestic usage | 100% (40% – 100%) | 4.0 (1.6 – 10) | 0.06 (0.004 – 0.39) |\n| 11 | black-box AI | 0.22 (0.07 – 0.66) | public AI | 50% (20% – 100%) | 20 (8.0 – 50) | 0.005 (0.0003 – 0.08) |\n| 12 | citizen participation | 0.18 (0.06 – 0.54) | fluid democracy | 50% (20% – 100%) | 6.0 (2.4 – 15) | 0.01 (0.0008 – 0.23) |\n| 13 | proprietary software | 0.1 (0.04 – 0.25) | free software | 50% (20% – 100%) | 1.0 (0.4 – 2.5) | 0.05 (0.003 – 0.62) |\n \n## Probability range\n \nThe range is not a measured dispersion. It is derived from the confidence of the\nvalue by a multiplicative factor around the centre, `[x / f, x * f]`:\n \n| kind of value | factor |\n| --- | ---: |\n| taken from a source, not assumed | 1.2 |\n| assumed, confidence at least 0.25 | 2.0 |\n| assumed, confidence 0.15 to 0.25 | 2.5 |\n| assumed, confidence below 0.15 | 3.0 |\n| definitional or structural | 1.5 |\n \nShares are clamped at 1, which is why the loss reduction of populism and of GDP\nmismeasurement has an upper bound equal to its centre and the one of global\nwarming an upper bound of 100%. Confidence values carry no\nrange of their own. The factor table is itself an assumption: it makes the ranges\ncomparable across the file, but it does not make any single range empirical, and\ntwo values with the same factor are not equally well known.\n \n## Reward ratio\n \n`reward ratio = potential loss * loss reduction / initial effort`\n \nThe range of the ratio combines the worst corner (low loss, low reduction, high\neffort) with the best corner (high loss, high reduction, low effort). This is a\ncorner combination and not a convolution, so the interval is far wider than 80\npercent: it assumes the three errors move together, which is the pessimistic\nreading. The ranges of all thirteen problems overlap, so the ranking by reward\nratio is not resolved by this data. Only the distance between populism at the top\nand poverty at the bottom survives the overlap.\n \nThe initial effort remains the weakest column: no source contains it, every\nfigure is an own order of magnitude estimate with a uniform confidence of 0.2.\nThe two loss reduction figures at the share limit are the weakest rows: populism\nassumes that the solution fully offsets the measured GDP decline, which is what\nthe value in `problem_populism.json` implies but is a very strong claim for a\nknowledge infrastructure.\n \nTwo errors of the earlier data should be corrected independently of this table:\nhealth and poverty are swapped both in the potential loss and in the potential\ngain. The htp shares give -0.24 for health and -0.16 for poverty, which yield\n20.4 and 13.6, while the file carried 13.6 for health and 20.4 for poverty.\n"
     }
   ]
 }

@@ -65,6 +65,7 @@ include_once paths::EXPORT . 'export_type_list.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_FORMULA . 'figure.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::MODEL_FORMULA . 'formula_db.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
 include_once paths::MODEL_GROUP . 'group.php';
@@ -76,6 +77,7 @@ include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_multi.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_value.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -83,11 +85,14 @@ include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'element_types.php';
+include_once paths::SHARED_TYPES . 'verbs.php';
 //include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -109,6 +114,7 @@ use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\expression;
 use Zukunft\ZukunftCom\main\php\cfg\formula\figure;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_cache;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
@@ -119,17 +125,20 @@ use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
-use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\element_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -188,6 +197,12 @@ class result extends sandbox_value
         sql_type::MOST->value => [sql_type::PRIME, sql_type::MAIN],
         sql_type::BIG->value => [sql_type::PRIME, sql_type::MAIN, sql_type::MOST],
     ];
+
+    // the decimals that a recalculation repeats: a stored number has six, e.g. the calc-validation numbers of an
+    // import, and may be cut, so a difference below one unit of the fifth decimal is no change (differs_from_stored)
+    const int UPDATE_DECIMALS = 5;
+    // the significant digits of a float calculation, below which the difference of a big number is only noise
+    const int UPDATE_SIGNIFICANT_DIGITS = 12;
 
 
     /*
@@ -298,6 +313,11 @@ class result extends sandbox_value
             }
             $this->set_number($db_row[sandbox_multi::FLD_VALUE]);
             $this->set_owner_id($db_row[user_db::FLD_ID]);
+            // a list joins the row of the user, whose number is then the number above (save_user_row)
+            $this->usr_cfg_id = null;
+            if (isset($db_row[sandbox::FLD_CHANGE_USER])) {
+                $this->usr_cfg_id = (int)$db_row[sandbox::FLD_CHANGE_USER];
+            }
             $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]));
             $this->last_val_update = $lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]);
             // the groups of the row may differ from a previous load of this object
@@ -395,7 +415,7 @@ class result extends sandbox_value
             $phr_lst = new phrase_list($this->get_user());
             $phr_lst->import_mapper($in_ex_json[json_fields::WORDS], $msg, $dto);
             if ($msg->is_ok()) {
-                $phr_grp = $phr_lst->get_grp_id(false);
+                $phr_grp = $phr_lst->get_grp_id($msg, false);
                 $this->set_grp($phr_grp);
             }
         }
@@ -404,8 +424,11 @@ class result extends sandbox_value
             $src_phr_lst = new phrase_list($this->get_user());
             $src_phr_lst->import_mapper($in_ex_json[json_fields::CONTEXT], $msg, $dto);
             if ($msg->is_ok()) {
-                $src_grp = $src_phr_lst->get_grp_id(false);
-                $this->set_src_grp($src_grp);
+                $src_grp = $src_phr_lst->get_grp_id($msg, false);
+                // an empty context has no group, which get_grp_id reports
+                if ($src_grp != null) {
+                    $this->set_src_grp($src_grp);
+                }
             }
         }
 
@@ -1134,6 +1157,10 @@ class result extends sandbox_value
                 $load_sql = fn(sql_creator $sc, sql_type $typ) => $this->load_sql_by_grp_moved($sc, $grp, $typ);
                 $result = $this->load_moved($load_sql, $msg);
             }
+            // e.g. an operand of the formula of the user reads the result of the user (element_group::add_figure)
+            if ($result) {
+                $this->load_user_row($msg);
+            }
         }
 
         return $result;
@@ -1240,7 +1267,7 @@ class result extends sandbox_value
 
         if ($phr_lst->is_valid()) {
             $this->reset(true);
-            $grp = $phr_lst->get_grp_id();
+            $grp = $phr_lst->get_grp_id($msg);
             $result = $this->load_by_grp($grp, $msg);
         } else {
             log_err('The result phrase list and the user must be set ' .
@@ -1639,19 +1666,6 @@ class result extends sandbox_value
         return $parts_json;
     }
 
-    /**
-     * update the formulas objects based on the id
-     */
-    private function load_formula(user_message $msg): void
-    {
-        if ($this->frm->id() > 0) {
-            log_debug('for user ' . $this->get_user()->name);
-            $frm = new formula($this->get_user());
-            $frm->load_by_id($this->frm->id(), $msg);
-            $this->frm = $frm;
-        }
-    }
-
 
     /*
      * im- and export
@@ -1681,45 +1695,46 @@ class result extends sandbox_value
             $do_save = false;
         }
 
-        // TODO Prio 0 switch to a key_exists
-        foreach ($in_ex_json as $key => $res) {
-
-            // the phrases of the result
-            if ($key == json_fields::WORDS) {
-                $phr_lst = new phrase_list($this->get_user());
-                if ($phr_lst->import_lst($res, $msg)) {
-                    $phr_grp = $phr_lst->get_grp_id($do_save);
+        // the phrases of the result, with the group saved if the database is open, which the mapper does not
+        if (array_key_exists(json_fields::WORDS, $in_ex_json)) {
+            $phr_lst = new phrase_list($this->get_user());
+            if ($phr_lst->import_lst($in_ex_json[json_fields::WORDS], $msg)) {
+                $phr_grp = $phr_lst->get_grp_id($msg, $do_save);
+                // an empty list has no group, which get_grp_id reports
+                if ($phr_grp != null) {
                     log_debug('got word group ' . $phr_grp->dsp_id());
                     $this->set_grp($phr_grp);
                     log_debug('set grp id to ' . $this->grp_id());
                 }
             }
+        }
 
-            // the phrases used to calculate the result
-            if ($key == json_fields::CONTEXT) {
-                $phr_lst = new phrase_list($this->get_user());
-                if ($phr_lst->import_lst($res, $msg)) {
-                    $phr_grp = $phr_lst->get_grp_id($do_save);
+        // the phrases used to calculate the result
+        if (array_key_exists(json_fields::CONTEXT, $in_ex_json)) {
+            $phr_lst = new phrase_list($this->get_user());
+            if ($phr_lst->import_lst($in_ex_json[json_fields::CONTEXT], $msg)) {
+                $phr_grp = $phr_lst->get_grp_id($msg, $do_save);
+                // an empty context has no group, which get_grp_id reports
+                if ($phr_grp != null) {
                     log_debug('got context ' . $phr_grp->dsp_id());
                     $this->set_src_grp($phr_grp);
                     log_debug('set grp id to ' . $this->src_grp_id());
                 }
             }
+        }
 
-            /*
-            if ($key == exp_obj::FLD_TIMESTAMP) {
-                if (str_to_time($res)) {
-                    $this->time_stamp = get_datetime($res, $this->dsp_id(), 'JSON import');
-                } else {
-                    log_err('Cannot add timestamp ' . $res . ' when importing ' . $this->dsp_id(), 'value->import_obj');
-                }
+        /*
+        if ($key == exp_obj::FLD_TIMESTAMP) {
+            if (str_to_time($res)) {
+                $this->time_stamp = get_datetime($res, $this->dsp_id(), 'JSON import');
+            } else {
+                log_err('Cannot add timestamp ' . $res . ' when importing ' . $this->dsp_id(), 'value->import_obj');
             }
-            */
+        }
+        */
 
-            if ($key == json_fields::NUMBER) {
-                $this->set_number($res);
-            }
-
+        if (array_key_exists(json_fields::NUMBER, $in_ex_json)) {
+            $this->set_number($in_ex_json[json_fields::NUMBER]);
         }
 
         // save the result in the database
@@ -2012,58 +2027,249 @@ class result extends sandbox_value
         return $result;
     }
 
-    // update the result of this result (without loading or saving)
-    function update(user_message $msg): void
+    /**
+     * calculate this stored result again and save only its own number, so that e.g. a check result of the import
+     * keeps its group (job::exe_val_upd); calculated of a user value or user result, the number is saved as the
+     * row of the user, and a row of the user that the standard numbers give again is removed
+     *
+     * @param bool $std_changed true if the standard value has changed, so the standard result may be saved; false for
+     *                          the job of a user value, which saves or removes only the row of its user
+     * @param formula_cache $frm_cac the formulas, their terms and the candidates of an operand read once per job
+     * @param user_message $msg to report why the result cannot be calculated
+     * @return void
+     */
+    function update(bool $std_changed, formula_cache $frm_cac, user_message $msg): void
     {
-        log_debug('result->update ' . $this->dsp_id());
-        // check parameters
         if ($this->phr_lst()->is_empty()) {
-            log_err("Phrase list is missing.", "result->update");
+            log_err_msg('the result ' . $this->dsp_id() . ' is not calculated again, because its phrase list is missing', $msg);
         } elseif ($this->frm->id() <= 0) {
-            log_err("Formula ID is missing.", "result->update");
+            log_err_msg('the result ' . $this->dsp_id() . ' is not calculated again, because its formula id is missing', $msg);
         } else {
-            // prepare update
             $this->load_phrases($msg);
-            $this->load_formula($msg);
-
-            $frm = $this->frm;
-            $phr_lst = $this->src_grp->phrase_list();
-            $frm->calc($phr_lst, $msg);
-
-            //$this->save_if_updated ();
-            log_debug('result->update ' . $this->dsp_id() . ' to ' . $this->number() . ' done');
+            $this->frm = $frm_cac->formula($this->frm->id(), $msg);
+            $calc = $this->calculated($frm_cac, $msg);
+            if ($calc !== null) {
+                $this->save_calculated($calc, $std_changed, $msg);
+            }
         }
     }
 
-    // TODO Prio 0 review
-    private function save_without_time(): string
+    /**
+     * save the calculated number only for a real difference or if the row of the user is not needed any more, and a
+     * standard number only for a change of the standard value, so that the job of a user value leaves the standard
+     * results of the other users as they are
+     *
+     * @param result $calc the result calculated again with its number and whether it uses a number of the user
+     * @param bool $std_changed true if the standard result may be saved, false if only the row of the user
+     * @param user_message $msg to report a problem of the save
+     * @return void
+     */
+    private function save_calculated(result $calc, bool $std_changed, user_message $msg): void
     {
-        $msg = new user_message(); // a local buffer only to build the returned message text
-        $res_no_time = $this->clone_all();
-        // $res_no_time->time_phr = null;
-        $res_no_time->save($msg);
-        return $msg->get_last_message();
+        $is_std = $calc->is_std();
+        $user_row_obsolete = ($is_std and $this->has_usr_cfg());
+        if ($is_std and !$std_changed) {
+            // the standard numbers give the standard result again e.g. after the user has removed the user value
+            if ($user_row_obsolete) {
+                $this->del_user_row($msg);
+            }
+        } elseif ($user_row_obsolete or $this->differs_from_stored($calc->number())) {
+            $this->set_number($calc->number());
+            $this->is_std = $is_std;
+            $this->save($msg);
+        }
     }
 
+    /**
+     * compared by the difference like the import validation (data_object::CALC_VALIDATION_DECIMALS), because a stored
+     * number may be cut e.g. the walk target of SCHP just below the tie, and a big number carries the noise of a float
+     *
+     * @param float|null $calculated the number of this result calculated again
+     * @return bool true if the calculated number is a real change of the stored number of this result
+     */
+    function differs_from_stored(?float $calculated): bool
+    {
+        $stored = $this->number();
+        $result = true;
+        if (is_numeric($stored) and $calculated !== null) {
+            $decimals_limit = pow(10, -self::UPDATE_DECIMALS);
+            $noise_limit = abs((float)$stored) * pow(10, -self::UPDATE_SIGNIFICANT_DIGITS);
+            $result = (abs($calculated - (float)$stored) >= max($decimals_limit, $noise_limit));
+        }
+        return $result;
+    }
 
     /**
-     * @return bool true if a value without time is already saved
+     * the stored results that use this result: those of its own row whose source group has all phrases of this result
+     * (result_list::load_depending) and those of each follower row whose formula reads it with "prior", e.g. the walk
+     * target and the deviation of LISN for the deviation of LISP, but not the walk target of LISP
+     *
+     * @param formula_cache $frm_cac the formulas and their results read once per value update job
+     * @param user_message $msg to report a problem of the load
+     * @return result_list the results that a change of this result calculates again (value_base::update_depending)
+     */
+    function res_lst_depending(formula_cache $frm_cac, user_message $msg): result_list
+    {
+        $res_lst = new result_list($this->get_user());
+        $res_lst->load_depending($this->phr_lst(), false, $frm_cac, $msg);
+        foreach ($this->follower_rows($msg) as $row_lst) {
+            $res_lst->load_depending($row_lst, true, $frm_cac, $msg);
+        }
+        return $res_lst;
+    }
+
+    /**
+     * @param array $phr_ids the phrase ids of a changed value or result
+     * @return bool true if the source group of this result has all the phrases, so the result is calculated of them
+     */
+    function has_source_phrases(array $phr_ids): bool
+    {
+        $result = false;
+        if ($this->src_grp->is_id_set()) {
+            $grp_id = new group_id();
+            $src_ids = $grp_id->get_array($this->src_grp->id());
+            $result = (array_diff($phr_ids, $src_ids) == []);
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the load
+     * @return array per phrase of this result that has a follower in its "is follower of" chain the phrases of this
+     *               result with the follower instead, e.g. LISN, cumulative deviation, first child portfolio and CHF
+     *               for the deviation of LISP
+     */
+    private function follower_rows(user_message $msg): array
+    {
+        global $sys;
+        $phr_lst = $this->phr_lst();
+        $trp_lst = new triple_list($this->get_user());
+        $trp_lst->load_by_phr_lst($phr_lst, $msg, $sys->verb(verbs::FOLLOW), foaf_direction::BOTH);
+        $result = [];
+        foreach ($trp_lst->lst() as $trp) {
+            $before = $trp->get_to();
+            $follower = $trp->get_from();
+            if ($phr_lst->does_contain($before) and !$phr_lst->does_contain($follower)) {
+                $before_lst = new phrase_list($this->get_user());
+                $before_lst->add($before);
+                $row_lst = clone $phr_lst;
+                $row_lst->remove($before_lst);
+                $row_lst->add($follower);
+                $result[] = $row_lst;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the number of this result calculated with its row as the context, so that the result gets its group again, and
+     * with its stored source group as the limit of the selection, because the numbers of e.g. a walk row are not all
+     * of the row
+     *
+     * @param formula_cache $frm_cac the terms of the formula and the candidates of an operand read once per job
+     * @param user_message $msg to report why the row gives not one number
+     * @return result|null the one result with a number that the formula gives for the row, with is_std false if a
+     *                     number of the user is used, null if the row gives none or several
+     */
+    private function calculated(formula_cache $frm_cac, user_message $msg): ?result
+    {
+        $limit = $this->src_grp->phrase_list();
+        if ($limit->is_empty()) {
+            $limit = null;
+        }
+        $res_add_phr_lst = null;
+        $has_result_phrases = false;
+        $row = $this->calc_row($msg);
+        $res_lst = $this->frm->build_result_list($row, $msg, $res_add_phr_lst, $has_result_phrases, $limit, $frm_cac);
+        $with_number = [];
+        foreach ($res_lst->lst() as $res) {
+            if (!$res->val_missing and $res->number() !== null) {
+                $with_number[] = $res;
+            }
+        }
+        $result = null;
+        if (count($with_number) == 1) {
+            $result = $with_number[0];
+        } else {
+            $msg->add(msg_id::RESULT_RECALC_NOT_ONE_NUMBER, [
+                msg_id::VAR_NAME => $this->name(),
+                msg_id::VAR_COUNTER => count($with_number)
+            ]);
+        }
+        return $result;
+    }
+
+    /**
+     * the context of a recalculation of this result: its phrases without those that the formula adds to a result,
+     * which are the phrases left of the equation sign and the name word of the formula (formula::save_calc_result),
+     * e.g. LISN, first child portfolio and CHF for the cumulative deviation of LISN
+     *
+     * @param user_message $msg to report a problem of the load
+     * @return phrase_list the phrases of the row of this result
+     */
+    function calc_row(user_message $msg): phrase_list
+    {
+        $added = new phrase_list($this->get_user());
+        $exp = new expression($this->frm);
+        $exp->set_ref_text($this->frm->ref_text, $msg);
+        if ($exp->is_valid($msg)) {
+            foreach ($exp->load_result_phrases($msg)->lst() as $phr) {
+                $added->add($phr);
+            }
+        }
+        // without the automatic fix, because the row is only read
+        $this->frm->reload_wrd($msg, false);
+        if ($this->frm->name_phr != null) {
+            $added->add($this->frm->name_phr);
+        }
+        $result = clone $this->phr_lst();
+        $result->remove($added);
+        return $result;
+    }
+
+    /**
+     * save a copy of this result as the result without time, which is shown if the user asks e.g. for the
+     * inhabitants of a city without a year; called by save_if_updated if the time of this result is the
+     * default time or if no result without time is saved yet for its phrase group
+     * @param phrase_list $lst_ex_time the phrases of this result without the time phrases
+     * @param user_message $msg to collect the problems of the save
+     * @return bool true if the result without time has been saved
+     */
+    private function save_without_time(phrase_list $lst_ex_time, user_message $msg): bool
+    {
+        $res_no_time = $this->clone_all();
+        $res_no_time->set_grp($lst_ex_time->get_grp_id($msg));
+        return $res_no_time->save($msg);
+    }
+
+    /**
+     * @param phrase_list $lst_ex_time the phrases of this result without the time phrases
+     * @return bool true if this result has a time phrase and at least one other phrase, so that it can be saved without time
+     */
+    private function can_be_saved_without_time(phrase_list $lst_ex_time): bool
+    {
+        $has_time = ($lst_ex_time->count() < $this->grp()->phrase_list()->count());
+        return ($has_time and !$lst_ex_time->is_empty());
+    }
+
+    /**
+     * @param phrase_list $lst_ex_time the phrases of this result without the time phrases
+     * @param user_message $msg to collect the problems of the load
+     * @return bool true if no result without time is saved yet
      *
      * e.g. if the user asks for the inhabitants of the city of zurich and does not specify the time
      *      the guess is that the user wants the latest reported number
-     *      so this function will return false if the latest reported number is not yet saved in the database
+     *      so this function will return true if the latest reported number is not yet saved in the database
      */
     // TODO Prio 2 add check
-    private function has_no_time_value(user_message $msg): bool
+    private function has_no_time_value(phrase_list $lst_ex_time, user_message $msg): bool
     {
-        $res_check = $this->clone_all();
-        $phr_lst_ex_time = $res_check->grp()->phrase_list();
-        $phr_lst_ex_time->ex_time($msg);
-        return !$res_check->load_by_phr_lst($phr_lst_ex_time, $msg);
+        $res_check = new result($this->get_user());
+        return !$res_check->load_by_phr_lst($lst_ex_time, $msg);
     }
 
     // check if a single formula result needs to be saved to the database
-    // TODO Prio 0 review
+    // TODO Prio 1 add a job trigger to update the depending results
     function save_if_updated(user_message $msg, bool $has_result_phrases = false): bool
     {
         global $debug;
@@ -2104,10 +2310,10 @@ class result extends sandbox_value
                     }
                 }
                 // check the formula result consistency
-                if (!$this->grp()->phrase_list()->is_empty()) {
+                if ($this->grp()->phrase_list()->is_empty()) {
                     log_warning('The result phrases for ' . $this->dsp_id() . ' are missing.', 'result->save_if_updated');
                 }
-                if (!$this->src_grp->phrase_list()->is_empty()) {
+                if ($this->src_grp->phrase_list()->is_empty()) {
                     log_warning('The source phrases for ' . $this->dsp_id() . ' are missing.', 'result->save_if_updated');
                 }
 
@@ -2122,15 +2328,8 @@ class result extends sandbox_value
                     }
                 }
 
-                // e.g. if the formula is a division and the values used have a measure word like meter or CHF, the result is only in percent, but not in meter or CHF
-                // simplified version, that needs to be review to handle more complex formulas
-                if (str_contains($this->frm->ref_text_r, chars::DIV)) {
-                    log_debug('check measure ' . $this->grp()->phrase_list()->dsp_id());
-                    if ($this->grp()->phrase_list()->has_measure($msg)) {
-                        $this->grp()->phrase_list()->ex_measure($msg);
-                        log_debug('measure removed from words ' . $this->grp()->phrase_list()->dsp_id());
-                    }
-                }
+                // the measure words of a division are removed by formula::apply_result_phrases before the result
+                // phrases are added, so that a unit that the formula names stays the unit of the result
 
                 // build the formula result object
                 //$this->frm_id = $this->frm->id();
@@ -2138,7 +2337,8 @@ class result extends sandbox_value
                 log_debug('save "' . $this->number() . '" for ' . $this->grp()->phrase_list()->dsp_id());
 
                 // get the default time for the phrases e.g. if the increase for ABB sales is calculated the last reported sales increase is assumed
-                $lst_ex_time = $this->grp()->phrase_list();
+                // a copy, because ex_time removes the time phrases from the list itself
+                $lst_ex_time = clone $this->grp()->phrase_list();
                 $lst_ex_time->ex_time($msg);
                 $res_default_time = $lst_ex_time->assume_time($msg); // must be the same function called used in 2num
                 if (isset($res_default_time)) {
@@ -2150,23 +2350,18 @@ class result extends sandbox_value
                 if ($this->number() == null) {
                     log_info('No result calculated for "' . $this->frm->name() . '" based on ' . $this->src_grp->phrase_list()->dsp_id() . ' for user ' . $this->get_user()->id . '.', "result->save_if_updated");
                 } else {
-                    // save the default value if the result time is the "newest"
-                    if (isset($res_default_time)) {
-                        log_debug('check if result time ' . $this->grp()->time($msg)->dsp_id() . ' is the default time ' . $res_default_time->dsp_id());
-                        if ($this->grp()->time($msg)->id() == $res_default_time->id()) {
-                            // if there is not yet a general value for all user, save it now
-                            $result .= $this->save_without_time();
+                    // save the result
+                    $result = $this->save($msg);
+                    $res_id = $this->id();
+
+                    // and a copy without time e.g. the inhabitants of a city without the year, but only if the time
+                    // of this result is the "newest" or if no result without time is saved yet for the phrase group
+                    if ($result and $this->can_be_saved_without_time($lst_ex_time)) {
+                        $is_newest = ($res_default_time != null and $this->grp()->time($msg)->id() == $res_default_time->id());
+                        if ($is_newest or $this->has_no_time_value($lst_ex_time, $msg)) {
+                            $result = $this->save_without_time($lst_ex_time, $msg);
                         }
                     }
-
-                    // save the value without time if no value without time is yet saved for the phrase group
-                    if ($this->has_no_time_value($msg)) {
-                        $result .= $this->save_without_time();
-                    }
-
-                    // save the result
-                    $this->save($msg);
-                    $res_id = $this->id();
 
                     if ($debug > 0) {
                         $debug_txt = 'result = ' . $this->number() . ' saved for ' . $this->grp()->phrase_list()->name_linked();
@@ -2242,7 +2437,12 @@ class result extends sandbox_value
 
             // if value exists, check it an update is needed
             // updates of results are not logged because they could be reproduced
-            if ($row_found) {
+            if (!$this->is_std and $row_found) {
+                // calculated of a number of the user, so the standard result of all other users stays; without a
+                // standard row the result of the user is the first one and so the standard result, because the lists
+                // read a row of a user only together with its standard row
+                $this->save_user_row($msg);
+            } elseif ($row_found) {
                 if ($db_con->sf($db_val) <> $db_con->sf($this->number())) {
                     $msg_txt = 'update result ' . sandbox_multi::FLD_VALUE . ' to ' . $this->number()
                         . ' from ' . $db_val . ' for ' . $this->dsp_id();
@@ -2268,11 +2468,105 @@ class result extends sandbox_value
                     $msg->set_db_row_id($row_id);
                 }
             }
+            // the standard numbers give the standard result again e.g. after the user has removed the user value
+            if ($this->is_std and $this->has_usr_cfg()) {
+                $this->del_user_row($msg);
+            }
         }
 
         log_debug("id (" . $msg->get_row_id() . ")");
         return $msg->is_ok();
 
+    }
+
+    /**
+     * save the number of this result as the row of its user, which overwrites the standard result only for this user
+     * (result_list::load_by_frm, load_by_grp); not logged, because a result can be calculated again
+     *
+     * @param user_message $msg to report a problem of the save
+     * @return void
+     */
+    private function save_user_row(user_message $msg): void
+    {
+        global $db_con;
+        $db_con->set_class(result::class);
+        $sc = $db_con->sql_creator();
+        $sc_par_lst = new sql_type_list([sql_type::USER]);
+        if ($this->has_usr_cfg()) {
+            // compared with the same result without a number, so that only the number and its time are updated
+            $db_row = clone $this;
+            $db_row->set_number(null);
+            $qp = $this->sql_update($sc, $db_row, $msg, $sc_par_lst);
+            $db_con->update($qp, 'update user result ' . $this->dsp_id(), $msg);
+        } else {
+            $qp = $this->sql_insert($sc, $msg, $sc_par_lst);
+            if ($db_con->insert($qp, 'insert user result ' . $this->dsp_id(), $msg)) {
+                $this->usr_cfg_id = $this->get_user()->id;
+            }
+        }
+    }
+
+    /**
+     * remove the row of the user, because the user gets the standard result again; without a change log, because the
+     * row is derived: it is only removed for its own user and only after the calculation has given the standard
+     * result (update)
+     *
+     * @param user_message $msg to report a problem of the delete
+     * @return void
+     */
+    private function del_user_row(user_message $msg): void
+    {
+        global $db_con;
+        $db_con->set_class(result::class);
+        $sc = $db_con->sql_creator();
+        $qp = $this->sql_delete_user_no_log($sc, $msg);
+        $db_con->delete($qp, 'del user result ' . $this->dsp_id(), $msg);
+        if ($msg->is_ok()) {
+            $this->usr_cfg_id = null;
+        }
+    }
+
+    /**
+     * the delete of the row of the user without change log, an exception of docs/llm/architecture.md: the row is
+     * derived data (def::CLASSES_NO_CHANGE_LOG user_result*); public, because the statement must match its fixture
+     * result_delete_user.sql, so it is unit tested
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param user_message $msg to collect the problems of the sql creation
+     * @return sql_par the delete of the row of the user of this result
+     */
+    function sql_delete_user_no_log(sql_creator $sc, user_message $msg): sql_par
+    {
+        return $this->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+    }
+
+    /**
+     * apply the row of the user to this standard result e.g. the deviation of LISP calculated of the stock price of
+     * the user (save_user_row)
+     *
+     * @param user_message $msg to report a problem of the load
+     * @return void
+     */
+    private function load_user_row(user_message $msg): void
+    {
+        global $db_con;
+        $qp = $this->load_sql_user_changes($db_con->sql_creator());
+        $db_row = $db_con->get1($qp, $msg);
+        if ($db_row !== false and $db_row !== null and $db_row !== []) {
+            $usr_number = $db_row[sandbox_multi::FLD_VALUE] ?? null;
+            if ($usr_number !== null) {
+                $this->set_number((float)$usr_number);
+                $this->usr_cfg_id = $this->get_user()->id;
+            }
+        }
+    }
+
+    /**
+     * @return array the fields of the row of a user, with the number, which is the reason of the row (load_user_row)
+     */
+    protected function all_sandbox_fields(): array
+    {
+        return [sandbox_multi::FLD_VALUE, ...parent::all_sandbox_fields()];
     }
 
     /**

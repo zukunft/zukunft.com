@@ -9,9 +9,6 @@
       "description": "artificial intelligence system that modifies, augments or generates message content"
     },
     {
-      "name": "AI-mediated"
-    },
-    {
       "name": "assumed"
     },
     {
@@ -43,7 +40,13 @@
       "name": "maxim"
     },
     {
-      "name": "never-use"
+      "name": "mediated"
+    },
+    {
+      "name": "never"
+    },
+    {
+      "name": "other"
     },
     {
       "name": "overt",
@@ -60,7 +63,8 @@
       "plural": "replies"
     },
     {
-      "name": "self-other"
+      "name": "self",
+      "description": "of oneself"
     },
     {
       "name": "shift"
@@ -84,6 +88,24 @@
     }
   ],
   "triples": [
+    {
+      "name": "AI-mediated",
+      "from": "mediated",
+      "verb": "kind of",
+      "to": "AI"
+    },
+    {
+      "name": "never-use",
+      "from": "use",
+      "verb": "kind of",
+      "to": "never"
+    },
+    {
+      "name": "self-other",
+      "from": "self",
+      "verb": "and",
+      "to": "other"
+    },
     {
       "name": "AI-mediated communication",
       "from": "communication",
@@ -255,7 +277,7 @@
       "words": [
         "AI-mediated communication",
         "interpersonal closeness rating",
-        "confidence value"
+        "confidence"
       ],
       "number": "0.5",
       "description": "confidence in AI-generated language undermining social attractiveness."
@@ -301,7 +323,7 @@
       "words": [
         "expectation shift hypothesis",
         "AI-mediated communication",
-        "confidence value"
+        "confidence"
       ],
       "number": "0.35",
       "description": "confidence in the expectation shift hypothesis."
@@ -319,7 +341,7 @@
       "words": [
         "never-use maxim",
         "AI-mediated communication",
-        "confidence value"
+        "confidence"
       ],
       "number": "0.2",
       "description": "confidence in the never-use maxim."

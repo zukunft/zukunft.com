@@ -38,7 +38,10 @@
       "name": "tonne"
     },
     {
-      "name": "CO2-eq"
+      "name": "equivalent"
+    },
+    {
+      "name": "CO2"
     },
     {
       "name": "EUR"
@@ -270,7 +273,13 @@
       "name": "Kazakhstan"
     },
     {
-      "name": "European Union"
+      "name": "Europe"
+    },
+    {
+      "name": "union"
+    },
+    {
+      "name": "political"
     },
     {
       "name": "coal"
@@ -316,8 +325,11 @@
       "name": "default"
     },
     {
-      "name": "mark-up",
-      "description": "an amount added on top of a base value, e.g. the surcharge on a default value that makes verified actual data the cheaper option"
+      "name": "mark",
+      "description": "a sign or a value set on something, e.g. a price set on a good"
+    },
+    {
+      "name": "up"
     },
     {
       "name": "CN",
@@ -346,7 +358,12 @@
       "name": "crude"
     },
     {
-      "name": "flat-rolled"
+      "name": "flat",
+      "description": "level and thin compared with the width, e.g. a sheet or a plate"
+    },
+    {
+      "name": "rolled",
+      "description": "formed by passing between rollers, e.g. steel pressed to a sheet"
     },
     {
       "name": "unwrought"
@@ -360,9 +377,6 @@
     },
     {
       "name": "coil"
-    },
-    {
-      "name": "hot-rolled"
     },
     {
       "name": "coke",
@@ -415,12 +429,11 @@
       "name": "carriage"
     },
     {
-      "name": "pre-carriage",
-      "description": "the transport of a good from the producer to the port or the terminal of the main carriage"
+      "name": "pre"
     },
     {
-      "name": "on-carriage",
-      "description": "the transport of a good from the port or the terminal of the main carriage to the receiver"
+      "name": "on",
+      "description": "onwards, further from a point"
     },
     {
       "name": "main"
@@ -611,6 +624,12 @@
       "description": "the embedded emission of one tonne of a good, determined from the actual data of the installation or by a default value (Annex IV)"
     },
     {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
       "name": "tonne CO2-eq",
       "from": "tonne",
       "verb": "of",
@@ -707,6 +726,19 @@
       "verb": "kind of",
       "to": "origin",
       "description": "the country in which a good has been produced"
+    },
+    {
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
+      "verb": "of",
+      "to": "Europe"
     },
     {
       "name": "origin country carbon price",
@@ -876,6 +908,13 @@
       "description": "the default value of the specific embedded emission of a good and its precursors that may be used instead of verified actual data"
     },
     {
+      "name": "mark-up",
+      "from": "mark",
+      "verb": "kind of",
+      "to": "up",
+      "description": "an amount added on top of a base value, e.g. the surcharge on a default value that makes verified actual data the cheaper option"
+    },
+    {
       "name": "default mark-up",
       "from": "mark-up",
       "verb": "of",
@@ -917,6 +956,18 @@
       "verb": "kind of",
       "to": "EAF",
       "description": "carbon steel made in an electric arc furnace, the benchmark product of the EU ETS for the scrap based route"
+    },
+    {
+      "name": "flat-rolled",
+      "from": "rolled",
+      "verb": "kind of",
+      "to": "flat"
+    },
+    {
+      "name": "hot-rolled",
+      "from": "rolled",
+      "verb": "kind of",
+      "to": "hot"
     },
     {
       "name": "flat-rolled steel",
@@ -997,6 +1048,20 @@
       "verb": "kind of",
       "to": "main",
       "description": "the longest leg of a transport chain, e.g. the sea transport between two ports"
+    },
+    {
+      "name": "pre-carriage",
+      "from": "carriage",
+      "verb": "kind of",
+      "to": "pre",
+      "description": "the transport of a good from the producer to the port or the terminal of the main carriage"
+    },
+    {
+      "name": "on-carriage",
+      "from": "carriage",
+      "verb": "kind of",
+      "to": "on",
+      "description": "the transport of a good from the port or the terminal of the main carriage to the receiver"
     },
     {
       "name": "bulk carrier",
@@ -1341,6 +1406,16 @@
       "name": "GLEC Framework",
       "description": "the Global Logistics Emissions Council framework of the Smart Freight Centre for the calculation of the emissions of transport; the transport intensities by mode are an order of magnitude after it",
       "url": "https://www.smartfreightcentre.org/en/our-programs/global-logistics-emissions-council/calculate-report-glec-framework/"
+    },
+    {
+      "name": "CBAM default values transitional period 2023",
+      "description": "European Commission DG TAXUD (22 December 2023). Default values for the transitional period of the CBAM between 1 October 2023 and 31 December 2025, JRC estimates of the direct / indirect / total emission in tonne CO2e per tonne of good: sintered ore 2601 12 00 0.31/0.05/0.36 and pig iron 7201 1.90/0.17/2.07 (p. 7), cement clinker 2523 10 00 0.83/0.04/0.87 and other Portland cement 2523 29 00 0.81/0.06/0.87 (p. 16), nitric acid 2808 00 00 2.56/0.05/2.60 and ammonia 2814 2.68/0.14/2.82 (p. 17), unwrought aluminium 7601 2.36/8.14/10.49 (p. 19), hydrogen 2804 10 00 10.4/0.0/10.4 (p. 21).",
+      "url": "https://taxation-customs.ec.europa.eu/system/files/2023-12/Default%20values%20transitional%20period.pdf"
+    },
+    {
+      "name": "ICAP Türkiye ETS pilot 2026",
+      "description": "International Carbon Action Partnership (8 September 2026). Türkiye's Carbon Market Board clarifies initial national ETS pilot design: the pilot phase runs from 2026 through 2027 with a free allocation rate of 100 percent for all pilot sectors, and covered entities face only a reporting obligation in 2026.",
+      "url": "https://icapcarbonaction.com/en/news/turkiyes-carbon-market-board-clarifies-initial-national-ets-pilot-design"
     }
   ],
   "values": [
@@ -1523,6 +1598,7 @@
         "assumed"
       ],
       "number": "80",
+      "source": "CBAM certificate price Q3 2026",
       "description": "the round certificate price of the first worked example, the order of magnitude of the EU ETS auction prices; the measured quarterly prices of 2026 are the values with Q1, Q2 and Q3"
     },
     {
@@ -1543,7 +1619,8 @@
         "assumed"
       ],
       "number": "2",
-      "description": "a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter; replace it by the verified actual value of the installation or by the default value of the country of origin"
+      "source": "CBAM default values transitional period 2023",
+      "description": "a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter, the total of 2.07 of pig iron 7201 (p. 7), rounded; replace it by the verified actual value of the installation or by the default value of the country of origin"
     },
     {
       "words": [
@@ -1738,7 +1815,9 @@
         "tonne CO2-eq per tonne",
         "assumed"
       ],
-      "number": "0.3"
+      "number": "0.3",
+      "source": "CBAM default values transitional period 2023",
+      "description": "the direct emission of 0.31 of sintered ore 2601 12 00 (p. 7), rounded"
     },
     {
       "words": [
@@ -1747,8 +1826,9 @@
         "tonne CO2-eq per tonne",
         "assumed"
       ],
-      "number": "8",
-      "description": "the direct emission incl. the anode and the PFC emission of the other countries"
+      "number": "2.4",
+      "source": "CBAM default values transitional period 2023",
+      "description": "the direct emission of 2.36 of unwrought aluminium 7601 incl. the anode and the PFC emission (p. 19), rounded; the indirect 8.14 of the electricity, which gives the total of 10.49, is not counted, because CBAM counts no indirect emission for aluminium"
     },
     {
       "words": [
@@ -1757,7 +1837,9 @@
         "tonne CO2-eq per tonne",
         "assumed"
       ],
-      "number": "0.9"
+      "number": "0.9",
+      "source": "CBAM default values transitional period 2023",
+      "description": "the total emission of 0.87 of cement clinker 2523 10 00 (p. 16), rounded"
     },
     {
       "words": [
@@ -1794,7 +1876,8 @@
         "assumed"
       ],
       "number": "10",
-      "description": "steam methane reforming"
+      "source": "CBAM default values transitional period 2023",
+      "description": "steam methane reforming; the direct emission of 10.4 of hydrogen 2804 10 00 (p. 21), rounded"
     },
     {
       "words": [
@@ -2025,6 +2108,7 @@
         "assumed"
       ],
       "number": "0",
+      "source": "ICAP Türkiye ETS pilot 2026",
       "description": "Türkiye runs a pilot emissions trading system from 2026 without a cash price yet"
     },
     {

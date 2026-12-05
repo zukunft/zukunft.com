@@ -94,8 +94,7 @@
       ]
     },
     {
-      "name": "source",
-      "description": "The origin or starting point of something. In a currency conversion, the source side refers to the currency being converted from."
+      "name": "source"
     },
     {
       "name": "target",
@@ -112,11 +111,11 @@
       "description": "In finance and economics, interest is payment from a borrower or deposit-taking financial institution to a lender or depositor of an amount above repayment of the principal sum.",
       "refs": [
         {
-          "name": "Interest",
+          "name": "Interest_(economics)",
           "type": "wikipedia"
         },
         {
-          "name": "Q179179",
+          "name": "Q170924",
           "type": "wikidata"
         }
       ]
@@ -219,10 +218,17 @@
       ]
     },
     {
+      "name": "source (conversion)",
+      "description": "In a currency conversion, the source side refers to the currency being converted from.",
+      "from": "source",
+      "verb": "must be one of",
+      "to": "conversion"
+    },
+    {
       "name": "source amount",
       "from": "amount",
       "verb": "can be",
-      "to": "source",
+      "to": "source (conversion)",
       "description": "The amount of money being converted from the source currency, expressed in units of that source currency."
     },
     {
@@ -236,7 +242,7 @@
       "name": "source currency",
       "from": "currency",
       "verb": "can be",
-      "to": "source",
+      "to": "source (conversion)",
       "description": "The currency from which an amount is converted in a currency-conversion operation."
     },
     {
@@ -326,7 +332,7 @@
       "from": "change",
       "verb": "in",
       "to": "percent",
-      "description": "A change expressed as a fraction of the original value times 100. Standard formula: (new − old) / old × 100."
+      "description": "A change expressed as a fraction of the original value, shown in percent. Standard formula: (new − old) / old."
     },
     {
       "name": "forward rate",
@@ -546,14 +552,14 @@
     },
     {
       "name": "bid-ask spread percent",
-      "expression": "\"spread percent\" = ( \"ask price\" - \"bid price\" ) / \"ask price\" * 100",
+      "expression": "\"spread percent\" = ( \"ask price\" - \"bid price\" ) / \"ask price\"",
       "assigned_word": "currency",
       "description": "The bid-ask spread expressed as a percentage of the ask price, allowing direct comparison of spreads across different currencies and price levels."
     },
     {
       "name": "rate percent change",
       "description": "the change of an exchange rate relative to its old value in percent, e.g. how much a currency has gained or lost against another",
-      "expression": "\"percent change\" = ( \"new rate\" - \"old rate\" ) / \"old rate\" * 100",
+      "expression": "\"percent change\" = ( \"new rate\" - \"old rate\" ) / \"old rate\"",
       "assigned_word": "currency"
     },
     {
@@ -571,7 +577,7 @@
     {
       "name": "yearly average turnover by month sum",
       "description": "the average daily turnover of a year calculated from the monthly averages, the sum of the twelve monthly averages divided by 12",
-      "expression": "\"yearly average turnover\" = &sum; ( \"monthly average turnover\" ) / 12",
+      "expression": "\"yearly average turnover\" = sum( \"monthly average turnover\" ) / 12",
       "assigned_word": "currency"
     }
   ]

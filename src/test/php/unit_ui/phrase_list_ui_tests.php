@@ -156,6 +156,13 @@ class phrase_list_ui_tests
         $trp_names = $t_phr->list_currency_ui()->only_triples($msg)->names();
         $t->assert_contains_not($test_name, $trp_names, word_names::EURO);
         $msg->reset();
+        // every page lowers the digits of the chemical formulas of the system phrases (view_exe::show)
+        $test_name = 'the chemical formulas of the system phrases include CO2';
+        $chm_names = $t_phr->list_chemical_formula_cache_ui()->chemical_formula_names($msg);
+        $t->assert_contains($test_name, $chm_names, word_names::CO2);
+        $test_name = '... but not the unit kWh';
+        $t->assert_contains_not($test_name, $chm_names, word_names::KWH);
+        $msg->reset();
 
         /*
          * TODO Prio 3 add a phrase selector if the phrase list is short and add an test

@@ -234,8 +234,9 @@ class number_format
      * convert a group of numbers like group() without the formulas
      *
      * @param user_message $msg to report a problem of the phrase lookup
-     * @return array per conversion the name of the unit, the name and the shown text of the other
-     *               unit and the factor to it e.g. [["kg", "tonne", "t", 0.001], ["tonne", "kg", "kg", 1000]]
+     * @return array per conversion the name of the unit, the name and the shown text of the other unit, the factor
+     *               to it and the phrase id of the other unit, which a script links to also if the page has no
+     *               number of it e.g. [["kg", "tonne", "t", 0.001, 41], ["tonne", "kg", "kg", 1000, 40]]
      */
     function unit_conversions(user_message $msg): array
     {
@@ -246,8 +247,8 @@ class number_format
                 $res = $this->phr_lst?->get_by_name($parts[0], $msg);
                 $src = $this->phr_lst?->get_by_name($parts[1], $msg);
                 if ($res instanceof phrase and $src instanceof phrase) {
-                    $result[] = [$parts[0], $parts[1], $src->unit_text($msg), 1 / $parts[2]];
-                    $result[] = [$parts[1], $parts[0], $res->unit_text($msg), $parts[2]];
+                    $result[] = [$parts[0], $parts[1], $src->unit_text($msg), 1 / $parts[2], $src->id()];
+                    $result[] = [$parts[1], $parts[0], $res->unit_text($msg), $parts[2], $res->id()];
                 }
             }
         }

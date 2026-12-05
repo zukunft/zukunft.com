@@ -90,7 +90,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q12796",
+          "name": "Q12638",
           "type": "wikidata"
         }
       ]
@@ -103,11 +103,11 @@
       "description": "start of life",
       "refs": [
         {
-          "name": "Birth_rate",
+          "name": "Birth",
           "type": "wikipedia"
         },
         {
-          "name": "Q170452",
+          "name": "Q14819852",
           "type": "wikidata"
         }
       ]
@@ -129,11 +129,11 @@
       "name": "welfare",
       "refs": [
         {
-          "name": "Welfare",
+          "name": "Well-being",
           "type": "wikipedia"
         },
         {
-          "name": "Q189760",
+          "name": "Q7981051",
           "type": "wikidata"
         }
       ]
@@ -150,7 +150,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q159375",
+          "name": "Q66055",
           "type": "wikidata"
         }
       ]
@@ -221,10 +221,6 @@
           "type": "wikidata"
         }
       ]
-    },
-    {
-      "name": "measured",
-      "description": "qualifier: value taken from an official measurement/statistic"
     },
     {
       "name": "assumed",
@@ -335,6 +331,13 @@
       "to": "canton"
     },
     {
+      "from": "person",
+      "verb": "per",
+      "to": "km2",
+      "type": "measure_unit",
+      "description": "the unit of the population density"
+    },
+    {
       "name": "canton GDP",
       "from": "GDP",
       "verb": "of",
@@ -352,7 +355,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q17312912",
+          "name": "Q93392206",
           "type": "wikidata"
         }
       ]
@@ -579,8 +582,8 @@
   "formulas": [
     {
       "name": "density (formula)",
-      "description": "the number of inhabitants per unit of area, e.g. per square kilometre, to compare how densely the city and the canton of Zurich are populated",
-      "expression": "\"density\" = \"population\" / \"area\"",
+      "description": "the number of inhabitants per square kilometre, to compare how densely the city and the canton of Zurich are populated; the result names its unit, because a division removes the units of the operands",
+      "expression": "\"density\",\"person per km2\" = \"population\" / \"area\"",
       "assigned": [
         "Zurich (city)",
         "Zurich (canton)"
@@ -670,8 +673,7 @@
       "words": [
         "Zurich (city)",
         "density",
-        "person",
-        "km2"
+        "person per km2"
       ],
       "number": "4924.042228994341",
       "note": "452421 / 91.88"
@@ -688,8 +690,7 @@
       "words": [
         "Zurich (canton)",
         "density",
-        "person",
-        "km2"
+        "person per km2"
       ],
       "number": "941.6315789473684",
       "note": "1628081 / 1729"

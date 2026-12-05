@@ -22,4 +22,4 @@ SELECT value_text_delete_log
         3::smallint,
         350::smallint,
         'zukunft.com'::text,
-        '0A-1O+1S+1X+'::text);
+        '14-2R+2V+2a+'::text);

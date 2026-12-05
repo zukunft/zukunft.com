@@ -1,147 +1,25 @@
 # pending - list of planned llm prompts with prio 1
 
-## fix Prio 0
+## update the ids of the hand made samples by the test
 
-**Target:** no `TODO Prio 0` is left in `src/main/php`, `src/test/php`, `api` and `http`. Each one is either solved
-(the comment goes together with the fix and its test) or, if the work shows that it is less urgent, gets a Prio 1, 2 or
-3 with a text that names the concrete open work; a TODO is never reworded to "done". 2026-11-13: 151 left (158 when the
-file lists of "### TODO" were written).
+if `AUTO_UPDATE_TEST_FILES` is true, the test that reads a hand made sample with database ids, like
+`src/test/resources/api/phrase_data/phrase_data_pv_install.json`, updates the ids of the sample to the current ids
+of the database and keeps everything else of the sample as it is, so that an id shift does not make the sample name
+another system phrase (e.g. `kWh` 122 = `l` and `year` 105 = `month` after the id shift of 2026-12-05); see also
+"ID check"
 
-**Overview:** the 151 by kind, with the step of "### TODO" (prompt "no `TODO Prio 0` left and the test clean up" below)
-that holds the file list:
+## create a calculator for the top 5 global problems
 
-| kind | about | where | step |
-|---|---|---|---|
-| a bare "review" without a reason (done by the human developer) | 11 | backend, `system_form`, `frontend`, write tests | 1 |
-| a failure that is not reported (`key_exists`, "switch back to error", the message status, a missing `$msg`) | 20 | backend, `ListBase`, `about.php` | 2 |
-| security and data correctness (setup flag, user fields, DateTime as ATOM, the usage field, the type cache) | 20 | backend | 3 |
-| a disabled test ("activate", "activate db write") | 25 | `unit`, `unit_write`, `unit_read`, `unit_api` | 4 |
-| a frontend stub ("fill with real code") | 25 | `web/component/execute`, `web/value`, `web/formula` | 5 |
-| a missing unit test | 15 | `shared/helper`, backend lists, test utils | 6 |
-| deprecate | 9 | `frontend`, `user`, `formula_map`, `formula_list`, `html_base` | 7 (deprecate) |
-| merge, one way, const, rename, the test factories | 26 | everywhere | 7 (the rest) |
+### calculators of the start page numbers: open points
 
-**Order:** the tests first (the disabled tests, then the stubs with their missing tests), then the deprecated code is
-deleted, so that no later fix is spent on code that goes; then the fixes of the top rules of `docs/llm/coding.md`
-(never fail silently, data correctness), which the tests cover, and the clean up last; each line is one prompt:
+each number of the start page table opens its own calculator: a calculator page phrase *refines* the problem of the row and the measure of the number ("potential loss" or "potential gain"), and a number opens the calculator whose refined phrases are all phrases of the number (phrase_list::calculator_url)
 
-1. **activate the disabled tests** (size L): step 4, one agent per test file; an activated test that fails is not
-   switched off again: the cause is fixed, or the TODO becomes a Prio 1 with the reported diff; stop for a run
-2. **stubs and missing tests** (size L): steps 5 and 6; a stub that only a retired page needed is removed instead of
-   filled, and its gap written down in `pending_prio_2.md`; each filled page gets its html snapshot; stop for a run
-   with re-pin if the stubs add system views or components
-3. **deprecate** (size M): the "deprecate" part of step 7; "deprecate" means delete (fewer lines): the deprecated
-   function, var or class goes together with its callers, which use the replacement, and a feature that goes without a
-   replacement is written down as a gap in `pending_prio_2.md`, never rebuilt unasked; every delete of a database row
-   stays the logged `del()`; stop for a run
-4. **ratchet and inventory** (size S, lead): a check in `unit/coding_rule_tests.php` counts the `TODO Prio 0` of the
-   four folders and fails if the count is higher than the const `TODO_PRIO_0_MAX` (the count after prompt 3), so that
-   a new Prio 0 TODO can only be added if another one is solved; every later prompt lowers the const by the number it
-   has solved. The lead rewrites the file lists of "### TODO" from line numbers to file and function name, because the
-   line numbers are outdated (e.g. the TODOs of `system_form.php` moved by about 150 lines, those of `frontend.php`
-   by 60), and adds the Prio 0 TODOs that no step names yet.
-5. **triage and silent failures** (size M): step 1, the bare "review" TODOs, is done by the human developer, because
-   only the developer knows what was meant to be reviewed: the lead lists them with file and function, and the
-   developer replaces each by a concrete TODO with a Prio or by a fix; a triaged "review" can move into another step.
-   Then step 2 with one agent per group of its list; stop for a run: `/test/test.php`
-6. **backend correctness** (size L): step 3, one agent per bullet; a new or changed db field goes into the setup sql
-   and `db_check::db_upgrade_0_0_4`, never a version raise; stop for a run, with re-pin if the database structure
-   changes
-7. **merge, rename and the rest of the clean up** (size L): step 7 without its "deprecate" part, and "clean up"; a
-   merge or a rename includes all callers in the same prompt; stop for a run
-
-**Rules for every prompt** (`docs/llm/coding.md`):
-- the smallest diff that solves the TODO; never tidy up code that the TODO does not name
-- the test comes first, with a positive and a negative case; a fix that needs the database goes to `unit_read` or
-  `unit_write`, test objects only from the `/test/create/` factories and the test users of the test env
-- Edit/Write only, never a shell edit; the agents never commit and never run a `/test/*` script; the developer runs
-  the tests and reports the result
-- a log file in `docs/llm/log/` only if the developer asks for it
-- the lead reports per prompt the number of solved and re-prioritised TODOs, the new `TODO_PRIO_0_MAX`, the line
-  balance, the tests to run and a short commit message
-
-### suggested code changes for activate the disabled tests
-
-... to be filled
-
-### suggested code changes for stubs and missing tests
-
-... to be filled
-
-### suggested code changes for deprecate
-
-... to be filled
-
-## bug fixing
-
-### word
-
-replacing the description with an empty string does not work,
-1. a user changes the description, so that a user word entry is created
-2. if the user removes his description, that original text is shown, but actually it would be more correct if the user_word entry contains an empty string for the description
-
-create a workflow test for this using e.g. something like http://localhost/http/view.php?m=101&id=2072&9m=3&9id=2072&z=2&k=Basel&8k=Basel&py=1&8py=1&o=&8o=Basel+or+Basle+is+a+city+in+northwestern+Switzerland+on+the+river+Rhine%2C+at+the+transition+from+the+High+Rhine+to+the+Upper+Rhine.+Basel+is+Switzerland%27s+third+most+populous+city%2C+with+177%2C595+inhabitants+within+the+city+municipality+limits.&lp=&8lp=&d=3&8d=3&s=1&8s=1&sp=1&8sp=1&6a1=u&6l1=801&6ek1=Q78&86ek1=Q78&6ur1=&86ur1=&6o1=&86o1=&6so1=0&86so1=0&6a2=u&6l2=684&6ek2=Basel&86ek2=Basel&6ur2=&86ur2=&6o2=&86o2=&6so2=0&86so2=0&6a3=a&6lt3=2&6ek3=&6ur3=&6o3=&6so3=0&mo=48&u=11
-
-#### suggested code changes
-
-... replace this with the suggested code changes
-
-### triple
-
-edit triple does not set the from and to phrase
-
-#### suggested code changes
-
-... replace this with the suggested code changes
-
-### add ref
-
-the add ref view called from a new word is not filled with the word to be referenced
-
-#### suggested code changes
-
-... replace this with the suggested code changes
-
-### add word
-
-when adding a new word conceptnet should be used to suggest triples
-and wikipedia should be used to suggest a description and a wikidata link
-
-#### suggested code changes
-
-... replace this with the suggested code changes
-
-### conceptnet.io link
-
-get the phrases of 'is a type of' from conceptnet.io and use them to create a triple
-use add Hamburg as a sample
-
-#### suggested code changes
-
-... replace this with the suggested code changes
-
-### figure link
-
-the link of a figure opens the edit view of the other object type: a value links to the result edit view and a
-result to the value edit view, because the two branches of `web/figure/figure.php::display_linked` (227-236) are
-swapped (`is_result()` gives `views::VALUE_EDIT_ID`)
-
-#### suggested code changes
-
-- `display_linked`: a result links to `views::RESULT_EDIT_ID`, a value to `views::VALUE_EDIT_ID`
-- the tests that expect the swapped view, both with the figure of a value: `unit/figure_tests.php:189` and
-  `unit_write/value_write_tests.php:273` expect `VALUE_EDIT_ID`; the active assert of
-  `unit_write/element_group_write_tests.php:170` checks which object its first figure has and expects the view of
-  that type; the snapshot of `unit_ui/figure_ui_tests.php` (figure of a value) is regenerated by the run
-- add the negative: the figure of a result links to `RESULT_EDIT_ID` (`test_figures::figure_result`)
-- the `element_group::dsp_values` link (`web/element/element_group.php:310`) uses the same function and changes
-  with it
-
-if done remove this prompt from pending.md
-
-**next prompt**
-
-**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+1. a note mark for a number: the value of a statistical life of the climate cost calculator is in USD of 2022 at purchasing power parities, the other numbers of the page in USD of 2025 at market exchange rates; show such a note like the assumed "a" as a grey superscript, e.g. "n" with the value description as the tooltip, for a value with the new value quality phrase "converted" (sandbox_value::quality_mark and the number of calculator_json.js)
+2. the climate cost calculator shows the average cost of 2025 to 2100 in USD (about 12 trillion per year with the mortality cost), the start page row the loss of today of 2.2 trillion EUR (2 % of the world GDP); the other calculators reproduce their table number with the default inputs, so align the climate calculator or name the difference in its headline
+3. a gain calculator builds on the model of its loss calculator: gdp_mismeasurement_loss counts unpaid care work and natural capital depletion, gdp_mismeasurement_gain the free digital goods of Brynjolfsson et al.; wealth_concentration_loss counts the growth lost per Gini point, wealth_concentration_gain the lost demand (share 0.7607, tuned); align each pair to one model
+4. a default input has a source: these inputs are only tuned to reproduce the table number, so find a source or show the sourced number and change the table: reference Gini 25.28 (wealth_concentration_loss), misallocation share 2.16 % (gdp_mismeasurement_loss), wasted share of a biased decision 11.4 % (biased_information_loss), value lost by a disinformed decision 4.4 % (disinformation_loss), work value destroyed 0.94 % (black_box_ai_loss), value lost by a misallocated euro 17.5 % (citizen_participation_loss), lost demand share 0.7607 (wealth_concentration_gain)
+5. one value for the government spending share of the world GDP: disinformation_loss uses 36 %, citizen_participation_loss 37 %, both built from the IMF Fiscal Monitor group values
+6. a gain at 100 %: gdp_mismeasurement_gain (capture, coverage and fulfillment) and citizen_participation_gain (reach and usage) reproduce the table only with a full effect; their notes and presets show the sourced numbers (0.11 and 0.13, 0.0135 trillion EUR per year), so lower the table number or name the full effect in the headline
 
 ## language
 
@@ -149,7 +27,7 @@ if done remove this prompt from pending.md
 
 make here a plan how to add other languages. this should include
 
-allow in import json files to import a translation for where a name is used a translation section like this 
+allow in import json files to import a translation for where a name is used a translation section like this
 
 `"words": [
     {
@@ -171,192 +49,317 @@ add the translations to src/main/resources/messages/solution_prio.json
 
 add how translations can be imported to json_structure.md
 
-import the translation and save it to user_words. define how the standard translation should be saved. 
+import the translation and save it to user_words. define how the standard translation should be saved.
 If possible without a user or a default user or the owner of the related object.
 
-add the translations to the read queries but only if needed, so probably almost all sql statements will be dublicated with an '*_lan' extentions. 
+add the translations to the read queries but only if needed, so probably almost all sql statements will be dublicated with an '*_lan' extentions.
 So additional to src/test/resources/db/word/word_by_id.sql there will be a word_by_id_lan.sql file which loads the word in a given language
 
 apply the translation to all objects that have language specific fields
 
-add the translations to the export and check where changes due to translations might be useful 
-e.g. test if the Calculator Editor can be used with translated data including write tests of translation changes  
+add the translations to the export and check where changes due to translations might be useful
+e.g. test if the Calculator Editor can be used with translated data including write tests of translation changes
 
 and finally show the translated page if the url has something link =de
 
-## Calculator editor
+if done remove this prompt from pending.md
 
-### Swiss NPP
+### review of the language prompt (2026-12-05)
 
-add costs of CO2-eq reduction to the npp
+findings of the review of the prompt above against the code; the plan below is built on them
 
-add to the calculator a 'Share assumptions and vote' button
-and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
+1. the json sample is not valid json (`[ "de": { { ... } } ]` is a list with a key and an object in an object); the
+   translations are an object keyed by the language: `"translations": {"de": {"name": "Problem", "description": "Ein
+   Problem ist ..."}}`
+2. the key cannot be the wikimedia code (the field is `wikimedia_code`, not `wikipedia_code`): it is not unique, e.g.
+   `en` and `en_us` both have `en` in `languages.csv`; the key is the `code_id` of the language (`de`, `en_us`), which
+   is also the value of the url var `q` (`url_var::LANGUAGE`) and of `languages::DEFAULT` / `languages::TRANSLATE`
+3. "json_structure.md" is `docs/llm/json_structure.md` (the import rules); `docs/json_structure.md` is the json of the
+   calculator editor, which gets the translations only with the phrase data (task "language 8")
+4. the existing reads do not filter the language: `sql_creator::set_user_join` joins `user_words u ON s.word_id =
+   u.word_id AND u.user_id = $1`, and so do the db views `user_phrases`, `user_prime_phrases`, `user_terms` and
+   `user_prime_terms`; the first translation row of a user would give a second row to every load of that object, so
+   the existing reads must read the default language first (task "language 1"); this changes 122 sql fixtures
+   (41 `user_words`, 52 `user_triples`, 36 `user_views`, postgres and mysql)
+5. no code is duplicated for the `*_lan` statements: the user join is built in one place
+   (`sql_creator::set_user_join`), so one language switch of the sql creator builds every `*_lan` statement; only the
+   fixtures are added, one per statement that a translated page uses, and the English statements keep their names
+6. not every field of a user row is language specific: `excluded`, `phrase_type_id`, `view_id`, `share_type_id`,
+   `protect_id`, `usage` and `impact` must be the same in every language, so a row of another language carries only
+   the text fields (name, plural, description) and the other fields stay null and are read from the default language
+7. the change log has no language: `changes` names table, field, row and user, so a German name change could not be
+   told from an English one (top rule 4); `changes` needs a `language_id` (null = the default language)
+8. the uniqueness of a name holds per language: a translated name must be unique within the terms (word, triple,
+   formula, verb) of its language, so the import and the save check it in the language of the name
+9. only `user_words`, `user_triples` and `user_views` have `language_id` in their primary key; the texts of
+   `user_formulas`, `user_sources`, `user_components`, `user_groups`, `user_refs`, `user_formula_links`,
+   `user_view_relations` and `user_term_views` have no language yet, and the verbs have no user table at all; the
+   generated name of a triple (`<from> <verb> <to>`) needs the translated verb
+10. the url var exists: `?q=de` (`url_var::LANGUAGE`, the code id); `frontend.php` reads it only for the page cache
+    key and the api parameter `rest_ctrl::LANGUAGE` is unused, so no load knows the language of the request yet
+11. adding translations to `solution_prio.json` adds no object, so no id shifts; the generated export baselines of
+    that file change
+12. the prompt is larger than one commit: a `###` task of this file is one commit with one error free `test/test.php`,
+    so the plan is split into the tasks below; each gets its own log file in `docs/llm/log/` when it is started
 
-**Prompt:** portfolio split page compared with its sample (size L, three phases; re-pin, because the formulas of
-`portfolio_split_calculator.json` change). The lead asks the developer the decision of step 8 first.
-- phase 1, five agents in parallel:
-  - agent import: "import": the csv of the sample, the csv of the existing test data and the json created from each
-  - agent cases: "step 2", the add two children and remove one child test case
-  - agent look: "check", step 4, step 5 (the colours and the hint) and the icons of step 7
-  - agent prior: part 1 of step 9, the write test of the previous row
-  - agent cell: the unit test of a cell with a result of part 4 of step 9
-  - stop for a run: `/test/test.php`
-- phase 2, one agent: parts 2 and 3 of step 9 (the walk order and the formulas, because they decide together);
-  stop for a run with re-pin
-- phase 3, two agents in parallel: agent fields with part 5 of step 9 (the number fields of the holdings) and agent
-  child with step 3 (add child and remove, the warnings by the instances)
+#### the standard translation
 
-### portfolio split page compared with its sample
+a sandbox object has the standard in its own table (`words`) and the deviation of a user in the user table
+(`user_words`); the standard of another language needs a place too. Options:
 
-The remaining steps fix src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html 
-and the related reports.
+- A (recommended): the row of the **owner** of the object in the user table (`user_words` with `user_id` =
+  `words.user_id` and the language) is the standard translation; no new table and no artificial user, the same
+  principle as for the default language (the owner's version is the standard); the import of the seed (system user)
+  and of a use case (its owner) writes the standard; a change of the owner (`sandbox::take_ownership`) moves the
+  translation rows of the old owner to the new owner
+- B: a translation user (a new user `code_id`) whose rows are the standard; needs no owner join, but an artificial
+  user that owns texts it has not written, and the uniqueness of a standard name can only be checked in the code
+- C: a standard translation table per object (`word_translations`, ...); a unique index on language and name is
+  possible, but one new table per object with texts, and the prompt asks for `user_words`
 
-#### import
+#### Questions to the developer
 
-based on a csv and a list of context phrases e.g. 'example portfolio split' a zukunft import json should be created.
+1. the standard translation: A (owner row, recommended), B or C?
+2. the language of the request: a field of the user message set at the entry point next to `$msg->usr`
+   (recommended, because every load already gets `$msg`) or a new parameter of the load functions?
+3. `changes.language_id` (null = default language) for the log of a translation: ok? (a new db field goes into the
+   setup sql and `db_upgrade_0_0_4`, without a version raise)
+4. `solution_prio.json`: translate all 185 words and 194 triples into German, or a sample (e.g. the words of the
+   first problem) first?
+5. the verbs: a table `verb_translations` (verb_id, language_id and the name fields, imported from `translations`
+   in `verbs.json`) or the ui translation files `translations/de.yaml` keyed by the verb code_id? A verb without code
+   id cannot use the yaml, so the table is recommended
+6. a name without translation is shown in English: mark it (e.g. a grey superscript like the value quality mark) or
+   show it plain?
 
-additional to the json creation create test case files for this sample csv.
-The portfolio number 040270501213 and all other data of this csv are generated and have no connection to any real life case:
+### language 1: the existing reads read the default language
 
-Portfolio,040270501213,Date,06.02.26,,,,,,,,,,,,,,,,,,,
-List of Positions,,,,,,,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,,
-Asset Class,Instrument Name,Instrument,Quantity,Region,Currency,Price,Price Curr,Quote Date,Maturity Date,Exchange Rate,Market Value,Ref. Curr,MV%,Cost Price,Ref. Curr,Exchange Rate,Net Cost Value,Ref. Curr,Capital P%L,Currency P&L,P&L(%),Indicative LTV (%)
-Cash and short-term investments , CH00 0000 0000 0000 0000 1,2120.001.01,484296.24,Other Region,CHF,1,CHF,,,1,484296.24,CHF,2.769954656,,CHF,1,424896.24,CHF,0,0,0,
-Cash and short-term investments , CH00 0000 0000 0000 0000 2,2120.814.01,209848.13,Other Region,EUR,1,EUR,,,0.9323,195641.41,CHF,1.275412178,,CHF,,,CHF,,,,
-Cash and short-term investments , TREUHAND CALLGELD - Deutsch Bank BONDS S.A.,N987272-,320000,Eurozone,EUR,1,EUR,,,0.9323,270571.28,CHF,1.763889878,1,CHF,0.93,297600.00,CHF,-9.33,0.25,-9.08,
-Cash and short-term investments , CH00 0000 0000 0000 0000 3,2120.333.01,205534.45,Other Region,USD,1,USD,,,0.8036,165167.48,CHF,1.076748623,,CHF,,,CHF,,,,
-Bonds and similar positions , Oak Lu Fd Gl RhC,LU0854923223,934.784,Eurozone,CHF,150.269,CHF,05.02.26,,1,140469.06,CHF,0.915736338,120.58,CHF,1,112713.36,CHF,24.63,0,24.63,70
-Bonds and similar positions , Oak Lu Fd Gl RhC,LU0854923140,200000,Eurozone,EUR,149.03,EUR,05.02.26,,0.9323,277881.34,CHF,1.811545111,,CHF,,,CHF,,,,90
-Bonds and similar positions , 4.1 PG 26 Bds,US742718FY05,150000,North America,USD,99.04,USD,05.02.26,,0.8036,119382.82,CHF,0.778272331,,CHF,,,CHF,,,,90
-Bonds and similar positions , 4.375 EBRD 28 Bds,US29874QEX88,200000,United Kingdom,USD,101.51,USD,05.02.26,09.03.28,0.8036,165659.9,CHF,1.079958748,100.28,CHF,0.8948,179467.46,CHF,1.1,-10.2,-9.1,90
-Bonds and similar positions , 4 Inter-Am 28 Bds,US4581X0EH74,250000,North America,USD,100.19,USD,05.02.26,,0.8036,201281.71,CHF,1.312182028,,CHF,,,CHF,,,,90
-Equities and similar positions , ABB Rg,CH0012221716,6000,Switzerland,CHF,61.74,CHF,05.02.26,,1,370440,CHF,2.414947242,17.34,CHF,1,104036.52,CHF,256.07,0,256.07,70
-Equities and similar positions , Accelleron Ind Rg,CH1169360919,3000,Switzerland,CHF,57.84,CHF,05.02.26,,1,173520.00,CHF,1.131199777,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Alcon Rg,CH0432492467,2500,Switzerland,CHF,77.13,CHF,05.02.26,,1,192825.00,CHF,1.257051620,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Amrize Rg,CH1430134226,5000,Switzerland,CHF,48.46,CHF,05.02.26,,1,242300.00,CHF,1.579585673,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , BB Biotech N,CH0038389992,3500,Switzerland,CHF,41.61,CHF,05.02.26,,1,145635.00,CHF,0.949413783,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , CieFinRichemont N,CH0210483332,1000,Switzerland,CHF,157.69,CHF,05.02.26,,1,157690.00,CHF,1.028001918,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Geberit N,CH0030170408,175,Switzerland,CHF,558.00,CHF,05.02.26,,1,97650.00,CHF,0.636593236,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Givaudan N,CH0010645932,35,Switzerland,CHF,3955.70,CHF,05.02.26,,1,138449.50,CHF,0.902570560,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Helvetia Bal Hl Rg,CH0466642201,700,Switzerland,CHF,160.39,CHF,05.02.26,,1,112273.00,CHF,0.731922502,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Holcim N,CH0012214059,1750,Switzerland,CHF,58.98,CHF,05.02.26,,1,103215.00,CHF,0.672872205,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Idorsia Rg,CH0363463438,40000,Switzerland,CHF,1.995,CHF,05.02.26,,1,79800.00,CHF,0.520226730,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Lindt & Spruengli N,CH0010570759,20,Switzerland,CHF,10448.32,CHF,05.02.26,,1,208966.40,CHF,1.362279536,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Nestle N,CH0038863350,2500,Switzerland,CHF,78.28,CHF,05.02.26,,1,195700.00,CHF,1.275794124,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Novartis N,CH0012005267,700,Switzerland,CHF,91.15,CHF,05.02.26,,1,63805.00,CHF,0.415953214,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Roche Hldg DR,CH0012032048,700,Switzerland,CHF,258.40,CHF,05.02.26,,1,180880.00,CHF,1.179180588,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Sandoz Group Rg,CH1243598427,5000,Switzerland,CHF,42.25,CHF,05.02.26,,1,211250.00,CHF,1.377166626,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , SGS Rg,CH1256740924,2000,Switzerland,CHF,96.48,CHF,05.02.26,,1,192960.00,CHF,1.257931702,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Sonova Hldg N,CH0012549785,300,Switzerland,CHF,257.67,CHF,05.02.26,,1,77301.00,CHF,0.503935419,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Straumann Hldg Rg,CH1175448666,1750,Switzerland,CHF,111.35,CHF,05.02.26,,1,194862.50,CHF,1.270334351,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Swisscom Rg,CH0008742519,400,Switzerland,CHF,569.00,CHF,05.02.26,,1,227600.00,CHF,1.483754433,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , UBS Group N,CH0244767585,6000,Switzerland,CHF,31.89,CHF,05.02.26,,1,191340.00,CHF,1.247370709,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , Zurich Insur Gr N,CH0011075394,400,Switzerland,CHF,557.05,CHF,05.02.26,,1,222820.00,CHF,1.452592983,,CHF,1,,CHF,,0.00,,70
-Equities and similar positions , AB InBev,BE0974293251,700,Eurozone,EUR,59.26,EUR,05.02.26,,0.9323,38673.67,CHF,0.252118758,42.84,CHF,1.0945,32823.9,CHF,32.65,-14.82,17.82,70
-Equities and similar positions , adidas N,DE000A1EWWW0,1000,Eurozone,EUR,162.35,EUR,05.02.26,,0.9323,151358.91,CHF,0.986728707,63.08,CHF,1.0945,69044.98,CHF,134.04,-14.82,119.22,70
-Equities and similar positions , Allianz Rg,DE0008404005,250,Eurozone,EUR,280.45,EUR,05.02.26,,0.9323,65365.88,CHF,0.426128822,,CHF,,,CHF,,,,70
-Equities and similar positions , AXA,FR0000120628,1750,Eurozone,EUR,36.84,EUR,05.02.26,,0.9323,60105.38,CHF,0.391834910,,CHF,,,CHF,,,,70
-Equities and similar positions , BASF N,DE000BASF111,4000,Eurozone,EUR,47.11,EUR,05.02.26,,0.9323,175682.61,CHF,1.145298130,,CHF,,,CHF,,,,70
-Equities and similar positions , Bayer N,DE000BAY0017,7000,Eurozone,EUR,25.33,EUR,05.02.26,,0.9323,165306.11,CHF,1.077652364,,CHF,,,CHF,,,,70
-Equities and similar positions , Daimler Tr Hldg Rg,DE000DTR0CK8,6000,Eurozone,EUR,42.07,EUR,05.02.26,,0.9323,235331.17,CHF,1.534154925,,CHF,,,CHF,,,,70
-Equities and similar positions , Danone,FR0000120644,1000,Eurozone,EUR,60.32,EUR,05.02.26,,0.9323,56236.34,CHF,0.366612095,,CHF,,,CHF,,,,70
-Equities and similar positions , E.ON N,DE000ENAG999,15000,Eurozone,EUR,13.81,EUR,05.02.26,,0.9323,193125.95,CHF,1.259013520,,CHF,,,CHF,,,,70
-Equities and similar positions , Fid Germany AD,LU0048580004,6000,Eurozone,EUR,30.72,EUR,05.02.26,,0.9323,171841.54,CHF,1.120257649,,CHF,,,CHF,,,,70
-Equities and similar positions , MEDICAL BioH IC,LU0294851513,6000,Eurozone,EUR,13.84,EUR,05.02.26,,0.9323,77418.19,CHF,0.504699409,,CHF,,,CHF,,,,70
-Equities and similar positions , Mercedes-BenzGr N,DE0007100000,3500,Eurozone,EUR,56.75,EUR,05.02.26,,0.9323,185178.09,CHF,1.207200388,,CHF,,,CHF,,,,70
-Equities and similar positions , RWE I,DE0007037129,7000,Eurozone,EUR,35.01,EUR,05.02.26,,0.9323,228478.76,CHF,1.489483192,,CHF,,,CHF,,,,70
-Equities and similar positions , Shell Rg,GB00BP6MXD84,7000,United Kingdom,EUR,32.25,EUR,05.02.26,,0.9323,210466.73,CHF,1.372060353,,CHF,,,CHF,,,,70
-Equities and similar positions , Siemens Energy Rg,DE000ENER6Y0,1500,Eurozone,EUR,90.96,EUR,05.02.26,,0.9323,127203.01,CHF,0.829253221,,CHF,,,CHF,,,,70
-Equities and similar positions , Siemens N,DE0007236101,800,Eurozone,EUR,206.61,EUR,05.02.26,,0.9323,154098.00,CHF,1.004585212,,CHF,,,CHF,,,,70
-Equities and similar positions , HSBC Hldg Rg,GB0005405286,15000,United Kingdom,GBP,10.38,GBP,05.02.26,,1.0895,169635.15,CHF,1.105873927,,CHF,,,CHF,,,,70
-Equities and similar positions , Vodafone Group Rg,GB00BH4HKS39,230000,United Kingdom,GBP,0.776,GBP,05.02.26,,1.0895,194453.96,CHF,1.267671025,,CHF,,,CHF,,,,70
-Equities and similar positions , Altria Group Rg,US02209S1033,3000,North America,USD,55.77,USD,05.02.26,,0.8036,134450.32,CHF,0.876499352,,CHF,,,CHF,,,,70
-Equities and similar positions , Amgen Rg,US0311621009,600,North America,USD,312.44,USD,05.02.26,,0.8036,150646.07,CHF,0.982081612,,CHF,,,CHF,,,,70
-Equities and similar positions , Boeing Co Rg,US0970231058,800,North America,USD,198.70,USD,05.02.26,,0.8036,127740.26,CHF,0.832755585,,CHF,,,CHF,,,,70
-Equities and similar positions , Carrier Global Rg,US14448C1045,1750,North America,USD,70.96,USD,05.02.26,,0.8036,99791.05,CHF,0.650551010,,CHF,,,CHF,,,,70
-Equities and similar positions , Citigroup Rg,US1729674242,1750,North America,USD,93.16,USD,05.02.26,,0.8036,131010.91,CHF,0.854077397,,CHF,,,CHF,,,,70
-Equities and similar positions , GE Aerospace Rg,US3696043013,400,North America,USD,243.89,USD,05.02.26,,0.8036,78396.00,CHF,0.511073879,,CHF,,,CHF,,,,70
-Equities and similar positions , Gen Digital Rg,US6687711084,7000,North America,USD,26.56,USD,05.02.26,,0.8036,149405.31,CHF,0.973992944,,CHF,,,CHF,,,,70
-Equities and similar positions , GE Vernova Rg,US36828A1016,500,North America,USD,484.58,USD,05.02.26,,0.8036,194704.24,CHF,1.269302659,,CHF,,,CHF,,,,70
-Equities and similar positions , iShs MSCI Au USD-Ac,IE00B5377D42,3000,Asia Pacific exJP,USD,40.94,USD,05.02.26,,0.8036,98698.15,CHF,0.643426277,,CHF,,,CHF,,,,70
-Equities and similar positions , iShs NASDAQ USD-Ac,IE00B53SZB19,125,North America,USD,1033.48,USD,05.02.26,,0.8036,103813.07,CHF,0.676771076,,CHF,,,CHF,,,,70
-Equities and similar positions , Johnson&Johnson Rg,US4781601046,1750,North America,USD,169.07,USD,05.02.26,,0.8036,237763.14,CHF,1.550009291,,CHF,,,CHF,,,,70
-Equities and similar positions , Otis Worldwide Rg,US68902V1070,2500,North America,USD,99.53,USD,05.02.26,,0.8036,199955.77,CHF,1.303538050,,CHF,,,CHF,,,,70
-Equities and similar positions , Pepsico Rg,US7134481081,1750,North America,USD,142.62,USD,05.02.26,,0.8036,200566.51,CHF,1.307519519,,CHF,,,CHF,,,,70
-Equities and similar positions , Pfizer Rg,US7170811035,6000,North America,USD,26.11,USD,05.02.26,,0.8036,125891.98,CHF,0.820706404,,CHF,,,CHF,,,,70
-Equities and similar positions , Philip Mrrs Int Rg,US7181721090,1250,North America,USD,158.53,USD,05.02.26,,0.8036,159243.39,CHF,1.038128640,,CHF,,,CHF,,,,70
-Equities and similar positions , Procter&Gamble Rg,US7427181091,1750,North America,USD,152.13,USD,05.02.26,,0.8036,213940.42,CHF,1.394705822,,CHF,,,CHF,,,,70
-Equities and similar positions , RTX Rg,US75513E1010,1250,North America,USD,155.86,USD,05.02.26,,0.8036,156561.37,CHF,1.020644230,,CHF,,,CHF,,,,70
-Equities and similar positions , Verizon Comm Rg,US92343V1044,2500,North America,USD,43.94,USD,05.02.26,,0.8036,88275.46,CHF,0.575479372,,CHF,,,CHF,,,,70
-Equities and similar positions , Xtr MSCI Jap 1CC,LU0274209740,1450,Japan,USD,106.7701,USD,05.02.26,,0.8036,124405.71,CHF,0.81101724,68.09,CHF,0.9137,90210.64,CHF,49.96,-12.05,37.91,70
-Alternative investments , SwCHGETF -EA (USD)-,CH0047533549,56,Switzerland,USD,4295.92,USD,05.02.26,,0.8036,193315.58,CHF,1.260249775,1805.68,CHF,0.9001,91011.61,CHF,123.13,-10.72,112.41,70
+no change of a result; prepares that a user table may hold a row of another language
 
-so create the csv file and as a unit test result create or update a zukunft.com json that can be imported
+- `sql_creator::set_user_join`: for a user table with `language::FLD_ID` in its key (`word_db`, `triple_db`,
+  `view_db` `FLD_LST_MUST_BUT_USER_CAN_CHANGE`) add `AND u.language_id = ` `languages::DEFAULT_ID`; the same for
+  the user joins of `set_join_usr_fields` and the second to fourth join
+- the db views `user_phrases`, `user_prime_phrases`, `user_terms`, `user_prime_terms`: `WHERE language_id =` the
+  default id, in the postgres and mysql setup sql and in `db_upgrade_0_0_4`
+- the user row checks (`sandbox::has_usr_cfg`, `del_usr_cfg_if_not_needed`, `load_sql_user_changes`) read and delete
+  the row of the default language only
+- tests: the 122 sql fixtures are rewritten by the unit tests (`AUTO_UPDATE_TEST_FILES`) and reviewed by the
+  developer; one unit test per changed builder that the statement names the language; the write tests unchanged
 
-create a similar csv for the existing portfolio split test data that creates a new json with a different name that can be compare with the existing json
+### language 2: the load of a word in a language
 
-#### check
+- `sql_creator::set_language(int $lan_id)`: for a language other than the default it adds two joins, the text row of
+  the user `ul` (`ul.user_id` = the user, `ul.language_id` = the language) and of the owner `ol` (`ol.user_id =
+  s.user_id`, same language), and reads each text field as the first of `ul`, `ol`, `u`, `s` that is set; the other
+  fields as today from `u` and `s`; the statement name gets the suffix `_lan` and the language is a parameter, so
+  one statement serves every language
+- `word::load_sql_by_id`, `sandbox_named::load_sql_by_name`, the word list loads by ids and by names, the phrase and
+  term list loads that a page uses: call `set_language` with the language of the request
+- the language of the request on `$msg` (question 2), set from `rest_ctrl::LANGUAGE` at the api entry point
+- tests first: the fixtures `word_by_id_lan.sql`, `word_by_name_lan.sql`, ... (postgres and mysql); positive: a
+  non-default language builds the `_lan` statement; negative: the default language builds the unchanged statement
 
-Differences remaining
+### language 3: import and save the translations of a word
 
-- Button colours: the generated page uses the site's grey filled buttons, while the sample shows blue outlines. Those button rules are shared across the whole site and the sample doesn't load the site's stylesheet, so changing them here would affect every page.
-- Font: it differs for the same reason.
-- Button icons: these belong to step 7.
-- Import position: Import is below Save here and at the top in the sample. I didn't change this because it's page structure, not styling.
-- Walk table: it still scrolls sideways, so the last column is cut off until you scroll. The sample does the same.
-- Diagram scale font: the sample uses a monospace font for it, and I kept the normal one.
+- `json_fields::TRANSLATIONS = 'translations'`; `json_validation` allows it as soon as a mapper reads it
+- a new class `cfg/language/translation.php` (language, name, plural, description) and `translation_list`, a member
+  of `sandbox_named`, because every named object can be translated
+- `sandbox_named::import_mapper` reads the translations (name, description), `word::import_mapper` the plural; the
+  language from the type cache (`$sys->typ_lst->lan`, no db read); an unknown code is a new `msg_id` that names the
+  code, the object and the known codes; the default language as a translation is reported as well
+- `sandbox::save` saves the translations after the object: one prepared insert, update and delete per field set with
+  `sql_type::LOG` and the language in the change log (question 3); the owner writes the standard row (question 1),
+  another user their own row; a row equal to the standard translation is not needed and removed like an unneeded
+  user row today
+- the check that a translated name is unique within the terms of its language, with `load_sql_by_name` of task 2
+- `docs/llm/json_structure.md`: a section "Translations" in "Words" with the format, the key and who writes the
+  standard
+- tests first: unit (`import_mapper` with a valid, an unknown and the default code; the insert, update and delete
+  fixtures with the language); read (a word imported with `de` is loaded in German, the English load unchanged, the
+  own translation of usr2 not seen by usr1); write (add, change and remove a translation, the change log with the
+  language, the owner row is the standard)
 
-#### step 2: add a "Add child" and remove
+### language 4: the German translations of solution_prio.json
 
-Add an add two children and remove one child test case similar to the high and low test cases 
-so that all main test cases are covered
+- the translations of question 4 in `src/main/resources/messages/solution_prio.json`, each with name and the
+  description of the German Wikipedia lead where a `refs` Wikipedia link exists
+- no id shift; the export baselines of the file change
 
-#### step 3: the input fields (1), (2), (3), (4)
+### language 5: the export with the translations
 
-- the formulas of the warnings name the first and the second child: 
-  a new child needs a sum over the instances, so update them with the add child task
+- `sandbox_named::export_json` writes `translations` with each language that has a row the exporting user sees (their
+  own row, else the standard), `word::export_json` adds the plural
+- `openapi/zukunft_com_api.yaml`: the `translations` object and the `language` parameter
+- tests first: the round trip import, export and compare of a file with translations; negative: an object without
+  translation exports no `translations` key
 
-The buttons "Add child" and remove are a separate task after step 9, 
-because a new child has no allocation before the walk is calculated: 
-a new instance needs its own phrase, its "is a" triple and its target share through the logged save, 
-and the page needs the remove button per field. The button stays without a function until then.
+### language 6: triples and views
 
-#### step 4: the result table (9), (17)
+- the same as tasks 2, 3 and 5 for `triple` and `view` (their user tables have the language already)
+- the generated name of a triple in a language from the translated from, verb and to; until task 7 the verb stays
+  English, which the log of this task names as a gap
 
-- the sample shows a positive deviation with a plus sign and a small negative one as -0.00, the generated page 0.00 and the sign only in the positive style; `calculator signed` is also used by other use cases, so check their samples first
+### language 7: the other objects with texts
 
-#### step 5: the detail tables (5), (6), (7), (8), (14), (15), (16)
+- `language_id` in the key of `user_formulas`, `user_sources`, `user_components`, `user_groups`, `user_refs`,
+  `user_formula_links`, `user_view_relations`, `user_term_views` (setup sql and `db_upgrade_0_0_4`), then tasks 1, 2,
+  3 and 5 for each
+- the verbs as decided in question 5
+- the formula text in a language: the stored `ref_text` uses ids, so the text shown is built from the translated
+  names; the parser of a formula typed in a language resolves the names in that language
 
-- the number fields of the holdings (6): `calculator editable` has no renderer code yet, and the fields wait for step 9, because the page must show the walk of the saved quantity or price
-- the colours of the walk cells and the hint below the holdings
+### language 8: phrase data and the calculator editor in a language
 
-#### step 7: the buttons (13)
+- `phrase_data::export_json` in the language of the request (the names and descriptions of every phrase, formula
+  and source); `docs/json_structure.md` names the language of the data
+- the calculator editor shows the translated names; `update_put` resolves a name in the language of the request
+- tests: the phrase data of the example PV installation in German; write: a name changed in the German editor is
+  saved as the translation (owner: the standard, other user: their own row) and the English name is unchanged
 
-- the buttons "Download", "Import", "Import portfolio", "Import FX rates", "Copy as zukunft.com JSON" and "Copy as CSV" have no function: each function is a task of its own, and an import is a write that needs the usual permission and log rules
-- the icons of the sample
+### language 9: a page in the language of the url
 
-#### step 8: decide what the generated page keeps
+- the frontend passes `q` (`url_var::LANGUAGE`) as `rest_ctrl::LANGUAGE` to every api call (`rest_call`), the api
+  entry point sets the language of the request (task 2)
+- the backend caches that hold names (e.g. the term cache) are keyed by the language, the page cache is already
+  (`frontend.php`)
+- the ui texts of `$mtr` follow the same `q`
+- tests: a use case page with `?q=de` as a new snapshot next to the English one; negative: without `q` the English
+  snapshot is unchanged
 
-- the section "Inputs from" exists only in the sample and holds the buttons "Import portfolio" and "Import FX rates", 
-- which the generated page shows at the assumptions and the holdings
+**next prompt**
 
-#### step 9: calculate the split again in the browser (18)
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
 
-The rows of the walk are stored results of the formulas, and the browser calculates them again after an input change with the values of the rows from the phrase data. The summary rows stay modelled and the rounding of a tie differs, see part 3 and 5, so the numbers of the case reports can still differ from the sample. An operand with `prior` next to another phrase reads the row before in the `is follower of` chain (`prior_operand`) in `formula_calc`, `calculator.js`, `calculator_json.js`, `formula_editor.js` and the calc-validation. The round to a multiple needs nothing new, because it is `round( "x" / "lot size" ) * "lot size"`. The plan, each part with a positive and a negative test and a run before the next part:
+## add entry to table
 
-1. the previous row in the backend: `element_group::figures` reads it, but no test covers it with a database yet; add a write test with a follower chain, a first row and a row in the middle, and a negative test with two chains in the context. A figure selects its number by the exact phrase group of the context and the operand, so check with the formulas of part 3 that the context of a walk formula selects the stored numbers
-2. the walk order selector: the holdings have one follower chain, in the order of the largest lot value, and `is ranked by` also accepts a result; the option "Bank report order" needs its own order for the rows and for `prior`, because one phrase has one previous phrase per chain, so decide this with the formulas of part 3
-3. the formulas in `portfolio_split_calculator.json`: the unit value, the lot value, the target, the counts of the children and the parent and the cumulative deviation exist with a calc-validation of all 42 rows. Still open: the equal part of a position when the rounded counts exceed it, the second child without mirroring: `first child` and `second child` are named in the formulas, so a new child needs a formula by the instances, and a rounding rule for a tie: the sample rounds LISP 3.5 up but SCHP 420.5, STMN 874.5, ABBN 1925.5 and the cent of `CHF cash` down, only because its carried deviation has floating point noise. The stored numbers of these rows are just below the tie (e.g. 420.499999) to keep the counts of the sample, so a calculation from exact numbers rounds them up and the walk differs from there on
-4. the results of the rows in the phrase data: the from walk loads them for a table with `calculator page independent` and a cell of such a table reads the one result if no one value qualifies, so `calculator page independent` keeps its `PROPOSED` text only for the items and the check table. Still open: a unit test of a cell with a result
-5. add the number fields of the holdings and the add child task. The modelled realised value, the totals per kind of holding and the realised share stay, because a formula cannot sum over the rows yet
+### javascript add view
+
+#### move existing views
+
+the existing add word view should be called if the url contains the 'no_js' parameter
+
+do the same 'no_js' for all other add views
+
+do the same 'no_js' for all other edit and del views
+
+### create js views
+
+create a js version of the add word and triple view that e.g. reloads the from and to phrases based on the typed pattern
+
+use the mandatory and suggested field triples for phrases, values and formulas to request the related triples, values and formulas:
+- the phrases come from web phrase_list::add_view_phrases e.g. the potential loss of a new global problem
+- a measure phrase (potential loss) asks for a value of the new phrase with that measure, the unit and scaling taken from a value of a sibling (another global problem); any other phrase asks for a triple from the new phrase to the target, the verb taken from the link of a sibling; a formula needs nothing new, because a formula assigned to the parent phrase is calculated for each child (to verify in formula_link)
+- first the new word is saved with its triple to the parent phrase, then the javascript saves the triples and values of the rows: one required row per mandatory phrase and one per suggested phrase that the user can remove; the backend does not block a phrase without them, because an import may add the value after the phrase
+- every user adds a row in their own sandbox
+
+### add button to table
+
+waits for the js add view of "### create js views", whose url the button opens
+
+target: "global problem add row" = {global problem has a add row (system)} shows an add button below the last row of every table whose rows are the children of global problem, which opens the add view of a global problem with its potential loss; without the triple no button is shown
+
+where:
+- the start table of http://localhost/http/view.php?m=1&dla=table_chart&dls=20 is the component type CALC_SHEET of the start view (views::START_ID): ui_list::start_list, value_list::table_by_related_columns, value_list::table_html; its rows are the child phrases of "global problem" (ui_list::start_page_phrase, phrase_list::child_phrases); dla=table_chart is table_forms::TABLE_AND_CHART and dls the row limit
+- phrase::btn_add and db_object::btn_add exist, only the old value_list::dsp_table uses them
+- the keywords 'add row (system)' and 'delete row (system)' and their use "global problem add row" and "global problem delete row" are seeded (editor_views.json, triples::ADD_VIEW_KEYWORDS); script/table_editor.js reads the other table flags such as triples::SYSTEM_ROW_FROZEN
+
+suggested code changes:
+1. value_list::table_html: if the row parent phrase has the add row triple (phrase_list lookup of the loaded triples, no extra db read), one last row with phrase::btn_add, whose url opens the add view with the triple row "<new word> is a global problem" already filled (url_var::TRIPLE_ROW); the parent phrase is handed down from ui_list::start_list
+2. script/table_editor.js reads the same flag for the js tables
+3. tests first: a ui test that the start table shows the add button with the flag and, negative, none without it
+
+other system triples that the add view might use:
+- 'delete row (system)' (seeded) - the counterpart of the add button: a delete button per row, only for the rows that the user has added; use: "global problem delete row"
+- 'field limit down' and 'field limit up' - refuse an impossible number in the add view e.g. a negative potential loss; so far only for process catch fields (ui_list::field_property), use: "potential loss has a field limit down" with the value 0
+- 'suggests' to a calculator page phrase - offers a new global problem a copy of the calculator of a sibling with its own numbers (phrase_list::calculator_url); use: "global problem suggests global problem calculator"
+- 'needs' to 'source' - a value of the measure is saved only with a source, the json_validation rule "value without a valid source" as data for the add view; use: "potential loss needs source"
+- 'is ranked by' (exists) - puts a new row at the place of its value instead of at the end; use: "global problem is ranked by potential loss"
 
 if done remove this prompt from pending.md
 
 **next prompt**
 
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## pinned views
+
+add a view link type to pin suggested views e.g. if the 'Potential loss of market power' calculator is linked to the 'market power solution' table the other should be shown to the user as a suggested altervative view. This way if the default view is the calculator for the potential gain of the top 'market power reduction' the user can switch easy to the other potential 'market power reduction' solutions.
+
+## table <-> calculator compare
+
+create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the pontential loss of populism is 4 trillien EUR, which should match with the result of the linked calculator.
+
+## Calculator editor
+
+### portfolio split page compared with its sample
+
+**Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
+`portfolio_split_calculator.json` is added). The remaining steps fix
+src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
+
+**Decisions of the developer (2026-11-25)**, no open question:
+1. the rounding of a tie: keep the stored numbers, which are just below the tie (e.g. 420.499999), and avoid the
+   rounding noise in the calculation (12 decimals), so that a tie is a tie in all five evaluators
+2. the position of the "Import" button: keep it below Save, as the generated page has it; the sample is not followed
+3. the font of the diagram scale: a monospace font, as in the sample
+4. a deviation that rounds to zero: shown as `0.00`, never as `-0.00`, so without the sign and without the style of
+   a negative number; the sample is not followed in this point
+
+The open tasks in the suggested order, each with its own log section and a run before the next one:
+
+#### 3. the rows of the import of a bank report (step 7 (13))
+
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
+
+The open steps, each with its own log section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
+
+#### 4. the source option of a repeated input in the calculator editor
+
+A number of an added instance gets the source of the first instance only if the input item has the keyword
+`calculator source` (section 30 of `docs/llm/log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
+use case has it yet.
+
+#### 5. save FX rates to the database without a full reload and import FX rates
+
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible;
+  "Download FX" gives the csv of the page without a save
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
+- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
+  the database does not know: the save form gets a new kind of var for a new word and triple
+
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
+- the remove of a rate by the import uses the exclude of `gx` of the save form
+- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
+  adds one currency, removes another and changes the rate of a third compared to the export file
+
+### Swiss NPP
 
 **Prompt:** id check, use cases of the calculator editor, the sample compare and pure HTML views (size L; re-pin,
 because the ahv vat use case gets new data). One phase, four agents in parallel:
@@ -367,9 +370,70 @@ because the ahv vat use case gets new data). One phase, four agents in parallel:
 - agent pure html: "pure HTML and JavaScript views", the url parameter with its `*_HUMAN` twin and the JavaScript
   version of the formula editor
 
+#### add costs of CO2-eq reduction to the npp
+
+### add to the calculator a 'Share assumptions and vote' button
+
+and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## csv import defined by phrases
+
+A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
+(`docs/llm/log/2026-11-26_csv_format_phrases.md`). Still open:
+- the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
+  general words
+- a page or an api that converts an uploaded csv (the "Import" button of step 7)
+
+What the phrases cannot define, because it is a calculation and not a fact of the csv, each a task of its own by
+the decisions of 2026-11-26:
+- the walk by the lot value: `convert_csv` writes no `is follower of` chain, so the walk of an imported portfolio
+  needs the order by the lot value in the backend, e.g. by `is ranked by lot value`, which the page uses for its rows
+- the bond fund that the bank lists with the bonds but prices per unit (`LU0854923223`): `convert_csv` keeps the
+  asset class of the bank, so a formula of the page should flag a holding whose holding value differs from its
+  `holding value, expected`
+
+## user menu
+
+### to add
+
+#### missing parents
+
+add to the user menu in the navbar a 'to add' view that lists the words that have no linked triple and suggest to use wikipedia, wikidata and conceptnet.io to add triples
+
+missing descriptions
+
+### to check
+
+missing sources
+
+### to correct
+
+contradicting values / results
+
+## create JavaScript based add, edit and del views
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
 ## ID check
 
 include files like phrase_data_pv_install.json in the re-pin id check and if  AUTO_RE_PIN_OBJECT_ID is true update the id
+
+the definition pdf test of `phrase_data_ui_tests` reads this sample together with the system phrases of the pod
+(`calculator_definition_report::page_cache`), so a sample id that is the id of another system phrase breaks the
+page e.g. `kWh` 122 = `l` and `year` 105 = `month` after the id shift of 2026-12-05; on 2026-12-05 the system words
+and triples of the sample and every sample id that hit another system phrase were set by hand to the current ids
+(`unit/word/list.csv`, `unit/triple/list.csv`); the ids of the other phrases still differ from
+`phrase_data_pv_install_actual.json`
 
 ## Calculator editor
 
@@ -387,8 +451,8 @@ possibility to set the weight of the targets and combine them with the personal 
 
 #### config yaml
 
-add the AHV vat vote, the ABB share and the table editor to the config.yaml at 'pinned views' (the PV, the NPP vote
-and the portfolio split are pinned)
+add the AHV vat vote and the table editor to the config.yaml at 'pinned views' (the PV, the NPP vote, the portfolio
+split and the ABB share as company sheet are pinned)
 
 #### selection calculator and editor
 
@@ -432,6 +496,10 @@ asks the developer the rename of point 3 of "base on json" first.
     embedded data; point 2 follows from point 5 and is checked by the lead
 
 ## calculator
+
+### calculator panel right
+
+the seeded keyword 'calculator panel right' (calculator_keywords.json, triples::CALCULATOR_PANEL_RIGHT) moves the panel of a calculator view where the user enters the assumptions from the left side to the right side of the result box; the calculator renderers and the calculator editor read it
 
 ### differences between the evaluators
 
@@ -575,8 +643,27 @@ search in wikipedia for all words and triples and suggest to include these as re
 
 ### power sign
 
-add other usual math operators that are missing (e.g. tan, mod, floor, ceil, factorial), next to the power sign '^'
+add other usual math operators that are missing (e.g. tan, mod, ceil, factorial), next to the power sign '^'
 (`chars::POW` and the operator button of the formula editor)
+
+## calculator page without javascript
+
+From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
+1. the preset links of the page of the server (`ui_list::calculator_presets`) put the numbers of the preset into the
+   url, which fill the number fields, but the results are still calculated from the stored values only
+   (`system_page::calculation_result` gets no url and `ui_list::calculator_numbers` ignores it), so a preset changes
+   the fields but not the results until the save; pass the numbers of the url to `calculation_result` and calculate
+   the page with them by `ui_list::calculated_with`, like the sensitivity cell and the pdf scenario
+2. the calculator editor keeps the `calculator sources` triple of a page unchanged but cannot edit it (`KW.sources`
+   of `calculator_editor.js` is not read), so a renamed source (`renameSourceRefs`) changes its `{source:name}`
+   placeholders in every text of the editor except the text of `calculator sources`, which is where the ABB and the
+   NPP page have them; add it to the page settings like `calculator more`
+3. the page of the server fills the cells of the sensitivity table with the stored numbers, but its script
+   `calculator.js` empties them after an input (`clearSensitivity`), because it does not calculate them, so the user
+   sees an empty table without a hint; this is the page of the server with the url var that refuses the javascript
+   page (`view_exe::is_javascript_page`) while the config allows javascript for the calculator
+   (`system_page::calculator_uses_javascript`, default true); either calculate the cells in `calculator.js` like `calculator_json.js`
+   (`sensitivity`) or show a translated hint in the emptied table, with a test of the hint
 
 ## external links
 
@@ -635,8 +722,7 @@ its message to the existing `api/updatePut` (`update_put_write_tests`), and `uni
 - agent verbs: "verb names", the verb names of `script/calculator_editor.js` written by a php script
 - agent save cases: the open points of "test case": the new triples in `triple_names::TEST_TRIPLES` and the sub-item
   scenarios
-- agent security: "api security" and "relogin": the test that an api request without a session is rejected and the
-  login link in the message of the calculator editor
+- agent security: "api security": the predefined api session login with a key pair
 
 ## calculation editor
 
@@ -685,15 +771,10 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 ## api security
 
-if it does not yet exist create a test that checks if an api request is rejected if it is not part of a previous created session
-
-session can only be created either via a proper session start via gui
-or using a predefined api session login that uses e.g. a public / private key pair and other extra security 
-
-### relogin
-
-if the calculation editor gets a message from the backend that might indicate that e.g. the session id is missing or invalide
-suggest to the user to login again with a link in the message shown to the user
+the test that an api change outside of a session is refused and the login link of the calculator editor are done
+(`docs/llm/log/2026-11-28_api_session_relogin.md`); open: a session can only be created either via a proper session
+start via gui or using a predefined api session login that uses e.g. a public / private key pair and other extra
+security
 
 if done remove this prompt from pending.md
 
@@ -853,17 +934,17 @@ if done remove this prompt from pending.md
 
 **full test run: /test/test.php**
 
-**Prompt:** no `TODO Prio 0` left and the test clean up (size L). The order of the prompts and their rules are in
-"## fix Prio 0" at the top of this file; this block keeps the file list of each step. The rules of "TODO" stay; a file
-that two steps name belongs to the agent of the lower step, which takes the TODO of the other step as well.
+**Prompt:** no `TODO Prio 1` left and the test clean up (size L). This block keeps the order, the rules and the file
+list of each step. The rules of "TODO" stay; a file that two steps name belongs to the agent of the lower step, which
+takes the TODO of the other step as well.
 
 ### TODO
 
-goal: no `TODO Prio 0` is left in the code; each one is either solved (the comment is removed
+goal: no `TODO Prio 1` is left in the code; each one is either solved (the comment is removed
 together with the fix) or, if the work shows that it is less urgent, given a Prio 1, 2 or 3
 with a concrete text
 
-starting point: 158 `TODO Prio 0` in src, test, http and api (the paths below are relative to
+starting point: 158 `TODO Prio 1` in src, test, http and api (the paths below are relative to
 `src/main/php/` resp. `src/test/php/`)
 
 rules for every step:
@@ -876,6 +957,11 @@ rules for every step:
 - an activated test that fails is not switched off again: the cause is fixed, or the test gets
   a `TODO Prio 1` with the reported diff
 - the LLM never runs the tests; the developer runs them and reports the result
+- Edit/Write only, never a shell edit; the LLM and its agents never commit
+- each step gets the log file that `docs/llm/coding.md` asks for, and every change after the first test of the step
+  goes into its "Unexpected changes"
+- the report of each prompt names the number of solved and re-prioritised TODOs, the number left (counted with
+  `git grep "TODO Prio 1"`), the line balance, the tests to run and a short commit message
 
 1. triage the bare "review" TODOs, because they do not say what is wrong; this step is done by the human developer,
    not by an agent: read the code, then replace each by a concrete TODO with a Prio 1, 2 or 3, or solve it if it is a
@@ -1975,9 +2061,6 @@ term_views and any missing main or link class
 Worth fixing
 formula button tooltips lost their object name
 button is now btn_edit () with no $url_arr at view.php:171 and word.php:751.
-Dead code left behind in view.php:617,619 — $call_edit / $call_del are still built via url_back (...) but no longer
-used, since btn_edit ()/btn_del () build their own url. The buttons also lost the word= and back context those urls
-carried.
 Unused additions in tests: graph_tests.php:60-62 adds $base_url, $
 lan, $url_arr — none used in the file; languages is imported unused in both graph_tests.php and horizontal_ui_tests.php.
 Tooltip regression, visible in base_ui_tests.php:512: the delete title went from delete this formula of scale minute to sec to delete this formula — the object name dropped out of the button title. Intentional?
@@ -2331,7 +2414,7 @@ These reuse the token helpers of `coding_rule_tests` (`brace_end`, `next_code_id
 | 12 | every parameter has a `@param` line | parameter of the signature without a `@param` with the same name in the docblock | — |
 | 13 | no superglobals in methods | `$_GET`, `$_POST`, `$_SESSION`, `$_REQUEST` only in the entry points and the listed bootstrap classes (`server_guard`, `application`, `frontend`) | 32 |
 | 14 | no `break` / `continue` in loops | `break` or `continue` whose next enclosing block is a `for`, `foreach` or `while`, not a `switch` | — |
-| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/log/save_fields_multi_2026-11-09.md`) | 13 to review |
+| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/log/2026-11-09_save_fields_multi.md`) | 13 to review |
 | 16 | a function with a message reports to the user | a bare `log_err(` in a function with a `user_message $msg` parameter, listed in a generated `docs/code_log_err_exceptions.md` that must shrink | — |
 | 17 | every class declares its suggested var name | the opening docblock of a class file names `$abbr` | — |
 | 18 | one `return` per function | a `return` that is neither the last statement nor in a guard clause at the top of the function | — |

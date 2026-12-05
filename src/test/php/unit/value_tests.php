@@ -689,6 +689,12 @@ class value_tests
         $t->assert($test_name, $result, values::CH_INHABITANTS_2019_IN_MIO * 1000000);
         $test_name = '... and the scaling reports no problem';
         $t->assert_true($test_name, $msg->is_ok());
+        // negative: the scaling uses only the preloaded data object, so a database read would keep its error here
+        $test_name = '... and reads nothing from the database';
+        $read_msg = new user_message();
+        $read_msg->log_test_only = true;
+        $val->scale_calc($t_trm->dto_scale_mio(), $read_msg);
+        $t->assert($test_name, $read_msg->log_test_txt, '');
 
         $test_name = 'if "one" of the formula result is not a scaling word report the problem';
         $msg = new user_message();
@@ -794,7 +800,6 @@ class value_tests
         $t->assert_sql_changing_users_by_ids($sc, $val_3);
         $t->assert_sql_changing_users_by_ids($sc, $val_17);
 
-        // TODO Prio 0 activate db write
         $t->subheader($ts . 'sql write insert');
         $val = $t_val->value($msg);
         $db_val = $val->cloned(values::SAMPLE_FLOAT);
@@ -1059,6 +1064,22 @@ class value_tests
         // is covered already by the horizontal tests
         //$t->assert_sql_delete($sc, $val, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $val, [sql_type::LOG, sql_type::USER]);
+        // a logged delete of a value without a number logs no old value, so its function has a parameter less and
+        // needs a name of its own, because a connection creates a function only once by its name (sql_db::has_query)
+        $test_name = 'the logged delete of a value without a number has a function name of its own';
+        $del_msg = new user_message($t->usr_system);
+        $del_par_lst = [sql_type::LOG, sql_type::USER];
+        $sc->reset(sql_db::POSTGRES);
+        $qp_num = $val->sql_delete($sc, $del_msg, new sql_type_list($del_par_lst));
+        $val_no_num = clone $val;
+        $val_no_num->set_number(null);
+        $sc->reset(sql_db::POSTGRES);
+        $qp_no_num = $val_no_num->sql_delete($sc, $del_msg, new sql_type_list($del_par_lst));
+        $t->assert_text_contains($test_name, $qp_no_num->name, sql::NAME_EXT_NO_VALUE);
+        // negative: the delete of a value with a number keeps the name of the existing sql test file
+        $test_name = '... but the delete of a value with a number keeps its name';
+        $t->assert_text_not_contains($test_name, $qp_num->name, sql::NAME_EXT_NO_VALUE);
+        $t->assert_msg($test_name, $del_msg);
         $t->assert_sql_delete($sc, $val, [sql_type::USER, sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $val_16);
         $t->assert_sql_delete($sc, $val_16, [sql_type::USER]);

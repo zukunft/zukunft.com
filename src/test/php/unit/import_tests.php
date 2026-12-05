@@ -37,7 +37,9 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
+include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_IMPORT . 'import_convert_xbrl.php';
+include_once paths::MODEL_IMPORT . 'known_phrases.php';
 include_once paths::MODEL_IMPORT . 'update_put.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'files.php';
@@ -48,8 +50,10 @@ include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'view_relation_types.php';
 include_once paths::SHARED_TYPES . 'view_styles.php';
@@ -63,6 +67,8 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_wikipedia_table;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_convert_xbrl;
+use Zukunft\ZukunftCom\main\php\cfg\import\known_phrases;
+use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
@@ -71,6 +77,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -78,7 +85,9 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\view_relation_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
@@ -98,10 +107,144 @@ class import_tests
 
     // the group id of a value as the calculator editor sends it and as the database uses it, e.g. of word 289
     // and the triples 1997 and 1999; a prime id is at most group_id::JS_INT_MAX, so javascript reads it exactly
+    // the loss and gain calculators of the start page, whose table and headline show only the stored results of their calc validation
+    const array LOSS_GAIN_CALCULATOR_FILES = [
+        cfg_files::BIASED_INFORMATION_LOSS_FILE,
+        cfg_files::BIASED_INFORMATION_GAIN_FILE,
+        cfg_files::BLACK_BOX_AI_LOSS_FILE,
+        cfg_files::BLACK_BOX_AI_GAIN_FILE,
+        cfg_files::CITIZEN_PARTICIPATION_LOSS_FILE,
+        cfg_files::CITIZEN_PARTICIPATION_GAIN_FILE,
+        cfg_files::DISINFORMATION_LOSS_FILE,
+        cfg_files::DISINFORMATION_GAIN_FILE,
+        cfg_files::EDUCATION_LOSS_FILE,
+        cfg_files::EDUCATION_GAIN_FILE,
+        cfg_files::GDP_MISMEASUREMENT_LOSS_FILE,
+        cfg_files::GDP_MISMEASUREMENT_GAIN_FILE,
+        cfg_files::GLOBAL_WARMING_GAIN_FILE,
+        cfg_files::HEALTH_LOSS_FILE,
+        cfg_files::HEALTH_GAIN_FILE,
+        cfg_files::MARKET_POWER_LOSS_FILE,
+        cfg_files::MARKET_POWER_GAIN_FILE,
+        cfg_files::POPULISM_LOSS_FILE,
+        cfg_files::POPULISM_GAIN_FILE,
+        cfg_files::POVERTY_LOSS_FILE,
+        cfg_files::POVERTY_GAIN_FILE,
+        cfg_files::PROPRIETARY_SOFTWARE_LOSS_FILE,
+        cfg_files::PROPRIETARY_SOFTWARE_GAIN_FILE,
+        cfg_files::WEALTH_CONCENTRATION_LOSS_FILE,
+        cfg_files::WEALTH_CONCENTRATION_GAIN_FILE,
+    ];
     const string TV_GROUP_ID_TEXT = '1243523942351';
     const int TV_GROUP_ID = 1243523942351;
     // a text id like the one of a value with more than four phrases, which must not become a number
     const string TV_GROUP_ID_KEY = '-2780+1295+1296+1297+1298';
+    // the description of the unit of the EUR exchange rate in bank_position_csv.json, pasted verbatim, and the
+    // description of the template that convert_csv gives a currency pair that the definition does not declare
+    const string CSV_PAIR_EUR_COM = 'the unit of the EUR/CHF exchange rate: how many Swiss francs one euro buys';
+    const string CSV_PAIR_NOK_COM = 'the unit of the exchange rate: CHF per unit of NOK';
+    // the phrase of the format of the bank csv in bank_position_csv.json and the triple that convert_csv names a hint by
+    const string CSV_FORMAT = 'bank position csv';
+    const string CSV_HINT_NAME = 'CH0012221716 hint';
+    // the texts of the header row of the bank csv that a message names, and the triple of the price of a stock that
+    // the definition declares
+    const string CSV_HEADER_START = 'Asset Class';
+    const string CSV_COL_QUANTITY = 'Quantity';
+    const string CSV_COL_CURRENCY = 'Currency';
+    const string CSV_COL_EXCHANGE_RATE = 'Exchange Rate';
+    const string CSV_STOCK_PRICE = 'stock price';
+    // a holding of bank_positions_portfolio_split.csv whose name portfolio_split_calculator.json defines as a triple,
+    // with the instrument name of the csv as its description, and a holding that the main data has as a word
+    const array CSV_CASH_CHF = [
+        json_fields::NAME => 'CHF cash',
+        json_fields::EX_FROM => 'cash',
+        json_fields::EX_VERB => verbs::OF_NAME,
+        json_fields::EX_TO => 'CHF',
+        json_fields::DESCRIPTION => 'Cash CHF',
+    ];
+    const string CSV_STOCK_LISP = 'LISP';
+    // the phrases of a value of another use case that the export of the format phrase can have, e.g. of the ABB page
+    const array CSV_OTHER_VALUE = ['field step', 'price'];
+    // the id of the plain unit of the measure xbrli:shares in test_files::IMPORT_XBRL_UNIT_XML
+    const string XBRL_UNIT_SHARES = 'Shares';
+    // a triple of the main data with a hyphen in its name, like "low-voltage" of share_buy_sell_abb.json
+    const array KNOWN_LOW_VOLTAGE = [
+        json_fields::NAME => triple_names::LOW_VOLTAGE,
+        json_fields::EX_FROM => 'voltage',
+        json_fields::EX_VERB => verbs::KIND_OF_NAME,
+        json_fields::EX_TO => 'low',
+    ];
+    // the source of the democracy index table of wikipedia, which convert_wikipedia_table gives every row of the table
+    const array DEMOCRACY_INDEX_SOURCE = [
+        json_fields::NAME => 'Democracy Index 2006-2023 (Economist Intelligence Unit)',
+        json_fields::DESCRIPTION => 'Economist Intelligence Unit (February 2024). Democracy Index 2023: Age of conflict. The overall score of 167 countries of the editions 2006 to 2023, as listed by country in the Wikipedia article The Economist Democracy Index.',
+        json_fields::URL => 'https://www.eiu.com/n/campaigns/democracy-index-2023/',
+    ];
+    // the source of the table of the most traded currencies of wikipedia, which convert_wikipedia_table gives every value
+    const array CURRENCY_SHARE_SOURCE = [
+        json_fields::NAME => 'BIS Triennial Central Bank Survey 2022 (most traded currencies)',
+        json_fields::DESCRIPTION => 'Bank for International Settlements (27 October 2022). Triennial Central Bank Survey: OTC foreign exchange turnover in April 2022. The share of each currency in the average daily turnover of April 2019 and April 2022, which sums up to 200%, because each trade has two currencies, as listed in the Wikipedia template Most traded currencies, which adds the growth rate of the share from 2019 to 2022.',
+        json_fields::URL => 'https://www.bis.org/statistics/rpfx22.htm',
+    ];
+    // a wikipedia table whose region cell spans two rows (rowspan), so the second row does not repeat it, and whose
+    // first country has the flag template {{ETM}}, which is no ISO 3166 code
+    const string WIKI_TABLE_ROWSPAN = <<<'WIKI'
+    {| class="wikitable sortable"
+    !Region
+    !country
+    !2023
+    !2022
+    |-
+    |style="text-align:left;" rowspan="2" id="Asia and Australasia"| Asia and Australasia
+    |style="text-align:left;"|{{ETM}}
+    |'''7.06'''
+    |'''7.06'''
+    |-
+    |style="text-align:left;"|{{AUS}}
+    |'''8.66'''
+    |'''8.71'''
+    |}
+    WIKI;
+    // the same table without the region column and without Timor-Leste
+    const string WIKI_TABLE = <<<'WIKI'
+    {| class="wikitable sortable"
+    !country
+    !2023
+    !2022
+    |-
+    |style="text-align:left;"|{{AUS}}
+    |'''8.66'''
+    |'''8.71'''
+    |}
+    WIKI;
+    // the ISO 3166 codes of the countries of the two tables and the Democracy Index of Australia by edition
+    const string WIKI_TLS = 'TLS';
+    const string WIKI_AUS = 'AUS';
+    const array WIKI_AUS_VALUES = [2023 => '8.66', 2022 => '8.71'];
+    // a country of the ISO 3166 table whose cell links to another wikipedia page and one with a footnote mark
+    const string WIKI_BOLIVIA = 'Bolivia, Plurinational State of';
+    const string WIKI_UMI = 'United States Minor Outlying Islands';
+    // the ISO 4217 code and the symbol of the Swiss franc in the table of the most traded currencies
+    const string WIKI_CHF = 'CHF';
+    // the triples of the divide units of test_files::IMPORT_XBRL_UNIT_XML: the per triple of the measures and the
+    // times triple of a product of measures e.g. CHF per share and year
+    const array XBRL_UNIT_TRIPLES = [
+        [
+            json_fields::EX_FROM => word_names::USD,
+            json_fields::EX_VERB => verbs::PER_NAME,
+            json_fields::EX_TO => word_names::SHARE,
+        ],
+        [
+            json_fields::EX_FROM => word_names::SHARE,
+            json_fields::EX_VERB => verbs::TIMES_NAME,
+            json_fields::EX_TO => word_names::UTR_YEAR,
+        ],
+        [
+            json_fields::EX_FROM => words::CHF,
+            json_fields::EX_VERB => verbs::PER_NAME,
+            json_fields::EX_TO => word_names::SHARE . ' ' . verbs::TIMES_NAME . ' ' . word_names::UTR_YEAR,
+        ],
+    ];
 
     function run(test_cleanup $t): void
     {
@@ -381,11 +524,14 @@ class import_tests
         $by_code_id = [
             ...triples::CALCULATOR_FIELD_KINDS,
             ...triples::CALCULATOR_DETAIL_FLAGS,
+            ...triples::CALCULATOR_UNIT_FLAGS,
             ...triples::CALCULATOR_BLOCKS,
             ...triples::CALCULATOR_BUTTONS,
             ...triples::CALCULATOR_PROPOSED,
             triples::CALCULATOR_DECIMALS => triples::CALCULATOR_DECIMALS_CODE_ID,
-            triples::CALCULATOR_RESULT_WIDTH => triples::CALCULATOR_RESULT_WIDTH_CODE_ID
+            triples::CALCULATOR_RESULT_WIDTH => triples::CALCULATOR_RESULT_WIDTH_CODE_ID,
+            triples::CALCULATOR_SOURCES => triples::CALCULATOR_SOURCES_CODE_ID,
+            triples::CALCULATOR_ALTERNATIVE_ORDER => triples::CALCULATOR_ALTERNATIVE_ORDER_CODE_ID
         ];
         foreach ($by_code_id as $name => $code_id) {
             $test_name = 'the import sets the code id of the calculator keyword ' . $name;
@@ -488,15 +634,49 @@ class import_tests
         $t->assert($test_name, $dto->value_list()->count(), 4, $t::TIMEOUT_LIMIT_FILE);
 
         // the compact "value-list" field shares a context and source for many values that
-        // differ only by one phrase and the number; each of the 1653 "values" entries (across
-        // 10 lists) is expanded to one value and added to the 7 plain values of the same file
+        // differ only by one phrase and the number; each of the 9223 "values" entries (across
+        // 55 lists) is expanded to one value and added to the 7 plain values of the same file
         $test_name = 'JSON import value-list count';
         $msg = new user_message($t->usr_dev);
         $json_str = file_get_contents(test_files::IMPORT_TRAVEL_SCORING_VALUE_LIST);
         $json_array = json_decode($json_str, true);
         $dto = $imp->get_data_object($json_array, $msg);
-        // expanding the 1653 compact value-list entries to single values is import-heavy, so an import timeout is used
-        $t->assert($test_name, $dto->value_list()->count(), 1660, $t::TIMEOUT_LIMIT_IMPORT);
+        // expanding the 9223 compact value-list entries to single values is import-heavy, so an import timeout is used
+        $t->assert($test_name, $dto->value_list()->count(), 9230, $t::TIMEOUT_LIMIT_IMPORT);
+
+        // the travel scoring value list holds each index from 2019 to its latest edition, so a
+        // travel score can use the latest number of each country (see docs/llm/json_values.md)
+        $val_lst = $dto->value_list();
+        $test_name = 'the value list holds the Democracy Index of its latest edition';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::DEMOCRACY_INDEX, word_names::YEAR_2025]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_DI_CH_2025);
+        $test_name = '... and the Global Peace Index of its latest edition';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::GLOBAL_PEACE_INDEX, word_names::YEAR_2026]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_GPI_CH_2026);
+        $test_name = '... and the GDP per capita of the latest year with actual IMF data';
+        $val = $val_lst->get_by_names([words::CH, triple_names::NOMINAL_PER_CAPITA, word_names::YEAR_2025]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_GDP_CH_2025);
+        // the 2019 "Used Score" of the United Kingdom includes a personal adjustment of -1.5,
+        // so the plain score of the publisher is a value of its own
+        $test_name = 'the 2019 Democracy Index score of the United Kingdom is the one of the publisher';
+        $val = $val_lst->get_by_names([word_names::UNITED_KINGDOM, word_names::SCORE, triple_names::DEMOCRACY_INDEX, word_names::YEAR_2019]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_DI_UK_2019);
+        // the 2019 Global Peace Index of Switzerland was once the score of the Czech Republic
+        $test_name = 'the 2019 Global Peace Index of Switzerland is the score of the report';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::GLOBAL_PEACE_INDEX, word_names::YEAR_2019]);
+        $number = $val?->number();
+        $t->assert($test_name, $number, values::TRAVEL_GPI_CH_2019);
+        // negative: a year after the latest edition has no value, because a number is never guessed
+        $test_name = 'the value list has no Democracy Index of an edition not yet published';
+        $val = $val_lst->get_by_names([words::CH, word_names::SCORE, triple_names::DEMOCRACY_INDEX, word_names::YEAR_2026]);
+        $t->assert_null($test_name, $val?->number());
+        $test_name = '... and no GDP per capita of a year that the IMF only projects';
+        $val = $val_lst->get_by_names([words::CH, triple_names::NOMINAL_PER_CAPITA, word_names::YEAR_2026]);
+        $t->assert_null($test_name, $val?->number());
 
         // beside the list of single entry objects a value-list may give its values as one map of
         // the entity to the number, which is the format that convert_wikipedia_table creates
@@ -596,7 +776,7 @@ class import_tests
         $json_array = json_decode($json_str, true);
         $dto = $imp->get_data_object($json_array, $msg);
         $test_name = 'JSON import result_calc word count';
-        $t->assert($test_name, $dto->word_list()->count(), 5);
+        $t->assert($test_name, $dto->word_list()->count(), 6);
         $test_name = 'JSON import result_calc value count';
         $t->assert($test_name, $dto->value_list()->count(), 2);
         $test_name = 'JSON import result_calc formula count';
@@ -661,6 +841,88 @@ class import_tests
         $json_array = json_decode($json_str, true);
         $imp->get_data_object($json_array, $msg);
         $t->assert_text_contains($test_name, $msg->all_message_text(), 'the value for "total,CHF"');
+
+        // of two numbers in the context the one with fewer phrases that neither the operand nor the result names is
+        // the operand, like the page calculates it (formula_calc::value_of), e.g. the share of the pear and not the
+        // one of the whole basket, also if the share of the pear is a checked result and the other one a value
+        $test_name = 'JSON import calc validation takes the operand with the fewest foreign phrases';
+        $msg = new user_message($t->usr1);
+        $json_str = file_get_contents(test_files::IMPORT_CALC_VALIDATION_OPERAND_CHOICE . test_files::JSON);
+        $json_array = json_decode($json_str, true);
+        $imp->get_data_object($json_array, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        // negative: a number with fewer foreign phrases is no operand if it is outside the context
+        $test_name = '... but never one outside the context';
+        $msg = new user_message($t->usr1);
+        $ctx = $json_array[json_fields::CALC_VALIDATION][1][json_fields::CONTEXT];
+        $json_array[json_fields::CALC_VALIDATION][1][json_fields::CONTEXT] = array_values(array_diff($ctx, ['pear']));
+        $imp->get_data_object($json_array, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match the result 100');
+
+        // a list function sums the values and the checked results of its operand like the page and the backend
+        // (formula::list_numbers), e.g. the value of the apple and the checked weight of the pear
+        $test_name = 'JSON import calc validation sums a value and a checked result';
+        $msg = new user_message($t->usr1);
+        $json_str = file_get_contents(test_files::IMPORT_CALC_VALIDATION_LIST_RESULT . test_files::JSON);
+        $json_list = json_decode($json_str, true);
+        $imp->get_data_object($json_list, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        // negative: a result that the file has not checked before is no number of the list
+        $test_name = '... but only a result that the file has checked before';
+        $msg = new user_message($t->usr1);
+        $json_unchecked = $json_list;
+        $json_unchecked[json_fields::CALC_VALIDATION] = [$json_list[json_fields::CALC_VALIDATION][1]];
+        $imp->get_data_object($json_unchecked, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match the result 2');
+        // negative: a checked result of the formula that is checked is never a number of its own list
+        $test_name = '... and never a result of the formula that is checked';
+        $msg = new user_message($t->usr1);
+        $json_again = $json_list;
+        $json_again[json_fields::CALC_VALIDATION][] = $json_list[json_fields::CALC_VALIDATION][1];
+        $imp->get_data_object($json_again, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        // negative: the expected weight of the apple has all phrases of its weight and more, so the sum stays 5 and not 9
+        $test_name = '... and without a number that includes all phrases of another number';
+        $msg = new user_message($t->usr1);
+        $json_qualified = $json_list;
+        $apple_words = $json_list[json_fields::VALUES][0][json_fields::WORDS];
+        $json_qualified[json_fields::WORDS][] = [json_fields::NAME => words::EXPECTED];
+        $json_qualified[json_fields::VALUES][] = [
+            json_fields::WORDS => [...$apple_words, words::EXPECTED],
+            json_fields::NUMBER => '4'
+        ];
+        $imp->get_data_object($json_qualified, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        // negative: a calculation inside a list function would need pairs of numbers, so the import refuses it like the backend
+        $test_name = 'JSON import calc validation refuses a calculation inside a list function';
+        $msg = new user_message($t->usr1);
+        $json_calc = $json_list;
+        $json_calc[json_fields::FORMULAS][1][json_fields::EXPRESSION] = '"total","weight" = sum( "weight" * 2 )';
+        $imp->get_data_object($json_calc, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'cannot be calculated');
+        // negative: the numbers of a list replace every use of the operand, so it cannot also be used outside the list
+        $test_name = '... and an operand inside and outside a list function';
+        $msg = new user_message($t->usr1);
+        $json_outside = $json_list;
+        $json_outside[json_fields::FORMULAS][1][json_fields::EXPRESSION] = '"total","weight" = sum( "weight" ) / "weight"';
+        $imp->get_data_object($json_outside, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'cannot be calculated');
+
+        // a list takes the numbers of a kind of a phrase of its context over several levels of is a, e.g. the cherry is a
+        // stone fruit, which is a fruit, like the walk rows of LISP for the stocks of the portfolio split
+        $test_name = 'JSON import calc validation sums the numbers of the kinds of a phrase';
+        $msg = new user_message($t->usr1);
+        $json_str = file_get_contents(test_files::IMPORT_CALC_VALIDATION_LIST_KIND . test_files::JSON);
+        $json_kind = json_decode($json_str, true);
+        $imp->get_data_object($json_kind, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        // negative: without the is a triples no number of the file names the fruit, so the list has no number
+        $test_name = '... but only by the is a triples of the file';
+        $msg = new user_message($t->usr1);
+        $json_no_kind = $json_kind;
+        $json_no_kind[json_fields::TRIPLES] = [];
+        $imp->get_data_object($json_no_kind, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'the value for "weight"');
 
         $test_name = 'JSON import calc validation reports a result mismatch';
         $msg = new user_message($t->usr1);
@@ -782,6 +1044,47 @@ class import_tests
         }
         $imp->get_data_object($json_array, $msg);
         $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+
+        // the cost of climate change calculator shows the headline results and per row of its period
+        // table the numbers at the start, the middle and the end of the period and their sum, which
+        // the page finds only as the stored results of the calc validation
+        $test_name = 'the import of the cost of climate change use case reports no problem';
+        $msg = new user_message($t->usr1);
+        $json_str = file_get_contents(cfg_files::CLIMATE_CHANGE_COSTS_FILE);
+        $json_array = json_decode($json_str, true);
+        $dto = $imp->get_data_object($json_array, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        $test_name = '... and its calc validation reproduces every result of the page';
+        $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+        // negative: another warming in 2100 breaks the warming, the damage share and the cost of the period
+        $test_name = '... and a changed warming in 2100 is reported';
+        $msg = new user_message($t->usr1);
+        foreach ($json_array[json_fields::VALUES] as $i => $val) {
+            if ($val[json_fields::WORDS] == [word_names::CELSIUS, triple_names::GLOBAL_CLIMATE_CHANGE_COST, triple_names::TARGET_YEAR_WARMING]) {
+                $json_array[json_fields::VALUES][$i][json_fields::NUMBER] = '4';
+            }
+        }
+        $imp->get_data_object($json_array, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+
+        // each loss and gain calculator shows its results only if its calc validation stores them
+        foreach (self::LOSS_GAIN_CALCULATOR_FILES as $file) {
+            $test_name = 'the import of ' . basename($file) . ' reports no problem';
+            $msg = new user_message($t->usr1);
+            $json_array = json_decode(file_get_contents($file), true);
+            $dto = $imp->get_data_object($json_array, $msg);
+            $t->assert($test_name, $msg->all_message_text(), '');
+            $test_name = '... and its calc validation reproduces every result of the page';
+            $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+            // negative: a stored result that the formulas do not reproduce is reported
+            $test_name = '... and a changed result is reported';
+            $msg = new user_message($t->usr1);
+            $last = array_key_last($json_array[json_fields::CALC_VALIDATION]);
+            $wrong = (float)$json_array[json_fields::CALC_VALIDATION][$last][json_fields::NUMBER] + 1;
+            $json_array[json_fields::CALC_VALIDATION][$last][json_fields::NUMBER] = (string)$wrong;
+            $imp->get_data_object($json_array, $msg);
+            $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+        }
 
         // the calc validation of the portfolio split use case must reproduce the holding values, the
         // target, the count and the deviation of every row of the split walk, the remainder of the
@@ -1092,6 +1395,38 @@ class import_tests
         $wrd_lst->add($t_wrd->word_factor());
         $t->assert_false($test_name, $wrd_lst->has_preload_type());
 
+        $t->subheader($ts . 'known phrases');
+
+        // a converter uses the phrases of the main data instead of creating a phrase of the same name
+        $knw = new known_phrases();
+        $knw->add_json([
+            json_fields::WORDS => [[json_fields::NAME => word_names::AFRICA], [json_fields::NAME => word_names::FIN]],
+            json_fields::TRIPLES => [self::KNOWN_LOW_VOLTAGE]
+        ]);
+        $test_name = 'a lower case token is the proper noun of the main data';
+        $t->assert($test_name, $knw->name_of(strtolower(word_names::AFRICA)), word_names::AFRICA);
+        // negative: an abbreviation in capitals is another word than a lower case token
+        $test_name = '... but not an abbreviation in capitals';
+        $t->assert($test_name, $knw->name_of(strtolower(word_names::FIN)), strtolower(word_names::FIN));
+        $test_name = 'the words of a triple that the main data joins by a hyphen are that triple';
+        $t->assert($test_name, $knw->triple(triple_names::LOW_AND_VOLTAGE), self::KNOWN_LOW_VOLTAGE);
+        // negative: a word of the main data is no triple
+        $test_name = '... but a word is no triple';
+        $t->assert($test_name, $knw->triple(word_names::AFRICA), []);
+        $test_name = 'a triple with the link of the main data gets its name';
+        $low = self::KNOWN_LOW_VOLTAGE;
+        $low_name = $knw->triple_name($low[json_fields::EX_FROM], $low[json_fields::EX_VERB], $low[json_fields::EX_TO]);
+        $t->assert($test_name, $low_name, triple_names::LOW_VOLTAGE);
+        // negative: another link has no name of the main data
+        $test_name = '... but another link has none';
+        $t->assert($test_name, $knw->triple_name($low[json_fields::EX_TO], verbs::OF_NAME, $low[json_fields::EX_FROM]), '');
+        $test_name = 'a triple of the main data is declared with the phrases that it links';
+        $known_wrd = [];
+        $known_trp = [];
+        $declared = $knw->declare(self::KNOWN_LOW_VOLTAGE, $known_wrd, $known_trp);
+        $t->assert($test_name, [$declared, array_column($known_wrd, json_fields::NAME), $known_trp],
+            [triple_names::LOW_VOLTAGE, [$low[json_fields::EX_FROM], $low[json_fields::EX_TO]], [self::KNOWN_LOW_VOLTAGE]]);
+
         $t->subheader($ts . 'convert');
 
         $test_name = 'wikipedia table to zukunft.com JSON string';
@@ -1100,11 +1435,37 @@ class import_tests
         $conv_wiki = new convert_wikipedia_table;
         $conv_str = $conv_wiki->convert($in_table, $t->usr1, test_base::TEST_TIMESTAMP,
             ['Democracy Index'],
-            'country', 1,
-            'year', 'time', 3);
+            'country', 2,
+            'year', 'time', 3, self::DEMOCRACY_INDEX_SOURCE);
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
         $t->assert_json($test_name, $result, $target);
+
+        // a rowspan cell fills its column also in the rows below, so each value keeps the year of its column
+        $test_name = 'a row below a rowspan cell has the values of its years';
+        $conv_str = $conv_wiki->convert(self::WIKI_TABLE_ROWSPAN, $t->usr1, test_base::TEST_TIMESTAMP,
+            [triple_names::DEMOCRACY_INDEX], 'country', 1, 'year', 'time', 1, self::DEMOCRACY_INDEX_SOURCE);
+        $val_lst = json_decode($conv_str, true)[json_fields::VALUE_LIST];
+        $aus_val = $val_lst[1][json_fields::VALUES];
+        $t->assert($test_name, $aus_val, self::WIKI_AUS_VALUES);
+        $test_name = '... the flag template {{ETM}} is the ISO code of Timor-Leste';
+        $tls_context = $val_lst[0][json_fields::CONTEXT];
+        $t->assert($test_name, $tls_context, [triple_names::DEMOCRACY_INDEX, self::WIKI_TLS]);
+        $test_name = '... and each row has the source of the table';
+        $src_name = $val_lst[0][json_fields::SOURCE_NAME];
+        $t->assert($test_name, $src_name, self::DEMOCRACY_INDEX_SOURCE[json_fields::NAME]);
+        // negative: a table without rowspan cell, without a flag template that is no ISO code and without source
+        $test_name = 'a table without rowspan cell has the values of its years too';
+        $conv_str = $conv_wiki->convert(self::WIKI_TABLE, $t->usr1, test_base::TEST_TIMESTAMP,
+            [triple_names::DEMOCRACY_INDEX], 'country', 0, 'year', 'time', 0);
+        $val_lst = json_decode($conv_str, true)[json_fields::VALUE_LIST];
+        $aus_val = $val_lst[0][json_fields::VALUES];
+        $t->assert($test_name, $aus_val, self::WIKI_AUS_VALUES);
+        $test_name = '... a flag template of an ISO code stays that code';
+        $aus_context = $val_lst[0][json_fields::CONTEXT];
+        $t->assert($test_name, $aus_context, [triple_names::DEMOCRACY_INDEX, self::WIKI_AUS]);
+        $test_name = '... and a row has no source if the table has none';
+        $t->assert_key_not_exists($test_name, json_fields::SOURCE_NAME, $val_lst[0]);
 
         $test_name = 'wikipedia table json to zukunft.com JSON';
         $in_table = file_get_contents(test_files::IMPORT_COUNTRY_ISO_WIKI);
@@ -1120,6 +1481,22 @@ class import_tests
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
         $t->assert_json($test_name, $result, $target);
+        // a country that the main data defines as a triple is that triple (known_phrases)
+        $test_name = '... with "' . triple_names::SOUTH_AFRICA . '" as the triple of the main data';
+        $country_trp = array_column($result[json_fields::TRIPLES] ?? [], null, json_fields::NAME);
+        $t->assert($test_name, $country_trp[triple_names::SOUTH_AFRICA][json_fields::EX_VERB] ?? '', verbs::OF_NAME);
+        // negative: not as a word of the same name
+        $test_name = '... and not as a word';
+        $country_wrd = array_column($result[json_fields::WORDS] ?? [], json_fields::NAME);
+        $t->assert_contains_not($test_name, $country_wrd, triple_names::SOUTH_AFRICA);
+        // the page that a cell links to e.g. {"link": "Bolivia"} is the wikipedia reference of the word
+        $test_name = '... with the link of a cell as the wikipedia reference of its word';
+        $country_wrd_obj = array_column($result[json_fields::WORDS] ?? [], null, json_fields::NAME);
+        $t->assert($test_name, $country_wrd_obj[self::WIKI_BOLIVIA][json_fields::REFS] ?? [],
+            [[json_fields::NAME => 'Bolivia', json_fields::TYPE_NAME => ref_types::WIKIPEDIA]]);
+        // the footnote mark of a cell e.g. [lower-alpha 6] is no part of the name
+        $test_name = '... and without the footnote mark of a cell';
+        $t->assert_contains($test_name, $country_wrd, self::WIKI_UMI);
 
         $test_name = 'wikipedia data table json to zukunft.com JSON';
         $in_table = file_get_contents(test_files::IMPORT_CURRENCY_WIKI);
@@ -1127,10 +1504,234 @@ class import_tests
         $context_str = file_get_contents(test_files::IMPORT_CURRENCY_CONTEXT);
         $conv_wiki = new convert_wikipedia_table;
         $conv_str = $conv_wiki->convert_wiki_json(
-            $in_table, $msg, test_base::TEST_TIMESTAMP, $context_str);
+            $in_table, $msg, test_base::TEST_TIMESTAMP, $context_str, source: self::CURRENCY_SHARE_SOURCE);
         $result = json_decode($conv_str, true);
         $target = json_decode($json_str, true);
         $t->assert_json($test_name, $result, $target);
+        $test_name = '... and each value has the source of the table';
+        $val_sources = array_unique(array_column($result[json_fields::VALUES] ?? [], json_fields::SOURCE_NAME));
+        $t->assert($test_name, $val_sources, [self::CURRENCY_SHARE_SOURCE[json_fields::NAME]]);
+        // the ISO code and the symbol of the Swiss franc are both CHF, which is one triple
+        $test_name = '... with one triple if the ISO code and the symbol are the same';
+        $chf_trp = array_filter($result[json_fields::TRIPLES] ?? [],
+            fn(array $trp) => $trp[json_fields::EX_FROM] == self::WIKI_CHF
+                and $trp[json_fields::EX_VERB] == verbs::SYMBOL_NAME);
+        $t->assert($test_name, count($chf_trp), 1);
+        // negative: no triple of the total row that links the total to itself
+        $test_name = '... and no triple that links a phrase to itself';
+        $self_trp = array_filter($result[json_fields::TRIPLES] ?? [],
+            fn(array $trp) => $trp[json_fields::EX_FROM] == $trp[json_fields::EX_TO]);
+        $t->assert($test_name, count($self_trp), 0);
+        // the years of a column name are phrases of their own (convert_wikipedia_table::split_name); the negative case,
+        // a column name with another text in brackets e.g. "English short name  (using title case)", is the unchanged
+        // fixture of the country table above
+        $test_name = '... with the years of the column "Growth rate (2019–2022)" as phrases of its values';
+        $growth_val = array_values(array_filter($result[json_fields::VALUES] ?? [],
+            fn(array $val) => ($val[json_fields::WORDS][0] ?? '') == 'U.S. dollar'
+                and in_array('Growth rate', $val[json_fields::WORDS])));
+        $t->assert($test_name, $growth_val[0][json_fields::WORDS] ?? [], ['U.S. dollar', 'Growth rate', '2019', '2022']);
+        $test_name = '... and the years as words of the type time';
+        $year_types = [];
+        foreach ($result[json_fields::WORDS] ?? [] as $wrd) {
+            if (in_array($wrd[json_fields::NAME], ['2019', '2022'])) {
+                $year_types[$wrd[json_fields::NAME]] = $wrd[json_fields::TYPE_NAME] ?? '';
+            }
+        }
+        $t->assert($test_name, $year_types, ['2019' => phrase_type_shared::TIME, '2022' => phrase_type_shared::TIME]);
+        // negative: the whole column name is no word any more
+        $test_name = '... but not the column name with the years';
+        $wrd_names = array_column($result[json_fields::WORDS] ?? [], json_fields::NAME);
+        $t->assert_false($test_name, in_array('Growth rate (2019–2022)', $wrd_names));
+
+        // the csv of a bank statement of the positions to the import json of the holdings by the phrases of its format
+        // (convert_csv, docs/json_structure.md "csv format"), whose definition is the use case file bank_position_csv.json
+        $csv_txt = file_get_contents(test_files::IMPORT_PORTFOLIO_CSV_SAMPLE);
+        $csv_src = 'bank statement 040270501213 of 06.02.26';
+        // the lines above the first position and the empty cells behind the reference currency of a test line
+        $csv_head = implode("\n", array_slice(explode("\n", $csv_txt), 0, 4));
+        $csv_tail = ',,,,,,,,,,';
+        // one message for every call of the csv tests, reset after each assert that has read it
+        $csv_msg = new user_message($t->usr1);
+        // the data object of the import is created for the user of the import, which a direct call has to set; the
+        // normal test user, because the json has no code id
+        $csv_imp = new import();
+        $csv_imp->usr = $t->usr1;
+        // the unit of an exchange rate is the triple of the currency and not of its rate, copied verbatim from the
+        // declaration, so that the import of the json never changes it
+        $pair_com = fn(array $trp_lst, string $currency) => array_values(array_filter($trp_lst,
+            fn(array $trp) => (($trp[json_fields::EX_VERB] ?? '') == verbs::PER_NAME
+                and ($trp[json_fields::EX_TO] ?? '') == $currency)))[0][json_fields::DESCRIPTION] ?? '';
+        // a cash position in a currency that the definition does not declare
+        $nok_csv = $csv_head . "\nCash and short-term investments , test cash,TST0001,10,,NOK,1,NOK,,,0.08,0.8,CHF"
+            . $csv_tail . "\n";
+        $hdr_txt = 'has no header row that starts with "' . self::CSV_HEADER_START . '"';
+
+        // the format of the bank csv as phrases, which convert_csv reads
+        $test_name = 'the definition json of the bank csv format is read without a message';
+        $fmt_arr = json_decode(file_get_contents(cfg_files::BANK_POSITION_CSV_FILE), true);
+        $fmt_dto = $csv_imp->get_data_object($fmt_arr, $csv_msg);
+        $t->assert_msg($test_name, $csv_msg, $t::TIMEOUT_LIMIT_IMPORT);
+        $csv_msg->reset();
+        $test_name = '... with every value template';
+        $fmt_dto_cnt = $fmt_dto->value_list()->count();
+        $fmt_json_cnt = count($fmt_arr[json_fields::VALUES]);
+        $t->assert($test_name, $fmt_dto_cnt, $fmt_json_cnt, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and the columns linked to the keyword "csv column" that the file declares';
+        $fmt_trp_names = $fmt_dto->triple_list()->names();
+        $t->assert_contains($test_name, $fmt_trp_names, triples::CSV_COLUMN);
+
+        // the conversion of a csv by the phrases of its format
+        $test_name = 'convert_csv reads the format of the bank csv from its definition without a message';
+        $fmt_conv = new convert_csv();
+        $fmt_conv->set_format($fmt_arr, self::CSV_FORMAT, $csv_msg);
+        $t->assert_msg($test_name, $csv_msg);
+        $csv_msg->reset();
+        $test_name = '... and writes the shares of a stock';
+        $fmt_json = $fmt_conv->convert($csv_txt, ['portfolio 040270501213'], $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
+        $fmt_csv_arr = json_decode($fmt_json, true);
+        $fmt_val_of = fn(array $words) => array_values(array_filter($fmt_csv_arr[json_fields::VALUES] ?? [],
+            fn(array $val) => $val[json_fields::WORDS] == $words))[0][json_fields::NUMBER] ?? null;
+        $fmt_shares = $fmt_val_of(['CH0012221716', 'shares', 'original']);
+        $t->assert($test_name, $fmt_shares, '6000');
+        $test_name = '... and the exchange rate of a currency of the bank';
+        $fmt_rate = $fmt_val_of(['exchange rate', 'CHF per EUR']);
+        $t->assert($test_name, $fmt_rate, '0.9323');
+        $test_name = '... and the unit of the exchange rate verbatim from the definition';
+        $fmt_eur_com = $pair_com($fmt_csv_arr[json_fields::TRIPLES], 'EUR');
+        $t->assert($test_name, $fmt_eur_com, self::CSV_PAIR_EUR_COM);
+        $test_name = '... and the hint of a holding with the name of csv name';
+        $fmt_trp_lst = array_map(fn(array $trp) => $trp[json_fields::NAME] ?? '', $fmt_csv_arr[json_fields::TRIPLES]);
+        $t->assert_contains($test_name, $fmt_trp_lst, self::CSV_HINT_NAME);
+        $test_name = '... without a message';
+        $t->assert_msg($test_name, $csv_msg);
+        $csv_msg->reset();
+        $test_name = '... and is written as the expected import json';
+        $t->assert_file($test_name, $fmt_json, test_files::IMPORT_PORTFOLIO_CSV_SAMPLE_JSON, test_files::JSON);
+        // the import reads every phrase of a value from its own file, so the json can be imported only if it
+        // declares all of them (docs/llm/json_structure.md "Self-consistency")
+        $test_name = '... which the import reads without a message, because it copies the declarations it uses';
+        $csv_dto = $csv_imp->get_data_object($fmt_csv_arr, $csv_msg);
+        // the import of a json with some hundred values takes longer than a function, so the import timeout is used
+        $t->assert_msg($test_name, $csv_msg, $t::TIMEOUT_LIMIT_IMPORT);
+        $csv_msg->reset();
+        $test_name = '... and with all its values';
+        $dto_val_cnt = $csv_dto->value_list()->count();
+        $json_val_cnt = count($fmt_csv_arr[json_fields::VALUES]);
+        $t->assert($test_name, $dto_val_cnt, $json_val_cnt, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and the price of a stock as the triple "stock price" that the definition declares';
+        $dto_trp_names = $csv_dto->triple_list()->names();
+        $t->assert_contains($test_name, $dto_trp_names, self::CSV_STOCK_PRICE);
+        // negative: the import adds a phrase that a file does not declare as a name without a message
+        // (phrase_list::import_mapper), so without the declaration "stock price" would not be the price of a stock
+        $test_name = '... but without its declaration "stock price" is no triple';
+        $broken_arr = $fmt_csv_arr;
+        $broken_arr[json_fields::TRIPLES] = array_values(array_filter($fmt_csv_arr[json_fields::TRIPLES],
+            fn(array $trp) => ($trp[json_fields::NAME] ?? '') != self::CSV_STOCK_PRICE));
+        $broken_dto = $csv_imp->get_data_object($broken_arr, $csv_msg);
+        $broken_trp_names = $broken_dto->triple_list()->names();
+        $t->assert_contains_not($test_name, $broken_trp_names, self::CSV_STOCK_PRICE, $t::TIMEOUT_LIMIT_IMPORT);
+        $csv_msg->reset();
+        // negative: a currency pair that the definition does not declare gets the description of its template
+        $test_name = '... but a currency pair that the definition does not declare the description of its template';
+        $fmt_nok_arr = json_decode($fmt_conv->convert($nok_csv, ['portfolio 040270501213'], $csv_src, $csv_msg,
+            test_base::TEST_TIMESTAMP), true);
+        $fmt_nok_com = $pair_com($fmt_nok_arr[json_fields::TRIPLES], 'NOK');
+        $t->assert($test_name, $fmt_nok_com, self::CSV_PAIR_NOK_COM);
+        $csv_msg->reset();
+        // the csv of the 42 holdings of portfolio_split_calculator.json with their tickers
+        $test_name = 'convert_csv gives the holdings of the portfolio split sample as the expected import json';
+        $fmt_split_json = $fmt_conv->convert(file_get_contents(test_files::IMPORT_PORTFOLIO_CSV_SPLIT),
+            ['example portfolio split'], 'bank reporting bank leu client xy', $csv_msg, test_base::TEST_TIMESTAMP);
+        $t->assert_file($test_name, $fmt_split_json, test_files::IMPORT_PORTFOLIO_CSV_SPLIT_JSON, test_files::JSON);
+        $test_name = '... without a message';
+        $t->assert_msg($test_name, $csv_msg);
+        $csv_msg->reset();
+        $test_name = '... which the import reads without a message';
+        $split_arr = json_decode($fmt_split_json, true);
+        $split_dto = $csv_imp->get_data_object($split_arr, $csv_msg);
+        $t->assert_msg($test_name, $csv_msg, $t::TIMEOUT_LIMIT_IMPORT);
+        $csv_msg->reset();
+        $test_name = '... and with all its values';
+        $split_dto_cnt = $split_dto->value_list()->count();
+        $split_json_cnt = count($split_arr[json_fields::VALUES]);
+        $t->assert($test_name, $split_dto_cnt, $split_json_cnt, $t::TIMEOUT_LIMIT_IMPORT);
+        // a holding whose name the main data defines as a triple is that triple (known_phrases)
+        $test_name = '... with the holding "' . self::CSV_CASH_CHF[json_fields::NAME] . '" as the triple of the main data';
+        $split_trp = array_column($split_arr[json_fields::TRIPLES], null, json_fields::NAME);
+        $t->assert($test_name, $split_trp[self::CSV_CASH_CHF[json_fields::NAME]] ?? [], self::CSV_CASH_CHF);
+        $test_name = '... and the context "' . triple_names::EXAMPLE_PORTFOLIO_SPLIT . '" too';
+        $t->assert_contains($test_name, array_keys($split_trp), triple_names::EXAMPLE_PORTFOLIO_SPLIT);
+        // negative: not as a word of two words
+        $test_name = '... but not as a word';
+        $split_wrd = array_column($split_arr[json_fields::WORDS], json_fields::NAME);
+        $t->assert_contains_not($test_name, $split_wrd, self::CSV_CASH_CHF[json_fields::NAME]);
+        // negative: a holding that the main data has as a word stays a word
+        $test_name = '... and a holding that the main data has as a word stays a word';
+        $t->assert_contains($test_name, $split_wrd, self::CSV_STOCK_LISP);
+        // negative: a position that cannot be converted is left out, and the message names its line in the csv, the
+        // position and the reason: an asset class without a kind, a cell that is not a number, an empty cell, an
+        // exchange rate of zero and a line with another number of cells than the header e.g. by a comma in a name
+        $at_line = ' in line 5 of the csv "' . $csv_src . '"';
+        $rate_row = 'Cash and short-term investments , test cash,TST0001,10,,EUR,1,EUR,,,0,10,CHF' . $csv_tail;
+        $bad_rows = [
+            'Derivatives , Call option,DER0001,10,,CHF,5,CHF,,,1,50,CHF' . $csv_tail
+            => 'DER0001' . $at_line . ' has the asset class "Derivatives"',
+            'Cash and short-term investments , test cash,TST0001,ten,,CHF,1,CHF,,,1,10,CHF' . $csv_tail
+            => '"' . self::CSV_COL_QUANTITY . '" of the position TST0001' . $at_line . ' is "ten", which is not a number',
+            'Cash and short-term investments , test cash,TST0001,10,,,1,CHF,,,1,10,CHF' . $csv_tail
+            => '"' . self::CSV_COL_CURRENCY . '" of the position TST0001' . $at_line . ' is empty',
+            $rate_row
+            => '"' . self::CSV_COL_EXCHANGE_RATE . '" of the position TST0001' . $at_line . ' is 0, but',
+            'Cash and short-term investments , test, cash,TST0001,10,,CHF,1,CHF,,,1,10,CHF' . $csv_tail
+            => 'Line 5 of the csv "' . $csv_src . '" has 24 cells, but its header row has 23',
+        ];
+        foreach ($bad_rows as $bad_row => $bad_txt) {
+            $test_name = 'convert_csv leaves out a row that cannot be converted: ' . $bad_txt;
+            $fmt_bad_json = $fmt_conv->convert($csv_head . "\n" . $bad_row . "\n", ['portfolio 040270501213'], $csv_src,
+                $csv_msg, test_base::TEST_TIMESTAMP);
+            $fmt_bad_vals = json_decode($fmt_bad_json, true)[json_fields::VALUES];
+            $t->assert($test_name, $fmt_bad_vals, []);
+            $test_name = '... and names it in the message: ' . $bad_txt;
+            $t->assert_text_contains($test_name, $csv_msg->text(), $bad_txt);
+            $csv_msg->reset();
+        }
+        // a cell with the flag csv positive can be any column of any format, so the message names no exchange rate
+        $test_name = 'convert_csv says that a positive cell must be above zero';
+        $fmt_conv->convert($csv_head . "\n" . $rate_row . "\n", ['portfolio 040270501213'], $csv_src, $csv_msg,
+            test_base::TEST_TIMESTAMP);
+        $rate_txt = $csv_msg->text();
+        $t->assert_text_contains($test_name, $rate_txt, 'is 0, but it must be above zero');
+        $test_name = '... without the exchange rate of the bank csv';
+        $t->assert_text_not_contains($test_name, $rate_txt, 'exchange rate must');
+        $csv_msg->reset();
+        // negative: a csv without the header row of its format has no row, which the message says
+        $test_name = 'convert_csv reports a csv without the header row of its format';
+        $fmt_conv->convert("Asset,Name\nstock,ABB\n", ['portfolio 040270501213'], $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
+        $t->assert_text_contains($test_name, $csv_msg->text(), $hdr_txt);
+        $csv_msg->reset();
+        // negative: without the triple to csv column the definition has no column, which the message says, because
+        // the importer alone would add the undeclared keyword as a plain word without a message
+        $test_name = 'a csv format without the keyword csv column cannot be used';
+        $fmt_broken = $fmt_arr;
+        $fmt_broken[json_fields::TRIPLES] = array_values(array_filter($fmt_arr[json_fields::TRIPLES],
+            fn(array $trp) => ($trp[json_fields::EX_TO] ?? '') != triples::CSV_COLUMN));
+        $fmt_broken_ok = new convert_csv()->set_format($fmt_broken, self::CSV_FORMAT, $csv_msg);
+        $t->assert($test_name, $fmt_broken_ok, false);
+        $test_name = '... and the message names the keyword';
+        $t->assert_text_contains($test_name, $csv_msg->text(), '"' . triples::CSV_COLUMN . '"');
+        $csv_msg->reset();
+        // negative: a value of the definition without a column item and a triple template is no template, e.g. a
+        // value of another use case that the export of the format phrase from the database has
+        $test_name = 'a value of the definition without a column item adds no value to the json';
+        $fmt_other = $fmt_arr;
+        $fmt_other[json_fields::VALUES][] = [json_fields::WORDS => self::CSV_OTHER_VALUE, json_fields::NUMBER => '0.5'];
+        $other_conv = new convert_csv();
+        $other_conv->set_format($fmt_other, self::CSV_FORMAT, $csv_msg);
+        $other_json = $other_conv->convert($csv_txt, ['portfolio 040270501213'], $csv_src, $csv_msg, test_base::TEST_TIMESTAMP);
+        $other_cnt = count(json_decode($other_json, true)[json_fields::VALUES] ?? []);
+        $t->assert($test_name, $other_cnt, count($fmt_csv_arr[json_fields::VALUES]));
+        $t->assert_msg($test_name, $csv_msg);
+        $csv_msg->reset();
 
         // XBRL fileset unpacker (first step of import_convert_xbrl)
         $lib = new library();
@@ -1163,6 +1764,32 @@ class import_tests
             $caught = true;
         }
         $t->assert($test_name, $caught, true);
+
+        // a divide unit of an XBRL instance is the per triple of its measures, never a joined word like USDPerShare
+        $test_name = 'XBRL divide units are converted to the per triple of their measures';
+        $unit_msg = new user_message($t->usr1);
+        $unit_xml = file_get_contents(test_files::IMPORT_XBRL_UNIT_XML);
+        $unit_txt = $conv_xbrl->convert_facts($unit_xml, test_base::TEST_TIMESTAMP, $unit_msg);
+        $unit_json = json_decode($unit_txt, true);
+        // only the per and times triples, because a concept name of several words adds its kind of triples too,
+        // e.g. common stock shares authorized
+        $unit_trp = array_values(array_filter($unit_json[json_fields::TRIPLES],
+            fn(array $trp) => in_array($trp[json_fields::EX_VERB], [verbs::PER_NAME, verbs::TIMES_NAME])));
+        $t->assert($test_name, $unit_trp, self::XBRL_UNIT_TRIPLES);
+        $test_name = '... and the value of the fact in USD per share names the triple';
+        $val_names = $unit_json[json_fields::VALUES][0][json_fields::WORDS];
+        $t->assert_contains($test_name, $val_names, triple_names::USD_PER_SHARE);
+        // negative: a plain unit stays the word of its unit id
+        $test_name = '... but the plain unit "' . word_names::PURE . '" stays a word';
+        $wrd_names = array_column($unit_json[json_fields::WORDS], json_fields::NAME);
+        $t->assert_contains($test_name, $wrd_names, word_names::PURE);
+        // the plain unit of a measure that a divide unit names by a word is that word, so one measure is one phrase
+        $test_name = '... and the plain unit "' . self::XBRL_UNIT_SHARES . '" is the word "' . word_names::SHARE . '" of the divide units';
+        $val_words = array_merge(...array_column($unit_json[json_fields::VALUES], json_fields::WORDS));
+        $t->assert_contains($test_name, $val_words, word_names::SHARE);
+        // negative: not a second word of the unit id for the same measure
+        $test_name = '... and not a word "' . self::XBRL_UNIT_SHARES . '"';
+        $t->assert_contains_not($test_name, $wrd_names, self::XBRL_UNIT_SHARES);
 
         $t->subheader($ts . 'time estimate');
 
@@ -1259,6 +1886,59 @@ class import_tests
         $test_name = 'a section without a configured speed uses the fallback speed';
         $t->assert_true($test_name,
             abs($imp_cnt->est_time_save(json_fields::LIST_VERBS, def::FALLBACK_IMPORT_PER_SEC) - 1) < 0.0001);
+
+        $t->subheader($ts . 'step note');
+
+        // the note names the step that starts, so that a hang of a long import shows the step;
+        // the throttle is fixed by the time of the last line: zero is long ago, so a note is due
+        $note_step = 'rename the link conflicts of';
+        $imp = new import('xbrl_fileset.json');
+        $imp->est_time_total = import::LONG_IMPORT_SEC + 1;
+        $imp->last_display_time = 0;
+        $test_name = 'the start of a step of a long import is noted';
+        $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
+        $t->assert_text_contains($test_name, $note, 'xbrl_fileset.json start ' . $note_step . ' 8000 triples');
+        $test_name = '... which restarts the throttle like a progress line';
+        $t->assert_true($test_name, $imp->last_display_time > 0);
+        // negative: within the response time after the last line the note is skipped; the last line
+        // is set in the future, so that the check never depends on the configured response time
+        $test_name = 'a note within the response time after the last line is skipped by the throttle';
+        $imp->last_display_time = microtime(true) + 3600;
+        $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
+        $t->assert($test_name, $note, '');
+        // the note timer shows the skipped note if the step is still running, so that a hang shows its step;
+        // called directly, because the test never waits for the timer
+        $test_name = '... but kept and shown with its running time by the note timer';
+        $note = $this->pending_note_text($imp);
+        $t->assert_text_contains($test_name, $note, 'xbrl_fileset.json start ' . $note_step . ' 8000 triples (running since ');
+        // negative: a shown note is not shown again by a second timer call
+        $test_name = '... and shown only once';
+        $t->assert($test_name, $this->pending_note_text($imp), '');
+        // negative: a short import e.g. a small file of the setup writes no note at all
+        $test_name = 'the start of a step of a short import is not noted';
+        $imp = new import('words.json');
+        $imp->last_display_time = 0;
+        $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
+        $t->assert($test_name, $note, '');
+
+        // the alarm of the note timer is held back during a blocking call e.g. a wikidata request,
+        // because the signal would break the wait for the answer or end the pause before a retry
+        $test_name = 'a call without the note timer gives the result of the call';
+        $t->assert($test_name, import::without_note_timer(fn() => 'answer'), 'answer');
+        if (function_exists('pcntl_sigprocmask')) {
+            $test_name = '... and holds back the alarm of the timer during the call';
+            $blocked = import::without_note_timer(fn() => $this->blocked_signals());
+            $t->assert_true($test_name, in_array(SIGALRM, $blocked));
+            $test_name = '... also after a nested call';
+            $blocked = import::without_note_timer(function () {
+                import::without_note_timer(fn() => null);
+                return $this->blocked_signals();
+            });
+            $t->assert_true($test_name, in_array(SIGALRM, $blocked));
+            // negative: after the call the alarm reaches the note timer again
+            $test_name = '... but not after the call';
+            $t->assert_false($test_name, in_array(SIGALRM, $this->blocked_signals()));
+        }
 
 
         $t->subheader($ts . 'merge two import json');
@@ -1438,6 +2118,44 @@ class import_tests
         $grp_id = $upd->db_id(self::TV_GROUP_ID_KEY);
         $t->assert_same($test_name, $grp_id, self::TV_GROUP_ID_KEY);
 
+    }
+
+    /**
+     * @param import $imp the import whose step note is written
+     * @param string $step the step that starts e.g. 'rename the link conflicts of'
+     * @param string $class the class of the objects of the step e.g. triple::class
+     * @param float $total the number of objects of the step
+     * @return string the line that import::step_note writes to the log, empty if none is written
+     */
+    private function step_note_text(import $imp, string $step, string $class, float $total): string
+    {
+        ob_start();
+        $imp->step_note($step, $class, $total);
+        return (string)ob_get_clean();
+    }
+
+    /**
+     * @param import $imp the import with a step note that the throttle may have skipped
+     * @return string the line that the note timer writes to the log, empty if no note is pending
+     */
+    private function pending_note_text(import $imp): string
+    {
+        ob_start();
+        $imp->show_pending_note();
+        return (string)ob_get_clean();
+    }
+
+    /**
+     * @return array the signals that are blocked at the moment e.g. [SIGALRM] during import::without_note_timer
+     */
+    private function blocked_signals(): array
+    {
+        $blocked = [];
+        // a block of the alarm gives the mask before it, which is set again at once, because a block of
+        // no signal to only read the mask is refused (ValueError since php 8.4)
+        pcntl_sigprocmask(SIG_BLOCK, [SIGALRM], $blocked);
+        pcntl_sigprocmask(SIG_SETMASK, $blocked);
+        return $blocked;
     }
 
 }

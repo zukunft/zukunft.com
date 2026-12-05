@@ -1,0 +1,1220 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "citizen participation loss 2026",
+      "description": "the page phrase of the loss calculator of citizen participation, which finds the lists and the texts of the page through citizen participation loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the citizen participation row of the start page: 0.18 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.16 % that the lack of citizen participation costs. The government spending share of the world GDP (IMF Fiscal Monitor) times the share of a public budget that is spent otherwise than the citizens would choose (the shift to health and sanitation with participatory budgeting in Brazil, Gonçalves 2014) gives the misallocated spending; times the share of its value that is lost and the world GDP it gives the loss per year; the three shares are inputs with a slider.",
+  "words": [
+    {
+      "name": "citizen"
+    },
+    {
+      "name": "participation"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "spending"
+    },
+    {
+      "name": "government"
+    },
+    {
+      "name": "misallocation"
+    },
+    {
+      "name": "budget"
+    },
+    {
+      "name": "overspending"
+    },
+    {
+      "name": "public"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "citizen participation",
+      "description": "the missing overview of the solidarity effects of an initiative, which reduces a multifaceted issue to a binary yes or no decision (concept paper section 10)",
+      "from": "participation",
+      "verb": "of",
+      "to": "citizen",
+      "refs": [
+        {
+          "name": "Public_participation",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "government spending",
+      "from": "spending",
+      "verb": "of",
+      "to": "government",
+      "description": "all spending by the government on consumption, investment, and transfer payments.",
+      "refs": [
+        {
+          "name": "Government_spending",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "budget misallocation",
+      "from": "misallocation",
+      "verb": "of",
+      "to": "budget",
+      "description": "a public budget that is spent on other purposes than the citizens would choose, e.g. less on health and sanitation"
+    },
+    {
+      "name": "public overspending",
+      "from": "overspending",
+      "verb": "kind of",
+      "to": "public",
+      "description": "the public spending above the level that the voters would approve if they could decide on it"
+    },
+    {
+      "name": "citizen participation loss",
+      "description": "the world GDP lost per year because the citizens have no direct say in how the public money is spent; the base phrase of the loss calculator of citizen participation with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "citizen participation"
+    },
+    {
+      "name": "citizen participation loss 2026",
+      "description": "the page phrase of the loss calculator of citizen participation, which finds the lists and the texts of the page through citizen participation loss",
+      "from": "citizen participation loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "citizen participation loss calculator",
+      "description": "the loss calculator makes the citizen participation row of the start page more precise by the potential loss of citizen participation",
+      "from": "citizen participation loss 2026",
+      "verb": "refines",
+      "to": "citizen participation"
+    },
+    {
+      "name": "citizen participation loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the citizen participation row of the start page and not its potential gain",
+      "from": "citizen participation loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "citizen participation loss spending share",
+      "description": "the general government spending as share of the world GDP",
+      "from": "government spending",
+      "verb": "scaled by",
+      "to": "world GDP"
+    },
+    {
+      "name": "citizen participation loss misallocated share",
+      "description": "the share of a public budget that is spent on other purposes than the citizens would choose if they had a direct say in it",
+      "from": "share",
+      "verb": "of",
+      "to": "budget misallocation"
+    },
+    {
+      "name": "citizen participation loss lost value share",
+      "description": "the share of the value of a misallocated euro that is lost, because the money buys something that the citizens need less than what they would have chosen",
+      "from": "loss",
+      "verb": "per",
+      "to": "budget misallocation"
+    },
+    {
+      "name": "citizen participation loss misallocated spending",
+      "description": "the public spending that goes to other purposes than the citizens would choose, as share of the world GDP: the government spending share times the misallocated share",
+      "from": "budget misallocation",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "citizen participation loss GDP share",
+      "description": "the citizen participation loss as share of the world GDP: the misallocated spending times the share of its value that is lost",
+      "from": "citizen participation loss",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "citizen participation loss per year",
+      "description": "the potential loss of citizen participation in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "from": "citizen participation loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field citizen participation loss spending share",
+      "from": "citizen participation loss spending share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field citizen participation loss misallocated share",
+      "from": "citizen participation loss misallocated share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field citizen participation loss lost value share",
+      "from": "citizen participation loss lost value share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "citizen participation loss label",
+      "description": "Potential loss of missing citizen participation",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss hint",
+      "description": "The citizen participation row of the start page shows a potential loss of 0.18 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.16 % that the lack of citizen participation costs. This page shows how the 0.16 % are built from the public money that is spent otherwise than the citizens would choose and lets you change the drivers.",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss more",
+      "description": "What does it cost that the citizens have no direct say in how the public money is spent? Gonçalves compares the Brazilian municipalities with and without participatory budgeting from 1990 to 2004: where the citizens decide on a part of the budget, the municipality spends 2 to 3 percentage points more of its budget on health and sanitation, and 1 to 2 fewer infants die for every 1000 births {source:Gonçalves (2014)}. The calculator reads this shift as the share of a public budget that is spent otherwise than the citizens would choose and applies it to the government spending of the world, which is about 37 % of the world GDP {source:IMF Fiscal Monitor October 2025}. A misallocated euro still buys something; only the assumed part of its value that the citizens would have gained by their own choice is lost. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of citizen participation in trillion EUR per year, the number of the start page table. Change the three shares with the sliders.",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "citizen participation loss sources",
+      "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:IMF World Economic Outlook 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "citizen participation loss inputs",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "citizen participation loss inputs label",
+      "description": "Your assumptions",
+      "from": "citizen participation loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss input spending share",
+      "from": "citizen participation loss inputs",
+      "verb": "has a",
+      "to": "citizen participation loss spending share"
+    },
+    {
+      "name": "citizen participation loss input spending share label",
+      "description": "Government spending as share of the world GDP",
+      "from": "citizen participation loss input spending share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss input spending share hint",
+      "description": "General government expenditure 2024 in percent of GDP: 40.8 in the advanced economies, 32.0 in the emerging market and middle-income economies and 17.9 in the low-income developing countries {source:IMF Fiscal Monitor October 2025}; weighted by their assumed share of the world GDP about 37 %",
+      "from": "citizen participation loss input spending share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss input spending share slider",
+      "from": "citizen participation loss input spending share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "citizen participation loss input spending share tag",
+      "description": "IMF 17.9-40.8 % by group",
+      "from": "citizen participation loss input spending share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "citizen participation loss input misallocated share",
+      "from": "citizen participation loss inputs",
+      "verb": "has a",
+      "to": "citizen participation loss misallocated share"
+    },
+    {
+      "name": "citizen participation loss input misallocated share label",
+      "description": "Share of the public budget spent otherwise than the citizens would choose",
+      "from": "citizen participation loss input misallocated share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss input misallocated share hint",
+      "description": "Participatory budgeting raises the share of the municipal budget spent on health and sanitation by 2 to 3 percentage points, 20 to 30 % of this budget share in 1990 {source:Gonçalves (2014)}; only the one shift that the study measures is counted",
+      "from": "citizen participation loss input misallocated share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss input misallocated share slider",
+      "from": "citizen participation loss input misallocated share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "citizen participation loss input misallocated share tag",
+      "description": "measured 2-3 %",
+      "from": "citizen participation loss input misallocated share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "citizen participation loss input misallocated share order",
+      "from": "citizen participation loss input misallocated share",
+      "verb": "is follower of",
+      "to": "citizen participation loss input spending share"
+    },
+    {
+      "name": "citizen participation loss input lost value share",
+      "from": "citizen participation loss inputs",
+      "verb": "has a",
+      "to": "citizen participation loss lost value share"
+    },
+    {
+      "name": "citizen participation loss input lost value share label",
+      "description": "Share of the value of a misallocated euro that is lost",
+      "from": "citizen participation loss input lost value share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss input lost value share hint",
+      "description": "A misallocated euro still buys something, but less of what the citizens need; no study states the lost part, so 17.5 % is assumed, which reproduces the 0.16 % of the start page with the other two shares",
+      "from": "citizen participation loss input lost value share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss input lost value share slider",
+      "from": "citizen participation loss input lost value share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "citizen participation loss input lost value share order",
+      "from": "citizen participation loss input lost value share",
+      "verb": "is follower of",
+      "to": "citizen participation loss input misallocated share"
+    },
+    {
+      "name": "citizen participation loss assumptions",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "citizen participation loss assumptions label",
+      "description": "Assumptions",
+      "from": "citizen participation loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss assumption world GDP",
+      "from": "citizen participation loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "citizen participation loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "citizen participation loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss assumption world GDP hint",
+      "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "citizen participation loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss headline",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "citizen participation loss headline label",
+      "description": "Potential loss of missing citizen participation per year",
+      "from": "citizen participation loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss headline hint",
+      "description": "The governments spend {result:citizen participation loss spending share:0} % of the world GDP. If {result:citizen participation loss misallocated share:1} % of it goes to other purposes than the citizens would choose, {result:citizen participation loss misallocated spending:2} % of the world GDP is misallocated. With {result:citizen participation loss lost value share:1} % of its value lost the world loses {result:citizen participation loss GDP share:2} % of its GDP or {result:citizen participation loss per year:2} trillion EUR per year. The start page table shows 0.18 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.16 %.",
+      "from": "citizen participation loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss headline per year",
+      "from": "citizen participation loss headline",
+      "verb": "with",
+      "to": "citizen participation loss per year"
+    },
+    {
+      "name": "citizen participation loss headline per year label",
+      "description": "Trillion EUR per year",
+      "from": "citizen participation loss headline per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss headline GDP share",
+      "from": "citizen participation loss headline",
+      "verb": "with",
+      "to": "citizen participation loss GDP share"
+    },
+    {
+      "name": "citizen participation loss headline GDP share label",
+      "description": "Share of the world GDP",
+      "from": "citizen participation loss headline GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss headline GDP share order",
+      "from": "citizen participation loss headline GDP share",
+      "verb": "is follower of",
+      "to": "citizen participation loss headline per year"
+    },
+    {
+      "name": "citizen participation loss headline misallocated spending",
+      "from": "citizen participation loss headline",
+      "verb": "with",
+      "to": "citizen participation loss misallocated spending"
+    },
+    {
+      "name": "citizen participation loss headline misallocated spending label",
+      "description": "Misallocated public spending in % of the world GDP",
+      "from": "citizen participation loss headline misallocated spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss headline misallocated spending order",
+      "from": "citizen participation loss headline misallocated spending",
+      "verb": "is follower of",
+      "to": "citizen participation loss headline GDP share"
+    },
+    {
+      "name": "citizen participation loss columns",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "citizen participation loss columns label",
+      "description": "How the loss is built",
+      "from": "citizen participation loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss column value",
+      "from": "citizen participation loss columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "citizen participation loss column value label",
+      "description": "Your case",
+      "from": "citizen participation loss column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss row groups",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "citizen participation loss rows share",
+      "from": "citizen participation loss row groups",
+      "verb": "has a",
+      "to": "share"
+    },
+    {
+      "name": "citizen participation loss rows share label",
+      "description": "Share of the GDP lost",
+      "from": "citizen participation loss rows share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss row misallocated spending",
+      "from": "citizen participation loss rows share",
+      "verb": "has a",
+      "to": "citizen participation loss misallocated spending"
+    },
+    {
+      "name": "citizen participation loss row misallocated spending label",
+      "description": "Misallocated public spending",
+      "from": "citizen participation loss row misallocated spending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss row misallocated spending hint",
+      "description": "% of the world GDP: the government spending share times the share spent otherwise than the citizens would choose",
+      "from": "citizen participation loss row misallocated spending",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss row GDP share",
+      "from": "citizen participation loss rows share",
+      "verb": "has a",
+      "to": "citizen participation loss GDP share"
+    },
+    {
+      "name": "citizen participation loss row GDP share label",
+      "description": "Share of the world GDP lost per year",
+      "from": "citizen participation loss row GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss row GDP share hint",
+      "description": "the misallocated spending times the share of its value that is lost",
+      "from": "citizen participation loss row GDP share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss row GDP share order",
+      "from": "citizen participation loss row GDP share",
+      "verb": "is follower of",
+      "to": "citizen participation loss row misallocated spending"
+    },
+    {
+      "name": "citizen participation loss rows loss",
+      "from": "citizen participation loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "citizen participation loss rows loss label",
+      "description": "Loss in money",
+      "from": "citizen participation loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss rows loss order",
+      "from": "citizen participation loss rows loss",
+      "verb": "is follower of",
+      "to": "citizen participation loss rows share"
+    },
+    {
+      "name": "citizen participation loss row world GDP",
+      "from": "citizen participation loss rows loss",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "citizen participation loss row world GDP label",
+      "description": "World GDP 2024",
+      "from": "citizen participation loss row world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss row world GDP hint",
+      "description": "trillion EUR",
+      "from": "citizen participation loss row world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss row per year",
+      "from": "citizen participation loss rows loss",
+      "verb": "has a",
+      "to": "citizen participation loss per year"
+    },
+    {
+      "name": "citizen participation loss row per year label",
+      "description": "Potential loss of missing citizen participation",
+      "from": "citizen participation loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss row per year hint",
+      "description": "trillion EUR per year; the start page table shows 0.18, the world GDP of 110.05 trillion EUR times 0.16 %",
+      "from": "citizen participation loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "citizen participation loss row per year highlight",
+      "from": "citizen participation loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "citizen participation loss row per year order",
+      "from": "citizen participation loss row per year",
+      "verb": "is follower of",
+      "to": "citizen participation loss row world GDP"
+    },
+    {
+      "name": "citizen participation loss detail tables",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "citizen participation loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "citizen participation loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss notes",
+      "from": "citizen participation loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "citizen participation loss notes label",
+      "description": "Notes",
+      "from": "citizen participation loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss note misallocated share",
+      "description": "Gonçalves follows the Brazilian municipalities from 1990 to 2004. Those that adopted participatory budgeting, where the citizens decide in open assemblies on a part of the investment budget, raised the share of their budget spent on health and sanitation by 2 to 3 percentage points, which is 20 to 30 % of the average of this share in 1990, and registered 1 to 2 fewer infant deaths for every 1000 births, about 5 to 10 % of the infant mortality of 1990 {source:Gonçalves (2014)}. The calculator takes the measured shift as the share of a public budget that the citizens would spend otherwise; other shifts that the study does not measure are not counted, so the share is rather a lower bound.",
+      "from": "citizen participation loss notes",
+      "verb": "has a",
+      "to": "citizen participation loss misallocated share"
+    },
+    {
+      "name": "citizen participation loss note misallocated share label",
+      "description": "What the study measures",
+      "from": "citizen participation loss note misallocated share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss note public overspending",
+      "description": "Two other effects of a direct say of the citizens are not counted. A mandatory referendum on new spending reduced the government spending of the median Swiss canton by 19 % from 1980 to 1998 {source:Feld & Matsusaka (2003)}; a lower spending is not a gain by itself, so it is left out. One point more on the index of the direct democratic rights of a Swiss canton raises the share of the people who are very satisfied with their life by 2.8 percentage points {source:Frey & Stutzer (2000)}; this welfare is not part of the GDP. Both would raise the loss above the number of the start page.",
+      "from": "citizen participation loss notes",
+      "verb": "has a",
+      "to": "public overspending"
+    },
+    {
+      "name": "citizen participation loss note public overspending label",
+      "description": "What the loss leaves out",
+      "from": "citizen participation loss note public overspending",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss note public overspending order",
+      "from": "citizen participation loss note public overspending",
+      "verb": "is follower of",
+      "to": "citizen participation loss note misallocated share"
+    },
+    {
+      "name": "citizen participation loss note model limits",
+      "description": "the shift measured in the municipal budgets of Brazil is applied to the whole government spending of the world, although the national budgets, the pensions and the interest are less open to a direct say of the citizens; the share is applied to all countries, although some of them already have participatory budgeting or direct democracy; the government spending share of the world is the average of the three IMF country groups weighted by an assumed share of the world GDP; the share of the value of a misallocated euro that is lost has no source and is assumed so that the default reproduces the start page number",
+      "from": "citizen participation loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "citizen participation loss note model limits label",
+      "description": "Model limits",
+      "from": "citizen participation loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "citizen participation loss note model limits order",
+      "from": "citizen participation loss note model limits",
+      "verb": "is follower of",
+      "to": "citizen participation loss note public overspending"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "citizen participation loss misallocated spending formula",
+      "description": "the public spending that goes to other purposes than the citizens would choose, as share of the world GDP: the government spending share times the share of the budget that is misallocated",
+      "expression": "\"citizen participation loss misallocated spending\",\"percent\" = \"citizen participation loss spending share\" * \"citizen participation loss misallocated share\"",
+      "latex": "\\text{citizen participation loss misallocated spending} = \\text{citizen participation loss spending share} \\cdot \\text{citizen participation loss misallocated share}",
+      "assigned": [
+        "citizen participation loss misallocated share",
+        "citizen participation loss spending share"
+      ]
+    },
+    {
+      "name": "citizen participation loss GDP share formula",
+      "description": "the share of the world GDP lost per year: the misallocated spending times the share of its value that is lost",
+      "expression": "\"citizen participation loss GDP share\",\"percent\" = \"citizen participation loss misallocated spending\" * \"citizen participation loss lost value share\"",
+      "latex": "\\text{citizen participation loss GDP share} = \\text{citizen participation loss misallocated spending} \\cdot \\text{citizen participation loss lost value share}",
+      "assigned": [
+        "citizen participation loss lost value share",
+        "citizen participation loss misallocated spending"
+      ]
+    },
+    {
+      "name": "citizen participation loss per year formula",
+      "description": "the potential loss of citizen participation in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "expression": "\"citizen participation loss per year\",\"trillion\",\"EUR\" = \"citizen participation loss GDP share\" * \"world GDP\"",
+      "latex": "\\text{citizen participation loss per year} = \\text{citizen participation loss GDP share} \\cdot \\text{world GDP}",
+      "assigned_word": "citizen participation loss GDP share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gonçalves (2014)",
+      "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel of Brazilian municipalities 1990-2004: participatory budgeting increases the share of the public budget spent on health and sanitation by 2 to 3 percentage points, which is 20 to 30 percent of the sample mean of this budget share in 1990, and the municipalities that adopted it registered a drop of the infant mortality of 1 to 2 infants for every 1000, about 5 to 10 percent of the infant mortality rate in 1990.",
+      "doi": "10.1016/j.worlddev.2013.01.009"
+    },
+    {
+      "name": "IMF Fiscal Monitor October 2025",
+      "description": "International Monetary Fund (2025): Fiscal Monitor October 2025, Methodological and Statistical Appendix. General government expenditure in percent of GDP in 2024: advanced economies 40.8 (Table A6), emerging market and middle-income economies 32.0 (Table A14), low-income developing countries 17.9 (Table A20); the appendix states no world average.",
+      "url": "https://www.imf.org/-/media/files/publications/fiscal-monitor/2025/october/english/msa.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "Feld & Matsusaka (2003)",
+      "description": "Feld, L. P., Matsusaka, J. G. (2003): Budget referendums and government spending: evidence from Swiss cantons. Journal of Public Economics 87(12), 2703-2724. Panel of the 26 Swiss cantons 1980-1998: a mandatory referendum on new spending with the median threshold of 2.5 million Swiss francs reduced the government spending of the median canton by 19 percent, controlling for demographics and other determinants of spending; the figures are checked in the working paper version of May 2002, which also states 1314 Swiss francs per capita less spending in a simpler specification, 18 percent of the average of 7232 Swiss francs per capita.",
+      "doi": "10.1016/S0047-2727(02)00140-8"
+    },
+    {
+      "name": "Frey & Stutzer (2000)",
+      "description": "Frey, B. S., Stutzer, A. (2000): Happiness, Economy and Institutions. The Economic Journal 110(466), 918-938. Survey of more than 6000 residents of Switzerland in 1992 and an index of the direct democratic rights of the cantons from 1 to 6: one index point more raises the share of the persons with a very high satisfaction with life by 2.8 percentage points; the residents of Basel-Landschaft (index 5.69) have an 11 percentage points higher probability to be completely satisfied than the residents of Geneva (index 1.75). The figures are checked in the working paper version (IEW Working Paper 15, University of Zurich, November 1999).",
+      "doi": "10.1111/1468-0297.00570",
+      "url": "https://webspace.qmul.ac.uk/fcornaglia/institutions.pdf",
+      "type": "PDF"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "citizen participation loss spending share"
+      ],
+      "number": 0.6
+    },
+    {
+      "words": [
+        "field limit down",
+        "citizen participation loss spending share"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "field step",
+        "citizen participation loss spending share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "citizen participation loss misallocated share"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "field limit down",
+        "citizen participation loss misallocated share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "citizen participation loss misallocated share"
+      ],
+      "number": 0.001
+    },
+    {
+      "words": [
+        "field limit up",
+        "citizen participation loss lost value share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "citizen participation loss lost value share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "citizen participation loss lost value share"
+      ],
+      "number": 0.005
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "citizen participation loss misallocated spending"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "citizen participation loss GDP share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "citizen participation loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "citizen participation loss 2026",
+        "citizen participation loss spending share"
+      ],
+      "source": "IMF Fiscal Monitor October 2025",
+      "description": "the general government expenditure 2024 of the advanced economies (40.8 percent of GDP), the emerging market and middle-income economies (32.0 percent) and the low-income developing countries (17.9 percent), weighted by an assumed 60, 38 and 2 percent of the world GDP; the IMF states no world average, so the weighted 37 percent is assumed",
+      "number": 0.37
+    },
+    {
+      "words": [
+        "percent",
+        "citizen participation loss 2026",
+        "citizen participation loss misallocated share"
+      ],
+      "source": "Gonçalves (2014)",
+      "description": "the middle of the 2 to 3 percentage points of the municipal budget that participatory budgeting shifts to health and sanitation in Brazil 1990-2004, taken as the share of a public budget that is spent otherwise than the citizens would choose",
+      "number": 0.025
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "citizen participation loss 2026",
+        "citizen participation loss lost value share"
+      ],
+      "description": "the share of the value of a misallocated euro that is lost; no source states it, so it is an own assumption with low confidence, chosen so that with the other two shares the default gives the 0.16 percent of the world GDP of the start page",
+      "number": 0.175
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "citizen participation loss 2026",
+        "world GDP"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "citizen participation loss 2026",
+        "assumed",
+        "citizen participation loss misallocated share",
+        "citizen participation loss spending share",
+        "percent"
+      ],
+      "formula": "citizen participation loss misallocated spending formula",
+      "words": [
+        "citizen participation loss 2026",
+        "citizen participation loss misallocated spending",
+        "percent"
+      ],
+      "number": "0.00925",
+      "note": "0.37 * 0.025"
+    },
+    {
+      "context": [
+        "citizen participation loss 2026",
+        "assumed",
+        "citizen participation loss lost value share",
+        "citizen participation loss misallocated spending",
+        "percent"
+      ],
+      "formula": "citizen participation loss GDP share formula",
+      "words": [
+        "citizen participation loss 2026",
+        "citizen participation loss GDP share",
+        "percent"
+      ],
+      "number": "0.001619",
+      "note": "0.00925 * 0.175"
+    },
+    {
+      "context": [
+        "citizen participation loss 2026",
+        "2024",
+        "EUR",
+        "citizen participation loss GDP share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "citizen participation loss per year formula",
+      "words": [
+        "citizen participation loss 2026",
+        "citizen participation loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.178166",
+      "note": "0.001619 * 110.047109"
+    }
+  ]
+}

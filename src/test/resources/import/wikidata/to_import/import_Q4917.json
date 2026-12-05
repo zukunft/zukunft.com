@@ -96,6 +96,11 @@
             "type": "measure_unit"
         }
     ],
+    "sources": [
+        {
+            "name": "wikidata"
+        }
+    ],
     "values": [
         {
             "words": [
@@ -103,7 +108,8 @@
                 "EUR per USD",
                 "2016"
             ],
-            "number": "0.888375605"
+            "number": "0.888375605",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -111,7 +117,8 @@
                 "EUR per USD",
                 "2015"
             ],
-            "number": "0.918273646"
+            "number": "0.918273646",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -119,7 +126,8 @@
                 "EUR per USD",
                 "2014"
             ],
-            "number": "0.826377985"
+            "number": "0.826377985",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -127,7 +135,8 @@
                 "EUR per USD",
                 "2013"
             ],
-            "number": "0.725742071"
+            "number": "0.725742071",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -135,7 +144,8 @@
                 "EUR per USD",
                 "2012"
             ],
-            "number": "0.7583801"
+            "number": "0.7583801",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -143,7 +153,8 @@
                 "EUR per USD",
                 "2011"
             ],
-            "number": "0.771010023130301"
+            "number": "0.771010023130301",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -151,7 +162,8 @@
                 "EUR per USD",
                 "2010"
             ],
-            "number": "0.753636295123973"
+            "number": "0.753636295123973",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -159,7 +171,8 @@
                 "EUR per USD",
                 "2009"
             ],
-            "number": "0.697739324588334"
+            "number": "0.697739324588334",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -167,7 +180,8 @@
                 "EUR per USD",
                 "2008"
             ],
-            "number": "0.71844241684029"
+            "number": "0.71844241684029",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -175,7 +189,8 @@
                 "EUR per USD",
                 "2007"
             ],
-            "number": "0.684790796411696"
+            "number": "0.684790796411696",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -183,7 +198,8 @@
                 "EUR per USD",
                 "2006"
             ],
-            "number": "0.757747973024172"
+            "number": "0.757747973024172",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -191,7 +207,8 @@
                 "EUR per USD",
                 "2005"
             ],
-            "number": "0.844451950684006"
+            "number": "0.844451950684006",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -199,7 +216,8 @@
                 "EUR per USD",
                 "2020"
             ],
-            "number": "0.8403"
+            "number": "0.8403",
+            "source": "wikidata"
         },
         {
             "words": [
@@ -208,7 +226,8 @@
                 "pound sterling",
                 "2020"
             ],
-            "number": "1.2929"
+            "number": "1.2929",
+            "source": "wikidata"
         }
     ]
 }

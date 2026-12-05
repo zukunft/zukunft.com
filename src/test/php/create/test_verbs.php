@@ -111,7 +111,7 @@ class test_verbs extends test_objects
     }
 
     /**
-     * TODO Prio 0 used a real filled verb
+     * TODO Prio 1 used a real filled verb
      * @return verb the default verb with all vars set
      */
     function verb_filled(): verb
@@ -252,6 +252,16 @@ class test_verbs extends test_objects
     }
 
     /**
+     * @return verb to make a phrase more precise e.g. the calculator page phrase refines a problem
+     */
+    function verb_refines(): verb
+    {
+        $vrb = new verb(verbs::REFINES_ID, verbs::REFINES_NAME, verbs::REFINES);
+        $vrb->set_user($this->env->usr1);
+        return $vrb;
+    }
+
+    /**
      * @return verb to combine two phrases to a new phrase e.g. the two columns of a chart
      */
     function verb_and(): verb
@@ -267,6 +277,16 @@ class test_verbs extends test_objects
     function verb_per(): verb
     {
         $vrb = new verb(verbs::PER_ID, verbs::PER, verbs::PER);
+        $vrb->set_user($this->env->usr1);
+        return $vrb;
+    }
+
+    /**
+     * @return verb e.g. for kilowatt times hour
+     */
+    function verb_times(): verb
+    {
+        $vrb = new verb(verbs::TIMES_ID, verbs::TIMES_NAME, verbs::TIMES);
         $vrb->set_user($this->env->usr1);
         return $vrb;
     }

@@ -534,7 +534,6 @@ class test_cleanup extends test_api
         $this->cleanup_unnamed_test_triples($msg);
 
         // request to delete the added test word
-        // TODO Prio 2 if a user has changed the word during the test, delete also the user words
         $test_name = 'request to delete the added test word "' . word_names::TEST_ADD . '"';
         $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
         $wrd = $t_db->load_word($stp_msg, word_names::TEST_ADD);
@@ -544,6 +543,14 @@ class test_cleanup extends test_api
             $this->assert_msg($test_name, $stp_msg, self::TIMEOUT_LIMIT_DB);
         }
         $msg->merge($stp_msg);
+        // a workflow lets other users change the word, e.g. the description overwrite of the normal user of the
+        // change_word_all_sandbox_fields workflow, and then the delete above is only an exclusion or a hand over,
+        // so the word would survive into the next test_part.php run, which has no database recreate and shows it
+        // in the read snapshots; remove the overlay rows of all test users and delete it by its owner
+        $this->write_named_cleanup(new word($this->usr1), word_names::TEST_ADD);
+        $test_name = 'the added test word "' . word_names::TEST_ADD . '" is removed for all users';
+        $wrd_sys = new word($this->usr_system);
+        $this->assert_true($test_name, $wrd_sys->load_by_name(word_names::TEST_ADD, new user_message($this->usr_system)) == 0);
 
         $test_name = 'request to delete the renamed test word  of "' . word_names::TEST_RENAMED . '"';
         $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
@@ -660,6 +667,9 @@ class test_cleanup extends test_api
                 if ($val->load_by_id($val_id, $val_msg) != 0) {
                     $this->del_value($val, $val_msg);
                     $this->assert_msg('value->del test value ' . $val_id, $val_msg, self::TIMEOUT_LIMIT_DB_MULTI);
+                    // the phrases of a workflow value get the same ids in the next run, because the cleanup
+                    // resets the sequences, so the history of the next value would show this delete
+                    $this->cleanup_change_log_of_deleted([$val]);
                 } else {
                     // a test that has removed its value itself may have left the group row behind
                     $this->del_group_row($val_id, $val_msg);
@@ -847,6 +857,7 @@ class test_cleanup extends test_api
      */
     function term_list_for_tests(array $names): term_list
     {
+        global $sys;
 
         $trm_lst = new term_list($this->usr1);
         $pos = 1;
@@ -864,14 +875,14 @@ class test_cleanup extends test_api
 
             // set types of some special terms
             if ($name == formula_names::THIS_NAME) {
-                $trm->obj()->type_cl = formula_type::THIS;
+                $trm->obj()->type_id = $sys->typ_lst->frm_typ->id(formula_type::THIS);
                 $trm->set_obj_id(formula_names::THIS_ID);
                 $wrd = new word($this->usr1);
                 $wrd->set(word_names::THIS_ID, formula_type::THIS);
                 $trm->obj()->name_phr = $wrd->phrase();
             }
             if ($name == formula_names::PRIOR) {
-                $trm->obj()->type_cl = formula_type::PREV;
+                $trm->obj()->type_id = $sys->typ_lst->frm_typ->id(formula_type::PREV);
                 $trm->set_obj_id(formula_names::PRIOR_ID);
                 $wrd = new word($this->usr1);
                 $wrd->set(word_names::PRIOR_ID, formula_type::PREV);

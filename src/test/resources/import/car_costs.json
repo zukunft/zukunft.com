@@ -219,6 +219,9 @@
     },
     {
       "name": "year"
+    },
+    {
+      "name": "assumed"
     }
   ],
   "triples": [
@@ -435,7 +438,8 @@
         "car",
         "product lifetime",
         "km",
-        "2013"
+        "2013",
+        "assumed"
       ],
       "number": "150000",
       "share": "public"
@@ -445,7 +449,8 @@
         "car",
         "km",
         "purchase",
-        "2014"
+        "2014",
+        "assumed"
       ],
       "number": "11000",
       "share": "public"
@@ -455,7 +460,8 @@
         "car",
         "CHF",
         "purchase",
-        "2014"
+        "2014",
+        "assumed"
       ],
       "number": "41000",
       "share": "public"
@@ -465,7 +471,8 @@
         "car",
         "product lifetime",
         "year",
-        "2013"
+        "2013",
+        "assumed"
       ],
       "number": "10",
       "share": "public"
@@ -476,7 +483,8 @@
         "km",
         "per year",
         "min",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "4000",
       "share": "public"
@@ -487,7 +495,8 @@
         "km",
         "per year",
         "min to max factor",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "3",
       "share": "public"
@@ -499,7 +508,8 @@
         "emission",
         "g",
         "per km",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "157",
       "share": "public"
@@ -511,7 +521,8 @@
         "CO2",
         "emission",
         "per t",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "1100",
       "share": "public"
@@ -523,7 +534,8 @@
         "insurance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "1800",
       "share": "public"
@@ -534,7 +546,8 @@
         "tax",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "800",
       "share": "public"
@@ -546,7 +559,8 @@
         "car maintenance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "1500",
       "share": "public"
@@ -558,7 +572,8 @@
         "consumption",
         "l",
         "per 100 km",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "6",
       "share": "public"
@@ -570,7 +585,8 @@
         "insurance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "800",
       "share": "public"
@@ -581,7 +597,8 @@
         "tax",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "400",
       "share": "public"
@@ -593,7 +610,8 @@
         "car maintenance",
         "per year",
         "CHF",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "500",
       "share": "public"
@@ -603,7 +621,8 @@
         "electric car",
         "kWh",
         "per 100 km",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "16.00",
       "share": "public"
@@ -613,7 +632,8 @@
         "diesel",
         "CHF",
         "per l",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "1.50",
       "share": "public"
@@ -624,7 +644,8 @@
         "CO2",
         "emission",
         "per l",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "157",
       "share": "public"

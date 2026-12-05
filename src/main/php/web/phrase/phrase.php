@@ -50,6 +50,7 @@ include_once html_paths::VERB . 'verb_list.php';
 include_once html_paths::WORD . 'triple.php';
 // after the triple, which loads the reference classes in the order they need
 include_once html_paths::REF . 'ref.php';
+include_once html_paths::SHARED_CONST . 'chars.php';
 include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST . 'words.php';
@@ -74,6 +75,7 @@ use Zukunft\ZukunftCom\main\php\web\verb\verb_list;
 use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -252,7 +254,8 @@ class phrase extends combine_named
     function get_verb(): ?verb
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_verb();
+            // null safe, because a phrase without an object counts as a triple and the unit symbol asks every phrase
+            return $this->obj()?->get_verb();
         } else {
             return null;
         }
@@ -273,7 +276,7 @@ class phrase extends combine_named
     function get_from(): ?phrase
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_from();
+            return $this->obj()?->get_from();
         } else {
             return null;
         }
@@ -282,7 +285,7 @@ class phrase extends combine_named
     function get_to(): ?phrase
     {
         if ($this->is_triple()) {
-            return $this->obj()->get_to();
+            return $this->obj()?->get_to();
         } else {
             return null;
         }
@@ -450,13 +453,15 @@ class phrase extends combine_named
     }
 
     /**
-     * the unit of a number in a field or a table cell, shortened by its symbol like behind a number
+     * the unit of a number in a field or a table cell, shortened by its symbol; unlike number_symbol a unit that is a
+     * symbol itself e.g. "USD" is shown as it is and not by the symbol of its owner "$", like the calculator page of
+     * the browser (calculator_json.js unitOf), whose seed has no symbols of the owner
      *
-     * @return string the symbol of this unit e.g. "kWh/a" or "€" for "EUR", else the name of this phrase
+     * @return string the symbol of this unit e.g. "kWh/a" or "x" of factor, else the name of this phrase e.g. "USD"
      */
     function unit_text(user_message $msg): string
     {
-        $result = $this->symbol_owner()->symbol_name($msg);
+        $result = $this->symbol_name($msg);
         if ($result == '') {
             $result = $this->name();
         }
@@ -466,14 +471,29 @@ class phrase extends combine_named
     /**
      * the name of the symbol that stands for this phrase, e.g. "%" for percent or "x" for the
      * factor, taken from the request cache, which knows the symbol only if the page has loaded
-     * the triple that defines it (see phrase_list::symbol_of)
+     * the triple that defines it (see phrase_list::symbol_of); a quotient or a product without
+     * an own symbol shows the symbols of its parts e.g. "kWh/kWp·a" for {{kWh per kWp} per year}
      *
      * the symbol is nowhere coded, so an empty result is a normal state and never an error: the
      * caller then shows the number without the symbol and names the phrase like any other
      *
-     * @return string the symbol name, empty if the cache knows no symbol of this phrase
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbol name, empty if the cache knows no symbol of this phrase and it is no quotient or product
      */
     function symbol_name(user_message $msg): string
+    {
+        $result = $this->own_symbol_name($msg);
+        if ($result == '') {
+            $result = $this->derived_symbol_name($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbol of this phrase that the request cache knows e.g. "kWh", empty if it knows none
+     */
+    private function own_symbol_name(user_message $msg): string
     {
         global $ui_sys;
 
@@ -486,6 +506,72 @@ class phrase extends combine_named
             }
         }
         return $symbol?->name() ?? '';
+    }
+
+    /**
+     * a unit like kWh/kWp·a is no word but built from the symbols of the parts of its triple, each falling back to
+     * its name, so that nothing is lost; a quotient whose from is a quotient joins the second divisor with "·",
+     * because a unit symbol has one slash only, and every other derived part is set in brackets
+     *
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the symbols of the parts joined by "/" or "⋅", empty if this phrase is no quotient or product
+     */
+    private function derived_symbol_name(user_message $msg): string
+    {
+        $result = '';
+        $op = $this->unit_operator();
+        $from = $this->get_from();
+        $to = $this->get_to();
+        if ($op == chars::DIV and $from->derived_operator($msg) == chars::DIV) {
+            $result = $from->unit_text($msg) . chars::UNIT_DIVISOR_JOIN . $to->unit_part_text($msg);
+        } elseif ($op != '') {
+            $result = $from->unit_part_text($msg) . $op . $to->unit_part_text($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the operator of a unit symbol by the verb of this triple: "/" for per, "⋅" for times, empty for
+     *                another verb, a word or a triple without both parts
+     */
+    private function unit_operator(): string
+    {
+        $result = '';
+        if ($this->get_from() != null and $this->get_to() != null) {
+            $result = match ($this->get_verb()?->get_code_id()) {
+                verbs::PER => chars::DIV,
+                verbs::TIMES => chars::UNIT_TIMES,
+                default => '',
+            };
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the operator of the symbol that is derived for this phrase, empty if it has an own symbol
+     */
+    private function derived_operator(user_message $msg): string
+    {
+        $result = '';
+        if ($this->own_symbol_name($msg) == '') {
+            $result = $this->unit_operator();
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the symbol lookup
+     * @return string the unit text of this phrase as a part of a quotient or a product, in brackets if it is derived
+     *                itself e.g. "CHF/(kW⋅h)", so that the symbol reads as the triple means it
+     */
+    private function unit_part_text(user_message $msg): string
+    {
+        $result = $this->unit_text($msg);
+        if ($this->derived_operator($msg) != '') {
+            $result = chars::BRACKET_OPEN . $result . chars::BRACKET_CLOSE;
+        }
+        return $result;
     }
 
     /**
@@ -719,10 +805,23 @@ class phrase extends combine_named
     {
         if ($this->own_view_id() > 0) {
             $html = new html_base();
-            return $html->ref($html->url_back($this->own_view_id(), $this->id()), $this->name(), $this->get_description());
+            return $this->name_link_to($html->url_back($this->own_view_id(), $this->id()));
         } else {
             return $this->obj()->name_link();
         }
+    }
+
+    /**
+     * the name of the phrase as a link to a page that the caller has selected, e.g. the calculator
+     * of a table row or the list behind the "..." of a table cell
+     *
+     * @param string $url the url of the page that the name should open
+     * @returns string the html code of the phrase name with its description as the tooltip
+     */
+    function name_link_to(string $url): string
+    {
+        $html = new html_base();
+        return $html->ref($url, $this->name(), $this->get_description());
     }
 
     /**
@@ -774,6 +873,18 @@ class phrase extends combine_named
     {
         $msk_id = $this->obj()?->view_id() ?? 0;
         return in_array($msk_id, views::PHRASE_MASKS_IDS) ? $msk_id : 0;
+    }
+
+    /**
+     * @return bool true if this phrase is a triple by which a phrase with the calculator view refines
+     *              another phrase, e.g. "global climate change cost 2026" refines "potential loss",
+     *              so that the calculator explains the numbers of that phrase (phrase_list::calculator_url)
+     */
+    function is_calculator_refinement(): bool
+    {
+        $refines = ($this->get_verb()?->get_code_id() == verbs::REFINES);
+        $refines_phrase = ($refines and $this->get_to() != null);
+        return ($refines_phrase and $this->get_from()?->own_view_id() == views::CALCULATOR_ID);
     }
 
     /**
@@ -1159,6 +1270,67 @@ class phrase extends combine_named
             $msg->merge($row_msg);
             if ($row_msg->is_ok()) {
                 $result = url_var::without_ref_row($result, $row);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * add the triples that the user has confirmed together with this new word (see url_var::TRIPLE_ROW)
+     * e.g. "Hamburg" "is a" "city"; a to phrase that the pod does not have yet is added as a new word
+     *
+     * @param array $url_array the confirmed url with the '5'-prefixed triple rows
+     * @param user_message $msg with the requesting user to report the result of each triple add
+     * @return array the url with only the rows that could not be written, so that the confirm page can show them again
+     */
+    function save_triple_rows(array $url_array, user_message $msg): array
+    {
+        $result = $url_array;
+        foreach (url_var::triple_rows($url_array) as $row => $fields) {
+            $row_msg = new user_message($msg->usr); // the result of this row only, merged into $msg right away
+            $this->add_triple_of_row($fields, $row_msg);
+            $msg->merge($row_msg);
+            if ($row_msg->is_ok()) {
+                $result = url_var::without_ref_row($result, $row, url_var::TRIPLE_ROW);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $fields the url vars of a triple row e.g. ['a' => 'a', 'b' => 2, 'pt' => 'city']
+     * @param user_message $msg with the requesting user to report the result of the add
+     * @return void
+     */
+    private function add_triple_of_row(array $fields, user_message $msg): void
+    {
+        $to = $this->phrase_of_row((string)$fields[url_var::PHRASE_TO], $msg);
+        if ($to != null) {
+            $trp = new triple();
+            $trp->set_from($this);
+            $trp->set_verb_by_id((int)($fields[url_var::VERB] ?? 0));
+            $trp->set_to($to);
+            $msg->merge($trp->add_via_api($msg));
+        }
+    }
+
+    /**
+     * @param string $name the name of the to phrase of a triple row e.g. "city"
+     * @param user_message $msg with the requesting user to report a failed add of the new word
+     * @return phrase|null the phrase with this name, added as a new word if the pod has none, null if the add failed
+     */
+    private function phrase_of_row(string $name, user_message $msg): ?phrase
+    {
+        $result = new phrase();
+        $find_msg = new user_message($msg->usr); // an unknown name is no error here, because the word is added then
+        if (!$result->load_by_name($name, $find_msg)) {
+            $wrd = new word();
+            $wrd->set_name($name);
+            $add_msg = $wrd->add_via_api($msg);
+            $msg->merge($add_msg);
+            $result = null;
+            if ($add_msg->is_ok()) {
+                $result = $wrd->phrase();
             }
         }
         return $result;

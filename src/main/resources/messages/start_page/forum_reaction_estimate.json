@@ -6,7 +6,7 @@
   "selection": [
     "thread fit calibration"
   ],
-  "description": "Calibration log for the thread-selection judgement behind the forum-outreach Fermi model, using the real ZEIT-online forum reaction measures. For each building-block post (anchored by its forum URL as a ref of type general) a forecast of each reaction count is recorded BEFORE posting (assumed value, committed in its own git commit so the timestamp proves it predates the result), and the observed counts are recorded AFTER, marked only by their source. The measures are the five ZEIT reaction icons (star = positive/agreeing, smile = friendly/amused, astonished = surprised, frown = rejecting/displeased, eyebrow = skeptical) plus the count of substantive text replies. The calibration error (forecast minus observed) is calc-validated per measure per post, so over time the graph shows whether the pre-post thread-fit judgement is well calibrated or systematically too optimistic. Replace the example post with real ones; add the measured values and their calc-validation in a later commit once each thread's reaction has settled.",
+  "description": "Calibration log for the thread-selection judgement behind the forum-outreach Fermi model, using the real ZEIT-online forum reaction measures. For each building-block post (anchored by its forum URL as a ref of type general) a forecast of each reaction count is recorded BEFORE posting (assumed value, committed in its own git commit so the timestamp proves it predates the result), and the observed counts are recorded AFTER, marked only by their source. The measures are the five ZEIT reaction icons (star = positive/agreeing, smile = friendly/amused, astonished = surprised, frown = rejecting/displeased, eyebrow = skeptical) plus the count of substantive text replies. The calibration error (forecast minus observed) is calculated per measure per post, so over time the graph shows whether the pre-post thread-fit judgement is well calibrated or systematically too optimistic. Replace the example post with real ones; add the measured values and their calc-validation in a later commit once each thread's reaction has settled.",
   "words": [
     {
       "name": "post"
@@ -112,12 +112,12 @@
     {
       "name": "2026-06-20",
       "description": "the date 20 June 2026.",
-      "type": "measure_unit"
+      "type": "time"
     },
     {
       "name": "2026-07-25",
       "description": "the date 25 July 2026.",
-      "type": "measure_unit"
+      "type": "time"
     },
     {
       "name": "insurance"
@@ -508,104 +508,6 @@
         "assumed"
       ],
       "number": "1"
-    }
-  ],
-  "calc-validation": [
-    {
-      "context": [
-        "star reaction count forecast",
-        "star reaction count",
-        "zeit.de zukunftcom post 2026-06-20",
-        "thread fit",
-        "assumed"
-      ],
-      "formula": "star reaction calibration error (formula)",
-      "words": [
-        "star reaction calibration error",
-        "zeit.de zukunftcom post 2026-06-20"
-      ],
-      "number": "3.00",
-      "note": "forecast 8 star - observed 5 = 3 (too optimistic on agreement)."
-    },
-    {
-      "context": [
-        "smile reaction count forecast",
-        "smile reaction count",
-        "zeit.de zukunftcom post 2026-06-20",
-        "thread fit",
-        "assumed"
-      ],
-      "formula": "smile reaction calibration error (formula)",
-      "words": [
-        "smile reaction calibration error",
-        "zeit.de zukunftcom post 2026-06-20"
-      ],
-      "number": "2.00",
-      "note": "forecast 4 smile - observed 2 = 2."
-    },
-    {
-      "context": [
-        "astonished reaction count forecast",
-        "astonished reaction count",
-        "zeit.de zukunftcom post 2026-06-20",
-        "thread fit",
-        "assumed"
-      ],
-      "formula": "astonished reaction calibration error (formula)",
-      "words": [
-        "astonished reaction calibration error",
-        "zeit.de zukunftcom post 2026-06-20"
-      ],
-      "number": "1.00",
-      "note": "forecast 2 astonished - observed 1 = 1."
-    },
-    {
-      "context": [
-        "frown reaction count forecast",
-        "frown reaction count",
-        "zeit.de zukunftcom post 2026-06-20",
-        "thread fit",
-        "assumed"
-      ],
-      "formula": "frown reaction calibration error (formula)",
-      "words": [
-        "frown reaction calibration error",
-        "zeit.de zukunftcom post 2026-06-20"
-      ],
-      "number": "-3.00",
-      "note": "forecast 3 frown - observed 6 = -3 (more rejection than expected; the negative sign flags an under-forecast)."
-    },
-    {
-      "context": [
-        "eyebrow reaction count forecast",
-        "eyebrow reaction count",
-        "zeit.de zukunftcom post 2026-06-20",
-        "thread fit",
-        "assumed"
-      ],
-      "formula": "eyebrow reaction calibration error (formula)",
-      "words": [
-        "eyebrow reaction calibration error",
-        "zeit.de zukunftcom post 2026-06-20"
-      ],
-      "number": "1.00",
-      "note": "forecast 5 eyebrow - observed 4 = 1."
-    },
-    {
-      "context": [
-        "substantive reply count forecast",
-        "substantive reply count",
-        "zeit.de zukunftcom post 2026-06-20",
-        "thread fit",
-        "assumed"
-      ],
-      "formula": "substantive reply calibration error (formula)",
-      "words": [
-        "substantive reply calibration error",
-        "zeit.de zukunftcom post 2026-06-20"
-      ],
-      "number": "1.00",
-      "note": "forecast 2 replies - observed 1 = 1."
     }
   ]
 }

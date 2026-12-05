@@ -50,6 +50,12 @@ include_once test_paths::UNIT . 'db_cache_tests.php';
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\api\ui_config;
+use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
@@ -83,6 +89,9 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class import_write_tests
 {
+    // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
+    const string EXPORT_TYPE = 'phraseData';
+
     function run(test_cleanup $t): void
     {
         global $db_con;
@@ -191,7 +200,8 @@ class import_write_tests
 
         // a first import creates the triple with the from/verb/to link and its original name
         $test_name = 'import a triple that a later import renames';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $trp = new triple($t->usr1);
         $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
@@ -201,7 +211,8 @@ class import_write_tests
         // a second import that declares the same link with a different name selects and renames the
         // original triple instead of creating a duplicate link (see triple::get_similar)
         $test_name = 'a second import with the same link but a different name renames the original';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_2 . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_2 . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $trp = new triple($t->usr1);
         $trp->load_by_name(triple_names::SYSTEM_TEST_RENAMED, $msg);
@@ -232,7 +243,8 @@ class import_write_tests
         // a first import creates the triple without a description, like solution_prio.json does it
         // for a triple that a later file describes
         $test_name = 'import a triple without a description';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TRIPLE_DESCRIPTION_1 . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_DESCRIPTION_1 . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $trp = new triple($t->usr1);
         $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
@@ -244,7 +256,8 @@ class import_write_tests
 
         // the same from/verb/to link gets its id early, but the other fields must still be updated
         $test_name = 'a later import of the same link adds the description';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TRIPLE_DESCRIPTION_2 . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_DESCRIPTION_2 . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $trp = new triple($t->usr1);
         $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
@@ -254,7 +267,8 @@ class import_write_tests
 
         // the weight forces an update of the triple, which must not remove the description
         $test_name = 'an update due to another field keeps the description';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TRIPLE_DESCRIPTION_3 . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_DESCRIPTION_3 . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $trp = new triple($t->usr1);
         $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
@@ -278,7 +292,8 @@ class import_write_tests
         $test_name = 'the types cache is filled before the symbol triple import';
         $t->assert_true($test_name, $this->fill_types_cache($msg));
         $test_name = 'import a symbol triple';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TYPES_CACHE_SYMBOL . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TYPES_CACHE_SYMBOL . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $test_name = '... removes the types cache';
         $t->assert_false($test_name, $this->types_cached($msg));
@@ -288,7 +303,8 @@ class import_write_tests
         $test_name = 'the types cache is filled before the unit word import';
         $t->assert_true($test_name, $this->fill_types_cache($msg));
         $test_name = 'import a unit word';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TYPES_CACHE_UNIT . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TYPES_CACHE_UNIT . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $test_name = '... removes the types cache';
         $t->assert_false($test_name, $this->types_cached($msg));
@@ -298,7 +314,8 @@ class import_write_tests
         $test_name = 'the types cache is filled before the import without symbol or unit';
         $t->assert_true($test_name, $this->fill_types_cache($msg));
         $test_name = 'import plain words and an is a triple';
-        $imp_msg = $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $test_name = '... keeps the types cache';
         $t->assert_true($test_name, $this->types_cached($msg));
@@ -315,15 +332,17 @@ class import_write_tests
 
         // create a word with a description and a word without a description
         $test_name = 'import the words for the no update test';
-        $imp_msg = $imf->json_file(test_files::IMPORT_NO_UPDATE . test_files::JSON, $t->usr1, false);
-        $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
+        $imp_msg = new user_message($t->usr1);
+        $imported = $imf->json_file(test_files::IMPORT_NO_UPDATE . test_files::JSON, $t->usr1, $imp_msg, false);
+        $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imported);
         $wrd = new word($t->usr1);
         $wrd->load_by_name(word_names::TEST_NO_UPD, $msg);
         $t->assert($test_name, $wrd->description, word_names::TEST_NO_UPD_COM, test_base::TIMEOUT_LIMIT_DB);
 
         // a no update import must keep the existing description and only fill up the empty one
         $test_name = 'the no update import keeps the existing description';
-        $imp_msg = $imf->json_file(test_files::IMPORT_NO_UPDATE_CHANGED . test_files::JSON, $t->usr1, false, true, true);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_NO_UPDATE_CHANGED . test_files::JSON, $t->usr1, $imp_msg, false, true, true);
         $t->assert_false($test_name . ' ' . $imp_msg->text(), $imp_msg->is_ok());
         $wrd = new word($t->usr1);
         $wrd->load_by_name(word_names::TEST_NO_UPD, $msg);
@@ -336,7 +355,8 @@ class import_write_tests
 
         // without the no update flag the same import overwrites the existing description
         $test_name = 'a normal import overwrites the existing description';
-        $imp_msg = $imf->json_file(test_files::IMPORT_NO_UPDATE_CHANGED . test_files::JSON, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_NO_UPDATE_CHANGED . test_files::JSON, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $wrd = new word($t->usr1);
         $wrd->load_by_name(word_names::TEST_NO_UPD, $msg);
@@ -355,15 +375,82 @@ class import_write_tests
 
         $test_name = 'json_file rejects a file created with a newer program version';
         $imf = new import_file();
-        $imp_msg = $imf->json_file(test_files::IMPORT_VERSION_NEWER_TEST, $t->usr1, true, true);
-        $t->assert_false($test_name, $imp_msg->is_ok());
+        $imp_msg = new user_message($t->usr1);
+        $imported = $imf->json_file(test_files::IMPORT_VERSION_NEWER_TEST, $t->usr1, $imp_msg, true, true);
+        $t->assert_false($test_name, $imported);
         $test_name = 'json_file version-newer message text';
         $target = 'Import file has been created with version "9.9.9"';
         $t->assert_text_contains($test_name, $imp_msg->all_message_text(), $target);
 
         $this->assert_config_cache_drop($t, $ts, $imf);
 
+        $this->run_api_json($t);
+
         $db_con->check_sequences();
+    }
+
+    /**
+     * the import of a json file through the json api, like the import button of the calculator editor does it: the
+     * file of the climate change cost calculator, which the db setup has imported, is sent again, which changes no row,
+     * so nothing needs a cleanup; the api imports as the admin of the session, so without the admin login the tests
+     * are skipped with a warning
+     *
+     * @param test_cleanup $t the test environment with the admin session of api_login
+     * @return void
+     */
+    function run_api_json(test_cleanup $t): void
+    {
+        global $mtr;
+        $ts = 'db write import via the json api ';
+        $t->subheader($ts . 'calculator file');
+        // a run of selected tests has no admin session yet, so it is opened and closed here
+        $own_login = false;
+        if ($t->api_session_token() == '') {
+            $own_login = $t->api_login();
+        }
+        if ($t->api_session_token() == '') {
+            // the admin login may time out during a full run (see test_base::login_admin_cookie)
+            $t->dsp_warning('the json api import tests are skipped, because the admin login has not been possible');
+        } else {
+            $msg = new user_message($t->usr1);
+            $lib = new library();
+            $url = new html_base()->url_api(rest_ctrl::JSON);
+            $json = json_decode(file_get_contents(cfg_files::CLIMATE_CHANGE_COSTS_FILE), true) ?? [];
+            $page_name = $json[json_fields::SELECTION][0][json_fields::NAME] ?? '';
+            $val_lst = $json[json_fields::VALUES] ?? [];
+            $val_json = end($val_lst) ?: [];
+
+            $test_name = 'the db setup has imported the page phrase of the calculator file';
+            $page = new triple($t->usr1);
+            $page->load_by_name($page_name, $msg);
+            $page_id = $page->id();
+            $t->assert_greater_zero($test_name, $page_id, test_base::TIMEOUT_LIMIT_DB);
+
+            $test_name = 'the calculator file sent again to the json api is imported without a message';
+            $answer = json_decode($t->api_call_timed(rest_ctrl::PUT, $url, $json), true) ?? [];
+            $t->assert($test_name, $answer[json_fields::MSG] ?? '', '', $t::TIMEOUT_LIMIT_IMPORT);
+
+            $test_name = '... and its page phrase is not added a second time';
+            $page = new triple($t->usr1);
+            $page->load_by_name($page_name, $msg);
+            $t->assert($test_name, $page->id(), $page_id, test_base::TIMEOUT_LIMIT_DB);
+
+            $test_name = '... and the last value of the file keeps its number';
+            $val = new value($t->usr1);
+            $val->load_by_names($val_json[json_fields::WORDS] ?? [], $msg);
+            $t->assert($test_name, $val->number(), $val_json[json_fields::NUMBER] ?? null, test_base::TIMEOUT_LIMIT_DB);
+
+            // negative: a part of the phraseData answer that is no import data e.g. of an export sent without a change
+            $test_name = 'a json with the type of an export is refused by the json api';
+            $export_part = [json_fields::TYPE_NAME => self::EXPORT_TYPE];
+            $answer = json_decode($t->api_call_timed(rest_ctrl::PUT, $url, $export_part), true) ?? [];
+            $unknown_var = [msg_id::VAR_NAME => json_fields::TYPE_NAME];
+            $unknown_txt = $lib->msg_var_text([[msg_id::IMPORT_UNKNOWN_ELEMENT, $unknown_var]], $mtr);
+            $t->assert_text_contains($test_name, $answer[json_fields::MSG] ?? '', $unknown_txt);
+        }
+        if ($own_login) {
+            $t->api_logout();
+        }
     }
 
     /**
@@ -496,7 +583,8 @@ class import_write_tests
         $t->subheader($ts . $name);
 
         $test_name = 'import the test ' . $name;
-        $imp_msg = $imf->json_file($filename . test_files::JSON, $usr_req, false);
+        $imp_msg = new user_message($usr_req);
+        $imf->json_file($filename . test_files::JSON, $usr_req, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $test_name = 'test if the ' . $name . ' has been added to the database';
         $sbx->load_by_name($add_name, $msg);
@@ -505,21 +593,50 @@ class import_write_tests
         $t->assert_greater_zero($test_name, $sbx->id(), test_base::TIMEOUT_LIMIT_DB_MULTI);
 
         $test_name = 'add the description to the test ' . $name . ' via import';
-        $imp_msg = $imf->json_file($filename . test_files::IMPORT_UPDATE_EXT . test_files::JSON, $usr_req, false);
+        $imp_msg = new user_message($usr_req);
+        $imf->json_file($filename . test_files::IMPORT_UPDATE_EXT . test_files::JSON, $usr_req, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
         $test_name = 'test if the description has been added in the database';
         $sbx->load_by_name($add_name, $msg);
         $t->assert($test_name, $sbx->description, $description, test_base::TIMEOUT_LIMIT_DB);
 
+        // the undo file sets "excluded": true, which the import handles like a del() of the object
+        // (docs/llm/delete.md): an object that nobody else uses is deleted, a used one only excluded
+        // for the requesting user; checked before the undo, like del() does
+        // a user is deleted the same way by user::del, if the user has never been used
+        $is_used = false;
+        if ($sbx instanceof sandbox_named or $sbx instanceof sandbox_link_named) {
+            $is_used = $sbx->used_by_someone_else($msg);
+        } elseif ($sbx instanceof user) {
+            $is_used = !$sbx->never_used();
+        }
         $test_name = 'remove the test ' . $name . ' via import';
-        $imp_msg = $imf->json_file($filename . test_files::IMPORT_UNDO_EXT . test_files::JSON, $usr_req, false);
+        $imp_msg = new user_message($usr_req);
+        $imf->json_file($filename . test_files::IMPORT_UNDO_EXT . test_files::JSON, $usr_req, $imp_msg, false);
         $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
-        $test_name = 'test if the test ' . $name . ' has been deleted from the database';
         $sbx->load_by_name($add_name, $msg);
-        if ($sbx::class != verb::class) {
-            // TODO Prio 3 maybe activate also for verbs but at least should be activated for normal sandbox objects
-            // TODO Prio 0 activate
-            //$t->assert($test_name, $sbx->id(), 0);
+        if ($sbx::class == verb::class) {
+            // TODO Prio 3 maybe check also for verbs, which as a type object have no is_excluded yet
+            log_debug('the removal of a verb via import is not checked');
+        } elseif (!$is_used) {
+            $test_name = 'test if the unused test ' . $name . ' has been deleted from the database';
+            // a row that is left names its state, so that the failing run shows if del() has only
+            // excluded it, has refused it or has not been reached at all
+            $left_reason = '';
+            if ($sbx->id() != 0) {
+                $left_reason = 'excluded: ' . var_export($sbx->is_excluded(), true);
+                if ($sbx instanceof sandbox_named or $sbx instanceof sandbox_link_named) {
+                    $left_reason .= ', owner id: ' . $sbx->owner_id()
+                        . ', user id: ' . $sbx->get_user()->id()
+                        . ', used by someone else now: ' . var_export($sbx->used_by_someone_else($msg), true);
+                }
+                $left_reason .= ', import message: ' . $imp_msg->all_message_text();
+            }
+            $t->assert($test_name, $sbx->id(), 0, test_base::TIMEOUT_LIMIT_DB, $left_reason);
+        } else {
+            // a sandbox object that someone else uses stays for the others and is only excluded for the user
+            $test_name = 'test if the test ' . $name . ' has been excluded in the database';
+            $t->assert($test_name, $sbx->is_excluded(), true, test_base::TIMEOUT_LIMIT_DB);
         }
 
         $test_name = 'remove the test ' . $name . ' directly as fallback to cleanup the database';
@@ -568,7 +685,8 @@ class import_write_tests
         $t->subheader($ts . $name);
 
         $test_name = 'import the test ' . $name;
-        $imp_msg = $imf->json_file($filename, $t->usr1, false);
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file($filename, $t->usr1, $imp_msg, false);
         $t->assert_true($test_name, $imp_msg->is_ok());
         $test_name = 'test if the ' . $name . ' has been added to the database';
         $sbx->load_by_names([$add_name], $msg);
@@ -577,14 +695,16 @@ class import_write_tests
         $t->assert_greater_zero($test_name, $sbx->id(), test_base::TIMEOUT_LIMIT_DB_MULTI);
 
         $test_name = 'add the description to the test ' . $name . ' via import';
-        $imp_msg = $imf->json_file($filename . test_files::IMPORT_UPDATE_EXT, $msg->usr, false);
+        $imp_msg = new user_message($msg->usr);
+        $imf->json_file($filename . test_files::IMPORT_UPDATE_EXT, $msg->usr, $imp_msg, false);
         $t->assert_true($test_name, $imp_msg->is_ok());
         $test_name = 'test if the description has been added in the database';
         $sbx->load_by_names([$add_name], $msg);
         $t->assert($test_name, $sbx->get_description(), $description, test_base::TIMEOUT_LIMIT_DB);
 
         $test_name = 'remove the test ' . $name . ' via import';
-        $imp_msg = $imf->json_file($filename . test_files::IMPORT_UNDO_EXT, $msg->usr, false);
+        $imp_msg = new user_message($msg->usr);
+        $imf->json_file($filename . test_files::IMPORT_UNDO_EXT, $msg->usr, $imp_msg, false);
         $t->assert_true($test_name, $imp_msg->is_ok());
         $test_name = 'test if the test ' . $name . ' has been deleted from the database';
         $sbx->load_by_names([$add_name], $msg);

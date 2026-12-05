@@ -8,25 +8,21 @@
       "name": "Currency"
     },
     {
-      "name": "ISO 4217 code"
-    },
-    {
-      "name": "Symbol or abbreviation"
-    },
-    {
-      "name": "Total [lower-alpha 2]"
-    },
-    {
       "name": "Proportion of daily volume April 2019"
     },
     {
       "name": "Proportion of daily volume April 2022"
     },
     {
-      "name": "Growth rate (2019\u20132022)"
+      "name": "Growth rate"
     },
     {
-      "name": "U.S. dollar"
+      "name": "2019",
+      "type": "time"
+    },
+    {
+      "name": "2022",
+      "type": "time"
     },
     {
       "name": "USD"
@@ -44,13 +40,7 @@
       "name": "\u20ac"
     },
     {
-      "name": "Japanese yen"
-    },
-    {
       "name": "JPY"
-    },
-    {
-      "name": "\u00a5 \/ \u5186"
     },
     {
       "name": "Sterling"
@@ -68,19 +58,10 @@
       "name": "CNY"
     },
     {
-      "name": "\u00a5 \/ \u5143"
-    },
-    {
-      "name": "Australian dollar"
-    },
-    {
       "name": "AUD"
     },
     {
       "name": "A$"
-    },
-    {
-      "name": "Canadian dollar"
     },
     {
       "name": "CAD"
@@ -89,13 +70,7 @@
       "name": "C$"
     },
     {
-      "name": "Swiss franc"
-    },
-    {
       "name": "CHF"
-    },
-    {
-      "name": "Hong Kong dollar"
     },
     {
       "name": "HKD"
@@ -104,16 +79,10 @@
       "name": "HK$"
     },
     {
-      "name": "Singapore dollar"
-    },
-    {
       "name": "SGD"
     },
     {
       "name": "S$"
-    },
-    {
-      "name": "Swedish krona"
     },
     {
       "name": "SEK"
@@ -122,22 +91,10 @@
       "name": "kr"
     },
     {
-      "name": "South Korean won"
-    },
-    {
       "name": "KRW"
     },
     {
-      "name": "\u20a9 \/ \uc6d0"
-    },
-    {
-      "name": "Norwegian krone"
-    },
-    {
       "name": "NOK"
-    },
-    {
-      "name": "New Zealand dollar"
     },
     {
       "name": "NZD"
@@ -146,16 +103,10 @@
       "name": "NZ$"
     },
     {
-      "name": "Indian rupee"
-    },
-    {
       "name": "INR"
     },
     {
       "name": "\u20b9"
-    },
-    {
-      "name": "Mexican peso"
     },
     {
       "name": "MXN"
@@ -164,16 +115,10 @@
       "name": "MX$"
     },
     {
-      "name": "New Taiwan dollar"
-    },
-    {
       "name": "TWD"
     },
     {
       "name": "NT$"
-    },
-    {
-      "name": "South African rand"
     },
     {
       "name": "ZAR"
@@ -182,22 +127,13 @@
       "name": "R"
     },
     {
-      "name": "Brazilian real"
-    },
-    {
       "name": "BRL"
     },
     {
       "name": "R$"
     },
     {
-      "name": "Danish krone"
-    },
-    {
       "name": "DKK"
-    },
-    {
-      "name": "Polish z\u0142oty"
     },
     {
       "name": "PLN"
@@ -206,16 +142,10 @@
       "name": "z\u0142"
     },
     {
-      "name": "Thai baht"
-    },
-    {
       "name": "THB"
     },
     {
       "name": "\u0e3f"
-    },
-    {
-      "name": "Israeli new shekel"
     },
     {
       "name": "ILS"
@@ -224,16 +154,10 @@
       "name": "\u20aa"
     },
     {
-      "name": "Indonesian rupiah"
-    },
-    {
       "name": "IDR"
     },
     {
       "name": "Rp"
-    },
-    {
-      "name": "Czech koruna"
     },
     {
       "name": "CZK"
@@ -242,16 +166,10 @@
       "name": "K\u010d"
     },
     {
-      "name": "UAE dirham"
-    },
-    {
       "name": "AED"
     },
     {
       "name": "\u062f.\u0625"
-    },
-    {
-      "name": "Turkish lira"
     },
     {
       "name": "TRY"
@@ -260,16 +178,10 @@
       "name": "\u20ba"
     },
     {
-      "name": "Hungarian forint"
-    },
-    {
       "name": "HUF"
     },
     {
       "name": "Ft"
-    },
-    {
-      "name": "Chilean peso"
     },
     {
       "name": "CLP"
@@ -278,16 +190,10 @@
       "name": "CLP$"
     },
     {
-      "name": "Saudi riyal"
-    },
-    {
       "name": "SAR"
     },
     {
       "name": "\ufdfc"
-    },
-    {
-      "name": "Philippine peso"
     },
     {
       "name": "PHP"
@@ -296,16 +202,10 @@
       "name": "\u20b1"
     },
     {
-      "name": "Malaysian ringgit"
-    },
-    {
       "name": "MYR"
     },
     {
       "name": "RM"
-    },
-    {
-      "name": "Colombian peso"
     },
     {
       "name": "COP"
@@ -314,16 +214,10 @@
       "name": "COL$"
     },
     {
-      "name": "Russian ruble"
-    },
-    {
       "name": "RUB"
     },
     {
       "name": "\u20bd"
-    },
-    {
-      "name": "Romanian leu"
     },
     {
       "name": "RON"
@@ -332,16 +226,10 @@
       "name": "L"
     },
     {
-      "name": "Peruvian sol"
-    },
-    {
       "name": "PEN"
     },
     {
       "name": "S\/"
-    },
-    {
-      "name": "Bahraini dinar"
     },
     {
       "name": "BHD"
@@ -350,13 +238,7 @@
       "name": ".\u062f.\u0628"
     },
     {
-      "name": "Bulgarian lev"
-    },
-    {
       "name": "BGN"
-    },
-    {
-      "name": "Argentine peso"
     },
     {
       "name": "ARS"
@@ -369,9 +251,489 @@
     },
     {
       "name": "Total"
+    },
+    {
+      "name": "code"
+    },
+    {
+      "name": "ISO 4217"
+    },
+    {
+      "name": "symbol"
+    },
+    {
+      "name": "abbreviation"
+    },
+    {
+      "name": "dollar"
+    },
+    {
+      "name": "U.S."
+    },
+    {
+      "name": "yen"
+    },
+    {
+      "name": "Japanese"
+    },
+    {
+      "name": "\u00a5"
+    },
+    {
+      "name": "\u5186"
+    },
+    {
+      "name": "\u5143"
+    },
+    {
+      "name": "Australian"
+    },
+    {
+      "name": "Canadian"
+    },
+    {
+      "name": "franc"
+    },
+    {
+      "name": "Swiss"
+    },
+    {
+      "name": "Hong Kong"
+    },
+    {
+      "name": "Singapore"
+    },
+    {
+      "name": "krona"
+    },
+    {
+      "name": "Swedish"
+    },
+    {
+      "name": "won"
+    },
+    {
+      "name": "South Korea"
+    },
+    {
+      "name": "\u20a9"
+    },
+    {
+      "name": "\uc6d0"
+    },
+    {
+      "name": "krone"
+    },
+    {
+      "name": "Norwegian"
+    },
+    {
+      "name": "New Zealand"
+    },
+    {
+      "name": "rupee"
+    },
+    {
+      "name": "Indian"
+    },
+    {
+      "name": "peso"
+    },
+    {
+      "name": "Mexican"
+    },
+    {
+      "name": "Taiwan"
+    },
+    {
+      "name": "new"
+    },
+    {
+      "name": "rand"
+    },
+    {
+      "name": "south"
+    },
+    {
+      "name": "Africa"
+    },
+    {
+      "name": "real"
+    },
+    {
+      "name": "Brazilian"
+    },
+    {
+      "name": "Danish"
+    },
+    {
+      "name": "z\u0142oty"
+    },
+    {
+      "name": "Polish"
+    },
+    {
+      "name": "baht"
+    },
+    {
+      "name": "Thai"
+    },
+    {
+      "name": "shekel"
+    },
+    {
+      "name": "Israeli"
+    },
+    {
+      "name": "rupiah"
+    },
+    {
+      "name": "Indonesian"
+    },
+    {
+      "name": "koruna"
+    },
+    {
+      "name": "Czech"
+    },
+    {
+      "name": "dirham"
+    },
+    {
+      "name": "UAE"
+    },
+    {
+      "name": "lira"
+    },
+    {
+      "name": "Turkish"
+    },
+    {
+      "name": "forint"
+    },
+    {
+      "name": "Hungarian"
+    },
+    {
+      "name": "Chilean"
+    },
+    {
+      "name": "riyal"
+    },
+    {
+      "name": "Saudi"
+    },
+    {
+      "name": "Philippine"
+    },
+    {
+      "name": "ringgit"
+    },
+    {
+      "name": "Malaysian"
+    },
+    {
+      "name": "Colombian"
+    },
+    {
+      "name": "ruble"
+    },
+    {
+      "name": "Russian"
+    },
+    {
+      "name": "leu"
+    },
+    {
+      "name": "Romanian"
+    },
+    {
+      "name": "sol"
+    },
+    {
+      "name": "Peruvian"
+    },
+    {
+      "name": "dinar"
+    },
+    {
+      "name": "Bahraini"
+    },
+    {
+      "name": "lev"
+    },
+    {
+      "name": "Bulgarian"
+    },
+    {
+      "name": "Argentine"
     }
   ],
   "triples": [
+    {
+      "name": "ISO 4217 code",
+      "from": "code",
+      "verb": "of",
+      "to": "ISO 4217"
+    },
+    {
+      "name": "Symbol or abbreviation",
+      "from": "symbol",
+      "verb": "and",
+      "to": "abbreviation"
+    },
+    {
+      "name": "U.S. dollar",
+      "from": "dollar",
+      "verb": "of",
+      "to": "U.S."
+    },
+    {
+      "name": "Japanese yen",
+      "from": "yen",
+      "verb": "kind of",
+      "to": "Japanese"
+    },
+    {
+      "name": "\u00a5 \/ \u5186",
+      "from": "\u00a5",
+      "verb": "and",
+      "to": "\u5186"
+    },
+    {
+      "name": "\u00a5 \/ \u5143",
+      "from": "\u00a5",
+      "verb": "and",
+      "to": "\u5143"
+    },
+    {
+      "name": "Australian dollar",
+      "from": "dollar",
+      "verb": "kind of",
+      "to": "Australian"
+    },
+    {
+      "name": "Canadian dollar",
+      "from": "dollar",
+      "verb": "kind of",
+      "to": "Canadian"
+    },
+    {
+      "name": "Swiss franc",
+      "from": "franc",
+      "verb": "kind of",
+      "to": "Swiss"
+    },
+    {
+      "name": "Hong Kong dollar",
+      "from": "dollar",
+      "verb": "of",
+      "to": "Hong Kong"
+    },
+    {
+      "name": "Singapore dollar",
+      "from": "dollar",
+      "verb": "of",
+      "to": "Singapore"
+    },
+    {
+      "name": "Swedish krona",
+      "from": "krona",
+      "verb": "kind of",
+      "to": "Swedish"
+    },
+    {
+      "name": "South Korean won",
+      "from": "won",
+      "verb": "of",
+      "to": "South Korea"
+    },
+    {
+      "name": "\u20a9 \/ \uc6d0",
+      "from": "\u20a9",
+      "verb": "and",
+      "to": "\uc6d0"
+    },
+    {
+      "name": "Norwegian krone",
+      "from": "krone",
+      "verb": "kind of",
+      "to": "Norwegian"
+    },
+    {
+      "name": "New Zealand dollar",
+      "from": "dollar",
+      "verb": "of",
+      "to": "New Zealand"
+    },
+    {
+      "name": "Indian rupee",
+      "from": "rupee",
+      "verb": "kind of",
+      "to": "Indian"
+    },
+    {
+      "name": "Mexican peso",
+      "from": "peso",
+      "verb": "kind of",
+      "to": "Mexican"
+    },
+    {
+      "name": "Taiwan dollar",
+      "from": "dollar",
+      "verb": "of",
+      "to": "Taiwan"
+    },
+    {
+      "name": "New Taiwan dollar",
+      "from": "Taiwan dollar",
+      "verb": "kind of",
+      "to": "new"
+    },
+    {
+      "name": "South Africa",
+      "from": "south",
+      "verb": "of",
+      "to": "Africa"
+    },
+    {
+      "name": "South African rand",
+      "from": "rand",
+      "verb": "of",
+      "to": "South Africa"
+    },
+    {
+      "name": "Brazilian real",
+      "from": "real",
+      "verb": "kind of",
+      "to": "Brazilian"
+    },
+    {
+      "name": "Danish krone",
+      "from": "krone",
+      "verb": "kind of",
+      "to": "Danish"
+    },
+    {
+      "name": "Polish z\u0142oty",
+      "from": "z\u0142oty",
+      "verb": "kind of",
+      "to": "Polish"
+    },
+    {
+      "name": "Thai baht",
+      "from": "baht",
+      "verb": "kind of",
+      "to": "Thai"
+    },
+    {
+      "name": "new shekel",
+      "from": "shekel",
+      "verb": "kind of",
+      "to": "new"
+    },
+    {
+      "name": "Israeli new shekel",
+      "from": "new shekel",
+      "verb": "kind of",
+      "to": "Israeli"
+    },
+    {
+      "name": "Indonesian rupiah",
+      "from": "rupiah",
+      "verb": "kind of",
+      "to": "Indonesian"
+    },
+    {
+      "name": "Czech koruna",
+      "from": "koruna",
+      "verb": "kind of",
+      "to": "Czech"
+    },
+    {
+      "name": "UAE dirham",
+      "from": "dirham",
+      "verb": "of",
+      "to": "UAE"
+    },
+    {
+      "name": "Turkish lira",
+      "from": "lira",
+      "verb": "kind of",
+      "to": "Turkish"
+    },
+    {
+      "name": "Hungarian forint",
+      "from": "forint",
+      "verb": "kind of",
+      "to": "Hungarian"
+    },
+    {
+      "name": "Chilean peso",
+      "from": "peso",
+      "verb": "kind of",
+      "to": "Chilean"
+    },
+    {
+      "name": "Saudi riyal",
+      "from": "riyal",
+      "verb": "kind of",
+      "to": "Saudi"
+    },
+    {
+      "name": "Philippine peso",
+      "from": "peso",
+      "verb": "kind of",
+      "to": "Philippine"
+    },
+    {
+      "name": "Malaysian ringgit",
+      "from": "ringgit",
+      "verb": "kind of",
+      "to": "Malaysian"
+    },
+    {
+      "name": "Colombian peso",
+      "from": "peso",
+      "verb": "kind of",
+      "to": "Colombian"
+    },
+    {
+      "name": "Russian ruble",
+      "from": "ruble",
+      "verb": "kind of",
+      "to": "Russian"
+    },
+    {
+      "name": "Romanian leu",
+      "from": "leu",
+      "verb": "kind of",
+      "to": "Romanian"
+    },
+    {
+      "name": "Peruvian sol",
+      "from": "sol",
+      "verb": "kind of",
+      "to": "Peruvian"
+    },
+    {
+      "name": "Bahraini dinar",
+      "from": "dinar",
+      "verb": "kind of",
+      "to": "Bahraini"
+    },
+    {
+      "name": "Bulgarian lev",
+      "from": "lev",
+      "verb": "kind of",
+      "to": "Bulgarian"
+    },
+    {
+      "name": "Argentine peso",
+      "from": "peso",
+      "verb": "kind of",
+      "to": "Argentine"
+    },
     {
       "from": "U.S. dollar",
       "verb": "is a",
@@ -568,11 +930,6 @@
       "to": "Symbol or abbreviation"
     },
     {
-      "from": "CHF",
-      "verb": "is symbol for",
-      "to": "Swiss franc"
-    },
-    {
       "from": "Hong Kong dollar",
       "verb": "is a",
       "to": "Currency"
@@ -686,11 +1043,6 @@
       "from": "NOK",
       "verb": "is symbol for",
       "to": "Norwegian krone"
-    },
-    {
-      "from": "kr",
-      "verb": "is a",
-      "to": "Symbol or abbreviation"
     },
     {
       "from": "kr",
@@ -864,11 +1216,6 @@
     },
     {
       "from": "kr",
-      "verb": "is a",
-      "to": "Symbol or abbreviation"
-    },
-    {
-      "from": "kr",
       "verb": "is symbol for",
       "to": "Danish krone"
     },
@@ -968,6 +1315,7 @@
       "to": "Symbol or abbreviation"
     },
     {
+      "name": "Rp (Indonesian rupiah)",
       "from": "Rp",
       "verb": "is symbol for",
       "to": "Indonesian rupiah"
@@ -1318,11 +1666,6 @@
       "to": "Symbol or abbreviation"
     },
     {
-      "from": "BGN",
-      "verb": "is symbol for",
-      "to": "Bulgarian lev"
-    },
-    {
       "from": "Argentine peso",
       "verb": "is a",
       "to": "Currency"
@@ -1353,29 +1696,26 @@
       "to": "Currency"
     },
     {
-      "from": "Total [lower-alpha 2]",
+      "from": "Total",
       "verb": "is a",
       "to": "Currency"
     },
     {
-      "from": "Total [lower-alpha 2]",
+      "from": "Total",
       "verb": "is a",
       "to": "ISO 4217 code"
     },
     {
-      "from": "Total [lower-alpha 2]",
-      "verb": "is symbol for",
-      "to": "Total [lower-alpha 2]"
-    },
-    {
-      "from": "Total [lower-alpha 2]",
+      "from": "Total",
       "verb": "is a",
       "to": "Symbol or abbreviation"
-    },
+    }
+  ],
+  "sources": [
     {
-      "from": "Total [lower-alpha 2]",
-      "verb": "is symbol for",
-      "to": "Total [lower-alpha 2]"
+      "name": "BIS Triennial Central Bank Survey 2022 (most traded currencies)",
+      "description": "Bank for International Settlements (27 October 2022). Triennial Central Bank Survey: OTC foreign exchange turnover in April 2022. The share of each currency in the average daily turnover of April 2019 and April 2022, which sums up to 200%, because each trade has two currencies, as listed in the Wikipedia template Most traded currencies, which adds the growth rate of the share from 2019 to 2022.",
+      "url": "https:\/\/www.bis.org\/statistics\/rpfx22.htm"
     }
   ],
   "values": [
@@ -1384,854 +1724,1056 @@
         "U.S. dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 88.3
+      "number": 88.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "U.S. dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 88.5
+      "number": 88.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "U.S. dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Euro",
         "Proportion of daily volume April 2019"
       ],
-      "number": 32.3
+      "number": 32.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Euro",
         "Proportion of daily volume April 2022"
       ],
-      "number": 30.5
+      "number": 30.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Euro",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 5.5
+      "number": 5.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Japanese yen",
         "Proportion of daily volume April 2019"
       ],
-      "number": 16.8
+      "number": 16.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Japanese yen",
         "Proportion of daily volume April 2022"
       ],
-      "number": 16.7
+      "number": 16.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Japanese yen",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0.6
+      "number": 0.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Sterling",
         "Proportion of daily volume April 2019"
       ],
-      "number": 12.8
+      "number": 12.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Sterling",
         "Proportion of daily volume April 2022"
       ],
-      "number": 12.9
+      "number": 12.9,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Sterling",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0.7
+      "number": 0.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Renminbi",
         "Proportion of daily volume April 2019"
       ],
-      "number": 4.3
+      "number": 4.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Renminbi",
         "Proportion of daily volume April 2022"
       ],
-      "number": 7
+      "number": 7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Renminbi",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 62.7
+      "number": 62.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Australian dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 6.8
+      "number": 6.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Australian dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 6.4
+      "number": 6.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Australian dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 5.8
+      "number": 5.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Canadian dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 5
+      "number": 5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Canadian dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 6.2
+      "number": 6.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Canadian dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 24
+      "number": 24,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Swiss franc",
         "Proportion of daily volume April 2019"
       ],
-      "number": 4.9
+      "number": 4.9,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Swiss franc",
         "Proportion of daily volume April 2022"
       ],
-      "number": 5.2
+      "number": 5.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Swiss franc",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 6.1
+      "number": 6.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Hong Kong dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 3.5
+      "number": 3.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Hong Kong dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 2.6
+      "number": 2.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Hong Kong dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 25.7
+      "number": 25.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Singapore dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.8
+      "number": 1.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Singapore dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 2.4
+      "number": 2.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Singapore dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 33.3
+      "number": 33.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Swedish krona",
         "Proportion of daily volume April 2019"
       ],
-      "number": 2
+      "number": 2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Swedish krona",
         "Proportion of daily volume April 2022"
       ],
-      "number": 2.2
+      "number": 2.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Swedish krona",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 10
+      "number": 10,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "South Korean won",
         "Proportion of daily volume April 2019"
       ],
-      "number": 2
+      "number": 2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "South Korean won",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1.9
+      "number": 1.9,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "South Korean won",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 5
+      "number": 5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Norwegian krone",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.8
+      "number": 1.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Norwegian krone",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1.7
+      "number": 1.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Norwegian krone",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 5.5
+      "number": 5.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "New Zealand dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 2.1
+      "number": 2.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "New Zealand dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1.7
+      "number": 1.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "New Zealand dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 19
+      "number": 19,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Indian rupee",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.7
+      "number": 1.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Indian rupee",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1.6
+      "number": 1.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Indian rupee",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 5.8
+      "number": 5.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Mexican peso",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.7
+      "number": 1.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Mexican peso",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1.5
+      "number": 1.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Mexican peso",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 11.7
+      "number": 11.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "New Taiwan dollar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.9
+      "number": 0.9,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "New Taiwan dollar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1.1
+      "number": 1.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "New Taiwan dollar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 22.2
+      "number": 22.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "South African rand",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.1
+      "number": 1.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "South African rand",
         "Proportion of daily volume April 2022"
       ],
-      "number": 1
+      "number": 1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "South African rand",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 9
+      "number": 9,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Brazilian real",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.1
+      "number": 1.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Brazilian real",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.9
+      "number": 0.9,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Brazilian real",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 18.1
+      "number": 18.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Danish krone",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.6
+      "number": 0.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Danish krone",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.7
+      "number": 0.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Danish krone",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 16.6
+      "number": 16.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Polish z\u0142oty",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.6
+      "number": 0.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Polish z\u0142oty",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.7
+      "number": 0.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Polish z\u0142oty",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 16.6
+      "number": 16.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Thai baht",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.5
+      "number": 0.5,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Thai baht",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Thai baht",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 20
+      "number": 20,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Israeli new shekel",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.3
+      "number": 0.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Israeli new shekel",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Israeli new shekel",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 33.3
+      "number": 33.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Indonesian rupiah",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Indonesian rupiah",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Indonesian rupiah",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Czech koruna",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Czech koruna",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Czech koruna",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "UAE dirham",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "UAE dirham",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "UAE dirham",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 100
+      "number": 100,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Turkish lira",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.1
+      "number": 1.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Turkish lira",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Turkish lira",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 63.6
+      "number": 63.6,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Hungarian forint",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.4
+      "number": 0.4,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Hungarian forint",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.3
+      "number": 0.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Hungarian forint",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 25
+      "number": 25,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Chilean peso",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.3
+      "number": 0.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Chilean peso",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.3
+      "number": 0.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Chilean peso",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Saudi riyal",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Saudi riyal",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Saudi riyal",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Philippine peso",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.3
+      "number": 0.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Philippine peso",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Philippine peso",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 33.3
+      "number": 33.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Malaysian ringgit",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Malaysian ringgit",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Malaysian ringgit",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Colombian peso",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Colombian peso",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Colombian peso",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Russian ruble",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.1
+      "number": 1.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Russian ruble",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.2
+      "number": 0.2,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Russian ruble",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 81.8
+      "number": 81.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Romanian leu",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.1
+      "number": 0.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Romanian leu",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.1
+      "number": 0.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Romanian leu",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Peruvian sol",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.1
+      "number": 0.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Peruvian sol",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0.1
+      "number": 0.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Peruvian sol",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Bahraini dinar",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Bahraini dinar",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Bahraini dinar",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Bulgarian lev",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Bulgarian lev",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Bulgarian lev",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Argentine peso",
         "Proportion of daily volume April 2019"
       ],
-      "number": 0.1
+      "number": 0.1,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Argentine peso",
         "Proportion of daily volume April 2022"
       ],
-      "number": 0
+      "number": 0,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Argentine peso",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 100
+      "number": 100,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Other",
         "Proportion of daily volume April 2019"
       ],
-      "number": 1.8
+      "number": 1.8,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Other",
         "Proportion of daily volume April 2022"
       ],
-      "number": 2.3
+      "number": 2.3,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
         "Other",
-        "Growth rate (2019\u20132022)"
+        "Growth rate",
+        "2019",
+        "2022"
       ],
-      "number": 27.7
+      "number": 27.7,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
-        "Total [lower-alpha 2]",
+        "Total",
         "Proportion of daily volume April 2019"
       ],
-      "number": 200
+      "number": 200,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     },
     {
       "words": [
-        "Total [lower-alpha 2]",
+        "Total",
         "Proportion of daily volume April 2022"
       ],
-      "number": 200
+      "number": 200,
+      "source": "BIS Triennial Central Bank Survey 2022 (most traded currencies)"
     }
   ]
 }

@@ -198,6 +198,36 @@ function pressSave() {
     click("#btnSave");
 }
 
+/* the status of a save that the pod refuses for another reason than the session e.g. a wrong value */
+const HTTP_BAD_REQUEST = 400;
+/* the login url of a page without the links of a pod, e.g. an older snapshot */
+const TEST_LOGIN_URL = "/http/view.php?m=login";
+const REFUSAL_TEXT = "refused by the scenario";
+
+/* press Save as on a pod, which refuses the save with the status; the scenario ends with the login link of the
+   notice and the login url of the page, so that a test sees if the refusal suggests to log in again */
+function saveAnswered(status) {
+    SOURCE.mode = "api";
+    if (!document.getElementById(EDITOR_LINKS_ID)) {
+        const links = document.createElement("script");
+        links.type = "application/json";
+        links.id = EDITOR_LINKS_ID;
+        links.textContent = JSON.stringify({[LINK_LOGIN]: TEST_LOGIN_URL});
+        document.body.appendChild(links);
+    }
+    window.fetch = function () {
+        return Promise.resolve(new Response(JSON.stringify({message: REFUSAL_TEXT}), {status: status}));
+    };
+    refreshStatus();
+    return save().then(function () {
+        const link = document.querySelector("#noticeHost a");
+        messageElement.textContent = JSON.stringify({
+            login_link: link === null ? "" : link.getAttribute("href"),
+            login_url: pageLink(LINK_LOGIN)
+        });
+    });
+}
+
 /* open the Definition tab and write its json into the page as the message of the scenario */
 function showJsonTab() {
     click("#tab-json");
@@ -224,7 +254,108 @@ function pressCreatePdf() {
     click('[data-act="createPdf"]');
 }
 
+/* the element with the text of the file that the import scenario chooses, which the test writes into the page
+   (use_case_ui_tests::scenario_page), and its attribute with the name of the file */
+const IMPORT_FILE_TEXT_ID = "importFileText";
+const IMPORT_FILE_NAME_ATTR = "data-name";
+/* the name and the text of a file that is no json */
+const NO_JSON_NAME = "no_json.json";
+const NO_JSON_TEXT = "this is no json";
+/* the name and the text of a file with a word that is also the name of a triple and a triple that exists twice,
+   the same as use_case_ui_tests INVALID_NAME, INVALID_WORD and INVALID_KEY */
+const INVALID_NAME = "invalid_names.json";
+const INVALID_TEXT = JSON.stringify({
+    words: [{name: "solar power"}, {name: "solar"}, {name: "power"}, {name: "grid"}],
+    triples: [{name: "solar power", from: "solar", verb: "is a", to: "power"},
+        {from: "grid", verb: "has a", to: "power"}, {from: "grid", verb: "has a", to: "power"}]
+});
+/* the time between two checks of the step that an import has reached */
+const WAIT_STEP_MS = 10;
+
+/* the url of the link to the format of the file next to the import button, empty if the link is hidden */
+function docsLink() {
+    const link = document.getElementById("btnImportDocs");
+    const result = link.hidden ? "" : link.getAttribute("href");
+    return result;
+}
+
+/* the promise that ends when the check is true; a check that never gets true leaves the scenario unended */
+function waitFor(check) {
+    return new Promise(function (resolve) {
+        const step = function () {
+            if (check()) {
+                resolve();
+            } else {
+                setTimeout(step, WAIT_STEP_MS);
+            }
+        };
+        step();
+    });
+}
+
+/* press Import as on a pod and choose the file: the file input gets the file and its change event, like after the
+   file dialog that Import opens; the first fetch, the import, answers ok and the next one never answers, and each
+   fetch writes its method, its route and its body into the calls */
+function pressImport(file) {
+    SOURCE.mode = "api";
+    SOURCE.online = true;
+    const calls = [];
+    window.fetch = function (url, opts) {
+        calls.push({method: opts.method, route: url, body: opts.body === undefined ? "" : opts.body});
+        return calls.length === 1 ? Promise.resolve(new Response("{}", {status: 200})) : new Promise(function () {
+        });
+    };
+    refreshStatus();
+    const shown = !document.getElementById("btnImport").hidden;
+    const chosen = new DataTransfer();
+    chosen.items.add(file);
+    const input = document.getElementById("importFile");
+    input.files = chosen.files;
+    input.dispatchEvent(new Event("change"));
+    return {shown: shown, calls: calls};
+}
+
 const SCENARIOS = {
+    /* the user presses Import and chooses the json file of a page, which the editor sends to the pod and then loads */
+    import_file: function () {
+        const text = document.getElementById(IMPORT_FILE_TEXT_ID);
+        const file = new File([text.textContent], text.getAttribute(IMPORT_FILE_NAME_ATTR), {type: "application/json"});
+        const imp = pressImport(file);
+        return waitFor(function () {
+            return imp.calls.length > 1;
+        }).then(function () {
+            const phrase = document.getElementById("phraseIn").value;
+            const docs = docsLink();
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, phrase: phrase, docs: docs});
+        });
+    },
+    /* the user presses Import and chooses a file whose names are wrong, which the editor lists in a notice */
+    import_invalid: function () {
+        const imp = pressImport(new File([INVALID_TEXT], INVALID_NAME, {type: "application/json"}));
+        const host = document.getElementById("noticeHost");
+        return waitFor(function () {
+            return host.textContent.includes(INVALID_NAME);
+        }).then(function () {
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, notice: host.textContent});
+        });
+    },
+    /* the editor without a pod, e.g. of a file page, has neither the import button nor the link to the format */
+    import_offline: function () {
+        SOURCE.online = false;
+        refreshStatus();
+        const shown = !document.getElementById("btnImport").hidden;
+        messageElement.textContent = JSON.stringify({shown: shown, docs: docsLink()});
+    },
+    /* the user presses Import and chooses a file that is no json, which the editor names in a notice */
+    import_no_json: function () {
+        const imp = pressImport(new File([NO_JSON_TEXT], NO_JSON_NAME));
+        const host = document.getElementById("noticeHost");
+        return waitFor(function () {
+            return host.textContent.includes(NO_JSON_NAME);
+        }).then(function () {
+            messageElement.textContent = JSON.stringify({shown: imp.shown, calls: imp.calls, notice: host.textContent});
+        });
+    },
     /* the user changes the expression of the autarky formula and saves it */
     autarky_formula: function () {
         selectFormula(AUTARKY_FORMULA);
@@ -261,6 +392,18 @@ const SCENARIOS = {
         selectItem(PV_CAPACITY);
         typeField(FIELD_GENERAL_LABEL, PV_CAPACITY_LABEL);
         pressCreatePdf();
+    },
+    /* the user saves a change, which the pod refuses for the session e.g. because it has expired */
+    save_session_refused: function () {
+        selectItem(PV_CAPACITY);
+        typeField(FIELD_GENERAL_LABEL, PV_CAPACITY_LABEL);
+        return saveAnswered(HTTP_UNAUTHORIZED);
+    },
+    /* the user saves a change, which the pod refuses for another reason */
+    save_refused: function () {
+        selectItem(PV_CAPACITY);
+        typeField(FIELD_GENERAL_LABEL, PV_CAPACITY_LABEL);
+        return saveAnswered(HTTP_BAD_REQUEST);
     },
     /* the user opens the PDF tab of a page that is not on a pod, where only a pod can create the pdf */
     pdf_tab_offline: function () {
@@ -609,6 +752,9 @@ const SCENARIOS = {
 
 window.addEventListener("load", function () {
     document.body.appendChild(messageElement);
-    SCENARIOS[location.hash.slice(1)]();
-    messageElement.id = PUT_MESSAGE_ID;
+    // a scenario that waits for the answer of the pod returns a promise, so its message is complete only after it
+    const run = SCENARIOS[location.hash.slice(1)]();
+    Promise.resolve(run).then(function () {
+        messageElement.id = PUT_MESSAGE_ID;
+    });
 });

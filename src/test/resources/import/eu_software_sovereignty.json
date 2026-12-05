@@ -244,18 +244,10 @@
       ]
     },
     {
-      "name": "open-source",
-      "description": "software released under a license in which the copyright holder grants users the rights to use, study, change, and distribute the software and its source code.",
-      "refs": [
-        {
-          "name": "Open-source_software",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q1130645",
-          "type": "wikidata"
-        }
-      ]
+      "name": "source"
+    },
+    {
+      "name": "open"
     },
     {
       "name": "forkable",
@@ -566,14 +558,10 @@
       ]
     },
     {
-      "name": "machine-learning",
-      "description": "the study of computer algorithms that can improve automatically through experience and by the use of data.",
-      "refs": [
-        {
-          "name": "Machine_learning",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "machine"
+    },
+    {
+      "name": "learning"
     },
     {
       "name": "inferencing",
@@ -991,6 +979,36 @@
     }
   ],
   "triples": [
+    {
+      "name": "machine-learning",
+      "description": "the study of computer algorithms that can improve automatically through experience and by the use of data.",
+      "from": "learning",
+      "verb": "kind of",
+      "to": "machine",
+      "refs": [
+        {
+          "name": "Machine_learning",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "open-source",
+      "description": "software released under a license in which the copyright holder grants users the rights to use, study, change, and distribute the software and its source code.",
+      "from": "source",
+      "verb": "kind of",
+      "to": "open",
+      "refs": [
+        {
+          "name": "Open-source_software",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1130645",
+          "type": "wikidata"
+        }
+      ]
+    },
     {
       "name": "software sovereignty",
       "from": "sovereignty",

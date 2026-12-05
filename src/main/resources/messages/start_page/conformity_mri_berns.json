@@ -66,8 +66,7 @@
       "description": "trials in which no group or computer information was given"
     },
     {
-      "name": "group",
-      "description": "the social source of external information, i.e. the four peer actors"
+      "name": "group"
     },
     {
       "name": "computer",
@@ -78,14 +77,7 @@
       "description": "external information that was wrong"
     },
     {
-      "name": "reaction",
-      "description": "the act of responding to a stimulus",
-      "refs": [
-        {
-          "name": "Mental_chronometry",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "reaction"
     },
     {
       "name": "time"
@@ -114,7 +106,7 @@
     },
     {
       "name": "self",
-      "description": "rating made by the participant about their own performance"
+      "description": "a person as the subject and object of their own action, e.g. a rating made by a participant about their own performance"
     },
     {
       "name": "actual",
@@ -132,14 +124,7 @@
       "description": "a contiguous group of significantly activated voxels"
     },
     {
-      "name": "activation",
-      "description": "increase in blood-oxygenation-level-dependent (BOLD) signal",
-      "refs": [
-        {
-          "name": "Blood-oxygen-level-dependent_imaging",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "activation"
     },
     {
       "name": "threshold"
@@ -422,16 +407,14 @@
       "description": "rounded ridge on the cerebral cortex"
     },
     {
-      "name": "head",
-      "description": "anterior portion of the caudate nucleus"
+      "name": "head"
     },
     {
       "name": "hoc",
       "description": "for the specific purpose described"
     },
     {
-      "name": "information",
-      "description": "message provided to the participant about the correct response"
+      "name": "information"
     },
     {
       "name": "intercept",
@@ -446,15 +429,13 @@
       "description": "portable personal computer"
     },
     {
-      "name": "left",
-      "description": "on the left side of the brain"
+      "name": "left"
     },
     {
       "name": "limit"
     },
     {
-      "name": "main",
-      "description": "primary, isolated from interactions"
+      "name": "main"
     },
     {
       "name": "majority",
@@ -529,7 +510,7 @@
     },
     {
       "name": "round",
-      "description": "one cycle of a repeated procedure"
+      "description": "a circular shape or a path that returns to its start, e.g. one cycle of a repeated procedure or a round trip"
     },
     {
       "name": "rt",
@@ -588,6 +569,67 @@
   ],
   "triples": [
     {
+      "name": "group (actor)",
+      "from": "group",
+      "verb": "must be one of",
+      "to": "actor",
+      "description": "the social source of external information, i.e. the four peer actors; the study reading of the ambiguous word 'group', displayed as 'group' with 'actor' shown only in the tooltip"
+    },
+    {
+      "name": "reaction (response)",
+      "from": "reaction",
+      "verb": "must be one of",
+      "to": "response",
+      "description": "the act of responding to a stimulus; the response reading of the ambiguous word 'reaction', displayed as 'reaction' with 'response' shown only in the tooltip",
+      "refs": [
+        {
+          "name": "Mental_chronometry",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "activation (fMRI)",
+      "from": "activation",
+      "verb": "must be one of",
+      "to": "fMRI",
+      "description": "increase in blood-oxygenation-level-dependent (BOLD) signal; the fMRI reading of the ambiguous word 'activation', displayed as 'activation' with 'fMRI' shown only in the tooltip",
+      "refs": [
+        {
+          "name": "Blood-oxygen-level-dependent_imaging",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "head (caudate)",
+      "from": "head",
+      "verb": "must be one of",
+      "to": "caudate",
+      "description": "anterior portion of the caudate nucleus; the anatomy reading of the ambiguous word 'head', displayed as 'head' with 'caudate' shown only in the tooltip"
+    },
+    {
+      "name": "information (answer)",
+      "from": "information",
+      "verb": "must be one of",
+      "to": "answer",
+      "description": "message provided to the participant about the correct response; the study reading of the ambiguous word 'information', displayed as 'information' with 'answer' shown only in the tooltip"
+    },
+    {
+      "name": "left (MNI)",
+      "from": "left",
+      "verb": "must be one of",
+      "to": "MNI",
+      "description": "on the left side of the brain, i.e. at a negative x coordinate of the MNI space; the brain side reading of the ambiguous word 'left', displayed as 'left' with 'MNI' shown only in the tooltip"
+    },
+    {
+      "name": "main (statistic)",
+      "from": "main",
+      "verb": "must be one of",
+      "to": "statistic",
+      "description": "primary, isolated from interactions, as the main effect of a factor in an analysis of variance; the statistics reading of the ambiguous word 'main', displayed as 'main' with 'statistic' shown only in the tooltip"
+    },
+    {
       "name": "participant count",
       "from": "count",
       "verb": "of",
@@ -625,7 +667,7 @@
       "name": "group incorrect error rate",
       "from": "error rate",
       "verb": "kind of",
-      "to": "group",
+      "to": "group (actor)",
       "description": "mean error rate when the group gave wrong information"
     },
     {
@@ -639,7 +681,7 @@
       "name": "reaction time",
       "from": "time",
       "verb": "of",
-      "to": "reaction"
+      "to": "reaction (response)"
     },
     {
       "name": "different minus same reaction time",
@@ -678,7 +720,7 @@
       "name": "self rated group accuracy",
       "from": "accuracy rate",
       "verb": "kind of",
-      "to": "group",
+      "to": "group (actor)",
       "description": "participants' mean rating of the group's accuracy"
     },
     {
@@ -726,7 +768,7 @@
       "name": "significance threshold",
       "from": "threshold",
       "verb": "of",
-      "to": "activation",
+      "to": "activation (fMRI)",
       "description": "uncorrected p-value threshold used for selecting activated voxels"
     },
     {
@@ -766,21 +808,21 @@
     },
     {
       "name": "conformity ROI mean difference",
-      "from": "activation",
+      "from": "activation (fMRI)",
       "verb": "kind of",
       "to": "conformity",
       "description": "mean BOLD beta difference for conforming to the Group versus the Computers in the right intraparietal sulcus ROI"
     },
     {
       "name": "amygdala activation",
-      "from": "activation",
+      "from": "activation (fMRI)",
       "verb": "of",
       "to": "amygdala",
       "description": "right amygdala activation associated with social independence"
     },
     {
       "name": "caudate activation",
-      "from": "activation",
+      "from": "activation (fMRI)",
       "verb": "of",
       "to": "caudate",
       "description": "right caudate head activation associated with social independence"
@@ -1032,7 +1074,7 @@
       "name": "group incorrect",
       "from": "incorrect",
       "verb": "kind of",
-      "to": "group",
+      "to": "group (actor)",
       "description": "trials where the group gave wrong information"
     },
     {
@@ -1046,14 +1088,14 @@
       "name": "group correct",
       "from": "correct",
       "verb": "kind of",
-      "to": "group",
+      "to": "group (actor)",
       "description": "trials where the group gave correct information"
     },
     {
       "name": "group accuracy",
       "from": "accuracy",
       "verb": "of",
-      "to": "group",
+      "to": "group (actor)",
       "description": "rated accuracy of the group"
     },
     {
@@ -1072,7 +1114,7 @@
     },
     {
       "name": "group vs computers",
-      "from": "group",
+      "from": "group (actor)",
       "verb": "and",
       "to": "computer",
       "description": "contrast of group versus computer source"
@@ -1095,7 +1137,7 @@
       "name": "type of information",
       "from": "type",
       "verb": "of",
-      "to": "information",
+      "to": "information (answer)",
       "description": "correct, incorrect or none"
     },
     {
@@ -1158,7 +1200,7 @@
       "name": "main effect",
       "from": "effect",
       "verb": "kind of",
-      "to": "main",
+      "to": "main (statistic)",
       "description": "main effect in the ANOVA model"
     },
     {
@@ -1225,7 +1267,7 @@
     },
     {
       "name": "caudate head",
-      "from": "head",
+      "from": "head (caudate)",
       "verb": "of",
       "to": "caudate"
     },
@@ -1280,7 +1322,7 @@
       "name": "left superior occipital gyrus",
       "from": "superior occipital gyrus",
       "verb": "kind of",
-      "to": "left",
+      "to": "left (MNI)",
       "description": "brain region"
     },
     {

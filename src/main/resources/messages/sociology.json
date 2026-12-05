@@ -195,7 +195,7 @@
       "description": "legitimate power to decide or authorize",
       "refs": [
         {
-          "name": "Authority_(sociology)",
+          "name": "Authority",
           "type": "wikipedia"
         },
         {
@@ -498,18 +498,7 @@
       ]
     },
     {
-      "name": "in-group",
-      "description": "a social group to which a person psychologically identifies as being a member",
-      "refs": [
-        {
-          "name": "In-group_favoritism",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q6008637",
-          "type": "wikidata"
-        }
-      ]
+      "name": "in"
     },
     {
       "name": "prejudice",
@@ -1037,7 +1026,10 @@
       "name": "dependent"
     },
     {
-      "name": "working-age"
+      "name": "age"
+    },
+    {
+      "name": "working"
     },
     {
       "name": "male"
@@ -1081,6 +1073,15 @@
     },
     {
       "name": "rule"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "unit"
+    },
+    {
+      "name": "2024"
     }
   ],
   "triples": [
@@ -1819,7 +1820,7 @@
     },
     {
       "name": "reference group",
-      "description": "social groups",
+      "description": "a group to which an individual or another group is compared",
       "from": "group",
       "verb": "kind of",
       "to": "reference",
@@ -1829,7 +1830,7 @@
           "type": "wikipedia"
         },
         {
-          "name": "Q112807602",
+          "name": "Q2984552",
           "type": "wikidata"
         }
       ]
@@ -2071,6 +2072,12 @@
       "from": "population",
       "verb": "kind of",
       "to": "dependent"
+    },
+    {
+      "name": "working-age",
+      "from": "age",
+      "verb": "kind of",
+      "to": "working"
     },
     {
       "name": "working-age population",
@@ -2573,6 +2580,23 @@
       "to": "social psychology"
     },
     {
+      "name": "in-group",
+      "description": "a social group to which a person psychologically identifies as being a member",
+      "from": "group",
+      "verb": "kind of",
+      "to": "in",
+      "refs": [
+        {
+          "name": "In-group_favoritism",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q6008637",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
       "from": "in-group",
       "verb": "is part of",
       "to": "social psychology"
@@ -2697,6 +2721,13 @@
       "from": "life expectancy",
       "verb": "of",
       "to": "world"
+    },
+    {
+      "name": "year (unit)",
+      "from": "year",
+      "verb": "must be one of",
+      "to": "unit",
+      "type": "measure_unit"
     }
   ],
   "formulas": [
@@ -2785,8 +2816,8 @@
     {
       "name": "doubling time by the rule of 70",
       "description": "a rule of thumb for the years until a population doubles: 70 divided by the yearly growth rate in percent, e.g. 35 years at 2 percent",
-      "expression": "\"doubling time\" = 70 / \"population growth rate\"",
-      "latex": "t \\approx \\frac{70}{r}",
+      "expression": "\"doubling time\" = 70 / ( \"population growth rate\" * 100 )",
+      "latex": "t \\approx \\frac{70}{r \\cdot 100}",
       "assigned": [
         "population growth rate"
       ]
@@ -2798,8 +2829,8 @@
       "description": "a value that is fixed by an unambiguous definition or convention rather than measured"
     },
     {
-      "name": "sociology reference data",
-      "description": "typical reference values for human populations as cited in sociology and demography textbooks"
+      "name": "UN World Population Prospects 2024",
+      "url": "https://population.un.org/wpp/"
     }
   ],
   "values": [
@@ -2819,10 +2850,13 @@
     },
     {
       "words": [
-        "world life expectancy"
+        "world life expectancy",
+        "2024",
+        "year (unit)"
       ],
-      "number": "73",
-      "source": "sociology reference data"
+      "number": "73.3",
+      "source": "UN World Population Prospects 2024",
+      "description": "the life expectancy at birth of the world population in 2024"
     }
   ]
 }

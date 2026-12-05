@@ -76,6 +76,10 @@ class rest_call
     const string TIME_START = '{"' . json_fields::API_TIME . '":{';
     // the start of an answer that names the internal errors of its creation (see controller::json_with_internal_errors)
     const string INTERNAL_ERRORS_START = '{"' . json_fields::INTERNAL_ERRORS . '":[';
+    // the start of a status line of a slow call before its answer (see api_status)
+    const string STATUS_START = '{"' . json_fields::API_STATUS . '":';
+    // between the step of the frontend and the step that a status line of the backend names
+    const string API_STEP_SEP = ': ';
 
     // the step shown below the loading text of a slow page per frontend class of the api call;
     // only the class name is used to get its api route, so the classes are not included here
@@ -175,11 +179,11 @@ class rest_call
      * @param string $class the frontend class name that should be loaded
      * @param string $name the name of the database object that should be loaded
      * @param user_message $msg with the requesting user whose id is added to the url if logged in
+     * @param array $data additional data of the get request e.g. the request for the suggestions of a new word
      * @return array with the body json message from the backend
      */
-    function api_call_name(string $class, string $name, user_message $msg): array
+    function api_call_name(string $class, string $name, user_message $msg, array $data = []): array
     {
-        $data = array();
         $data[url_var::NAME] = $name;
         return $this->api_get($class, $data, $msg);
     }
@@ -285,15 +289,53 @@ class rest_call
      * @param string $step_name the name of the object that the call loads e.g. the phrase of a calculator page; empty for the step of the api
      * @return void
      */
-    private static function send_loading_step(string $url, string $step_name): void
+    private static function send_loading_step(string $url, string $step_name, string $api_step = ''): void
+    {
+        global $mtr;
+        $text = self::loading_step_text($url, $step_name, $mtr);
+        // a status line of the backend is shown also if its step is the same, because its seconds have changed
+        if ($api_step == '') {
+            self::send_loading_text($text);
+        } else {
+            self::send_loading_text($text . self::API_STEP_SEP . $api_step, true);
+        }
+    }
+
+    /**
+     * @param string $body the answer received so far, which starts with the status lines of a slow call if the
+     *                     call has asked for them (see api_status)
+     * @return array the steps of the complete status lines at the start, e.g. ["db_read"], and the rest of the
+     *               answer, which is the answer itself once it is complete
+     */
+    static function status_split(string $body): array
+    {
+        $steps = [];
+        while (str_starts_with($body, self::STATUS_START) and str_contains($body, "\n")) {
+            [$line, $body] = explode("\n", $body, 2);
+            $status = json_decode($line, true)[json_fields::API_STATUS] ?? [];
+            $steps[] = (string)($status[json_fields::API_STATUS_STEP] ?? '');
+        }
+        return [$steps, $body];
+    }
+
+    /**
+     * show the given step below the loading text of a slow page with the seconds since the request start,
+     * e.g. each step of the suggestions for a new word (see web/word/word::suggestion_url); nothing is sent
+     * before the start of the page (see frontend::send_loading_start) e.g. in a test run
+     *
+     * @param string $step the translated step e.g. "get data from wikipedia 'https://en.wikipedia.org/wiki/Hamburg'"
+     * @param bool $repeat true to show the step also if it is the same as before e.g. for each status line of a
+     *                     slow api call, so that the seconds show that the call is still running
+     * @return void
+     */
+    static function send_loading_text(string $step, bool $repeat = false): void
     {
         global $ui_sys;
         global $mtr;
         if ($ui_sys == null or $ui_sys->loading_since <= 0) {
             return;
         }
-        $step = self::loading_step_text($url, $step_name, $mtr);
-        if ($step != $ui_sys->loading_step) {
+        if ($repeat or $step != $ui_sys->loading_step) {
             $ui_sys->loading_step = $step;
             $sec = (int)round(microtime(true) - $ui_sys->loading_since);
             echo new html_base()->loading_step($step . ' (' . $sec . ' ' . $mtr->txt(msg_id::PAGE_LOADING_SECONDS) . ')');
@@ -554,6 +596,12 @@ class rest_call
         if (self::$session_token != '') {
             $headers[] = api::CSRF_TOKEN_HEADER . ': ' . self::$session_token;
         }
+        // only a page that shows its loading text asks for the status lines of a slow call, so every other
+        // call e.g. of a test gets the answer alone
+        $with_status = ($ui_sys?->loading_since ?? 0) > 0;
+        if ($with_status) {
+            $headers[] = api::STATUS_HEADER . ': ' . api::STATUS_REQUESTED;
+        }
         if ($headers != []) {
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         }
@@ -586,9 +634,24 @@ class rest_call
 
         self::send_loading_step($url, $step_name);
 
+        // each status line of a slow call is shown when it arrives, and the answer is the part after them
+        $body = '';
+        if ($with_status) {
+            curl_setopt($curl, CURLOPT_WRITEFUNCTION, function ($curl, string $chunk) use (&$body, $url, $step_name): int {
+                [$api_steps, $body] = self::status_split($body . $chunk);
+                foreach ($api_steps as $api_step) {
+                    self::send_loading_step($url, $step_name, $api_step);
+                }
+                return strlen($chunk);
+            });
+        }
+
         // the wait is counted on the frontend cache, because web/ must not use the backend $sys
         $wait_start = microtime(true);
         $result = curl_exec($curl);
+        if ($with_status and $result === true) {
+            $result = $body;
+        }
         $wait = microtime(true) - $wait_start;
         if ($ui_sys != null) {
             $ui_sys->api_wait += $wait;

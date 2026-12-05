@@ -63,6 +63,7 @@ include_once paths::MODEL_FORMULA . 'formula_map.php';
 include_once paths::MODEL_ELEMENT . 'element_group.php';
 include_once paths::MODEL_FORMULA . 'figure.php';
 include_once paths::MODEL_FORMULA . 'figure_list.php';
+include_once paths::MODEL_FORMULA . 'formula_cache.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
@@ -88,6 +89,7 @@ include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_CALC . 'arithmetic.php';
+include_once paths::SHARED_CALC . 'phrase_kinds.php';
 include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
@@ -122,6 +124,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_list;
 use Zukunft\ZukunftCom\main\php\service\math\calc_internal;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\shared\calc\arithmetic;
+use Zukunft\ZukunftCom\main\php\shared\calc\phrase_kinds;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\views as views_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -575,14 +578,14 @@ class formula extends formula_map
         $val = null;
 
         if ($this->type_id > 0) {
-            log_debug("type (" . $this->type_cl . ")");
-            if ($this->type_cl == formula_type::THIS) {
+            log_debug("type (" . $this->type_code_id() . ")");
+            if ($this->type_code_id() == formula_type::THIS) {
                 $val_phr_lst = clone $phr_lst;
                 $val_phr_lst->add($time_phr); // the time word should be added at the end, because ...
                 log_debug("this (" . $time_phr->name() . ")");
                 $val = $val_phr_lst->value_scaled($msg);
             }
-            if ($this->type_cl == formula_type::NEXT) {
+            if ($this->type_code_id() == formula_type::NEXT) {
                 $val_phr_lst = clone $phr_lst;
                 $next_wrd = $time_phr->next($msg);
                 if ($next_wrd->id() > 0) {
@@ -591,7 +594,7 @@ class formula extends formula_map
                     $val = $val_phr_lst->value_scaled($msg);
                 }
             }
-            if ($this->type_cl == formula_type::PREV) {
+            if ($this->type_code_id() == formula_type::PREV) {
                 $val_phr_lst = clone $phr_lst;
                 $prior_wrd = $time_phr->prior($msg);
                 if ($prior_wrd->id() > 0) {
@@ -613,22 +616,22 @@ class formula extends formula_map
      */
     function special_time_phr(phrase $time_phr, user_message $msg): phrase
     {
-        log_debug($this->type_cl . ' for ' . $time_phr->dsp_id());
+        log_debug($this->type_code_id() . ' for ' . $time_phr->dsp_id());
         $result = $time_phr;
 
         if ($this->type_id > 0) {
             if ($time_phr->id() <= 0) {
                 log_err('No time defined for ' . $time_phr->dsp_id() . '.', 'formula->special_time_phr');
             } else {
-                if ($this->type_cl == formula_type::THIS) {
+                if ($this->type_code_id() == formula_type::THIS) {
                     $result = $time_phr;
                 }
-                if ($this->type_cl == formula_type::NEXT) {
+                if ($this->type_code_id() == formula_type::NEXT) {
                     $this_wrd = $time_phr->main_word($msg);
                     $next_wrd = $this_wrd->next($msg);
                     $result = $next_wrd->phrase();
                 }
-                if ($this->type_cl == formula_type::PREV) {
+                if ($this->type_code_id() == formula_type::PREV) {
                     $this_wrd = $time_phr->main_word($msg);
                     $prior_wrd = $this_wrd->prior($msg);
                     $result = $prior_wrd->phrase();
@@ -1011,16 +1014,21 @@ class formula extends formula_map
      * create a result object for this formula
      *
      * @param phrase_list $phr_lst list of the phrases that describes the result
+     * @param user_message $msg to report a problem of the creation of the source group
      * @return result with the value from this formula
      */
-    private function create_result(phrase_list $phr_lst): result
+    private function create_result(phrase_list $phr_lst, user_message $msg): result
     {
         $rst = new result($this->get_user());
         $rst->frm = $this;
-        $rst->src_grp = $phr_lst->get_grp_id();
         $rst->ref_text = $this->ref_text_r;
         $rst->num_text = $this->ref_text_r;
-        $rst->src_grp->set_phrase_list(clone $phr_lst);
+        // an empty list has no group, which get_grp_id reports, so the result keeps its empty source group
+        $src_grp = $phr_lst->get_grp_id($msg);
+        if ($src_grp != null) {
+            $rst->src_grp = $src_grp;
+            $rst->src_grp->set_phrase_list(clone $phr_lst);
+        }
         $rst->grp()->set_phrase_list(clone $phr_lst);
         if ($rst->last_val_update < $this->last_update) {
             $rst->last_val_update = $this->last_update;
@@ -1070,16 +1078,25 @@ class formula extends formula_map
      * @param phrase_list $phr_lst list of phrase used to select the value for the calculation
      * @param user_message $msg to report to the user why the formula cannot be calculated
      * @param phrase_list|null $pre_phr_lst list of preloaded / cached terms
+     * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the terms and the candidates of an operand read once per value update job,
+     *                                    null to read them for this calculation alone
      * @return result_list all results of the formula for the given phrase list
      */
     function calc_num(
-        phrase_list  $phr_lst,
-        user_message $msg,
-        ?phrase_list $pre_phr_lst = null
+        phrase_list    $phr_lst,
+        user_message   $msg,
+        ?phrase_list   $pre_phr_lst = null,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): result_list
     {
-        $dto = $this->load_data_for_calc($phr_lst, $msg, $pre_phr_lst);
-        return $this->to_num_new($phr_lst, $msg, $dto);
+        if ($frm_cac === null) {
+            $dto = $this->load_data_for_calc($phr_lst, $msg, $pre_phr_lst);
+        } else {
+            $dto = $frm_cac->calc_data($this, $msg);
+        }
+        return $this->to_num_new($phr_lst, $msg, $dto, $limit, $frm_cac);
     }
 
     /**
@@ -1090,12 +1107,17 @@ class formula extends formula_map
      * @param phrase_list $phr_lst list of phrase used to select the value for the calculation
      * @param user_message $msg to collect the problems and solution for the user to pick
      * @param data_object $dto the cache filled by load_data_for_calc with the terms for the calculation
+     * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the candidates of an operand read once per value update job, null to read
+     *                                    them for this calculation alone
      * @return result_list all results of the formula for the given phrase list
      */
     function to_num_new(
-        phrase_list  $phr_lst,
-        user_message $msg,
-        data_object  $dto
+        phrase_list    $phr_lst,
+        user_message   $msg,
+        data_object    $dto,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): result_list
     {
         log_debug('get numbers for ' . $this->dsp_id() . ' and ' . $phr_lst->dsp_id());
@@ -1106,7 +1128,7 @@ class formula extends formula_map
 
         // create the result list and a master result object to fill with the numbers
         $res_lst = new result_list($this->get_user());
-        $res_init = $this->create_result($phr_lst);
+        $res_init = $this->create_result($phr_lst, $msg);
 
         // never a wrong number: a list function that cannot take all values of its operand gives no result
         $list_symbols = $this->list_symbols($res_init->num_text);
@@ -1124,9 +1146,11 @@ class formula extends formula_map
         $all_elm_grp_filled = true;
         foreach ($elm_grp_lst->lst() as $elm_grp) {
             if (in_array($elm_grp->build_symbol(), $list_symbols)) {
-                $filled = $this->fill_list_element_group($res_lst, $elm_grp, $phr_lst, $res_init, $msg);
+                // a list by the limit, because its numbers are selected by all phrases of the context, e.g. the split
+                // count of all children of a row by the row and split count, which the row of a result has not
+                $filled = $this->fill_list_element_group($res_lst, $elm_grp, $limit ?? $phr_lst, $res_init, $msg);
             } else {
-                $filled = $this->fill_element_group($res_lst, $elm_grp, $trm_lst, $phr_lst, $res_init, $msg);
+                $filled = $this->fill_element_group($res_lst, $elm_grp, $trm_lst, $phr_lst, $res_init, $msg, $limit, $frm_cac);
             }
             if (!$filled) {
                 $all_elm_grp_filled = false;
@@ -1167,8 +1191,7 @@ class formula extends formula_map
 
     /**
      * replace the symbol of a list function by all numbers of the list e.g. "sum({w12})" by "sum(1;2;3)":
-     * the stored values that name the operand and all phrases of the calculation context, without a
-     * second number of the same fact (words::LIST_FUNCTION_EXCLUDED)
+     * the values and the results that name the operand and all phrases of the calculation context (see list_numbers)
      * @param result_list $res_lst the list of results that is updated in place with the numbers
      * @param element_group $elm_grp the element group of the operand
      * @param phrase_list $ctx_lst the calculation context used to select the values e.g. "ABB"
@@ -1194,21 +1217,32 @@ class formula extends formula_map
             }
         }
         $val_lst = new value_list($this->get_user());
+        $opr_res_lst = new result_list($this->get_user());
+        $knd = new phrase_kinds();
         if ($all_phrases) {
-            $val_lst->load_by_phr_lst($phr_lst, $msg, false, sql_db::ROW_MAX);
-            // the exclusion needs the names of the phrases of each value
+            // a phrase with is a children e.g. stock is left out of the load, because the walk rows name LISP
+            $kind_links = $this->list_kind_links($phr_lst, $msg);
+            $knd = new phrase_kinds($kind_links);
+            $load_lst = $this->list_load_phrases($phr_lst, $kind_links);
+            $val_lst->load_by_phr_lst($load_lst, $msg, false, sql_db::ROW_MAX);
+            $opr_res_lst->load_by_phrase_list($load_lst, $msg, false, sql_db::ROW_MAX);
+            // the exclusion needs the names of the phrases of each number
             $val_lst->load_phrases($msg);
+            $opr_res_lst->load_phrases($msg);
         }
         $nums = [];
         $updates = [];
-        foreach ($val_lst->lst() as $val) {
-            $is_excluded = array_intersect($val->phr_lst()->names(), words::LIST_FUNCTION_EXCLUDED) != [];
-            if (!$is_excluded and is_numeric($val->number())) {
-                $nums[] = $val->number();
-                $updates[] = $val->last_update();
+        $has_usr_num = false;
+        $wanted = array_map('strval', $phr_lst->ids());
+        foreach ($this->list_numbers($val_lst, $opr_res_lst, $knd, $wanted) as $num) {
+            $nums[] = $num->number();
+            $updates[] = $num->last_update();
+            // e.g. the split count of a child of the user in the sum of all children (fill_results_with_one_figure)
+            if ($num->has_usr_cfg()) {
+                $has_usr_num = true;
             }
         }
-        $is_cut = count($val_lst->lst()) >= sql_db::ROW_MAX;
+        $is_cut = (count($val_lst->lst()) >= sql_db::ROW_MAX or count($opr_res_lst->lst()) >= sql_db::ROW_MAX);
         if ($is_cut) {
             $msg->add(msg_id::FORMULA_LIST_TOO_LONG, [
                 msg_id::VAR_NAME => $phr_lst->dsp_name(),
@@ -1221,6 +1255,9 @@ class formula extends formula_map
                 $res_lst->add_obj($res_init);
             }
             foreach ($res_lst->lst() as $res) {
+                if ($has_usr_num) {
+                    $res->is_std = false;
+                }
                 $res->num_text = str_replace($elm_grp->symbol, implode(chars::FUNC_ARG_SEPARATOR, $nums), $res->num_text);
                 foreach ($updates as $update) {
                     if ($res->last_val_update < $update) {
@@ -1233,21 +1270,121 @@ class formula extends formula_map
     }
 
     /**
+     * the numbers of a list function: the values, then each result whose phrases no value has, because the value wins
+     * like for one operand (element_group::add_figure), the same rule as the page (formula_calc::list_values) and the
+     * import (data_object::list_numbers); a number has each wanted phrase or a kind of it e.g. the walk row of LISP
+     * for the stocks; never a result of this formula, because its stored number is the result before this
+     * calculation, and never a second number of the same fact (words::LIST_FUNCTION_EXCLUDED) or a number that
+     * includes all phrases of another number of the list (phrase_kinds::with_fewest_phrases)
+     * public only so that the unit tests can check it without a database
+     *
+     * @param value_list $val_lst the values loaded for the operand and the context
+     * @param result_list $res_lst the results loaded for the operand and the context
+     * @param phrase_kinds $knd the is a links by phrase id of the wanted phrases and their kinds
+     * @param array $wanted the ids of the operand and the context phrases as text, of which each number has each or a kind of it
+     * @return array the values and results whose numbers the list function takes
+     */
+    function list_numbers(value_list $val_lst, result_list $res_lst, phrase_kinds $knd, array $wanted): array
+    {
+        $nums = [];
+        $grp_ids = [];
+        $phrase_sets = [];
+        foreach ([...$val_lst->lst(), ...$res_lst->lst()] as $num) {
+            $ids = array_map('strval', $num->ids());
+            if ($knd->has_all($ids, $wanted) and $this->is_list_number($num, $grp_ids)) {
+                $nums[] = $num;
+                $grp_ids[] = $num->grp()->id();
+                $phrase_sets[] = $ids;
+            }
+        }
+        return phrase_kinds::with_fewest_phrases($nums, $phrase_sets);
+    }
+
+    /**
+     * @param value|result $num a value or a result with the operand and the context phrases
+     * @param array $grp_ids the phrase groups of the numbers already in the list
+     * @return bool true if the list function takes the number (see list_numbers)
+     */
+    private function is_list_number(value|result $num, array $grp_ids): bool
+    {
+        $is_excluded = array_intersect($num->phr_lst()->names(), words::LIST_FUNCTION_EXCLUDED) != [];
+        $is_own = ($num instanceof result and $num->formula_id() == $this->id());
+        $is_known = in_array($num->grp()->id(), $grp_ids, true);
+        return (!$is_excluded and !$is_own and !$is_known and is_numeric($num->number()));
+    }
+
+    /**
+     * the is a links to the phrases of a list over all levels e.g. LISP to stock and a kind of LISP to LISP,
+     * read with one query per level and each phrase once, so that a loop of links in the data ends
+     *
+     * @param phrase_list $phr_lst the operand and the context phrases of a list function
+     * @param user_message $msg to report a problem of the triple load
+     * @return array per phrase id as text the ids of the phrases that it is a kind of (phrase_kinds::with_link)
+     */
+    private function list_kind_links(phrase_list $phr_lst, user_message $msg): array
+    {
+        global $sys;
+        $result = [];
+        $seen = $phr_lst->ids();
+        $open = clone $phr_lst;
+        while (!$open->is_empty()) {
+            $trp_lst = new triple_list($this->get_user());
+            $trp_lst->load_by_phr_lst($open, $msg, $sys->verb(verbs::IS), foaf_direction::DOWN);
+            $open = new phrase_list($this->get_user());
+            foreach ($trp_lst->lst() as $trp) {
+                // the from and the to side of a loaded triple are phrases with the phrase id of the database row
+                $from = $trp->get_from();
+                $to_id = $trp->get_to()?->id() ?? 0;
+                if ($from != null and $from->id() != 0 and $to_id != 0) {
+                    $result = phrase_kinds::with_link($result, (string)$from->id(), (string)$to_id);
+                }
+                if ($from != null and $from->id() != 0 and !in_array($from->id(), $seen)) {
+                    $seen[] = $from->id();
+                    $open->add($from);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase_list $phr_lst the operand and the context phrases of a list function
+     * @param array $kind_links the is a links to the phrases of the list (see list_kind_links)
+     * @return phrase_list the phrases that every number of the list has: without a phrase that has a kind e.g. stock
+     */
+    private function list_load_phrases(phrase_list $phr_lst, array $kind_links): phrase_list
+    {
+        $kind_ids = array_merge([], ...array_values($kind_links));
+        $result = new phrase_list($this->get_user());
+        foreach ($phr_lst->lst() as $phr) {
+            if (!in_array((string)$phr->id(), $kind_ids, true)) {
+                $result->add($phr);
+            }
+        }
+        return $result;
+    }
+
+    /**
      * replace one element group's symbol with the matching figure number(s) in the result list
      * @param result_list $res_lst the list of results that is updated in place with the filled-in numbers
      * @param element_group $elm_grp the formula element group whose symbol should be replaced by its figure(s)
      * @param term_list $trm_lst the preloaded terms used to select the figures for the element group
      * @param phrase_list $phr_lst the calculation context used to select the values e.g. "ABB"
      * @param result $res_init the master result used as a placeholder when the result list is still empty
+     * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the candidates of an operand read once per value update job, null to read
+     *                                    them for this element group alone
      * @return bool false if no figure was found for the element group (so a needed value is missing)
      */
     function fill_element_group(
-        result_list   $res_lst,
-        element_group $elm_grp,
-        term_list     $trm_lst,
-        phrase_list   $phr_lst,
-        result        $res_init,
-        user_message $msg
+        result_list    $res_lst,
+        element_group  $elm_grp,
+        term_list      $trm_lst,
+        phrase_list    $phr_lst,
+        result         $res_init,
+        user_message   $msg,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): bool
     {
         $lib = new library();
@@ -1255,6 +1392,8 @@ class formula extends formula_map
 
         // get the figures for the element group (a figure is a user value or a calculated result)
         $elm_grp->phr_lst = clone $phr_lst;
+        $elm_grp->limit_lst = $limit;
+        $elm_grp->frm_cac = $frm_cac;
         $elm_grp->build_symbol();
         $fig_lst = $elm_grp->figures($msg, $trm_lst);
         log_debug('figures ' . $fig_lst->dsp_id() . ' (' . $lib->dsp_count($fig_lst->lst()) . ') for ' . $elm_grp->dsp_id());
@@ -1297,6 +1436,10 @@ class formula extends formula_map
                     $res->val_missing = True;
                 } else {
                     $fig = $fig_lst->lst()[0];
+                    // a user value or user result makes the result user-specific (result::save)
+                    if (!$fig->is_std()) {
+                        $res->is_std = false;
+                    }
                     $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
                     if ($res->last_val_update < $fig->last_update()) {
                         $res->last_val_update = $fig->last_update();
@@ -1329,7 +1472,7 @@ class formula extends formula_map
                         $res->val_missing = True;
                     } else {
                         if ($fig_nbr == 1) {
-                            $this->fill_first_figure($res_lst, $res, $fig);
+                            $this->fill_first_figure($res, $fig);
                         } else {
                             $this->fill_next_figure($res_lst, $res, $res_master, $fig);
                         }
@@ -1342,32 +1485,17 @@ class formula extends formula_map
     }
 
     /**
-     * fill the first figure into the result, splitting off a standard result if needed
-     * @param result_list $res_lst the list of results; a standard result is added to it when the result is split
-     * @param result $res the result that is updated in place with the figure number (and may lose its standard flag)
+     * fill the first figure into the result
+     * @param result $res the result that is updated in place with the figure number and that is not standard anymore
+     *                    if the figure is a number of the user (result::save)
      * @param figure $fig the figure (user value or calculated result) whose number replaces the element symbol
      */
-    function fill_first_figure(result_list $res_lst, result $res, figure $fig): void
+    function fill_first_figure(result $res, figure $fig): void
     {
-        // if the result has been the standard result utils now
-        if ($res->is_std()) {
-            // ... and the value is user-specific
-            if (!$fig->is_std()) {
-                // split the result into a standard
-                // get the standard value
-                // $fig_std = ...;
-                $res_std = clone $res;
-                $res_std->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_std->num_text);
-                if ($res_std->last_val_update < $fig->last_update()) {
-                    $res_std->last_val_update = $fig->last_update();
-                }
-                log_debug('one figure "' . $fig->number() . '" for "' . $fig->get_symbol() . '" in "' . $res->num_text . '"');
-                $res_lst->add_obj($res_std);
-                // ... and split into a user-specific part
-                $res->is_std = false;
-            }
+        // the standard result of the other users stays as it is, as for one figure (fill_results_with_one_figure)
+        if (!$fig->is_std()) {
+            $res->is_std = false;
         }
-
         $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
@@ -1376,35 +1504,20 @@ class formula extends formula_map
     }
 
     /**
-     * clone the master result and fill it with a following figure, splitting off a standard result if needed
-     * @param result_list $res_lst the list of results that the new (and any split standard) result is added to
+     * clone the master result and fill it with a following figure
+     * @param result_list $res_lst the list of results that the new result is added to
      * @param result $res the previous result whose last value update timestamp is kept in sync with the figure
-     * @param result $res_master the template result that is cloned for the new figure (and may lose its standard flag)
+     * @param result $res_master the template result that is cloned for the new figure and stays unchanged
      * @param figure $fig the figure (user value or calculated result) whose number replaces the element symbol
      */
     function fill_next_figure(result_list $res_lst, result $res, result $res_master, figure $fig): void
     {
-        // if the result has been the standard result utils now
-        if ($res_master->is_std()) {
-            // ... and the value is user-specific
-            if (!$fig->is_std()) {
-                // split the result into a standard
-                // get the standard value
-                // $fig_std = ...;
-                $res_std = clone $res_master;
-                $res_std->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_std->num_text);
-                if ($res_std->last_val_update < $fig->last_update()) {
-                    $res_std->last_val_update = $fig->last_update();
-                }
-                log_debug('one figure "' . $fig->number() . '" for "' . $fig->get_symbol() . '" in "' . $res->num_text . '"');
-                $res_lst->add_obj($res_std);
-                // ... and split into a user-specific part
-                $res_master->is_std = false;
-            }
-        }
-
         // for all following result reuse the first result and fill with the next number
         $res_new = clone $res_master;
+        // only the result of this figure is one of the user, the standard result of the other users stays as it is
+        if (!$fig->is_std()) {
+            $res_new->is_std = false;
+        }
         $res_new->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_new->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
@@ -1569,8 +1682,10 @@ class formula extends formula_map
      * TODO Prio 2 check if calculation is really needed
      *      if one of the result words is a scaling word, remove all value scaling words
      *      always create a default result (for the user 0)
+     * @param phrase_list|null $limit the phrases that the number of an operand may also have e.g. the stored source
+     *                                group of a recalculated result (element_group::best_figure), null for the exact numbers only
      */
-    function calc(phrase_list $phr_lst, user_message $msg): ?array
+    function calc(phrase_list $phr_lst, user_message $msg, ?phrase_list $limit = null): ?array
     {
         $result = null;
 
@@ -1584,7 +1699,7 @@ class formula extends formula_map
             $this->reload_if_incomplete($msg);
             $res_add_phr_lst = null;
             $has_result_phrases = false;
-            $res_lst = $this->build_result_list($phr_lst, $msg, $res_add_phr_lst, $has_result_phrases);
+            $res_lst = $this->build_result_list($phr_lst, $msg, $res_add_phr_lst, $has_result_phrases, $limit);
 
             // data save: apply the result word rules and store the updated results
             $this->save_calc_results($res_lst, $msg, $res_add_phr_lst, $has_result_phrases);
@@ -1616,13 +1731,18 @@ class formula extends formula_map
      * @param phrase_list $phr_lst the calculation context used to select the values
      * @param phrase_list|null $res_add_phr_lst set to the phrases left of the equation sign added to the result
      * @param bool $has_result_phrases set to true if the formula defines phrases to add to the result
+     * @param phrase_list|null $limit the phrases that the number of an operand may also have (see calc)
+     * @param formula_cache|null $frm_cac the terms and the candidates of an operand read once per value update job,
+     *                                    null to read them for this calculation alone
      * @return result_list the numeric results to be saved
      */
     function build_result_list(
-        phrase_list  $phr_lst,
-        user_message $msg,
-        ?phrase_list &$res_add_phr_lst,
-        bool         &$has_result_phrases
+        phrase_list    $phr_lst,
+        user_message   $msg,
+        ?phrase_list   &$res_add_phr_lst,
+        bool           &$has_result_phrases,
+        ?phrase_list   $limit = null,
+        ?formula_cache $frm_cac = null
     ): result_list
     {
         $lib = new library();
@@ -1635,7 +1755,11 @@ class formula extends formula_map
         $has_result_phrases = false;
         $res_lst = new result_list($this->get_user());
         if ($exp->is_valid($msg)) {
-            $res_add_phr_lst = $exp->load_result_phrases($msg);
+            if ($frm_cac === null) {
+                $res_add_phr_lst = $exp->load_result_phrases($msg);
+            } else {
+                $res_add_phr_lst = $frm_cac->result_phrases($this, $msg);
+            }
             if (isset($res_add_phr_lst)) {
                 log_debug('use words ' . $res_add_phr_lst->dsp_id() . ' for the result');
                 $has_result_phrases = true;
@@ -1645,7 +1769,7 @@ class formula extends formula_map
             log_debug('->calc got result words of ' . $this->ref_text_r);
 
             // get the list of the numeric results saved in the database
-            $res_lst = $this->calc_num($phr_lst, $msg);
+            $res_lst = $this->calc_num($phr_lst, $msg, null, $limit, $frm_cac);
             if (isset($res_add_phr_lst)) {
                 log_debug($lib->dsp_count($res_lst->lst()) . ' formula results to save');
             }
@@ -1707,8 +1831,12 @@ class formula extends formula_map
         log_debug('result words "' . $res_add_phr_lst->dsp_id() . '" defined for ' . $res->grp()->dsp_id());
         $res_add_wrd_lst = $res_add_phr_lst->wrd_lst_all($msg);
 
-        // a percent result is relative, so remove any measure word from the result words
-        if ($res_add_wrd_lst->has_percent()) {
+        // the measure words of the operands are removed before the result phrases are added, so that a unit that the
+        // formula names on the left side e.g. "annual production" "TWh" stays the unit of the result: a division of
+        // values with a measure word like metre or CHF gives a ratio (a simplification of the unit algebra), a
+        // percent result is relative and a result phrase with a unit replaces the units of the operands
+        $divides = str_contains($this->ref_text_r, chars::DIV);
+        if ($divides or $res_add_wrd_lst->has_percent() or $res_add_phr_lst->has_measure($msg)) {
             $res->grp()->phrase_list()->ex_measure($msg);
             log_debug('measure words removed from ' . $res->grp()->phrase_list()->dsp_id());
         }
@@ -1728,6 +1856,29 @@ class formula extends formula_map
             $res->grp()->phrase_list()->add($frm_result_wrd);
         }
         log_debug('added words ' . $res_add_phr_lst->dsp_id() . ' to the result ' . $res->grp()->phrase_list()->dsp_id());
+    }
+
+    /**
+     * the phrases that the operands of this formula read in the row before or in their own row, because the source
+     * group of a result names a phrase of the context without saying in which row it is read e.g. the walk target
+     * of LISP names LISP and the cumulative deviation, but reads the deviation of the row before
+     *
+     * @param bool $prior true for the operands that read the row before e.g. "cumulative deviation","prior", false for
+     *                    the operands of the own row
+     * @param user_message $msg to report a problem of the expression
+     * @return array the names of the words and triples of these operands, each once
+     */
+    function operand_names(bool $prior, user_message $msg): array
+    {
+        $trm_lst = $this->load_exp_terms($msg);
+        $exp = $this->expression($msg, $trm_lst);
+        $result = [];
+        foreach ($exp->element_grp_lst($msg, $trm_lst)->lst() as $elm_grp) {
+            if ($elm_grp->reads_prior_row() == $prior) {
+                $result = [...$result, ...$elm_grp->phrase_names()];
+            }
+        }
+        return array_values(array_unique($result));
     }
 
     /**

@@ -1,0 +1,1227 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-04 12:00:00",
+  "user": "timon",
+  "selection": [
+    {
+      "name": "black-box AI loss 2026",
+      "description": "the page phrase of the loss calculator of black-box AI, which finds the lists and the texts of the page through black-box AI loss"
+    }
+  ],
+  "description": "The calculator page of the potential loss of the black-box AI row of the start page: 0.22 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.2 % that black-box AI costs. The labour share of the world GDP (ILO) is narrowed to the employees who use AI at work and report mistakes in their work due to AI (Gillespie et al. 2025), and the share of the value of their work that the mistakes destroy is an assumption tuned to the table number; the AI use, the mistake share and the destroyed value are inputs with a slider.",
+  "words": [
+    {
+      "name": "black"
+    },
+    {
+      "name": "box"
+    },
+    {
+      "name": "artificial"
+    },
+    {
+      "name": "intelligence"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "example"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "labour"
+    },
+    {
+      "name": "employee"
+    },
+    {
+      "name": "mistake"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "note"
+    },
+    {
+      "name": "slider"
+    },
+    {
+      "name": "tag"
+    },
+    {
+      "name": "more"
+    },
+    {
+      "name": "sources"
+    },
+    {
+      "name": "decimals"
+    },
+    {
+      "name": "headline"
+    },
+    {
+      "name": "limits"
+    },
+    {
+      "name": "model"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "description": "keyword for system internal triples such as the column definitions",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "description": "an input field of a process catch view",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "description": "keyword for the input fields of the process catch views; a field of a question phrase is defined by the triples of the properties below",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "description": "the type that decides how the field is shown e.g. as a location selector",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "description": "the highest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "description": "the lowest number that the field accepts",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "description": "the increment of the number of the field",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "description": "field type to enter a number between the field limits in the field steps",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "description": "list: the items of the group triple to this keyword are the input fields",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "description": "list: the assumptions shown first and with a label; the other operands follow sorted by label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "description": "list: the column phrases of the main result table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "description": "list of lists: the row groups of the main result table, each with its rows; a row has with filters, and its side results are the has a triples of the row phrase or the filter phrase",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "description": "list: the detail tables, each with its columns (has a) and its extra rows (with)",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "description": "flag: an item, or a phrase on every page, with a triple to this keyword is shown as a key row",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "calculator decimals",
+      "description": "number property: a value with a phrase and this keyword sets the decimals of the cells of the row of the phrase in the result table e.g. 3 for the realised weight, so that one column shows the rows with different decimals",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "decimals"
+    },
+    {
+      "name": "calculator note",
+      "description": "list: the items of the group triple to this keyword are the notes of the page in a section with the label of the group: the description of an item is the text with the label of the item in bold in front, in the order of the is follower of chain and before the formula notes e.g. why the order of the walk matters",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "note"
+    },
+    {
+      "name": "calculator slider",
+      "description": "PROPOSED NEW ELEMENT: flag: an input with a triple to this keyword also shows a range slider coupled to its number field, with the field limit down, the field limit up and the field step of its phrase; a field step value of the triple itself is the step of the slider",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "slider"
+    },
+    {
+      "name": "calculator tag",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from an input to this keyword replaces the generated measured or assumed tag e.g. measured 5-8 %",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "tag"
+    },
+    {
+      "name": "calculator more",
+      "description": "PROPOSED NEW ELEMENT: text property: the description of a triple from the base phrase to this keyword is the lead text behind the collapsed more section below the hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "more"
+    },
+    {
+      "name": "calculator sources",
+      "description": "text property: the description of a triple from the base phrase to this keyword names the sources of the page by its source placeholders in the order of their numbers, e.g. the order of a hand made sample; it is not shown, and a source that it does not name follows in the order of the other texts",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "sources"
+    },
+    {
+      "name": "calculator headline",
+      "description": "PROPOSED NEW ELEMENT: block: replaces the verdict for a calculator whose result is a number and not a decision; shows the number of its first with triple as the large key figure with its unit and the numbers of its further with triples in a line below, each with its label; the label of the block is the headline and its hint the text below the numbers",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "headline"
+    },
+    {
+      "name": "model limits",
+      "from": "limits",
+      "verb": "of",
+      "to": "model"
+    },
+    {
+      "name": "potential loss",
+      "description": "the loss that a problem can cause if it is not solved",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "potential"
+    },
+    {
+      "name": "world GDP",
+      "description": "the sum of the GDP of all countries at market exchange rates",
+      "from": "GDP",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "labour share",
+      "from": "share",
+      "verb": "of",
+      "to": "labour",
+      "description": "the compensation of the employees as share of the value added"
+    },
+    {
+      "name": "artificial intelligence",
+      "description": "Artificial intelligence is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning and decision-making.",
+      "from": "intelligence",
+      "verb": "can be",
+      "to": "artificial",
+      "refs": [
+        {
+          "name": "Artificial_intelligence",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q11660",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "black-box",
+      "description": "usable from the outside while the inner working stays hidden",
+      "from": "box",
+      "verb": "kind of",
+      "to": "black"
+    },
+    {
+      "name": "black-box AI",
+      "description": "proprietary AI systems without disclosed training data, open source code or accountability chain, which reproduce a text in its intended reading instead of exposing its weaknesses (concept paper section 6)",
+      "from": "artificial intelligence",
+      "verb": "can be",
+      "to": "black-box"
+    },
+    {
+      "name": "mistake due to black-box AI",
+      "from": "black-box AI",
+      "verb": "can cause",
+      "to": "mistake",
+      "description": "a person who relies on an AI output without being able to check it takes over its errors"
+    },
+    {
+      "name": "black-box AI loss",
+      "description": "the world GDP lost per year because employees take over the errors of AI output that they cannot check; the base phrase of the loss calculator of black-box AI with its lists and texts",
+      "from": "loss",
+      "verb": "of",
+      "to": "black-box AI"
+    },
+    {
+      "name": "black-box AI loss 2026",
+      "description": "the page phrase of the loss calculator of black-box AI, which finds the lists and the texts of the page through black-box AI loss",
+      "from": "black-box AI loss",
+      "verb": "kind of",
+      "to": "example",
+      "view": "Calculator"
+    },
+    {
+      "name": "black-box AI loss calculator",
+      "description": "the loss calculator makes the black-box AI row of the start page more precise by the potential loss of black-box AI",
+      "from": "black-box AI loss 2026",
+      "verb": "refines",
+      "to": "black-box AI"
+    },
+    {
+      "name": "black-box AI loss calculator measure",
+      "description": "the loss calculator explains the potential loss of the black-box AI row of the start page and not its potential gain",
+      "from": "black-box AI loss 2026",
+      "verb": "refines",
+      "to": "potential loss"
+    },
+    {
+      "name": "black-box AI loss user share",
+      "description": "the share of the employees who intentionally use AI tools in their work, regularly or now and then",
+      "from": "employee",
+      "verb": "uses",
+      "to": "artificial intelligence"
+    },
+    {
+      "name": "black-box AI loss mistake share",
+      "description": "the share of the employees who use AI at work and report that they have made mistakes in their work due to AI",
+      "from": "share",
+      "verb": "of",
+      "to": "mistake due to black-box AI"
+    },
+    {
+      "name": "black-box AI loss mistake damage",
+      "description": "the share of the annual value of the work of an employee with mistakes due to AI that these mistakes destroy, e.g. by rework, wrong decisions and their consequences",
+      "from": "mistake due to black-box AI",
+      "verb": "can cause",
+      "to": "loss"
+    },
+    {
+      "name": "black-box AI loss exposed share",
+      "description": "the share of the world GDP paid as labour income to the employees who make mistakes in their work due to AI: the labour share times the share of the employees who use AI times the share of them with mistakes",
+      "from": "labour share",
+      "verb": "of",
+      "to": "mistake due to black-box AI"
+    },
+    {
+      "name": "black-box AI loss GDP share",
+      "description": "the black-box AI loss as share of the world GDP: the labour income of the employees with mistakes due to AI times the share of their work value that the mistakes destroy",
+      "from": "black-box AI loss",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
+      "name": "black-box AI loss per year",
+      "description": "the potential loss of black-box AI in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "from": "black-box AI loss",
+      "verb": "kind of",
+      "to": "annual"
+    },
+    {
+      "name": "field black-box AI loss user share",
+      "from": "black-box AI loss user share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field black-box AI loss mistake share",
+      "from": "black-box AI loss mistake share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field black-box AI loss mistake damage",
+      "from": "black-box AI loss mistake damage",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "black-box AI loss label",
+      "description": "Potential loss of black-box AI",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss hint",
+      "description": "The black-box AI row of the start page shows a potential loss of 0.22 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.2 % that black-box AI costs. This page shows how the 0.2 % are built and lets you change the drivers.",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss more",
+      "description": "How much do the errors of AI output that nobody can check cost the world economy each year? The loss arises where people take over AI output into their work: the largest global survey on AI at work finds that 73 % of the employees use AI tools in their work, 58 % on a regular basis, and that 56 % of them have made mistakes in their work due to AI, while 66 % have relied on AI output without evaluating it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Their work is paid from the labour share of 52.3 % of the world income {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. The calculator assumes that the mistakes destroy a small share of the value of the work of these employees; times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of black-box AI in trillion EUR per year, the number of the start page table. No study measures the destroyed share yet, so it is tuned to the table number; change it and the other drivers with the sliders.",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator more"
+    },
+    {
+      "name": "black-box AI loss sources",
+      "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:IMF World Economic Outlook 2024}",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator sources"
+    },
+    {
+      "name": "black-box AI loss inputs",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "black-box AI loss inputs label",
+      "description": "Your assumptions",
+      "from": "black-box AI loss inputs",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss input user share",
+      "from": "black-box AI loss inputs",
+      "verb": "has a",
+      "to": "black-box AI loss user share"
+    },
+    {
+      "name": "black-box AI loss input user share label",
+      "description": "Employees who use AI at work",
+      "from": "black-box AI loss input user share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss input user share hint",
+      "description": "73 % of the employees in 47 countries intentionally use AI tools in their work, 58 % on a regular basis and 31 % weekly or daily {source:Gillespie et al. (2025) Trust, attitudes and use of AI}",
+      "from": "black-box AI loss input user share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss input user share slider",
+      "from": "black-box AI loss input user share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "black-box AI loss input user share tag",
+      "description": "measured 58-73 %",
+      "from": "black-box AI loss input user share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "black-box AI loss input mistake share",
+      "from": "black-box AI loss inputs",
+      "verb": "has a",
+      "to": "black-box AI loss mistake share"
+    },
+    {
+      "name": "black-box AI loss input mistake share label",
+      "description": "AI users who made mistakes due to AI",
+      "from": "black-box AI loss input mistake share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss input mistake share hint",
+      "description": "56 % of the employees who use AI report that they have made mistakes in their work due to AI, 31 % sometimes to very often and 25 % rarely {source:Gillespie et al. (2025) Trust, attitudes and use of AI}",
+      "from": "black-box AI loss input mistake share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss input mistake share slider",
+      "from": "black-box AI loss input mistake share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "black-box AI loss input mistake share tag",
+      "description": "measured 31-56 %",
+      "from": "black-box AI loss input mistake share",
+      "verb": "has a",
+      "to": "calculator tag"
+    },
+    {
+      "name": "black-box AI loss input mistake share order",
+      "from": "black-box AI loss input mistake share",
+      "verb": "is follower of",
+      "to": "black-box AI loss input user share"
+    },
+    {
+      "name": "black-box AI loss input mistake damage",
+      "from": "black-box AI loss inputs",
+      "verb": "has a",
+      "to": "black-box AI loss mistake damage"
+    },
+    {
+      "name": "black-box AI loss input mistake damage label",
+      "description": "Work value destroyed by the mistakes",
+      "from": "black-box AI loss input mistake damage",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss input mistake damage hint",
+      "description": "Share of the annual value of the work of an employee with AI mistakes that the mistakes destroy by rework, wrong decisions and their consequences; no study measures it, so 0.94 % is tuned to the 0.22 trillion EUR of the start page",
+      "from": "black-box AI loss input mistake damage",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss input mistake damage slider",
+      "from": "black-box AI loss input mistake damage",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "black-box AI loss input mistake damage order",
+      "from": "black-box AI loss input mistake damage",
+      "verb": "is follower of",
+      "to": "black-box AI loss input mistake share"
+    },
+    {
+      "name": "black-box AI loss assumptions",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "black-box AI loss assumptions label",
+      "description": "Assumptions",
+      "from": "black-box AI loss assumptions",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss assumption labour share",
+      "from": "black-box AI loss assumptions",
+      "verb": "has a",
+      "to": "labour share"
+    },
+    {
+      "name": "black-box AI loss assumption labour share label",
+      "description": "Labour income share of the world 2024",
+      "from": "black-box AI loss assumption labour share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss assumption labour share hint",
+      "description": "The share of the world income that employed persons earn by their work, 52.9 % in 2019 and 52.3 % since 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}",
+      "from": "black-box AI loss assumption labour share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss assumption world GDP",
+      "from": "black-box AI loss assumptions",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "black-box AI loss assumption world GDP label",
+      "description": "World GDP 2024",
+      "from": "black-box AI loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss assumption world GDP hint",
+      "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
+      "from": "black-box AI loss assumption world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss assumption world GDP order",
+      "from": "black-box AI loss assumption world GDP",
+      "verb": "is follower of",
+      "to": "black-box AI loss assumption labour share"
+    },
+    {
+      "name": "black-box AI loss headline",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator headline"
+    },
+    {
+      "name": "black-box AI loss headline label",
+      "description": "Potential loss of black-box AI per year",
+      "from": "black-box AI loss headline",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss headline hint",
+      "description": "{result:black-box AI loss user share:0} % of the employees use AI at work and {result:black-box AI loss mistake share:0} % of them have made mistakes in their work due to AI; with the labour share of {result:labour share:1} % these employees earn {result:black-box AI loss exposed share:1} % of the world GDP. If the mistakes destroy {result:black-box AI loss mistake damage:2} % of the value of their work, the world loses {result:black-box AI loss GDP share:2} % of its GDP or {result:black-box AI loss per year:2} trillion EUR per year. The start page table shows 0.22 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.2 %.",
+      "from": "black-box AI loss headline",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss headline per year",
+      "from": "black-box AI loss headline",
+      "verb": "with",
+      "to": "black-box AI loss per year"
+    },
+    {
+      "name": "black-box AI loss headline per year label",
+      "description": "Trillion EUR per year",
+      "from": "black-box AI loss headline per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss headline GDP share",
+      "from": "black-box AI loss headline",
+      "verb": "with",
+      "to": "black-box AI loss GDP share"
+    },
+    {
+      "name": "black-box AI loss headline GDP share label",
+      "description": "Share of the world GDP",
+      "from": "black-box AI loss headline GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss headline GDP share order",
+      "from": "black-box AI loss headline GDP share",
+      "verb": "is follower of",
+      "to": "black-box AI loss headline per year"
+    },
+    {
+      "name": "black-box AI loss headline exposed share",
+      "from": "black-box AI loss headline",
+      "verb": "with",
+      "to": "black-box AI loss exposed share"
+    },
+    {
+      "name": "black-box AI loss headline exposed share label",
+      "description": "World GDP earned by employees with AI mistakes",
+      "from": "black-box AI loss headline exposed share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss headline exposed share order",
+      "from": "black-box AI loss headline exposed share",
+      "verb": "is follower of",
+      "to": "black-box AI loss headline GDP share"
+    },
+    {
+      "name": "black-box AI loss columns",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "black-box AI loss columns label",
+      "description": "How the loss is built",
+      "from": "black-box AI loss columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss column value",
+      "from": "black-box AI loss columns",
+      "verb": "has a",
+      "to": "value"
+    },
+    {
+      "name": "black-box AI loss column value label",
+      "description": "Your case",
+      "from": "black-box AI loss column value",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss row groups",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "black-box AI loss rows share",
+      "from": "black-box AI loss row groups",
+      "verb": "has a",
+      "to": "share"
+    },
+    {
+      "name": "black-box AI loss rows share label",
+      "description": "Share of the GDP lost",
+      "from": "black-box AI loss rows share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss row exposed share",
+      "from": "black-box AI loss rows share",
+      "verb": "has a",
+      "to": "black-box AI loss exposed share"
+    },
+    {
+      "name": "black-box AI loss row exposed share label",
+      "description": "World GDP earned by employees with AI mistakes",
+      "from": "black-box AI loss row exposed share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss row exposed share hint",
+      "description": "the labour share times the employees who use AI times the share of them with mistakes due to AI",
+      "from": "black-box AI loss row exposed share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss row GDP share",
+      "from": "black-box AI loss rows share",
+      "verb": "has a",
+      "to": "black-box AI loss GDP share"
+    },
+    {
+      "name": "black-box AI loss row GDP share label",
+      "description": "Share of the world GDP lost per year",
+      "from": "black-box AI loss row GDP share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss row GDP share hint",
+      "description": "the exposed share of the world GDP times the work value destroyed by the mistakes",
+      "from": "black-box AI loss row GDP share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss row GDP share order",
+      "from": "black-box AI loss row GDP share",
+      "verb": "is follower of",
+      "to": "black-box AI loss row exposed share"
+    },
+    {
+      "name": "black-box AI loss rows loss",
+      "from": "black-box AI loss row groups",
+      "verb": "has a",
+      "to": "loss"
+    },
+    {
+      "name": "black-box AI loss rows loss label",
+      "description": "Loss in money",
+      "from": "black-box AI loss rows loss",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss rows loss order",
+      "from": "black-box AI loss rows loss",
+      "verb": "is follower of",
+      "to": "black-box AI loss rows share"
+    },
+    {
+      "name": "black-box AI loss row world GDP",
+      "from": "black-box AI loss rows loss",
+      "verb": "has a",
+      "to": "world GDP"
+    },
+    {
+      "name": "black-box AI loss row world GDP label",
+      "description": "World GDP 2024",
+      "from": "black-box AI loss row world GDP",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss row world GDP hint",
+      "description": "trillion EUR",
+      "from": "black-box AI loss row world GDP",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss row per year",
+      "from": "black-box AI loss rows loss",
+      "verb": "has a",
+      "to": "black-box AI loss per year"
+    },
+    {
+      "name": "black-box AI loss row per year label",
+      "description": "Potential loss of black-box AI",
+      "from": "black-box AI loss row per year",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss row per year hint",
+      "description": "trillion EUR per year; the start page table shows 0.22, the world GDP of 110.05 trillion EUR times 0.2 %",
+      "from": "black-box AI loss row per year",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss row per year highlight",
+      "from": "black-box AI loss row per year",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "black-box AI loss row per year order",
+      "from": "black-box AI loss row per year",
+      "verb": "is follower of",
+      "to": "black-box AI loss row world GDP"
+    },
+    {
+      "name": "black-box AI loss detail tables",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "black-box AI loss detail tables label",
+      "description": "Formulas and sources",
+      "from": "black-box AI loss detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss notes",
+      "from": "black-box AI loss",
+      "verb": "has a",
+      "to": "calculator note"
+    },
+    {
+      "name": "black-box AI loss notes label",
+      "description": "Notes",
+      "from": "black-box AI loss notes",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss note mistake share",
+      "description": "Gillespie et al. surveyed 48340 people in 47 countries from November 2024 to January 2025. 27 % of the employees never intentionally use AI at work, 42 % rarely or never and 31 % weekly or daily. Of the employees who use AI, 56 % report that they have made mistakes in their work due to AI, 31 % sometimes to very often and 25 % rarely; 66 % have relied on AI output without evaluating the information it provides and only 56 % verify the accuracy of AI output most of the time before using it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Counting only the 31 % with mistakes at least sometimes would give a loss of about 0.12 trillion EUR per year with the other inputs unchanged; counting only the 58 % regular AI users about 0.18 trillion EUR.",
+      "from": "black-box AI loss notes",
+      "verb": "has a",
+      "to": "black-box AI loss mistake share"
+    },
+    {
+      "name": "black-box AI loss note mistake share label",
+      "description": "What the survey measures",
+      "from": "black-box AI loss note mistake share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss note model limits",
+      "description": "the survey asks whether an employee has ever made a mistake due to AI, not how often and how costly, so the destroyed share of the work value is an assumption tuned to the start page and the mistakes of the AI used in the open are counted as well as those of the black-box AI in a narrow sense; the survey shares of 47 countries are applied to the whole world, although AI use is higher in the emerging economies; the employees with mistakes are assumed to earn the average labour income; the self-employed are counted with the labour share; losses outside the work, e.g. of consumers, patients or voters who rely on AI output, and the damage of single wrong decisions of a public authority, e.g. the Dutch childcare benefits scandal, are not counted",
+      "from": "black-box AI loss notes",
+      "verb": "has a",
+      "to": "model limits"
+    },
+    {
+      "name": "black-box AI loss note model limits label",
+      "description": "Model limits",
+      "from": "black-box AI loss note model limits",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss note model limits order",
+      "from": "black-box AI loss note model limits",
+      "verb": "is follower of",
+      "to": "black-box AI loss note mistake share"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "black-box AI loss exposed share formula",
+      "description": "the share of the world GDP earned by the employees who make mistakes in their work due to AI: the labour share times the share of the employees who use AI at work times the share of them who report mistakes due to AI",
+      "expression": "\"black-box AI loss exposed share\",\"percent\" = \"labour share\" * \"black-box AI loss user share\" * \"black-box AI loss mistake share\"",
+      "latex": "\\text{black-box AI loss exposed share} = \\text{labour share} \\cdot \\text{black-box AI loss user share} \\cdot \\text{black-box AI loss mistake share}",
+      "assigned": [
+        "black-box AI loss user share",
+        "black-box AI loss mistake share"
+      ]
+    },
+    {
+      "name": "black-box AI loss GDP share formula",
+      "description": "the share of the world GDP lost per year: the share of the world GDP earned by the employees with mistakes due to AI times the share of the value of their work that the mistakes destroy",
+      "expression": "\"black-box AI loss GDP share\",\"percent\" = \"black-box AI loss exposed share\" * \"black-box AI loss mistake damage\"",
+      "latex": "\\text{black-box AI loss GDP share} = \\text{black-box AI loss exposed share} \\cdot \\text{black-box AI loss mistake damage}",
+      "assigned": [
+        "black-box AI loss mistake damage",
+        "black-box AI loss exposed share"
+      ]
+    },
+    {
+      "name": "black-box AI loss per year formula",
+      "description": "the potential loss of black-box AI in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "expression": "\"black-box AI loss per year\",\"trillion\",\"EUR\" = \"black-box AI loss GDP share\" * \"world GDP\"",
+      "latex": "\\text{black-box AI loss per year} = \\text{black-box AI loss GDP share} \\cdot \\text{world GDP}",
+      "assigned_word": "black-box AI loss GDP share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+      "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne and KPMG. Survey of 48340 people in 47 countries from November 2024 to mid-January 2025; 56 percent of the employees report that they have made mistakes in their work due to AI, 66 percent have relied on AI output without evaluating the information it provides.",
+      "doi": "10.26188/28822919",
+      "url": "https://figshare.unimelb.edu.au/articles/report/Trust_attitudes_and_use_of_artificial_intelligence_A_global_study_2025/28822919"
+    },
+    {
+      "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+      "description": "International Labour Organization (2024): World Employment and Social Outlook: September 2024 Update. Geneva, ILO. The global labour income share, the share of the total income that employed persons earn by their work, stood at 52.9 percent in 2019, declined to 52.3 percent in 2022 and remains at that level in 2023 and 2024 according to the latest estimates.",
+      "url": "https://www.ilo.org/sites/default/files/2024-10/WESO%20September%202024%20Update%20-%20Final.pdf"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024",
+      "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
+      "url": "https://www.imf.org/en/Publications/WEO"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "field limit up",
+        "black-box AI loss user share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "black-box AI loss user share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "black-box AI loss user share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "black-box AI loss mistake share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "black-box AI loss mistake share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "black-box AI loss mistake share"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "black-box AI loss mistake damage"
+      ],
+      "number": 0.05
+    },
+    {
+      "words": [
+        "field limit down",
+        "black-box AI loss mistake damage"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "black-box AI loss mistake damage"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "black-box AI loss exposed share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "black-box AI loss GDP share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "black-box AI loss per year"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "percent",
+        "black-box AI loss 2026",
+        "black-box AI loss user share"
+      ],
+      "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+      "description": "100 % minus the 27 % of the employees who never intentionally use AI tools in their work (Figure 37); 58 % use them on a regular basis",
+      "number": 0.73
+    },
+    {
+      "words": [
+        "percent",
+        "black-box AI loss 2026",
+        "black-box AI loss mistake share"
+      ],
+      "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
+      "description": "the employees who use AI and report that they have made mistakes in their work due to AI rarely, sometimes, often or very often (Figure 44)",
+      "number": 0.56
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "black-box AI loss 2026",
+        "black-box AI loss mistake damage"
+      ],
+      "description": "no study measures the share of the work value that the mistakes due to AI destroy; tuned so that the calculated loss matches the 0.22 trillion EUR of the start page",
+      "number": 0.0094
+    },
+    {
+      "words": [
+        "percent",
+        "2024",
+        "black-box AI loss 2026",
+        "labour share"
+      ],
+      "source": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+      "description": "the global labour income share, 52.3 percent since 2022",
+      "number": 0.523
+    },
+    {
+      "words": [
+        "trillion",
+        "EUR",
+        "2024",
+        "black-box AI loss 2026",
+        "world GDP"
+      ],
+      "source": "IMF World Economic Outlook 2024",
+      "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "number": 110.047109
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "black-box AI loss 2026",
+        "2024",
+        "black-box AI loss mistake share",
+        "black-box AI loss user share",
+        "labour share",
+        "percent"
+      ],
+      "formula": "black-box AI loss exposed share formula",
+      "words": [
+        "black-box AI loss 2026",
+        "black-box AI loss exposed share",
+        "percent"
+      ],
+      "number": "0.213802",
+      "note": "0.523 * 0.73 * 0.56"
+    },
+    {
+      "context": [
+        "black-box AI loss 2026",
+        "assumed",
+        "black-box AI loss exposed share",
+        "black-box AI loss mistake damage",
+        "percent"
+      ],
+      "formula": "black-box AI loss GDP share formula",
+      "words": [
+        "black-box AI loss 2026",
+        "black-box AI loss GDP share",
+        "percent"
+      ],
+      "number": "0.00201",
+      "note": "0.213802 * 0.0094"
+    },
+    {
+      "context": [
+        "black-box AI loss 2026",
+        "2024",
+        "EUR",
+        "black-box AI loss GDP share",
+        "percent",
+        "trillion",
+        "world GDP"
+      ],
+      "formula": "black-box AI loss per year formula",
+      "words": [
+        "black-box AI loss 2026",
+        "black-box AI loss per year",
+        "trillion",
+        "EUR"
+      ],
+      "number": "0.221195",
+      "note": "0.00201 * 110.047109"
+    }
+  ]
+}

@@ -23,5 +23,5 @@ SELECT value_text_insert_log_11000_user
         1,
         359,
         'zukunft.com',
-        '0A-1O+1S+1X+',
+        '14-2R+2V+2a+',
         null);

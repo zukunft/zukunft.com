@@ -83,8 +83,10 @@
       "description": "the level of education after secondary school e.g. at a university or a college (ISCED 2011 levels 5 to 8)"
     },
     {
-      "name": "out-of-school",
-      "description": "of school age but not enrolled in or not attending a school"
+      "name": "out"
+    },
+    {
+      "name": "school"
     },
     {
       "name": "child"
@@ -142,14 +144,11 @@
       ]
     },
     {
-      "name": "South Asia",
-      "description": "the southern region of Asia with India, Pakistan, Bangladesh, Nepal, Sri Lanka, Bhutan, the Maldives and usually Afghanistan",
-      "refs": [
-        {
-          "name": "South_Asia",
-          "type": "wikipedia"
-        }
-      ]
+      "name": "south"
+    },
+    {
+      "name": "Asia",
+      "description": "the largest continent, east of Europe and north of the Indian Ocean"
     },
     {
       "name": "Europe",
@@ -166,21 +165,18 @@
       ]
     },
     {
-      "name": "North America",
-      "description": "the continent of Canada, the United States, Mexico, Central America and the Caribbean",
-      "refs": [
-        {
-          "name": "North_America",
-          "type": "wikipedia"
-        },
-        {
-          "name": "Q49",
-          "type": "wikidata"
-        }
-      ]
+      "name": "north",
+      "description": "the direction towards the North Pole"
     },
     {
-      "name": "European Union"
+      "name": "America",
+      "description": "the land of the western hemisphere between the Atlantic and the Pacific Ocean, made of North and South America"
+    },
+    {
+      "name": "union"
+    },
+    {
+      "name": "political"
     },
     {
       "name": "Germany"
@@ -346,6 +342,13 @@
       "from": "education",
       "verb": "kind of",
       "to": "tertiary"
+    },
+    {
+      "name": "out-of-school",
+      "from": "out",
+      "verb": "of",
+      "to": "school",
+      "description": "of school age but not enrolled in or not attending a school"
     },
     {
       "name": "out-of-school child",
@@ -515,6 +518,49 @@
       "from": "education reason sort",
       "verb": "has a",
       "to": "numeric descending of potential loss in EUR"
+    },
+    {
+      "name": "South Asia",
+      "description": "the southern region of Asia with India, Pakistan, Bangladesh, Nepal, Sri Lanka, Bhutan, the Maldives and usually Afghanistan",
+      "from": "south",
+      "verb": "of",
+      "to": "Asia",
+      "refs": [
+        {
+          "name": "South_Asia",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "North America",
+      "description": "the continent of Canada, the United States, Mexico, Central America and the Caribbean",
+      "from": "north",
+      "verb": "of",
+      "to": "America",
+      "refs": [
+        {
+          "name": "North_America",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q49",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
+      "verb": "of",
+      "to": "Europe"
     }
   ],
   "sources": [

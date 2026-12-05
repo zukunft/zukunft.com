@@ -4601,7 +4601,7 @@ class sql_creator
                     } else {
                         $mysql_field .= $name . '_idx';
                     }
-                    $mysql_field .= ' (' . $name . ')';
+                    $mysql_field .= ' (' . $this->mysql_index_field($name, $field[self::FLD_POS_TYPE]) . ')';
                     $field_lst[] = $mysql_field;
                 }
             }
@@ -4611,6 +4611,22 @@ class sql_creator
         }
         $sql .= $sql_field;
         return $sql;
+    }
+
+    /**
+     * a non-unique index of the first chars still selects by the complete value, because mysql compares the rows found
+     *
+     * @param string $name the name of the indexed field
+     * @param sql_field_type $type the type of the field, which decides if mysql needs a length e.g. for a text
+     * @return string the field of a mysql index e.g. row_id(255) for a text
+     */
+    private function mysql_index_field(string $name, sql_field_type $type): string
+    {
+        $result = $name;
+        if ($type->is_mysql_index_by_prefix()) {
+            $result .= '(' . sql_field_type::MYSQL_TEXT_INDEX_LEN . ')';
+        }
+        return $result;
     }
 
     private function auto_increment(string $class, array $fields): string
@@ -5895,6 +5911,11 @@ class sql_creator
             $as = $field;
         }
         if ($this->db_type == sql_db::POSTGRES) {
+            // an empty description of a user row is the overwrite that clears the standard description,
+            // so only null shows the standard text, like for every text field in mysql
+            if ($field_format == sql_db::FLD_FORMAT_TEXT and $field == fields::FLD_DESCRIPTION) {
+                $field_format = sql_db::FLD_FORMAT_VAL;
+            }
             if ($field_format == sql_db::FLD_FORMAT_TEXT) {
                 $result = " "
                     . sql::CASE . " (" . $usr_tbl . "." . $field . " <> '' " . sql::NOT_TRUE . ") "

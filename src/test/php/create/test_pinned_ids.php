@@ -177,7 +177,6 @@ class test_pinned_ids
         [word_names::BE, word_names::BE_ID],
         [word_names::GE, word_names::GE_ID],
         [word_names::INHABITANTS, word_names::INHABITANT_ID],
-        [word_names::FIFTEEN_YEAR, word_names::FIFTEEN_YEAR_ID],
         [word_names::YEAR_2013, word_names::YEAR_2013_ID],
         [word_names::YEAR_2014, word_names::YEAR_2014_ID],
         [word_names::YEAR_2015, word_names::YEAR_2015_ID],
@@ -434,6 +433,7 @@ class test_pinned_ids
         [triple_names::IN_EUR, triple_names::IN_EUR_ID],
         [triple_names::COMPANY_VESTAS, triple_names::COMPANY_VESTAS_ID],
         [triple_names::COMPANY_ABB, triple_names::COMPANY_ABB_ID],
+        [triple_names::FIFTEEN_YEAR, triple_names::FIFTEEN_YEAR_ID],
         [triples::SYSTEM_CONFIG, triples::SYSTEM_CONFIG_ID],
     ];
 
@@ -464,6 +464,7 @@ class test_pinned_ids
         [verbs::HAS, verbs::HAS_ID],
         [verbs::CAN_BE_PART_OF, verbs::CAN_BE_PART_OF_ID],
         [verbs::FOLLOW, verbs::FOLLOW_ID],
+        [verbs::ALTERNATIVE_FOLLOW, verbs::ALTERNATIVE_FOLLOW_ID],
         [verbs::MEASURE, verbs::MEASURE_ID],
         [verbs::ALIAS, verbs::ALIAS_ID],
         [verbs::CAN_CONTAIN, verbs::CAN_CONTAIN_ID],

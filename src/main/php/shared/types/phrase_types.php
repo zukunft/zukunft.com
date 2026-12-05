@@ -92,15 +92,22 @@ class phrase_types
         self::SCALING,
         self::SCALING_HIDDEN,
     ];
+    // the formula of a chemical compound e.g. "CO2", whose digits every page shows as subscript
+    // (see html_base::chemical_formula_subscript)
+    const string CHEMICAL_FORMULA = "chemical_formula";
+    const string CHEMICAL_FORMULA_NAME = "chemical formula";
     // the types whose words every page preloads, because a number is shown with its unit or
-    // scaling word also if no symbol triple links it e.g. "kWh" (see data_object::load_system_phrases)
+    // scaling word also if no symbol triple links it e.g. "kWh", and a chemical formula is shown
+    // with its digits lowered in every name (see data_object::load_system_phrases)
     const array PRELOAD_TYPES = [
         self::MEASURE,
         self::PERCENT,
+        self::CHEMICAL_FORMULA,
         ...phrase_types::SCALING_TYPES,
     ];
     const string SCALING_PCT = "scaling_percent"; // TODO Prio 3 used to define the scaling formula word to scale percentage values ?
     const string SCALING_PCT_NAME = "scaling word percent";
+    const int SCALING_PCT_ID = 10;
     const string SCALED_MEASURE = "scaled_measure"; // TODO Prio 3 add usage sample
     const string SCALED_MEASURE_NAME = "scaled measure";
     const string FORMULA_LINK = "formula_link"; // special phrase type for functional words that are used to link values to formulas

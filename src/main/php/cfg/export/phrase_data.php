@@ -33,7 +33,8 @@
     - the values of the phrase resp. of the walked triples with all their phrases, the formulas of these phrases
       (not of the sides that only name a triple e.g. export of export (system)) with the phrases they use, the labels, hints and flags (triples::CALCULATOR_PROPERTIES) and the
       symbols, acronyms and aliases (verbs::NAME_VERBS) of the phrases, the phrases that every
-      triple is built from and the sources of the values
+      triple is built from, the sources of the values and the sources that a description names
+      by a placeholder e.g. {source:name}, also without a value of the source
     - on request the results of the phrase with their context, the phrases that select the
       values used for the calculation, and the phrases of both
 
@@ -81,6 +82,7 @@ include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -92,6 +94,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
+include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -106,6 +109,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -119,6 +123,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use DateTime;
@@ -128,6 +133,8 @@ class phrase_data
 
     // the time format of the header e.g. 2026-10-16 01:40:00
     const string TIME_FORMAT = 'Y-m-d H:i:s';
+    // a source that a text names by its placeholder e.g. {source:ABB Ltd, ...} (web calculator::text_sources)
+    const string SOURCE_PLACEHOLDER_PATTERN = '/\{source:([^{}]+)\}/';
 
 
     /*
@@ -168,7 +175,10 @@ class phrase_data
      */
     private function phrase_vars(phrase $phr, phrase_data_walks $walk, bool $incl_res, user_message $msg): array
     {
+        global $sys;
         $usr = $msg->usr;
+        // each part is counted under its own time type, so that a slow page names the part that takes the time
+        $sys->times->switch(system_time_type::PHRASE_DATA_WALK);
         $this->debug_step('start ' . $walk->name . ' walk of ' . $phr->dsp_id(), 1);
         $kwd_ids = $this->keyword_ids($msg);
         $this->debug_step('keywords loaded', count($kwd_ids));
@@ -178,17 +188,20 @@ class phrase_data
         $val_phr_lst = $this->value_phrases($phr, $phr_lst, $walk, $msg);
         // a row is often a word with values of plain words only e.g. LISP, shares and original
         $val_phr_lst->merge($row_lst);
+        $this->next_time_step(system_time_type::PHRASE_DATA_VALUES);
         $val_lst = new value_list($usr);
         $val_lst->load_by_phr_lst($val_phr_lst, $msg, true);
         $val_lst->filter_readable_by($usr);
         // the value walk has only the values that name the phrase, so no field value of another phrase of these values
         $val_ids = $walk == phrase_data_walks::FROM ? $this->value_phrase_ids($val_lst, $msg) : [];
         $this->add_field_values($val_lst, $phr_lst, $val_ids, $kwd_ids, $msg);
+        $this->add_quotation_units($val_lst, $msg);
         $this->debug_step('values loaded for ' . $val_phr_lst->count() . ' phrases', $val_lst->count());
         // the results before the phrases are completed, because the data must also name the
         // phrases of a result and of its context; only the results of the requested phrase,
         // because e.g. a walked unit or a use case value with a stored result of the same phrases
         // would add the results of other pages
+        $this->next_time_step(system_time_type::PHRASE_DATA_RESULTS);
         $res_lst = new result_list($usr);
         if ($incl_res) {
             $res_phr_lst = new phrase_list($usr);
@@ -204,11 +217,18 @@ class phrase_data
             $this->debug_step('results loaded', $res_lst->count());
         }
         // the data is collected by the phrase ids and loaded once per step
+        $this->next_time_step(system_time_type::PHRASE_DATA_PHRASES);
         $ids = array_merge(
             $phr_lst->id_lst(),
             $this->value_phrase_ids($val_lst, $msg),
             $this->result_phrase_ids($res_lst));
         $phr_lst = $this->complete_phrases($ids, $msg);
+        // the "is a" links between two phrases of the data e.g. stock is a holding, because no value names such a link
+        $lnk_ids = $this->parent_triple_ids($phr_lst, $msg);
+        if ($lnk_ids != []) {
+            // not added to the ids of the formulas below, because no value of the data names the link
+            $phr_lst = $this->complete_phrases(array_merge($phr_lst->id_lst(), $lnk_ids), $msg);
+        }
         // the formulas of the phrases of the data, but not of the sides that only name a triple, because a
         // formula that a page assigns to a shared word e.g. export would be added to every page that names it
         $data_phr_lst = $this->phrases_by_ids(array_values(array_unique($ids)), $msg);
@@ -225,6 +245,7 @@ class phrase_data
         $trp_lst->filter_readable_by($usr);
         $this->debug_step('phrases completed, full triples', $trp_lst->count());
 
+        $this->next_time_step(system_time_type::PHRASE_DATA_EXPORT);
         $vars = $this->header($phr, $msg);
         $vars[json_fields::WORDS] = $this->with_ids($phr_lst->words()->lst(), $msg);
         $this->debug_step('words exported', count($vars[json_fields::WORDS]));
@@ -232,7 +253,7 @@ class phrase_data
         $this->debug_step('triples exported', count($vars[json_fields::TRIPLES]));
         $vars[json_fields::FORMULAS] = $this->with_ids($frm_lst->lst(), $msg);
         $this->debug_step('formulas exported', count($vars[json_fields::FORMULAS]));
-        $vars[json_fields::SOURCES] = $this->with_ids($val_lst->source_lst($msg), $msg);
+        $vars[json_fields::SOURCES] = $this->with_ids($this->sources($val_lst, $phr_lst, $trp_lst, $msg), $msg);
         $this->debug_step('sources exported', count($vars[json_fields::SOURCES]));
         $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg);
         $this->debug_step('values exported', count($vars[json_fields::VALUES]));
@@ -240,7 +261,22 @@ class phrase_data
             $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg);
             $this->debug_step('results exported', count($vars[json_fields::RESULTS]));
         }
+        $sys->times->switch();
         return $vars;
+    }
+
+    /**
+     * count the time of the next part of the phrase data under its own time type instead of the part before;
+     * the database steps within a part are counted for themselves
+     *
+     * @param string $typ the time type of the next part e.g. system_time_type::PHRASE_DATA_VALUES
+     * @return void
+     */
+    private function next_time_step(string $typ): void
+    {
+        global $sys;
+        $sys->times->switch();
+        $sys->times->switch($typ);
     }
 
 
@@ -295,12 +331,14 @@ class phrase_data
      * (docs/llm/pending_prio_2.md "code id of a triple"), and mapped to their code id
      *
      * @param user_message $msg with the requesting user
-     * @return array the phrase ids of the calculator, the field and the table keywords by their code id e.g.
-     *               system_calculator_label => -2727; these phrases are never walked
+     * @return array the phrase ids of the calculator, the field and the table keywords and of csv context by their
+     *               code id e.g. system_calculator_label => -2727; these phrases are never walked
      */
     private function keyword_ids(user_message $msg): array
     {
-        $keywords = array_merge(triples::CALCULATOR_KEYWORDS, triples::TABLE_KEYWORDS);
+        // with csv context, whose link is part of a csv format (is_context_link)
+        $keywords = array_merge(triples::CALCULATOR_KEYWORDS, triples::TABLE_KEYWORDS,
+            [triples::CSV_CONTEXT => triples::CSV_CONTEXT_CODE_ID]);
         $trp_lst = new triple_list($msg->usr);
         $trp_lst->load_by_names(array_keys($keywords), $msg);
         $result = [];
@@ -442,7 +480,7 @@ class phrase_data
             if (in_array($trp->to_id(), $col_kwd_ids)) {
                 $own_tbl_lst->add($trp->get_from(), false, $msg);
             }
-            if ($this->is_calculator_link($trp)) {
+            if ($this->is_calculator_link($trp) or $this->is_context_link($trp, $kwd_ids)) {
                 $this->add_new($next, $walked, $kwd_ids, $trp->phrase(), $msg);
             }
             if ($this->is_item_link($trp, $kwd_ids)) {
@@ -545,6 +583,18 @@ class phrase_data
     private function is_calculator_link(triple $trp): bool
     {
         return in_array($trp->get_verb_code_id(), verbs::CALCULATOR_VERBS);
+    }
+
+    /**
+     * @param triple $trp a triple whose from side has been walked
+     * @param array $kwd_ids the phrase ids of the keywords by their code id
+     * @return bool true if the triple links a column of a csv format to its context e.g. bank position csv instrument
+     *              is part of csv context, which is no calculator verb but a triple template of the format
+     */
+    private function is_context_link(triple $trp, array $kwd_ids): bool
+    {
+        $ctx_id = $kwd_ids[triples::CSV_CONTEXT_CODE_ID] ?? 0;
+        return ($ctx_id != 0 and $trp->to_id() == $ctx_id);
     }
 
     /**
@@ -763,6 +813,55 @@ class phrase_data
     }
 
     /**
+     * add the quotation units of the currencies of the exchange rates e.g. (quotation unit, SNB, DKK) = 100 for the
+     * rate in CHF per DKK, because a csv of the rates states a rate per 1 or 100 units of the foreign currency
+     * (fx_rate_convention.json); the currency of a rate is the to side of its "per" unit
+     *
+     * @param value_list $val_lst the values of the data, extended by the quotation units
+     * @param user_message $msg with the requesting user
+     * @return void
+     */
+    private function add_quotation_units(value_list $val_lst, user_message $msg): void
+    {
+        $ccy_ids = $this->per_unit_currency_ids($val_lst, $msg);
+        $qu_phr = new phrase($msg->usr);
+        // without a rate or without the convention in the database there is no quotation unit
+        if ($ccy_ids != [] and $qu_phr->load_by_name(triples::QUOTATION_UNIT, $msg) != 0) {
+            $qu_phr_lst = new phrase_list($msg->usr);
+            $qu_phr_lst->add($qu_phr, false, $msg);
+            $qu_val_lst = new value_list($msg->usr);
+            $qu_val_lst->load_by_phr_lst($qu_phr_lst, $msg);
+            $qu_val_lst->filter_readable_by($msg->usr);
+            foreach ($qu_val_lst->lst() as $val) {
+                $val->load_phrases($msg);
+                if (array_intersect($val->phrase_list()->id_lst(), $ccy_ids) != []) {
+                    $val_lst->add($val);
+                }
+            }
+            $this->debug_step('quotation units checked', $qu_val_lst->count());
+        }
+    }
+
+    /**
+     * @param value_list $val_lst the values of the data
+     * @param user_message $msg with the requesting user
+     * @return array the phrase ids of the to side of the "per" units of the values e.g. DKK of CHF per DKK
+     */
+    private function per_unit_currency_ids(value_list $val_lst, user_message $msg): array
+    {
+        global $sys;
+        $result = [];
+        $per_id = $sys->verb(verbs::PER)?->id();
+        $unit_lst = $this->phrases_by_ids(array_values(array_unique($this->value_phrase_ids($val_lst, $msg))), $msg);
+        foreach ($this->full_triples($unit_lst, $msg)->lst() as $trp) {
+            if ($per_id != null and $trp->get_verb_id() == $per_id and $trp->to_id() != 0) {
+                $result[] = $trp->to_id();
+            }
+        }
+        return array_values(array_unique($result));
+    }
+
+    /**
      * @param array $val_ids the phrase ids of a value
      * @param array $ids the phrase ids of the data
      * @return bool true if every phrase of the value is part of the data
@@ -818,6 +917,34 @@ class phrase_data
             $exp = new expression($frm);
             $result = array_merge($result, $exp->phr_id_lst($frm->ref_text ?? '')->lst);
         }
+        return $result;
+    }
+
+    /**
+     * the "is a" triples between two phrases of the data, because no value names such a link, also not a named one,
+     * e.g. stock is a holding or alternative investment is a stock, which the kinds of the templates of a csv
+     * format need; only links between two phrases of the data, so that a page does not get new phrases by them
+     *
+     * @param phrase_list $phr_lst the completed phrases of the data
+     * @param user_message $msg with the requesting user
+     * @return array the phrase ids of the "is a" triples from a phrase of the data to a phrase of the data
+     */
+    private function parent_triple_ids(phrase_list $phr_lst, user_message $msg): array
+    {
+        global $sys;
+        $result = [];
+        // by the id as key, so that each check of a link is one lookup
+        $data_ids = array_flip($phr_lst->id_lst());
+        if (!$phr_lst->is_empty()) {
+            $lnk_lst = new triple_list($msg->usr);
+            $lnk_lst->load_by_phr_lst($phr_lst, $msg, $sys->verb(verbs::IS), foaf_direction::UP);
+            foreach ($lnk_lst->lst() as $trp) {
+                if (isset($data_ids[$trp->to_id()]) and !isset($data_ids[$trp->phrase()->id()])) {
+                    $result[] = $trp->phrase()->id();
+                }
+            }
+        }
+        $this->debug_step('is a links between phrases of the data', count($result));
         return $result;
     }
 
@@ -1017,6 +1144,45 @@ class phrase_data
     private function is_missing_side(int $side_id, array $ids, array $found): bool
     {
         return ($side_id != 0 and !in_array($side_id, $ids) and !in_array($side_id, $found));
+    }
+
+    /**
+     * the sources of the values and the sources that a text of the data names by its placeholder,
+     * because a text e.g. an argument of a calculator page also cites a source of which the page has
+     * no value, and a client numbers only the sources of its data (web ui_list::calculator_source_ids)
+     *
+     * @param value_list $val_lst the values of the data
+     * @param phrase_list $phr_lst the completed phrases of the data with the words and their description
+     * @param triple_list $trp_lst the triples of the data with their description
+     * @param user_message $msg to report a problem of the load
+     * @return array the sources of the values and then the sources named only by a text
+     */
+    private function sources(value_list $val_lst, phrase_list $phr_lst, triple_list $trp_lst, user_message $msg): array
+    {
+        $result = $val_lst->source_lst($msg);
+        $names = array_map(fn(source $src) => $src->name(), $result);
+        foreach ($this->text_source_names([...$phr_lst->words()->lst(), ...$trp_lst->lst()]) as $name) {
+            if (!in_array($name, $names)) {
+                $src = new source($msg->usr);
+                // a placeholder of a source that does not exist is shown without a number by the client
+                if ($src->load_by_name($name, $msg) != 0) {
+                    $result[] = $src;
+                    $names[] = $name;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $lst the words and triples of the data
+     * @return array the names of the sources that their descriptions name by a placeholder, each once
+     */
+    private function text_source_names(array $lst): array
+    {
+        $texts = array_map(fn(sandbox_named|triple $obj) => $obj->get_description() ?? '', $lst);
+        preg_match_all(self::SOURCE_PLACEHOLDER_PATTERN, implode(' ', $texts), $found);
+        return array_values(array_unique($found[1]));
     }
 
 

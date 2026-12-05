@@ -1,6 +1,46 @@
 # pending prio 2
 
-## data review
+## concept
+
+add to docs/concept_paper_long_en.md that the fluid democracy can be used also for small groups e.g. cities, districts and even single families
+
+include the LateX for https://zenodo.org/records/21315000 in the repository and sync the text with docs/concept_paper_long_en.md
+
+## calculator views
+
+### flooting result
+
+allow to define a 'flooting result' element e.g. for 'New nuclear power plants in Switzerland' the voting result. This should always be visible to the user, so that e.g. if the user scrolls down to adjust a lower slider, the result is imitiatly visible.
+
+### component split
+
+split the calculator components to smaller parts so that the component links can be used to rearange the components.
+
+## chemical formula
+
+### the digits of a chemical formula as subscript in the calculator scripts
+
+target: the pages that calculator_json.js, calculator.js and the editors build in the browser show a chemical formula
+like the pages of the server, e.g. CO<sub>2</sub>-eq (see html_base::chemical_formula_subscript)
+
+review:
+- the scripts build their html from the seed of the page and escape each text with their own esc(), about 180 calls
+- the seed has the type of a word only if the use case file repeats it, and the use cases declare CO2 name-only
+
+suggested:
+1. the page adds the names of the words of the type chemical_formula of the system phrases to the json data
+2. one script function that lowers the digits of these names in the html that a script has built, with the same
+   exceptions as the server (a tag, a tooltip, a text area, a diagram)
+3. tests first: CO2-eq shows CO<sub>2</sub>-eq, and CO2eq, a text area and a tooltip stay unchanged
+
+### xbrl data
+
+src/test/resources/import/xbrl/abb-2013-xbrl_fileset-20131231/abb-2013-xbrl_fileset-20131231.json should not add a company specific description
+e.g. 'abb:CapitalReserve' if there is a more general description
+
+### data cleanup
+
+check that all test data e.g. 'System Test Scaling Word e.g. billions' is removed after each test block
 
 ### 1950
 
@@ -16,6 +56,33 @@ but if both '1950 (year)' and '1950 (PLZ)' are shown within the same view compon
 if a value is updated a  'value update' job should be started in the backend that collects all results
 depending on this value and if the number of results is bigger than a threshold of e.g. 256 (a config.yaml value)
 create sub-jobs of which each one updates 256 values
+
+For the moment one job updates the whole chain of results (`job::exe_val_upd`, section 46 of
+`docs/llm/log/2026-11-25_csv_child_shares.md`). Later config.yaml parameters define how the jobs are split; the
+target is a reasonable response time for the user about the progress.
+
+A recalculation without a number keeps the stored result and reports it, but the rule of `docs/json_structure.md`
+is that a failed calculation overwrites the stored result with nothing: `numeric_value` is `NOT NULL`, so this needs
+the delete of the derived result row with its guards (`docs/llm/delete.md`).
+
+The save of a value does not request the job yet: `value_base::save_field_trigger_update` has no caller, so a job of
+`bin/job_runner.php` is only added by a test (`job_write_tests::run_value_chain`, section 48).
+
+The results of a user (section 48) are read by `result_list` and `result::load_by_grp`, but not yet by
+`result::load_by_id` and the api of one result.
+
+The value update job reads the formulas, their results, terms and result phrases and the candidates of an operand
+once per job (`formula_cache`), but still per result of the chain: the "is follower of" triples of its row
+(`result::follower_rows`, `element_group::prior_names`), each phrase of a prior operand by its name
+(`element_group::prior_phrases`), the exact value and result of an operand before its best candidate
+(`element_group::add_figure`, also if the job has found no exact number for the same group before), the row of the
+result (`result::calc_row`) and the numbers of a list operand (`formula::fill_list_element_group`) (section 48).
+
+The value update job saves a result again only if it differs by one unit of the fifth decimal or more
+(`result::differs_from_stored`), so a smaller real change of a small number, e.g. a probability from 0.000003 to
+0.000004, is not saved; that needs the number of decimals of each stored number. The job calculates the standard
+results only for a change of the owner (`value_base::update_depending`), so the job of a `value::save_as_default`
+of an admin who is not the owner would leave the standard results; no such job is requested yet.
 
 ### result update
 
@@ -72,6 +139,17 @@ if the job is done the frontend should get a message and if the results of the f
 and the backend calculation does not match a error log message with the diff should be added to the log
 and shown to the user.
 
+### calculator of a table row in every table
+
+a number of a table opens the calculator whose refined phrases are all phrases of the number
+(`phrase_list::calculator_url`) if the related phrases of the table hold every `<calculator phrase> refines <phrase>`
+triple of that calculator; only the start page loads these triples (`ui_list::start_page_children`), and only of
+the calculators that refine a problem of a row, so a calculator that refines e.g. only "potential loss" is not
+found there, and the table of any other phrase opens a calculator only if another component has loaded the
+refining triples; if that component has loaded only some of them, e.g. "refines global warming" without "refines
+potential loss", the calculator is taken for one that refines fewer phrases and opens from more numbers, so every
+table should load the links of the calculators of its related phrases like the start page does.
+
 
 ## test factory inconsistencies
 
@@ -116,6 +194,12 @@ received from the database with a second sql call
 check that the json messages are as compact as possible, so one rule is that within one message data should not be repeated
 this implies e.g. that for values that have a group id and where the phrase with name is already included in the message
 the phrase names and also the phrase id should not be repeated in the values because the group id contains already this information
+
+## test log
+
+make sure that the test log is updated more or less within the time period defined in config.yaml. So if the next log entry is much faster probably the throttle is missing in the message drop, but this is only an indication because sometimes a short period to the next log entry is wanted e.g. because a log section changes.
+
+If the time period between two log entries is much longer more log entry calls are needed. there is probably no good reason, why the developer should wait for the next log entry longer, so this should be fixed with priority. 
 
 ## test entries only for the test group that needs them
 
@@ -234,7 +318,8 @@ page, below the same expression with the term names and the hint `result_tooltip
 - the selected option of a selector is not saved, so a case takes the options that the page has stored
 - a name that exists already updates this case, and only the source of a value is sent by its database id, because a value does not keep a source that is named only
 - the page of the server (no javascript) has no case name, because the updatePut api needs javascript
-- `caseMessage` and `saveCase` have only been checked with a stubbed api in a browser, a run against a pod and a page test are missing
+- a case has the instances of the page e.g. the children by their numbers: an added one with its numbers and, if it is no instance of the repeated phrase yet, with its `is a` triple, and a removed one without its numbers
+- the message of `caseMessage` is tested in the browser with a recorded post (`system_views_read_tests::assert_case_message`); a run against a pod is missing
 
 ## pdf report of a calculator page
 
@@ -289,9 +374,36 @@ These phrases have one description and one ref, but some import files use them i
 
 A selector that mixes options with and without a number keeps the last results while an option without a number is selected, because no number exists for it, and the page does not tell the user. Report this on the page, or refuse such a selector in the import, with a positive and a negative test. The selected option of such a selector is also not saved, because a phrase selector has no save vars.
 
+## alternative order only on the javascript page
+
+Only `calculator_json.js` walks the `is alternative follower of` triples of an option with `calculator alternative order` (`docs/llm/log/2026-11-24_alternative_order.md`). The page without javascript (`calculator.php` `sorted` and `previous_in_list`, `ui_list::prior_names` and `ranked_rows`, which reach the six callers of `ui_list::page_calc` without the calculator reader), the backend (`element_group::prior_names`), the import check (`data_object::prior_names`) and `formula_editor.js` walk only the `is follower of` chain. So a page that `uses` the alternative option, or a saved case that has chosen it, shows the main order there, and the backend job of a save calculates the walk of the main order, which the double calculation check reports as a difference. Give these readers the chosen order of the page, each with a positive and a negative test; the stored results need the phrase of the order in their group, so that both walks can be stored.
+
+## the order of the instances of a repeated input
+
+Added on 2026-11-26: `calculator_json.js` (`kinds` with `sorted`) and the page without javascript order the instances
+of a repeated input by their label, so `first child`, `second child`, `third child` are in order, but a `fourth child`
+would be shown before the `second child`. So `portfolio_split_calculator.json` declares only the third child as the
+next instance of "Add child" (section 6 of `docs/llm/log/2026-11-25_csv_child_shares.md`), and the button is disabled
+after it. To add more children, give the instances an order of their own, e.g. by the order of the triples that the
+repeat triple has, in both renderers, with a positive test (the fourth child after the third) and a negative one (an
+instance without a declared place keeps the order by its label).
+
 ## calculator scripts without a browser test of a checkbox
 
 No use case has a formula that reads a checkbox, so no input case toggles one in `calculator.js` or `calculator_json.js`. Add the toggle to `use_case_cases.js` and a case when the first such formula exists, e.g. mirroring in the portfolio split walk.
+
+## the import keeps the context of a stored result
+
+A re-import of a file without a database recreate (e.g. `SELECTED_IMPORT_FILES` of `test_part.php`) keeps the
+context, i.e. the source group, of a result that a calc-validation of the file stores, also if the calc-validation
+has a new context: on 2026-11-25 the results `target share of the parent` and `target share excess` of
+`portfolio_split_calculator.json` kept `example portfolio split, first child portfolio, ..., original` after the
+change to `example portfolio split, child portfolio, original, target share, percent`
+(`docs/llm/log/2026-11-25_csv_child_shares.md`), so the page found no operand and showed the stored number. The
+reason: `result::db_fields_changed` adds the changed `source_group_id` only `if (!$sc_par_lst->is_standard())`, so the
+standard row of a result never gets a new source group by an update, only by a new insert. Decide whether the import
+updates the source group of a stored result of the same formula and phrases, with a positive and a negative test in
+`import_write_tests`; until then a changed context of a calc-validation needs `test/reset_db.php`.
 
 ## formula editor
 
@@ -597,6 +709,16 @@ differences of the PV calculator page to its sample that no `pv_lifetime_balance
 - `calculator.js` of the server page does not update the numbers in a row sub text when an input changes, whereas `calculator_json.js` and the sample do
 - the sample no longer shows the midpoint of 350–440 in the option of the production mix, so the midpoint is only in the description of the value in `pv_lifetime_balance.json`
 
+a source number of a calculator field hint is always shown in the style of a source number (`<span class="ref">`):
+- `ui_list::calculator_hint` appends the source number of the field value as plain text, whereas
+  `ui_list::calculator_text` writes the number of a `{source:…}` placeholder in the ref span; e.g. on the NPP vote page
+  (`npp_ch_vote.html`) the hint of "Grid, metering and levies per kWh" shows `[6]` in the ref span and the hint of
+  "Energy tariff 2050 without new plants" shows `[6]` as plain text
+- improve the check: `html_page_diff` compares only the text of a hint and the hand made sample writes every source
+  number as plain text, so no `*_diff.md` report shows a source number without its style; add a check that reports
+  every source number of a generated use case page outside the ref span (e.g. in `coding_rule_tests`, like
+  `html_no_empty_link_tests`)
+
 PV in Switzerland
 
 add a quick value change modal box to change just the value
@@ -702,19 +824,11 @@ every display function of `src/main/php/web` takes the url parameters of the cal
   dropped - it works today only because the callers already put the back part into `$url`
   with `url_back()`; either let the button functions fall back to the property or remove the
   second constructor parameter
-- `component::btn_unlink()` is a placeholder ('Missing unlink') without parameters;
-  `component::linked_views` called it with three arguments that were silently dropped and
-  now calls it without - the button to unlink a view from a component still has to be
-  written like `word::btn_unlink($link_id, $url_arr)`
 - `hist_log::dsp_log_view` calls `word::dsp_hist($msg, 1, 20, '', $url_arr)`, which exists
   nowhere in the frontend word class, so the view change log of a word is dead code until
   `word::dsp_hist` is written like `formula::dsp_hist`
-- the review functions `result::explain` and `formula_list::tbl` are not tested - decide whether
-  the two are rebuilt on the frontend objects or removed
-- `value::dsp_edit` calls `dsp_share` and `dsp_protection`, which name functions that exist
-  nowhere in the frontend, so the legacy pages `http_old/value_edit.php` and `value_add.php`
-  end in an uncaught fatal - decide whether the value mask is rebuilt on the form components
-  or `dsp_edit` is removed
+- the review function `formula_list::tbl` is not tested - decide whether it is rebuilt on the
+  frontend objects or removed
 - `page_url` and the back url builders are tested in `unit_ui/base_ui_tests` only, which the
   coverage report (`docs/code_test_coverage.md`, unit tests only) does not count
 
@@ -1109,7 +1223,7 @@ fix the last violation of the default-value rule (docs/llm/constants.md "Default
 
 cosmetic alignment with the default-value rule (no data-loss risk, round trip is safe): web/user/user.php api_mapper defaults profile_id, type_id and status_id to 0 instead of null (api_array drops them via the >0 and is_profile_valid() checks) and web/component/component.php api_mapper sets pos_type_id to position_types::DEFAULT_ID (the property is declared non-nullable with that default and api_array suppresses the default), so the frontend mirrors cannot express "not specified"; align them to nullable properties mapping to null when the field is missing
 
-fix as many TODO Prio 0 as possible
+fix as many TODO Prio 1 as possible
 
 if the cache type (with or without phrases / context) or the message type (with or without header) changes, clear the complete cache to make sure that the messages from cache are always correct but on the other hand keep the cache read and write as simple as possible.
 
@@ -1401,7 +1515,7 @@ the legacy controller http_old/word_add.php has been replaced by the word_add vi
 
 allow the user to link the new word to an existing word while adding it, as the old controller did with the url parameters 'add', 'verb' and 'word': add a verb and a target phrase selector to the word_add form, read them in web/word/word.php::url_mapper via url_var::VERB and url_var::WORD and, after the word has been created, save the corresponding triple. Without this the link parameters are silently dropped
 
-fix the "Add similar word" button in src/main/php/web/word/triple_list.php that already calls url_new(views::WORD_ADD_ID, ...) with 'verb=...&word=...&type=...': it uses the human readable keys instead of the url_var codes (url_var::VERB 'b', url_var::WORD 'w', url_var::TYPE 'y' resp. url_var::PHRASE_TYPE 'py'), so even after the mapper is extended the parameters would not be picked up. The preset of the phrase type via the url is part of this
+the "Add similar word" button of the words linked to a word (see "## lists that no frontend function shows") presets the verb, the word and the phrase type of the word_add view with the url_var codes (url_var::VERB 'b', url_var::WORD 'w', url_var::TYPE 'y' resp. url_var::PHRASE_TYPE 'py'), never with human readable keys. The preset of the phrase type via the url is part of this
 
 add the alternative "link an existing word" path of the old controller: a submit without a new name but with an existing word, a verb and a target word must create only the triple and not a new word. Extend web/word/word.php::input_valid with the old combined check "Either enter a name for the new word or select an existing word to link" instead of only the empty name warning of sandbox_named::input_valid
 
@@ -1435,7 +1549,7 @@ complete the component list of the view edit view (views::VIEW_EDIT_ID): it link
 
 add the sample word to the view edit view as well ('word' url parameter of the old controller, the term used to simulate how the view looks with real data), see the view add view section above
 
-remove the now unreachable legacy view designer code: web/view/view.php and web/view/view_exe.php contain a nearly identical private linked_components() (a DRY violation) plus dsp_edit(), which were only called by http_old/view_add.php and http_old/view_edit.php. Their remaining buttons link to api::DSP_COMPONENT_LINK / DSP_COMPONENT_ADD, i.e. to controllers that are also already retired to /http_old, so these links are dead. Remove dsp_edit / linked_components (and the DSP_COMPONENT_* consts in shared/api.php) once the component list is part of the view edit view. The same applies to view::dsp_navbar_html (only used if html_base::UI_USE_BOOTSTRAP is false) and to view::selector_page and view::dsp_navbar_no_view, which have no caller at all since http_old/view_select.php is retired
+remove what is left of the legacy view designer code: the DSP_COMPONENT_* consts in shared/api.php, which no code uses since view::dsp_edit and linked_components are deleted, view::dsp_navbar_no_view without caller and view::dsp_navbar_html (only used if html_base::UI_USE_BOOTSTRAP is false)
 
 ### view del view (missing parts of the retired http_old/view_del.php)
 
@@ -1445,9 +1559,9 @@ add an in-use check to the delete of a view: web/view/view.php has no input_vali
 
 ### component edit view (missing parts of the legacy web/component/component.php::dsp_edit)
 
-The following parts have no equivalent yet and block the removal (see the TODO Prio 0 at component.php:883).
+The following parts have no equivalent yet and block the removal (see the TODO Prio 1 at component.php:883).
 
-add a sample phrase context to the component edit view to simulate the result: dsp_edit carried the word it has been called for as a hidden 'word' field (component.php:875) and showed it in the title ('Edit the view component "<name>" (used for <word>)', component.php:861, with a ref_view link to the phrase page). The new view knows only the component id, so a component opened from a word page loses the word, and the preview (component_types::FORM_PREVIEW -> web/component/execute/system_page.php::preview, still a 'preview placeholder') has no phrase to render the component for. Add the phrase to the url resp. as a hidden field and use it for the title and the preview
+the preview of the component edit view renders the component for the sample phrase of the url (`url_var::SAMPLE_PHRASE`, posted again as a hidden field); open: no page link carries the sample phrase yet (e.g. the component list of the view edit view or a word page that opens a component), and the title does not name it ('Edit the view component "<name>" (used for <word>)' of the old page)
 
 add the list of the views that use a component to the component edit view: dsp_edit showed it with component::linked_views (component.php:1024) as a table with one row per view (view::name_linked), an unlink button per row and an 'add new' button that reopened the edit mask with 'add_link=1&word=<id>' to link a further view. The component_edit view has no such component, and the 'system form linked views' component of component_add is not a replacement, because component_types::FORM_TABLE_LINKED_VIEWS resolves via system_form::form_table_linked_view to sandbox::view_selector, i.e. to a single dropdown to pick one view. Reuse the component_link views (views::COMPONENT_LINK_ADD_ID ff) for the link and the unlink step and add a test per step. The unlink button of the old function was a placeholder anyway, see the component::btn_unlink entry in the '$back parameter' section above
 
@@ -1457,7 +1571,7 @@ add the link change log to the component edit view: dsp_edit showed it with comp
 
 add a delete button to the component edit view: dsp_edit rendered it via dsp_form_end with url_back(views::COMPONENT_DEL_ID, ...) (component.php:899), the component_edit view ends with the cancel and the save button only. This is not only a missing button: the only other links to views::COMPONENT_DEL_ID are in view.php resp. view_exe.php::linked_components, which are dead as well (see the view edit view section above), so the component del view has no live caller and a component cannot be deleted from the frontend at all
 
-remove web/component/component.php::linked_views, btn_unlink, dsp_hist and dsp_hist_links once the parts above are part of the component_edit view; dsp_hist and dsp_hist_links of the component have no caller besides dsp_edit
+remove web/component/component.php::dsp_hist and dsp_hist_links once the parts above are part of the component_edit view (linked_views and btn_unlink are deleted; the unlink button of a linked view is written like `word::btn_unlink($link_id, $url_arr)`); dsp_hist and dsp_hist_links of the component have no caller
 
 ### formula add view (missing parts of the retired http_old/formula_add.php)
 
@@ -1537,11 +1651,11 @@ show all open program issues to an admin user in the user view (views::USER_ID):
 
 ### result explain view (missing parts of the retired http_old/formula_result.php)
 
-the legacy controller http_old/formula_result.php ('explains one formula result') has a mask in the new frontend: the result explain view (views::RESULT_EXPLAIN_ID). But the component of the view is a stub: web/component/execute/system_page.php::result_explain() returns the text 'result_explain placeholder' and carries the TODO Prio 0 'fill with real code' (see the snapshot src/test/resources/web/html/views_by_id/result/70_result_*.html). The old page had no caller in the program code, but it was the only place that really explained a result, so the explanation of a result is currently not available.
+the legacy controller http_old/formula_result.php ('explains one formula result') has a mask in the new frontend: the result explain view (views::RESULT_EXPLAIN_ID). But the component of the view is a stub: web/component/execute/system_page.php::result_explain() returns the text 'result_explain placeholder' and carries the TODO Prio 1 'fill with real code' (see the snapshot src/test/resources/web/html/views_by_id/result/70_result_*.html). The old page had no caller in the program code, but it was the only place that really explained a result, so the explanation of a result is currently not available.
 
 fill web/component/execute/system_page.php::result_explain() with the real code: web/result/result.php::explain($lead_phr_id, $back) already creates the explanation (which values and which formula lead to the result) and has no caller any more since http_old/formula_result.php is retired. Read the result of the view from the url (the old page took the result id, and alternatively the formula id, the leading phrase to sort the explanation and the time phrase) and add a page test with the html snapshot
 
-the same TODO Prio 0 placeholders exist for the other system body components of web/component/execute/system_page.php: value_details, formula_test, sandbox and undo (and 'user_setting' in the user view, see the section above). Fill them all with the real code, so that the views that replace the retired controllers really show their content, and add a page test per component
+the same TODO Prio 1 placeholders exist for the other system body components of web/component/execute/system_page.php: value_details, formula_test, sandbox and undo (and 'user_setting' in the user view, see the section above). Fill them all with the real code, so that the views that replace the retired controllers really show their content, and add a page test per component
 
 ### formula test view (missing parts of the retired http_old/formula_test.php)
 
@@ -1551,11 +1665,11 @@ fill web/component/execute/system_page.php::formula_test() with the real code of
 
 decide if the 'user' url parameter of the old formula test page is still wanted (it showed the formula calculation as another user sees it, to debug a user specific overwrite). If yes, allow it only for an admin user, because it shows the data of another user
 
-remove the dead formula edit render path: web/formula/formula.php::dsp_edit and the functions that only it calls (dsp_test_and_samples with its links to the retired formula_test.php, dsp_used4words, dsp_hist, dsp_hist_links) have no caller any more since http_old/formula_add.php and http_old/formula_edit.php are retired. This is the same clean up as for view::dsp_edit and linked_components (see the view edit view section above)
+remove the last part of the dead formula edit render path: web/formula/formula.php::dsp_test_and_samples with its links to the retired formula_test.php has no caller
 
 ### import view (missing parts of the retired http_old/import.php)
 
-the upload of the import view (views::IMPORT_ID) imports the json file for a user with user::can_import (import::put_upload, called by frontend::action_import_upload) and the import result view (views::IMPORT_RESULT_ID) names the number of the imported objects per type (docs/llm/log/http_old_phase2_2026-11-12.md). Open:
+the upload of the import view (views::IMPORT_ID) imports the json file for a user with user::can_import (import::put_upload, called by frontend::action_import_upload) and the import result view (views::IMPORT_RESULT_ID) names the number of the imported objects per type (docs/llm/log/2026-11-12_http_old_phase2.md). Open:
 
 the import preview view (views::IMPORT_PREVIEW_ID) of an upload: show the counters and the clashes of the file before anything is written, with the confirm of the import
 
@@ -1571,7 +1685,7 @@ the put of api/json (the import of the calculator editor) does not check user::c
 
 ### json export (missing parts of the retired http_old/get_json.php)
 
-api/json answers a get with the export of the phrases given by name (url_var::WORDS) or by id (url_var::PHRASE_LIST) with all related phrases that the user may read, as json or xml, or the csv of the results of the formulas given by name (url_var::EXPORT_FORMAT), and the export views offer it as a download (export::file_text, frontend::export_file, docs/llm/log/http_old_phase2_2026-11-12.md). Open:
+api/json answers a get with the export of the phrases given by name (url_var::WORDS) or by id (url_var::PHRASE_LIST) with all related phrases that the user may read, as json or xml, or the csv of the results of the formulas given by name (url_var::EXPORT_FORMAT), and the export views offer it as a download (export::file_text, frontend::export_file, docs/llm/log/2026-11-12_http_old_phase2.md). Open:
 
 the ods export: the view views::EXPORT_ODS_ID has no format (views::EXPORT_FORMATS), so its export button says that the format is not available; an ods writer is needed, e.g. from the rows of the csv
 
@@ -1682,8 +1796,6 @@ scan of 2026-06-13: the frontend must never open or query the database (see docs
 
 1. (live) web/frontend.php open_db()/start() bootstrap opens the database connection directly (already marked "TODO Prio 1 to be deprecated and use the api only for the frontend"); it is the only file excluded from coding_rule_tests::php_web_only_allowed_globals_tests. Move the bootstrap behind the API so web/ no longer needs $sys/$db_con/$cac/$cfg, then remove the 'frontend.php' exception from that coded check.
 
-2. (dead) web/value/value.php::dsp_samples() uses `new sql_db()` + raw SQL but sits entirely inside a /* ... */ block comment (from line ~763). Remove it, or rebuild via the group/value API if the sample display is still wanted.
-
 3. fix web/log/user_log_display.php::dsp_hist(): it builds $result from change_log_list::tbl() and then returns '' (left over from the api migration of dsp_hist / dsp_hist_links), so the change history is loaded and thrown away.
 
 after each step src/main/php/web must stay free of `new sql_db` / `new sql_creator` / `global $db_con`.
@@ -1733,9 +1845,7 @@ raw into alt="..."; all current callers pass constant/translated titles so it is
 user data today (the html_fa() add/edit/del path escapes via ref()); escape the alt as defense in
 depth. (2) formula::dsp_text() (web/formula/formula.php:686) emits usr_text raw, reachable only from
 legacy display()/result-explain paths that are effectively dead (the live render uses name_link());
-latent stored xss if revived. (3) the legacy web-side raw-sql builders
-view_list::selector_page and value::dsp_samples are dead/commented - recommend deleting.
-(4) object-level admin/no-change protection is enforced only for changes to the protection field
+latent stored xss if revived. (3) object-level admin/no-change protection is enforced only for changes to the protection field
 itself (check_protection_change), not consulted in the general edit/delete authz - not exploitable
 today (a normal user's edit of an admin-protected system-owned object is routed to their own overlay),
 becomes relevant only when a pod-level config must be read from the system value not the user overlay
@@ -2066,7 +2176,7 @@ pure html value add view with one form (ui_select::value_add_fields):
 
 found 2026-10-14 while fixing the used by box of views_by_object/view/view_edit_view_1.html:
 
-- sql_db (after the import, "TODO Prio 0 review") saves a term view of the word mathematics to the
+- sql_db (after the import, "TODO Prio 1 review") saves a term view of the word mathematics to the
   start view with the test description 'add usage and log of a word' as the system user, while
   test_db_load::test_term_view_unlink says that no term view is expected after a reset; decide
   whether the reset should create it (then move it to an import file) or not (then remove it and
@@ -2797,7 +2907,7 @@ security review.
 ## review of the uncommitted http_old phase 2 change
 
 Review of 2026-11-13 of the working tree on top of `60ea05136` (last used default, export api, import upload and the
-deletion of 10 `http_old` scripts and the 2 `dev` experiments, see `docs/llm/log/http_old_phase2_2026-11-12.md`).
+deletion of 10 `http_old` scripts and the 2 `dev` experiments, see `docs/llm/log/2026-11-12_http_old_phase2.md`).
 No code was changed by the review.
 
 1. **Line balance:** the change adds 2011 lines and deletes 1747, of which about 1510 are the deleted scripts; so
@@ -2836,15 +2946,10 @@ No code was changed by the review.
 ## the sys_log id shown to the user
 
 The user never sees a database id if it can be avoided (`docs/llm/frontend.md`), so the error log entry by the url
-id of the retired `http_old/error_log.php` is declined. Two places still show the sys_log id to the user:
+id of the retired `http_old/error_log.php` is declined, and a critical error tells the user that the admin is informed
+without a link. One place still shows the sys_log id to the user:
 
-1. **The link of a critical error:** `log_msg` (`cfg/log_text/text_log_functions.php:850-865`) gives the user
-   "You can track the solving of the error with this link:" with the link `/http/view.php?m=<views::ERROR_LOG_ID>&id=<sys_log id>`,
-   whose visible text is the url with the id, and the api answer sends the same link
-   (`controller::with_internal_errors`). The message tells the user what went wrong and that the admin is informed,
-   without the id; the tracking of the solving goes to the list of the own issues of the user view (`dsp_errors`,
-   see "#### user.php" of `pending.md`), where the entry is named by its text.
-2. **The admin dashboard prompt of `pending.md`** ("fill the sys_log_detail view ...", "## admin dashboard" →
+- **The admin dashboard prompt of `pending.md`** ("fill the sys_log_detail view ...", "## admin dashboard" →
    "### errors"): the page of one sys_log entry is opened by its id from the dashboard tables, which is fine for an
    admin, but "a normal user may only see their own errors" opens it for a normal user too; the page of one entry
    is only for an admin, and a normal user sees the own errors only in the list of the user view.
@@ -3007,9 +3112,8 @@ are placeholders of `system_page`.
 The result explain view is `views::RESULT_EXPLAIN_ID` (63, snapshot `views_by_id/result/63_result_*.html`), the
 formula test view `views::FORMULA_TEST_ID` (59, snapshot `views_by_id/formula/59_formula_formula_test.html`). Both
 components return their placeholder (`system_page::result_explain` and `formula_test`, `system_page.php:781-790`),
-and no page links to the two views. The frontend `result::explain` (`web/result/result.php:441-538`) cannot be used
-as it is: it calls `api_obj()` and `dsp_obj()`, which exist nowhere, and `element_grp_lst`, which exists only in the
-backend (`cfg/formula/expression.php`), so it would end in a fatal; the backend has the data (`result::$src_grp`,
+and no page links to the two views. The frontend has no explain function, and `element_grp_lst` exists only in the
+backend (`cfg/formula/expression.php`); the backend has the data (`result::$src_grp`,
 `cfg/result/result.php:198`, the formula, its element groups and `phrase_list::assume_time`). The old formula test
 calculated a formula with `formula::calc` (`cfg/formula/formula.php:1573`) for the given phrases or for its whole
 calculation queue in the request, with a debug level per 'more details' link and the frontend response time
@@ -3022,7 +3126,7 @@ own log file:
 - the backend api of a result (`api/result`) answers on request (a new url var, e.g. `url_var::EXPLAIN`) with the
   explanation: the formula with its expression, the source phrases of the result, and per element group of the
   expression its names, the assumed time and the values used, each with its id for a link
-- `result::explain` is rewritten to show this answer: the title with the phrases and the number of the result, the
+- a new frontend `result::explain` shows this answer: the title with the phrases and the number of the result, the
   formula with a link, and per element group the names and the values with a link; the leading and the time phrase
   of the old url sort and limit the explanation, ask the developer whether they are still wanted
 - `system_page::result_explain` gets the result of the view from the url id and shows the explanation, or a
@@ -3046,9 +3150,8 @@ unknown id gives the message; the snapshot `63_result_*.html`.
   and the job control view shows its progress, instead of deleting and calculating all results in the request
 - the 'user' url parameter of the old page (the calculation as another user sees it): ask the developer whether it
   is still wanted; if yes, only for an admin
-- the formula page gets a 'test' link to the view, and the dead formula edit render path goes, which had the old
-  buttons (`web/formula/formula.php::dsp_edit` with `dsp_test_and_samples`, whose links still point to the retired
-  `formula_test.php`, `dsp_used4words`, `dsp_hist` and `dsp_hist_links`, `### formula test view`)
+- the formula page gets a 'test' link to the view, and `web/formula/formula.php::dsp_test_and_samples` goes, the last
+  part of the dead formula edit render path, whose links still point to the retired `formula_test.php`
 
 Tests: an api test of the calculation steps of a seed formula for given phrases, compared with the stored result,
 and that nothing is written; a ui test of the test view with the steps and of the 'more details' link; a write test
@@ -3085,12 +3188,9 @@ through the confirm step. Open:
 - the description of the component type "view tab box" still names the related views and their buttons
   (`component_types::VIEW_TAB_BOX_COM`, `shared/types/component_types.php:495`, `db_code_links/component_types.csv:26`,
   `messages/base_views.json:48`, `system_views.json:1098`), but the tab box shows only the change log
-- the legacy designer code has no caller of the frontend: `view::dsp_edit` (`view.php:475`) and
-  `view_exe::dsp_edit` (`view_exe.php:491`), the two nearly identical private `linked_components` (`view.php:585`,
-  `view_exe.php:604`), `selector_page` (`view.php:691`, `view_exe.php:713`) and `dsp_navbar_no_view` (`view.php:301`),
-  whose buttons link to the retired `api::DSP_COMPONENT_*` pages (`shared/api.php:183-187`); `dsp_navbar_html`
-  and `dsp_navbar_html_no_view` (`view.php:354`, `:452`) are reached only if `html_base::UI_USE_BOOTSTRAP` is false
-  (`view.php:213`, `:313`)
+- what is left of the legacy designer code has no caller of the frontend: `view::dsp_navbar_no_view`, `dsp_hist` and
+  `dsp_hist_links` of `view` and `view_exe`, and the then unused `api::DSP_COMPONENT_*` consts (`shared/api.php:183-187`);
+  `dsp_navbar_html` and `dsp_navbar_html_no_view` are reached only if `html_base::UI_USE_BOOTSTRAP` is false
 
 Four changes, each with its own log file:
 
@@ -3135,9 +3235,9 @@ last one not down.
 
 #### step 4: remove the legacy designer code
 
-Remove `dsp_edit`, `linked_components`, `selector_page` and `dsp_navbar_no_view` of `view` and `view_exe` and the
-`api::DSP_COMPONENT_*` consts, if no caller is left after step 3; ask the developer whether the render without
-bootstrap (`UI_USE_BOOTSTRAP` false, `dsp_navbar_html`) is kept, else it goes too.
+Remove `dsp_navbar_no_view`, `dsp_hist` and `dsp_hist_links` of `view` and `view_exe` and the `api::DSP_COMPONENT_*`
+consts, if no caller is left after step 3; ask the developer whether the render without bootstrap
+(`UI_USE_BOOTSTRAP` false, `dsp_navbar_html`) is kept, else it goes too.
 
 Tests: the coding rule tests (the generated function list) and a full run show that nothing calls the removed
 functions.
@@ -3170,9 +3270,10 @@ calculated it (`formula::calc`) and printed the progress every response time. To
   so this job stays new; as soon as `job::exe` can run it, the runner would import the system data a second time
 - a job has no field for its progress (`job.php:171-190`: status, request, start and end time, parameter, row id)
 - `api/job` changes the priority of a job or cancels it (PUT), but creates none
-- the job control view (`views::JOB_CONTROL_ID`, 142) shows only the placeholders `process_list` and
-  `process_progress` (`web/component/execute/system_page.php:954-963`); the all jobs view (`views::ALL_JOBS_ID`,
-  138) lists the jobs for an admin (`system_page::all_jobs`, `:925`)
+- the job control view (`views::JOB_CONTROL_ID`, 142) shows only the placeholder `process_list`, the async view
+  (`views::JOB_ASYNC_ID`, 141, linked from `ref::refresh_job_link`) only `process_progress` and the job check view
+  (`views::JOB_CHECK_ID`, 143) only `process` (`web/component/execute/system_page.php`); the all jobs view
+  (`views::ALL_JOBS_ID`, 138) lists the jobs for an admin (`system_page::all_jobs`)
 
 Two changes, each with its own log file:
 
@@ -3185,7 +3286,7 @@ Two changes, each with its own log file:
 - `api/job` creates a job with POST, only for an admin and only for the job types that an admin may start, with
   the request user as the owner; add it to `src/main/resources/openapi/zukunft_com_api.yaml`
 - the job control view shows an admin button that creates the import job and the list of the jobs with their
-  status, start and end time instead of the two placeholders (reusing the list of `all_jobs`); a user who is no
+  status, start and end time instead of its placeholder (reusing the list of `all_jobs`); a user who is no
   admin sees neither
 
 Tests: a write test that the button resp. the api creates one `BASE_IMPORT` job for an admin and that the
@@ -3221,6 +3322,16 @@ run; the full `test/test.php` before each commit.
 Remove the legacy code that only the retired scripts used (e.g. `dsp_edit`, `linked_components`, `btn_yesno`,
 `dsp_go_back`, after a search for every caller), and keep every `include_once` that might still define a class.
 
+## lists that no frontend function shows
+
+Rebuilt only on request, each on the current frontend objects and with a ui test:
+- the words linked to a word: one block per verb with the plural or the reverse name of the verb, per word its
+  edit and unlink button, and per block an "Add similar word" button
+- the values of a word as a table: per row the phrases without the word and without the common phrases, the results
+  that use the value and its edit and delete button; above the table the common phrases and below it an "add value"
+  button with the common phrases
+- the explanation of a result: see "### result explain and formula test view"
+
 ## what is left of the legacy *_old functions
 
 No legacy `*_old` function is defined any more; the seven functions with an `_old` in their name are domain names
@@ -3240,17 +3351,273 @@ and `sql_key_fields_id_old` with their `sandbox_link` versions, `user_log::load_
      `display`)
    - `src/test/php/unit_write/test_word_display.php` (the commented block of `run_word_display_test`, also
      `display_old`)
-   - `web/value/value.php` (`dsp_hist_old` of the value history)
-   - `cfg/result/result.php::update_depending` (no caller) and `cfg/value/value_list.php::check_all`, both with a
+   - `cfg/result/result.php::update_depending` (no caller) and `cfg/value/value_list.php::check_all`, each with a
      commented block that reads with the removed `sql_db::get_old`
-   - `web/value/value.php::dsp_samples` is no comment, but live code that calls the removed `sql_db::get_old` and builds
-     its own `sql_db` in the frontend; its only caller in `value::dsp_edit` is commented out, so the function is dead:
-     delete it ("Step 23: deprecate the get_old in value_ui" of `docs/todo.md`, and the `TODO Prio 0` of the
-     database part)
-   - `web/formula/formula.php::dsp_used4words` (`phrase_selector_old`) goes with the dead formula edit path of
-     "### formula test view"
    - `cfg/group/group.php::generic_name` (`sql_db::update_old`) is part of "## given group name: two producers of
      TN_READ and a generic name that is always empty"
 
 Tests: the coding rule tests (the generated function list) show that nothing calls the deleted functions, and the
 moved triple tests run in `unit/triple_tests.php` with their sql fixtures.
+
+## open points of "fix Prio 0" steps 1 to 3
+
+Found while solving the disabled tests, the stubs and the deprecate step of "## fix Prio 0" (`pending.md`); each
+one is less urgent than a Prio 0:
+
+1. **the sandbox page** (`system_page::sandbox`, view 118) shows one table per object type, but not yet the count per
+   type, the paging and the "all rows" version: `change_log_list::load_by_user` asks only for the row limit, an
+   offset over its merged per-table queries is not correct, and the count per table needs a prepared statement in
+   `user_list` (from `load_sql_count_all_rows`) with its fixture and an api field
+2. **the change history of the value detail page** (view 117) has no paging: `api/changeLogList` does not read
+   `url_var::LOG_PAGE`, and `change_log_list::tr_page_nav` has no links yet (see "### change log table paging")
+3. **the setup page** (view 168) and **the full search** (view 108) stay placeholders with a Prio 2: the setup status
+   without passwords, and the filter parameters term type, share and protection of the term list api
+4. **the exclusion log of a value or result:** `sandbox_multi::sql_update_named_and_log` writes the removal entry
+   whenever the object is excluded, also for an update of an already excluded one, and its link branch appends the
+   last field log a second time; the same changed-field check as `sandbox::sql_update_named_and_log`
+5. **`FULL_LOAD_FILES`** still lists `zurich_htp_impact.json`, which `SYSTEM_DATA_FILES` imports now, so a full load
+   would import it twice
+6. **`phrase::description_url_of_refresh`** combines urls with `array_merge`, which renumbers the integer keys of
+   `url_var::EXCLUDED` ('0') and of the pre values ('80'); for an excluded phrase the refresh confirm url loses the
+   exclusion; `array_replace` or `+` keeps them
+7. **the sql creation test of `triple_norm_by_link_ids`:** `unit/triple_tests.php` tests the standard by type link,
+   not by link (`assert_sql_standard_by_link`)
+8. **the leftovers of the activated write tests:** the xbrl import of `usr1` may write user overlay rows on system
+   owned base words, which its cleanup and `check_cleanup` do not see, and its names are no reserved test names
+9. **now callerless frontend functions** that no TODO names: `html_base::dsp_link_hist_box`, `dsp_form_id`,
+   `dsp_form_hidden`, `verb::dsp_edit`, and the `use` of `view_relation_write_tests` in `test_db_load.php`
+10. **`values::SALES_INCREASE_2017_FORM`** has no user since the fallback of `formula_trigger_tests` is gone
+11. **`expression::phr_verb_lst`:** a triple element that passes the phrase selection falls into the "unexpected type"
+    branch, and the formula and verb branches can never be reached
+
+## the undo and the error log page
+
+The system views "Undo" (`views::UNDO_ID`, 104) and "Error Log" (`views::ERROR_LOG_ID`, 133) stay, and their
+bodies `system_page::undo` and `system_page::error_log` (`web/component/execute/system_page.php`) are placeholders
+that the developer fills with more details later:
+
+- **Undo:** shows the last changes of the user and offers a selective undo
+- **Error Log:** the confirm page for a new error that has been logged in the database; the page does not show the
+  sys_log id to the user ("## the sys_log id shown to the user")
+
+## which phrase of a currency is the measure unit
+
+Define how a currency is set up as a measure unit: is the ISO 4217 code e.g. `USD` the word with the type
+`measure_unit`, or the currency triple e.g. `US dollar` (dollar of US)? The rule then applies to all import
+files, the XBRL converter and the docs, and the other phrase links to the measure unit e.g. by a "symbol" or "code"
+verb, so that a value with `US dollar` and a value with `USD` have the same unit.
+
+Where a currency is a measure unit today:
+
+- `system_unit_test_data/currencies.json`: `USD` has the type `measure_unit`, `US dollar` is a triple without a
+  phrase type, and `US$` is a word of its own
+- `solution_prio.json`: `EUR` has the type `measure_unit`
+- `import_convert_xbrl::build_data`: the reported currency of the facts e.g. `USD` gets the type `measure_unit`,
+  which writes it into `import/xbrl/abb-2013-xbrl_fileset-20131231/abb-2013-xbrl_fileset-20131231.json`
+- the other import files e.g. `use_cases/portfolio_split_calculator.json` and the `start_page/problem_*.json` files
+  name `USD` without a phrase type
+
+## the XBRL converter does not know the triples of the pod
+
+Found 2026-11-14 with the ABB 2013 fileset: `import_convert_xbrl::decompose_concept` joins every two token concept
+with "and", e.g. "ExchangeRate" gives the triple `exchange` `and` `rate` with the name "exchange rate". The seed
+defines 18 of these names as a triple with another link, e.g. "exchange rate" as `rate` `of` `exchange`
+(`economics.json`), "net income" as `income` `kind of` `net` (`accounting.json`) and "cash flow" as `cash` `can`
+`flow`. The import finds the seed triple by its name and refuses to change its link (`sandbox::refuse_link_change`),
+so the import of the fileset failed. The 18 triples are now listed in `import_convert_xbrl::CONCEPT_TRIPLES` with the
+link of the seed, like "gross profit" and "cost of revenue" before, and `xbrl_write_tests` checks "exchange rate" and
+that "equity method" is no word.
+
+The gap: the list covers only the concepts of this fileset. Another fileset, or a seed triple added later, gives a
+concept with the name of a triple of the pod and another link again, and the import refuses it. The seed has no rule
+for such a compound (of, kind of, can, on), so the two token rule cannot be changed to fit all of them. A complete
+solution gives the converter the triples of the pod by name, like the wikidata import gets the phrases of the pod
+(`import_wikidata_preview::pod_phrases`): the caller loads the triples whose name is a concept of the fileset with one
+prepared query, and a concept with a known name re-declares the triple of the pod instead of creating its own link;
+`CONCEPT_TRIPLES` then goes. This needs a database read before the convert, a new parameter of
+`convert_folder_to_file` and the tests for a known and an unknown concept name.
+The use case `share_buy_sell_abb.json` is imported before the fileset too, so its "order backlog" and "shares
+outstanding" are in `CONCEPT_TRIPLES` as well.
+
+A second gap of the same converter: two concepts can create the same link with two names, e.g. "cash" "and" "cash"
+of "CashAndCash" (no name) and "cash cash" of "CashCashEquivalents". `import_convert_xbrl::unique_triples` keeps one
+triple per link, and an entry without a name now takes the name of the removed one. If both have a different name, or
+the kept name differs from the generated name that another triple uses, one name is still lost and the import
+reports the triples that use it as "Cannot find word or triple". A complete solution replaces the lost name with
+the kept one in every triple and value of the converted json and tells the user about the merge.
+
+A third gap: a dimension member with the name of the concept gives the phrase twice, e.g. the fact
+"ShortTermInvestments" with the member "ShortTermInvestmentsMember" gives the json value `ABB`, `short term
+investments`, `short term investments`, `USD`, `2013` (9000000). `facts_json` builds the value key from the names with
+the repeated phrase, so it does not see that the import stores it with the same group as the total `ABB`, `short term
+investments`, `USD`, `2013` (464000000), and the later fact overwrites the total. Removing the repeated name only
+moves the problem into a fact conflict (`report_fact_conflict` marks the convert message as not ok). A complete
+solution names the member differently from the concept, e.g. with the axis of the member, so that both facts keep
+their own phrase group.
+
+## open points of the add word suggestions
+
+The add word button of a search fills the add view with the suggestions of wikipedia and conceptnet
+(`docs/llm/log/2026-11-20_add_word_suggest.md`). Open:
+
+- **adjust the rows:** the add view carries the suggested reference and triple rows as hidden fields, so the user can
+  change the name and the description, but can remove a suggested reference or triple only by not confirming at all;
+  the add view should show the rows with a remove checkbox like `system_form::form_ref_rows`, with a test that a removed
+  row is not written.
+- **conceptnet without answer:** the conceptnet api answered with a http 502 on 2026-11-20, so the groups of Hamburg
+  come from the "instance of" items of wikidata instead; the conceptnet part has never got a live answer, and a saved
+  answer as fallback like the wikidata answers (`import_wikidata` fallback path) would make the workflow independent of
+  the api.
+- **speed of the wikidata groups:** the fallback reads the item of the word and one item per group, e.g. 11 requests for
+  Hamburg, while the user waits for the add view; a single `wbgetentities` request for all labels would be faster.
+- **leftover parent words:** the cleanup of the workflow removes Hamburg with its triples and references and the
+  parent words that the same run has added; a parent word added by an earlier run that stopped before its cleanup is
+  not removed, because the next run does not know whether the pod had the word before.
+
+## write test of a cleared description per object type
+
+Since 2026-11-19 a user can clear the description of a word, source, formula, component, view, triple and ref. Only
+the word has a write test (the last round of the workflow `change_word_all_sandbox_fields`); the other types have unit
+tests of their frontend `api_array` and, for the triple and the ref, of their own backend mapper and delta
+(`sandbox_tests`). Add a write test per type that a description cleared by a second user stays empty for that user and
+the owner keeps the description, and negative: a save with an unchanged empty field creates no user row.
+
+## change the from, verb or to of a triple
+
+The edit view of an existing triple shows the from phrase, the verb and the to phrase read only (since 2026-11-19,
+`system_form::form_link_read_only`), because the backend refuses a changed link on purpose
+(`sandbox::refuse_link_change`, `LINK_CHANGE_REFUSED`): the link is what the triple is. The user should be able to
+change them, but the change is then no update of the triple: the previous triple is deleted or excluded with its change
+log, and a new triple with the new link is created.
+
+### suggested code changes
+
+- the edit view offers the from, verb and to selection again and the confirm view tells the user that the change
+  replaces the triple by a new one
+- decide what happens with the values, formulas and refs that use the previous triple: keep them on the excluded
+  triple or move them to the new one; a delete is only possible if nothing uses the triple (`docs/llm/delete.md`)
+- the replace as one step for the user, so that a failed add of the new triple does not leave the previous one
+  excluded
+- test: a changed from of an existing triple creates the new triple and excludes the previous one, and negative: an
+  unchanged link updates the triple without a new one; a write test that a changed `pf` without the replace still
+  gives `LINK_CHANGE_REFUSED`
+
+## the group id of a result after its phrases have changed
+
+Found on 2026-11-22 with the copy of a result without its time phrase: `result::save_if_updated` adds the formula name
+phrase and, for a division, removes the measure phrases in the phrase list of the result group itself, but the group id
+is not created again, so `result::save` writes the result with the group id of the phrases before the change. The copy
+without time takes its group from the changed list, so for such a result the two rows do not fit together. Create the
+group id again from the changed list before the save (e.g. with `phrase_list::get_grp_id`), with a write test of a
+division result whose measure phrase is removed, and negative: a result without a change keeps its group id.
+
+## the group without time changes the group itself
+
+Found on 2026-11-22 with the "switch back to error" of `get_grp_id`: `group::get_ex_time` calls `ex_time` on
+`$this->phrase_list()`, which is the phrase list of the group itself, so the group loses its time phrases but keeps
+its id; its only caller `group::result` does not use the returned group and loads again with `$this`. Remove the time
+phrases from a clone, use the returned group in `group::result` for the load of a result of any time, with a unit test
+that the group keeps its time phrase, and negative: the returned group has none.
+
+## the verb name of a triple reports to the user
+
+Found on 2026-11-23 with the new verb of an imported triple: `triple::get_verb_name` and `get_verb_code_id` log a verb
+id that is missing in the verb cache with a bare `log_err`, so the user is not told (rule 121 of
+`docs/llm/coding.md`). Add the `user_message $msg` parameter and switch to `log_err_msg`, which changes the 16 callers
+of `get_verb_name` and, via `triple::predicate_name`, the 21 callers of `sandbox_link::predicate_name`; with a unit
+test of a triple with a verb id that is not in the cache, and negative: a cached verb gives its name and no message.
+
+## the callers of the frontend api json with cache
+
+Added on 2026-11-23 for the TODO of `web/sandbox::api_mapper`: `web/helper/data_object::api_json_with_cache` completes
+an api message with only the id from the request cache, but no frontend caller uses it yet, because the known id-only
+cases are solved object by object (`sandbox_link::named_from_cache`, `phrase_list::cached_phrase`). Use it where a run
+reports an empty link (`coding_rule_tests::html_no_empty_link_tests`) or an id-only api message, and then check
+whether the object helpers can call it instead; with a unit test per caller.
+
+## the result of a row phrase with a named unit
+
+Added on 2026-11-23 with the unit that a formula names on the left side (`"annual production" "TWh" = ...`, see
+`formula::apply_result_phrases`): `web/formula/formula_calc::calculates_phrase` and `phraseResult` of
+`calculator_json.js` take a result as the number of a row phrase of a detail table only if its formula has the phrase
+alone left of the `=`, so a formula that also names its unit is never taken for a row phrase. Let both take the first
+term of the left side as the phrase if the other terms are units, with a unit test of `calculates_phrase` for a left
+side with a unit, and negative: a left side with two phrases that are no units is still not the result of one phrase.
+
+## the views_by_object snapshots named without the pinned id
+
+Added on 2026-11-23: `test_base::assert_view` names the snapshot of a view with an object by `<class>_<id>`, and the
+callers pass pinned seed ids, so every new seed object before them renames the snapshots at each re-pin, e.g. with the
+units of `units.json` `formula/formula_default_formula_21` and `_27` became `_46` and `_52`, and the eight page states
+of `triple/entry_view_triple_139` became `_170`; the first run after the re-pin reports each new name as "does not
+exist". `system_view_ui_tests::view_id_to_file_info` already names the `views_by_id` snapshots of result, group and
+the table view without the id (`SNAPSHOT_WITHOUT_ID_CLASSES`, `SNAPSHOT_WITHOUT_ID_VIEWS`). Let `assert_view` name a
+snapshot by a stable name instead, e.g. the code id of the object or a name that the caller passes, and keep the id
+only for test objects with a fixed id e.g. `word_1`; with a test that two callers of the same view and class still get
+two different snapshot names.
+
+## a page unit test of the operand with the fewest foreign phrases
+
+Added on 2026-11-24: `formula_calc::value_of` and `calculator_json.js::operandEntry` take the number with the fewest
+phrases that neither the operand nor the result names, like `data_object::number_by_names` of the import, which
+`calc_validation_operand_choice.json` tests. On the page only `use_case_ui_tests` covers two numbers in the context
+(`test_values::value_list_operand_choice_ui`) and the PV payback snapshot the case that a number names the operand but
+is about something else (the gross avoided emission over the lifetime); `result_zh_sum_ui` has no context phrase of
+the result outside `zh`, so add a result with such a phrase and a unit test that a number with more phrases of the
+result but a foreign phrase loses against the plain value, and negative: on a tie the first number of the list.
+
+## a unit test of the javascript selection of the calculator page
+
+Added on 2026-11-24: `calculator_json.js` repeats the selection rules of `ui_list` and `formula_calc`, but only the
+html snapshots of the use cases and their case reports test it, because no test runs the script on a seed without a
+browser. Two rules of 2026-11-24 have no test of the script of their own: `fieldEntry` takes the first of the values of
+the same rank in the order of `sandbox_value::sorted` (`sortedEntries`, e.g. CHF per DKK of the six exchange rates) and
+no value for an option whose numbers differ, and `listEntries` takes the results of the operand without a second result
+of the phrases of a value and without a result of the formula that is calculated, and the numbers of a kind of a
+wanted phrase over several levels of `is a` (`hasAllKinds`, `withKinds`). Add a node test that loads the
+script with a small seed, positive and negative for each, like the php tests in `unit_ui/use_case_ui_tests.php`.
+Added on 2026-11-26: also `shownNumber` of `calculator.js` and `calculator_json.js`, the number as its cell rounds it,
+whose sign decides the style of a signed cell (positive: -0.004 with two decimals is no negative number, negative:
+-0.006 is), because only `ui_list::calculator_cell_shown` has a unit test.
+
+## a share that rounds to zero is shown as -0 by sandbox_value::val_formatted
+
+Added on 2026-11-26: `val_formatted` writes a percent as `(string)round($number * 100, $percent_decimals)`, so a
+small negative share e.g. -0.00004 with one percent decimal becomes the text `-0 %`, while `calculator.js` and
+`calculator_json.js` write `0 %`; the same `(string)round($number, 2)` holds for a number below 1000. Decision 4 of
+the portfolio split (`docs/llm/pending.md`) says a number that rounds to zero is never shown with a sign. The style
+of the sign already follows the rounded number (`ui_list::calculator_cell_shown`), but the text of the cell does not.
+`val_formatted` is used on many pages, so the fix needs its own change: a test with such a share in
+`unit_ui/use_case_ui_tests.php`, positive (`0 %`) and negative (-0.0006 is `-0.1 %`), and a check of the snapshots.
+
+## array_explain_missing never reports a different value at the same key
+
+Added on 2026-11-28: `library::array_explain_missing` (`src/main/php/shared/library.php`) checks a key that both
+arrays have with `if (!$result[$key] == $value)`, which compares `!$result[$key]` (a bool) with the value, because `!`
+binds tighter than `==`; so a value that differs at the same key is never named, and for two lists, which are compared
+by their index, the message names only the indexes beyond the shorter list, e.g. "225//-stock price|is a|price//" for
+a list with 5 more entries, which need not be the extra ones (the run of "... and to the triples of the import file"
+of `phrase_data_read_tests`). No test passes wrongly, because `diff_msg` runs `array_diff_msg` after an empty
+explanation, but the message misleads. The fix `if ($result[$key] != $value)` changes the message of every failing
+array assert, so it needs its own change: a unit test of `diff_msg` with a different value at the same key (positive:
+the key and both values are named) and two equal arrays (negative: empty message), and a check whether a list should
+be explained by its values instead of its index, e.g. by `array_diff` of the values.
+
+## the options of the portfolio currency by their value in the portfolio
+
+Added on 2026-11-28: the sample `portfolio_split_calculator_sample.html` orders the currencies of the selector
+"Portfolio currency" by their value in the portfolio currency, the biggest first (CHF, EUR, USD, GBP, JPY, DKK, SEK),
+and alphabetic for the same value; the generated page shows them alphabetic, because the options without a follower
+chain are sorted by their label (section 15 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The order by value
+needs the sum of the holding values per currency, e.g. a formula with a result per currency, and a rule of the
+selector that orders its options by such a result, in `ui_list` and in `calculator_json.js`, with a positive and a
+negative test; the case reports do not show the difference, because the compare reads only the selected option.
+
+## a number input without a step accepts only the steps of 1 from its value
+
+Added on 2026-11-28: `html_base::input_number` writes no `step` if the step is null, although its docblock says "null
+for any number"; a browser then uses the step 1 counted from the shown value, so a field that shows 0.1304 refuses
+0.13 and the whole form is not sent, e.g. an exchange rate of the portfolio split page since its limits moved to the
+ABB item (section 11 of `docs/llm/log/2026-11-25_csv_child_shares.md`). The fix writes `step="any"` for null in
+`input_number` and in `calculator_json.js limitAttrs`, which changes the snapshots of every page with a number field
+without a step, so it needs its own change with a positive and a negative test.

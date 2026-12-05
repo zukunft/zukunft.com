@@ -186,7 +186,8 @@
     {
       "from": "person year",
       "verb": "per",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "type": "measure_unit"
     },
     {
       "name": "potential loss",
@@ -259,7 +260,7 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the education spending reduces the learning poverty; the change of the learning poverty is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"education spending\",\"learning poverty\"",
       "latex": "r = -\\Delta p",
-      "assigned_word": "spending"
+      "assigned_word": "learning poverty"
     },
     {
       "name": "long run damage share of the GDP",
@@ -278,9 +279,9 @@
     {
       "name": "initial effort of a solution",
       "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\",\"factor\"",
+      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
       "latex": "E_{init} = L_{pot} \\cdot e",
-      "assigned_word": "person year"
+      "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
@@ -302,7 +303,7 @@
       "name": "World Bank / UNESCO (2022) learning poverty",
       "description": "World Bank, UNESCO, UNICEF, FCDO, USAID, BMGF (2022): The State of Global Learning Poverty - 2022 Update. Learning poverty is the share of 10-year-olds who cannot read and understand a simple text.",
       "url": "https://www.worldbank.org/en/topic/education",
-      "type": "pdf"
+      "type": "PDF"
     },
     {
       "name": "IMF World Economic Outlook 2024"
@@ -326,7 +327,8 @@
         "assumed",
         "percent"
       ],
-      "number": "-0.05"
+      "number": "-0.1",
+      "description": "the share by which a higher and better targeted education spending reduces the learning poverty; at least the 8.8 percent loss reduction of structured pedagogy, the biggest of the compared education solutions in problem_education_solutions.json, because the whole contains its parts"
     },
     {
       "words": [
@@ -376,7 +378,6 @@
       "words": [
         "education",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "number": "10.909091",
@@ -395,7 +396,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "gain share",
         "factor",
         "assumed"
@@ -468,7 +469,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "billion",
         "htp",
         "probability range factor",
@@ -480,7 +481,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "billion",
         "htp",
         "probability range factor",
@@ -492,7 +493,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "person year",
         "probability range factor",
         "variance low (system)"
@@ -503,7 +504,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "person year",
         "probability range factor",
         "variance high (system)"
@@ -514,7 +515,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "percent",
         "probability range factor",
         "variance low (system)"
@@ -525,7 +526,7 @@
     {
       "words": [
         "education",
-        "spending",
+        "education spending",
         "percent",
         "probability range factor",
         "variance high (system)"
@@ -568,13 +569,13 @@
       "formula": "loss reduction by education spending",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "loss reduction",
         "percent",
         "assumed"
       ],
-      "number": "0.05",
-      "note": "0 - -5 percent, the reduction of the learning poverty by the education spending"
+      "number": "0.1",
+      "note": "0 - -10 percent, the reduction of the learning poverty by the education spending"
     },
     {
       "context": [
@@ -624,13 +625,12 @@
         "trillion",
         "EUR",
         "person year per trillion EUR",
-        "factor",
         "assumed"
       ],
       "formula": "initial effort of a solution",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "initial effort",
         "person year",
         "assumed"
@@ -641,7 +641,7 @@
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "potential loss",
         "percent",
         "htp",
@@ -656,19 +656,19 @@
       "formula": "avoided welfare loss with a gain factor",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "potential gain",
         "billion",
         "htp",
         "assumed"
       ],
-      "number": "14.3",
-      "note": "0 - -0.11 * 1189.19 billion htp * 5 percent * 2.186364"
+      "number": "28.6",
+      "note": "0 - -0.11 * 1189.19 billion htp * 10 percent * 2.186364"
     },
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "potential loss",
         "trillion",
         "EUR",
@@ -679,14 +679,14 @@
       "formula": "avoided loss in trillion EUR",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "potential gain",
         "trillion",
         "EUR",
         "assumed"
       ],
-      "number": "0.0275",
-      "note": "0.55 trillion EUR potential loss * 5 percent loss reduction; the calculation uses the potential loss result of 0.55, so 0.0275 and not 0.027501 of the unrounded loss, which lie on both sides of the rounding edge"
+      "number": "0.055",
+      "note": "0.55 trillion EUR potential loss * 10 percent loss reduction; the calculation uses the potential loss result of 0.55"
     },
     {
       "context": [
@@ -819,7 +819,7 @@
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "potential gain",
         "billion",
         "htp",
@@ -830,20 +830,20 @@
       "formula": "probability range low",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "potential gain",
         "billion",
         "htp",
         "assumed",
         "variance low (system)"
       ],
-      "number": "9.53",
-      "note": "14.3 * 0.6667; the comparison rounds to two decimals, so 9.53"
+      "number": "19.07",
+      "note": "28.6 * 0.6667; the comparison rounds to two decimals, so 19.07"
     },
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "potential gain",
         "billion",
         "htp",
@@ -854,20 +854,20 @@
       "formula": "probability range high",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "potential gain",
         "billion",
         "htp",
         "assumed",
         "variance high (system)"
       ],
-      "number": "21.45",
-      "note": "14.3 * 1.5"
+      "number": "42.9",
+      "note": "28.6 * 1.5"
     },
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "initial effort",
         "person year",
         "assumed",
@@ -877,7 +877,7 @@
       "formula": "probability range low",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "initial effort",
         "person year",
         "assumed",
@@ -889,7 +889,7 @@
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "initial effort",
         "person year",
         "assumed",
@@ -899,7 +899,7 @@
       "formula": "probability range high",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "initial effort",
         "person year",
         "assumed",
@@ -911,7 +911,7 @@
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "loss reduction",
         "percent",
         "assumed",
@@ -921,19 +921,19 @@
       "formula": "probability range low",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "loss reduction",
         "percent",
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.02",
-      "note": "0.05 * 0.4"
+      "number": "0.04",
+      "note": "0.1 * 0.4"
     },
     {
       "context": [
         "education",
-        "spending",
+        "education spending",
         "loss reduction",
         "percent",
         "assumed",
@@ -943,14 +943,14 @@
       "formula": "probability range high",
       "words": [
         "education",
-        "spending",
+        "education spending",
         "loss reduction",
         "percent",
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.125",
-      "note": "0.05 * 2.5"
+      "number": "0.25",
+      "note": "0.1 * 2.5"
     }
   ]
 }
