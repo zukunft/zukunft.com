@@ -1030,6 +1030,30 @@ class test_values extends test_objects
     }
 
     /**
+     * the ranking values with the loss of the last problem in billion EUR instead of 1.8 trillion EUR, so that the
+     * loss column mixes two scalings of one measure
+     *
+     * @return value_list_ui the frontend ranking values with one loss of another scaling
+     */
+    function value_list_solution_prio_mixed_scaling_ui(): value_list_ui
+    {
+        $t_wrd = new test_words($this->env);
+        $t_trp = new test_triples($this->env);
+        $tl = new test_lib();
+        $lst = $this->value_list_of_rows(array_slice($this->solution_prio_rows(), 0, -1));
+        $lst->add($this->value_for_phrases([
+            $t_trp->proprietary_software()->phrase(),
+            $t_trp->potential_loss()->phrase(),
+            $t_wrd->word_billion()->phrase(),
+            $t_wrd->word_eur()->phrase(),
+            $t_wrd->word_assumed()->phrase()
+        ], 1800));
+        $lst->add($this->value_for_phrases($this->solution_prio_gain_phrases(
+            $t_trp->proprietary_software()->phrase(), $t_trp->free_software()->phrase(), true), 3));
+        return $tl->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * the ranking values plus the loss that the reason of the first problem causes, with the
      * phrases of solution_prio.json: the problem, the word "reason", the reason and the
      * potential loss, so that the column of the loss of the reason can be tested

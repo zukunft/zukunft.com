@@ -174,6 +174,19 @@ class import_tests
         json_fields::EX_VERB => verbs::KIND_OF_NAME,
         json_fields::EX_TO => 'low',
     ];
+    // an unnamed triple of the main data with the verb "is a", which the import names "Zurich (city)"
+    const array KNOWN_ZH_CITY = [
+        json_fields::EX_FROM => word_names::ZH,
+        json_fields::EX_VERB => verbs::IS_NAME,
+        json_fields::EX_TO => word_names::CITY,
+    ];
+    // the name of the link of KNOWN_ZH_CITY, which the import never gives the triple
+    const string KNOWN_ZH_CITY_LINK = 'Zurich is a city';
+    // the reason that json_last_error_msg gives for a json text that is not complete
+    const string JSON_SYNTAX_ERROR = 'Syntax error';
+    // a json text that is not complete and a json text that is valid json but no import json
+    const string JSON_NOT_COMPLETE = '{"words": [';
+    const string JSON_NO_OBJECT = '1';
     // the source of the democracy index table of wikipedia, which convert_wikipedia_table gives every row of the table
     const array DEMOCRACY_INDEX_SOURCE = [
         json_fields::NAME => 'Democracy Index 2006-2023 (Economist Intelligence Unit)',
@@ -1426,6 +1439,53 @@ class import_tests
         $declared = $knw->declare(self::KNOWN_LOW_VOLTAGE, $known_wrd, $known_trp);
         $t->assert($test_name, [$declared, array_column($known_wrd, json_fields::NAME), $known_trp],
             [triple_names::LOW_VOLTAGE, [$low[json_fields::EX_FROM], $low[json_fields::EX_TO]], [self::KNOWN_LOW_VOLTAGE]]);
+        // an unnamed triple has the name that the import generates, which is "<from> (<to>)" for the verb "is a"
+        $test_name = 'an unnamed triple of the verb is a has the name of the import';
+        $knw->add_json([json_fields::TRIPLES => [self::KNOWN_ZH_CITY]]);
+        $t->assert($test_name, $knw->triple(triple_names::CITY_ZH), self::KNOWN_ZH_CITY);
+        // negative: the name of the link is not the name of the triple
+        $test_name = '... but not the name of its link';
+        $t->assert($test_name, $knw->triple(self::KNOWN_ZH_CITY_LINK), []);
+        $test_name = '... which its declaration returns';
+        $zh_wrd = [];
+        $zh_trp = [];
+        $zh_name = $knw->declare(self::KNOWN_ZH_CITY, $zh_wrd, $zh_trp);
+        $t->assert($test_name, $zh_name, triple_names::CITY_ZH);
+
+        // a json file of the main data that cannot be read is reported with the reason
+        $test_name = 'a json text of the main data adds its phrases';
+        $knw_txt = new known_phrases();
+        $error = $knw_txt->add_json_text(json_encode([json_fields::WORDS => [[json_fields::NAME => word_names::AFRICA]]]));
+        $t->assert($test_name, $error, '');
+        $test_name = '... so that its words are known';
+        $t->assert_true($test_name, $knw_txt->has(word_names::AFRICA));
+        // negative: a json text that is not complete names the json error
+        $test_name = 'a json text that is not complete is reported';
+        $error = $knw_txt->add_json_text(self::JSON_NOT_COMPLETE);
+        $t->assert($test_name, $error, self::JSON_SYNTAX_ERROR);
+        // negative: valid json that is no object e.g. a number is no import json
+        $test_name = 'a json text that is no object is reported';
+        $error = $knw_txt->add_json_text(self::JSON_NO_OBJECT);
+        $t->assert($test_name, $error, known_phrases::NO_IMPORT_JSON);
+
+        // the main data is read from the cache, because reading the json files takes much longer
+        $test_name = 'the json files of the main data are cached';
+        $cac_path = test_files::CACHE_KNOWN_PHRASES;
+        $knw_files = new known_phrases();
+        $file_paths = $knw_files->json_files(test_paths::IMPORT_UNIT, []);
+        $knw_files->load_main_data(test_paths::IMPORT_UNIT, $cac_path, []);
+        $t->assert_false($test_name, $knw_files->is_outdated($cac_path, $file_paths));
+        $test_name = '... and read again from the cache';
+        $knw_cac = new known_phrases();
+        $t->assert_true($test_name, $knw_cac->from_cache($cac_path, $file_paths));
+        // negative: an added or a removed json file outdates the cache
+        $test_name = '... but not for another list of json files';
+        $other_paths = array_slice($file_paths, 1);
+        $t->assert_false($test_name, $knw_cac->from_cache($cac_path, $other_paths));
+        // negative: without the cache file the json files are read
+        $test_name = 'a missing cache of the main data is outdated';
+        unlink($cac_path);
+        $t->assert_true($test_name, $knw_cac->is_outdated($cac_path, $file_paths));
 
         $t->subheader($ts . 'convert');
 

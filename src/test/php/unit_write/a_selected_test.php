@@ -619,6 +619,8 @@ class a_selected_test extends all_unit_tests
             $msk_tests->run_start($this);
             // the gain per effort of the climate solutions with the ECB 2023 exchange rate 1.0813
             $msk_tests->run_global_warming_solutions_csv($this);
+            // the initial effort in million person year shown in the person year column of the populism solutions
+            $msk_tests->run_populism_solutions_table($this);
             // the view of the triple 15-year, which was a word before the split of the joined words
             // not named $cfg, because the global backend config $cfg is declared in this function above
             $msk_ctx = $msk_tests->context($this);

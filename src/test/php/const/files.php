@@ -32,6 +32,7 @@
 
 namespace Zukunft\ZukunftCom\test\php\const;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\test\php\unit_read\term_read_tests;
@@ -428,6 +429,8 @@ class files
     CONST string DOCS_PINNED_ID_FINDINGS = test_paths::DOCS . 'pinned_id_findings' . self::MD;
     // the timeouts of the last saved test run, written by bin/test_timeouts.php
     CONST string DOCS_TEST_TIMEOUTS = test_paths::DOCS . 'test_timeouts' . self::MD;
+    // the cache of the known phrases of the unit test import files, which the unit test removes again
+    CONST string CACHE_KNOWN_PHRASES = paths::CACHE . 'known_phrases_test' . self::JSON;
     CONST string DOCS_TRANSLATION_FINDINGS = test_paths::DOCS . 'translation_findings' . self::MD;
 
 
@@ -580,6 +583,7 @@ class files
     // json files with sample data that only the full load of test/test_full_load.php imports
     CONST string IMPORT_AI_DEMAND = test_paths::IMPORT . 'ai_demand' . self::JSON;
     CONST string IMPORT_AI_MEDIATED_COMMUNICATION = test_paths::IMPORT . 'ai_mediated_communication' . self::JSON;
+    CONST string IMPORT_AI_VALUE_PER_CAPITA = test_paths::IMPORT . 'ai_value_per_capita' . self::JSON;
     CONST string IMPORT_ALMENDE = test_paths::IMPORT . 'almende' . self::JSON;
     CONST string IMPORT_ANSER_TRUST_VS_FEAR = test_paths::IMPORT . 'anser_trush_vs_fear' . self::JSON;
     CONST string IMPORT_ATTENTION_DISTRIBUTION_WEALTH_POLITICS_COMMENTS = test_paths::IMPORT . 'attention_distribution_wealth_politics_comments' . self::JSON;
@@ -847,6 +851,7 @@ class files
         self::IMPORT_CH_NEWS_ADVERB_MARKET,
         self::IMPORT_BACKFIRE_EFFECT,
         self::IMPORT_TAX_EFFECTS,
+        self::IMPORT_AI_VALUE_PER_CAPITA,
     ];
 
 

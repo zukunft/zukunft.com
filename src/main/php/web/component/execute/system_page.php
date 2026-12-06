@@ -311,6 +311,7 @@ class system_page extends component
         'step' => triples::FIELD_STEP,
         'value_phrases' => triples::FIELD_VALUE_PHRASES,
         'confidence' => words::CONFIDENCE,
+        'converted' => words::CONVERTED,
         'quotation_unit' => triples::QUOTATION_UNIT,
         'slider' => triples::CALCULATOR_SLIDER,
         'preset' => triples::CALCULATOR_PRESET,
@@ -371,6 +372,7 @@ class system_page extends component
         msg_id::CALCULATOR_CHECK_DIFFERS,
         msg_id::FIELD_TAG_MEASURED,
         msg_id::FIELD_TAG_ASSUMED,
+        msg_id::QUALITY_MARK_CONVERTED,
     ];
 
     /**
@@ -1255,7 +1257,9 @@ class system_page extends component
     }
 
     /**
-     * the jobs of the requesting user with the pending jobs on top and the buttons to downgrade or cancel a job
+     * the job dashboard of the requesting user: the active jobs in the order of their start and below them the last
+     * ended jobs, whose number is the number of the initial entries of a list (job_list::ended_limit), with the
+     * buttons to downgrade or cancel an active job
      *
      * @param user_message $msg with the requesting user to report a problem of the job load
      * @param int $msk_id the id of the shown view, so that a job button returns to this view
@@ -1268,7 +1272,7 @@ class system_page extends component
         if (!$test_mode) {
             $jobs->load_by_user($msg);
         }
-        return $jobs->display_with_actions($this->is_admin($msg), $msk_id);
+        return $jobs->display_dashboard($this->is_admin($msg), $msk_id, job_list::ended_limit($msg));
     }
 
     /**

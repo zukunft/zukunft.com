@@ -1,0 +1,93 @@
+---
+# the settings of a zukunft.com pod; test.yml and prod.yml set the environment and the branch,
+# the inventory sets the host specific values e.g. zukunft_this_url and the vault the secrets
+
+# prod, test or dev and the branch that matches it: master, release or develop
+zukunft_env: test
+zukunft_branch: release
+
+# false for the parts that a provider playbook manages itself
+zukunft_manage_packages: true
+zukunft_manage_database: true
+zukunft_manage_apache: true
+zukunft_manage_jobs: true
+
+# the php extensions of composer.json and the tools of the install
+zukunft_packages:
+  - git
+  - unzip
+  - composer
+  - libapache2-mod-php
+  - php-cli
+  - php-pgsql
+  - php-mysql
+  - php-yaml
+  - php-curl
+  - php-xml
+  - php-mbstring
+  - php-zip
+
+# postgres or mariadb
+zukunft_db: postgres
+# the packages that the database modules of ansible need
+zukunft_db_tool_packages:
+  postgres: [python3-psycopg2, acl]
+  mariadb: [python3-pymysql]
+# the servers; empty if the provider installs apache and the database
+zukunft_server_packages: "{{ ['apache2'] + {'postgres': ['postgresql', 'postgresql-contrib'], 'mariadb': ['mariadb-server']}[zukunft_db] }}"
+
+zukunft_repo: https://github.com/zukunft/zukunft.com
+# the docroot, because the program uses absolute urls e.g. /api/
+zukunft_www_root: /var/www/html
+# the git repository outside the docroot, so that /.git cannot be downloaded
+zukunft_git_dir: /var/lib/zukunft.git
+zukunft_web_user: www-data
+zukunft_pod_name: zukunft.com
+zukunft_this_url: "http://{{ inventory_hostname }}/"
+zukunft_sys_log_url: ""
+
+# the database of the pod (the password is in the vault)
+zukunft_db_name: zukunft
+zukunft_db_user: zukunft
+zukunft_db_host: localhost
+zukunft_db_port: "{{ {'postgres': 5432, 'mariadb': 3306}[zukunft_db] }}"
+# the socket that the role uses to create the mariadb user as the mariadb root of Debian
+zukunft_mariadb_socket: /run/mysqld/mysqld.sock
+
+# use the database as cache and the max age of a data cache, as in .env.example
+zukunft_cache: database
+zukunft_cache_time: "'-1 day'"
+
+# true only for the first run: writes the .env and creates the tables and the initial users
+zukunft_initial_install: false
+# true to allow the initial install on a database that already has tables, which reset_db.php recreates
+zukunft_reset_existing_db: false
+# true to run test/test.php, which recreates the database and takes about an hour; never on prod
+zukunft_run_tests: false
+
+# the server admin page: the allowed ips and the logins (the passwords are in the vault)
+zukunft_server_admin_ip: 127.0.0.1
+zukunft_server_admin_user: admin
+zukunft_server_admin_2_user: ""
+zukunft_server_admin_2_ip_from: ""
+zukunft_server_admin_2_ip_to: ""
+zukunft_server_admin_3_user: ""
+zukunft_server_admin_3_ip_from: ""
+zukunft_server_admin_3_ip_to: ""
+zukunft_server_admin_mail: ""
+
+# the initial users, created once by reset_db.php (the passwords are in the vault)
+zukunft_admin_user: admin
+zukunft_admin_mail: ""
+zukunft_co_admin_user: deputy
+zukunft_co_admin_mail: ""
+zukunft_user_name: ""
+zukunft_user_mail: ""
+zukunft_co_user_name: ""
+zukunft_co_user_mail: ""
+
+# the account that sends the signup and password reset mails; without a host php mail() is used
+zukunft_signup_mail: ""
+zukunft_signup_mail_host: ""
+zukunft_signup_mail_port: 587
+zukunft_signup_mail_user: ""

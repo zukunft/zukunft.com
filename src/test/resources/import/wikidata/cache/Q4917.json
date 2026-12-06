@@ -4,8 +4,8 @@
             "pageid": 5869,
             "ns": 0,
             "title": "Q4917",
-            "lastrevid": 2575173258,
-            "modified": "2026-11-26T15:07:15Z",
+            "lastrevid": 2578288969,
+            "modified": "2026-12-05T18:31:22Z",
             "type": "item",
             "id": "Q4917",
             "labels": {
@@ -119,7 +119,7 @@
                 },
                 "el": {
                     "language": "el",
-                    "value": "δολάριο Ηνωμένες Πολιτείες"
+                    "value": "δολάριο Ηνωμένων Πολιτειών"
                 },
                 "eo": {
                     "language": "eo",
@@ -897,7 +897,7 @@
                 },
                 "el": {
                     "language": "el",
-                    "value": "νομισματική μονάδα των Ηνωμένες Πολιτείες"
+                    "value": "νομισματική μονάδα των ΗΠΑ"
                 },
                 "pa": {
                     "language": "pa",
@@ -1426,15 +1426,15 @@
                 "el": [
                     {
                         "language": "el",
-                        "value": "δολάριο Ηνωμένες Πολιτείες της Αμερικής"
-                    },
-                    {
-                        "language": "el",
-                        "value": "δολάριο Ηνωμένες Πολιτείες Αμερικής"
-                    },
-                    {
-                        "language": "el",
                         "value": "δολάριο ΗΠΑ"
+                    },
+                    {
+                        "language": "el",
+                        "value": "δολάριο Ηνωμένων Πολιτειών της Αμερικής"
+                    },
+                    {
+                        "language": "el",
+                        "value": "δολάριο Ηνωμένων Πολιτειών Αμερικής"
                     }
                 ],
                 "la": [
@@ -7394,6 +7394,12 @@
                     "title": "美圆",
                     "badges": [],
                     "url": "https://wuu.wikipedia.org/wiki/%E7%BE%8E%E5%9C%86"
+                },
+                "mgwiki": {
+                    "site": "mgwiki",
+                    "title": "Dôlara amerikana",
+                    "badges": [],
+                    "url": "https://mg.wikipedia.org/wiki/D%C3%B4lara_amerikana"
                 }
             }
         }

@@ -9,7 +9,7 @@
       "description": "the page phrase of the loss calculator of populism, which finds the lists and the texts of the page through populism loss"
     }
   ],
-  "description": "The calculator page of the potential loss of the populism row of the start page: 4 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 3.63 % that populism costs. The growth gap of the real GDP per capita after a populist leader takes office (Funke, Schularick and Trebesch) is compounded over the years to the gap of the GDP level, applied to the share of the world GDP governed by populists and multiplied by the world GDP; the growth gap, the years and the governed share are inputs with a slider.",
+  "description": "The calculator page of the potential loss of the populism row of the start page: 5.86 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 5.32 % that populism costs. The growth gap of the real GDP per capita after a populist leader takes office (Funke, Schularick and Trebesch) is compounded over the years to the gap of the GDP level, applied to the share of the world GDP governed by populists; added are the losses of the solutions of other problems that populism blocks: the avoidable loss of global warming where populists govern and the deaths of the cut of the USAID funding (Cavalcanti et al. 2025) valued with the health loss. The sum is multiplied by the world GDP; the growth gap, the years, the governed share and the deaths of the aid cut are inputs with a slider.",
   "words": [
     {
       "name": "populism"
@@ -145,6 +145,30 @@
     },
     {
       "name": "model"
+    },
+    {
+      "name": "climate"
+    },
+    {
+      "name": "reduction"
+    },
+    {
+      "name": "health"
+    },
+    {
+      "name": "death"
+    },
+    {
+      "name": "aid"
+    },
+    {
+      "name": "cut"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "total"
     }
   ],
   "triples": [
@@ -428,8 +452,85 @@
       "to": "world GDP"
     },
     {
+      "name": "populism loss climate damage share",
+      "description": "the share of the world GDP that global warming costs per year, the number of the global warming row of the start page",
+      "from": "climate",
+      "verb": "can cause",
+      "to": "GDP loss"
+    },
+    {
+      "name": "populism loss climate reduction",
+      "description": "the share of the loss of global warming that the climate solutions of the start page avoid together",
+      "from": "reduction",
+      "verb": "of",
+      "to": "climate"
+    },
+    {
+      "name": "populism loss climate share",
+      "description": "the share of the world GDP lost per year because populist leaders block the climate solutions in the countries that they govern: the avoidable part of the global warming loss times the governed share",
+      "from": "populist leader",
+      "verb": "can cause",
+      "to": "climate"
+    },
+    {
+      "name": "populism loss aid cut",
+      "description": "the cut of the development aid of the United States by its populist government in 2025, which ended most of the programmes of USAID",
+      "from": "cut",
+      "verb": "of",
+      "to": "aid"
+    },
+    {
+      "name": "populism loss aid cut deaths",
+      "description": "the additional deaths in million up to 2030 that the cut of the USAID funding causes",
+      "from": "populism loss aid cut",
+      "verb": "can cause",
+      "to": "death"
+    },
+    {
+      "name": "populism loss aid cut years",
+      "description": "the years over which the additional deaths of the aid cut are counted",
+      "from": "year",
+      "verb": "of",
+      "to": "populism loss aid cut"
+    },
+    {
+      "name": "populism loss world deaths",
+      "description": "the deaths in the world per year in million",
+      "from": "death",
+      "verb": "of",
+      "to": "world"
+    },
+    {
+      "name": "populism loss aid cut death share",
+      "description": "the additional deaths per year of the aid cut as share of the deaths in the world per year",
+      "from": "share",
+      "verb": "of",
+      "to": "death"
+    },
+    {
+      "name": "populism loss health damage share",
+      "description": "the share of the world GDP that ill health costs per year, the number of the health row of the start page",
+      "from": "health",
+      "verb": "can cause",
+      "to": "GDP loss"
+    },
+    {
+      "name": "populism loss health share",
+      "description": "the share of the world GDP lost per year by the deaths of the aid cut: the health loss share times the share of the deaths that the aid cut adds",
+      "from": "populist leader",
+      "verb": "can cause",
+      "to": "death"
+    },
+    {
+      "name": "populism loss total share",
+      "description": "the populism loss as share of the world GDP: the GDP lost by the lower growth under populist leaders plus the losses of the climate solutions that they block and of the deaths of the aid cut",
+      "from": "total",
+      "verb": "of",
+      "to": "populism loss"
+    },
+    {
       "name": "populism loss per year",
-      "description": "the potential loss of populism in trillion EUR per year: the share of the world GDP lost times the world GDP",
+      "description": "the potential loss of populism in trillion EUR per year: the total share of the world GDP lost times the world GDP",
       "from": "populism loss",
       "verb": "kind of",
       "to": "annual"
@@ -453,6 +554,12 @@
       "to": "number with limits"
     },
     {
+      "name": "field populism loss aid cut deaths",
+      "from": "populism loss aid cut deaths",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
       "name": "populism loss label",
       "description": "Potential loss of populism",
       "from": "populism loss",
@@ -461,21 +568,21 @@
     },
     {
       "name": "populism loss hint",
-      "description": "The populism row of the start page shows a potential loss of 4 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 3.63 % that populism costs. This page shows how the 3.63 % are built and lets you change the drivers.",
+      "description": "The populism row of the start page shows a potential loss of 5.86 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 5.32 % that populism costs by the lower growth, the blocked climate solutions and the deaths of the aid cut. This page shows how the 5.32 % are built and lets you change the drivers.",
       "from": "populism loss",
       "verb": "has a",
       "to": "calculator hint"
     },
     {
       "name": "populism loss more",
-      "description": "How much does populism cost the world economy each year? Funke, Schularick and Trebesch compare the 51 populist presidents and prime ministers in 60 countries since 1900 with the normal years of the same countries: in the 15 years after a populist takes office the real GDP per capita grows by about 1 percentage point per year less {source:Populist Leaders and the Economy (American Economic Review 2023)}. Compounded over the years this growth gap becomes a gap of the GDP level of the country. In 2018 more than 25 % of the 60 countries were ruled by populists; the calculator assumes that the same share of the world GDP is governed by populists and applies the level gap to it. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of populism in trillion EUR per year, the number of the start page table. Change the growth gap, the years and the governed share with the sliders.",
+      "description": "How much does populism cost the world economy each year? Funke, Schularick and Trebesch compare the 51 populist presidents and prime ministers in 60 countries since 1900 with the normal years of the same countries: in the 15 years after a populist takes office the real GDP per capita grows by about 1 percentage point per year less {source:Populist Leaders and the Economy (American Economic Review 2023)}. Compounded over the years this growth gap becomes a gap of the GDP level of the country. In 2018-2019 leaders with a populist governing strategy controlled 32 % of the world GDP {source:Kleinfeld (2023) How Does Business Fare Under Populism}, more than 30 % according to the authors of the growth gap {source:Funke, Trebesch & Schularick (2024) The Economic Consequences of Populism}; the calculator applies the level gap to this share. Populism also blocks the solutions of other problems: where populists govern, the climate solutions of the start page are not done, and the cut of the USAID funding by the populist government of the United States in 2025 causes about 14 million additional deaths up to 2030 {source:Cavalcanti et al. (2025) USAID defunding}, 4.2 % of the deaths in the world {source:WHO (2020) The top 10 causes of death}; the page adds these losses of the global warming and the health rows. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of populism in trillion EUR per year, the number of the start page table. Change the growth gap, the years, the governed share and the deaths of the aid cut with the sliders.",
       "from": "populism loss",
       "verb": "has a",
       "to": "calculator more"
     },
     {
       "name": "populism loss sources",
-      "description": "{source:Populist Leaders and the Economy (American Economic Review 2023)}{source:IMF World Economic Outlook 2024}",
+      "description": "{source:Populist Leaders and the Economy (American Economic Review 2023)}{source:Kleinfeld (2023) How Does Business Fare Under Populism}{source:Funke, Trebesch & Schularick (2024) The Economic Consequences of Populism}{source:Cavalcanti et al. (2025) USAID defunding}{source:WHO (2020) The top 10 causes of death}{source:IMF World Economic Outlook 2024}",
       "from": "populism loss",
       "verb": "has a",
       "to": "calculator sources"
@@ -573,7 +680,7 @@
     },
     {
       "name": "populism loss input governed share hint",
-      "description": "In 2018 more than 25 % of the 60 countries of the study were ruled by populists, 16 countries from the United States and India to Hungary {source:Populist Leaders and the Economy (American Economic Review 2023)}; the share of the world GDP is assumed to be the same",
+      "description": "In 2018-2019 leaders with a populist governing strategy controlled 32 % of the world GDP {source:Kleinfeld (2023) How Does Business Fare Under Populism}; in 2018 16 of the 60 countries of the growth study, from the United States and India to Hungary, were ruled by populists, more than 25 % of the countries and more than 30 % of the global GDP {source:Funke, Trebesch & Schularick (2024) The Economic Consequences of Populism}",
       "from": "populism loss input governed share",
       "verb": "has a",
       "to": "calculator hint"
@@ -589,6 +696,38 @@
       "from": "populism loss input governed share",
       "verb": "is follower of",
       "to": "populism loss input aftermath"
+    },
+    {
+      "name": "populism loss input aid cut deaths",
+      "from": "populism loss inputs",
+      "verb": "has a",
+      "to": "populism loss aid cut deaths"
+    },
+    {
+      "name": "populism loss input aid cut deaths label",
+      "description": "Additional deaths of the USAID cut up to 2030 in million",
+      "from": "populism loss input aid cut deaths",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss input aid cut deaths hint",
+      "description": "The cut of the USAID funding by 83 % in 2025 causes 14.05 million additional deaths up to 2030, 4.5 million of them children younger than five; 95 % range 8.5 to 19.6 million {source:Cavalcanti et al. (2025) USAID defunding}",
+      "from": "populism loss input aid cut deaths",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss input aid cut deaths slider",
+      "from": "populism loss input aid cut deaths",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "populism loss input aid cut deaths order",
+      "from": "populism loss input aid cut deaths",
+      "verb": "is follower of",
+      "to": "populism loss input governed share"
     },
     {
       "name": "populism loss assumptions",
@@ -624,6 +763,136 @@
       "to": "calculator hint"
     },
     {
+      "name": "populism loss assumption climate damage share",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "populism loss climate damage share"
+    },
+    {
+      "name": "populism loss assumption climate damage share label",
+      "description": "Loss of global warming per year",
+      "from": "populism loss assumption climate damage share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption climate damage share hint",
+      "description": "Share of the world GDP, the number of the global warming row of the start page",
+      "from": "populism loss assumption climate damage share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss assumption climate damage share order",
+      "from": "populism loss assumption climate damage share",
+      "verb": "is follower of",
+      "to": "populism loss assumption world GDP"
+    },
+    {
+      "name": "populism loss assumption climate reduction",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "populism loss climate reduction"
+    },
+    {
+      "name": "populism loss assumption climate reduction label",
+      "description": "Loss avoided by the climate solutions",
+      "from": "populism loss assumption climate reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption climate reduction hint",
+      "description": "Share of the loss of global warming that the climate solutions of the start page avoid together",
+      "from": "populism loss assumption climate reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss assumption climate reduction order",
+      "from": "populism loss assumption climate reduction",
+      "verb": "is follower of",
+      "to": "populism loss assumption climate damage share"
+    },
+    {
+      "name": "populism loss assumption health damage share",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "populism loss health damage share"
+    },
+    {
+      "name": "populism loss assumption health damage share label",
+      "description": "Loss of ill health per year",
+      "from": "populism loss assumption health damage share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption health damage share hint",
+      "description": "Share of the world GDP, the number of the health row of the start page as calculated by its loss calculator",
+      "from": "populism loss assumption health damage share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss assumption health damage share order",
+      "from": "populism loss assumption health damage share",
+      "verb": "is follower of",
+      "to": "populism loss assumption climate reduction"
+    },
+    {
+      "name": "populism loss assumption aid cut years",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "populism loss aid cut years"
+    },
+    {
+      "name": "populism loss assumption aid cut years label",
+      "description": "Years of the aid cut deaths",
+      "from": "populism loss assumption aid cut years",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption aid cut years hint",
+      "description": "The years 2025 to 2030 of the projection of the additional deaths",
+      "from": "populism loss assumption aid cut years",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss assumption aid cut years order",
+      "from": "populism loss assumption aid cut years",
+      "verb": "is follower of",
+      "to": "populism loss assumption health damage share"
+    },
+    {
+      "name": "populism loss assumption world deaths",
+      "from": "populism loss assumptions",
+      "verb": "has a",
+      "to": "populism loss world deaths"
+    },
+    {
+      "name": "populism loss assumption world deaths label",
+      "description": "Deaths in the world per year in million",
+      "from": "populism loss assumption world deaths",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss assumption world deaths hint",
+      "description": "55.4 million deaths in the world in 2019 {source:WHO (2020) The top 10 causes of death}",
+      "from": "populism loss assumption world deaths",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss assumption world deaths order",
+      "from": "populism loss assumption world deaths",
+      "verb": "is follower of",
+      "to": "populism loss assumption aid cut years"
+    },
+    {
       "name": "populism loss headline",
       "from": "populism loss",
       "verb": "has a",
@@ -638,7 +907,7 @@
     },
     {
       "name": "populism loss headline hint",
-      "description": "A populist leader lowers the real GDP per capita growth by {result:populism loss growth gap:2} percentage points per year; after {result:populism loss aftermath:0} years the GDP of the country is {result:populism loss level gap:1} % below the path without the populist. With {result:populism loss governed share:0} % of the world GDP governed by populists the world loses {result:populism loss GDP share:2} % of its GDP or {result:populism loss per year:1} trillion EUR per year. The start page table shows 4 trillion EUR per year, the world GDP of 110.05 trillion EUR times 3.63 %.",
+      "description": "A populist leader lowers the real GDP per capita growth by {result:populism loss growth gap:2} percentage points per year; after {result:populism loss aftermath:0} years the GDP of the country is {result:populism loss level gap:1} % below the path without the populist. With {result:populism loss governed share:0} % of the world GDP governed by populists the world loses {result:populism loss GDP share:2} % of its GDP by the lower growth, {result:populism loss climate share:2} % by the blocked climate solutions and {result:populism loss health share:2} % by the deaths of the aid cut, together {result:populism loss total share:2} % or {result:populism loss per year:2} trillion EUR per year. The start page table shows 5.86 trillion EUR per year, the world GDP of 110.05 trillion EUR times 5.32 %.",
       "from": "populism loss headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -767,7 +1036,7 @@
     },
     {
       "name": "populism loss row GDP share label",
-      "description": "Share of the world GDP lost per year",
+      "description": "Share of the world GDP lost by the lower growth",
       "from": "populism loss row GDP share",
       "verb": "has a",
       "to": "calculator label"
@@ -784,6 +1053,110 @@
       "from": "populism loss row GDP share",
       "verb": "is follower of",
       "to": "populism loss row level gap"
+    },
+    {
+      "name": "populism loss row climate share",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "populism loss climate share"
+    },
+    {
+      "name": "populism loss row climate share label",
+      "description": "Share of the world GDP lost by the blocked climate solutions",
+      "from": "populism loss row climate share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row climate share hint",
+      "description": "the loss of global warming times the share that the climate solutions avoid times the share of the world GDP governed by populists",
+      "from": "populism loss row climate share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row climate share order",
+      "from": "populism loss row climate share",
+      "verb": "is follower of",
+      "to": "populism loss row GDP share"
+    },
+    {
+      "name": "populism loss row aid cut death share",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "populism loss aid cut death share"
+    },
+    {
+      "name": "populism loss row aid cut death share label",
+      "description": "Deaths added by the aid cut",
+      "from": "populism loss row aid cut death share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row aid cut death share hint",
+      "description": "the additional deaths divided by the years, as share of the deaths in the world per year",
+      "from": "populism loss row aid cut death share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row aid cut death share order",
+      "from": "populism loss row aid cut death share",
+      "verb": "is follower of",
+      "to": "populism loss row climate share"
+    },
+    {
+      "name": "populism loss row health share",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "populism loss health share"
+    },
+    {
+      "name": "populism loss row health share label",
+      "description": "Share of the world GDP lost by the deaths of the aid cut",
+      "from": "populism loss row health share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row health share hint",
+      "description": "the loss of ill health times the share of the deaths that the aid cut adds",
+      "from": "populism loss row health share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row health share order",
+      "from": "populism loss row health share",
+      "verb": "is follower of",
+      "to": "populism loss row aid cut death share"
+    },
+    {
+      "name": "populism loss row total share",
+      "from": "populism loss rows share",
+      "verb": "has a",
+      "to": "populism loss total share"
+    },
+    {
+      "name": "populism loss row total share label",
+      "description": "Share of the world GDP lost per year",
+      "from": "populism loss row total share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "populism loss row total share hint",
+      "description": "the lower growth plus the blocked climate solutions plus the deaths of the aid cut",
+      "from": "populism loss row total share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "populism loss row total share order",
+      "from": "populism loss row total share",
+      "verb": "is follower of",
+      "to": "populism loss row health share"
     },
     {
       "name": "populism loss rows loss",
@@ -839,7 +1212,7 @@
     },
     {
       "name": "populism loss row per year hint",
-      "description": "trillion EUR per year; the start page table shows 4, the world GDP of 110.05 trillion EUR times 3.63 %",
+      "description": "trillion EUR per year; the start page table shows 5.86, the world GDP of 110.05 trillion EUR times 5.32 %",
       "from": "populism loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -884,7 +1257,7 @@
     },
     {
       "name": "populism loss note growth gap",
-      "description": "Funke, Schularick and Trebesch identify 51 populist presidents and prime ministers in 60 countries from 1900 to 2020, which cover more than 95 % of the world GDP. In the 15 years after a populist comes to power the real GDP per capita grows by 1.04 percentage points per year less than in the normal years in a simple OLS regression, by 0.81 with country and year fixed effects and by 0.73 with macroeconomic controls; for the first 5 years the gap is 0.97, 1.01 and 0.81 percentage points. Compared to a synthetic doppelganger without a populist the GDP per capita is more than 10 % lower after 15 years {source:Populist Leaders and the Economy (American Economic Review 2023)}, less than the 14.5 % that the compounded 1.04 percentage points give. With the other inputs unchanged the 10 % would give a loss of about 2.8 trillion EUR per year and the 0.81 percentage points of the fixed effects model about 3.2 trillion EUR.",
+      "description": "Funke, Schularick and Trebesch identify 51 populist presidents and prime ministers in 60 countries from 1900 to 2020, which cover more than 95 % of the world GDP. In the 15 years after a populist comes to power the real GDP per capita grows by 1.04 percentage points per year less than in the normal years in a simple OLS regression, by 0.81 with country and year fixed effects and by 0.73 with macroeconomic controls; for the first 5 years the gap is 0.97, 1.01 and 0.81 percentage points. Compared to a synthetic doppelganger without a populist the GDP per capita is more than 10 % lower after 15 years {source:Populist Leaders and the Economy (American Economic Review 2023)}, less than the 14.5 % that the compounded 1.04 percentage points give. With the other inputs unchanged the 10 % would give a loss of about 4.3 trillion EUR per year and the 0.81 percentage points of the fixed effects model about 4.8 trillion EUR.",
       "from": "populism loss notes",
       "verb": "has a",
       "to": "populism loss growth gap"
@@ -898,7 +1271,7 @@
     },
     {
       "name": "populism loss note model limits",
-      "description": "the gap of the GDP level at the end of the years is applied to the whole share of the world GDP governed by populists, as if every populist government had been in office for all the years; a government that has just taken office has lost less so far; the growth gap is constant and compounds every year; the share of the world GDP is assumed equal to the share of the countries ruled by populists, although the countries differ in size; the growth gap is the average of the populist episodes since 1900 and not an estimate for a single country; costs beyond the GDP, e.g. of the institutional erosion or of the health effects, are not counted",
+      "description": "the gap of the GDP level at the end of the years is applied to the whole share of the world GDP governed by populists, as if every populist government had been in office for all the years; a government that has just taken office has lost less so far; the growth gap is constant and compounds every year; the share of the world GDP governed by populists is the share of 2018-2019 and changes with every election; the growth gap is the average of the populist episodes since 1900 and not an estimate for a single country; of the losses that populism causes in other problems only two are counted, the climate solutions blocked where populists govern and the deaths of the USAID cut, and both are also counted in the global warming and the health rows, so the sum of the rows counts them twice; a death of the aid cut is valued with the average share of the health loss per death, although the aid cut mostly kills children and the health loss counts mostly the lost working time; other costs, e.g. of the institutional erosion, of the higher excess mortality in a pandemic or of the blocked solutions of the other problems, are not counted",
       "from": "populism loss notes",
       "verb": "has a",
       "to": "model limits"
@@ -939,11 +1312,54 @@
       ]
     },
     {
+      "name": "populism loss climate share formula",
+      "description": "the share of the world GDP lost by the blocked climate solutions: the loss of global warming times the share of it that the climate solutions avoid times the share of the world GDP governed by populists",
+      "expression": "\"populism loss climate share\",\"percent\" = \"populism loss climate damage share\" * \"populism loss climate reduction\" * \"populism loss governed share\"",
+      "latex": "\\text{populism loss climate share} = \\text{populism loss climate damage share} \\cdot \\text{populism loss climate reduction} \\cdot \\text{populism loss governed share}",
+      "assigned": [
+        "populism loss climate damage share",
+        "populism loss climate reduction",
+        "populism loss governed share"
+      ]
+    },
+    {
+      "name": "populism loss aid cut death share formula",
+      "description": "the additional deaths per year of the aid cut as share of the deaths in the world per year",
+      "expression": "\"populism loss aid cut death share\",\"percent\" = \"populism loss aid cut deaths\" / \"populism loss aid cut years\" / \"populism loss world deaths\"",
+      "latex": "\\text{populism loss aid cut death share} = \\frac{\\text{populism loss aid cut deaths}}{\\text{populism loss aid cut years} \\cdot \\text{populism loss world deaths}}",
+      "assigned": [
+        "populism loss aid cut deaths",
+        "populism loss aid cut years",
+        "populism loss world deaths"
+      ]
+    },
+    {
+      "name": "populism loss health share formula",
+      "description": "the share of the world GDP lost by the deaths of the aid cut: the loss of ill health times the share of the deaths that the aid cut adds",
+      "expression": "\"populism loss health share\",\"percent\" = \"populism loss health damage share\" * \"populism loss aid cut death share\"",
+      "latex": "\\text{populism loss health share} = \\text{populism loss health damage share} \\cdot \\text{populism loss aid cut death share}",
+      "assigned": [
+        "populism loss health damage share",
+        "populism loss aid cut death share"
+      ]
+    },
+    {
+      "name": "populism loss total share formula",
+      "description": "the share of the world GDP lost per year: the lower growth under populist leaders plus the blocked climate solutions plus the deaths of the aid cut",
+      "expression": "\"populism loss total share\",\"percent\" = \"populism loss GDP share\" + \"populism loss climate share\" + \"populism loss health share\"",
+      "latex": "\\text{populism loss total share} = \\text{populism loss GDP share} + \\text{populism loss climate share} + \\text{populism loss health share}",
+      "assigned": [
+        "populism loss GDP share",
+        "populism loss climate share",
+        "populism loss health share"
+      ]
+    },
+    {
       "name": "populism loss per year formula",
-      "description": "the potential loss of populism in trillion EUR per year: the share of the world GDP lost times the world GDP",
-      "expression": "\"populism loss per year\",\"trillion\",\"EUR\" = \"populism loss GDP share\" * \"world GDP\"",
-      "latex": "\\text{populism loss per year} = \\text{populism loss GDP share} \\cdot \\text{world GDP}",
-      "assigned_word": "populism loss GDP share"
+      "description": "the potential loss of populism in trillion EUR per year: the total share of the world GDP lost times the world GDP",
+      "expression": "\"populism loss per year\",\"trillion\",\"EUR\" = \"populism loss total share\" * \"world GDP\"",
+      "latex": "\\text{populism loss per year} = \\text{populism loss total share} \\cdot \\text{world GDP}",
+      "assigned_word": "populism loss total share"
     }
   ],
   "sources": [
@@ -953,6 +1369,26 @@
       "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
       "doi": "10.1257/aer.20202045",
       "type": "PDF"
+    },
+    {
+      "name": "Kleinfeld (2023) How Does Business Fare Under Populism",
+      "description": "Kleinfeld, R. (2023): How Does Business Fare Under Populism? Carnegie Endowment for International Peace, 13 June 2023. By 2018-2019 leaders who used populist governing strategies led one out of every seven countries that held elections and controlled 32 percent of the world GDP.",
+      "url": "https://carnegieendowment.org/research/2023/06/how-does-business-fare-under-populism?lang=en"
+    },
+    {
+      "name": "Funke, Trebesch & Schularick (2024) The Economic Consequences of Populism",
+      "description": "Funke, M., Trebesch, C., Schularick, M. (2024): The Economic Consequences of Populism. Kiel Focus, Kiel Institute for the World Economy, September 2024, also published in Foreign Affairs on 26 September 2024. A record high came in 2018, with 16 of the 60 countries of the study, representing more than 30 percent of the global GDP, governed by populists.",
+      "url": "https://www.kielinstitut.de/publications/kiel-focus/the-economic-consequences-of-populism/"
+    },
+    {
+      "name": "Cavalcanti et al. (2025) USAID defunding",
+      "description": "Cavalcanti, D. M. et al. (2025): Evaluating the impact of two decades of USAID interventions and projecting the effects of defunding on mortality up to 2030: a retrospective impact evaluation and forecasting analysis. The Lancet 406(10500), 283-294. The USAID funding of 2001-2021 is associated with 91 million averted deaths; the cut of 83 % of the programmes in 2025 could cause 14.05 million additional deaths up to 2030 (95 % range 8.5 to 19.6 million), 4.5 million of them children younger than five.",
+      "doi": "10.1016/S0140-6736(25)01186-9"
+    },
+    {
+      "name": "WHO (2020) The top 10 causes of death",
+      "description": "World Health Organization (2020): The top 10 causes of death, fact sheet. 55.4 million deaths worldwide in 2019.",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/the-top-10-causes-of-death"
     },
     {
       "name": "IMF World Economic Outlook 2024",
@@ -1026,10 +1462,59 @@
     },
     {
       "words": [
+        "field limit up",
+        "populism loss aid cut deaths"
+      ],
+      "number": 30
+    },
+    {
+      "words": [
+        "field limit down",
+        "populism loss aid cut deaths"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "populism loss aid cut deaths"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
         "calculator decimals",
         "populism loss level gap"
       ],
       "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss climate share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss aid cut death share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss health share"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "populism loss total share"
+      ],
+      "number": 2
     },
     {
       "words": [
@@ -1072,9 +1557,67 @@
         "populism loss 2026",
         "populism loss governed share"
       ],
-      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
-      "description": "assumed equal to the more than 25 percent of the 60 countries of Funke, Schularick and Trebesch that were ruled by populists in 2018, which is a share of the countries and not of the GDP; with the measured growth gap and the 15 years it gives the 3.63 percent of the start page",
-      "number": 0.25
+      "source": "Kleinfeld (2023) How Does Business Fare Under Populism",
+      "description": "the 32 percent of the world GDP that leaders with a populist governing strategy controlled in 2018-2019, assumed to hold today; the authors of the growth gap state more than 30 percent of the global GDP for the 16 of 60 countries governed by populists in 2018",
+      "number": 0.32
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "populism loss 2026",
+        "populism loss climate damage share"
+      ],
+      "description": "the share of the world GDP that global warming costs per year, the assumed 2 percent of the global warming row of the start page (problem_global_warming.json)",
+      "number": 0.02
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "populism loss 2026",
+        "populism loss climate reduction"
+      ],
+      "description": "the share of the loss of global warming that the climate solutions of the start page avoid together, 72.7 percent (problem_global_warming.json)",
+      "number": 0.727
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "populism loss 2026",
+        "populism loss health damage share"
+      ],
+      "description": "the share of the world GDP that ill health costs per year, as calculated by the loss calculator of health for the health row of the start page",
+      "number": 0.049993
+    },
+    {
+      "words": [
+        "populism loss 2026",
+        "populism loss aid cut deaths"
+      ],
+      "source": "Cavalcanti et al. (2025) USAID defunding",
+      "description": "14.05 million additional deaths up to 2030 projected for the cut of 83 percent of the USAID programmes in 2025, 4.5 million of them children younger than five; 95 percent range 8.5 to 19.6 million",
+      "number": 14.05
+    },
+    {
+      "words": [
+        "assumed",
+        "populism loss 2026",
+        "populism loss aid cut years"
+      ],
+      "source": "Cavalcanti et al. (2025) USAID defunding",
+      "description": "the six years 2025 to 2030 of the projection, over which the additional deaths are spread evenly",
+      "number": 6
+    },
+    {
+      "words": [
+        "populism loss 2026",
+        "populism loss world deaths"
+      ],
+      "source": "WHO (2020) The top 10 causes of death",
+      "description": "55.4 million deaths in the world in 2019",
+      "number": 55.4
     },
     {
       "words": [
@@ -1121,8 +1664,77 @@
         "populism loss GDP share",
         "percent"
       ],
-      "number": "0.036285",
-      "note": "0.145139 * 0.25"
+      "number": "0.046444",
+      "note": "0.145139 * 0.32"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "percent",
+        "populism loss climate damage share",
+        "populism loss climate reduction",
+        "populism loss governed share"
+      ],
+      "formula": "populism loss climate share formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss climate share",
+        "percent"
+      ],
+      "number": "0.004653",
+      "note": "0.02 * 0.727 * 0.32"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "populism loss aid cut deaths",
+        "populism loss aid cut years",
+        "populism loss world deaths"
+      ],
+      "formula": "populism loss aid cut death share formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss aid cut death share",
+        "percent"
+      ],
+      "number": "0.042268",
+      "note": "14.05 / 6 / 55.4"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "assumed",
+        "percent",
+        "populism loss aid cut death share",
+        "populism loss health damage share"
+      ],
+      "formula": "populism loss health share formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss health share",
+        "percent"
+      ],
+      "number": "0.002113",
+      "note": "0.049993 * 0.042268"
+    },
+    {
+      "context": [
+        "populism loss 2026",
+        "percent",
+        "populism loss GDP share",
+        "populism loss climate share",
+        "populism loss health share"
+      ],
+      "formula": "populism loss total share formula",
+      "words": [
+        "populism loss 2026",
+        "populism loss total share",
+        "percent"
+      ],
+      "number": "0.05321",
+      "note": "0.046444 + 0.004653 + 0.002113"
     },
     {
       "context": [
@@ -1130,7 +1742,7 @@
         "2024",
         "EUR",
         "percent",
-        "populism loss GDP share",
+        "populism loss total share",
         "trillion",
         "world GDP"
       ],
@@ -1141,8 +1753,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "3.993059",
-      "note": "0.036285 * 110.047109"
+      "number": "5.855607",
+      "note": "0.05321 * 110.047109"
     }
   ]
 }

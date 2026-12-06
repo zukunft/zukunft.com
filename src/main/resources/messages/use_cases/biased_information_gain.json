@@ -9,7 +9,7 @@
       "description": "the page phrase of the gain calculator of the Delphi method for biased information, which finds the lists and the texts of the page through Delphi method gain for biased information"
     }
   ],
-  "description": "The gain calculator of the biased information row of the start page: the potential gain of the Delphi method is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method (the part of the loss that comes from decisions an expert consultation can inform) times the effect of a Delphi consultation where it is used times the usage of the method. With the default drivers the loss reduction is the 15 % of the start page table and the gain the 0.07 trillion EUR per year of the table; every driver is an assumed value.",
+  "description": "The gain calculator of the biased information row of the start page: the potential gain of the Delphi method is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method (the part of the loss that comes from decisions an expert consultation can inform) times the effect of a Delphi consultation where it is used times the usage of the method. With the default drivers the loss reduction is the 15 % of the start page table and the gain the 0.13 trillion EUR per year of the table; every driver is an assumed value.",
   "words": [
     {
       "name": "biased"
@@ -417,7 +417,7 @@
     },
     {
       "name": "Delphi method gain for biased information hint",
-      "description": "How much of the yearly loss of decisions taken on biased information does the Delphi method avoid, the structured consultation of anonymous experts over several rounds with feedback? The gain is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method times the effect of a Delphi consultation where it is used times the usage of the method. The default drivers give the loss reduction of 15 % and the gain of 0.07 trillion EUR per year of the start page table. Set the three drivers with the sliders.",
+      "description": "How much of the yearly loss of decisions taken on biased information does the Delphi method avoid, the structured consultation of anonymous experts over several rounds with feedback? The gain is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method times the effect of a Delphi consultation where it is used times the usage of the method. The default drivers give the loss reduction of 15 % and the gain of 0.13 trillion EUR per year of the start page table. Set the three drivers with the sliders.",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
       "to": "calculator hint"
@@ -546,7 +546,7 @@
     },
     {
       "name": "Delphi method gain for biased information assumption potential loss hint",
-      "description": "Trillion EUR per year, the loss of the biased information row of the start page table: an assumed 0.41 % of the world GDP of 110 trillion EUR, built on the assumption that 30 % of the decisions are taken on incomplete or one sided information; the loss calculator of biased information explains it",
+      "description": "Trillion EUR per year, the loss of the biased information row of the start page table: 0.79 % of the world GDP of 110 trillion EUR, built on the assumption that 30 % of the decisions are taken on incomplete or one sided information; the loss calculator of biased information explains it",
       "from": "Delphi method gain for biased information assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -566,7 +566,7 @@
     },
     {
       "name": "Delphi method gain for biased information headline hint",
-      "description": "The Delphi method avoids {result:Delphi method loss reduction:1} % of the potential loss of biased information of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With the default drivers (reach 60 %, effect 50 %, usage 50 %) this is the loss reduction of 15 % and the 0.07 trillion EUR per year of the start page table.",
+      "description": "The Delphi method avoids {result:Delphi method loss reduction:1} % of the potential loss of biased information of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With the default drivers (reach 60 %, effect 50 %, usage 50 %) this is the loss reduction of 15 % and the 0.13 trillion EUR per year of the start page table.",
       "from": "Delphi method gain for biased information headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -709,7 +709,7 @@
     },
     {
       "name": "Delphi method gain for biased information row potential gain hint",
-      "description": "trillion EUR per year, the loss times the loss reduction; 0.07 in the start page table",
+      "description": "trillion EUR per year, the loss times the loss reduction; 0.13 in the start page table",
       "from": "Delphi method gain for biased information row potential gain",
       "verb": "has a",
       "to": "calculator hint"
@@ -920,8 +920,8 @@
         "potential loss",
         "Delphi method gain for biased information 2026"
       ],
-      "description": "the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 0.4089 percent (problem_biased_information.json)",
-      "number": 0.45
+      "description": "the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.7884 percent of the loss calculator of biased information (problem_biased_information.json)",
+      "number": 0.867611
     }
   ],
   "calc-validation": [
@@ -960,8 +960,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.0675",
-      "note": "0.45 * 0.15"
+      "number": "0.130142",
+      "note": "0.867611 * 0.15"
     }
   ]
 }

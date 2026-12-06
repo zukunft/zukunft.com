@@ -9,10 +9,10 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 829 |
-| load until the test script (ms) | 105.78 | 2810.64 |
-| test call of the page load (ms) | 135.78 | 2836.03 |
-| test call of the edits (ms) | 94.16 | 919.51 |
-| test call of the parts of an edit (ms) |  | 338.80 |
+| load until the test script (ms) | 99.02 | 2924.38 |
+| test call of the page load (ms) | 118.40 | 2957.76 |
+| test call of the edits (ms) | 85.88 | 756.84 |
+| test call of the parts of an edit (ms) |  | 313.07 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 46.70 |
-| calc recalculate | step | 2.00 | 6.18 |
-| calc read only fields | step | 2.00 | 0.24 |
-| calc warnings | step | 2.00 | 0.08 |
+| calc result panel | step | 2.00 | 42.44 |
+| calc recalculate | step | 2.00 | 5.54 |
+| calc read only fields | step | 2.00 | 0.22 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 5.56 |
-| allKinds | function | 240.00 | 5.18 |
-| unitOf | function | 1152.00 | 2.80 |
-| hasType | function | 21194.00 | 2.38 |
-| sorted | function | 1740.00 | 2.22 |
-| isPercent | function | 8608.00 | 1.98 |
-| scaledUnit | function | 1328.00 | 1.92 |
-| hasAll | function | 14690.00 | 1.58 |
-| calculated | function | 890.00 | 1.58 |
-| generalEntry | function | 24.00 | 1.54 |
+| decimalsOf | function | 490.00 | 4.74 |
+| allKinds | function | 240.00 | 4.70 |
+| hasType | function | 21194.00 | 2.26 |
+| isPercent | function | 8608.00 | 2.16 |
+| unitOf | function | 1152.00 | 1.92 |
+| sorted | function | 1740.00 | 1.78 |
+| generalEntry | function | 24.00 | 1.60 |
+| calculated | function | 890.00 | 1.46 |
+| scaledUnit | function | 1328.00 | 1.42 |
+| property | function | 4920.00 | 1.40 |
 
 ## Most time consuming parts of the sample
 

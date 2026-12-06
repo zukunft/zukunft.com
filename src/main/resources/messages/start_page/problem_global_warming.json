@@ -107,6 +107,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -1430,9 +1433,9 @@
     },
     {
       "name": "reward ratio (formula)",
-      "description": "the avoided loss per person year of effort, the potential loss multiplied by the expected loss reduction and divided by the effort needed, to rank the solutions by their leverage",
-      "expression": "\"reward ratio\",\"trillion\",\"EUR per person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"loss reduction\",\"percent\" / \"initial effort\",\"person year\"",
-      "latex": "\\rho = \\frac{L_{pot} \\cdot r}{E_{init}}",
+      "description": "the avoided loss in EUR per person year of effort, the potential loss in trillion EUR multiplied by the expected loss reduction and divided by the effort needed in million person years; the factor one million converts trillion EUR per million person years to EUR per person year, to rank the solutions by their leverage",
+      "expression": "\"reward ratio\",\"EUR per person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"loss reduction\",\"percent\" * 1000000 / \"initial effort\",\"million\",\"person year\"",
+      "latex": "\\rho = \\frac{L_{pot} \\cdot r \\cdot 10^{6}}{E_{init}}",
       "assigned": [
         "potential loss",
         "loss reduction",
@@ -1476,9 +1479,9 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
@@ -1531,37 +1534,28 @@
       "description": "The share of the potential loss of the global warming that a climate solution avoids: its central expected return divided by the global greenhouse gas emissions; the same measure as the loss reduction of the solution in problem_global_warming.json."
     },
     {
-      "name": "person years per billion USD by the carbon border tariff",
-      "expression": "\"person year per billion USD\" = \"initial effort\",\"person year\" / ( ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 )",
-      "assigned": [
-        "public CBAM calculation",
-        "carbon border tariff"
-      ],
-      "description": "the conversion of an initial effort in billion USD into person years, calibrated on the carbon border tariff, whose effort in person years is the initial effort of the solution public CBAM calculation in problem_global_warming.json and whose effort in billion USD is the middle of its range in this file"
-    },
-    {
       "name": "initial effort of a climate solution",
-      "expression": "\"initial effort\",\"person year\" = ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 * \"person year per billion USD\"",
+      "expression": "\"initial effort\",\"million\",\"person year\" = ( \"initial effort\",\"minimum\" + \"initial effort\",\"maximum\" ) / 2 * \"person year per billion USD\" / 1000000",
       "assigned": [
         "initial effort"
       ],
-      "description": "the person years needed to set up a climate solution, the middle of its initial effort range in billion USD times the person years per billion USD"
+      "description": "the million person years needed to set up a climate solution, the middle of its initial effort range in billion USD times the person years per billion USD, divided by one million"
     },
     {
       "name": "initial effort of a climate solution low",
-      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"minimum\" * \"person year per billion USD\"",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"initial effort\",\"minimum\" * \"person year per billion USD\" / 1000000",
       "assigned": [
         "initial effort"
       ],
-      "description": "the lower bound of the initial effort of a climate solution, the minimum initial effort in billion USD times the person years per billion USD"
+      "description": "the lower bound of the initial effort in million person years of a climate solution, the minimum initial effort in billion USD times the person years per billion USD, divided by one million"
     },
     {
       "name": "initial effort of a climate solution high",
-      "expression": "\"initial effort\",\"person year\" = \"initial effort\",\"maximum\" * \"person year per billion USD\"",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"initial effort\",\"maximum\" * \"person year per billion USD\" / 1000000",
       "assigned": [
         "initial effort"
       ],
-      "description": "the upper bound of the initial effort of a climate solution, the maximum initial effort in billion USD times the person years per billion USD"
+      "description": "the upper bound of the initial effort in million person years of a climate solution, the maximum initial effort in billion USD times the person years per billion USD, divided by one million"
     },
     {
       "name": "annual damage share from the reasons",
@@ -1626,6 +1620,14 @@
     }
   ],
   "values": [
+    {
+      "words": [
+        "person year per billion USD",
+        "assumed"
+      ],
+      "number": "10000",
+      "description": "the person years needed to set up a climate solution per billion USD of its cost, the same factor as in the problem_*_solutions.json files: 1 billion USD divided by an assumed full cost of 100000 USD per person year, the OECD average annual wage of about 61000 USD at purchasing power parity plus the employer social charges, the workplace and the project management; the material share of the cost is counted as the work that produces it"
+    },
     {
       "words": [
         "carbon leakage rate",
@@ -1917,7 +1919,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the loss at the end of the warming is than the loss already realised per year; tuned so that the calculated long run share matches the number that the start page has used until now, to be replaced by a damage function of the expected warming"
+      "description": "how many times bigger the loss at the end of the warming is than the loss already realised per year; the factor that every problem uses, to be replaced by a damage function of the expected warming"
     },
     {
       "words": [
@@ -1927,7 +1929,7 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP, because htp counts the healthy life years that a warming costs and the GDP does not (concept paper: htp extends the lower two levels of Maslow by the DALY index); tuned so that the calculated share matches the number that the start page has used until now"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP, because htp counts the healthy life years that a warming costs and the GDP does not (concept paper: htp extends the lower two levels of Maslow by the DALY index); the factor that every problem uses"
     },
     {
       "words": [
@@ -1937,7 +1939,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the healthy life years that all humans can live (concept paper: htp is the DALY index of the World Health Organization extended by the basic needs); tuned so that the calculated gain matches the number that the start page has used until now, to be replaced by the population times the horizon"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the healthy life years that all humans can live (concept paper: htp is the DALY index of the World Health Organization extended by the basic needs); a placeholder that sets the scale of the htp gains of every problem, to be replaced by the population times the horizon of the ranking"
     },
     {
       "words": [
@@ -1945,8 +1947,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "1.3636",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage, because a bigger problem needs a bigger first step; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "101236079.545455",
+      "description": "the person years per trillion EUR of annual damage that the 46 climate solutions of this file need: their 222719375 person years, each the mean of its minimum and maximum cost times 10000 person years per billion USD and weighted with the mean of its fulfillment probability, divided by the potential loss of 2.2 trillion EUR"
     },
     {
       "words": [
@@ -9620,11 +9622,12 @@
         "global warming",
         "public CBAM calculation",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "3",
-      "note": "2.2 trillion EUR * 1.3636 person years per trillion EUR; the comparison rounds to two decimals, so 3"
+      "number": "222.719375",
+      "note": "2.2 trillion EUR * 101236079.545455 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -9707,6 +9710,7 @@
         "loss reduction",
         "percent",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
@@ -9715,12 +9719,11 @@
         "global warming",
         "public CBAM calculation",
         "reward ratio",
-        "trillion",
         "EUR per person year",
         "assumed"
       ],
-      "number": "0.533",
-      "note": "2.2 trillion EUR * 72.73 percent / 3 person years; the comparison rounds to two decimals, so 0.53"
+      "number": "7184.2",
+      "note": "2.2 trillion EUR * 72.73 percent * 1000000 / 222.719375 million person years"
     },
     {
       "context": [
@@ -9903,6 +9906,7 @@
         "global warming",
         "public CBAM calculation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -9913,18 +9917,20 @@
         "global warming",
         "public CBAM calculation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.2",
-      "note": "3 * 0.4"
+      "number": "89.08775",
+      "note": "222.719375 * 0.4"
     },
     {
       "context": [
         "global warming",
         "public CBAM calculation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -9935,12 +9941,13 @@
         "global warming",
         "public CBAM calculation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "7.5",
-      "note": "3 * 2.5"
+      "number": "556.7984375",
+      "note": "222.719375 * 2.5"
     },
     {
       "context": [
@@ -10019,25 +10026,6 @@
         "assumed"
       ],
       "number": 6.4
-    },
-    {
-      "formula": "person years per billion USD by the carbon border tariff",
-      "context": [
-        "global warming",
-        "public CBAM calculation",
-        "initial effort",
-        "person year",
-        "assumed",
-        "carbon border tariff",
-        "minimum",
-        "maximum"
-      ],
-      "words": [
-        "person year per billion USD",
-        "assumed"
-      ],
-      "number": 0.054545,
-      "note": "3 person years of the solution public CBAM calculation (a result of problem_global_warming.json read from the database) / ((10 + 100) / 2) billion USD of the carbon border tariff"
     },
     {
       "formula": "expected return centre formula",
@@ -10190,10 +10178,11 @@
       "words": [
         "coal phase-out (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 190.9075
+      "number": 35
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -10207,11 +10196,12 @@
       "words": [
         "coal phase-out (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -10225,11 +10215,12 @@
       "words": [
         "coal phase-out (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 272.725
+      "number": 50
     },
     {
       "formula": "expected return centre formula",
@@ -10381,10 +10372,11 @@
       "words": [
         "methane reduction (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -10398,11 +10390,12 @@
       "words": [
         "methane reduction (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -10416,11 +10409,12 @@
       "words": [
         "methane reduction (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "expected return centre formula",
@@ -10572,10 +10566,11 @@
       "words": [
         "energy efficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -10589,11 +10584,12 @@
       "words": [
         "energy efficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -10607,11 +10603,12 @@
       "words": [
         "energy efficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 163.635
+      "number": 30
     },
     {
       "formula": "expected return centre formula",
@@ -10763,10 +10760,11 @@
       "words": [
         "building renovation",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 136.3625
+      "number": 25
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -10780,11 +10778,12 @@
       "words": [
         "building renovation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -10798,11 +10797,12 @@
       "words": [
         "building renovation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 218.18
+      "number": 40
     },
     {
       "formula": "expected return centre formula",
@@ -10954,10 +10954,11 @@
       "words": [
         "heat pumps",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -10971,11 +10972,12 @@
       "words": [
         "heat pumps",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -10989,11 +10991,12 @@
       "words": [
         "heat pumps",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 81.8175
+      "number": 15
     },
     {
       "formula": "expected return centre formula",
@@ -11145,10 +11148,11 @@
       "words": [
         "district heating (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 35.4543
+      "number": 6.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -11162,11 +11166,12 @@
       "words": [
         "district heating (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -11180,11 +11185,12 @@
       "words": [
         "district heating (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "expected return centre formula",
@@ -11336,10 +11342,11 @@
       "words": [
         "solar energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -11353,11 +11360,12 @@
       "words": [
         "solar energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -11371,11 +11379,12 @@
       "words": [
         "solar energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 163.635
+      "number": 30
     },
     {
       "formula": "expected return centre formula",
@@ -11527,10 +11536,11 @@
       "words": [
         "wind energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 136.3625
+      "number": 25
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -11544,11 +11554,12 @@
       "words": [
         "wind energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 81.8175
+      "number": 15
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -11562,11 +11573,12 @@
       "words": [
         "wind energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 190.9075
+      "number": 35
     },
     {
       "formula": "expected return centre formula",
@@ -11718,10 +11730,11 @@
       "words": [
         "hydropower (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -11735,11 +11748,12 @@
       "words": [
         "hydropower (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -11753,11 +11767,12 @@
       "words": [
         "hydropower (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 81.8175
+      "number": 15
     },
     {
       "formula": "expected return centre formula",
@@ -11909,10 +11924,11 @@
       "words": [
         "nuclear energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -11926,11 +11942,12 @@
       "words": [
         "nuclear energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -11944,11 +11961,12 @@
       "words": [
         "nuclear energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 163.635
+      "number": 30
     },
     {
       "formula": "expected return centre formula",
@@ -12100,10 +12118,11 @@
       "words": [
         "geothermal energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -12117,11 +12136,12 @@
       "words": [
         "geothermal energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -12135,11 +12155,12 @@
       "words": [
         "geothermal energy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 43.636
+      "number": 8
     },
     {
       "formula": "expected return centre formula",
@@ -12291,10 +12312,11 @@
       "words": [
         "energy storage (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -12308,11 +12330,12 @@
       "words": [
         "energy storage (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -12326,11 +12349,12 @@
       "words": [
         "energy storage (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 81.8175
+      "number": 15
     },
     {
       "formula": "expected return centre formula",
@@ -12482,10 +12506,11 @@
       "words": [
         "grid expansion (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -12499,11 +12524,12 @@
       "words": [
         "grid expansion (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -12517,11 +12543,12 @@
       "words": [
         "grid expansion (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 163.635
+      "number": 30
     },
     {
       "formula": "expected return centre formula",
@@ -12673,10 +12700,11 @@
       "words": [
         "electrification (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 149.9988
+      "number": 27.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -12690,11 +12718,12 @@
       "words": [
         "electrification (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 81.8175
+      "number": 15
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -12708,11 +12737,12 @@
       "words": [
         "electrification (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 218.18
+      "number": 40
     },
     {
       "formula": "expected return centre formula",
@@ -12864,10 +12894,11 @@
       "words": [
         "public transport",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 68.1813
+      "number": 12.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -12881,11 +12912,12 @@
       "words": [
         "public transport",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -12899,11 +12931,12 @@
       "words": [
         "public transport",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "expected return centre formula",
@@ -13055,10 +13088,11 @@
       "words": [
         "cycling",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 6.8181
+      "number": 1.25
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -13072,11 +13106,12 @@
       "words": [
         "cycling",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -13090,11 +13125,12 @@
       "words": [
         "cycling",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "expected return centre formula",
@@ -13246,10 +13282,11 @@
       "words": [
         "speed limit (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 0.3
+      "number": 0.055
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -13263,11 +13300,12 @@
       "words": [
         "speed limit (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.05455
+      "number": 0.01
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -13281,11 +13319,12 @@
       "words": [
         "speed limit (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 0.5454
+      "number": 0.1
     },
     {
       "formula": "expected return centre formula",
@@ -13437,10 +13476,11 @@
       "words": [
         "carbon price",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 9.5454
+      "number": 1.75
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -13454,11 +13494,12 @@
       "words": [
         "carbon price",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -13472,11 +13513,12 @@
       "words": [
         "carbon price",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "expected return centre formula",
@@ -13628,10 +13670,11 @@
       "words": [
         "climate dividend",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 1.6364
+      "number": 0.3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -13645,11 +13688,12 @@
       "words": [
         "climate dividend",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.5454
+      "number": 0.1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -13663,11 +13707,12 @@
       "words": [
         "climate dividend",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "expected return centre formula",
@@ -13819,10 +13864,11 @@
       "words": [
         "emissions trading (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 6
+      "number": 1.1
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -13836,11 +13882,12 @@
       "words": [
         "emissions trading (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 1.0909
+      "number": 0.2
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -13854,11 +13901,12 @@
       "words": [
         "emissions trading (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "expected return centre formula",
@@ -14010,10 +14058,11 @@
       "words": [
         "electric mobility (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -14027,11 +14076,12 @@
       "words": [
         "electric mobility (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -14045,11 +14095,12 @@
       "words": [
         "electric mobility (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 163.635
+      "number": 30
     },
     {
       "formula": "expected return centre formula",
@@ -14201,10 +14252,11 @@
       "words": [
         "freight transport (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -14218,11 +14270,12 @@
       "words": [
         "freight transport (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -14236,11 +14289,12 @@
       "words": [
         "freight transport (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 81.8175
+      "number": 15
     },
     {
       "formula": "expected return centre formula",
@@ -14392,10 +14446,11 @@
       "words": [
         "circular economy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 35.4543
+      "number": 6.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -14409,11 +14464,12 @@
       "words": [
         "circular economy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -14427,11 +14483,12 @@
       "words": [
         "circular economy (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "expected return centre formula",
@@ -14583,10 +14640,11 @@
       "words": [
         "recycling (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -14600,11 +14658,12 @@
       "words": [
         "recycling (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -14618,11 +14677,12 @@
       "words": [
         "recycling (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "expected return centre formula",
@@ -14774,10 +14834,11 @@
       "words": [
         "material efficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -14791,11 +14852,12 @@
       "words": [
         "material efficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -14809,11 +14871,12 @@
       "words": [
         "material efficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "expected return centre formula",
@@ -14965,10 +15028,11 @@
       "words": [
         "sufficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 3
+      "number": 0.55
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -14982,11 +15046,12 @@
       "words": [
         "sufficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.5454
+      "number": 0.1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -15000,11 +15065,12 @@
       "words": [
         "sufficiency (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "expected return centre formula",
@@ -15156,10 +15222,11 @@
       "words": [
         "afforestation",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -15173,11 +15240,12 @@
       "words": [
         "afforestation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -15191,11 +15259,12 @@
       "words": [
         "afforestation",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "expected return centre formula",
@@ -15347,10 +15416,11 @@
       "words": [
         "peatland rewetting",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 4.9091
+      "number": 0.9
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -15364,11 +15434,12 @@
       "words": [
         "peatland rewetting",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 1.6364
+      "number": 0.3
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -15382,11 +15453,12 @@
       "words": [
         "peatland rewetting",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 8.1818
+      "number": 1.5
     },
     {
       "formula": "expected return centre formula",
@@ -15538,10 +15610,11 @@
       "words": [
         "soil carbon buildup",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 9.5454
+      "number": 1.75
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -15555,11 +15628,12 @@
       "words": [
         "soil carbon buildup",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -15573,11 +15647,12 @@
       "words": [
         "soil carbon buildup",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "expected return centre formula",
@@ -15729,10 +15804,11 @@
       "words": [
         "carbon capture and storage",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 68.1813
+      "number": 12.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -15746,11 +15822,12 @@
       "words": [
         "carbon capture and storage",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -15764,11 +15841,12 @@
       "words": [
         "carbon capture and storage",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "expected return centre formula",
@@ -15920,10 +15998,11 @@
       "words": [
         "carbon capture and utilization",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -15937,11 +16016,12 @@
       "words": [
         "carbon capture and utilization",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -15955,11 +16035,12 @@
       "words": [
         "carbon capture and utilization",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "expected return centre formula",
@@ -16111,10 +16192,11 @@
       "words": [
         "green hydrogen (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 68.1813
+      "number": 12.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -16128,11 +16210,12 @@
       "words": [
         "green hydrogen (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -16146,11 +16229,12 @@
       "words": [
         "green hydrogen (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 109.09
+      "number": 20
     },
     {
       "formula": "expected return centre formula",
@@ -16302,10 +16386,11 @@
       "words": [
         "sustainable agriculture (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -16319,11 +16404,12 @@
       "words": [
         "sustainable agriculture (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -16337,11 +16423,12 @@
       "words": [
         "sustainable agriculture (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 43.636
+      "number": 8
     },
     {
       "formula": "expected return centre formula",
@@ -16493,10 +16580,11 @@
       "words": [
         "reduced meat consumption (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 3
+      "number": 0.55
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -16510,11 +16598,12 @@
       "words": [
         "reduced meat consumption (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.5454
+      "number": 0.1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -16528,11 +16617,12 @@
       "words": [
         "reduced meat consumption (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "expected return centre formula",
@@ -16684,10 +16774,11 @@
       "words": [
         "food waste reduction",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 9.5454
+      "number": 1.75
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -16701,11 +16792,12 @@
       "words": [
         "food waste reduction",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -16719,11 +16811,12 @@
       "words": [
         "food waste reduction",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "expected return centre formula",
@@ -16875,10 +16968,11 @@
       "words": [
         "aviation emission reduction",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -16892,11 +16986,12 @@
       "words": [
         "aviation emission reduction",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -16910,11 +17005,12 @@
       "words": [
         "aviation emission reduction",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 43.636
+      "number": 8
     },
     {
       "formula": "expected return centre formula",
@@ -17066,10 +17162,11 @@
       "words": [
         "emission standards",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 1.5
+      "number": 0.275
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -17083,11 +17180,12 @@
       "words": [
         "emission standards",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.2727
+      "number": 0.05
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -17101,11 +17199,12 @@
       "words": [
         "emission standards",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "expected return centre formula",
@@ -17257,10 +17356,11 @@
       "words": [
         "research (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -17274,11 +17374,12 @@
       "words": [
         "research (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -17292,11 +17393,12 @@
       "words": [
         "research (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "expected return centre formula",
@@ -17448,10 +17550,11 @@
       "words": [
         "innovation (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -17465,11 +17568,12 @@
       "words": [
         "innovation (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -17483,11 +17587,12 @@
       "words": [
         "innovation (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 43.636
+      "number": 8
     },
     {
       "formula": "expected return centre formula",
@@ -17639,10 +17744,11 @@
       "words": [
         "climate finance (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 29.9998
+      "number": 5.5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -17656,11 +17762,12 @@
       "words": [
         "climate finance (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 5.4545
+      "number": 1
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -17674,11 +17781,12 @@
       "words": [
         "climate finance (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 54.545
+      "number": 10
     },
     {
       "formula": "expected return centre formula",
@@ -17830,10 +17938,11 @@
       "words": [
         "supply chain laws",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 1.5
+      "number": 0.275
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -17847,11 +17956,12 @@
       "words": [
         "supply chain laws",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.2727
+      "number": 0.05
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -17865,11 +17975,12 @@
       "words": [
         "supply chain laws",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "expected return centre formula",
@@ -18021,10 +18132,11 @@
       "words": [
         "fossil subsidy removal",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 0.5727
+      "number": 0.105
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -18038,11 +18150,12 @@
       "words": [
         "fossil subsidy removal",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.05455
+      "number": 0.01
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -18056,11 +18169,12 @@
       "words": [
         "fossil subsidy removal",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 1.0909
+      "number": 0.2
     },
     {
       "formula": "expected return centre formula",
@@ -18212,10 +18326,11 @@
       "words": [
         "education (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 9.5454
+      "number": 1.75
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -18229,11 +18344,12 @@
       "words": [
         "education (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 2.7273
+      "number": 0.5
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -18247,11 +18363,12 @@
       "words": [
         "education (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 16.3635
+      "number": 3
     },
     {
       "formula": "expected return centre formula",
@@ -18403,10 +18520,11 @@
       "words": [
         "digitalization (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 27.2725
+      "number": 5
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -18420,11 +18538,12 @@
       "words": [
         "digitalization (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 10.909
+      "number": 2
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -18438,11 +18557,12 @@
       "words": [
         "digitalization (climate solution)",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 43.636
+      "number": 8
     },
     {
       "formula": "expected return centre formula",
@@ -18594,10 +18714,11 @@
       "words": [
         "international agreements",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": 0.3
+      "number": 0.055
     },
     {
       "formula": "initial effort of a climate solution low",
@@ -18611,11 +18732,12 @@
       "words": [
         "international agreements",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": 0.05455
+      "number": 0.01
     },
     {
       "formula": "initial effort of a climate solution high",
@@ -18629,11 +18751,12 @@
       "words": [
         "international agreements",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": 0.5454
+      "number": 0.1
     },
     {
       "formula": "expected return formula",
@@ -20166,94 +20289,94 @@
       "number": 3.5
     },
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "coal phase-out (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["coal phase-out (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.133298", "note": "2.2 trillion EUR potential loss of the global warming * 6.059 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "coal phase-out (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["coal phase-out (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000698233", "note": "2.2 trillion EUR * 6.059 percent / 190.9075 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "coal phase-out (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["coal phase-out (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "3808.51", "note": "2.2 trillion EUR * 6.059 percent * 1000000 / 35 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "methane reduction (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["methane reduction (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.082038", "note": "2.2 trillion EUR potential loss of the global warming * 3.729 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "methane reduction (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["methane reduction (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00501348", "note": "2.2 trillion EUR * 3.729 percent / 16.3635 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "methane reduction (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["methane reduction (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "27346", "note": "2.2 trillion EUR * 3.729 percent * 1000000 / 3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "energy efficiency (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["energy efficiency (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.084832", "note": "2.2 trillion EUR potential loss of the global warming * 3.856 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "energy efficiency (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["energy efficiency (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000777633", "note": "2.2 trillion EUR * 3.856 percent / 109.09 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "energy efficiency (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["energy efficiency (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "4241.6", "note": "2.2 trillion EUR * 3.856 percent * 1000000 / 20 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "building renovation", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["building renovation", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0209748", "note": "2.2 trillion EUR potential loss of the global warming * 0.9534 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "building renovation", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["building renovation", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000153816", "note": "2.2 trillion EUR * 0.9534 percent / 136.3625 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "building renovation", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["building renovation", "reward ratio", "EUR per person year", "assumed"], "number": "838.992", "note": "2.2 trillion EUR * 0.9534 percent * 1000000 / 25 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "heat pumps", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["heat pumps", "potential gain", "trillion", "EUR", "assumed"], "number": "0.024244", "note": "2.2 trillion EUR potential loss of the global warming * 1.102 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "heat pumps", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["heat pumps", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000444477", "note": "2.2 trillion EUR * 1.102 percent / 54.545 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "heat pumps", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["heat pumps", "reward ratio", "EUR per person year", "assumed"], "number": "2424.4", "note": "2.2 trillion EUR * 1.102 percent * 1000000 / 10 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "district heating (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["district heating (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0102542", "note": "2.2 trillion EUR potential loss of the global warming * 0.4661 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "district heating (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["district heating (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000289223", "note": "2.2 trillion EUR * 0.4661 percent / 35.4543 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "district heating (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["district heating (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1577.57", "note": "2.2 trillion EUR * 0.4661 percent * 1000000 / 6.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "solar energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["solar energy (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.146828", "note": "2.2 trillion EUR potential loss of the global warming * 6.674 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "solar energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["solar energy (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00134593", "note": "2.2 trillion EUR * 6.674 percent / 109.09 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "solar energy (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["solar energy (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "7341.4", "note": "2.2 trillion EUR * 6.674 percent * 1000000 / 20 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "wind energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["wind energy (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.11484", "note": "2.2 trillion EUR potential loss of the global warming * 5.22 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "wind energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["wind energy (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000842167", "note": "2.2 trillion EUR * 5.22 percent / 136.3625 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "wind energy (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["wind energy (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "4593.6", "note": "2.2 trillion EUR * 5.22 percent * 1000000 / 25 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "hydropower (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["hydropower (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.014542", "note": "2.2 trillion EUR potential loss of the global warming * 0.661 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "hydropower (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["hydropower (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000266606", "note": "2.2 trillion EUR * 0.661 percent / 54.545 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "hydropower (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["hydropower (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1454.2", "note": "2.2 trillion EUR * 0.661 percent * 1000000 / 10 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "nuclear energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["nuclear energy (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0083908", "note": "2.2 trillion EUR potential loss of the global warming * 0.3814 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "nuclear energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["nuclear energy (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.0000769163", "note": "2.2 trillion EUR * 0.3814 percent / 109.09 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "nuclear energy (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["nuclear energy (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "419.54", "note": "2.2 trillion EUR * 0.3814 percent * 1000000 / 20 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "geothermal energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["geothermal energy (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0082038", "note": "2.2 trillion EUR potential loss of the global warming * 0.3729 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "geothermal energy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["geothermal energy (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000300809", "note": "2.2 trillion EUR * 0.3729 percent / 27.2725 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "geothermal energy (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["geothermal energy (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1640.76", "note": "2.2 trillion EUR * 0.3729 percent * 1000000 / 5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "energy storage (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["energy storage (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.02684", "note": "2.2 trillion EUR potential loss of the global warming * 1.22 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "energy storage (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["energy storage (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000492071", "note": "2.2 trillion EUR * 1.22 percent / 54.545 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "energy storage (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["energy storage (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "2684", "note": "2.2 trillion EUR * 1.22 percent * 1000000 / 10 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "grid expansion (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["grid expansion (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.030294", "note": "2.2 trillion EUR potential loss of the global warming * 1.377 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "grid expansion (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["grid expansion (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000277697", "note": "2.2 trillion EUR * 1.377 percent / 109.09 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "grid expansion (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["grid expansion (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1514.7", "note": "2.2 trillion EUR * 1.377 percent * 1000000 / 20 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "electrification (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["electrification (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.048466", "note": "2.2 trillion EUR potential loss of the global warming * 2.203 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "electrification (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["electrification (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000323109", "note": "2.2 trillion EUR * 2.203 percent / 149.9988 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "electrification (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["electrification (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1762.4", "note": "2.2 trillion EUR * 2.203 percent * 1000000 / 27.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "public transport", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["public transport", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0061534", "note": "2.2 trillion EUR potential loss of the global warming * 0.2797 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "public transport", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["public transport", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.0000902506", "note": "2.2 trillion EUR * 0.2797 percent / 68.1813 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "public transport", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["public transport", "reward ratio", "EUR per person year", "assumed"], "number": "492.272", "note": "2.2 trillion EUR * 0.2797 percent * 1000000 / 12.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "cycling", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["cycling", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0048466", "note": "2.2 trillion EUR potential loss of the global warming * 0.2203 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "cycling", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["cycling", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000710843", "note": "2.2 trillion EUR * 0.2203 percent / 6.8181 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "cycling", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["cycling", "reward ratio", "EUR per person year", "assumed"], "number": "3877.28", "note": "2.2 trillion EUR * 0.2203 percent * 1000000 / 1.25 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "speed limit (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["speed limit (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.00078298", "note": "2.2 trillion EUR potential loss of the global warming * 0.03559 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "speed limit (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["speed limit (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00260993", "note": "2.2 trillion EUR * 0.03559 percent / 0.3 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "speed limit (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["speed limit (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "14236", "note": "2.2 trillion EUR * 0.03559 percent * 1000000 / 0.055 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "carbon price", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["carbon price", "potential gain", "trillion", "EUR", "assumed"], "number": "0.067122", "note": "2.2 trillion EUR potential loss of the global warming * 3.051 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "carbon price", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["carbon price", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00703187", "note": "2.2 trillion EUR * 3.051 percent / 9.5454 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "carbon price", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["carbon price", "reward ratio", "EUR per person year", "assumed"], "number": "38355.43", "note": "2.2 trillion EUR * 3.051 percent * 1000000 / 1.75 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "climate dividend", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["climate dividend", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0123046", "note": "2.2 trillion EUR potential loss of the global warming * 0.5593 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "climate dividend", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["climate dividend", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00751931", "note": "2.2 trillion EUR * 0.5593 percent / 1.6364 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "climate dividend", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["climate dividend", "reward ratio", "EUR per person year", "assumed"], "number": "41015.33", "note": "2.2 trillion EUR * 0.5593 percent * 1000000 / 0.3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "emissions trading (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["emissions trading (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.060588", "note": "2.2 trillion EUR potential loss of the global warming * 2.754 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "emissions trading (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["emissions trading (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.010098", "note": "2.2 trillion EUR * 2.754 percent / 6 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "emissions trading (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["emissions trading (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "55080", "note": "2.2 trillion EUR * 2.754 percent * 1000000 / 1.1 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "electric mobility (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["electric mobility (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.059664", "note": "2.2 trillion EUR potential loss of the global warming * 2.712 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "electric mobility (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["electric mobility (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000546925", "note": "2.2 trillion EUR * 2.712 percent / 109.09 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "electric mobility (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["electric mobility (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "2983.2", "note": "2.2 trillion EUR * 2.712 percent * 1000000 / 20 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "freight transport (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["freight transport (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0153824", "note": "2.2 trillion EUR potential loss of the global warming * 0.6992 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "freight transport (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["freight transport (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000282013", "note": "2.2 trillion EUR * 0.6992 percent / 54.545 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "freight transport (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["freight transport (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1538.24", "note": "2.2 trillion EUR * 0.6992 percent * 1000000 / 10 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "circular economy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["circular economy (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.030756", "note": "2.2 trillion EUR potential loss of the global warming * 1.398 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "circular economy (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["circular economy (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000867483", "note": "2.2 trillion EUR * 1.398 percent / 35.4543 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "circular economy (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["circular economy (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "4731.69", "note": "2.2 trillion EUR * 1.398 percent * 1000000 / 6.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "recycling (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["recycling (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.007271", "note": "2.2 trillion EUR potential loss of the global warming * 0.3305 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "recycling (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["recycling (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000444343", "note": "2.2 trillion EUR * 0.3305 percent / 16.3635 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "recycling (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["recycling (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "2423.67", "note": "2.2 trillion EUR * 0.3305 percent * 1000000 / 3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "material efficiency (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["material efficiency (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0112794", "note": "2.2 trillion EUR potential loss of the global warming * 0.5127 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "material efficiency (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["material efficiency (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000689302", "note": "2.2 trillion EUR * 0.5127 percent / 16.3635 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "material efficiency (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["material efficiency (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "3759.8", "note": "2.2 trillion EUR * 0.5127 percent * 1000000 / 3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "sufficiency (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["sufficiency (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.016313", "note": "2.2 trillion EUR potential loss of the global warming * 0.7415 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "sufficiency (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["sufficiency (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00543767", "note": "2.2 trillion EUR * 0.7415 percent / 3 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "sufficiency (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["sufficiency (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "29660", "note": "2.2 trillion EUR * 0.7415 percent * 1000000 / 0.55 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "afforestation", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["afforestation", "potential gain", "trillion", "EUR", "assumed"], "number": "0.051282", "note": "2.2 trillion EUR potential loss of the global warming * 2.331 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "afforestation", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["afforestation", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00313393", "note": "2.2 trillion EUR * 2.331 percent / 16.3635 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "afforestation", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["afforestation", "reward ratio", "EUR per person year", "assumed"], "number": "17094", "note": "2.2 trillion EUR * 2.331 percent * 1000000 / 3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "peatland rewetting", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["peatland rewetting", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0100672", "note": "2.2 trillion EUR potential loss of the global warming * 0.4576 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "peatland rewetting", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["peatland rewetting", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00205072", "note": "2.2 trillion EUR * 0.4576 percent / 4.9091 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "peatland rewetting", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["peatland rewetting", "reward ratio", "EUR per person year", "assumed"], "number": "11185.78", "note": "2.2 trillion EUR * 0.4576 percent * 1000000 / 0.9 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "soil carbon buildup", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["soil carbon buildup", "potential gain", "trillion", "EUR", "assumed"], "number": "0.025168", "note": "2.2 trillion EUR potential loss of the global warming * 1.144 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "soil carbon buildup", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["soil carbon buildup", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00263666", "note": "2.2 trillion EUR * 1.144 percent / 9.5454 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "soil carbon buildup", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["soil carbon buildup", "reward ratio", "EUR per person year", "assumed"], "number": "14381.71", "note": "2.2 trillion EUR * 1.144 percent * 1000000 / 1.75 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "carbon capture and storage", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["carbon capture and storage", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0117458", "note": "2.2 trillion EUR potential loss of the global warming * 0.5339 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "carbon capture and storage", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["carbon capture and storage", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000172273", "note": "2.2 trillion EUR * 0.5339 percent / 68.1813 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "carbon capture and storage", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["carbon capture and storage", "reward ratio", "EUR per person year", "assumed"], "number": "939.664", "note": "2.2 trillion EUR * 0.5339 percent * 1000000 / 12.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "carbon capture and utilization", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["carbon capture and utilization", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0022836", "note": "2.2 trillion EUR potential loss of the global warming * 0.1038 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "carbon capture and utilization", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["carbon capture and utilization", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000139554", "note": "2.2 trillion EUR * 0.1038 percent / 16.3635 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "carbon capture and utilization", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["carbon capture and utilization", "reward ratio", "EUR per person year", "assumed"], "number": "761.2", "note": "2.2 trillion EUR * 0.1038 percent * 1000000 / 3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "green hydrogen (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["green hydrogen (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0151008", "note": "2.2 trillion EUR potential loss of the global warming * 0.6864 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "green hydrogen (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["green hydrogen (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00022148", "note": "2.2 trillion EUR * 0.6864 percent / 68.1813 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "green hydrogen (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["green hydrogen (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "1208.06", "note": "2.2 trillion EUR * 0.6864 percent * 1000000 / 12.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "sustainable agriculture (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["sustainable agriculture (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.0209748", "note": "2.2 trillion EUR potential loss of the global warming * 0.9534 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "sustainable agriculture (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["sustainable agriculture (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000769082", "note": "2.2 trillion EUR * 0.9534 percent / 27.2725 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "sustainable agriculture (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["sustainable agriculture (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "4194.96", "note": "2.2 trillion EUR * 0.9534 percent * 1000000 / 5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "reduced meat consumption (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["reduced meat consumption (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.024134", "note": "2.2 trillion EUR potential loss of the global warming * 1.097 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "reduced meat consumption (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["reduced meat consumption (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00804467", "note": "2.2 trillion EUR * 1.097 percent / 3 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "reduced meat consumption (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["reduced meat consumption (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "43880", "note": "2.2 trillion EUR * 1.097 percent * 1000000 / 0.55 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "food waste reduction", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["food waste reduction", "potential gain", "trillion", "EUR", "assumed"], "number": "0.02563", "note": "2.2 trillion EUR potential loss of the global warming * 1.165 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "food waste reduction", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["food waste reduction", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00268506", "note": "2.2 trillion EUR * 1.165 percent / 9.5454 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "food waste reduction", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["food waste reduction", "reward ratio", "EUR per person year", "assumed"], "number": "14645.71", "note": "2.2 trillion EUR * 1.165 percent * 1000000 / 1.75 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "aviation emission reduction", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["aviation emission reduction", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0052206", "note": "2.2 trillion EUR potential loss of the global warming * 0.2373 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "aviation emission reduction", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["aviation emission reduction", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000191424", "note": "2.2 trillion EUR * 0.2373 percent / 27.2725 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "aviation emission reduction", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["aviation emission reduction", "reward ratio", "EUR per person year", "assumed"], "number": "1044.12", "note": "2.2 trillion EUR * 0.2373 percent * 1000000 / 5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "emission standards", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["emission standards", "potential gain", "trillion", "EUR", "assumed"], "number": "0.033792", "note": "2.2 trillion EUR potential loss of the global warming * 1.536 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "emission standards", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["emission standards", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.022528", "note": "2.2 trillion EUR * 1.536 percent / 1.5 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "emission standards", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["emission standards", "reward ratio", "EUR per person year", "assumed"], "number": "122880", "note": "2.2 trillion EUR * 1.536 percent * 1000000 / 0.275 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "research (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["research (climate solution)", "potential gain", "trillion", "EUR", "assumed"], "number": "0.042416", "note": "2.2 trillion EUR potential loss of the global warming * 1.928 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "research (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["research (climate solution)", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00259211", "note": "2.2 trillion EUR * 1.928 percent / 16.3635 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "research (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["research (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "14138.67", "note": "2.2 trillion EUR * 1.928 percent * 1000000 / 3 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "innovation (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["innovation (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.042416", "note": "2.2 trillion EUR potential loss of the global warming * 1.928 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "innovation (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["innovation (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00155527", "note": "2.2 trillion EUR * 1.928 percent / 27.2725 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "innovation (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["innovation (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "8483.2", "note": "2.2 trillion EUR * 1.928 percent * 1000000 / 5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "climate finance (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["climate finance (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.041954", "note": "2.2 trillion EUR potential loss of the global warming * 1.907 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "climate finance (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["climate finance (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00139848", "note": "2.2 trillion EUR * 1.907 percent / 29.9998 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "climate finance (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["climate finance (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "7628", "note": "2.2 trillion EUR * 1.907 percent * 1000000 / 5.5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "supply chain laws", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["supply chain laws", "potential gain", "trillion", "EUR", "assumed"], "number": "0.0050336", "note": "2.2 trillion EUR potential loss of the global warming * 0.2288 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "supply chain laws", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["supply chain laws", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00335573", "note": "2.2 trillion EUR * 0.2288 percent / 1.5 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "supply chain laws", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["supply chain laws", "reward ratio", "EUR per person year", "assumed"], "number": "18304", "note": "2.2 trillion EUR * 0.2288 percent * 1000000 / 0.275 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "fossil subsidy removal", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["fossil subsidy removal", "potential gain", "trillion", "EUR", "assumed"], "number": "0.02937", "note": "2.2 trillion EUR potential loss of the global warming * 1.335 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "fossil subsidy removal", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["fossil subsidy removal", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.0512834", "note": "2.2 trillion EUR * 1.335 percent / 0.5727 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "fossil subsidy removal", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["fossil subsidy removal", "reward ratio", "EUR per person year", "assumed"], "number": "279714.29", "note": "2.2 trillion EUR * 1.335 percent * 1000000 / 0.105 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "education (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["education (climate solution)", "potential gain", "trillion", "EUR", "assumed"], "number": "0.023584", "note": "2.2 trillion EUR potential loss of the global warming * 1.072 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "education (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["education (climate solution)", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.00247072", "note": "2.2 trillion EUR * 1.072 percent / 9.5454 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "education (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["education (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "13476.57", "note": "2.2 trillion EUR * 1.072 percent * 1000000 / 1.75 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "digitalization (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["digitalization (climate solution)","potential gain", "trillion", "EUR", "assumed"], "number": "0.014355", "note": "2.2 trillion EUR potential loss of the global warming * 0.6525 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "digitalization (climate solution)","potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["digitalization (climate solution)","reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.000526354", "note": "2.2 trillion EUR * 0.6525 percent / 27.2725 person years"},
+    {"formula": "reward ratio (formula)", "context": ["global warming", "digitalization (climate solution)", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["digitalization (climate solution)", "reward ratio", "EUR per person year", "assumed"], "number": "2871", "note": "2.2 trillion EUR * 0.6525 percent * 1000000 / 5 million person years"},
     {"formula": "avoided loss in trillion EUR", "context": ["global warming", "international agreements", "potential loss", "trillion", "EUR", "loss reduction", "percent", "assumed"], "words": ["international agreements", "potential gain", "trillion", "EUR", "assumed"], "number": "0.061534", "note": "2.2 trillion EUR potential loss of the global warming * 2.797 percent loss reduction"},
-    {"formula": "reward ratio (formula)", "context": ["global warming", "international agreements", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "person year", "assumed"], "words": ["international agreements", "reward ratio", "trillion", "EUR per person year", "assumed"], "number": "0.205113", "note": "2.2 trillion EUR * 2.797 percent / 0.3 person years"}
+    {"formula": "reward ratio (formula)", "context": ["global warming", "international agreements", "potential loss", "trillion", "EUR", "loss reduction", "percent", "initial effort", "million", "person year", "assumed"], "words": ["international agreements", "reward ratio", "EUR per person year", "assumed"], "number": "1118800", "note": "2.2 trillion EUR * 2.797 percent * 1000000 / 0.055 million person years"}
   ]
 }

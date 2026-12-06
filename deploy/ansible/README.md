@@ -1,0 +1,110 @@
+# ansible deployment of a zukunft.com pod
+
+The playbooks install a zukunft.com pod on Debian 13 or newer (needed for PHP 8.4) with the
+same steps as `script/install.sh`, so a change of the install process goes into both.
+
+| playbook | branch | environment | inventory group |
+|---|---|---|---|
+| `test.yml` | release | test | `zukunft_test` |
+| `prod.yml` | master | prod | `zukunft_prod` |
+
+Both use the role `roles/zukunft`; its settings and their defaults are in
+`roles/zukunft/defaults/main.yml`. The role contains only the zukunft.com specific steps;
+the base setup of the server, e.g. the os upgrades, the firewall, the vhost with https and
+the backups, is the job of the provider playbook.
+
+## use in a provider playbook
+
+Add the role folder to the `roles_path` of the provider, e.g. in its `ansible.cfg`
+(`roles_path = roles:/opt/zukunft.com/deploy/ansible/roles`), and add the role after the
+base roles of the provider:
+
+```yaml
+- hosts: my_servers
+  become: true
+  roles:
+    - provider_base
+    - role: zukunft
+      vars:
+        zukunft_env: prod
+        zukunft_branch: master
+        # the provider installs apache and the database itself
+        zukunft_server_packages: []
+```
+
+## database
+
+The role sets up postgres by default. For MariaDB set `zukunft_db: mariadb`, e.g. in the inventory
+(`www.example.org zukunft_db=mariadb`): the role then installs `mariadb-server`, creates the
+database with utf8mb4 and a user with all rights on this database only (for `localhost` and
+`127.0.0.1`), writes `DB=MySQL` and the `MYSQL_*` keys to the `.env` and starts the job runner
+after `mariadb.service`. The role creates the database and the user as the MariaDB root of
+Debian via `zukunft_mariadb_socket`; the program itself connects with `zukunft_db_user`.
+
+Set a `zukunft_manage_*` setting to false for a part that the provider manages itself:
+
+| setting | part | what the provider must do instead |
+|---|---|---|
+| `zukunft_manage_packages` | `tasks/packages.yml` | install the packages of `zukunft_packages` and PHP 8.4 |
+| `zukunft_manage_database` | `tasks/database.yml` | create the database user and the database of `zukunft_db` |
+| `zukunft_manage_apache` | `tasks/apache.yml` | add the rules of `templates/apache_zukunft.conf.j2` and the headers module |
+| `zukunft_manage_jobs` | `tasks/jobs.yml` | run `bin/job_runner.php` every minute as the web user |
+
+A single part can also be called on its own, e.g. after the provider has set up its own vhost:
+
+```yaml
+- ansible.builtin.include_role:
+    name: zukunft
+    tasks_from: apache.yml
+```
+
+or a run can be limited with the tags `zukunft_packages`, `zukunft_database`, `zukunft_program`,
+`zukunft_apache`, `zukunft_setup`, `zukunft_jobs` and `zukunft_tests`.
+
+The apache rules go to `conf-available/zukunft.conf`, so they apply to every vhost that serves
+`zukunft_www_root`, also to an https vhost of the provider; the docroot of that vhost must be
+`zukunft_www_root`, because the program uses absolute urls.
+
+## preparation
+
+1. install the collections: `ansible-galaxy collection install -r requirements.yml`
+2. copy `inventory.example.ini` to `inventory.ini` and set the hosts, `zukunft_this_url` and `zukunft_pod_name`
+3. copy `group_vars/vault.yml.example` to `group_vars/zukunft_test/vault.yml` and
+   `group_vars/zukunft_prod/vault.yml`, set other secrets for each pod and encrypt them:
+   `ansible-vault encrypt group_vars/zukunft_prod/vault.yml`
+4. set the other settings of a pod, e.g. `zukunft_admin_mail` or `zukunft_server_admin_ip`,
+   in the inventory or in a `group_vars/<group>/main.yml`
+
+`inventory.ini` and the `vault.yml` files are ignored by git.
+
+## first install
+
+```bash
+ansible-playbook -i inventory.ini test.yml --ask-vault-pass -e zukunft_initial_install=true
+```
+
+With `zukunft_initial_install` the role writes the `.env` one level above the docroot
+(`/var/www/.env`), creates the tables and the initial users with `test/reset_db.php` and blanks
+the one-time login passwords in the `.env` again. It stops if the database already has tables,
+because `reset_db.php` recreates them; add `-e zukunft_reset_existing_db=true` only to recreate
+a database on purpose.
+
+## later runs
+
+```bash
+ansible-playbook -i inventory.ini prod.yml --ask-vault-pass
+```
+
+A run without `zukunft_initial_install` keeps the `.env` and the database and only brings the
+packages, the apache rules, the server admin rules and the job scheduler up to date. The program
+itself is updated via the server admin page (`script/update.sh`), which also upgrades the database.
+
+## tests
+
+`-e zukunft_run_tests=true` runs `test/test.php` on a test pod. It recreates the database and
+takes about an hour; `prod.yml` never runs it.
+
+## not included
+
+- os upgrades, firewall, https certificate and backups: the job of the provider playbook
+- MySQL of Oracle: MariaDB is used instead

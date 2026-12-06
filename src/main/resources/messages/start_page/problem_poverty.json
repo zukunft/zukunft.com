@@ -76,6 +76,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -295,14 +298,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -366,7 +369,7 @@
         "assumed"
       ],
       "number": "0.018174",
-      "description": "the share of the world GDP that poverty costs per year: roughly 700 million people below the 2.15 USD line and the gap to a level at which basic needs are met, about 8 USD per person and day; tuned so that the calculated loss matches the number that the start page has used until now"
+      "description": "the share of the world GDP that poverty costs per year: roughly 700 million people below the 2.15 USD line and the gap to a level at which basic needs are met, about 8 USD per person and day; the loss calculator of poverty (use_cases/poverty_loss.json) derives 1.816 percent from its sources"
     },
     {
       "words": [
@@ -376,8 +379,8 @@
         "percent",
         "assumed"
       ],
-      "number": "4.4019",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -386,8 +389,8 @@
         "factor",
         "assumed"
       ],
-      "number": "2",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP, because poverty costs the basic needs that the GDP counts only by the small income of the poor; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -395,8 +398,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "5",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "11535500",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_poverty_solutions.json need: their 23071000 person years, each of the 34 parts weighted with its fulfillment probability, divided by the potential loss of 2 trillion EUR"
     },
     {
       "words": [
@@ -406,7 +409,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -415,8 +418,8 @@
         "factor",
         "assumed"
       ],
-      "number": "17.92188",
-      "description": "the share of the world htp that the poverty gain uses, because the world htp is tuned to global warming and would give 1.9 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -609,8 +612,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.08",
-      "note": "0 - 1.8174 percent annual damage * 4.4019"
+      "number": "-0.290784",
+      "note": "0 - 1.8174 percent annual damage * 16"
     },
     {
       "context": [
@@ -629,8 +632,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.16",
-      "note": "-0.08 * 2"
+      "number": "-0.336219",
+      "note": "-0.290784 * 1.15625"
     },
     {
       "context": [
@@ -646,11 +649,12 @@
         "poverty",
         "poverty research",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "10",
-      "note": "2 trillion EUR * 5 person years per trillion EUR"
+      "number": "23.071",
+      "note": "2 trillion EUR * 11535500 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -676,8 +680,8 @@
         "htp",
         "assumed"
       ],
-      "number": "34.1",
-      "note": "0 - -0.16 * 1189.19 billion htp * 1 percent * 17.92188"
+      "number": "3.99828",
+      "note": "0 - -0.336219 * 1189.19 billion htp * 1 percent * 1"
     },
     {
       "context": [
@@ -765,8 +769,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.16",
-      "note": "-0.08 * 2.0"
+      "number": "-0.581568",
+      "note": "-0.290784 * 2"
     },
     {
       "context": [
@@ -787,8 +791,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.04",
-      "note": "-0.08 * 0.5"
+      "number": "-0.145392",
+      "note": "-0.290784 * 0.5"
     },
     {
       "context": [
@@ -807,8 +811,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.32",
-      "note": "-0.16 * 2.0"
+      "number": "-0.672438",
+      "note": "-0.336219 * 2"
     },
     {
       "context": [
@@ -827,8 +831,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.08",
-      "note": "-0.16 * 0.5"
+      "number": "-0.168109",
+      "note": "-0.336219 * 0.5"
     },
     {
       "context": [
@@ -851,8 +855,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "22.73",
-      "note": "34.1 * 0.6667; the comparison rounds to two decimals, so 22.73"
+      "number": "2.66565",
+      "note": "3.99828 * 0.6667"
     },
     {
       "context": [
@@ -875,14 +879,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "51.15",
-      "note": "34.1 * 1.5"
+      "number": "5.99742",
+      "note": "3.99828 * 1.5"
     },
     {
       "context": [
         "poverty",
         "poverty research",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -893,18 +898,20 @@
         "poverty",
         "poverty research",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "4",
-      "note": "10 * 0.4"
+      "number": "9.2284",
+      "note": "23.071 * 0.4"
     },
     {
       "context": [
         "poverty",
         "poverty research",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -915,12 +922,13 @@
         "poverty",
         "poverty research",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "25",
-      "note": "10 * 2.5"
+      "number": "57.6775",
+      "note": "23.071 * 2.5"
     },
     {
       "context": [

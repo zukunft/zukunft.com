@@ -84,6 +84,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -309,14 +312,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -386,8 +389,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.001999",
-      "description": "the share of the world GDP that the wrong decisions taken on unverifiable AI output cost per year; the concept paper documents the mechanism but no frequency, so the level is an order of magnitude only; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.00406224",
+      "description": "the share of the world GDP that the wrong decisions taken on unverifiable AI output cost per year, as calculated by the loss calculator of black-box AI: the labour income of the employees with mistakes due to AI (ILO 2024, Gillespie et al. 2025) times the 19 percent of the work value that the mistakes destroy outside the AI frontier (Dell'Acqua et al. 2023) times the assumed 10 percent of the work outside it"
     },
     {
       "words": [
@@ -397,8 +400,8 @@
         "percent",
         "assumed"
       ],
-      "number": "15.0075",
-      "description": "how many times bigger the long run loss is than the loss per year, because the use of AI for decisions is still growing; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -407,8 +410,8 @@
         "factor",
         "assumed"
       ],
-      "number": "1.333333",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -416,8 +419,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "90.909091",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage, high because a public AI has to be built before it reduces any loss; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "3351616.641091",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_black_box_ai_solutions.json need: their 1498300 person years, each of the 35 parts weighted with its fulfillment probability, divided by the potential loss of 0.447038 trillion EUR"
     },
     {
       "words": [
@@ -427,7 +430,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -436,8 +439,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.294318",
-      "description": "the share of the world htp that the black-box AI gain uses, because the world htp is tuned to global warming and would give 23.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -591,8 +594,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.22",
-      "note": "110.047109 trillion EUR world GDP * 0.1999 percent; the comparison rounds to two decimals, so 0.22"
+      "number": "0.447038",
+      "note": "110.047109 trillion EUR world GDP * 0.406224 percent"
     },
     {
       "context": [
@@ -631,8 +634,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.03",
-      "note": "0 - 0.1999 percent annual damage * 15.0075"
+      "number": "-0.0649958",
+      "note": "0 - 0.406224 percent annual damage * 16"
     },
     {
       "context": [
@@ -651,8 +654,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.04",
-      "note": "-0.03 * 1.333333"
+      "number": "-0.0751514",
+      "note": "-0.0649958 * 1.15625"
     },
     {
       "context": [
@@ -668,11 +671,12 @@
         "black-box AI",
         "public AI",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "20",
-      "note": "0.22 trillion EUR * 90.909091 person years per trillion EUR"
+      "number": "1.4983",
+      "note": "0.447038 trillion EUR * 3351616.641091 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -698,8 +702,8 @@
         "htp",
         "assumed"
       ],
-      "number": "7",
-      "note": "0 - -0.04 * 1189.19 billion htp * 50 percent * 0.294318"
+      "number": "44.6846",
+      "note": "0 - -0.0751514 * 1189.19 billion htp * 50 percent * 1"
     },
     {
       "context": [
@@ -721,8 +725,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.109992",
-      "note": "0.219984 trillion EUR potential loss * 50 percent loss reduction"
+      "number": "0.223519",
+      "note": "0.447038 trillion EUR potential loss * 50 percent loss reduction"
     },
     {
       "context": [
@@ -743,8 +747,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0733",
-      "note": "0.22 * 0.3333; the comparison rounds to two decimals, so 0.07"
+      "number": "0.148998",
+      "note": "0.447038 * 0.3333"
     },
     {
       "context": [
@@ -765,8 +769,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.66",
-      "note": "0.22 * 3.0"
+      "number": "1.34111",
+      "note": "0.447038 * 3"
     },
     {
       "context": [
@@ -787,8 +791,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.075",
-      "note": "-0.03 * 2.5"
+      "number": "-0.16249",
+      "note": "-0.0649958 * 2.5"
     },
     {
       "context": [
@@ -809,8 +813,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.012",
-      "note": "-0.03 * 0.4"
+      "number": "-0.0259983",
+      "note": "-0.0649958 * 0.4"
     },
     {
       "context": [
@@ -829,8 +833,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.1",
-      "note": "-0.04 * 2.5"
+      "number": "-0.187878",
+      "note": "-0.0751514 * 2.5"
     },
     {
       "context": [
@@ -849,8 +853,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.016",
-      "note": "-0.04 * 0.4"
+      "number": "-0.0300606",
+      "note": "-0.0751514 * 0.4"
     },
     {
       "context": [
@@ -873,8 +877,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.8",
-      "note": "7 * 0.4"
+      "number": "17.8738",
+      "note": "44.6846 * 0.4"
     },
     {
       "context": [
@@ -897,14 +901,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "17.5",
-      "note": "7 * 2.5"
+      "number": "111.712",
+      "note": "44.6846 * 2.5"
     },
     {
       "context": [
         "black-box AI",
         "public AI",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -915,18 +920,20 @@
         "black-box AI",
         "public AI",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "8",
-      "note": "20 * 0.4"
+      "number": "0.59932",
+      "note": "1.4983 * 0.4"
     },
     {
       "context": [
         "black-box AI",
         "public AI",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -937,12 +944,13 @@
         "black-box AI",
         "public AI",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "50",
-      "note": "20 * 2.5"
+      "number": "3.74575",
+      "note": "1.4983 * 2.5"
     },
     {
       "context": [

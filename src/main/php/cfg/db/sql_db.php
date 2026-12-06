@@ -877,8 +877,8 @@ class sql_db
                     ' due to ' . $e->getMessage(), 'sql_db->open');
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $this->mysql = mysqli_connect(SQL_DB_HOST,
-                SQL_DB_USER_MYSQL, SQL_DB_PASSWD_MYSQL, SQL_DB_NAME_MYSQL)
+            $this->mysql = mysqli_connect(SQL_DB_HOST_MYSQL,
+                SQL_DB_USER_MYSQL, SQL_DB_PASSWD_MYSQL, SQL_DB_NAME_MYSQL, SQL_DB_PORT_MYSQL)
             or die('Could not connect ' . $this->mysql_conn_desc() .
                 ' ' . mysqli_error($this->mysql));
             if ($this->mysql !== false) {
@@ -915,8 +915,8 @@ class sql_db
                     ' due to ' . $e->getMessage(), 'sql_db open');
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $this->mysql = mysqli_connect(SQL_DB_HOST,
-                SQL_DB_ADMIN_USER_MYSQL, SQL_DB_ADMIN_PASSWD_MYSQL, SQL_DB_ADMIN_DB_MYSQL)
+            $this->mysql = mysqli_connect(SQL_DB_HOST_MYSQL,
+                SQL_DB_ADMIN_USER_MYSQL, SQL_DB_ADMIN_PASSWD_MYSQL, SQL_DB_ADMIN_DB_MYSQL, SQL_DB_PORT_MYSQL)
             or die('Could not connect ' . $this->mysql_conn_desc_admin() .
                 ' ' . mysqli_error($this->mysql));
             if ($this->mysql !== false) {
@@ -958,6 +958,7 @@ class sql_db
     {
         return
             'host=' . SQL_DB_HOST .
+            ' port=' . SQL_DB_PORT .
             ' dbname=' . $db_name .
             ' user=' . SQL_DB_USER .
             ' password=' . SQL_DB_PASSWD .
@@ -974,7 +975,7 @@ class sql_db
             'user ' . SQL_DB_USER .
             ' (' . substr(SQL_DB_PASSWD, 0, 1) . '...)' .
             ' to database ' . $db_name .
-            '@' . SQL_DB_HOST;
+            '@' . SQL_DB_HOST . ':' . SQL_DB_PORT;
     }
 
     /**
@@ -987,7 +988,7 @@ class sql_db
             'user ' . SQL_DB_ADMIN_USER .
             ' (' . substr(SQL_DB_ADMIN_PASSWD, 0, 1) . '...) ' .
             ' to database ' . SQL_DB_ADMIN_DB .
-            '@' . SQL_DB_HOST;
+            '@' . SQL_DB_HOST . ':' . SQL_DB_PORT;
     }
 
     /**
@@ -1000,7 +1001,7 @@ class sql_db
             'user ' . SQL_DB_USER_MYSQL .
             ' (' . substr(SQL_DB_PASSWD_MYSQL, 0, 1) . '...) ' .
             ' to database ' . SQL_DB_NAME_MYSQL .
-            '@' . SQL_DB_HOST;
+            '@' . SQL_DB_HOST_MYSQL . ':' . SQL_DB_PORT_MYSQL;
     }
 
     /**
@@ -1013,7 +1014,7 @@ class sql_db
             'user ' . SQL_DB_ADMIN_USER_MYSQL .
             ' (' . substr(SQL_DB_ADMIN_PASSWD_MYSQL, 0, 1) . '...) ' .
             ' to database ' . SQL_DB_ADMIN_DB_MYSQL .
-            '@' . SQL_DB_HOST;
+            '@' . SQL_DB_HOST_MYSQL . ':' . SQL_DB_PORT_MYSQL;
     }
 
     /**
@@ -1023,6 +1024,7 @@ class sql_db
     {
         return
             'host=' . SQL_DB_HOST .
+            ' port=' . SQL_DB_PORT .
             ' dbname=' . SQL_DB_ADMIN_DB .
             ' user=' . SQL_DB_ADMIN_USER .
             ' password=' . SQL_DB_ADMIN_PASSWD .

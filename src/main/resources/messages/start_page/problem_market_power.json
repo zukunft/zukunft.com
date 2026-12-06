@@ -347,14 +347,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -458,7 +458,7 @@
         "assumed"
       ],
       "number": "0.014539",
-      "description": "about 1.5 percent of the world GDP as deadweight loss from markups, the middle of the range in the markup literature; tuned so that the calculated loss matches the number that the start page has used until now"
+      "description": "about 1.5 percent of the world GDP as deadweight loss from markups, the middle of the range in the markup literature; the loss calculator of market power (use_cases/market_power_loss.json) derives 1.4536 percent from its sources"
     },
     {
       "words": [
@@ -468,8 +468,8 @@
         "percent",
         "assumed"
       ],
-      "number": "5.5025",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -478,8 +478,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.625",
-      "description": "how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -487,8 +487,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "1.25",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "959687.5",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_market_power_solutions.json need: their 1535500 person years, each of the 32 parts weighted with its fulfillment probability, divided by the potential loss of 1.6 trillion EUR"
     },
     {
       "words": [
@@ -498,7 +498,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -508,8 +508,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.336363",
-      "description": "the share of the world htp that the market power gain uses, because the world htp is tuned to global warming and would give 17.8 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -703,8 +703,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.08",
-      "note": "0 - 1.4539 percent annual damage * 5.5025"
+      "number": "-0.232624",
+      "note": "0 - 1.4539 percent annual damage * 16"
     },
     {
       "context": [
@@ -723,8 +723,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.05",
-      "note": "-0.08 * 0.625"
+      "number": "-0.268971",
+      "note": "-0.232624 * 1.15625"
     },
     {
       "context": [
@@ -740,11 +740,12 @@
         "market power",
         "market share tax",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "2",
-      "note": "1.6 trillion EUR * 1.25 person years per trillion EUR"
+      "number": "1.5355",
+      "note": "1.6 trillion EUR * 959687.5 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -770,8 +771,8 @@
         "htp",
         "assumed"
       ],
-      "number": "6",
-      "note": "0 - -0.05 * 1189.19 billion htp * 30 percent * 0.336363"
+      "number": "95.9573",
+      "note": "0 - -0.268971 * 1189.19 billion htp * 30 percent * 1"
     },
     {
       "context": [
@@ -859,8 +860,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.2",
-      "note": "-0.08 * 2.5"
+      "number": "-0.58156",
+      "note": "-0.232624 * 2.5"
     },
     {
       "context": [
@@ -881,8 +882,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.032",
-      "note": "-0.08 * 0.4"
+      "number": "-0.0930496",
+      "note": "-0.232624 * 0.4"
     },
     {
       "context": [
@@ -901,8 +902,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.125",
-      "note": "-0.05 * 2.5"
+      "number": "-0.672428",
+      "note": "-0.268971 * 2.5"
     },
     {
       "context": [
@@ -921,8 +922,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.02",
-      "note": "-0.05 * 0.4"
+      "number": "-0.107588",
+      "note": "-0.268971 * 0.4"
     },
     {
       "context": [
@@ -945,8 +946,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.4",
-      "note": "6 * 0.4"
+      "number": "38.3829",
+      "note": "95.9573 * 0.4"
     },
     {
       "context": [
@@ -969,14 +970,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "15",
-      "note": "6 * 2.5"
+      "number": "239.893",
+      "note": "95.9573 * 2.5"
     },
     {
       "context": [
         "market power",
         "market share tax",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -987,18 +989,20 @@
         "market power",
         "market share tax",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8",
-      "note": "2 * 0.4"
+      "number": "0.6142",
+      "note": "1.5355 * 0.4"
     },
     {
       "context": [
         "market power",
         "market share tax",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -1009,12 +1013,13 @@
         "market power",
         "market share tax",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "5",
-      "note": "2 * 2.5"
+      "number": "3.83875",
+      "note": "1.5355 * 2.5"
     },
     {
       "context": [

@@ -2684,7 +2684,10 @@
     \-- import_of_entity - section for function import_of_entity not yet defined that it should be preview in /import/im
             port_wikidata_preview.php
 \-- known_phrases
+    \-- json_files - section for function json_files not yet defined that it should be load in /import/known_phrases.php
     \-- add_files - section for function add_files not yet defined that it should be load in /import/known_phrases.php
+    \-- add_json_text - section for function add_json_text not yet defined that it should be load in /import/known_phras
+            es.php
     \-- add_json - section for function add_json not yet defined that it should be load in /import/known_phrases.php
     \-- name_of - section for function name_of not yet defined that it should be get in /import/known_phrases.php
     \-- has - section for function has not yet defined that it should be get in /import/known_phrases.php
@@ -2692,6 +2695,9 @@
     \-- triple_name - section for function triple_name not yet defined that it should be get in /import/known_phrases.ph
             p
     \-- declare - section for function declare not yet defined that it should be get in /import/known_phrases.php
+    \-- is_outdated - section for function is_outdated is expected to be info in /import/known_phrases.php
+    \-- from_cache - section for function from_cache not yet defined that it should be internal in /import/known_phrases
+            .php
 \-- update_put
     \-- api_json - section for function api_json not yet defined that it should be put in /import/update_put.php
     \-- put - section for function put not yet defined that it should be put in /import/update_put.php
@@ -4973,9 +4979,16 @@
         \-- type_lists - load the core type lists needed for the api
     \-- load_backend_only
         \-- type_lists - load the backend-only type lists
+    \-- load_main_data
+        \-- known_phrases - read the main data from the cache file, because reading the json files takes much longer,
+                 or else from the json
+    \-- json_files
+        \-- known_phrases - @param string $path the folder of the json files e.g. files::MESSAGE_PATH
     \-- add_files
-        \-- known_phrases - add the words and triples of the json files in the folder and its sub folders,
-                 sorted by their path, so that the
+        \-- known_phrases - add the words and triples of the json files; a file that cannot be read is reported to the a
+                dmin, because the
+    \-- add_json_text
+        \-- known_phrases - @param string $text the text of an import json e.g. of math.json
     \-- add_json
         \-- known_phrases - add the words and triples of an import json; a triple of the same key as a word wins,
                  because it says more
@@ -6236,6 +6249,10 @@
         \-- expression - @returns phrase_list with the word and triple ids from a given formula text
     \-- get_usr_names
         \-- expression - @return array of the term names used in the expression based on the user text
+    \-- is_outdated
+        \-- known_phrases - @param string $cache_path the cache file of the main data
+    \-- from_cache
+        \-- known_phrases - @param string $cache_path the cache file of the main data
     \-- db_id
         \-- update_put - @param int|string $id the database id of the message e.g. "81495585085949938" for the group id
 \-- internal functions
@@ -6581,7 +6598,8 @@
     \-- load_sql_by_status
         \-- job_list - prepare sql to get all open jobs of one status
     \-- load_sql_by_user
-        \-- job_list - prepare sql to get the jobs requested by the user of this list
+        \-- job_list - prepare sql to get the jobs requested by the user of this list, the newest request first,
+                 so that the page
     \-- load_sql_all
         \-- job_list - prepare sql to get the jobs of all users
 \-- get function
@@ -7855,6 +7873,7 @@
     \-- text - section for function text missing in /helper/number_format.php
     \-- unit_text - section for function unit_text missing in /helper/number_format.php
     \-- unit_conversions - section for function unit_conversions missing in /helper/number_format.php
+    \-- scaling_to_one - section for function scaling_to_one missing in /helper/number_format.php
 \-- url_mapper
     \-- url_to_standard - section for function url_to_standard missing in /helper/url_mapper.php
     \-- standard_url_to_human - section for function standard_url_to_human missing in /helper/url_mapper.php
@@ -7998,6 +8017,7 @@
     \-- logo - section for function logo not yet defined that it should be images in /html/html_base.php
     \-- logo_big - section for function logo_big not yet defined that it should be images in /html/html_base.php
     \-- logo_flex - section for function logo_flex not yet defined that it should be images in /html/html_base.php
+    \-- logo_url - section for function logo_url not yet defined that it should be images in /html/html_base.php
     \-- th - section for function th not yet defined that it should be the HTML table functions used in zukunft.com in /
             html/html_base.php
     \-- lf - section for function lf not yet defined that it should be the HTML table functions used in zukunft.com in /
@@ -8857,6 +8877,8 @@
             dbox_value.php
     \-- quality_mark - section for function quality_mark not yet defined that it should be display in /sandbox/sandbox_v
             alue.php
+    \-- note_mark - section for function note_mark not yet defined that it should be display in /sandbox/sandbox_value.p
+            hp
     \-- name_link - section for function name_link not yet defined that it should be display in /sandbox/sandbox_value.p
             hp
     \-- phrase_link_list - section for function phrase_link_list not yet defined that it should be display in /sandbox/s
@@ -8909,6 +8931,13 @@
     \-- display - section for function display not yet defined that it should be display in /system/job_list.php
     \-- display_with_actions - section for function display_with_actions not yet defined that it should be display in /s
             ystem/job_list.php
+    \-- display_dashboard - section for function display_dashboard not yet defined that it should be display in /system/
+            job_list.php
+    \-- dashboard - section for function dashboard not yet defined that it should be display in /system/job_list.php
+    \-- active_by_start - section for function active_by_start not yet defined that it should be display in /system/job_
+            list.php
+    \-- ended_newest - section for function ended_newest not yet defined that it should be display in /system/job_list.p
+            hp
     \-- pending_first - section for function pending_first not yet defined that it should be display in /system/job_list
             .php
     \-- open_oldest_first - section for function open_oldest_first not yet defined that it should be display in /system/
@@ -9885,6 +9914,16 @@
         \-- view - return the html code to display a view name with the link
     \-- display_with_actions
         \-- job_list - @param bool $is_admin true if the requesting user is an admin, who can also upgrade a job
+    \-- display_dashboard
+        \-- job_list - the job dashboard of a user: the active jobs in the order of their start and below the last ended
+                 jobs
+    \-- dashboard
+        \-- job_list - @param int $ended_limit the number of ended jobs below the active jobs
+    \-- active_by_start
+        \-- job_list - @return array the jobs that have not yet ended: the running jobs by their start time and below th
+                em the
+    \-- ended_newest
+        \-- job_list - @param int $limit the number of ended jobs to return
     \-- pending_first
         \-- job_list - @return array the jobs with the open jobs on top and within each group the newest request first
     \-- open_oldest_first
@@ -10260,8 +10299,8 @@
         \-- system_page - @return string the html code of the form of the admin view "Import from Wikidata" with the wik
                 idata id field,
     \-- user_jobs
-        \-- system_page - the jobs of the requesting user with the pending jobs on top and the buttons to downgrade or c
-                ancel a job
+        \-- system_page - the job dashboard of the requesting user: the active jobs in the order of their start and belo
+                w them the last
     \-- all_jobs
         \-- system_page - the jobs of all users for an admin with the pending jobs on top and the buttons to up- or down
                 grade or cancel
@@ -10658,6 +10697,8 @@
         \-- number_format - @param user_message $msg to report a problem of the symbol lookup
     \-- unit_conversions
         \-- number_format - every unit conversion of the preloaded formulas in both directions, so that a script can
+    \-- scaling_to_one
+        \-- number_format - @param phrase $scaling a scaling word e.g. "billion"
     \-- url_to_standard
         \-- url_mapper - get the standard url array from all allowed url formats
     \-- standard_url_to_human
@@ -11746,6 +11787,9 @@
         \-- html_base - @return string the enlarged zukunft.com logo for centered display e.g. on the about page
     \-- logo_flex
         \-- html_base - @return string the enlarged zukunft.com logo wrapped in a flex div for responsive centering
+    \-- logo_url
+        \-- html_base - @return string the home page that the logo links to,
+                 set in config.yaml (LOGO_URL_PATH) so that it can be
 \-- the HTML table functions used in zukunft.com
     \-- th
         \-- html_base - show a text of link within a table header cell

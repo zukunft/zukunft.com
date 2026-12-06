@@ -36,10 +36,14 @@ namespace Zukunft\ZukunftCom\main\php\cfg\import;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 
@@ -56,6 +60,15 @@ class known_phrases
     // the char that joins the parts of a name, which the key of the name replaces by a space e.g. of "low-voltage"
     const string PART_SEPARATOR = '-';
     const string KEY_SEPARATOR = ' ';
+    // the reasons why a json file of the main data cannot be used e.g. valid json that is only a number
+    const string NOT_READABLE = 'the file cannot be read';
+    const string NO_IMPORT_JSON = 'the json is no object';
+    // the keys of the cache file of the main data (files::CACHE_KNOWN_PHRASES)
+    const string CACHE_FILES = 'files';
+    const string CACHE_NAMES = 'names';
+    const string CACHE_WORDS = 'words';
+    const string CACHE_TRIPLES = 'triples';
+    const string CACHE_LINKS = 'links';
 
     // the main data, read once per request, because it does not change within a request
     private static ?known_phrases $main = null;
@@ -83,33 +96,108 @@ class known_phrases
     {
         if (self::$main === null) {
             self::$main = new known_phrases();
-            self::$main->add_files(files::MESSAGE_PATH, [files::XBRL_ABB_2013_FILE]);
+            $cache_path = paths::CACHE . files::CACHE_KNOWN_PHRASES;
+            self::$main->load_main_data(files::MESSAGE_PATH, $cache_path, [files::XBRL_ABB_2013_FILE]);
         }
         return self::$main;
     }
 
     /**
-     * add the words and triples of the json files in the folder and its sub folders, sorted by their path, so that the
-     * first definition of a name is always the same
+     * read the main data from the cache file, because reading the json files takes much longer, or else from the json
+     * files, and then write the cache if every file could be read
      *
      * @param string $path the folder of the json files e.g. files::MESSAGE_PATH
+     * @param string $cache_path the cache file of the words and triples of the json files
      * @param array $skip the paths of the json files that are no source of names e.g. the result of a converter
      * @return void
      */
-    function add_files(string $path, array $skip): void
+    function load_main_data(string $path, string $cache_path, array $skip): void
+    {
+        $file_paths = $this->json_files($path, $skip);
+        $is_cached = (!$this->is_outdated($cache_path, $file_paths) and $this->from_cache($cache_path, $file_paths));
+        if (!$is_cached) {
+            // the time of the data snap is taken before reading, so that a file changed while reading outdates the cache
+            $snap = time();
+            if ($this->add_files($file_paths)) {
+                $this->write_cache($cache_path, $file_paths, $snap);
+            }
+        }
+    }
+
+    /**
+     * @param string $path the folder of the json files e.g. files::MESSAGE_PATH
+     * @param array $skip the paths of the json files that are no source of names e.g. the result of a converter
+     * @return array the paths of the json files in the folder and its sub folders, sorted, so that the first
+     *               definition of a name is always the same
+     */
+    function json_files(string $path, array $skip): array
     {
         $skip_real = array_map('realpath', $skip);
         $file_paths = [];
         $dir = new RecursiveDirectoryIterator($path, RecursiveDirectoryIterator::SKIP_DOTS);
         foreach (new RecursiveIteratorIterator($dir) as $file) {
-            $file_paths[] = $file->getRealPath();
-        }
-        sort($file_paths);
-        foreach (array_diff($file_paths, $skip_real) as $file_path) {
-            if (str_ends_with($file_path, files::JSON)) {
-                $this->add_json(json_decode(file_get_contents($file_path), true) ?? []);
+            $file_path = $file->getRealPath();
+            if (str_ends_with($file_path, files::JSON) and !in_array($file_path, $skip_real)) {
+                $file_paths[] = $file_path;
             }
         }
+        sort($file_paths);
+        return $file_paths;
+    }
+
+    /**
+     * add the words and triples of the json files; a file that cannot be read is reported to the admin, because the
+     * json files of the main data are part of the program and no user can fix them
+     *
+     * @param array $file_paths the paths of the json files e.g. of json_files
+     * @return bool true if every file has been read, so that the result can be cached
+     */
+    function add_files(array $file_paths): bool
+    {
+        $result = true;
+        foreach ($file_paths as $file_path) {
+            $error = $this->add_file($file_path);
+            if ($error != '') {
+                log_err('the main data file ' . $file_path . ' cannot be read as an import json (' . $error
+                    . '), so the converters do not use its phrases until the file is fixed');
+                $result = false;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $file_path the path of a json file of the main data
+     * @return string the reason why the file cannot be read, or an empty string if its phrases have been added
+     */
+    private function add_file(string $file_path): string
+    {
+        $text = file_get_contents($file_path);
+        if ($text === false) {
+            $result = self::NOT_READABLE;
+        } else {
+            $result = $this->add_json_text($text);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the text of an import json e.g. of math.json
+     * @return string the reason why the text is no import json e.g. "Syntax error", or an empty string if its phrases
+     *                have been added
+     */
+    function add_json_text(string $text): string
+    {
+        $result = '';
+        $json = json_decode($text, true);
+        if (is_array($json)) {
+            $this->add_json($json);
+        } elseif (json_last_error() == JSON_ERROR_NONE) {
+            $result = self::NO_IMPORT_JSON;
+        } else {
+            $result = json_last_error_msg();
+        }
+        return $result;
     }
 
     /**
@@ -121,8 +209,8 @@ class known_phrases
     function add_json(array $json): void
     {
         foreach ($json[json_fields::WORDS] ?? [] as $wrd) {
-            $name = is_array($wrd) ? ($wrd[json_fields::NAME] ?? '') : '';
-            if (is_string($name) and $name != '') {
+            $name = $this->word_name($wrd);
+            if ($name != '') {
                 $this->names[$this->key($name)] ??= $name;
                 $this->words[$name] = true;
             }
@@ -277,12 +365,107 @@ class known_phrases
 
     /**
      * @param array $trp the declaration of a triple
-     * @return string the given name of the triple or else the name of its link, which the import gives it too
+     * @return string the given name of the triple or else the name that the import generates for it
      */
     private function declared_name(array $trp): string
     {
-        $link = $this->link_key($trp[json_fields::EX_FROM], $trp[json_fields::EX_VERB], $trp[json_fields::EX_TO]);
-        return $trp[json_fields::NAME] ?? $link;
+        if (key_exists(json_fields::NAME, $trp)) {
+            $result = $trp[json_fields::NAME];
+        } else {
+            $result = $this->generated_name($trp);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $trp the declaration of a triple without a name
+     * @return string the name that the import generates (triple::generate_name) e.g. "Zurich (canton)" for the verb
+     *                "is a" and "voltage kind of low" for every other verb
+     */
+    private function generated_name(array $trp): string
+    {
+        $from = $trp[json_fields::EX_FROM];
+        $verb = $trp[json_fields::EX_VERB];
+        $to = $trp[json_fields::EX_TO];
+        if ($verb == verbs::IS_NAME) {
+            $result = $from . self::KEY_SEPARATOR . chars::BRACKET_OPEN . $to . chars::BRACKET_CLOSE;
+        } else {
+            $result = $this->link_key($from, $verb, $to);
+        }
+        return $result;
+    }
+
+    /**
+     * @param mixed $wrd a word of an import json e.g. {"name": "Africa"}
+     * @return string the name of the word or an empty string if the entry has no name
+     */
+    private function word_name(mixed $wrd): string
+    {
+        $result = '';
+        if (is_array($wrd) and is_string($wrd[json_fields::NAME] ?? null)) {
+            $result = $wrd[json_fields::NAME];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $cache_path the cache file of the main data
+     * @param array $file_paths the paths of the json files of the main data
+     * @return bool true if the cache is missing or older than a json file or this class, whose rules make the cache
+     */
+    function is_outdated(string $cache_path, array $file_paths): bool
+    {
+        $result = true;
+        if (file_exists($cache_path)) {
+            $last_change = max(array_map('filemtime', [...$file_paths, __FILE__]));
+            $result = ($last_change >= filemtime($cache_path));
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $cache_path the cache file of the main data
+     * @param array $file_paths the paths of the json files of the main data, which must be the files of the cache, so
+     *                          that a removed or an added file outdates the cache too
+     * @return bool true if the words and triples have been read from the cache
+     */
+    function from_cache(string $cache_path, array $file_paths): bool
+    {
+        $cache = json_decode((string)file_get_contents($cache_path), true);
+        $result = (is_array($cache) and ($cache[self::CACHE_FILES] ?? []) === $file_paths);
+        if ($result) {
+            $this->names = $cache[self::CACHE_NAMES];
+            $this->words = $cache[self::CACHE_WORDS];
+            $this->triples = $cache[self::CACHE_TRIPLES];
+            $this->links = $cache[self::CACHE_LINKS];
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $cache_path the cache file of the main data
+     * @param array $file_paths the paths of the json files that have been read
+     * @param int $snap the time before the json files have been read, which is the time of the cache
+     * @return void
+     */
+    private function write_cache(string $cache_path, array $file_paths, int $snap): void
+    {
+        $cache = [
+            self::CACHE_FILES => $file_paths,
+            self::CACHE_NAMES => $this->names,
+            self::CACHE_WORDS => $this->words,
+            self::CACHE_TRIPLES => $this->triples,
+            self::CACHE_LINKS => $this->links,
+        ];
+        $text = json_encode($cache);
+        $is_written = ($text !== false and file_put_contents($cache_path, $text) !== false);
+        if ($is_written) {
+            $is_written = touch($cache_path, $snap);
+        }
+        if (!$is_written) {
+            log_err('the cache ' . $cache_path . ' of the main data cannot be written, so each converter reads the '
+                . count($file_paths) . ' json files of the main data again');
+        }
     }
 
     /**

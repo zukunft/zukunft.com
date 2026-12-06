@@ -883,7 +883,7 @@ class import_convert_xbrl
         // and so differs from the reported total by the intersegment elimination
         $formulas = [];
         $check_results = [];
-        $this->add_calc_check($calc_arcs, $statement, $year, $currency, $formulas, $check_results, $words);
+        $this->add_calc_check($calc_arcs, $statement, $year, $currency, $formulas, $check_results);
 
         $sources = [];
         $sources[] = $src_json;
@@ -1332,7 +1332,6 @@ class import_convert_xbrl
      * @param string $currency the reported currency e.g. "USD"
      * @param array  $formulas list of the import formulas to be extended
      * @param array  $check_results list of the calc-validation entries to be extended
-     * @param array  $words extended with the word that marks the check result as calculated
      * @return void
      */
     private function add_calc_check(
@@ -1341,8 +1340,7 @@ class import_convert_xbrl
         string $year,
         string $currency,
         array  &$formulas,
-        array  &$check_results,
-        array  &$words
+        array  &$check_results
     ): void
     {
         $parent_wrd = self::CONCEPT_WORDS[self::CONCEPT_CALC_PARENT] ?? '';
@@ -1378,13 +1376,12 @@ class import_convert_xbrl
             json_fields::ASSIGNED   => $assigned,
         ];
 
-        // the result is marked as calculated, so that it is not the same phrase group
-        // as the reported value of the parent fact that it checks
-        $words[] = [json_fields::NAME => words::CALCULATED];
+        // the result has the phrases of the reported parent fact without a "calculated" mark,
+        // because every result is calculated by definition
         $check_results[] = [
             json_fields::CONTEXT      => array_merge([self::ISSUER_ABB, $year, $currency], $assigned),
             json_fields::FORMULA_NAME => $frm_name,
-            json_fields::WORDS        => [self::ISSUER_ABB, $parent_wrd, $year, $currency, words::CALCULATED],
+            json_fields::WORDS        => [self::ISSUER_ABB, $parent_wrd, $year, $currency],
             json_fields::NUMBER       => $statement[$parent_wrd],
         ];
     }

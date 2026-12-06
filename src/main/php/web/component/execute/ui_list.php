@@ -3255,6 +3255,10 @@ class ui_list extends ui_base
                 $hint = $val->get_description();
             }
         }
+        // the note of a number in another unit, currency or price base than the page e.g. USD of 2022
+        if ($val instanceof value) {
+            $text .= $val->note_mark();
+        }
         $input = $this->calculator_number_input($item, $phr, $name, $num, $val, $dto, $form_name, $msg);
         $unit = $val == null ? '' : $this->field_unit($val, $msg);
         if ($val != null) {

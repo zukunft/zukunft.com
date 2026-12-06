@@ -87,6 +87,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -338,14 +341,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -431,8 +434,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.036348",
-      "description": "the share of the world GDP that populism costs per year: the measured -1.04 percent GDP per year over 15 years compounds to about -14 percent in level, applied to the roughly one quarter of the world GDP governed by populist leaders; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.05321",
+      "description": "the share of the world GDP that populism costs per year, as calculated by the loss calculator of populism: the growth gap of 1.04 percentage points per year compounded over 15 years (Funke, Schularick & Trebesch 2023) on the 32 percent of the world GDP governed by populists (Kleinfeld 2023), plus the climate solutions blocked there and the deaths of the USAID cut (Cavalcanti et al. 2025)"
     },
     {
       "words": [
@@ -442,8 +445,8 @@
         "percent",
         "assumed"
       ],
-      "number": "8.5286",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -452,8 +455,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.9032258",
-      "description": "how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -461,8 +464,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "2",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "2806370.031322",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_populism_solutions.json need: their 16433000 person years, each of the 44 parts weighted with its fulfillment probability, divided by the potential loss of 5.855607 trillion EUR"
     },
     {
       "words": [
@@ -472,7 +475,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -481,8 +484,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.102411",
-      "description": "the share of the world htp that the populism gain uses, because the world htp is tuned to global warming and would give 333 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -636,8 +639,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "4",
-      "note": "110.047109 trillion EUR world GDP * 3.6348 percent; the comparison rounds to two decimals, so 4"
+      "number": "5.855607",
+      "note": "110.047109 trillion EUR world GDP * 5.321 percent"
     },
     {
       "context": [
@@ -681,8 +684,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.31",
-      "note": "0 - 3.6348 percent annual damage * 8.5286"
+      "number": "-0.85136",
+      "note": "0 - 5.321 percent annual damage * 16"
     },
     {
       "context": [
@@ -701,8 +704,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.28",
-      "note": "-0.31 * 0.9032258"
+      "number": "-0.984385",
+      "note": "-0.85136 * 1.15625"
     },
     {
       "context": [
@@ -718,11 +721,12 @@
         "populism",
         "one-click hide",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "8",
-      "note": "4 trillion EUR * 2 person years per trillion EUR"
+      "number": "16.433",
+      "note": "5.855607 trillion EUR * 2806370.031322 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -748,8 +752,8 @@
         "htp",
         "assumed"
       ],
-      "number": "34.1",
-      "note": "0 - -0.28 * 1189.19 billion htp * 100 percent * 0.102411"
+      "number": "1170.62",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 100 percent * 1"
     },
     {
       "context": [
@@ -771,8 +775,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "3.999992",
-      "note": "3.999992 trillion EUR potential loss * 100 percent loss reduction; the solution avoids the whole loss, so the gain equals the loss"
+      "number": "5.85561",
+      "note": "5.855607 trillion EUR potential loss * 100 percent loss reduction; the solution avoids the whole loss, so the gain equals the loss"
     },
     {
       "context": [
@@ -793,8 +797,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "2",
-      "note": "4 * 0.5"
+      "number": "2.9278",
+      "note": "5.85561 * 0.5"
     },
     {
       "context": [
@@ -815,8 +819,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "8",
-      "note": "4 * 2.0"
+      "number": "11.7112",
+      "note": "5.85561 * 2"
     },
     {
       "context": [
@@ -837,8 +841,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.62",
-      "note": "-0.31 * 2.0"
+      "number": "-1.70272",
+      "note": "-0.85136 * 2"
     },
     {
       "context": [
@@ -859,8 +863,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.155",
-      "note": "-0.31 * 0.5"
+      "number": "-0.42568",
+      "note": "-0.85136 * 0.5"
     },
     {
       "context": [
@@ -879,8 +883,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.56",
-      "note": "-0.28 * 2.0"
+      "number": "-1.96877",
+      "note": "-0.984385 * 2"
     },
     {
       "context": [
@@ -899,8 +903,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.14",
-      "note": "-0.28 * 0.5"
+      "number": "-0.492192",
+      "note": "-0.984385 * 0.5"
     },
     {
       "context": [
@@ -923,8 +927,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "22.73",
-      "note": "34.1 * 0.6667; the comparison rounds to two decimals, so 22.73"
+      "number": "780.452",
+      "note": "1170.62 * 0.6667"
     },
     {
       "context": [
@@ -947,14 +951,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "51.15",
-      "note": "34.1 * 1.5"
+      "number": "1755.93",
+      "note": "1170.62 * 1.5"
     },
     {
       "context": [
         "populism",
         "one-click hide",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -965,18 +970,20 @@
         "populism",
         "one-click hide",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "3.2",
-      "note": "8 * 0.4"
+      "number": "6.5732",
+      "note": "16.433 * 0.4"
     },
     {
       "context": [
         "populism",
         "one-click hide",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -987,12 +994,13 @@
         "populism",
         "one-click hide",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "20",
-      "note": "8 * 2.5"
+      "number": "41.0825",
+      "note": "16.433 * 2.5"
     },
     {
       "context": [

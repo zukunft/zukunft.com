@@ -56,6 +56,8 @@ include_once html_paths::PHRASE . 'phrase_list.php';
 // not included, because formula_calc and result include formula_list, which includes config, which extends this value_list
 //include_once html_paths::FORMULA . 'formula_calc.php';
 //include_once html_paths::RESULT . 'result.php';
+// not included, because number_format includes formula_list too; ui_list includes it before any table is built
+//include_once html_paths::HELPER . 'number_format.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::TYPES . 'type_object.php';
@@ -93,6 +95,7 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula_calc;
 use Zukunft\ZukunftCom\main\php\web\group\group;
 use Zukunft\ZukunftCom\main\php\web\group\group_list;
 use Zukunft\ZukunftCom\main\php\web\helper\list_size;
+use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\button;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\component\execute\calculator;
@@ -1169,8 +1172,15 @@ class value_list extends ListBase
             $phr_by_id = $this->columns_by_definition(
                 $all_by_id, $phr_by_id, $col_order, $rel_lst);
         }
+        // the preloaded scaling formulas e.g. "one" = "million" * 1000000
+        $fmt = new number_format();
         [$col_phr, $col_parts, $val_col] = $this->value_columns(
-            $phr_by_id, $all_by_id, $val_phr_ids, $col_order, $rel_lst, $msg);
+            $phr_by_id, $all_by_id, $val_phr_ids, $col_order, $rel_lst, $fmt, $msg);
+        // a column shows its numbers in one scaling, so a number of another scaling is converted to the scaling of
+        // most numbers of the column e.g. 1'800 billion EUR to 1.8 trillion EUR, and the rows are ordered again
+        if ($this->convert_to_column_scaling($val_col, $fmt, $msg)) {
+            $this->sort_by_impact($msg);
+        }
         // a defined column that no value carries names a phrase of the row instead of a
         // number, e.g. the "solution" column shows the solution of the problem row
         $phr_col = $this->phrase_columns($col_order, $col_phr, $rel_lst, $msg, $tbl_phr);
@@ -1321,17 +1331,19 @@ class value_list extends ListBase
      * @param array $val_phr_ids per value id the ids of its groupable phrases
      * @param array $col_order the defined column phrase names, the most important column first
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
+     * @param number_format $fmt with the scaling formulas, so that a convertible scaling opens no column of its own
      * @param user_message $msg to report a problem of reading a phrase type
      * @return array per column id the phrase, per column id the phrase ids a value must carry
      *               to belong to it and per value id the id of its column
      */
     private function value_columns(
-        array        $phr_by_id,
-        array        $all_by_id,
-        array        $val_phr_ids,
-        array        $col_order,
-        ?phrase_list $rel_lst,
-        user_message $msg
+        array         $phr_by_id,
+        array         $all_by_id,
+        array         $val_phr_ids,
+        array         $col_order,
+        ?phrase_list  $rel_lst,
+        number_format $fmt,
+        user_message  $msg
     ): array
     {
         $col_phr = [];
@@ -1354,7 +1366,7 @@ class value_list extends ListBase
                     $members, $rest, array_diff($rel_lst?->child_names($phr) ?? [], $col_order));
                 // a column shows one measure, so a phrase with values in several units gets
                 // one column per unit, the unit of the most relevant value first
-                foreach ($this->split_by_unit($members, $phr->name(), $rel_lst, $msg) as $unit_members) {
+                foreach ($this->split_by_unit($members, $phr->name(), $rel_lst, $fmt, $msg) as $unit_members) {
                     $col_id = $this->unit_column_id($id, $col_phr);
                     $col_phr[$col_id] = $phr;
                     $col_parts[$col_id] = $parts;
@@ -2261,19 +2273,173 @@ class value_list extends ListBase
 
     /**
      * @param sandbox_value $val the value or result to key
+     * @param number_format $fmt with the scaling formulas
      * @return string the names of the unit phrases of the value, encoded like the variance key, so
-     *                that the values of one measure share the key e.g. "trillion EUR"
+     *                that the values of one measure share the key e.g. "trillion EUR"; without a
+     *                scaling that can be converted, because convert_to_column_scaling converts it
      */
-    private function unit_key(sandbox_value $val, user_message $msg): string
+    private function unit_key(sandbox_value $val, number_format $fmt, user_message $msg): string
     {
         $names = [];
         foreach ($val->grp->phr_lst()->lst() as $phr) {
-            if ($this->is_unit($phr, $msg)) {
+            if ($this->is_unit($phr, $msg) and !$this->is_convertible_scaling($phr, $fmt, $msg)) {
                 $names[] = $phr->name();
             }
         }
         sort($names);
         return json_encode($names);
+    }
+
+    /**
+     * @param phrase $phr a phrase of a value e.g. "billion"
+     * @param number_format $fmt with the scaling formulas
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return bool true if the phrase is a scaling that a formula scales to one, so that its numbers can be converted
+     */
+    private function is_convertible_scaling(phrase $phr, number_format $fmt, user_message $msg): bool
+    {
+        return $phr->is_scaling($msg) and $fmt->scaling_to_one($phr) !== null;
+    }
+
+    /**
+     * replace each number of a column whose scaling differs from the scaling of most numbers of the column by a copy
+     * in that scaling, e.g. 1'800 billion EUR by 1.8 trillion EUR, so that the cells, the csv, the sorting and the
+     * charts compare the numbers of a column directly; the values themselves stay unchanged for the page cache
+     *
+     * @param array $val_col per value id the id of its column
+     * @param number_format $fmt with the scaling formulas
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return bool true if at least one number has been converted, so that the rows need to be ordered again
+     */
+    private function convert_to_column_scaling(array $val_col, number_format $fmt, user_message $msg): bool
+    {
+        $leads = $this->lead_scalings($val_col, $msg);
+        $result = false;
+        $lst = [];
+        foreach ($this->lst() as $val) {
+            $col_id = $val_col[$val->id()] ?? '';
+            // a confidence value is a share, which has no scaling (see split_by_unit)
+            if (array_key_exists($col_id, $leads) and !$this->is_confidence($val)) {
+                $cnv = $this->in_scaling($val, $leads[$col_id], $fmt, $msg);
+                if ($cnv != null) {
+                    $val = $cnv;
+                    $result = true;
+                }
+            }
+            $lst[] = $val;
+        }
+        if ($result) {
+            $this->set_lst($lst);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $val_col per value id the id of its column
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return array per id of a column with more than one scaling the scaling of most of its numbers, the first in
+     *               the order of the impact if two scalings have as many numbers, null for the numbers without scaling
+     */
+    private function lead_scalings(array $val_col, user_message $msg): array
+    {
+        $counts = [];
+        $scalings = [];
+        foreach ($this->lst() as $val) {
+            $col_id = $val_col[$val->id()] ?? '';
+            if ($col_id !== '' and !$this->is_confidence($val)) {
+                $scl = $this->scaling_of($val, $msg);
+                $name = '';
+                if ($scl != null) {
+                    $name = $scl->name();
+                }
+                $counts[$col_id][$name] = ($counts[$col_id][$name] ?? 0) + 1;
+                $scalings[$col_id][$name] = $scl;
+            }
+        }
+        $result = [];
+        foreach ($counts as $col_id => $by_name) {
+            if (count($by_name) > 1) {
+                $lead_name = array_search(max($by_name), $by_name);
+                $result[$col_id] = $scalings[$col_id][$lead_name];
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox_value $val a number of the column
+     * @param phrase|null $target the scaling of the column e.g. "trillion", null for the numbers without scaling
+     * @param number_format $fmt with the scaling formulas
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return sandbox_value|null a copy of the value in the target scaling e.g. 1.8 trillion EUR for 1'800 billion EUR
+     *                            or null if the value has the target scaling, no number or no factor to one
+     */
+    private function in_scaling(sandbox_value $val, ?phrase $target, number_format $fmt, user_message $msg): ?sandbox_value
+    {
+        $result = null;
+        $own = $this->scaling_of($val, $msg);
+        $own_to_one = $this->to_one($own, $fmt);
+        $target_to_one = $this->to_one($target, $fmt);
+        $is_other = ($own?->name() != $target?->name());
+        $can_convert = ($own_to_one !== null and $target_to_one !== null and $val->number() !== null);
+        if ($is_other and $can_convert) {
+            $result = clone $val;
+            $result->number = $val->number() * $own_to_one / $target_to_one;
+            $result->grp = $this->group_in_scaling($val->grp, $own, $target);
+        }
+        return $result;
+    }
+
+    /**
+     * @param sandbox_value $val a value or result
+     * @param user_message $msg to report a problem of reading a phrase type
+     * @return phrase|null the scaling of the number e.g. "billion" or null if the number has none
+     */
+    private function scaling_of(sandbox_value $val, user_message $msg): ?phrase
+    {
+        $result = null;
+        foreach ($val->grp->phr_lst()->lst() as $phr) {
+            if ($result == null and $phr->is_scaling($msg)) {
+                $result = $phr;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param phrase|null $scaling a scaling e.g. "billion" or null for a number without scaling
+     * @param number_format $fmt with the scaling formulas
+     * @return float|null the factor to one e.g. 1000000000 for billion, 1 without scaling and null if it is unknown
+     */
+    private function to_one(?phrase $scaling, number_format $fmt): ?float
+    {
+        $result = 1.0;
+        if ($scaling != null) {
+            $result = $fmt->scaling_to_one($scaling);
+        }
+        return $result;
+    }
+
+    /**
+     * @param group $grp the phrases of a number
+     * @param phrase|null $own the scaling of the number, null if it has none
+     * @param phrase|null $target the scaling of the converted number, null for a number without scaling
+     * @return group a copy of the phrases with the target scaling instead of the own scaling
+     */
+    private function group_in_scaling(group $grp, ?phrase $own, ?phrase $target): group
+    {
+        $phrases = [];
+        foreach ($grp->lst() as $phr) {
+            if ($own == null or $phr->name() != $own->name()) {
+                $phrases[] = $phr;
+            }
+        }
+        if ($target != null) {
+            $phrases[] = $target;
+        }
+        $result = clone $grp;
+        $result->set_lst($phrases);
+        return $result;
     }
 
     /**
@@ -2292,10 +2458,17 @@ class value_list extends ListBase
      * @param array $members the values of the column phrase in the order of the impact
      * @param string $name the name of the column phrase e.g. "potential gain"
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the column definitions
+     * @param number_format $fmt with the scaling formulas, so that a convertible scaling opens no column of its own
      * @param user_message $msg to report a problem of reading a phrase type
      * @return array per unit the values of that unit, the leading unit first
      */
-    private function split_by_unit(array $members, string $name, ?phrase_list $rel_lst, user_message $msg): array
+    private function split_by_unit(
+        array         $members,
+        string        $name,
+        ?phrase_list  $rel_lst,
+        number_format $fmt,
+        user_message  $msg
+    ): array
     {
         $result = [];
         $conf_lst = [];
@@ -2303,7 +2476,7 @@ class value_list extends ListBase
             if ($this->is_confidence($val)) {
                 $conf_lst[] = $val;
             } else {
-                $result[$this->unit_key($val, $msg)][] = $val;
+                $result[$this->unit_key($val, $fmt, $msg)][] = $val;
             }
         }
         $level = [];
@@ -2331,7 +2504,7 @@ class value_list extends ListBase
             // a confidence value that qualifies no value of the column keeps its own unit, where
             // it is shown like a value instead of a tooltip (see cell), so that it is not lost
             if ($found == '') {
-                $found = $this->unit_key($conf_val, $msg);
+                $found = $this->unit_key($conf_val, $fmt, $msg);
             }
             $result[$found][] = $conf_val;
         }
