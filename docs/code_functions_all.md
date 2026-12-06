@@ -7312,6 +7312,8 @@
              catch in /component/execute/system_page.php
     \-- formula_result_compare - section for function formula_result_compare not yet defined that it should be process c
             atch in /component/execute/system_page.php
+    \-- seed_without_own_estimates - section for function seed_without_own_estimates not yet defined that it should be p
+            rocess catch in /component/execute/system_page.php
     \-- calculation_result - section for function calculation_result not yet defined that it should be process catch in 
             /component/execute/system_page.php
     \-- calculator_result_width_style - section for function calculator_result_width_style not yet defined that it shoul
@@ -9170,6 +9172,8 @@
     \-- db_fld_to_url - section for function db_fld_to_url not yet defined that it should be construct and map in /value
             /value.php
     \-- source_id - section for function source_id not yet defined that it should be set and get in /value/value.php
+    \-- has_external_source - section for function has_external_source not yet defined that it should be set and get in 
+            /value/value.php
     \-- get - section for function get not yet defined that it should be set and get in /value/value.php
     \-- api_array - section for function api_array not yet defined that it should be api in /value/value.php
     \-- match_all - section for function match_all not yet defined that it should be select in /value/value.php
@@ -11307,6 +11311,9 @@
         \-- system_page - the formulas of the page phrase to select the formula that the formula editor shows;
     \-- formula_result_compare
         \-- system_page - the results of the page phrase until now against the results after the save of the formula
+    \-- seed_without_own_estimates
+        \-- system_page - the seed without the source "my estimates",
+                 because it is only the stand-in source of a user value and
     \-- calculation_result
         \-- system_page - the result panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
     \-- calculator_result_width_style

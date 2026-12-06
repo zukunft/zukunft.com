@@ -42,7 +42,7 @@ phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code,
 protection_type_list: $lst
 ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
 result: $back_res, $ch_increase, $dbo, $dbo_ui, $grp_res, $k_val, $obj, $res_added, $res_canton, $res_check, $res_city, $res_db, $res_map, $res_no_id, $res_no_time, $res_old, $res_plain, $res_ratio, $res_tab, $res_ui, $res_unit, $res_upd, $res_year, $res_zero, $result, $rst
-source: $dbo, $dbo_ui, $msk, $obj, $src1, $src2, $src_chk, $src_db, $src_filled, $src_imp, $src_map, $src_no_url, $src_other, $src_plain, $src_std, $src_tab, $src_ui, $src_unused, $src_usr, $src_usr2, $src_usr2_reloaded
+source: $dbo, $dbo_ui, $msk, $obj, $src1, $src2, $src_chk, $src_db, $src_ext, $src_filled, $src_imp, $src_map, $src_no_url, $src_other, $src_plain, $src_std, $src_tab, $src_ui, $src_unused, $src_usr, $src_usr2, $src_usr2_reloaded
 sql_message: $msg, $msg_sql
 sys_log: $dbo, $dbo_ui, $err, $err_entry, $log, $log_ui, $new, $slg_ui, $sys_log
 system_time: $long_tim, $new, $short_tim, $sys_exe, $sys_tim_ui

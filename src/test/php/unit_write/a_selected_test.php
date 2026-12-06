@@ -271,7 +271,8 @@ class a_selected_test extends all_unit_tests
     const array SELECTED_IMPORT_FILES = [
         // the use case is user data, so it is imported as the normal test user usr1 like the db setup does
         //cfg_files::PV_LIFETIME_BALANCE_FILE,
-        //cfg_files::NPP_CH_VOTE_FILE,
+        // the security value 40 and 0.3 threshold of the NPP vote and the security value of its presets
+        cfg_files::NPP_CH_VOTE_FILE,
         //cfg_files::PORTFOLIO_SPLIT_CALCULATOR_FILE,
         //test_files::IMPORT_PRO_CONTRA_NPP_CH,
         //test_files::IMPORT_PRO_CONTRA_NPP_CH_REPUBLIC,
@@ -299,7 +300,7 @@ class a_selected_test extends all_unit_tests
 
     // true to check and rebuild the start page snapshot
     // views_by_id/start_page/1_start_page_details.html, which localhost_ui_tests fetches from the pod
-    const bool SELECTED_START_PAGE = true;
+    const bool SELECTED_START_PAGE = false;
 
     /**
      * the data files of the start page in the import order of the db setup (sql_db):
@@ -365,15 +366,16 @@ class a_selected_test extends all_unit_tests
         $ui_unit->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
         // the sql formatter keeps the statement after two table headers out of the comment (result_index_mysql.sql)
         // and the markdown of a page keeps the space between two links e.g. of the unit CO2-eq kg
-        new lib_tests()->run($this);
+        //new lib_tests()->run($this);
         //new math_tests()->run($this);
         //new system_tests()->run($this);
         //new config_tests()->run($this);
         //new ip_range_tests()->run($this);
-        new coding_rule_tests()->run($this);
+        // the json meaning checks of the changed NPP vote json e.g. one number type per value
+        //new coding_rule_tests()->run($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
-        new sys_log_tests()->run($this);
+        //new sys_log_tests()->run($this);
         //new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
@@ -396,7 +398,7 @@ class a_selected_test extends all_unit_tests
         //new phrase_tests()->run($this);
         // the selection by type of a triple that is known by its id, name and type only
         // and the phrases that the add view asks for or offers for a new global problem
-        new phrase_list_tests()->run($this);
+        //new phrase_list_tests()->run($this);
         //new group_tests()->run($this);
         //new group_list_tests()->run($this);
         //new term_tests()->run($this);
@@ -410,7 +412,7 @@ class a_selected_test extends all_unit_tests
         // a result of several figures is one of the user only for a figure of the user
         //new formula_tests()->run($this);
         // the city population formula with sum( instead of the html entity of country.json
-        new formula_calc_tests()->run($this);
+        //new formula_calc_tests()->run($this);
         //new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
@@ -430,10 +432,10 @@ class a_selected_test extends all_unit_tests
         //new component_list_tests()->run($this);
         //new component_link_tests()->run($this);
         //new component_link_list_tests()->run($this);
-        // the code id of the keyword calculator editable
-        new import_tests()->run($this);
+        // the calc validation of the NPP vote json reproduces every result of its chains
+        //new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
-        new wikidata_tests()->run($this);
+        //new wikidata_tests()->run($this);
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
         //new base_ui_tests()->run($this);
@@ -605,7 +607,7 @@ class a_selected_test extends all_unit_tests
             // rendered into resources/web/html/use_cases/pv_lifetime_balance_no_js.html next to the
             // hand made sample, the other sections are listed to be switched on when needed
             // with the preload of the unit megawatt hour and its formula, which the kWh to MWh conversion of the PV balance needs
-            new system_read_tests()->run($this);
+            //new system_read_tests()->run($this);
             // the object for the single sections below, if the whole run is switched off
             $msk_tests = new system_views_read_tests();
             //$msk_tests->run($this);
@@ -613,21 +615,21 @@ class a_selected_test extends all_unit_tests
             // is created with the debug level of the steps, so the log shows the seconds of each step and api call
             //$msk_tests->run_start_page_steps($this);
             // the static start page with the welcome text of config.yaml
-            $msk_tests->run_pinned_views($this);
+            //$msk_tests->run_pinned_views($this);
             // the start view e.g. /http/view.php?m=1&dla=table_chart with the explanation of the global problems from
             // the config of the database below its title
-            $msk_tests->run_start($this);
+            //$msk_tests->run_start($this);
             // the gain per effort of the climate solutions with the ECB 2023 exchange rate 1.0813
-            $msk_tests->run_global_warming_solutions_csv($this);
+            //$msk_tests->run_global_warming_solutions_csv($this);
             // the initial effort in million person year shown in the person year column of the populism solutions
-            $msk_tests->run_populism_solutions_table($this);
+            //$msk_tests->run_populism_solutions_table($this);
             // the view of the triple 15-year, which was a word before the split of the joined words
             // not named $cfg, because the global backend config $cfg is declared in this function above
-            $msk_ctx = $msk_tests->context($this);
+            //$msk_ctx = $msk_tests->context($this);
             //$msk_tests->run_start($this);
             //$msk_tests->run_words($this, $msk_ctx);
             //$msk_tests->run_verbs($this, $msk_ctx);
-            $msk_tests->run_triples($this, $msk_ctx);
+            //$msk_tests->run_triples($this, $msk_ctx);
             //$msk_tests->run_sources($this, $msk_ctx);
             //$msk_tests->run_refs($this, $msk_ctx);
             //$msk_tests->run_values($this, $msk_ctx);
@@ -639,26 +641,26 @@ class a_selected_test extends all_unit_tests
             //$msk_tests->run_system_pages($this);
             //$msk_tests->run_use_cases($this, $msk_ctx);
             // the PV page without javascript and its differences to the hand made sample as a prompt for an llm
-            $msk_tests->run_pv_lifetime_balance($this);
+            //$msk_tests->run_pv_lifetime_balance($this);
             // with the reference mix labels of CO2-eq as subscript, the symbol "a" of year and the kWh to MWh conversion
-            $msk_tests->run_pv_lifetime_balance_diff($this);
+            //$msk_tests->run_pv_lifetime_balance_diff($this);
             // the sample and the page built by javascript with the standard, high and low input numbers, with the unit of
             // a row whose hint names the unit only behind a number or within a placeholder
-            $msk_tests->run_pv_lifetime_balance_cases($this);
+            //$msk_tests->run_pv_lifetime_balance_cases($this);
             // the portfolio split pages without and with javascript next to the hand made
             // portfolio_split_calculator_sample.html, their differences and the input cases standard, high and low
             //$msk_tests->run_portfolio_split_calculator($this);
             //$msk_tests->run_portfolio_split_calculator_diff($this);
             // the weights of the children after "Add child" (number format > high round)
-            $msk_tests->run_portfolio_split_calculator_cases($this);
+            //$msk_tests->run_portfolio_split_calculator_cases($this);
             // an edit of a number calculates and shows without a new search of an operand or a cell, an edit of the walk
             // order searches the operands and an added child the cells again
-            $msk_tests->run_calculator_operand_cache($this);
+            //$msk_tests->run_calculator_operand_cache($this);
             // the ABB share decision pages without and with javascript next to the hand made
             // share_buy_sell_abb_sample.html, their differences and the input cases standard, high and low
-            $msk_tests->run_share_buy_sell_abb($this);
-            $msk_tests->run_share_buy_sell_abb_diff($this);
-            $msk_tests->run_share_buy_sell_abb_cases($this);
+            //$msk_tests->run_share_buy_sell_abb($this);
+            //$msk_tests->run_share_buy_sell_abb_diff($this);
+            //$msk_tests->run_share_buy_sell_abb_cases($this);
             // the Swiss NPP vote pages, their differences to the sample, the editor preview compared with the page
             // and the sensitivity table of the pdf; the calculator editor of the PV lifetime balance as its regression
             $msk_tests->run_npp_ch_vote($this);
@@ -666,14 +668,14 @@ class a_selected_test extends all_unit_tests
             $msk_tests->run_npp_ch_vote_cases($this);
             $msk_tests->run_npp_ch_vote_editor($this);
             // the sensitivity table filled by the server with one calculation for all cells and the time of its steps
-            $msk_tests->run_npp_sensitivity($this);
+            //$msk_tests->run_npp_sensitivity($this);
             // the editor pdf of the NPP vote with a page per preset as a test resource
-            $msk_tests->run_npp_ch_vote_pdf($this);
+            //$msk_tests->run_npp_ch_vote_pdf($this);
             // the time of an edit of each sample and its generated page with the most time consuming parts, written to
             // the *_recalc_times.md next to the sample
-            $msk_tests->run_recalc_times($this);
+            //$msk_tests->run_recalc_times($this);
             // the editor preview builds the page by calculator_json.js too
-            $msk_tests->run_calculator_editor($this);
+            //$msk_tests->run_calculator_editor($this);
 
             // the view snapshots above show only the seed data, so the test entries are created after them
             // like in test.php (all_unit_read_tests) for the read tests below
@@ -686,14 +688,14 @@ class a_selected_test extends all_unit_tests
             //new share_read_tests()->run($this);
             //new horizontal_read_tests()->run($this);
             // the word CO2 is typed chemical formula
-            new word_read_tests()->run($this);
+            //new word_read_tests()->run($this);
             //new word_list_read_tests()->run($this);
             //new verb_read_tests()->run($this);
             // the keywords of the add view and their use for a new global problem
-            new triple_read_tests()->run($this);
+            //new triple_read_tests()->run($this);
             //new triple_list_read_tests()->run($this);
             // the metre is a SI base unit and a base unit, no physical constant
-            new phrase_read_tests()->run($this);
+            //new phrase_read_tests()->run($this);
             // the phrases starting with "mathemat" without a leftover test triple
             //new phrase_list_read_tests()->run($this);
             //new group_read_tests()->run($this);
@@ -717,7 +719,7 @@ class a_selected_test extends all_unit_tests
             //new source_read_tests()->run($this);
             //new ref_read_tests()->run($this);
             // the unit targets of the wikidata import with the source wikidata
-            new wikidata_read_tests()->run($this);
+            //new wikidata_read_tests()->run($this);
             //new language_read_tests()->run($this);
             //new change_log_read_tests()->run($this);
             //new sys_log_read_tests()->run($this);
@@ -728,7 +730,7 @@ class a_selected_test extends all_unit_tests
             //new export_read_tests()->run($this);
             // the data of a phrase for api/phraseData, checked against the hand made sample, with the joined words as
             // triples e.g. CO2-eq and the unit symbols built from their parts
-            new phrase_data_read_tests()->run($this);
+            //new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
             //new api_tests()->run($this);
             //new graph_tests()->run($this);
@@ -744,7 +746,7 @@ class a_selected_test extends all_unit_tests
             $tl->ui_test_cache($this->usr_dev, $this, $msg_ui);
             $u_env->init_unit_tests($this->usr1);
             // the digits of a chemical formula as subscript
-            new base_ui_tests()->run($this);
+            //new base_ui_tests()->run($this);
             //new user_ui_tests()->run($this);
             //new horizontal_ui_tests()->run($this, $ui);
             //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
@@ -753,20 +755,22 @@ class a_selected_test extends all_unit_tests
             //new verb_list_ui_tests()->run($this);
             //new triple_ui_tests()->run($this, $ui);
             //new triple_list_ui_tests()->run($this);
-            new phrase_ui_tests()->run($this);
-            new phrase_list_ui_tests()->run($this);
+            // the csv of a table column with numbers of two scalings
+            //new phrase_ui_tests()->run($this);
+            //new phrase_list_ui_tests()->run($this);
             //new source_ui_tests()->run($this);
             //new reference_ui_tests()->run($this);
             //new wikidata_import_ui_tests()->run($this);
             //new reference_list_ui_tests()->run($this);
             //new group_ui_tests()->run($this);
-            //new value_ui_tests()->run($this);
-            new value_list_ui_tests()->run($this);
-            new start_page_ui_tests()->run($this);
+            // a value with the source "my estimates" is assumed and lists no source
+            new value_ui_tests()->run($this);
+            //new value_list_ui_tests()->run($this);
+            //new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
             //new formula_list_ui_tests()->run($this);
             // the conversion of a unit for the script with the id of the other unit, which a converted unit links to
-            new number_format_ui_tests()->run($this);
+            //new number_format_ui_tests()->run($this);
             //new result_ui_tests()->run($this);
             //new result_list_ui_tests()->run($this);
             //new figure_ui_tests()->run($this);
@@ -779,10 +783,11 @@ class a_selected_test extends all_unit_tests
             //new component_list_ui_tests()->run($this);
             //new process_catch_ui_tests()->run($this);
             // the operands of the frontend calculation found by the index of formula_calc
+            // the verdict undecided that the editor preview of the NPP vote shows by default
             new use_case_ui_tests()->run($this);
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
-            new phrase_data_ui_tests()->run($this);
+            //new phrase_data_ui_tests()->run($this);
             //new language_ui_tests()->run($this);
             //new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);
@@ -909,12 +914,12 @@ class a_selected_test extends all_unit_tests
             //new api_write_tests()->run($this);
             //new import_write_tests()->run($this);
             // the calculator file sent again through the json api like the import button of the calculator editor
-            new import_write_tests()->run_api_json($this);
+            //new import_write_tests()->run_api_json($this);
             // the XBRL unit of a quotient as a triple e.g. USD per share, and the plain unit Shares as the word share,
             // which also renews the XBRL json of the db setup
-            new xbrl_write_tests()->run($this);
+            //new xbrl_write_tests()->run($this);
             // regenerates refresh_Q72.json, refresh_Q4917.json and import_Q4917.json with the source wikidata
-            new wikidata_write_tests()->run($this);
+            //new wikidata_write_tests()->run($this);
             //new update_put_write_tests()->run($this);
             //run_export_test($this);
             //run_permission_test($this);

@@ -27,7 +27,7 @@ group_id,user_id,group_name,description
 0e7-0e4-1X+4K+4O+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage
 0eA-0e4-1X+4K+4O+,1,,the confidence of 15 percent that the start page uses for the 80 percent probability range of the potential loss of GDP mismeasurement
 0eA-0e4-3h+3l+4K+,1,,"the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the 0.258176 percent that the steering by the GDP costs per year by the loss calculator of GDP mismeasurement (problem_gdp_mismeasurement.json), 0.284115, rounded as the table shows it, so that it fits the steps of the slider"
-/0e-z6-4K+C9+,1,,below this difference of the average cost the cost argument is called undecided; about 11 CHF per year for an H4 household
+/0e-z6-4K+C9+,1,,below this difference of the average cost the cost argument is called undecided; about 13.5 CHF per year for an H4 household
 0fW-0AW-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0fW-dY-1X+3p+,1,,"the global labour income share, 52.3 percent since 2022"
 0fX-0fW-1X+4K+,1,,"no study measures the share of the work done on tasks outside the frontier of the AI, so a tenth is assumed"
@@ -364,6 +364,7 @@ group_id,user_id,group_name,description
 /8p-/8A-2r+cq+,1,,"LISN share, second child portfolio"
 /8q-/66-2r+6g+cB+,1,,Portfolio value original
 /8q-/67-1X+cB+,1,,the whole portfolio is split
+/.8-zb-z1-4K+,1,,"default of the calculator: a third of the BAK value of about 120 CHF per MWh, so the secured winter supply counts but not in full"
 a1-Zi-1X+2X+2Z+,1,,the share of the women in the total hours of the unpaid care work
 a1-Zi-1X+2Z+3n+,1,,the unpaid care work valued at an hourly minimum wage
 a1-Zi-2Z+3h+3l+,1,,"11 trillion USD at the purchasing power parity of 2011, at the ECB 2023 average of 1.0813 USD per EUR"
@@ -2443,7 +2444,7 @@ ZA-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if 
 ZB-29-1W+4K+6T+,1,,the cost to set up the solution worldwide: the cost of the test design and the statistics units
 ZB-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because a system that does not measure learning cannot target it"
 zb-z9-1X+4K+4O+,1,,"a value judgement of the reader, not a measurement"
-zb-z9-z1-4K+,1,,default of the calculator: only the cost counts; the BAK value of 520 million CHF per year for about 4.3 TWh of avoided winter import is about 120 CHF per MWh
+zb-z9-z1-4K+,1,,the BAK chain counts only the cost; the BAK value of 520 million CHF per year for about 4.3 TWh of avoided winter import is about 120 CHF per MWh
 zc-0H+2U+KH+,1,,"Energy Perspectives 2050+, scenario ZERO basis"
 ZC-29-1W+4K+6T+,1,,the cost to set up the solution worldwide: the cost of training the millions of missing teachers
 ZC-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because the first grades in many poor countries have classes of eighty and more"
@@ -2468,17 +2469,21 @@ ZK-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if 
 Zl-1x-1m-3h+3l+4K+5K+,1,,"the potential loss of the GDP mismeasurement is the steering error of the understated GDP that a revision of the national accounts corrects (problem_gdp_mismeasurement.json), so this reason causes the whole loss: 0.258176 percent of the world GDP of 110.047 trillion EUR"
 zl-1X+4K+b1+,1,,"the de-risked WACC variant of the white paper (table 1, p. 11), with which new plants of 5000 to 8000 CHF per kW become competitive (key findings, p. 4)"
 zl-z9-0a+H3+Ie+,1,,built by the models with state support and a WACC of 5 percent
+zl-zb-z1-4K+,1,,the full BAK value: 520 million CHF per year for about 4.3 TWh of avoided winter import
 zm-z9-0a+H3+,1,,in two of the four models; the other two build none
 zn-1X+4K+b1+,1,,"the de-risked WACC variant of the white paper (table 1, p. 11), which it combines with every cost variant; its key findings (p. 4) pair the high cost of 12000 CHF per kW with the private investor rate of 8 percent"
 zn-z9-0a+H3+,1,,in three of the four models even with support
+zn-zb-z1-4K+,1,,"the default of the calculator, so that the preset resets the value of the optimistic preset"
 ZO-29-1W+4K+6T+,1,,the cost to set up the solution worldwide: the cost of writing and printing books in many languages
 ZO-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because many children are taught in a language they do not understand"
+zo-zb-z1-4K+,1,,"the default of the calculator, so that the preset resets the value of the optimistic preset"
 zo-zF-z9-1V+6g+ar+,1,,S-curve of the capital outflow 2040 to 2050
 zo-zS-z9-z1-as+,1,,the low variant of the study: one unit
 ZP-29-1W+4K+6T+,1,,the cost to set up the solution worldwide: the cost of the independent tests and the payroll systems
 ZP-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because a small bonus raised maths scores by more than a quarter standard deviation (Muralidharan & Sundararaman 2011)"
 ZQ-29-1W+4K+6T+,1,,the cost to set up the solution worldwide: the cost of the devices and the reporting systems
 ZQ-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium-small share, because daily checks cut teacher absence by a fifth and raised the test scores (Duflo et al. 2012)"
+zq-zb-z1-4K+,1,,"the default of the calculator, so that the preset resets the value of the optimistic preset"
 ZR-29-1W+4K+6T+,1,,"the cost to set up the solution worldwide: the cost of the devices, the power and the software in local languages"
 ZR-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a medium share, because adaptive software raised maths scores by a third of a standard deviation in a few months (Muralidharan et al. 2019)"
 zR-z9-z1-ar+,1,,"personnel, maintenance, retrofits, fuel, decommissioning and waste"
