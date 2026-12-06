@@ -1460,7 +1460,7 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -1625,8 +1625,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.036348",
-      "description": "the share of the world GDP that populism costs per year: the measured -1.04 percent GDP per year over 15 years compounds to about -14 percent in level, applied to the roughly one quarter of the world GDP governed by populist leaders; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.05321",
+      "description": "the share of the world GDP that populism costs per year, as calculated by the loss calculator of populism: the growth gap of 1.04 percentage points per year compounded over 15 years (Funke, Schularick & Trebesch 2023) on the 32 percent of the world GDP governed by populists (Kleinfeld 2023), plus the climate solutions blocked there and the deaths of the USAID cut (Cavalcanti et al. 2025)"
     },
     {
       "words": [
@@ -1636,8 +1636,8 @@
         "percent",
         "assumed"
       ],
-      "number": "8.5286",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -1646,8 +1646,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.9032258",
-      "description": "how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -1657,7 +1657,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -1666,8 +1666,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.102411",
-      "description": "the share of the world htp that the populism gain uses, because the world htp is tuned to global warming and would give 333 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -3835,8 +3835,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "4",
-      "note": "110.047109 trillion EUR world GDP * 3.6348 percent; the comparison rounds to two decimals, so 4"
+      "number": "5.855607",
+      "note": "110.047109 trillion EUR world GDP * 5.321 percent"
     },
     {
       "context": [
@@ -3856,8 +3856,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.31",
-      "note": "0 - 3.6348 percent annual damage * 8.5286"
+      "number": "-0.85136",
+      "note": "0 - 5.321 percent annual damage * 16"
     },
     {
       "context": [
@@ -3876,8 +3876,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.28",
-      "note": "-0.31 * 0.9032258"
+      "number": "-0.984385",
+      "note": "-0.85136 * 1.15625"
     },
     {
       "context": [
@@ -3961,8 +3961,8 @@
         "htp",
         "assumed"
       ],
-      "number": "3.2736",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.096 * 0.102411"
+      "number": "112.38",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.096 * 1"
     },
     {
       "context": [
@@ -3983,8 +3983,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.3094",
-      "note": "3.2736 * 0.4"
+      "number": "44.952",
+      "note": "112.38 * 0.4"
     },
     {
       "context": [
@@ -4005,8 +4005,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "8.184",
-      "note": "3.2736 * 2.5"
+      "number": "280.95",
+      "note": "112.38 * 2.5"
     },
     {
       "context": [
@@ -4027,8 +4027,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.384",
-      "note": "4 trillion EUR potential loss * 9.6 percent loss reduction"
+      "number": "0.562138",
+      "note": "5.855607 trillion EUR potential loss * 9.6 percent loss reduction"
     },
     {
       "context": [
@@ -4049,8 +4049,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.1536",
-      "note": "0.384 * 0.4"
+      "number": "0.2248552",
+      "note": "0.562138 * 0.4"
     },
     {
       "context": [
@@ -4071,8 +4071,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.96",
-      "note": "0.384 * 2.5"
+      "number": "1.405345",
+      "note": "0.562138 * 2.5"
     },
     {
       "context": [
@@ -4216,8 +4216,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.046",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.06 * 0.102411"
+      "number": "70.2372",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -4238,8 +4238,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8184",
-      "note": "2.046 * 0.4"
+      "number": "28.0949",
+      "note": "70.2372 * 0.4"
     },
     {
       "context": [
@@ -4260,8 +4260,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.115",
-      "note": "2.046 * 2.5"
+      "number": "175.593",
+      "note": "70.2372 * 2.5"
     },
     {
       "context": [
@@ -4282,8 +4282,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.24",
-      "note": "4 trillion EUR potential loss * 6 percent loss reduction"
+      "number": "0.351336",
+      "note": "5.855607 trillion EUR potential loss * 6 percent loss reduction"
     },
     {
       "context": [
@@ -4304,8 +4304,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.096",
-      "note": "0.24 * 0.4"
+      "number": "0.1405344",
+      "note": "0.351336 * 0.4"
     },
     {
       "context": [
@@ -4326,8 +4326,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.6",
-      "note": "0.24 * 2.5"
+      "number": "0.87834",
+      "note": "0.351336 * 2.5"
     },
     {
       "context": [
@@ -4471,8 +4471,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.6368",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.048 * 0.102411"
+      "number": "56.1898",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.048 * 1"
     },
     {
       "context": [
@@ -4493,8 +4493,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6547",
-      "note": "1.6368 * 0.4"
+      "number": "22.4759",
+      "note": "56.1898 * 0.4"
     },
     {
       "context": [
@@ -4515,8 +4515,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.092",
-      "note": "1.6368 * 2.5"
+      "number": "140.475",
+      "note": "56.1898 * 2.5"
     },
     {
       "context": [
@@ -4537,8 +4537,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.192",
-      "note": "4 trillion EUR potential loss * 4.8 percent loss reduction"
+      "number": "0.281069",
+      "note": "5.855607 trillion EUR potential loss * 4.8 percent loss reduction"
     },
     {
       "context": [
@@ -4559,8 +4559,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0768",
-      "note": "0.192 * 0.4"
+      "number": "0.1124276",
+      "note": "0.281069 * 0.4"
     },
     {
       "context": [
@@ -4581,8 +4581,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.48",
-      "note": "0.192 * 2.5"
+      "number": "0.7026725",
+      "note": "0.281069 * 2.5"
     },
     {
       "context": [
@@ -4726,8 +4726,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.7161",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.021 * 0.102411"
+      "number": "24.583",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.021 * 1"
     },
     {
       "context": [
@@ -4748,8 +4748,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2864",
-      "note": "0.7161 * 0.4"
+      "number": "9.8332",
+      "note": "24.583 * 0.4"
     },
     {
       "context": [
@@ -4770,8 +4770,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.7902",
-      "note": "0.7161 * 2.5"
+      "number": "61.4575",
+      "note": "24.583 * 2.5"
     },
     {
       "context": [
@@ -4792,8 +4792,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.084",
-      "note": "4 trillion EUR potential loss * 2.1 percent loss reduction"
+      "number": "0.122968",
+      "note": "5.855607 trillion EUR potential loss * 2.1 percent loss reduction"
     },
     {
       "context": [
@@ -4814,8 +4814,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0336",
-      "note": "0.084 * 0.4"
+      "number": "0.0491872",
+      "note": "0.122968 * 0.4"
     },
     {
       "context": [
@@ -4836,8 +4836,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.21",
-      "note": "0.084 * 2.5"
+      "number": "0.30742",
+      "note": "0.122968 * 2.5"
     },
     {
       "context": [
@@ -4981,8 +4981,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -5003,8 +5003,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -5025,8 +5025,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -5047,8 +5047,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -5069,8 +5069,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -5091,8 +5091,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -5236,8 +5236,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.023",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.03 * 0.102411"
+      "number": "35.1186",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -5258,8 +5258,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4092",
-      "note": "1.023 * 0.4"
+      "number": "14.0474",
+      "note": "35.1186 * 0.4"
     },
     {
       "context": [
@@ -5280,8 +5280,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.5575",
-      "note": "1.023 * 2.5"
+      "number": "87.7965",
+      "note": "35.1186 * 2.5"
     },
     {
       "context": [
@@ -5302,8 +5302,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.12",
-      "note": "4 trillion EUR potential loss * 3 percent loss reduction"
+      "number": "0.175668",
+      "note": "5.855607 trillion EUR potential loss * 3 percent loss reduction"
     },
     {
       "context": [
@@ -5324,8 +5324,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.048",
-      "note": "0.12 * 0.4"
+      "number": "0.0702672",
+      "note": "0.175668 * 0.4"
     },
     {
       "context": [
@@ -5346,8 +5346,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.3",
-      "note": "0.12 * 2.5"
+      "number": "0.43917",
+      "note": "0.175668 * 2.5"
     },
     {
       "context": [
@@ -5491,8 +5491,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.046",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.06 * 0.102411"
+      "number": "70.2372",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -5513,8 +5513,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8184",
-      "note": "2.046 * 0.4"
+      "number": "28.0949",
+      "note": "70.2372 * 0.4"
     },
     {
       "context": [
@@ -5535,8 +5535,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.115",
-      "note": "2.046 * 2.5"
+      "number": "175.593",
+      "note": "70.2372 * 2.5"
     },
     {
       "context": [
@@ -5557,8 +5557,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.24",
-      "note": "4 trillion EUR potential loss * 6 percent loss reduction"
+      "number": "0.351336",
+      "note": "5.855607 trillion EUR potential loss * 6 percent loss reduction"
     },
     {
       "context": [
@@ -5579,8 +5579,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.096",
-      "note": "0.24 * 0.4"
+      "number": "0.1405344",
+      "note": "0.351336 * 0.4"
     },
     {
       "context": [
@@ -5601,8 +5601,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.6",
-      "note": "0.24 * 2.5"
+      "number": "0.87834",
+      "note": "0.351336 * 2.5"
     },
     {
       "context": [
@@ -5746,8 +5746,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.705",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.05 * 0.102411"
+      "number": "58.531",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.05 * 1"
     },
     {
       "context": [
@@ -5768,8 +5768,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.682",
-      "note": "1.705 * 0.4"
+      "number": "23.4124",
+      "note": "58.531 * 0.4"
     },
     {
       "context": [
@@ -5790,8 +5790,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.2625",
-      "note": "1.705 * 2.5"
+      "number": "146.327",
+      "note": "58.531 * 2.5"
     },
     {
       "context": [
@@ -5812,8 +5812,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.2",
-      "note": "4 trillion EUR potential loss * 5 percent loss reduction"
+      "number": "0.29278",
+      "note": "5.855607 trillion EUR potential loss * 5 percent loss reduction"
     },
     {
       "context": [
@@ -5834,8 +5834,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.08",
-      "note": "0.2 * 0.4"
+      "number": "0.117112",
+      "note": "0.29278 * 0.4"
     },
     {
       "context": [
@@ -5856,8 +5856,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.5",
-      "note": "0.2 * 2.5"
+      "number": "0.73195",
+      "note": "0.29278 * 2.5"
     },
     {
       "context": [
@@ -6001,8 +6001,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.4552",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.072 * 0.102411"
+      "number": "84.2847",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.072 * 1"
     },
     {
       "context": [
@@ -6023,8 +6023,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.9821",
-      "note": "2.4552 * 0.4"
+      "number": "33.7139",
+      "note": "84.2847 * 0.4"
     },
     {
       "context": [
@@ -6045,8 +6045,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.138",
-      "note": "2.4552 * 2.5"
+      "number": "210.712",
+      "note": "84.2847 * 2.5"
     },
     {
       "context": [
@@ -6067,8 +6067,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.288",
-      "note": "4 trillion EUR potential loss * 7.2 percent loss reduction"
+      "number": "0.421604",
+      "note": "5.855607 trillion EUR potential loss * 7.2 percent loss reduction"
     },
     {
       "context": [
@@ -6089,8 +6089,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.1152",
-      "note": "0.288 * 0.4"
+      "number": "0.1686416",
+      "note": "0.421604 * 0.4"
     },
     {
       "context": [
@@ -6111,8 +6111,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.72",
-      "note": "0.288 * 2.5"
+      "number": "1.05401",
+      "note": "0.421604 * 2.5"
     },
     {
       "context": [
@@ -6256,8 +6256,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.2276",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.036 * 0.102411"
+      "number": "42.1423",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.036 * 1"
     },
     {
       "context": [
@@ -6278,8 +6278,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.491",
-      "note": "1.2276 * 0.4"
+      "number": "16.8569",
+      "note": "42.1423 * 0.4"
     },
     {
       "context": [
@@ -6300,8 +6300,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.069",
-      "note": "1.2276 * 2.5"
+      "number": "105.356",
+      "note": "42.1423 * 2.5"
     },
     {
       "context": [
@@ -6322,8 +6322,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.144",
-      "note": "4 trillion EUR potential loss * 3.6 percent loss reduction"
+      "number": "0.210802",
+      "note": "5.855607 trillion EUR potential loss * 3.6 percent loss reduction"
     },
     {
       "context": [
@@ -6344,8 +6344,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0576",
-      "note": "0.144 * 0.4"
+      "number": "0.0843208",
+      "note": "0.210802 * 0.4"
     },
     {
       "context": [
@@ -6366,8 +6366,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.36",
-      "note": "0.144 * 2.5"
+      "number": "0.527005",
+      "note": "0.210802 * 2.5"
     },
     {
       "context": [
@@ -6511,8 +6511,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.0912",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.032 * 0.102411"
+      "number": "37.4599",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.032 * 1"
     },
     {
       "context": [
@@ -6533,8 +6533,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4365",
-      "note": "1.0912 * 0.4"
+      "number": "14.984",
+      "note": "37.4599 * 0.4"
     },
     {
       "context": [
@@ -6555,8 +6555,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.728",
-      "note": "1.0912 * 2.5"
+      "number": "93.6497",
+      "note": "37.4599 * 2.5"
     },
     {
       "context": [
@@ -6577,8 +6577,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.128",
-      "note": "4 trillion EUR potential loss * 3.2 percent loss reduction"
+      "number": "0.187379",
+      "note": "5.855607 trillion EUR potential loss * 3.2 percent loss reduction"
     },
     {
       "context": [
@@ -6599,8 +6599,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0512",
-      "note": "0.128 * 0.4"
+      "number": "0.0749516",
+      "note": "0.187379 * 0.4"
     },
     {
       "context": [
@@ -6621,8 +6621,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.32",
-      "note": "0.128 * 2.5"
+      "number": "0.4684475",
+      "note": "0.187379 * 2.5"
     },
     {
       "context": [
@@ -6766,8 +6766,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.046",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.06 * 0.102411"
+      "number": "70.2372",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -6788,8 +6788,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8184",
-      "note": "2.046 * 0.4"
+      "number": "28.0949",
+      "note": "70.2372 * 0.4"
     },
     {
       "context": [
@@ -6810,8 +6810,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.115",
-      "note": "2.046 * 2.5"
+      "number": "175.593",
+      "note": "70.2372 * 2.5"
     },
     {
       "context": [
@@ -6832,8 +6832,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.24",
-      "note": "4 trillion EUR potential loss * 6 percent loss reduction"
+      "number": "0.351336",
+      "note": "5.855607 trillion EUR potential loss * 6 percent loss reduction"
     },
     {
       "context": [
@@ -6854,8 +6854,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.096",
-      "note": "0.24 * 0.4"
+      "number": "0.1405344",
+      "note": "0.351336 * 0.4"
     },
     {
       "context": [
@@ -6876,8 +6876,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.6",
-      "note": "0.24 * 2.5"
+      "number": "0.87834",
+      "note": "0.351336 * 2.5"
     },
     {
       "context": [
@@ -7021,8 +7021,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.9548",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.028 * 0.102411"
+      "number": "32.7774",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.028 * 1"
     },
     {
       "context": [
@@ -7043,8 +7043,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3819",
-      "note": "0.9548 * 0.4"
+      "number": "13.111",
+      "note": "32.7774 * 0.4"
     },
     {
       "context": [
@@ -7065,8 +7065,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.387",
-      "note": "0.9548 * 2.5"
+      "number": "81.9435",
+      "note": "32.7774 * 2.5"
     },
     {
       "context": [
@@ -7087,8 +7087,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.112",
-      "note": "4 trillion EUR potential loss * 2.8 percent loss reduction"
+      "number": "0.163957",
+      "note": "5.855607 trillion EUR potential loss * 2.8 percent loss reduction"
     },
     {
       "context": [
@@ -7109,8 +7109,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0448",
-      "note": "0.112 * 0.4"
+      "number": "0.0655828",
+      "note": "0.163957 * 0.4"
     },
     {
       "context": [
@@ -7131,8 +7131,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.28",
-      "note": "0.112 * 2.5"
+      "number": "0.4098925",
+      "note": "0.163957 * 2.5"
     },
     {
       "context": [
@@ -7276,8 +7276,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -7298,8 +7298,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -7320,8 +7320,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -7342,8 +7342,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -7364,8 +7364,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -7386,8 +7386,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -7531,8 +7531,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -7553,8 +7553,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -7575,8 +7575,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -7597,8 +7597,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -7619,8 +7619,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -7641,8 +7641,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -7786,8 +7786,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -7808,8 +7808,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -7830,8 +7830,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -7852,8 +7852,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -7874,8 +7874,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -7896,8 +7896,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -8041,8 +8041,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.6138",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.018 * 0.102411"
+      "number": "21.0712",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.018 * 1"
     },
     {
       "context": [
@@ -8063,8 +8063,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2455",
-      "note": "0.6138 * 0.4"
+      "number": "8.42848",
+      "note": "21.0712 * 0.4"
     },
     {
       "context": [
@@ -8085,8 +8085,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.5345",
-      "note": "0.6138 * 2.5"
+      "number": "52.678",
+      "note": "21.0712 * 2.5"
     },
     {
       "context": [
@@ -8107,8 +8107,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.072",
-      "note": "4 trillion EUR potential loss * 1.8 percent loss reduction"
+      "number": "0.105401",
+      "note": "5.855607 trillion EUR potential loss * 1.8 percent loss reduction"
     },
     {
       "context": [
@@ -8129,8 +8129,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0288",
-      "note": "0.072 * 0.4"
+      "number": "0.0421604",
+      "note": "0.105401 * 0.4"
     },
     {
       "context": [
@@ -8151,8 +8151,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.18",
-      "note": "0.072 * 2.5"
+      "number": "0.2635025",
+      "note": "0.105401 * 2.5"
     },
     {
       "context": [
@@ -8296,8 +8296,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.682",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.02 * 0.102411"
+      "number": "23.4124",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.02 * 1"
     },
     {
       "context": [
@@ -8318,8 +8318,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2728",
-      "note": "0.682 * 0.4"
+      "number": "9.36496",
+      "note": "23.4124 * 0.4"
     },
     {
       "context": [
@@ -8340,8 +8340,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.705",
-      "note": "0.682 * 2.5"
+      "number": "58.531",
+      "note": "23.4124 * 2.5"
     },
     {
       "context": [
@@ -8362,8 +8362,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.08",
-      "note": "4 trillion EUR potential loss * 2 percent loss reduction"
+      "number": "0.117112",
+      "note": "5.855607 trillion EUR potential loss * 2 percent loss reduction"
     },
     {
       "context": [
@@ -8384,8 +8384,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.032",
-      "note": "0.08 * 0.4"
+      "number": "0.0468448",
+      "note": "0.117112 * 0.4"
     },
     {
       "context": [
@@ -8406,8 +8406,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.2",
-      "note": "0.08 * 2.5"
+      "number": "0.29278",
+      "note": "0.117112 * 2.5"
     },
     {
       "context": [
@@ -8551,8 +8551,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.4092",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.012 * 0.102411"
+      "number": "14.0474",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.012 * 1"
     },
     {
       "context": [
@@ -8573,8 +8573,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.1637",
-      "note": "0.4092 * 0.4"
+      "number": "5.61896",
+      "note": "14.0474 * 0.4"
     },
     {
       "context": [
@@ -8595,8 +8595,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.023",
-      "note": "0.4092 * 2.5"
+      "number": "35.1185",
+      "note": "14.0474 * 2.5"
     },
     {
       "context": [
@@ -8617,8 +8617,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.048",
-      "note": "4 trillion EUR potential loss * 1.2 percent loss reduction"
+      "number": "0.0702673",
+      "note": "5.855607 trillion EUR potential loss * 1.2 percent loss reduction"
     },
     {
       "context": [
@@ -8639,8 +8639,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0192",
-      "note": "0.048 * 0.4"
+      "number": "0.02810692",
+      "note": "0.0702673 * 0.4"
     },
     {
       "context": [
@@ -8661,8 +8661,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.12",
-      "note": "0.048 * 2.5"
+      "number": "0.17566825",
+      "note": "0.0702673 * 2.5"
     },
     {
       "context": [
@@ -8806,8 +8806,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -8828,8 +8828,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -8850,8 +8850,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -8872,8 +8872,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -8894,8 +8894,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -8916,8 +8916,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -9061,8 +9061,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.6138",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.018 * 0.102411"
+      "number": "21.0712",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.018 * 1"
     },
     {
       "context": [
@@ -9083,8 +9083,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2455",
-      "note": "0.6138 * 0.4"
+      "number": "8.42848",
+      "note": "21.0712 * 0.4"
     },
     {
       "context": [
@@ -9105,8 +9105,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.5345",
-      "note": "0.6138 * 2.5"
+      "number": "52.678",
+      "note": "21.0712 * 2.5"
     },
     {
       "context": [
@@ -9127,8 +9127,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.072",
-      "note": "4 trillion EUR potential loss * 1.8 percent loss reduction"
+      "number": "0.105401",
+      "note": "5.855607 trillion EUR potential loss * 1.8 percent loss reduction"
     },
     {
       "context": [
@@ -9149,8 +9149,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0288",
-      "note": "0.072 * 0.4"
+      "number": "0.0421604",
+      "note": "0.105401 * 0.4"
     },
     {
       "context": [
@@ -9171,8 +9171,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.18",
-      "note": "0.072 * 2.5"
+      "number": "0.2635025",
+      "note": "0.105401 * 2.5"
     },
     {
       "context": [
@@ -9316,8 +9316,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.6138",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.018 * 0.102411"
+      "number": "21.0712",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.018 * 1"
     },
     {
       "context": [
@@ -9338,8 +9338,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2455",
-      "note": "0.6138 * 0.4"
+      "number": "8.42848",
+      "note": "21.0712 * 0.4"
     },
     {
       "context": [
@@ -9360,8 +9360,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.5345",
-      "note": "0.6138 * 2.5"
+      "number": "52.678",
+      "note": "21.0712 * 2.5"
     },
     {
       "context": [
@@ -9382,8 +9382,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.072",
-      "note": "4 trillion EUR potential loss * 1.8 percent loss reduction"
+      "number": "0.105401",
+      "note": "5.855607 trillion EUR potential loss * 1.8 percent loss reduction"
     },
     {
       "context": [
@@ -9404,8 +9404,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0288",
-      "note": "0.072 * 0.4"
+      "number": "0.0421604",
+      "note": "0.105401 * 0.4"
     },
     {
       "context": [
@@ -9426,8 +9426,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.18",
-      "note": "0.072 * 2.5"
+      "number": "0.2635025",
+      "note": "0.105401 * 2.5"
     },
     {
       "context": [
@@ -9571,8 +9571,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.023",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.03 * 0.102411"
+      "number": "35.1186",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -9593,8 +9593,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4092",
-      "note": "1.023 * 0.4"
+      "number": "14.0474",
+      "note": "35.1186 * 0.4"
     },
     {
       "context": [
@@ -9615,8 +9615,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.5575",
-      "note": "1.023 * 2.5"
+      "number": "87.7965",
+      "note": "35.1186 * 2.5"
     },
     {
       "context": [
@@ -9637,8 +9637,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.12",
-      "note": "4 trillion EUR potential loss * 3 percent loss reduction"
+      "number": "0.175668",
+      "note": "5.855607 trillion EUR potential loss * 3 percent loss reduction"
     },
     {
       "context": [
@@ -9659,8 +9659,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.048",
-      "note": "0.12 * 0.4"
+      "number": "0.0702672",
+      "note": "0.175668 * 0.4"
     },
     {
       "context": [
@@ -9681,8 +9681,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.3",
-      "note": "0.12 * 2.5"
+      "number": "0.43917",
+      "note": "0.175668 * 2.5"
     },
     {
       "context": [
@@ -9826,8 +9826,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.6368",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.048 * 0.102411"
+      "number": "56.1898",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.048 * 1"
     },
     {
       "context": [
@@ -9848,8 +9848,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6547",
-      "note": "1.6368 * 0.4"
+      "number": "22.4759",
+      "note": "56.1898 * 0.4"
     },
     {
       "context": [
@@ -9870,8 +9870,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.092",
-      "note": "1.6368 * 2.5"
+      "number": "140.475",
+      "note": "56.1898 * 2.5"
     },
     {
       "context": [
@@ -9892,8 +9892,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.192",
-      "note": "4 trillion EUR potential loss * 4.8 percent loss reduction"
+      "number": "0.281069",
+      "note": "5.855607 trillion EUR potential loss * 4.8 percent loss reduction"
     },
     {
       "context": [
@@ -9914,8 +9914,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0768",
-      "note": "0.192 * 0.4"
+      "number": "0.1124276",
+      "note": "0.281069 * 0.4"
     },
     {
       "context": [
@@ -9936,8 +9936,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.48",
-      "note": "0.192 * 2.5"
+      "number": "0.7026725",
+      "note": "0.281069 * 2.5"
     },
     {
       "context": [
@@ -10081,8 +10081,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.046",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.06 * 0.102411"
+      "number": "70.2372",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -10103,8 +10103,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8184",
-      "note": "2.046 * 0.4"
+      "number": "28.0949",
+      "note": "70.2372 * 0.4"
     },
     {
       "context": [
@@ -10125,8 +10125,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.115",
-      "note": "2.046 * 2.5"
+      "number": "175.593",
+      "note": "70.2372 * 2.5"
     },
     {
       "context": [
@@ -10147,8 +10147,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.24",
-      "note": "4 trillion EUR potential loss * 6 percent loss reduction"
+      "number": "0.351336",
+      "note": "5.855607 trillion EUR potential loss * 6 percent loss reduction"
     },
     {
       "context": [
@@ -10169,8 +10169,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.096",
-      "note": "0.24 * 0.4"
+      "number": "0.1405344",
+      "note": "0.351336 * 0.4"
     },
     {
       "context": [
@@ -10191,8 +10191,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.6",
-      "note": "0.24 * 2.5"
+      "number": "0.87834",
+      "note": "0.351336 * 2.5"
     },
     {
       "context": [
@@ -10336,8 +10336,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.6368",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.048 * 0.102411"
+      "number": "56.1898",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.048 * 1"
     },
     {
       "context": [
@@ -10358,8 +10358,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6547",
-      "note": "1.6368 * 0.4"
+      "number": "22.4759",
+      "note": "56.1898 * 0.4"
     },
     {
       "context": [
@@ -10380,8 +10380,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.092",
-      "note": "1.6368 * 2.5"
+      "number": "140.475",
+      "note": "56.1898 * 2.5"
     },
     {
       "context": [
@@ -10402,8 +10402,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.192",
-      "note": "4 trillion EUR potential loss * 4.8 percent loss reduction"
+      "number": "0.281069",
+      "note": "5.855607 trillion EUR potential loss * 4.8 percent loss reduction"
     },
     {
       "context": [
@@ -10424,8 +10424,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0768",
-      "note": "0.192 * 0.4"
+      "number": "0.1124276",
+      "note": "0.281069 * 0.4"
     },
     {
       "context": [
@@ -10446,8 +10446,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.48",
-      "note": "0.192 * 2.5"
+      "number": "0.7026725",
+      "note": "0.281069 * 2.5"
     },
     {
       "context": [
@@ -10591,8 +10591,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -10613,8 +10613,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -10635,8 +10635,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -10657,8 +10657,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -10679,8 +10679,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -10701,8 +10701,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -10846,8 +10846,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.9548",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.028 * 0.102411"
+      "number": "32.7774",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.028 * 1"
     },
     {
       "context": [
@@ -10868,8 +10868,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3819",
-      "note": "0.9548 * 0.4"
+      "number": "13.111",
+      "note": "32.7774 * 0.4"
     },
     {
       "context": [
@@ -10890,8 +10890,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.387",
-      "note": "0.9548 * 2.5"
+      "number": "81.9435",
+      "note": "32.7774 * 2.5"
     },
     {
       "context": [
@@ -10912,8 +10912,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.112",
-      "note": "4 trillion EUR potential loss * 2.8 percent loss reduction"
+      "number": "0.163957",
+      "note": "5.855607 trillion EUR potential loss * 2.8 percent loss reduction"
     },
     {
       "context": [
@@ -10934,8 +10934,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0448",
-      "note": "0.112 * 0.4"
+      "number": "0.0655828",
+      "note": "0.163957 * 0.4"
     },
     {
       "context": [
@@ -10956,8 +10956,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.28",
-      "note": "0.112 * 2.5"
+      "number": "0.4098925",
+      "note": "0.163957 * 2.5"
     },
     {
       "context": [
@@ -11101,8 +11101,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -11123,8 +11123,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -11145,8 +11145,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -11167,8 +11167,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -11189,8 +11189,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -11211,8 +11211,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -11356,8 +11356,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.023",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.03 * 0.102411"
+      "number": "35.1186",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -11378,8 +11378,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4092",
-      "note": "1.023 * 0.4"
+      "number": "14.0474",
+      "note": "35.1186 * 0.4"
     },
     {
       "context": [
@@ -11400,8 +11400,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.5575",
-      "note": "1.023 * 2.5"
+      "number": "87.7965",
+      "note": "35.1186 * 2.5"
     },
     {
       "context": [
@@ -11422,8 +11422,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.12",
-      "note": "4 trillion EUR potential loss * 3 percent loss reduction"
+      "number": "0.175668",
+      "note": "5.855607 trillion EUR potential loss * 3 percent loss reduction"
     },
     {
       "context": [
@@ -11444,8 +11444,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.048",
-      "note": "0.12 * 0.4"
+      "number": "0.0702672",
+      "note": "0.175668 * 0.4"
     },
     {
       "context": [
@@ -11466,8 +11466,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.3",
-      "note": "0.12 * 2.5"
+      "number": "0.43917",
+      "note": "0.175668 * 2.5"
     },
     {
       "context": [
@@ -11611,8 +11611,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.682",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.02 * 0.102411"
+      "number": "23.4124",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.02 * 1"
     },
     {
       "context": [
@@ -11633,8 +11633,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.2728",
-      "note": "0.682 * 0.4"
+      "number": "9.36496",
+      "note": "23.4124 * 0.4"
     },
     {
       "context": [
@@ -11655,8 +11655,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.705",
-      "note": "0.682 * 2.5"
+      "number": "58.531",
+      "note": "23.4124 * 2.5"
     },
     {
       "context": [
@@ -11677,8 +11677,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.08",
-      "note": "4 trillion EUR potential loss * 2 percent loss reduction"
+      "number": "0.117112",
+      "note": "5.855607 trillion EUR potential loss * 2 percent loss reduction"
     },
     {
       "context": [
@@ -11699,8 +11699,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.032",
-      "note": "0.08 * 0.4"
+      "number": "0.0468448",
+      "note": "0.117112 * 0.4"
     },
     {
       "context": [
@@ -11721,8 +11721,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.2",
-      "note": "0.08 * 2.5"
+      "number": "0.29278",
+      "note": "0.117112 * 2.5"
     },
     {
       "context": [
@@ -11866,8 +11866,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.023",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.03 * 0.102411"
+      "number": "35.1186",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -11888,8 +11888,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4092",
-      "note": "1.023 * 0.4"
+      "number": "14.0474",
+      "note": "35.1186 * 0.4"
     },
     {
       "context": [
@@ -11910,8 +11910,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.5575",
-      "note": "1.023 * 2.5"
+      "number": "87.7965",
+      "note": "35.1186 * 2.5"
     },
     {
       "context": [
@@ -11932,8 +11932,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.12",
-      "note": "4 trillion EUR potential loss * 3 percent loss reduction"
+      "number": "0.175668",
+      "note": "5.855607 trillion EUR potential loss * 3 percent loss reduction"
     },
     {
       "context": [
@@ -11954,8 +11954,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.048",
-      "note": "0.12 * 0.4"
+      "number": "0.0702672",
+      "note": "0.175668 * 0.4"
     },
     {
       "context": [
@@ -11976,8 +11976,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.3",
-      "note": "0.12 * 2.5"
+      "number": "0.43917",
+      "note": "0.175668 * 2.5"
     },
     {
       "context": [
@@ -12121,8 +12121,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.2276",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.036 * 0.102411"
+      "number": "42.1423",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.036 * 1"
     },
     {
       "context": [
@@ -12143,8 +12143,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.491",
-      "note": "1.2276 * 0.4"
+      "number": "16.8569",
+      "note": "42.1423 * 0.4"
     },
     {
       "context": [
@@ -12165,8 +12165,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.069",
-      "note": "1.2276 * 2.5"
+      "number": "105.356",
+      "note": "42.1423 * 2.5"
     },
     {
       "context": [
@@ -12187,8 +12187,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.144",
-      "note": "4 trillion EUR potential loss * 3.6 percent loss reduction"
+      "number": "0.210802",
+      "note": "5.855607 trillion EUR potential loss * 3.6 percent loss reduction"
     },
     {
       "context": [
@@ -12209,8 +12209,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0576",
-      "note": "0.144 * 0.4"
+      "number": "0.0843208",
+      "note": "0.210802 * 0.4"
     },
     {
       "context": [
@@ -12231,8 +12231,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.36",
-      "note": "0.144 * 2.5"
+      "number": "0.527005",
+      "note": "0.210802 * 2.5"
     },
     {
       "context": [
@@ -12376,8 +12376,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.2276",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.036 * 0.102411"
+      "number": "42.1423",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.036 * 1"
     },
     {
       "context": [
@@ -12398,8 +12398,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.491",
-      "note": "1.2276 * 0.4"
+      "number": "16.8569",
+      "note": "42.1423 * 0.4"
     },
     {
       "context": [
@@ -12420,8 +12420,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.069",
-      "note": "1.2276 * 2.5"
+      "number": "105.356",
+      "note": "42.1423 * 2.5"
     },
     {
       "context": [
@@ -12442,8 +12442,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.144",
-      "note": "4 trillion EUR potential loss * 3.6 percent loss reduction"
+      "number": "0.210802",
+      "note": "5.855607 trillion EUR potential loss * 3.6 percent loss reduction"
     },
     {
       "context": [
@@ -12464,8 +12464,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0576",
-      "note": "0.144 * 0.4"
+      "number": "0.0843208",
+      "note": "0.210802 * 0.4"
     },
     {
       "context": [
@@ -12486,8 +12486,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.36",
-      "note": "0.144 * 2.5"
+      "number": "0.527005",
+      "note": "0.210802 * 2.5"
     },
     {
       "context": [
@@ -12631,8 +12631,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -12653,8 +12653,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -12675,8 +12675,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -12697,8 +12697,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -12719,8 +12719,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -12741,8 +12741,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -12886,8 +12886,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -12908,8 +12908,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -12930,8 +12930,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -12952,8 +12952,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -12974,8 +12974,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -12996,8 +12996,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -13141,8 +13141,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -13163,8 +13163,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -13185,8 +13185,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -13207,8 +13207,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -13229,8 +13229,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -13251,8 +13251,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -13396,8 +13396,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -13418,8 +13418,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -13440,8 +13440,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -13462,8 +13462,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -13484,8 +13484,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -13506,8 +13506,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [
@@ -13651,8 +13651,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.023",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.03 * 0.102411"
+      "number": "35.1186",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -13673,8 +13673,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4092",
-      "note": "1.023 * 0.4"
+      "number": "14.0474",
+      "note": "35.1186 * 0.4"
     },
     {
       "context": [
@@ -13695,8 +13695,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.5575",
-      "note": "1.023 * 2.5"
+      "number": "87.7965",
+      "note": "35.1186 * 2.5"
     },
     {
       "context": [
@@ -13717,8 +13717,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.12",
-      "note": "4 trillion EUR potential loss * 3 percent loss reduction"
+      "number": "0.175668",
+      "note": "5.855607 trillion EUR potential loss * 3 percent loss reduction"
     },
     {
       "context": [
@@ -13739,8 +13739,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.048",
-      "note": "0.12 * 0.4"
+      "number": "0.0702672",
+      "note": "0.175668 * 0.4"
     },
     {
       "context": [
@@ -13761,8 +13761,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.3",
-      "note": "0.12 * 2.5"
+      "number": "0.43917",
+      "note": "0.175668 * 2.5"
     },
     {
       "context": [
@@ -13906,8 +13906,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -13928,8 +13928,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -13950,8 +13950,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -13972,8 +13972,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -13994,8 +13994,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -14016,8 +14016,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -14161,8 +14161,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -14183,8 +14183,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -14205,8 +14205,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -14227,8 +14227,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -14249,8 +14249,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -14271,8 +14271,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -14416,8 +14416,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8184",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.024 * 0.102411"
+      "number": "28.0949",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -14438,8 +14438,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3274",
-      "note": "0.8184 * 0.4"
+      "number": "11.238",
+      "note": "28.0949 * 0.4"
     },
     {
       "context": [
@@ -14460,8 +14460,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.046",
-      "note": "0.8184 * 2.5"
+      "number": "70.2373",
+      "note": "28.0949 * 2.5"
     },
     {
       "context": [
@@ -14482,8 +14482,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.096",
-      "note": "4 trillion EUR potential loss * 2.4 percent loss reduction"
+      "number": "0.140535",
+      "note": "5.855607 trillion EUR potential loss * 2.4 percent loss reduction"
     },
     {
       "context": [
@@ -14504,8 +14504,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0384",
-      "note": "0.096 * 0.4"
+      "number": "0.056214",
+      "note": "0.140535 * 0.4"
     },
     {
       "context": [
@@ -14526,8 +14526,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.24",
-      "note": "0.096 * 2.5"
+      "number": "0.3513375",
+      "note": "0.140535 * 2.5"
     },
     {
       "context": [
@@ -14671,8 +14671,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.0912",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.032 * 0.102411"
+      "number": "37.4599",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.032 * 1"
     },
     {
       "context": [
@@ -14693,8 +14693,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4365",
-      "note": "1.0912 * 0.4"
+      "number": "14.984",
+      "note": "37.4599 * 0.4"
     },
     {
       "context": [
@@ -14715,8 +14715,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.728",
-      "note": "1.0912 * 2.5"
+      "number": "93.6497",
+      "note": "37.4599 * 2.5"
     },
     {
       "context": [
@@ -14737,8 +14737,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.128",
-      "note": "4 trillion EUR potential loss * 3.2 percent loss reduction"
+      "number": "0.187379",
+      "note": "5.855607 trillion EUR potential loss * 3.2 percent loss reduction"
     },
     {
       "context": [
@@ -14759,8 +14759,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.0512",
-      "note": "0.128 * 0.4"
+      "number": "0.0749516",
+      "note": "0.187379 * 0.4"
     },
     {
       "context": [
@@ -14781,8 +14781,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.32",
-      "note": "0.128 * 2.5"
+      "number": "0.4684475",
+      "note": "0.187379 * 2.5"
     },
     {
       "context": [
@@ -14926,8 +14926,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.364",
-      "note": "0 - -0.28 * 1189.19 billion htp * 0.04 * 0.102411"
+      "number": "46.8248",
+      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -14948,8 +14948,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.5456",
-      "note": "1.364 * 0.4"
+      "number": "18.7299",
+      "note": "46.8248 * 0.4"
     },
     {
       "context": [
@@ -14970,8 +14970,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.41",
-      "note": "1.364 * 2.5"
+      "number": "117.062",
+      "note": "46.8248 * 2.5"
     },
     {
       "context": [
@@ -14992,8 +14992,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.16",
-      "note": "4 trillion EUR potential loss * 4 percent loss reduction"
+      "number": "0.234224",
+      "note": "5.855607 trillion EUR potential loss * 4 percent loss reduction"
     },
     {
       "context": [
@@ -15014,8 +15014,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.064",
-      "note": "0.16 * 0.4"
+      "number": "0.0936896",
+      "note": "0.234224 * 0.4"
     },
     {
       "context": [
@@ -15036,8 +15036,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.4",
-      "note": "0.16 * 2.5"
+      "number": "0.58556",
+      "note": "0.234224 * 2.5"
     },
     {
       "context": [

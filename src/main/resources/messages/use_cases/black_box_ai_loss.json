@@ -9,7 +9,7 @@
       "description": "the page phrase of the loss calculator of black-box AI, which finds the lists and the texts of the page through black-box AI loss"
     }
   ],
-  "description": "The calculator page of the potential loss of the black-box AI row of the start page: 0.22 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.2 % that black-box AI costs. The labour share of the world GDP (ILO) is narrowed to the employees who use AI at work and report mistakes in their work due to AI (Gillespie et al. 2025), and the share of the value of their work that the mistakes destroy is an assumption tuned to the table number; the AI use, the mistake share and the destroyed value are inputs with a slider.",
+  "description": "The calculator page of the potential loss of the black-box AI row of the start page: 0.45 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.41 % that black-box AI costs. The labour share of the world GDP (ILO) is narrowed to the employees who use AI at work and report mistakes in their work due to AI (Gillespie et al. 2025); on a task outside the frontier of the AI the mistakes destroy 19 % of the work value (Dell'Acqua et al. 2023), and the share of the work outside the frontier is an assumption; the AI use, the mistake share, the destroyed value and the share outside the frontier are inputs with a slider.",
   "words": [
     {
       "name": "black"
@@ -151,6 +151,9 @@
     },
     {
       "name": "model"
+    },
+    {
+      "name": "frontier"
     }
   ],
   "triples": [
@@ -395,6 +398,13 @@
       "description": "a person who relies on an AI output without being able to check it takes over its errors"
     },
     {
+      "name": "AI frontier",
+      "description": "the jagged border between the tasks that AI does well and the tasks that look alike but that AI does badly, where its output looks right but is wrong",
+      "from": "frontier",
+      "verb": "of",
+      "to": "artificial intelligence"
+    },
+    {
       "name": "black-box AI loss",
       "description": "the world GDP lost per year because employees take over the errors of AI output that they cannot check; the base phrase of the loss calculator of black-box AI with its lists and texts",
       "from": "loss",
@@ -439,10 +449,17 @@
     },
     {
       "name": "black-box AI loss mistake damage",
-      "description": "the share of the annual value of the work of an employee with mistakes due to AI that these mistakes destroy, e.g. by rework, wrong decisions and their consequences",
+      "description": "the share of the value of the work on a task outside the frontier of the AI that the mistakes due to AI destroy, e.g. by rework, wrong decisions and their consequences",
       "from": "mistake due to black-box AI",
       "verb": "can cause",
       "to": "loss"
+    },
+    {
+      "name": "black-box AI loss outside frontier share",
+      "description": "the share of the work of the employees with mistakes due to AI that is done on tasks outside the frontier of the AI",
+      "from": "share",
+      "verb": "of",
+      "to": "AI frontier"
     },
     {
       "name": "black-box AI loss exposed share",
@@ -453,7 +470,7 @@
     },
     {
       "name": "black-box AI loss GDP share",
-      "description": "the black-box AI loss as share of the world GDP: the labour income of the employees with mistakes due to AI times the share of their work value that the mistakes destroy",
+      "description": "the black-box AI loss as share of the world GDP: the labour income of the employees with mistakes due to AI times the share of their work value that the mistakes destroy outside the AI frontier times the share of their work outside it",
       "from": "black-box AI loss",
       "verb": "per",
       "to": "world GDP"
@@ -484,6 +501,12 @@
       "to": "number with limits"
     },
     {
+      "name": "field black-box AI loss outside frontier share",
+      "from": "black-box AI loss outside frontier share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
       "name": "black-box AI loss label",
       "description": "Potential loss of black-box AI",
       "from": "black-box AI loss",
@@ -492,21 +515,21 @@
     },
     {
       "name": "black-box AI loss hint",
-      "description": "The black-box AI row of the start page shows a potential loss of 0.22 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.2 % that black-box AI costs. This page shows how the 0.2 % are built and lets you change the drivers.",
+      "description": "The black-box AI row of the start page shows a potential loss of 0.45 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.41 % that black-box AI costs. This page shows how the 0.41 % are built and lets you change the drivers.",
       "from": "black-box AI loss",
       "verb": "has a",
       "to": "calculator hint"
     },
     {
       "name": "black-box AI loss more",
-      "description": "How much do the errors of AI output that nobody can check cost the world economy each year? The loss arises where people take over AI output into their work: the largest global survey on AI at work finds that 73 % of the employees use AI tools in their work, 58 % on a regular basis, and that 56 % of them have made mistakes in their work due to AI, while 66 % have relied on AI output without evaluating it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Their work is paid from the labour share of 52.3 % of the world income {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. The calculator assumes that the mistakes destroy a small share of the value of the work of these employees; times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of black-box AI in trillion EUR per year, the number of the start page table. No study measures the destroyed share yet, so it is tuned to the table number; change it and the other drivers with the sliders.",
+      "description": "How much do the errors of AI output that nobody can check cost the world economy each year? The loss arises where people take over AI output into their work: the largest global survey on AI at work finds that 73 % of the employees use AI tools in their work, 58 % on a regular basis, and that 56 % of them have made mistakes in their work due to AI, while 66 % have relied on AI output without evaluating it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Their work is paid from the labour share of 52.3 % of the world income {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. In a field experiment with 758 consultants, those with AI solved a task outside the frontier of the AI 19 percentage points less often correctly than those without AI {source:Dell'Acqua et al. (2023)}; the calculator takes this as the share of the work value that the mistakes destroy outside the frontier and assumes that 10 % of the work of these employees lies outside it. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of black-box AI in trillion EUR per year, the number of the start page table. No study measures the share of the work outside the frontier yet; change it and the other drivers with the sliders.",
       "from": "black-box AI loss",
       "verb": "has a",
       "to": "calculator more"
     },
     {
       "name": "black-box AI loss sources",
-      "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:IMF World Economic Outlook 2024}",
+      "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:IMF World Economic Outlook 2024}",
       "from": "black-box AI loss",
       "verb": "has a",
       "to": "calculator sources"
@@ -611,7 +634,7 @@
     },
     {
       "name": "black-box AI loss input mistake damage hint",
-      "description": "Share of the annual value of the work of an employee with AI mistakes that the mistakes destroy by rework, wrong decisions and their consequences; no study measures it, so 0.94 % is tuned to the 0.22 trillion EUR of the start page",
+      "description": "Share of the value of the work on a task outside the frontier of the AI that the mistakes destroy: consultants with AI solved such a task 19 percentage points less often correctly than consultants without AI {source:Dell'Acqua et al. (2023)}",
       "from": "black-box AI loss input mistake damage",
       "verb": "has a",
       "to": "calculator hint"
@@ -627,6 +650,38 @@
       "from": "black-box AI loss input mistake damage",
       "verb": "is follower of",
       "to": "black-box AI loss input mistake share"
+    },
+    {
+      "name": "black-box AI loss input outside frontier share",
+      "from": "black-box AI loss inputs",
+      "verb": "has a",
+      "to": "black-box AI loss outside frontier share"
+    },
+    {
+      "name": "black-box AI loss input outside frontier share label",
+      "description": "Work outside the AI frontier",
+      "from": "black-box AI loss input outside frontier share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "black-box AI loss input outside frontier share hint",
+      "description": "Share of the work of the employees with AI mistakes that is done on tasks outside the frontier of the AI, where the AI output looks right but is wrong; no study measures it, so 10 % is assumed",
+      "from": "black-box AI loss input outside frontier share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "black-box AI loss input outside frontier share slider",
+      "from": "black-box AI loss input outside frontier share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "black-box AI loss input outside frontier share order",
+      "from": "black-box AI loss input outside frontier share",
+      "verb": "is follower of",
+      "to": "black-box AI loss input mistake damage"
     },
     {
       "name": "black-box AI loss assumptions",
@@ -702,7 +757,7 @@
     },
     {
       "name": "black-box AI loss headline hint",
-      "description": "{result:black-box AI loss user share:0} % of the employees use AI at work and {result:black-box AI loss mistake share:0} % of them have made mistakes in their work due to AI; with the labour share of {result:labour share:1} % these employees earn {result:black-box AI loss exposed share:1} % of the world GDP. If the mistakes destroy {result:black-box AI loss mistake damage:2} % of the value of their work, the world loses {result:black-box AI loss GDP share:2} % of its GDP or {result:black-box AI loss per year:2} trillion EUR per year. The start page table shows 0.22 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.2 %.",
+      "description": "{result:black-box AI loss user share:0} % of the employees use AI at work and {result:black-box AI loss mistake share:0} % of them have made mistakes in their work due to AI; with the labour share of {result:labour share:1} % these employees earn {result:black-box AI loss exposed share:1} % of the world GDP. If the mistakes destroy {result:black-box AI loss mistake damage:0} % of the value of their work outside the AI frontier and {result:black-box AI loss outside frontier share:0} % of their work lies outside it, the world loses {result:black-box AI loss GDP share:2} % of its GDP or {result:black-box AI loss per year:2} trillion EUR per year. The start page table shows 0.45 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.41 %.",
       "from": "black-box AI loss headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -838,7 +893,7 @@
     },
     {
       "name": "black-box AI loss row GDP share hint",
-      "description": "the exposed share of the world GDP times the work value destroyed by the mistakes",
+      "description": "the exposed share of the world GDP times the work value destroyed by the mistakes outside the AI frontier times the share of the work outside it",
       "from": "black-box AI loss row GDP share",
       "verb": "has a",
       "to": "calculator hint"
@@ -903,7 +958,7 @@
     },
     {
       "name": "black-box AI loss row per year hint",
-      "description": "trillion EUR per year; the start page table shows 0.22, the world GDP of 110.05 trillion EUR times 0.2 %",
+      "description": "trillion EUR per year; the start page table shows 0.45, the world GDP of 110.05 trillion EUR times 0.41 %",
       "from": "black-box AI loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -948,7 +1003,7 @@
     },
     {
       "name": "black-box AI loss note mistake share",
-      "description": "Gillespie et al. surveyed 48340 people in 47 countries from November 2024 to January 2025. 27 % of the employees never intentionally use AI at work, 42 % rarely or never and 31 % weekly or daily. Of the employees who use AI, 56 % report that they have made mistakes in their work due to AI, 31 % sometimes to very often and 25 % rarely; 66 % have relied on AI output without evaluating the information it provides and only 56 % verify the accuracy of AI output most of the time before using it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Counting only the 31 % with mistakes at least sometimes would give a loss of about 0.12 trillion EUR per year with the other inputs unchanged; counting only the 58 % regular AI users about 0.18 trillion EUR.",
+      "description": "Gillespie et al. surveyed 48340 people in 47 countries from November 2024 to January 2025. 27 % of the employees never intentionally use AI at work, 42 % rarely or never and 31 % weekly or daily. Of the employees who use AI, 56 % report that they have made mistakes in their work due to AI, 31 % sometimes to very often and 25 % rarely; 66 % have relied on AI output without evaluating the information it provides and only 56 % verify the accuracy of AI output most of the time before using it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Counting only the 31 % with mistakes at least sometimes would give a loss of about 0.25 trillion EUR per year with the other inputs unchanged; counting only the 58 % regular AI users about 0.36 trillion EUR.",
       "from": "black-box AI loss notes",
       "verb": "has a",
       "to": "black-box AI loss mistake share"
@@ -962,7 +1017,7 @@
     },
     {
       "name": "black-box AI loss note model limits",
-      "description": "the survey asks whether an employee has ever made a mistake due to AI, not how often and how costly, so the destroyed share of the work value is an assumption tuned to the start page and the mistakes of the AI used in the open are counted as well as those of the black-box AI in a narrow sense; the survey shares of 47 countries are applied to the whole world, although AI use is higher in the emerging economies; the employees with mistakes are assumed to earn the average labour income; the self-employed are counted with the labour share; losses outside the work, e.g. of consumers, patients or voters who rely on AI output, and the damage of single wrong decisions of a public authority, e.g. the Dutch childcare benefits scandal, are not counted",
+      "description": "the survey asks whether an employee has ever made a mistake due to AI, not how often and how costly, so the destroyed share of the work value comes from one field experiment with consultants on a single task, the share of the work outside the AI frontier is an assumption, and the mistakes of the AI used in the open are counted as well as those of the black-box AI in a narrow sense; the survey shares of 47 countries are applied to the whole world, although AI use is higher in the emerging economies; the employees with mistakes are assumed to earn the average labour income; the self-employed are counted with the labour share; losses outside the work, e.g. of consumers, patients or voters who rely on AI output, and the damage of single wrong decisions of a public authority, e.g. the Dutch childcare benefits scandal, are not counted",
       "from": "black-box AI loss notes",
       "verb": "has a",
       "to": "model limits"
@@ -994,12 +1049,13 @@
     },
     {
       "name": "black-box AI loss GDP share formula",
-      "description": "the share of the world GDP lost per year: the share of the world GDP earned by the employees with mistakes due to AI times the share of the value of their work that the mistakes destroy",
-      "expression": "\"black-box AI loss GDP share\",\"percent\" = \"black-box AI loss exposed share\" * \"black-box AI loss mistake damage\"",
-      "latex": "\\text{black-box AI loss GDP share} = \\text{black-box AI loss exposed share} \\cdot \\text{black-box AI loss mistake damage}",
+      "description": "the share of the world GDP lost per year: the share of the world GDP earned by the employees with mistakes due to AI times the share of the value of their work that the mistakes destroy outside the AI frontier times the share of their work outside it",
+      "expression": "\"black-box AI loss GDP share\",\"percent\" = \"black-box AI loss exposed share\" * \"black-box AI loss mistake damage\" * \"black-box AI loss outside frontier share\"",
+      "latex": "\\text{black-box AI loss GDP share} = \\text{black-box AI loss exposed share} \\cdot \\text{black-box AI loss mistake damage} \\cdot \\text{black-box AI loss outside frontier share}",
       "assigned": [
         "black-box AI loss mistake damage",
-        "black-box AI loss exposed share"
+        "black-box AI loss exposed share",
+        "black-box AI loss outside frontier share"
       ]
     },
     {
@@ -1016,6 +1072,12 @@
       "description": "Gillespie, N., Lockey, S., Ward, T., Macdade, A., Hassed, G. (2025): Trust, attitudes and use of artificial intelligence: A global study 2025. The University of Melbourne and KPMG. Survey of 48340 people in 47 countries from November 2024 to mid-January 2025; 56 percent of the employees report that they have made mistakes in their work due to AI, 66 percent have relied on AI output without evaluating the information it provides.",
       "doi": "10.26188/28822919",
       "url": "https://figshare.unimelb.edu.au/articles/report/Trust_attitudes_and_use_of_artificial_intelligence_A_global_study_2025/28822919"
+    },
+    {
+      "name": "Dell'Acqua et al. (2023)",
+      "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023): Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. Field experiment with 758 consultants of the Boston Consulting Group: on tasks inside the frontier of GPT-4 the consultants with AI were faster and better; on a task outside the frontier they were 19 percentage points less likely to produce a correct solution than the consultants without AI.",
+      "doi": "10.2139/ssrn.4573321",
+      "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700"
     },
     {
       "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
@@ -1076,7 +1138,7 @@
         "field limit up",
         "black-box AI loss mistake damage"
       ],
-      "number": 0.05
+      "number": 1
     },
     {
       "words": [
@@ -1090,7 +1152,28 @@
         "field step",
         "black-box AI loss mistake damage"
       ],
-      "number": 0.0001
+      "number": 0.01
+    },
+    {
+      "words": [
+        "field limit up",
+        "black-box AI loss outside frontier share"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "field limit down",
+        "black-box AI loss outside frontier share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "black-box AI loss outside frontier share"
+      ],
+      "number": 0.01
     },
     {
       "words": [
@@ -1135,13 +1218,23 @@
     },
     {
       "words": [
-        "assumed",
         "percent",
         "black-box AI loss 2026",
         "black-box AI loss mistake damage"
       ],
-      "description": "no study measures the share of the work value that the mistakes due to AI destroy; tuned so that the calculated loss matches the 0.22 trillion EUR of the start page",
-      "number": 0.0094
+      "source": "Dell'Acqua et al. (2023)",
+      "description": "the 19 percentage points by which the consultants with AI produced a correct solution less often than the consultants without AI on the task outside the frontier of the AI, taken as the share of the work value that the mistakes destroy there",
+      "number": 0.19
+    },
+    {
+      "words": [
+        "assumed",
+        "percent",
+        "black-box AI loss 2026",
+        "black-box AI loss outside frontier share"
+      ],
+      "description": "no study measures the share of the work done on tasks outside the frontier of the AI, so a tenth is assumed",
+      "number": 0.1
     },
     {
       "words": [
@@ -1192,6 +1285,7 @@
         "assumed",
         "black-box AI loss exposed share",
         "black-box AI loss mistake damage",
+        "black-box AI loss outside frontier share",
         "percent"
       ],
       "formula": "black-box AI loss GDP share formula",
@@ -1200,8 +1294,8 @@
         "black-box AI loss GDP share",
         "percent"
       ],
-      "number": "0.00201",
-      "note": "0.213802 * 0.0094"
+      "number": "0.00406224",
+      "note": "0.213802 * 0.19 * 0.1"
     },
     {
       "context": [
@@ -1220,8 +1314,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.221195",
-      "note": "0.00201 * 110.047109"
+      "number": "0.447038",
+      "note": "0.00406224 * 110.047109"
     }
   ]
 }

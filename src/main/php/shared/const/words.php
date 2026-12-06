@@ -136,7 +136,7 @@ class words
     const string CHANGES = 'changes';
     const string CHECK = 'check';
     const string CHF = 'CHF';
-    const int CHF_ID = 555;
+    const int CHF_ID = 556;
     const string COLUMNS = 'columns';
     const string COMBINATION = 'combination';
     const string COMPONENT = 'component';
@@ -215,6 +215,8 @@ class words
     const string LISTS_COM = 'general parameters for lists e.g. the number of default entries';
     const string LOAD = 'load';
     const string LOG = 'log';
+    // the key of config.yaml frontend > layout > logo > url, the page that the logo of every page links to
+    const string LOGO = 'logo';
     // the frontend shows this word for the phrase type math const and offers it as the test mode
     // pattern of a phrase selector, so the name is here and not only in the test const
     const string MATH = 'mathematics';
@@ -237,12 +239,17 @@ class words
     const string NETWORK = 'network';
     const string NUMBER = 'number';
     const int NUMBER_ID = 138;
+    // the result of a scaling formula e.g. "one" = "million" * 1000000, which a table uses to convert a scaling
+    const string ONE = 'one';
     const string PAGE = 'page';
     const string PATH = 'path';
     const string PCT = 'percent';
     const int PCT_ID = 227;
     // the qualifier of an estimate
     const string ASSUMED = 'assumed';
+    // the qualifier of a value in another unit, currency or price base than the other values of the page, which the
+    // page marks with a note (sandbox_value::note_mark)
+    const string CONVERTED = 'converted';
     // the qualifier of the output of a model, e.g. a value that a formula cannot calculate
     const string MODELLED = 'modelled';
     // the qualifier of a stored number that a formula of the same file calculates
@@ -321,7 +328,7 @@ class words
     const string TOOLTIP = 'tooltip';
     const string TOP = 'top';
     const string TOTAL_PRE = 'total';
-    const int TOTAL_ID = 484;
+    const int TOTAL_ID = 485;
     const string TRIPLES = 'triples';
     const string TRUSTED = 'trusted';
     const string TYPE = 'type';
@@ -334,7 +341,7 @@ class words
     const string VALUE = 'value';
     const string VALUES = 'values';
     const string VERBS = 'verbs';
-    const int VERBS_ID = 898;
+    const int VERBS_ID = 899;
     const string VERSION = 'version';
     const string VERY = 'very';
     const string VIEW = 'view';

@@ -75,6 +75,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -279,14 +282,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -354,7 +357,7 @@
         "assumed"
       ],
       "number": "0.04998",
-      "description": "about 5 percent of the world GDP: lost labour input and avoidable treatment cost, scaled from the production function effect of Bloom, Canning & Sevilla (2004); tuned so that the calculated loss matches the number that the start page has used until now"
+      "description": "about 5 percent of the world GDP: lost labour input and avoidable treatment cost, scaled from the production function effect of Bloom, Canning & Sevilla (2004); the loss calculator of health (use_cases/health_loss.json) derives 4.9993 percent from its sources"
     },
     {
       "words": [
@@ -364,8 +367,8 @@
         "percent",
         "assumed"
       ],
-      "number": "6.2025",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -374,8 +377,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.7741935",
-      "description": "how much the loss in happy time points differs from the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -383,8 +386,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "1.090909",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "3249454.545455",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_health_solutions.json need: their 17872000 person years, each of the 32 parts weighted with its fulfillment probability, divided by the potential loss of 5.5 trillion EUR"
     },
     {
       "words": [
@@ -394,7 +397,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -404,8 +407,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.308333",
-      "description": "the share of the world htp that the health gain uses, because the world htp is tuned to global warming and would give 28.5 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -598,8 +601,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.31",
-      "note": "0 - 4.998 percent annual damage * 6.2025"
+      "number": "-0.79968",
+      "note": "0 - 4.998 percent annual damage * 16"
     },
     {
       "context": [
@@ -618,8 +621,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.24",
-      "note": "-0.31 * 0.7741935"
+      "number": "-0.92463",
+      "note": "-0.79968 * 1.15625"
     },
     {
       "context": [
@@ -635,11 +638,12 @@
         "health",
         "health taxes",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "6",
-      "note": "5.5 trillion EUR * 1.090909 person years per trillion EUR; the comparison rounds to two decimals, so 6"
+      "number": "17.872",
+      "note": "5.5 trillion EUR * 3249454.545455 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -665,8 +669,8 @@
         "htp",
         "assumed"
       ],
-      "number": "8.8",
-      "note": "0 - -0.24 * 1189.19 billion htp * 10 percent * 0.308333"
+      "number": "109.956",
+      "note": "0 - -0.92463 * 1189.19 billion htp * 10 percent * 1"
     },
     {
       "context": [
@@ -754,8 +758,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.775",
-      "note": "-0.31 * 2.5"
+      "number": "-1.9992",
+      "note": "-0.79968 * 2.5"
     },
     {
       "context": [
@@ -776,8 +780,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.124",
-      "note": "-0.31 * 0.4"
+      "number": "-0.319872",
+      "note": "-0.79968 * 0.4"
     },
     {
       "context": [
@@ -796,8 +800,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.6",
-      "note": "-0.24 * 2.5"
+      "number": "-2.31157",
+      "note": "-0.92463 * 2.5"
     },
     {
       "context": [
@@ -816,8 +820,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.096",
-      "note": "-0.24 * 0.4"
+      "number": "-0.369852",
+      "note": "-0.92463 * 0.4"
     },
     {
       "context": [
@@ -840,8 +844,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "5.87",
-      "note": "8.8 * 0.6667; the comparison rounds to two decimals, so 5.87"
+      "number": "73.3077",
+      "note": "109.956 * 0.6667"
     },
     {
       "context": [
@@ -864,14 +868,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "13.2",
-      "note": "8.8 * 1.5"
+      "number": "164.934",
+      "note": "109.956 * 1.5"
     },
     {
       "context": [
         "health",
         "health taxes",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -882,18 +887,20 @@
         "health",
         "health taxes",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "2.4",
-      "note": "6 * 0.4"
+      "number": "7.1488",
+      "note": "17.872 * 0.4"
     },
     {
       "context": [
         "health",
         "health taxes",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -904,12 +911,13 @@
         "health",
         "health taxes",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "15",
-      "note": "6 * 2.5"
+      "number": "44.68",
+      "note": "17.872 * 2.5"
     },
     {
       "context": [

@@ -1,0 +1,37 @@
+---
+- name: Count the tables of the zukunft postgres database before the initial install
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_query:
+    login_db: "{{ zukunft_db_name }}"
+    query: "SELECT count(*) AS table_count FROM information_schema.tables WHERE table_schema = 'public'"
+  register: zukunft_pg_tables
+  when: zukunft_initial_install and zukunft_db == 'postgres'
+
+- name: Count the tables of the zukunft mariadb database before the initial install
+  community.mysql.mysql_query:
+    login_db: "{{ zukunft_db_name }}"
+    login_unix_socket: "{{ zukunft_mariadb_socket }}"
+    query: "SELECT count(*) AS table_count FROM information_schema.tables WHERE table_schema = DATABASE()"
+  register: zukunft_maria_tables
+  when: zukunft_initial_install and zukunft_db == 'mariadb'
+
+- name: Check that the initial install does not recreate a database with data by mistake
+  vars:
+    zukunft_table_count: "{{ zukunft_pg_tables.query_result[0].table_count if zukunft_db == 'postgres' else zukunft_maria_tables.query_result[0][0].table_count }}"
+  ansible.builtin.assert:
+    that: zukunft_table_count | int == 0 or zukunft_reset_existing_db
+    fail_msg: "the database {{ zukunft_db_name }} has tables; set zukunft_reset_existing_db to recreate it"
+  when: zukunft_initial_install
+
+- name: Create the database tables and the initial users
+  ansible.builtin.command: php {{ zukunft_www_root }}/test/reset_db.php
+  when: zukunft_initial_install
+
+# the initial users are stored with a bcrypt hash, so the cleartext passwords are not needed any more
+- name: Blank the one-time login passwords and the setup flag in the .env
+  ansible.builtin.replace:
+    path: "{{ zukunft_www_root | dirname }}/.env"
+    regexp: '^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*'
+    replace: '\1='
+  no_log: true

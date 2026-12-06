@@ -145,6 +145,9 @@ class base_ui_tests
 {
     // the hand-written link to the About page in the footer of the start page index.html
     const string START_PAGE_ABOUT = 'title="About"';
+    // the home page that the logo links to as config.yaml sets it and a url with a script that must not be linked
+    const string LOGO_URL_START_PAGE = '/index.html';
+    const string LOGO_URL_SCRIPT = 'javascript:alert(1)';
     // the German translation of the document overview and a document without a translation, for the docs.csv tests
     const string DOC_CONCEPT_DE = 'konzept_de';
     const string DOC_WITHOUT_TRANSLATION = 'install';
@@ -1019,6 +1022,27 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $head, '--page-link: ' . def::FALLBACK_PAGE_COLOURS['--page-link'][1] . ';');
         $test_name = '... and is reported';
         $t->assert_false($test_name, $colour_msg->is_ok());
+
+
+        $t->subheader($ts . 'logo link');
+
+        // the logo links to the home page of config.yaml frontend > layout > logo > url, so that it can be changed
+        // without a code change
+        $test_name = 'the logo links to the configured home page';
+        $ui_sys->cfg = new config_ui($t_val->value_list_config_text(
+            [words::LOGO, words::URL], self::LOGO_URL_START_PAGE)->api_json([api_types::INCL_PHRASES]));
+        $t->assert_text_contains($test_name, $html->logo(), 'href="' . self::LOGO_URL_START_PAGE . '"');
+        $test_name = '... also on a system page e.g. the login page';
+        $t->assert_text_contains($test_name, $html->logo_flex(), 'href="' . self::LOGO_URL_START_PAGE . '"');
+        // negative: a configured url with a script is not linked
+        $test_name = 'a configured home page with a script is not linked by the logo';
+        $ui_sys->cfg = new config_ui($t_val->value_list_config_text(
+            [words::LOGO, words::URL], self::LOGO_URL_SCRIPT)->api_json([api_types::INCL_PHRASES]));
+        $t->assert_text_not_contains($test_name, $html->logo(), 'href');
+        // negative: without a configured home page the logo links to the static start page
+        $test_name = 'without a configured home page the logo links to the static start page';
+        $ui_sys->cfg = new config_ui();
+        $t->assert($test_name, $html->logo_url(), api::START_PAGE);
 
 
         $t->subheader($ts . 'dark and light mode');

@@ -24,5 +24,11 @@
 /cache/cfg_1.json
 /cache/cfg_2.json
 /cache/cfg_3.json
+# the words and triples of the main data, written by the converters (files::CACHE_KNOWN_PHRASES)
+/cache/known_phrases.json
+/cache/known_phrases_test.json
 # the api answers written next to the expected files if files::WRITE_API_ACTUAL_FILES is on
 /src/test/resources/api/**/*_actual.json
+# the hosts and the secrets of the ansible deployment (see deploy/ansible/README.md)
+/deploy/ansible/inventory.ini
+/deploy/ansible/group_vars/*/vault.yml

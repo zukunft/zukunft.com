@@ -1,0 +1,94 @@
+---
+- name: Check that no secret contains a # or a line break, because the .env reads everything from a # as a comment
+  ansible.builtin.assert:
+    that: item is not search('[#\n]')
+    quiet: true
+  loop:
+    - "{{ vault_db_password }}"
+    - "{{ vault_server_admin_pw }}"
+    - "{{ vault_server_admin_2_pw | default('') }}"
+    - "{{ vault_server_admin_3_pw | default('') }}"
+    - "{{ vault_admin_pw }}"
+    - "{{ vault_co_admin_pw }}"
+    - "{{ vault_user_pw | default('') }}"
+    - "{{ vault_co_user_pw | default('') }}"
+    - "{{ vault_signup_mail_pw | default('') }}"
+  no_log: true
+
+- name: Check if the program is already cloned
+  ansible.builtin.stat:
+    path: "{{ zukunft_www_root }}/.git"
+  register: zukunft_checkout
+
+- name: Remove the default page of the Debian apache, because git clones only into an empty folder
+  ansible.builtin.file:
+    path: "{{ zukunft_www_root }}/index.html"
+    state: absent
+  when: not zukunft_checkout.stat.exists
+
+# only the first clone: later program updates go via the server admin page (script/update.sh),
+# which also upgrades the database
+- name: Clone zukunft.com with the git repository outside the docroot, so that /.git cannot be downloaded
+  ansible.builtin.git:
+    repo: "{{ zukunft_repo }}"
+    dest: "{{ zukunft_www_root }}"
+    separate_git_dir: "{{ zukunft_git_dir }}"
+    version: "{{ zukunft_branch }}"
+    update: false
+
+- name: Install the php libraries, because vendor is not part of the repository
+  ansible.builtin.command:
+    cmd: composer install --no-dev --no-interaction
+    chdir: "{{ zukunft_www_root }}"
+  environment:
+    COMPOSER_ALLOW_SUPERUSER: "1"
+  register: zukunft_composer
+  changed_when: "'Nothing to install' not in zukunft_composer.stderr"
+
+# above the docroot, so that it can never be served; written only on the first run, because the
+# role blanks the login passwords in it after the initial install
+- name: Write the .env with the secrets
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ zukunft_www_root | dirname }}/.env"
+    owner: root
+    group: "{{ zukunft_web_user }}"
+    mode: "0640"
+    force: "{{ zukunft_initial_install }}"
+  no_log: true
+
+- name: Let the web user write the cache e.g. of the config and the known phrases
+  ansible.builtin.file:
+    path: "{{ zukunft_www_root }}/cache"
+    state: directory
+    owner: "{{ zukunft_web_user }}"
+    group: "{{ zukunft_web_user }}"
+
+- name: Create the server admin state files from their samples, so that the web user can toggle the whitelist
+  ansible.builtin.copy:
+    src: "{{ zukunft_www_root }}/server_admin/{{ item }}.example"
+    dest: "{{ zukunft_www_root }}/server_admin/{{ item }}"
+    remote_src: true
+    force: false
+    owner: "{{ zukunft_web_user }}"
+    group: "{{ zukunft_web_user }}"
+    mode: "0644"
+  loop:
+    - state.json
+    - ip_whitelist.txt
+
+- name: Let the web user run exactly the two server admin actions as root
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/zukunft-server-admin
+    content: |
+      # created by the zukunft.com ansible role: lets the server admin page update the program and upgrade the database
+      {{ zukunft_web_user }} ALL=(root) NOPASSWD: {{ zukunft_www_root }}/script/server_admin.sh update-program, {{ zukunft_www_root }}/script/server_admin.sh upgrade-database
+    mode: "0440"
+    validate: visudo -cf %s
+
+- name: Allow git to update the web root as root, which belongs to another user
+  community.general.git_config:
+    name: safe.directory
+    scope: system
+    value: "{{ zukunft_www_root }}"
+    add_mode: add

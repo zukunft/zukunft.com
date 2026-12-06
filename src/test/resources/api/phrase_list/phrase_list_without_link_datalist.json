@@ -1,36 +1,36 @@
 [
     {
-        "id": 476,
+        "id": 477,
         "name": "2013",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 477,
+        "id": 478,
         "name": "2014",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 478,
+        "id": 479,
         "name": "2015",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 479,
+        "id": 480,
         "name": "2016",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 480,
+        "id": 481,
         "name": "2017",
         "type_id": 11,
         "class": "word"
     },
     {
-        "id": 481,
+        "id": 482,
         "name": "2018",
         "type_id": 11,
         "class": "word"
@@ -49,7 +49,7 @@
         "class": "word"
     },
     {
-        "id": 694,
+        "id": 695,
         "name": "ABB",
         "description": "ABB (ASEA Brown Boveri) is a Swedish-Swiss multinational corporation headquartered in Zürich",
         "type_id": 1,
@@ -82,7 +82,7 @@
         "class": "word"
     },
     {
-        "id": 697,
+        "id": 698,
         "name": "cash",
         "type_id": 1,
         "class": "word"
@@ -99,7 +99,7 @@
         "class": "triple"
     },
     {
-        "id": 555,
+        "id": 556,
         "name": "CHF",
         "description": "ISO 4217 alphabetic code for the Swiss franc (Confoederatio Helvetica Franc), also widely used as the currency's typographic symbol.",
         "type_id": 2,
@@ -377,7 +377,7 @@
         "class": "word"
     },
     {
-        "id": 700,
+        "id": 701,
         "name": "parts",
         "type_id": 1,
         "class": "word"
@@ -464,7 +464,7 @@
         "class": "word"
     },
     {
-        "id": 696,
+        "id": 697,
         "name": "sales",
         "type_id": 1,
         "class": "word"
@@ -484,7 +484,7 @@
         "class": "word"
     },
     {
-        "id": 698,
+        "id": 699,
         "name": "statement",
         "type_id": 1,
         "class": "word"
@@ -510,7 +510,7 @@
         "class": "triple"
     },
     {
-        "id": 484,
+        "id": 485,
         "name": "total",
         "description": "the whole amount or count, e.g. the total number of possible outcomes",
         "type_id": 1,
@@ -524,14 +524,14 @@
         "class": "word"
     },
     {
-        "id": 542,
+        "id": 543,
         "name": "USD",
         "description": "ISO 4217 alphabetic code for the United States dollar.",
         "type_id": 2,
         "class": "word"
     },
     {
-        "id": 695,
+        "id": 696,
         "name": "Vestas",
         "type_id": 1,
         "class": "word"

@@ -1,0 +1,9 @@
+---
+- name: Reload apache
+  ansible.builtin.service:
+    name: apache2
+    state: reloaded
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true

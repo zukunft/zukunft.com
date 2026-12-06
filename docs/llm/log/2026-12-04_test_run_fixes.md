@@ -152,6 +152,44 @@ before. The value of an array is written by `str_diff_part_text`, so a value tha
 "Array to string conversion". Four unit tests in `lib_tests`; checked by a scratch script that loads only
 `library.php`.
 
+### Follow-up request of 2026-12-05: the findings of the review before the commit
+
+"fix the known_phrases declared_name bug and for calculated in XBRL result: the result should not be marked with
+calculated because all results are calculated by definition", plus the silent skip and the speed of
+`known_phrases::main_data`, the rule 2 points and the comment of `assert_contains`. Decisions:
+
+- `known_phrases::declared_name` names an unnamed triple like the import (`triple::generate_name`): `<from> (<to>)`
+  for the verb `is a`, else `<from> <verb> <to>`; before, an unnamed `is a` triple of the main data was kept under the
+  name of its link, so neither its name nor its declaration matched the phrase of the import
+- the XBRL check result has the phrases of the reported parent fact without `calculated`, and `add_calc_check` no
+  longer adds the word
+- a json file of the main data that cannot be read is reported by `log_err` with the file and the json error, because
+  the main data is part of the program and the converters have no user message in every caller (e.g.
+  `convert_wikipedia_table::convert`), like a broken csv of `db_code_links`; the cache is not written then, so the
+  report repeats until the file is fixed
+- `known_phrases::main_data` reads the words and triples from `cache/known_phrases.json` (`files::CACHE_KNOWN_PHRASES`,
+  in `.gitignore`), which is outdated if a json file or `known_phrases.php` has changed since the snap time of the
+  cache or if the list of the json files differs; a scratch script measured 0.24 s for the 136 files and 0.02 s for
+  the cache (3 MB), with the same words and triples
+- rule 2: no ternary in `known_phrases::add_json` (`word_name`), `convert_csv::result_words` and
+  `test_base::timeout_explain`; the code id of a cached phrase behind `phrase_list::cached_code_id`
+
+### Follow-up request of 2026-12-06: the initial effort in million person year
+
+The test "the table of the populism solutions shows its own columns only" found the extra column "initial effort in
+million person year", because the start page formula `initial effort of a solution` now states its result in million
+person year, while the solution parts state theirs in person year. "go with option 1": the table converts the scaling
+instead of the data or the test being changed. Decisions:
+
+- a scaling with a preloaded formula to one (`"one" = "million" * 1000000`) is no unit of a column
+  (`value_list::unit_key`), so the numbers of one measure share a column; a scaling without such a formula keeps a
+  column of its own, because its numbers cannot be converted
+- a number of another scaling than most numbers of its column is replaced by a converted copy
+  (`value_list::convert_to_column_scaling`), so that the cell, the csv, the sorting and the charts read the same number;
+  the copy keeps the page cache unchanged
+- the different efforts of one-click hide (16.433 million against 20'000 person years) are a data question, written to
+  `docs/llm/pending_data.md`
+
 ## Expected changes
 
 | file | old lines | new lines | target / reason |
@@ -183,7 +221,16 @@ before. The value of an array is written by `str_diff_part_text`, so a value tha
 | `resources/api/phrase_data/phrase_data_pv_install.json`, `resources/api/phrase_data/phrase_data_portfolio_split.json` | the description of `column` and `group` | the same lines | follow-up request of 2026-12-05: the hand made samples use the general descriptions that `base_phrases.json` gives the two words in the working tree; edited in place |
 | `main/php/shared/library.php` | `explain_missing`, `array_explain_missing` 2819-2885 | the same functions | follow-up request of 2026-12-05: the value check of `array_explain_missing` works and is used only by `explain_missing`, so that `diff_msg` still ignores the order of a list |
 | `test/php/unit/lib_tests.php` | — | 4 tests after `explain_missing nothing` | follow-up request of 2026-12-05: a value that differs, a missing nested entry, a nested result with more entries and a list in another order for `diff_msg` |
+| `main/php/cfg/import/known_phrases.php` | `main_data`, `add_files`, `add_json`, `declared_name` | `main_data`, `load_main_data`, `json_files`, `add_files`, `add_file`, `add_json_text`, `add_json`, `declared_name`, `generated_name`, `word_name`, `is_outdated`, `from_cache`, `write_cache` | follow-up request of 2026-12-05 (review): the generated name of an `is a` triple, the reported json file that cannot be read and the cache of the main data |
+| `main/php/cfg/const/files.php`, `test/php/const/files.php`, `.gitignore` | — | `CACHE_KNOWN_PHRASES` each, two ignored cache files | follow-up request of 2026-12-05 (review): the cache file of the main data and the one of its unit test |
+| `main/php/cfg/import/import_convert_xbrl.php` | `add_calc_check` with `$words` and `calculated` | `add_calc_check` without both | follow-up request of 2026-12-05 (review): a result is calculated by definition |
+| `main/php/cfg/import/convert_csv.php`, `test/php/utils/test_base.php`, `main/php/web/phrase/phrase_list.php` | `result_words`, `timeout_explain`, `add_view_link` | the same functions and `cached_code_id` | follow-up request of 2026-12-05 (review): one logical element per line; the comment of `assert_contains` |
+| `test/php/unit/import_tests.php` | the known phrases tests | 10 more tests | follow-up request of 2026-12-05 (review): the name of an unnamed `is a` triple, the json text that cannot be read and the cache |
 | `docs/llm/pending.md` | the task "ID check" | 5 more lines | follow-up request of 2026-12-05: the definition pdf test depends on the ids of the sample, with the numbers of the differing and the colliding ids |
+| `main/php/web/value/value_list.php` | `table_model_of_columns`, `value_columns`, `unit_key`, `split_by_unit` | the same functions and `is_convertible_scaling`, `convert_to_column_scaling`, `lead_scalings`, `in_scaling`, `scaling_of`, `to_one`, `group_in_scaling` | follow-up request of 2026-12-06: one scaling per column |
+| `main/php/web/helper/number_format.php`, `main/php/shared/const/words.php` | — | `scaling_to_one`, `scaling_factors`, `words::ONE` | follow-up request of 2026-12-06: the factor of a scaling to one from the preloaded scaling formulas |
+| `test/php/unit_ui/number_format_ui_tests.php`, `test/php/unit_ui/phrase_ui_tests.php`, `test/php/create/test_formulas.php`, `test/php/create/test_values.php` | — | 3 + 3 tests, `formula_list_scaling_ui`, `value_list_solution_prio_mixed_scaling_ui` | follow-up request of 2026-12-06: the factor, the converted column and the column of a scaling without a formula |
+| `docs/llm/frontend.md`, `docs/llm/pending_data.md` | — | one paragraph, one finding | follow-up request of 2026-12-06: the rule and the two efforts of one-click hide |
 
 ## Next runs
 

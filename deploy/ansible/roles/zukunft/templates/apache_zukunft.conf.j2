@@ -1,0 +1,24 @@
+# created by the zukunft.com ansible role (deploy/ansible), the same rules as docker/apache-config.conf;
+# valid for every vhost that serves {{ zukunft_www_root }}, also one with https of the provider
+<Directory {{ zukunft_www_root }}>
+    # no directory listing: the docroot contains the whole repo, so a listing
+    # would expose the source tree even where a download is blocked
+    Options -Indexes +FollowSymLinks
+    # the root .htaccess adds the file type based download blocks
+    AllowOverride All
+    Require all granted
+</Directory>
+
+# never serve the version control history or any dot file (e.g. .env, .htaccess),
+# enforced here so a broken or missing .htaccess cannot expose them
+<DirectoryMatch "/\.git">
+    Require all denied
+</DirectoryMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# the top-level test runners reset the database and are shell-only
+<Directory {{ zukunft_www_root }}/test>
+    Require all denied
+</Directory>

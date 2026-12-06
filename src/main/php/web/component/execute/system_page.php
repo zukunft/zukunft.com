@@ -86,6 +86,7 @@ include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED_CONST . 'components.php';
 include_once html_paths::SHARED_CONST . 'files.php';
+include_once html_paths::SHARED_CONST . 'sources.php';
 include_once html_paths::SHARED_CONST . 'triples.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST . 'words.php';
@@ -130,6 +131,7 @@ use Zukunft\ZukunftCom\main\php\web\word\triple;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -311,6 +313,7 @@ class system_page extends component
         'step' => triples::FIELD_STEP,
         'value_phrases' => triples::FIELD_VALUE_PHRASES,
         'confidence' => words::CONFIDENCE,
+        'converted' => words::CONVERTED,
         'quotation_unit' => triples::QUOTATION_UNIT,
         'slider' => triples::CALCULATOR_SLIDER,
         'preset' => triples::CALCULATOR_PRESET,
@@ -371,6 +374,7 @@ class system_page extends component
         msg_id::CALCULATOR_CHECK_DIFFERS,
         msg_id::FIELD_TAG_MEASURED,
         msg_id::FIELD_TAG_ASSUMED,
+        msg_id::QUALITY_MARK_CONVERTED,
     ];
 
     /**
@@ -1255,7 +1259,9 @@ class system_page extends component
     }
 
     /**
-     * the jobs of the requesting user with the pending jobs on top and the buttons to downgrade or cancel a job
+     * the job dashboard of the requesting user: the active jobs in the order of their start and below them the last
+     * ended jobs, whose number is the number of the initial entries of a list (job_list::ended_limit), with the
+     * buttons to downgrade or cancel an active job
      *
      * @param user_message $msg with the requesting user to report a problem of the job load
      * @param int $msk_id the id of the shown view, so that a job button returns to this view
@@ -1268,7 +1274,7 @@ class system_page extends component
         if (!$test_mode) {
             $jobs->load_by_user($msg);
         }
-        return $jobs->display_with_actions($this->is_admin($msg), $msk_id);
+        return $jobs->display_dashboard($this->is_admin($msg), $msk_id, job_list::ended_limit($msg));
     }
 
     /**
@@ -2085,9 +2091,37 @@ class system_page extends component
         $result = [];
         if ($cfg != null and $cfg->online) {
             $phd = new phrase_data();
-            $result = $phd->load_from_walk($phr, $msg);
+            $result = $this->seed_without_own_estimates($phd->load_from_walk($phr, $msg));
         }
         return $result;
+    }
+
+    /**
+     * the seed without the source "my estimates", because it is only the stand-in source of a user value and
+     * the page shows such a value as assumed (value::has_external_source); so the seed of the page is the same
+     * with and without a value of the user
+     *
+     * @param array $seed the phraseData answer of the page phrase
+     * @return array the answer without the source "my estimates" in the sources and in the values
+     */
+    function seed_without_own_estimates(array $seed): array
+    {
+        $names = [];
+        foreach ($seed[json_fields::SOURCES] ?? [] as $key => $src) {
+            if (($src[json_fields::CODE_ID] ?? '') == sources::TRUST_ME_BRO_CODE) {
+                $names[] = $src[json_fields::NAME] ?? '';
+                unset($seed[json_fields::SOURCES][$key]);
+            }
+        }
+        if ($names != []) {
+            $seed[json_fields::SOURCES] = array_values($seed[json_fields::SOURCES]);
+            foreach ($seed[json_fields::VALUES] ?? [] as $key => $val) {
+                if (in_array($val[json_fields::SOURCE] ?? '', $names)) {
+                    unset($seed[json_fields::VALUES][$key][json_fields::SOURCE]);
+                }
+            }
+        }
+        return $seed;
     }
 
     /**
@@ -2175,7 +2209,7 @@ class system_page extends component
     private function calculator_page_data(data_object $cfg, user_message $msg): string
     {
         $html = new html_base();
-        return $html->script_data(self::CALC_EDITOR_SEED_ID, $cfg->page_data)
+        return $html->script_data(self::CALC_EDITOR_SEED_ID, $this->seed_without_own_estimates($cfg->page_data))
             . $html->script_data(self::CALC_EDITOR_TYPES_ID, $this->calculator_editor_types($msg));
     }
 

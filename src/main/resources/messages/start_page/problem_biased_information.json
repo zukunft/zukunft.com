@@ -72,6 +72,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -273,14 +276,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -345,8 +348,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.004089",
-      "description": "the share of the world GDP that biased information costs per year: the assumed 30 percent of decisions taken on incomplete information, applied to the part of the public budget where a wrong decision destroys value; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.007884",
+      "description": "the share of the world GDP that biased information costs per year, as calculated by the biased information loss calculator: public procurement is 12 percent of the GDP (Bosio & Djankov 2020), an assumed 30 percent of these decisions are taken on incomplete information and on average 21.9 percent of the actual cost of public works is not foreseen (Flyvbjerg, Holm & Buhl 2002: a 28 percent average cost overrun of 258 transport projects means that 21.9 percent of the actual cost was not foreseen); 12 percent * 30 percent * 21.9 percent = 0.7884 percent"
     },
     {
       "words": [
@@ -356,8 +359,8 @@
         "percent",
         "assumed"
       ],
-      "number": "9.7823",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -366,8 +369,8 @@
         "factor",
         "assumed"
       ],
-      "number": "1.25",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -375,8 +378,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "8.888889",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "557392.656386",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_biased_information_solutions.json need: their 483600 person years, each of the 35 parts weighted with its fulfillment probability, divided by the potential loss of 0.867611 trillion EUR"
     },
     {
       "words": [
@@ -386,7 +389,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -395,8 +398,8 @@
         "factor",
         "assumed"
       ],
-      "number": "1.00909",
-      "description": "the share of the world htp that the biased information gain uses, because the world htp is tuned to global warming and would give 8.9 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -550,8 +553,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.45",
-      "note": "110.047109 trillion EUR world GDP * 0.4089 percent; the comparison rounds to two decimals, so 0.45"
+      "number": "0.867611",
+      "note": "110.047109 trillion EUR world GDP * 0.7884 percent"
     },
     {
       "context": [
@@ -590,8 +593,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.04",
-      "note": "0 - 0.4089 percent annual damage * 9.7823"
+      "number": "-0.126144",
+      "note": "0 - 0.7884 percent annual damage * 16"
     },
     {
       "context": [
@@ -610,8 +613,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.05",
-      "note": "-0.04 * 1.25"
+      "number": "-0.145854",
+      "note": "-0.126144 * 1.15625"
     },
     {
       "context": [
@@ -627,11 +630,12 @@
         "biased information",
         "Delphi method",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "4",
-      "note": "0.45 trillion EUR * 8.888889 person years per trillion EUR"
+      "number": "0.4836",
+      "note": "0.867611 trillion EUR * 557392.656386 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -657,8 +661,8 @@
         "htp",
         "assumed"
       ],
-      "number": "9",
-      "note": "0 - -0.05 * 1189.19 billion htp * 15 percent * 1.00909"
+      "number": "26.0172",
+      "note": "0 - -0.145854 * 1189.19 billion htp * 15 percent * 1"
     },
     {
       "context": [
@@ -680,8 +684,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.067497",
-      "note": "0.449983 trillion EUR potential loss * 15 percent loss reduction"
+      "number": "0.130142",
+      "note": "0.867611 trillion EUR potential loss * 15 percent loss reduction"
     },
     {
       "context": [
@@ -702,8 +706,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.15",
-      "note": "0.45 * 0.3333; the comparison rounds to two decimals, so 0.15"
+      "number": "0.289175",
+      "note": "0.867611 * 0.3333"
     },
     {
       "context": [
@@ -724,8 +728,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.35",
-      "note": "0.45 * 3.0"
+      "number": "2.60283",
+      "note": "0.867611 * 3.0"
     },
     {
       "context": [
@@ -746,8 +750,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.1",
-      "note": "-0.04 * 2.5"
+      "number": "-0.31536",
+      "note": "-0.126144 * 2.5"
     },
     {
       "context": [
@@ -768,8 +772,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.016",
-      "note": "-0.04 * 0.4"
+      "number": "-0.0504576",
+      "note": "-0.126144 * 0.4"
     },
     {
       "context": [
@@ -788,8 +792,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.125",
-      "note": "-0.05 * 2.5"
+      "number": "-0.364635",
+      "note": "-0.145854 * 2.5"
     },
     {
       "context": [
@@ -808,8 +812,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.02",
-      "note": "-0.05 * 0.4"
+      "number": "-0.0583416",
+      "note": "-0.145854 * 0.4"
     },
     {
       "context": [
@@ -832,8 +836,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "3.6",
-      "note": "9 * 0.4"
+      "number": "10.4069",
+      "note": "26.0172 * 0.4"
     },
     {
       "context": [
@@ -856,14 +860,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "22.5",
-      "note": "9 * 2.5"
+      "number": "65.043",
+      "note": "26.0172 * 2.5"
     },
     {
       "context": [
         "biased information",
         "Delphi method",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -874,18 +879,20 @@
         "biased information",
         "Delphi method",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.6",
-      "note": "4 * 0.4"
+      "number": "0.19344",
+      "note": "0.4836 * 0.4"
     },
     {
       "context": [
         "biased information",
         "Delphi method",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -896,12 +903,13 @@
         "biased information",
         "Delphi method",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "10",
-      "note": "4 * 2.5"
+      "number": "1.209",
+      "note": "0.4836 * 2.5"
     },
     {
       "context": [

@@ -6,7 +6,7 @@
   "selection": [
     "disinformation loss 2026"
   ],
-  "description": "The calculator page of the potential loss of the disinformation row of the start page: 0.35 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.32 % that disinformation costs. The share of the public discourse that is disinformation is applied to the share of the GDP that governments spend, because these decisions rest on the public discourse; the value that such a decision loses gives the share of the world GDP lost, which times the world GDP is the loss per year. The three drivers are inputs with a slider.",
+  "description": "The calculator page of the potential loss of the disinformation row of the start page: 1.78 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 1.62 % that disinformation costs. The share of the public discourse that is disinformation is applied to the share of the GDP that governments spend, because these decisions rest on the public discourse; the value that such a decision loses gives the share of the world GDP lost, which times the world GDP is the loss per year. The three drivers are inputs with a slider.",
   "words": [
     {
       "name": "disinformation"
@@ -460,21 +460,21 @@
     },
     {
       "name": "disinformation loss hint",
-      "description": "The disinformation row of the start page shows a potential loss of 0.35 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.32 % that disinformation costs. This page shows how the 0.32 % are built and lets you change the drivers.",
+      "description": "The disinformation row of the start page shows a potential loss of 1.78 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 1.62 % that disinformation costs. This page shows how the 1.62 % are built and lets you change the drivers.",
       "from": "disinformation loss",
       "verb": "has a",
       "to": "calculator hint"
     },
     {
       "name": "disinformation loss more",
-      "description": "How much does disinformation cost the world economy each year? No study measures it as a whole, so the calculator builds the number from three drivers. Governments spend between 31.8 % of the GDP in the emerging market and middle-income economies and 41.3 % in the advanced economies {source:IMF Fiscal Monitor April 2023}, and these decisions rest on the public discourse. The start page assumes that 20 % of the public discourse is disinformation; the measured share of untrustworthy websites in the news diet of the Americans before the 2016 election was 6 % {source:Guess, Nyhan & Reifler (2020)}, and false news spreads farther and faster than the truth {source:Vosoughi, Roy & Aral (2018)}. The calculator assumes that a spending decision that rests on disinformation loses 4.4 % of its value. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of disinformation in trillion EUR per year, the number of the start page table. Change the three drivers with the sliders.",
+      "description": "How much does disinformation cost the world economy each year? No study measures it as a whole, so the calculator builds the number from three drivers. Governments spend 40.8 % of the GDP in the advanced economies, 32.0 % in the emerging market and middle-income economies and 17.9 % in the low-income developing countries {source:IMF Fiscal Monitor October 2025}, about 37 % of the world GDP, and these decisions rest on the public discourse. The start page assumes that 20 % of the public discourse is disinformation; the measured share of untrustworthy websites in the news diet of the Americans before the 2016 election was 6 % {source:Guess, Nyhan & Reifler (2020)}, and false news spreads farther and faster than the truth {source:Vosoughi, Roy & Aral (2018)}. No study measures the value that a spending decision loses if it rests on disinformation; the calculator takes the 21.9 % of the actual cost of the public transport projects that their estimates did not show, best explained by strategic misrepresentation {source:Flyvbjerg, Holm & Buhl (2002)}. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of disinformation in trillion EUR per year, the number of the start page table. Change the three drivers with the sliders.",
       "from": "disinformation loss",
       "verb": "has a",
       "to": "calculator more"
     },
     {
       "name": "disinformation loss sources",
-      "description": "{source:IMF Fiscal Monitor April 2023}{source:Guess, Nyhan & Reifler (2020)}{source:Vosoughi, Roy & Aral (2018)}{source:IMF World Economic Outlook 2024}{source:CHEQ & Cavazos (2019) The economic cost of fake news}{source:Bruns et al. (2021) COVID-19 vaccine misinformation cost}",
+      "description": "{source:IMF Fiscal Monitor October 2025}{source:Guess, Nyhan & Reifler (2020)}{source:Vosoughi, Roy & Aral (2018)}{source:Flyvbjerg, Holm & Buhl (2002)}{source:IMF World Economic Outlook 2024}{source:CHEQ & Cavazos (2019) The economic cost of fake news}{source:Bruns et al. (2021) COVID-19 vaccine misinformation cost}",
       "from": "disinformation loss",
       "verb": "has a",
       "to": "calculator sources"
@@ -540,7 +540,7 @@
     },
     {
       "name": "disinformation loss input spending share hint",
-      "description": "General government expenditure 2023: 41.3 % of the GDP in the advanced economies and 31.8 % in the emerging market and middle-income economies {source:IMF Fiscal Monitor April 2023}; the world share of 36 % in between is assumed",
+      "description": "General government expenditure 2024: 40.8 % of the GDP in the advanced economies, 32.0 % in the emerging market and middle-income economies and 17.9 % in the low-income developing countries {source:IMF Fiscal Monitor October 2025}; weighted by an assumed 60, 38 and 2 % of the world GDP the world share is 37 %, the same as on the page of the citizen participation",
       "from": "disinformation loss input spending share",
       "verb": "has a",
       "to": "calculator hint"
@@ -579,7 +579,7 @@
     },
     {
       "name": "disinformation loss input decision damage hint",
-      "description": "Share of the value of a public spending decision that is lost, e.g. by money spent on the wrong measure or by a measure taken too late; no study measures it, the 4.4 % are assumed so that the default reproduces the 0.32 % of the start page",
+      "description": "Share of the value of a public spending decision that is lost, e.g. by money spent on the wrong measure or by a measure taken too late; no study measures it, so the 21.9 % of the actual cost of the public transport projects that their estimates did not show are the proxy {source:Flyvbjerg, Holm & Buhl (2002)}",
       "from": "disinformation loss input decision damage",
       "verb": "has a",
       "to": "calculator hint"
@@ -644,7 +644,7 @@
     },
     {
       "name": "disinformation loss headline hint",
-      "description": "Governments spend {result:disinformation loss spending share:0} % of the world GDP; if {result:disinformation loss discourse share:0} % of the public discourse is disinformation, {result:disinformation loss influenced spending:1} % of the world GDP is spent on decisions that rest on it. If such a decision loses {result:disinformation loss decision damage:1} % of its value, the world loses {result:disinformation loss GDP share:2} % of its GDP or {result:disinformation loss per year:2} trillion EUR per year. The start page table shows 0.35 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.32 %.",
+      "description": "Governments spend {result:disinformation loss spending share:0} % of the world GDP; if {result:disinformation loss discourse share:0} % of the public discourse is disinformation, {result:disinformation loss influenced spending:1} % of the world GDP is spent on decisions that rest on it. If such a decision loses {result:disinformation loss decision damage:1} % of its value, the world loses {result:disinformation loss GDP share:2} % of its GDP or {result:disinformation loss per year:2} trillion EUR per year. The start page table shows 1.78 trillion EUR per year, the world GDP of 110.05 trillion EUR times 1.62 %.",
       "from": "disinformation loss headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -845,7 +845,7 @@
     },
     {
       "name": "disinformation loss row per year hint",
-      "description": "trillion EUR per year; the start page table shows 0.35, the world GDP of 110.05 trillion EUR times 0.32 %",
+      "description": "trillion EUR per year; the start page table shows 1.78, the world GDP of 110.05 trillion EUR times 1.62 %",
       "from": "disinformation loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -890,7 +890,7 @@
     },
     {
       "name": "disinformation loss note discourse share",
-      "description": "Guess, Nyhan and Reifler link the web traffic of 2525 Americans in October and November 2016 to a survey: the untrustworthy websites were on average 6 % of the news diet and were largely consumed by a subset of the Americans {source:Guess, Nyhan & Reifler (2020)}. The measure counts the visits of websites only, not the false posts on social media, where false news spreads farther and faster than the truth {source:Vosoughi, Roy & Aral (2018)}, and it counts untrustworthy sources, not the share of their content that is false. The 20 % of the start page are therefore an assumption; with the measured 6 % and the other inputs unchanged the loss would be about 0.10 trillion EUR per year.",
+      "description": "Guess, Nyhan and Reifler link the web traffic of 2525 Americans in October and November 2016 to a survey: the untrustworthy websites were on average 6 % of the news diet and were largely consumed by a subset of the Americans {source:Guess, Nyhan & Reifler (2020)}. The measure counts the visits of websites only, not the false posts on social media, where false news spreads farther and faster than the truth {source:Vosoughi, Roy & Aral (2018)}, and it counts untrustworthy sources, not the share of their content that is false. The 20 % of the start page are therefore an assumption; with the measured 6 % and the other inputs unchanged the loss would be about 0.54 trillion EUR per year.",
       "from": "disinformation loss notes",
       "verb": "has a",
       "to": "disinformation loss discourse share"
@@ -904,7 +904,7 @@
     },
     {
       "name": "disinformation loss note other estimates",
-      "description": "Other estimates count single damages instead of the decision quality. A report commissioned by the ad-security company CHEQ, not peer reviewed, puts the global cost of fake news at USD 78 billion or 72 billion EUR per year, about 0.07 % of the world GDP, from stock market losses, financial misinformation, reputation management and public health {source:CHEQ & Cavazos (2019) The economic cost of fake news}. The COVID-19 vaccine misinformation alone cost the United States between USD 50 and 300 million per day in 2021, 17 to 101 billion EUR if it lasted a year {source:Bruns et al. (2021) COVID-19 vaccine misinformation cost}. Both are below the 0.35 trillion EUR of the start page, which also counts the decisions that disinformation distorts without a single visible damage.",
+      "description": "Other estimates count single damages instead of the decision quality. A report commissioned by the ad-security company CHEQ, not peer reviewed, puts the global cost of fake news at USD 78 billion or 72 billion EUR per year, about 0.07 % of the world GDP, from stock market losses, financial misinformation, reputation management and public health {source:CHEQ & Cavazos (2019) The economic cost of fake news}. The COVID-19 vaccine misinformation alone cost the United States between USD 50 and 300 million per day in 2021, 17 to 101 billion EUR if it lasted a year {source:Bruns et al. (2021) COVID-19 vaccine misinformation cost}. Both are far below the 1.78 trillion EUR of the start page, which also counts the decisions that disinformation distorts without a single visible damage.",
       "from": "disinformation loss notes",
       "verb": "has a",
       "to": "potential loss"
@@ -980,6 +980,12 @@
       "type": "PDF"
     },
     {
+      "name": "IMF Fiscal Monitor October 2025",
+      "description": "International Monetary Fund (2025): Fiscal Monitor October 2025, Methodological and Statistical Appendix. General government expenditure in percent of GDP in 2024: advanced economies 40.8 (Table A6), emerging market and middle-income economies 32.0 (Table A14), low-income developing countries 17.9 (Table A20); the appendix states no world average.",
+      "url": "https://www.imf.org/-/media/files/publications/fiscal-monitor/2025/october/english/msa.pdf",
+      "type": "PDF"
+    },
+    {
       "name": "Guess, Nyhan & Reifler (2020)",
       "description": "Guess, A. M., Nyhan, B., Reifler, J. (2020): Exposure to untrustworthy websites in the 2016 US election. Nature Human Behaviour 4, 472-480. Survey of 2525 Americans and web traffic data of October and November 2016: the untrustworthy websites made up a small share of the information diets on average and were largely consumed by a subset of Americans; as stated by the press release of the University of Exeter of March 2020, less than half of all Americans visited an untrustworthy website and these websites were only six percent of all Americans' news diets on average.",
       "doi": "10.1038/s41562-020-0833-x"
@@ -993,6 +999,11 @@
       "name": "IMF World Economic Outlook 2024",
       "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
       "url": "https://www.imf.org/en/Publications/WEO"
+    },
+    {
+      "name": "Flyvbjerg, Holm & Buhl (2002)",
+      "description": "Flyvbjerg, B., Holm, M. S., Buhl, S. (2002): Underestimating Costs in Public Works Projects: Error or Lie? Journal of the American Planning Association 68(3), 279-295. 258 transport infrastructure projects worth USD 90 billion in Europe, North America and other geographical areas (10 developing nations plus Japan): the costs are underestimated in almost 9 out of 10 projects, the likelihood of actual costs larger than estimated is 86 percent; actual costs are on average 28 percent higher than estimated (sd 39), 44.7 percent for rail, 33.8 percent for fixed links (bridges and tunnels) and 20.4 percent for roads; the underestimation cannot be explained by error and is best explained by strategic misrepresentation, that is, lying.",
+      "doi": "10.1080/01944360208976273"
     },
     {
       "name": "CHEQ & Cavazos (2019) The economic cost of fake news",
@@ -1055,7 +1066,7 @@
         "field limit up",
         "disinformation loss decision damage"
       ],
-      "number": "0.2"
+      "number": "0.5"
     },
     {
       "words": [
@@ -1109,9 +1120,9 @@
         "disinformation loss 2026",
         "disinformation loss spending share"
       ],
-      "source": "IMF Fiscal Monitor April 2023",
-      "description": "the world share of the general government expenditure in the GDP, assumed between the 2023 averages of 41.3 percent for the advanced economies and 31.8 percent for the emerging market and middle-income economies of the IMF Fiscal Monitor April 2023",
-      "number": "0.36"
+      "source": "IMF Fiscal Monitor October 2025",
+      "description": "the general government expenditure 2024 of the advanced economies (40.8 percent of GDP), the emerging market and middle-income economies (32.0 percent) and the low-income developing countries (17.9 percent), weighted by an assumed 60, 38 and 2 percent of the world GDP; the IMF states no world average, so the weighted 37 percent is assumed, the same as on the page of the citizen participation",
+      "number": "0.37"
     },
     {
       "words": [
@@ -1120,8 +1131,8 @@
         "disinformation loss 2026",
         "disinformation loss decision damage"
       ],
-      "description": "the share of the value of a public spending decision lost if it rests on disinformation; no study measures it, so it is assumed such that with the 20 percent discourse share and the 36 percent spending share the loss is the 0.318 percent of the world GDP of the start page",
-      "number": "0.044"
+      "description": "the share of the value of a public spending decision lost if it rests on disinformation; no study measures it, so the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of public transport projects is (Flyvbjerg, Holm and Buhl) are taken as the proxy of a decision taken on wrong information",
+      "number": "0.219"
     },
     {
       "words": [
@@ -1151,8 +1162,8 @@
         "disinformation loss influenced spending",
         "percent"
       ],
-      "number": "0.072",
-      "note": "0.2 * 0.36"
+      "number": "0.074",
+      "note": "0.2 * 0.37"
     },
     {
       "context": [
@@ -1168,8 +1179,8 @@
         "disinformation loss GDP share",
         "percent"
       ],
-      "number": "0.003168",
-      "note": "0.072 * 0.044"
+      "number": "0.016206",
+      "note": "0.074 * 0.219"
     },
     {
       "context": [
@@ -1188,8 +1199,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.348629",
-      "note": "0.003168 * 110.047109"
+      "number": "1.78342",
+      "note": "0.016206 * 110.047109"
     }
   ]
 }

@@ -732,6 +732,53 @@ class value_ui_tests
         $test_name = '... next to the external sources';
         $t->assert_text_contains($test_name, $sel_usr, sources::BFS);
 
+        // "my estimates" means that the user is the source, so a calculator shows such a value as assumed
+        // and does not list it as a source, e.g. the threshold of the NPP vote after a user changed it
+        $test_name = 'a value with an external source has an external source';
+        $src_ext = new source_ui();
+        $src_ext->set_id(sources::BFS_ID);
+        $src_ext->set_name(sources::BFS);
+        $val_ext = clone $val_src;
+        $val_ext->src = $src_ext;
+        $t->assert_true($test_name, $val_ext->has_external_source());
+        $test_name = '... so the calculator tags it measured';
+        $t->assert($test_name, new ui_list()->read_only_tag_style($val_ext), styles::INPUT_TAG_MEASURED);
+        // negative: the source "my estimates" is no external source
+        $test_name = 'a value with the source "my estimates" has no external source';
+        $val_est = clone $val_src;
+        $val_est->src = $src_usr;
+        $t->assert_false($test_name, $val_est->has_external_source());
+        $test_name = '... so the calculator tags it assumed';
+        $t->assert($test_name, new ui_list()->read_only_tag_style($val_est), styles::INPUT_TAG_ASSUMED);
+        $test_name = '... like a value without source';
+        $val_none = clone $val_src;
+        $val_none->src = null;
+        $t->assert_false($test_name, $val_none->has_external_source());
+
+        // the seed of a calculator page is the same with and without a value of the user, e.g. the NPP threshold
+        $test_name = 'the calculator seed drops the source "my estimates"';
+        $seed = [
+            json_fields::SOURCES => [
+                [json_fields::ID => sources::TRUST_ME_BRO_ID, json_fields::NAME => sources::TRUST_ME_BRO,
+                    json_fields::CODE_ID => sources::TRUST_ME_BRO_CODE],
+                [json_fields::ID => sources::BFS_ID, json_fields::NAME => sources::BFS]
+            ],
+            json_fields::VALUES => [
+                [json_fields::ID => 1, json_fields::SOURCE => sources::TRUST_ME_BRO, json_fields::NUMBER => 0.3],
+                [json_fields::ID => 2, json_fields::SOURCE => sources::BFS, json_fields::NUMBER => 40]
+            ]
+        ];
+        $seed_clean = new system_page()->seed_without_own_estimates($seed);
+        $t->assert($test_name, array_column($seed_clean[json_fields::SOURCES], json_fields::NAME), [sources::BFS]);
+        $test_name = '... and from the value of the user, which is assumed';
+        $t->assert_false($test_name, array_key_exists(json_fields::SOURCE, $seed_clean[json_fields::VALUES][0]));
+        // negative: an external source stays, also in its value
+        $test_name = '... but keeps the external source of a value';
+        $t->assert($test_name, $seed_clean[json_fields::VALUES][1][json_fields::SOURCE], sources::BFS);
+        $test_name = '... and a seed without "my estimates" is unchanged';
+        $seed_ext = [json_fields::SOURCES => [$seed[json_fields::SOURCES][1]], json_fields::VALUES => [$seed[json_fields::VALUES][1]]];
+        $t->assert($test_name, new system_page()->seed_without_own_estimates($seed_ext), $seed_ext);
+
         $test_name = 'the source selector links to the add source view';
         $t->assert_text_contains($test_name, $sel_html, url_var::MASK . '=' . views::SOURCE_ADD_ID);
         $test_name = '... with the add icon';

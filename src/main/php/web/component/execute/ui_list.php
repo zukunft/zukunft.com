@@ -3013,7 +3013,7 @@ class ui_list extends ui_base
         if ($unit_text != '') {
             $input .= $html->span($unit_text, styles::INPUT_UNIT);
         }
-        $hint = $val->src?->name() ?? '';
+        $hint = $val->has_external_source() ? ($val->src->name() ?? '') : '';
         if ($hint != '') {
             $input .= $html->span($hint, styles::INPUT_HINT);
         }
@@ -3024,13 +3024,13 @@ class ui_list extends ui_base
      * @param value $val the value used by a result of the page
      * @param data_object $dto the request cache with the confidence values
      * @param user_message $msg to report a problem of the phrase types
-     * @return string "measured" for a value with a source, else "assumed" with the confidence if one is stated
+     * @return string "measured" for a value with an external source, else "assumed" with the confidence if one is stated
      */
     function assumption_tag(value $val, data_object $dto, user_message $msg): string
     {
         global $mtr;
         $result = $mtr->txt(msg_id::FIELD_TAG_MEASURED);
-        if ($val->source_id() == null) {
+        if (!$val->has_external_source()) {
             $result = $mtr->txt(msg_id::FIELD_TAG_ASSUMED);
             $conf = $dto->val_lst->get_by_names([...$this->names_without_unit($val, $msg), words::CONFIDENCE]);
             if ($conf != null) {
@@ -3249,11 +3249,15 @@ class ui_list extends ui_base
         $hint = $calc->hint($item);
         $tag = $calc->tag($item);
         if (($assumption or $tag != '') and $val instanceof value) {
-            $tag_style = $val->source_id() == null ? styles::INPUT_TAG_ASSUMED : styles::INPUT_TAG_MEASURED;
+            $tag_style = $val->has_external_source() ? styles::INPUT_TAG_MEASURED : styles::INPUT_TAG_ASSUMED;
             $text .= ' ' . $html->span($tag != '' ? $html->esc($tag) : $this->assumption_tag($val, $dto, $msg), $tag_style);
             if ($hint == '') {
                 $hint = $val->get_description();
             }
+        }
+        // the note of a number in another unit, currency or price base than the page e.g. USD of 2022
+        if ($val instanceof value) {
+            $text .= $val->note_mark();
         }
         $input = $this->calculator_number_input($item, $phr, $name, $num, $val, $dto, $form_name, $msg);
         $unit = $val == null ? '' : $this->field_unit($val, $msg);
@@ -3946,7 +3950,7 @@ class ui_list extends ui_base
     {
         $result = styles::INPUT_TAG;
         if ($val instanceof value) {
-            $result = $val->source_id() == null ? styles::INPUT_TAG_ASSUMED : styles::INPUT_TAG_MEASURED;
+            $result = $val->has_external_source() ? styles::INPUT_TAG_MEASURED : styles::INPUT_TAG_ASSUMED;
         }
         return $result;
     }
@@ -4119,7 +4123,7 @@ class ui_list extends ui_base
     private function calculator_basis_values(phrase $phr, ?sandbox_value $val, data_object $dto, user_message $msg): array
     {
         $result = [];
-        if ($val instanceof value and $val->source_id() == null) {
+        if ($val instanceof value and !$val->has_external_source()) {
             $unit = $val->unit_key($msg);
             foreach ($dto->val_lst->lst() as $other) {
                 if ($this->is_basis_value($other, $phr, $unit, $msg)) {
@@ -4140,7 +4144,7 @@ class ui_list extends ui_base
      */
     private function is_basis_value(sandbox_value $val, phrase $phr, string $unit, user_message $msg): bool
     {
-        $is_measured = ($val instanceof value and $val->source_id() != null);
+        $is_measured = ($val instanceof value and $val->has_external_source());
         $no_property = array_intersect($val->phr_lst()->names(), self::CALC_FIELD_PROPERTIES) == [];
         return $is_measured and $no_property and $val->has_phrase($phr, $msg) and $val->unit_key($msg) == $unit;
     }
@@ -4451,7 +4455,8 @@ class ui_list extends ui_base
             }
         }
         foreach ($vals as $val) {
-            $id = $val instanceof value ? ($val->src?->id() ?? 0) : 0;
+            // "my estimates" is no source of the page, because then the user is the source
+            $id = ($val instanceof value and $val->has_external_source()) ? $val->src->id() : 0;
             if ($id != 0 and ($val->src->name() ?? '') != '' and !array_key_exists($id, $result)) {
                 $result[$id] = $val->src;
             }
@@ -4466,7 +4471,7 @@ class ui_list extends ui_base
      */
     private function source_ref(?sandbox_value $val, array $src_ids): string
     {
-        $id = $val instanceof value ? ($val->src?->id() ?? 0) : 0;
+        $id = ($val instanceof value and $val->has_external_source()) ? $val->src->id() : 0;
         $pos = array_search($id, array_keys($src_ids));
         return ($id == 0 or $pos === false) ? '' : '[' . ($pos + 1) . ']';
     }
@@ -6080,7 +6085,7 @@ class ui_list extends ui_base
                 $kinds = array_map(fn(phrase $phr) => $phr->name(), $calc->kinds($col_phr));
                 $found = [];
                 foreach ($lst->lst() as $val) {
-                    if ($val instanceof value and $val->source_id() != null and $this->value_has_phrase($val, $row_phr, $msg)) {
+                    if ($val instanceof value and $val->has_external_source() and $this->value_has_phrase($val, $row_phr, $msg)) {
                         $found = [...$found, ...array_intersect($val->phr_lst()->names(), $kinds)];
                     }
                 }

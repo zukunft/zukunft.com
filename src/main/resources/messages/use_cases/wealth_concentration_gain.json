@@ -6,7 +6,7 @@
   "selection": [
     "basic income gain for wealth concentration 2026"
   ],
-  "description": "The gain calculator of the wealth concentration row of the start page: the potential gain of the basic income against wealth concentration of 0.42 trillion EUR per year is the potential loss of wealth concentration of 1.4 trillion EUR per year times the loss reduction of 30 %. The loss reduction is built from its drivers: the share of the loss that comes from the lost demand, the size of the basic income compared with the lost demand, the share of the payout that the recipients spend, the part of the effect that is lost because the recipients work less and the share of the counted years that come after the time to scale up the payout.",
+  "description": "The gain calculator of the wealth concentration row of the start page: the potential gain of the basic income against wealth concentration of 0.34 trillion EUR per year is the potential loss of wealth concentration of 1.21 trillion EUR per year times the loss reduction of 28 %. The loss reduction follows the model of the loss calculator, which counts the growth lost per Gini point above a reference Gini: the basic income, paid to everybody and financed by a flat tax of the same rate, lowers the Gini index by its size as share of the GDP, so the loss reduction is the share of the Gini excess that the basic income removes, minus the part of the effect that is lost because the recipients work less, times the share of the counted years that come after the time to scale up the payout.",
   "words": [
     {
       "name": "basic"
@@ -36,13 +36,19 @@
       "name": "example"
     },
     {
-      "name": "demand"
+      "name": "Gini"
+    },
+    {
+      "name": "coefficient"
+    },
+    {
+      "name": "reference"
+    },
+    {
+      "name": "excess"
     },
     {
       "name": "size"
-    },
-    {
-      "name": "spending"
     },
     {
       "name": "labour"
@@ -362,6 +368,19 @@
       ]
     },
     {
+      "name": "Gini coefficient",
+      "from": "coefficient",
+      "verb": "of",
+      "to": "Gini",
+      "description": "measure of statistical dispersion for income/wealth inequality",
+      "refs": [
+        {
+          "name": "Gini_coefficient",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
       "name": "labour supply",
       "from": "supply",
       "verb": "of",
@@ -382,7 +401,7 @@
     },
     {
       "name": "basic income gain for wealth concentration",
-      "description": "the potential gain per year of the basic income against wealth concentration: the potential loss of wealth concentration times the share of it that the basic income avoids by giving back the lost demand; the base phrase of the gain calculator with its lists and texts",
+      "description": "the potential gain per year of the basic income against wealth concentration: the potential loss of wealth concentration times the share of it that the basic income avoids by lowering the inequality; the base phrase of the gain calculator with its lists and texts",
       "from": "basic income",
       "verb": "reduces",
       "to": "wealth concentration"
@@ -410,31 +429,39 @@
       "to": "potential gain"
     },
     {
-      "name": "basic income gain for wealth concentration demand share",
-      "description": "the share of the potential loss of wealth concentration that comes from the demand that the concentrated wealth withdraws from the economy; the rest comes from the misallocation of the capital, which a basic income does not change",
-      "from": "demand",
+      "name": "basic income gain for wealth concentration Gini coefficient",
+      "description": "the average net income Gini index of the countries on the scale from 0 to 100 as in the loss calculator of wealth concentration, the inequality that the basic income lowers",
+      "from": "Gini coefficient",
       "verb": "of",
       "to": "basic income gain for wealth concentration"
+    },
+    {
+      "name": "basic income gain for wealth concentration reference Gini coefficient",
+      "description": "the Gini index of a low inequality that costs no growth as in the loss calculator of wealth concentration; lowering the inequality below it gains nothing",
+      "from": "basic income gain for wealth concentration Gini coefficient",
+      "verb": "kind of",
+      "to": "reference"
+    },
+    {
+      "name": "basic income gain for wealth concentration Gini excess",
+      "description": "the Gini points of the inequality above the reference level, the part of the inequality that causes the potential loss",
+      "from": "excess",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration Gini coefficient"
+    },
+    {
+      "name": "basic income gain for wealth concentration Gini reduction",
+      "description": "the Gini points by which the basic income at its full size lowers the inequality: an equal payout to everybody, financed by a flat tax of the same rate on all incomes, scales every income difference down by the tax rate and so lowers the Gini index by the same share",
+      "from": "reduction",
+      "verb": "of",
+      "to": "basic income gain for wealth concentration Gini coefficient"
     },
     {
       "name": "basic income gain for wealth concentration size",
-      "description": "the yearly payout of the basic income compared with the demand that the wealth concentration withdraws; 100 % means that the payout is as big as the lost demand",
+      "description": "the yearly payout of the basic income at its full size as share of the GDP, financed by a flat tax of the same rate on all incomes",
       "from": "size",
       "verb": "of",
       "to": "basic income gain for wealth concentration"
-    },
-    {
-      "name": "basic income gain for wealth concentration spending",
-      "description": "the share of the payout of the basic income that the recipients spend instead of saving it, the marginal propensity to consume of the recipients",
-      "from": "spending",
-      "verb": "of",
-      "to": "basic income gain for wealth concentration",
-      "refs": [
-        {
-          "name": "Marginal_propensity_to_consume",
-          "type": "wikipedia"
-        }
-      ]
     },
     {
       "name": "basic income gain for wealth concentration labour supply",
@@ -445,7 +472,7 @@
     },
     {
       "name": "basic income gain for wealth concentration labour supply reduction",
-      "description": "the share by which the recipients of the basic income reduce their labour supply; the same share of the restored demand is taken as lost again, because less work produces less",
+      "description": "the share by which the recipients of the basic income reduce their labour supply; the same share of the avoided loss is taken as lost again, because less work produces less",
       "from": "reduction",
       "verb": "of",
       "to": "basic income gain for wealth concentration labour supply"
@@ -493,20 +520,8 @@
       "to": "annual"
     },
     {
-      "name": "basic income gain for wealth concentration demand share field",
-      "from": "basic income gain for wealth concentration demand share",
-      "verb": "can be",
-      "to": "number with limits"
-    },
-    {
       "name": "basic income gain for wealth concentration size field",
       "from": "basic income gain for wealth concentration size",
-      "verb": "can be",
-      "to": "number with limits"
-    },
-    {
-      "name": "basic income gain for wealth concentration spending field",
-      "from": "basic income gain for wealth concentration spending",
       "verb": "can be",
       "to": "number with limits"
     },
@@ -531,7 +546,7 @@
     },
     {
       "name": "basic income gain for wealth concentration hint",
-      "description": "How much of the yearly loss that wealth concentration causes can a basic income avoid? The concentrated wealth withdraws demand from the economy; a basic income, paid as a negative income tax, gives part of it back. Its gain counts only for the part of the loss that comes from the lost demand, only as far as the payout covers the lost demand, only for the share of the payout that the recipients spend {source:Jappelli Pistaferri AEJ 2020}, minus the work that the recipients give up {source:Robins (1985) negative income tax experiments} and only after the time to scale the payout up. With the default inputs the basic income avoids 30 % of the potential loss of 1.4 trillion EUR per year, the 0.42 trillion EUR per year of the start page; change the drivers with the sliders.",
+      "description": "How much of the yearly loss that wealth concentration causes can a basic income avoid? The loss calculator counts the growth that each Gini point above a reference Gini costs {source:Ostry, Berg & Tsangarides (2014)}. A basic income, paid to everybody as a negative income tax and financed by a flat tax of the same rate, lowers the Gini index by its size as share of the GDP: 10 % of the GDP lower an average Gini of 38 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog} by 3.8 points. Its gain is the share of the Gini excess that it removes, minus the work that the recipients give up {source:Robins (1985) negative income tax experiments} and only after the time to scale the payout up. With the default inputs the basic income, 10 % of the GDP, avoids about 28 % of the potential loss of 1.21 trillion EUR per year, the 0.34 trillion EUR per year of the start page; change the drivers with the sliders.",
       "from": "basic income gain for wealth concentration",
       "verb": "has a",
       "to": "calculator hint"
@@ -550,32 +565,6 @@
       "to": "calculator label"
     },
     {
-      "name": "basic income gain for wealth concentration input demand share",
-      "from": "basic income gain for wealth concentration inputs",
-      "verb": "has a",
-      "to": "basic income gain for wealth concentration demand share"
-    },
-    {
-      "name": "basic income gain for wealth concentration input demand share label",
-      "description": "Share of the loss from lost demand",
-      "from": "basic income gain for wealth concentration input demand share",
-      "verb": "has a",
-      "to": "calculator label"
-    },
-    {
-      "name": "basic income gain for wealth concentration input demand share hint",
-      "description": "The loss of wealth concentration comes from the demand that the concentrated wealth withdraws and from the misallocation of the capital; a basic income acts only on the demand. No source splits the loss, so the share is assumed and tuned so that the defaults give the 30 % loss reduction of the start page",
-      "from": "basic income gain for wealth concentration input demand share",
-      "verb": "has a",
-      "to": "calculator hint"
-    },
-    {
-      "name": "basic income gain for wealth concentration input demand share slider",
-      "from": "basic income gain for wealth concentration input demand share",
-      "verb": "has a",
-      "to": "calculator slider"
-    },
-    {
       "name": "basic income gain for wealth concentration input size",
       "from": "basic income gain for wealth concentration inputs",
       "verb": "has a",
@@ -590,7 +579,7 @@
     },
     {
       "name": "basic income gain for wealth concentration input size hint",
-      "description": "Yearly payout compared with the lost demand; 100 % pays back as much as the concentration withdraws. The basic income starts so low that almost nobody feels it and is raised as long as the net effect stays positive, so the full size is assumed",
+      "description": "Yearly payout at the full size in % of the GDP, financed by a flat tax of the same rate on all incomes; it lowers the Gini index by the same share, and above the share of the Gini excess in the Gini index, 29 % by default, it gains nothing more. The basic income starts so low that almost nobody feels it and is raised as long as the net effect stays positive; no source states the full size, so the default is the round policy anchor of 10 % of the GDP",
       "from": "basic income gain for wealth concentration input size",
       "verb": "has a",
       "to": "calculator hint"
@@ -600,44 +589,6 @@
       "from": "basic income gain for wealth concentration input size",
       "verb": "has a",
       "to": "calculator slider"
-    },
-    {
-      "name": "basic income gain for wealth concentration input size order",
-      "from": "basic income gain for wealth concentration input size",
-      "verb": "is follower of",
-      "to": "basic income gain for wealth concentration input demand share"
-    },
-    {
-      "name": "basic income gain for wealth concentration input spending",
-      "from": "basic income gain for wealth concentration inputs",
-      "verb": "has a",
-      "to": "basic income gain for wealth concentration spending"
-    },
-    {
-      "name": "basic income gain for wealth concentration input spending label",
-      "description": "Share of the payout spent",
-      "from": "basic income gain for wealth concentration input spending",
-      "verb": "has a",
-      "to": "calculator label"
-    },
-    {
-      "name": "basic income gain for wealth concentration input spending hint",
-      "description": "Marginal propensity to consume: Italian households report that they would spend 48 % of an unexpected extra income on average, and the households with little cash on hand much more {source:Jappelli Pistaferri AEJ 2020}; a payout to the bottom raises the spending share",
-      "from": "basic income gain for wealth concentration input spending",
-      "verb": "has a",
-      "to": "calculator hint"
-    },
-    {
-      "name": "basic income gain for wealth concentration input spending slider",
-      "from": "basic income gain for wealth concentration input spending",
-      "verb": "has a",
-      "to": "calculator slider"
-    },
-    {
-      "name": "basic income gain for wealth concentration input spending order",
-      "from": "basic income gain for wealth concentration input spending",
-      "verb": "is follower of",
-      "to": "basic income gain for wealth concentration input size"
     },
     {
       "name": "basic income gain for wealth concentration input labour supply reduction",
@@ -669,7 +620,7 @@
       "name": "basic income gain for wealth concentration input labour supply reduction order",
       "from": "basic income gain for wealth concentration input labour supply reduction",
       "verb": "is follower of",
-      "to": "basic income gain for wealth concentration input spending"
+      "to": "basic income gain for wealth concentration input size"
     },
     {
       "name": "basic income gain for wealth concentration input delay",
@@ -731,7 +682,7 @@
     },
     {
       "name": "basic income gain for wealth concentration assumption loss hint",
-      "description": "Trillion EUR per year: 1.2722 % of the world GDP of 110.05 trillion EUR (IMF 2024), the number of the start page; its own calculator explains how it is built",
+      "description": "Trillion EUR per year: 1.1 % of the world GDP of 110.05 trillion EUR (IMF 2024), the number of the start page; its own calculator explains how it is built",
       "from": "basic income gain for wealth concentration assumption loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -763,6 +714,58 @@
       "to": "basic income gain for wealth concentration assumption loss"
     },
     {
+      "name": "basic income gain for wealth concentration assumption Gini coefficient",
+      "from": "basic income gain for wealth concentration assumptions",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration Gini coefficient"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption Gini coefficient label",
+      "description": "Gini index",
+      "from": "basic income gain for wealth concentration assumption Gini coefficient",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption Gini coefficient hint",
+      "description": "Unweighted average of the income Gini index of all countries in 2013, 0 to 100 {source:Lakner, Cuesta, Negre & Silwal (2016) World Bank blog}, the default of the loss calculator",
+      "from": "basic income gain for wealth concentration assumption Gini coefficient",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption Gini coefficient order",
+      "from": "basic income gain for wealth concentration assumption Gini coefficient",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration assumption period length"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption reference Gini coefficient",
+      "from": "basic income gain for wealth concentration assumptions",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration reference Gini coefficient"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption reference Gini coefficient label",
+      "description": "Gini index without growth loss",
+      "from": "basic income gain for wealth concentration assumption reference Gini coefficient",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption reference Gini coefficient hint",
+      "description": "The inequality that costs no growth, the default of the loss calculator: the net Gini of 27 above which more inequality lowers the GDP per capita {source:Grigoli & Robles (2017)}",
+      "from": "basic income gain for wealth concentration assumption reference Gini coefficient",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration assumption reference Gini coefficient order",
+      "from": "basic income gain for wealth concentration assumption reference Gini coefficient",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration assumption Gini coefficient"
+    },
+    {
       "name": "basic income gain for wealth concentration headline",
       "from": "basic income gain for wealth concentration",
       "verb": "has a",
@@ -777,7 +780,7 @@
     },
     {
       "name": "basic income gain for wealth concentration headline hint",
-      "description": "With your inputs the basic income avoids {result:basic income gain for wealth concentration loss reduction:2} % of the potential loss of wealth concentration of {result:basic income gain for wealth concentration loss:1} trillion EUR per year, a gain of {result:basic income gain for wealth concentration per year:2} trillion EUR per year on average over the counted years. With the default inputs this is the loss reduction of 30 % and the potential gain of 0.42 trillion EUR per year that the start page shows for the basic income against wealth concentration.",
+      "description": "With your inputs the basic income avoids {result:basic income gain for wealth concentration loss reduction:2} % of the potential loss of wealth concentration of {result:basic income gain for wealth concentration loss:1} trillion EUR per year, a gain of {result:basic income gain for wealth concentration per year:2} trillion EUR per year on average over the counted years. With the default inputs this is the loss reduction of about 28 % and the potential gain of 0.34 trillion EUR per year that the start page shows for the basic income against wealth concentration.",
       "from": "basic income gain for wealth concentration headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -860,10 +863,62 @@
       "to": "calculator label"
     },
     {
+      "name": "basic income gain for wealth concentration row Gini excess",
+      "from": "basic income gain for wealth concentration rows loss reduction",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration Gini excess"
+    },
+    {
+      "name": "basic income gain for wealth concentration row Gini excess label",
+      "description": "Gini points above the reference",
+      "from": "basic income gain for wealth concentration row Gini excess",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row Gini excess hint",
+      "description": "Gini index minus the Gini index without growth loss, as in the loss calculator",
+      "from": "basic income gain for wealth concentration row Gini excess",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration row Gini reduction",
+      "from": "basic income gain for wealth concentration rows loss reduction",
+      "verb": "has a",
+      "to": "basic income gain for wealth concentration Gini reduction"
+    },
+    {
+      "name": "basic income gain for wealth concentration row Gini reduction label",
+      "description": "Gini points removed",
+      "from": "basic income gain for wealth concentration row Gini reduction",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "basic income gain for wealth concentration row Gini reduction hint",
+      "description": "size of the basic income times the Gini index, because an equal payout financed by a flat tax lowers every income difference by the tax rate",
+      "from": "basic income gain for wealth concentration row Gini reduction",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "basic income gain for wealth concentration row Gini reduction order",
+      "from": "basic income gain for wealth concentration row Gini reduction",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration row Gini excess"
+    },
+    {
       "name": "basic income gain for wealth concentration row time share",
       "from": "basic income gain for wealth concentration rows loss reduction",
       "verb": "has a",
       "to": "basic income gain for wealth concentration time share"
+    },
+    {
+      "name": "basic income gain for wealth concentration row time share order",
+      "from": "basic income gain for wealth concentration row time share",
+      "verb": "is follower of",
+      "to": "basic income gain for wealth concentration row Gini reduction"
     },
     {
       "name": "basic income gain for wealth concentration row time share label",
@@ -894,7 +949,7 @@
     },
     {
       "name": "basic income gain for wealth concentration row loss reduction hint",
-      "description": "share from lost demand times size times share spent times the work kept times years at full size; the start page uses 30 %",
+      "description": "Gini points removed, at most the Gini excess, divided by the Gini excess times the work kept times years at full size; the start page uses 28 %",
       "from": "basic income gain for wealth concentration row loss reduction",
       "verb": "has a",
       "to": "calculator hint"
@@ -965,7 +1020,7 @@
     },
     {
       "name": "basic income gain for wealth concentration row gain hint",
-      "description": "trillion EUR per year: potential loss times loss reduction; the start page shows 0.42",
+      "description": "trillion EUR per year: potential loss times loss reduction; the start page shows 0.34",
       "from": "basic income gain for wealth concentration row gain",
       "verb": "has a",
       "to": "calculator hint"
@@ -997,7 +1052,7 @@
     },
     {
       "name": "basic income gain for wealth concentration note model limits",
-      "description": "The loss reduction is the product of the drivers, so halving any of them halves the gain. Only the gain through the demand that the payout gives back is counted, not a gain through less poverty, better health or more democratic participation, and not a loss through the taxes that finance the payout. The share of the loss from lost demand is an assumption, tuned so that the default inputs reproduce the start page, and the time to full size is an assumption too. The spending share is reported by Italian households and the labour supply reduction was measured in the US experiments of the 1970s; both may differ for a worldwide basic income. A lower labour supply is taken as a loss of the same share of the restored demand. The potential loss is taken as constant over the counted years, and the gain is not discounted.",
+      "description": "The gain uses the model of the loss calculator: the growth lost per Gini point above the reference Gini, measured with the net Gini after taxes and transfers, which the basic income changes; the redistribution itself does not lower the growth unless it is already very high {source:Ostry, Berg & Tsangarides (2014)}. The Gini reduction follows from the definition of the Gini index for an equal payout financed by a flat tax on all incomes; a progressive tax lowers the Gini more, a tax on consumption less, and the Gini of each country falls by the same share, so the average does too. The gain stops when the Gini reaches the reference, so a basic income above the share of the Gini excess in the Gini index gains nothing more. The model does not ask through which channel the inequality costs growth, the spending of the recipients {source:Jappelli Pistaferri AEJ 2020} or the education of their children, and it counts no gain through less poverty, better health or more democratic participation. The size of the basic income is a round policy anchor of 10 % of the GDP, and the time to full size is an assumption too. The labour supply reduction was measured in the US experiments of the 1970s and may differ for a worldwide basic income; it is taken as a loss of the same share of the avoided loss. The potential loss is taken as constant over the counted years, and the gain is not discounted.",
       "from": "basic income gain for wealth concentration notes",
       "verb": "has a",
       "to": "model limits"
@@ -1021,14 +1076,31 @@
       ]
     },
     {
-      "name": "basic income gain for wealth concentration loss reduction formula",
-      "description": "the share of the potential loss of wealth concentration that the basic income avoids: the share of the loss from the lost demand times the size of the payout compared with the lost demand times the share of the payout that the recipients spend times the share of the restored demand that is not lost by less work times the share of the years at full size",
-      "expression": "\"basic income gain for wealth concentration loss reduction\",\"percent\" = \"basic income gain for wealth concentration demand share\" * \"basic income gain for wealth concentration size\" * \"basic income gain for wealth concentration spending\" * ( 1 - \"basic income gain for wealth concentration labour supply reduction\" ) * \"basic income gain for wealth concentration time share\"",
+      "name": "basic income gain for wealth concentration Gini excess formula",
+      "description": "the Gini points of the inequality above the reference level: the Gini index minus the Gini index without growth loss; never below zero",
+      "expression": "\"basic income gain for wealth concentration Gini excess\" = max( \"basic income gain for wealth concentration Gini coefficient\" - \"basic income gain for wealth concentration reference Gini coefficient\" ; 0 )",
       "assigned": [
-        "basic income gain for wealth concentration demand share",
+        "basic income gain for wealth concentration Gini coefficient",
+        "basic income gain for wealth concentration reference Gini coefficient"
+      ]
+    },
+    {
+      "name": "basic income gain for wealth concentration Gini reduction formula",
+      "description": "the Gini points by which the basic income at its full size lowers the inequality: an equal payout financed by a flat tax of the same rate on all incomes lowers the Gini index by the tax rate, so the reduction is the size of the basic income as share of the GDP times the Gini index",
+      "expression": "\"basic income gain for wealth concentration Gini reduction\" = \"basic income gain for wealth concentration size\" * \"basic income gain for wealth concentration Gini coefficient\"",
+      "assigned": [
+        "basic income gain for wealth concentration Gini coefficient",
+        "basic income gain for wealth concentration size"
+      ]
+    },
+    {
+      "name": "basic income gain for wealth concentration loss reduction formula",
+      "description": "the share of the potential loss of wealth concentration that the basic income avoids: the Gini points that the basic income removes, at most the Gini excess, divided by the Gini excess, times the share that is not lost by less work, times the share of the years at full size; zero if there is no Gini excess and so no loss to avoid",
+      "expression": "\"basic income gain for wealth concentration loss reduction\",\"percent\" = if( \"basic income gain for wealth concentration Gini excess\" = 0 ; 0 ; min( \"basic income gain for wealth concentration Gini reduction\" ; \"basic income gain for wealth concentration Gini excess\" ) / \"basic income gain for wealth concentration Gini excess\" * ( 1 - \"basic income gain for wealth concentration labour supply reduction\" ) * \"basic income gain for wealth concentration time share\" )",
+      "assigned": [
+        "basic income gain for wealth concentration Gini excess",
+        "basic income gain for wealth concentration Gini reduction",
         "basic income gain for wealth concentration labour supply reduction",
-        "basic income gain for wealth concentration size",
-        "basic income gain for wealth concentration spending",
         "basic income gain for wealth concentration time share"
       ]
     },
@@ -1043,6 +1115,12 @@
     }
   ],
   "sources": [
+    {
+      "name": "Grigoli & Robles (2017)",
+      "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. Above a net Gini of about 27 more inequality lowers the real GDP per capita, below it the effect can be positive; the paper states the threshold of a level relationship and no growth loss per Gini point.",
+      "doi": "10.5089/9781475589634.001",
+      "url": "https://www.imf.org/en/publications/wp/issues/2017/03/28/inequality-overhang-44774"
+    },
     {
       "name": "IMF World Economic Outlook 2024",
       "description": "International Monetary Fund, World Economic Outlook database 2024, GDP at current prices in US dollars: world 2024 about 110047 billion, Germany 2023 about 4456 billion, Switzerland 2023 about 885 billion.",
@@ -1063,36 +1141,25 @@
       "description": "Jones D, Marinescu I (2022). The Labor Market Impacts of Universal and Permanent Cash Transfers: Evidence from the Alaska Permanent Fund. American Economic Journal: Economic Policy 14(2), 315-340. The yearly dividend that every resident of Alaska receives had no effect on the employment and increased the part-time work by 1.8 percentage points (17 percent).",
       "url": "https://www.nber.org/papers/w24312",
       "doi": "10.1257/pol.20190299"
+    },
+    {
+      "name": "Ostry, Berg & Tsangarides (2014)",
+      "description": "Ostry, J. D., Berg, A., Tsangarides, C. G. (2014): Redistribution, Inequality, and Growth. IMF Staff Discussion Note SDN/14/02. An increase of the net Gini from 37 (the United States in 2005) to 42 (Gabon in 2005) decreases the growth on average by 0.5 percentage points, from 5 to 4.5 percent per year, holding the redistribution and the initial income constant; a one-Gini-point increase of the inequality is associated with a 6 percentage point higher risk that a growth spell ends the next year, i.e. a decrease of the expected spell length of about 7 percent; the redistribution itself does not lower the growth unless it is already very high.",
+      "url": "https://www.imf.org/external/pubs/ft/sdn/2014/sdn1402.pdf"
+    },
+    {
+      "name": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+      "description": "Lakner, C., Cuesta, J., Negre, M., Silwal, A. (2016): Inequality in the typical country in the last 25 years: a strong increase followed by a recent decline. World Bank blog Let's Talk Development, 17 October 2016, based on the Poverty and Shared Prosperity 2016 report: the unweighted average Gini index of all countries increased during the 1990s by around 5 points, from 36 in 1988 to 41 ten years later, and declined thereafter, reaching 38 in 2013; the population-weighted average also rose sharply between 1988 and 1998 and remains at a higher level than 25 years ago.",
+      "url": "https://blogs.worldbank.org/en/developmenttalk/inequality-typical-country-last-25-years-strong-increase-followed-recent-decline"
     }
   ],
   "values": [
     {
       "words": [
         "field limit up",
-        "basic income gain for wealth concentration demand share"
-      ],
-      "number": 1
-    },
-    {
-      "words": [
-        "field limit down",
-        "basic income gain for wealth concentration demand share"
-      ],
-      "number": 0
-    },
-    {
-      "words": [
-        "field step",
-        "basic income gain for wealth concentration demand share"
-      ],
-      "number": 0.01
-    },
-    {
-      "words": [
-        "field limit up",
         "basic income gain for wealth concentration size"
       ],
-      "number": 2
+      "number": 0.5
     },
     {
       "words": [
@@ -1106,28 +1173,7 @@
         "field step",
         "basic income gain for wealth concentration size"
       ],
-      "number": 0.05
-    },
-    {
-      "words": [
-        "field limit up",
-        "basic income gain for wealth concentration spending"
-      ],
-      "number": 1
-    },
-    {
-      "words": [
-        "field limit down",
-        "basic income gain for wealth concentration spending"
-      ],
-      "number": 0
-    },
-    {
-      "words": [
-        "field step",
-        "basic income gain for wealth concentration spending"
-      ],
-      "number": 0.01
+      "number": 0.001
     },
     {
       "words": [
@@ -1181,6 +1227,20 @@
     {
       "words": [
         "calculator decimals",
+        "basic income gain for wealth concentration Gini excess"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
+        "basic income gain for wealth concentration Gini reduction"
+      ],
+      "number": 2
+    },
+    {
+      "words": [
+        "calculator decimals",
         "basic income gain for wealth concentration loss reduction"
       ],
       "number": 2
@@ -1202,17 +1262,17 @@
     {
       "words": [
         "basic income gain for wealth concentration 2026",
-        "basic income gain for wealth concentration demand share",
+        "basic income gain for wealth concentration size",
         "percent",
         "assumed"
       ],
-      "description": "the share of the potential loss of wealth concentration that comes from the lost demand; no source splits the loss into the lost demand and the misallocation of the capital, so the share is assumed and tuned so that the default inputs give the loss reduction of 30 % that the start page has used until now",
-      "number": 0.7607
+      "description": "the yearly payout of the basic income at its full size as share of the GDP, financed by a flat tax of the same rate; no source states the full size, because the basic income is raised as long as its net effect stays positive, so the size is the round policy anchor of 10 % of the GDP",
+      "number": 0.1
     },
     {
       "words": [
         "basic income gain for wealth concentration 2026",
-        "basic income gain for wealth concentration demand share",
+        "basic income gain for wealth concentration size",
         "percent",
         "assumed",
         "confidence"
@@ -1223,22 +1283,20 @@
     {
       "words": [
         "basic income gain for wealth concentration 2026",
-        "basic income gain for wealth concentration size",
-        "percent",
-        "assumed"
+        "basic income gain for wealth concentration Gini coefficient"
       ],
-      "description": "the yearly payout of the basic income at its full size as big as the demand that the wealth concentration withdraws, because the basic income is raised as long as its net effect stays positive",
-      "number": 1
+      "source": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
+      "description": "the unweighted average income Gini index of all countries in 2013, the default of the loss calculator of wealth concentration",
+      "number": 38
     },
     {
       "words": [
         "basic income gain for wealth concentration 2026",
-        "basic income gain for wealth concentration spending",
-        "percent"
+        "basic income gain for wealth concentration reference Gini coefficient"
       ],
-      "source": "Jappelli Pistaferri AEJ 2020",
-      "description": "the average share of an unexpected transitory income change that the Italian households report they would spend in 2010; used as the share of the payout of the basic income that the recipients spend",
-      "number": 0.48
+      "source": "Grigoli & Robles (2017)",
+      "description": "the Gini index without growth loss of the loss calculator of wealth concentration: the net Gini of about 27 above which more inequality lowers the real GDP per capita",
+      "number": 27
     },
     {
       "words": [
@@ -1268,8 +1326,8 @@
         "EUR",
         "assumed"
       ],
-      "description": "the potential loss of wealth concentration per year of the start page: 1.2722 percent of the world GDP of 110.05 trillion EUR (IMF 2024), which is 1.40006 trillion EUR",
-      "number": 1.4
+      "description": "the potential loss of wealth concentration per year of the start page: 1.1 percent of the world GDP of 110.05 trillion EUR (IMF 2024), as calculated by the loss calculator of wealth concentration",
+      "number": 1.210518
     },
     {
       "words": [
@@ -1303,11 +1361,39 @@
     {
       "context": [
         "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration Gini coefficient",
+        "basic income gain for wealth concentration reference Gini coefficient"
+      ],
+      "formula": "basic income gain for wealth concentration Gini excess formula",
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration Gini excess"
+      ],
+      "number": "11",
+      "note": "max( 38 - 27 ; 0 )"
+    },
+    {
+      "context": [
+        "basic income gain for wealth concentration 2026",
         "assumed",
-        "basic income gain for wealth concentration demand share",
-        "basic income gain for wealth concentration labour supply reduction",
+        "basic income gain for wealth concentration Gini coefficient",
         "basic income gain for wealth concentration size",
-        "basic income gain for wealth concentration spending",
+        "percent"
+      ],
+      "formula": "basic income gain for wealth concentration Gini reduction formula",
+      "words": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration Gini reduction"
+      ],
+      "number": "3.8",
+      "note": "0.1 * 38"
+    },
+    {
+      "context": [
+        "basic income gain for wealth concentration 2026",
+        "basic income gain for wealth concentration Gini excess",
+        "basic income gain for wealth concentration Gini reduction",
+        "basic income gain for wealth concentration labour supply reduction",
         "basic income gain for wealth concentration time share",
         "percent"
       ],
@@ -1317,8 +1403,8 @@
         "basic income gain for wealth concentration loss reduction",
         "percent"
       ],
-      "number": "0.300004",
-      "note": "0.7607 * 1 * 0.48 * ( 1 - 0.05 ) * 0.864865"
+      "number": "0.283833",
+      "note": "if( 11 = 0 ; 0 ; min( 3.8 ; 11 ) / 11 * ( 1 - 0.05 ) * 0.864865 )"
     },
     {
       "context": [
@@ -1337,8 +1423,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.420006",
-      "note": "1.4 * 0.300004"
+      "number": "0.343585",
+      "note": "1.210518 * 0.283833"
     }
   ]
 }

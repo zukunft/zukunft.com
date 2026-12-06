@@ -169,6 +169,8 @@ class html_base
     const array MODE_PATH = [...html_base::LAYOUT_PATH, triples::COLOUR_MODE];
     // the config.yaml keys above the colour groups page, editor and chart (see theme_style)
     const array COLOUR_PATH = [...html_base::LAYOUT_PATH, words::COLOURS];
+    // the config.yaml keys of the page that the logo links to (see logo_url)
+    const array LOGO_URL_PATH = [...html_base::LAYOUT_PATH, words::LOGO, words::URL];
     // the config.yaml keys of the table designs (see tbl_design)
     const array TABLE_PATH = [...html_base::LAYOUT_PATH, words::TABLE];
     // a design setting must name a colour of the page or def::TABLE_DESIGN_NONE, so that it cannot end the style attribute
@@ -960,6 +962,11 @@ class html_base
         // by its forward page, which keeps the back target (see api::FORWARD_VIEWS)
         $url_settings = $this->url_with_back(api::SETTINGS_REL, $url_array);
         $result .= $this->list_item($this->ref($url_settings, $mtr->txt(msg_id::NAVBAR_SETTINGS))) . "\n";
+        // only a logged-in user can request a job, so an ip user has no job dashboard
+        if ($usr_name !== null) {
+            $url_jobs = $this->url_with_back(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::USER_JOBS_ID, $url_array);
+            $result .= $this->list_item($this->ref($url_jobs, $mtr->txt(msg_id::NAVBAR_JOBS))) . "\n";
+        }
         // the view itself is admin only (views::ADMIN_MASK_IDS), the link is just not offered to the others
         if ($is_admin) {
             $url_dashboard = $this->url_with_back(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::ADMIN_MAIN_ID, $url_array);
@@ -2226,7 +2233,7 @@ class html_base
         } else {
             $img = $this->img(files::LOGO, POD_NAME, self::CLASS_LOGO_HTML);
         }
-        return $this->ref(api::MAIN_SCRIPT, $img, POD_NAME, self::CLASS_LOGO, true);
+        return $this->ref($this->logo_url(), $img, POD_NAME, self::CLASS_LOGO, true);
     }
 
     /**
@@ -2235,7 +2242,7 @@ class html_base
     function logo_big(): string
     {
         $img = $this->img(files::LOGO, POD_NAME, self::CLASS_LOGO_BIG);
-        return $this->ref(api::MAIN_SCRIPT, $img, POD_NAME, self::CLASS_LOGO, true);
+        return $this->ref($this->logo_url(), $img, POD_NAME, self::CLASS_LOGO, true);
     }
 
     /**
@@ -2244,8 +2251,23 @@ class html_base
     function logo_flex(): string
     {
         $img = $this->img(files::LOGO, POD_NAME, self::CLASS_LOGO_FLEX);
-        $ref = $this->ref(api::MAIN_SCRIPT, $img, POD_NAME, self::CLASS_LOGO, true);
+        $ref = $this->ref($this->logo_url(), $img, POD_NAME, self::CLASS_LOGO, true);
         return $this->div($ref, self::CLASS_LOGO_SECTION);
+    }
+
+    /**
+     * @return string the home page that the logo links to, set in config.yaml (LOGO_URL_PATH) so that it can be
+     *                changed without a code change e.g. /index.html, or the static start page if none is set
+     */
+    function logo_url(): string
+    {
+        global $ui_sys;
+        $result = api::START_PAGE;
+        $url = $ui_sys?->cfg?->text_by(self::LOGO_URL_PATH);
+        if ($url != '') {
+            $result = $url;
+        }
+        return $result;
     }
 
     /*

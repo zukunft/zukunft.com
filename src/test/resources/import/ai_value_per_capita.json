@@ -1,0 +1,3017 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.2",
+  "time": "2026-12-05 19:45:00",
+  "user": "timon",
+  "selection": [
+    "content generation AI",
+    "welfare per person"
+  ],
+  "description": "Upper bound of the value of AI systems that create text, images or films 2027 to 2076 (Fermi chain from world GDP), the share of the world population that publishes content by activity, and the welfare per content producer: the maximum welfare divided by the people whose content may have been used for training, in total and split by producer group with the LLaMA training data mixture and assumed shares of text, image and video. All amounts in USD of 2025. Account counts are not unique persons and the groups overlap. Merged from fermi_generative_ai_max_value_50y.json and population_share_publishing_content.json.",
+  "words": [
+    {
+      "name": "world"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "factor"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "calculated"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "income"
+    },
+    {
+      "name": "growth"
+    },
+    {
+      "name": "AI"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "work"
+    },
+    {
+      "name": "employment"
+    },
+    {
+      "name": "2017",
+      "type": "time"
+    },
+    {
+      "name": "2025",
+      "type": "time"
+    },
+    {
+      "name": "2027",
+      "type": "time"
+    },
+    {
+      "name": "2050",
+      "type": "time"
+    },
+    {
+      "name": "2076",
+      "type": "time"
+    },
+    {
+      "name": "labour",
+      "description": "the human effort, physical and mental, used in producing goods and services",
+      "refs": [
+        {
+          "name": "Labour_(human_activity)",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "generative",
+      "description": "able to produce new content such as text, images or video from learned patterns"
+    },
+    {
+      "name": "content",
+      "description": "information and experiences such as text, images, audio and video directed at an end-user or audience",
+      "refs": [
+        {
+          "name": "Content_(media)",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "generation",
+      "description": "the act of producing something new"
+    },
+    {
+      "name": "text",
+      "refs": [
+        {
+          "name": "Text_(literary_theory)",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "refs": [
+        {
+          "name": "Image",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "refs": [
+        {
+          "name": "Video",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "real",
+      "description": "adjusted for inflation, i.e. measured in constant prices"
+    },
+    {
+      "name": "cumulative",
+      "description": "summed over all years of a period"
+    },
+    {
+      "name": "addressable",
+      "description": "reachable by a technology, i.e. the part of an activity that the technology could take over"
+    },
+    {
+      "name": "output",
+      "description": "the goods and services produced"
+    },
+    {
+      "name": "recovery",
+      "description": "the share that is regained, here the output that freed labour produces after redeployment"
+    },
+    {
+      "name": "adoption",
+      "description": "the share of the addressable activities that actually use the technology",
+      "refs": [
+        {
+          "name": "Technology_adoption_life_cycle",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "average",
+      "description": "the GDP-weighted mean over the period"
+    },
+    {
+      "name": "discounted",
+      "description": "converted to its value today by a discount rate"
+    },
+    {
+      "name": "discount"
+    },
+    {
+      "name": "rate"
+    },
+    {
+      "name": "contribution",
+      "description": "the additional amount that a factor adds to a total"
+    },
+    {
+      "name": "welfare",
+      "description": "the total benefit to people, i.e. the GDP effect plus the consumer surplus that GDP does not count",
+      "refs": [
+        {
+          "name": "Welfare_economics",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "producer",
+      "description": "the firms that build and sell the AI systems"
+    },
+    {
+      "name": "profit"
+    },
+    {
+      "name": "present",
+      "description": "valued as of today"
+    },
+    {
+      "name": "exposed",
+      "description": "in an occupation in which at least some tasks could be done by the technology"
+    },
+    {
+      "name": "automatable",
+      "description": "technically possible to be done by a machine without a human"
+    },
+    {
+      "name": "theoretical",
+      "description": "technically possible, without regard to cost or adoption"
+    },
+    {
+      "name": "population"
+    },
+    {
+      "name": "person"
+    },
+    {
+      "name": "million"
+    },
+    {
+      "name": "hour"
+    },
+    {
+      "name": "week"
+    },
+    {
+      "name": "use"
+    },
+    {
+      "name": "internet"
+    },
+    {
+      "name": "social"
+    },
+    {
+      "name": "media"
+    },
+    {
+      "name": "knowledge"
+    },
+    {
+      "name": "worker"
+    },
+    {
+      "name": "creator"
+    },
+    {
+      "name": "developer"
+    },
+    {
+      "name": "editor"
+    },
+    {
+      "name": "active"
+    },
+    {
+      "name": "posting"
+    },
+    {
+      "name": "own"
+    },
+    {
+      "name": "regular"
+    },
+    {
+      "name": "professional"
+    },
+    {
+      "name": "researcher"
+    },
+    {
+      "name": "article"
+    },
+    {
+      "name": "scientific"
+    },
+    {
+      "name": "patent"
+    },
+    {
+      "name": "application"
+    },
+    {
+      "name": "book"
+    },
+    {
+      "name": "title"
+    },
+    {
+      "name": "new"
+    },
+    {
+      "name": "email"
+    },
+    {
+      "name": "chat"
+    },
+    {
+      "name": "meeting"
+    },
+    {
+      "name": "United States"
+    },
+    {
+      "name": "usage"
+    },
+    {
+      "name": "duration"
+    },
+    {
+      "name": "awake"
+    },
+    {
+      "name": "top"
+    },
+    {
+      "name": "decile"
+    },
+    {
+      "name": "tweet"
+    },
+    {
+      "name": "lurker"
+    },
+    {
+      "name": "heavy"
+    },
+    {
+      "name": "contributor"
+    },
+    {
+      "name": "community"
+    },
+    {
+      "name": "online"
+    },
+    {
+      "name": "English"
+    },
+    {
+      "name": "code"
+    },
+    {
+      "name": "public"
+    },
+    {
+      "name": "user"
+    },
+    {
+      "name": "WhatsApp",
+      "description": "a messaging and voice-over-IP service",
+      "refs": [
+        {
+          "name": "WhatsApp",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "GitHub",
+      "description": "a platform for hosting and collaborating on software source code",
+      "refs": [
+        {
+          "name": "GitHub",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Wikipedia",
+      "refs": [
+        {
+          "name": "Wikipedia",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Google Maps",
+      "refs": [
+        {
+          "name": "Google_Maps",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Twitter",
+      "refs": [
+        {
+          "name": "Twitter",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft 365",
+      "refs": [
+        {
+          "name": "Microsoft_365",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "2013",
+      "type": "time"
+    },
+    {
+      "name": "2019",
+      "type": "time"
+    },
+    {
+      "name": "2022",
+      "type": "time"
+    },
+    {
+      "name": "2023",
+      "type": "time"
+    },
+    {
+      "name": "2024",
+      "type": "time"
+    },
+    {
+      "name": "2026",
+      "type": "time"
+    },
+    {
+      "name": "author"
+    },
+    {
+      "name": "web"
+    },
+    {
+      "name": "software"
+    },
+    {
+      "name": "poster"
+    },
+    {
+      "name": "photo"
+    },
+    {
+      "name": "artist"
+    },
+    {
+      "name": "visual"
+    },
+    {
+      "name": "data"
+    },
+    {
+      "name": "training"
+    },
+    {
+      "name": "proportion"
+    },
+    {
+      "name": "sampling"
+    },
+    {
+      "name": "count"
+    },
+    {
+      "name": "LLaMA"
+    },
+    {
+      "name": "Common Crawl"
+    },
+    {
+      "name": "C4"
+    },
+    {
+      "name": "arXiv"
+    },
+    {
+      "name": "Stack Exchange"
+    },
+    {
+      "name": "target"
+    }
+  ],
+  "triples": [
+    {
+      "name": "2017 (year)",
+      "from": "2017",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2025 (year)",
+      "from": "2025",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2027 (year)",
+      "from": "2027",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2050 (year)",
+      "from": "2050",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2076 (year)",
+      "from": "2076",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "from": "2027",
+      "verb": "to",
+      "to": "2076",
+      "description": "the 50 years of the estimate, both years included"
+    },
+    {
+      "from": "2025",
+      "verb": "to",
+      "to": "2050"
+    },
+    {
+      "name": "generative AI",
+      "from": "AI",
+      "verb": "kind of",
+      "to": "generative",
+      "description": "artificial intelligence that uses generative models to produce text, images, videos, or other forms of data",
+      "refs": [
+        {
+          "name": "Generative_artificial_intelligence",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "content generation",
+      "from": "generation",
+      "verb": "of",
+      "to": "content"
+    },
+    {
+      "name": "content generation AI",
+      "from": "AI",
+      "verb": "used for",
+      "to": "content generation",
+      "description": "all AI systems that create text, images or films; the scope of this estimate"
+    },
+    {
+      "from": "text",
+      "verb": "can be part of",
+      "to": "content"
+    },
+    {
+      "from": "image",
+      "verb": "can be part of",
+      "to": "content"
+    },
+    {
+      "from": "video",
+      "verb": "can be part of",
+      "to": "content"
+    },
+    {
+      "name": "real growth",
+      "from": "growth",
+      "verb": "kind of",
+      "to": "real"
+    },
+    {
+      "name": "cumulative growth",
+      "from": "growth",
+      "verb": "kind of",
+      "to": "cumulative"
+    },
+    {
+      "name": "cumulative GDP",
+      "from": "GDP",
+      "verb": "kind of",
+      "to": "cumulative"
+    },
+    {
+      "name": "labour income",
+      "from": "income",
+      "verb": "of",
+      "to": "labour"
+    },
+    {
+      "name": "labour income share",
+      "from": "share",
+      "verb": "of",
+      "to": "labour income",
+      "description": "the part of GDP that is paid as compensation for work",
+      "refs": [
+        {
+          "name": "Labour_share",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "addressable share",
+      "from": "share",
+      "verb": "kind of",
+      "to": "addressable"
+    },
+    {
+      "name": "output recovery",
+      "from": "recovery",
+      "verb": "of",
+      "to": "output"
+    },
+    {
+      "name": "average adoption",
+      "from": "adoption",
+      "verb": "kind of",
+      "to": "average"
+    },
+    {
+      "name": "discounted adoption",
+      "from": "adoption",
+      "verb": "kind of",
+      "to": "discounted"
+    },
+    {
+      "name": "discount rate",
+      "from": "rate",
+      "verb": "of",
+      "to": "discount",
+      "refs": [
+        {
+          "name": "Discounting",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "GDP contribution",
+      "from": "contribution",
+      "verb": "of",
+      "to": "GDP"
+    },
+    {
+      "name": "welfare per GDP",
+      "from": "welfare",
+      "verb": "per",
+      "to": "GDP contribution"
+    },
+    {
+      "name": "producer share",
+      "from": "share",
+      "verb": "of",
+      "to": "producer"
+    },
+    {
+      "name": "producer profit",
+      "from": "profit",
+      "verb": "of",
+      "to": "producer"
+    },
+    {
+      "name": "present value",
+      "from": "value",
+      "verb": "kind of",
+      "to": "present",
+      "description": "the value of an expected future stream of payments as of today",
+      "refs": [
+        {
+          "name": "Present_value",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "2013 (year)",
+      "from": "2013",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2019 (year)",
+      "from": "2019",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2022 (year)",
+      "from": "2022",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2023 (year)",
+      "from": "2023",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2024 (year)",
+      "from": "2024",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "2026 (year)",
+      "from": "2026",
+      "verb": "is a",
+      "to": "year"
+    },
+    {
+      "name": "population share",
+      "from": "share",
+      "verb": "of",
+      "to": "population",
+      "description": "the part of the world population that does an activity"
+    },
+    {
+      "name": "internet use",
+      "from": "use",
+      "verb": "of",
+      "to": "internet"
+    },
+    {
+      "name": "internet user",
+      "from": "user",
+      "verb": "of",
+      "to": "internet"
+    },
+    {
+      "name": "social media",
+      "from": "media",
+      "verb": "kind of",
+      "to": "social",
+      "refs": [
+        {
+          "name": "Social_media",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "knowledge worker",
+      "from": "worker",
+      "verb": "of",
+      "to": "knowledge",
+      "refs": [
+        {
+          "name": "Knowledge_worker",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Google Maps contribution",
+      "from": "contribution",
+      "verb": "of",
+      "to": "Google Maps"
+    },
+    {
+      "name": "content creator",
+      "from": "creator",
+      "verb": "of",
+      "to": "content",
+      "refs": [
+        {
+          "name": "Content_creation",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "own content",
+      "from": "content",
+      "verb": "kind of",
+      "to": "own",
+      "description": "photos, videos or texts that the person has made"
+    },
+    {
+      "name": "English Wikipedia",
+      "from": "Wikipedia",
+      "verb": "kind of",
+      "to": "English"
+    },
+    {
+      "name": "active editor",
+      "from": "editor",
+      "verb": "kind of",
+      "to": "active",
+      "description": "an editor with at least five edits in a month"
+    },
+    {
+      "name": "scientific article",
+      "from": "article",
+      "verb": "kind of",
+      "to": "scientific"
+    },
+    {
+      "name": "patent application",
+      "from": "application",
+      "verb": "of",
+      "to": "patent"
+    },
+    {
+      "name": "new title",
+      "from": "title",
+      "verb": "kind of",
+      "to": "new"
+    },
+    {
+      "name": "usage duration",
+      "from": "duration",
+      "verb": "of",
+      "to": "usage"
+    },
+    {
+      "name": "awake duration",
+      "from": "duration",
+      "verb": "kind of",
+      "to": "awake"
+    },
+    {
+      "name": "hour per week",
+      "from": "hour",
+      "verb": "per",
+      "to": "week",
+      "type": "measure_unit"
+    },
+    {
+      "name": "usage share",
+      "from": "share",
+      "verb": "of",
+      "to": "usage"
+    },
+    {
+      "name": "top decile",
+      "from": "decile",
+      "verb": "kind of",
+      "to": "top"
+    },
+    {
+      "name": "online community",
+      "from": "community",
+      "verb": "kind of",
+      "to": "online"
+    },
+    {
+      "name": "heavy contributor",
+      "from": "contributor",
+      "verb": "kind of",
+      "to": "heavy"
+    },
+    {
+      "name": "public code",
+      "from": "code",
+      "verb": "kind of",
+      "to": "public"
+    },
+    {
+      "name": "time share",
+      "from": "share",
+      "verb": "of",
+      "to": "awake duration",
+      "description": "the part of the waking hours spent on an activity"
+    },
+    {
+      "name": "poster share",
+      "from": "share",
+      "verb": "of",
+      "to": "posting",
+      "description": "the part of the world population that has posted content"
+    },
+    {
+      "name": "training data",
+      "from": "data",
+      "verb": "used for",
+      "to": "training",
+      "refs": [
+        {
+          "name": "Training,_validation,_and_test_data_sets",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "sampling proportion",
+      "from": "proportion",
+      "verb": "of",
+      "to": "sampling",
+      "description": "the share of the training tokens drawn from a dataset"
+    },
+    {
+      "name": "data share",
+      "from": "share",
+      "verb": "of",
+      "to": "training data",
+      "description": "the share of the training data that a producer group has created"
+    },
+    {
+      "name": "value share",
+      "from": "share",
+      "verb": "of",
+      "to": "value",
+      "description": "the share of the welfare that a content type (text, image, video) creates"
+    },
+    {
+      "name": "welfare per person",
+      "from": "welfare",
+      "verb": "per",
+      "to": "person",
+      "description": "the welfare divided by the number of people it is attributed to"
+    },
+    {
+      "name": "web author",
+      "from": "author",
+      "verb": "of",
+      "to": "web",
+      "description": "people who have written web pages, blog posts, forum or social media posts"
+    },
+    {
+      "name": "software developer",
+      "from": "developer",
+      "verb": "kind of",
+      "to": "software",
+      "refs": [
+        {
+          "name": "Programmer",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Wikipedia editor",
+      "from": "editor",
+      "verb": "of",
+      "to": "Wikipedia"
+    },
+    {
+      "name": "book author",
+      "from": "author",
+      "verb": "of",
+      "to": "book"
+    },
+    {
+      "name": "photo poster",
+      "from": "poster",
+      "verb": "of",
+      "to": "photo",
+      "description": "people who have published own photos"
+    },
+    {
+      "name": "visual artist",
+      "from": "artist",
+      "verb": "kind of",
+      "to": "visual",
+      "description": "professional photographers, illustrators, painters and designers",
+      "refs": [
+        {
+          "name": "Visual_arts",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "video creator",
+      "from": "creator",
+      "verb": "of",
+      "to": "video"
+    },
+    {
+      "name": "public poster",
+      "from": "poster",
+      "verb": "kind of",
+      "to": "public",
+      "description": "people whose own texts, photos or posts are publicly reachable and can be crawled for training; each person counted only in one producer group"
+    },
+    {
+      "name": "content producer",
+      "from": "producer",
+      "verb": "of",
+      "to": "content",
+      "description": "all people whose content may have been used for training, without double counting"
+    },
+    {
+      "name": "welfare share",
+      "from": "share",
+      "verb": "of",
+      "to": "welfare",
+      "description": "the share of the total welfare attributed to a producer group: value share of the content type times its data share"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "cumulative GDP (formula)",
+      "expression": "\"cumulative GDP\" = \"GDP\" * \"cumulative growth\"",
+      "assigned_word": "cumulative growth"
+    },
+    {
+      "name": "GDP contribution (formula)",
+      "expression": "\"GDP contribution\" = \"cumulative GDP\" * \"labour income share\" * \"addressable share\" * \"output recovery\" * \"average adoption\"",
+      "assigned_word": "average adoption"
+    },
+    {
+      "name": "discounted GDP contribution (formula)",
+      "expression": "\"GDP contribution\" = \"GDP\" * \"discounted adoption\" * \"labour income share\" * \"addressable share\" * \"output recovery\"",
+      "assigned_word": "discounted adoption"
+    },
+    {
+      "name": "welfare (formula)",
+      "expression": "\"welfare\" = \"GDP contribution\" * \"welfare per GDP\"",
+      "assigned_word": "welfare per GDP"
+    },
+    {
+      "name": "producer profit (formula)",
+      "expression": "\"producer profit\" = \"GDP contribution\" * \"producer share\"",
+      "assigned_word": "producer share"
+    },
+    {
+      "name": "population share (formula)",
+      "expression": "\"population share\" = \"person\" / \"population\"",
+      "assigned_word": "person"
+    },
+    {
+      "name": "poster share (formula)",
+      "expression": "\"poster share\" = \"population share\" * \"posting\"",
+      "assigned_word": "posting"
+    },
+    {
+      "name": "time share (formula)",
+      "expression": "\"time share\" = \"usage duration\" / \"awake duration\"",
+      "assigned_word": "usage duration"
+    },
+    {
+      "name": "person count (formula)",
+      "expression": "\"person\" = \"population share\" * \"population\"",
+      "assigned_word": "population share"
+    },
+    {
+      "name": "poster count (formula)",
+      "expression": "\"person\" = \"poster share\" * \"population\"",
+      "assigned_word": "poster share"
+    },
+    {
+      "name": "welfare per person (formula)",
+      "expression": "\"welfare per person\" = \"welfare\" / \"person\"",
+      "assigned_word": "welfare"
+    },
+    {
+      "name": "group welfare per person (formula)",
+      "expression": "\"welfare per person\" = \"welfare\" * \"value share\" * \"data share\" / \"person\"",
+      "assigned_word": "data share"
+    },
+    {
+      "name": "producer count (formula)",
+      "expression": "\"person\" = \"public poster\" + \"software developer\" + \"Wikipedia editor\" + \"book author\" + \"researcher\" + \"visual artist\" + \"video creator\"",
+      "assigned_word": "public poster"
+    },
+    {
+      "name": "welfare share per person (formula)",
+      "expression": "\"welfare per person\" = \"welfare\" * \"welfare share\" / \"person\"",
+      "assigned_word": "welfare share"
+    }
+  ],
+  "sources": [
+    {
+      "name": "IMF WEO October 2025",
+      "description": "International Monetary Fund, World Economic Outlook, October 2025: world nominal GDP 2025 projected at about 117.17 trillion USD",
+      "url": "https://www.statisticstimes.com/economy/world-gdp.php"
+    },
+    {
+      "name": "Gallup 2026 global GDP outlook",
+      "description": "Gallup analysts: global growth averaging 2.5 % per year over the next 25 years, global GDP about 220 trillion USD by 2050",
+      "url": "https://news.gallup.com/opinion/chairman/708164/coming-100-trillion.aspx"
+    },
+    {
+      "name": "ILO labour income share 2019",
+      "description": "ILO Labour Income Share and Distribution dataset: global labour income share fell from 53.7 % (2004) to 51.4 % (2017)",
+      "url": "https://www.ilo.org/resource/news/just-10-cent-workers-receive-nearly-half-global-pay"
+    },
+    {
+      "name": "ILO Working Paper 140",
+      "description": "Gmyrek et al. (2025) Generative AI and Jobs: A Refined Global Index of Occupational Exposure; one in four workers globally in an occupation with some GenAI exposure",
+      "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"
+    },
+    {
+      "name": "McKinsey 2023 economic potential of generative AI",
+      "description": "McKinsey Global Institute (June 2023) The economic potential of generative AI: 2.6 to 4.4 trillion USD per year across 63 use cases; with other technologies 60 to 70 % of employee time theoretically automatable",
+      "url": "https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier"
+    },
+    {
+      "name": "Goldman Sachs 2023 generative AI GDP",
+      "description": "Briggs & Kodnani (Goldman Sachs Research, March 2023): generative AI could raise annual global GDP by 7 %; about 18 % of work globally automatable",
+      "url": "https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent"
+    },
+    {
+      "name": "Brynjolfsson Collis Eggers 2019",
+      "description": "Brynjolfsson E, Collis A, Eggers F (2019) Using massive online choice experiments to measure changes in well-being. PNAS 116(15):7250-7255",
+      "doi": "10.1073/pnas.1815663116"
+    },
+    {
+      "name": "UNFPA world population 2025",
+      "description": "UNFPA World Population Dashboard: total population 2025 8'232'000'000",
+      "url": "https://www.unfpa.org/data/world-population/WORLD"
+    },
+    {
+      "name": "ITU Facts and Figures 2025",
+      "description": "ITU: about 6 billion people, 74 % of the world population, use the internet in 2025",
+      "url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use"
+    },
+    {
+      "name": "DataReportal Digital 2026",
+      "description": "Kepios/DataReportal: 5.66 billion social media user identities (68.7 % of the population); user identities are not unique persons",
+      "url": "https://datareportal.com/reports/digital-2026-two-in-three-people-use-social-media"
+    },
+    {
+      "name": "DataReportal social media statistics April 2026",
+      "description": "GWI via DataReportal: typical social media user spends 18 h 36 min per week on social media",
+      "url": "https://datareportal.com/social-media-users"
+    },
+    {
+      "name": "Meta Q1 2025 earnings call WhatsApp",
+      "description": "Mark Zuckerberg: WhatsApp has more than 3 billion monthly users (reported by TechCrunch)",
+      "url": "https://techcrunch.com/?p=3001817"
+    },
+    {
+      "name": "Gartner 2019 knowledge workers",
+      "description": "Gartner: by 2023 the number of knowledge workers in the world will increase to 1.14 billion",
+      "url": "https://prwire.com.au/pr/85882/gartner-worldwide-social-software-and-collaboration-revenue-to-nearly-double-by-2023"
+    },
+    {
+      "name": "Google Maps contributor update",
+      "description": "Google: community of over 500 million contributors to Google Maps",
+      "url": "https://blog.google/products-and-platforms/products/maps/contributor-updates/"
+    },
+    {
+      "name": "Goldman Sachs 2023 creator economy",
+      "description": "Goldman Sachs Research: 50 million global creators, about 4 % professionals earning more than 100'000 USD per year",
+      "url": "https://www.goldmansachs.com/insights/pages/the-creator-economy-could-approach-half-a-trillion-dollars-by-2027.html"
+    },
+    {
+      "name": "Citi creator estimate",
+      "description": "Citi estimate of more than 120 million content creators worldwide, as reported by Business Insider/AOL",
+      "url": "https://www.aol.com/creator-economy-worth-estimated-250-211500884.html"
+    },
+    {
+      "name": "GitHub Octoverse 2025",
+      "description": "GitHub: more than 180 million developers, 1.12 billion contributions to public and open source projects (Sept 2024 to Aug 2025)",
+      "url": "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/"
+    },
+    {
+      "name": "Wikipedia:Wikipedians 2023",
+      "description": "English Wikipedia: 812'635 registered editors made at least one edit in 2023",
+      "url": "https://en.wikipedia.org/wiki/Wikipedia:Wikipedians"
+    },
+    {
+      "name": "ITPro Wikipedia editor numbers",
+      "description": "Wikimedia: active editors (at least five edits per month) of the English Wikipedia peaked at 54'510 in 2007 and slid to about 40'000",
+      "url": "https://itpro.com/618211/wikipedia-says-editor-numbers-are-stable"
+    },
+    {
+      "name": "UNESCO UIS SDG 9.5 release February 2025",
+      "description": "UNESCO Institute for Statistics: 1'420 full-time equivalent researchers per million inhabitants worldwide in 2022",
+      "url": "https://uis.unesco.org/en/news/Explore-latest-progress-on-SDG9.5-Research-Development-through-key-indicators-February2025"
+    },
+    {
+      "name": "Pesquisa FAPESP Web of Science 2023",
+      "description": "indexed scientific articles worldwide fell from 2.98 million (2022) to 2.77 million (2023), Clarivate Web of Science",
+      "url": "https://revistapesquisa.fapesp.br/en/drop-in-number-of-scientific-articles-published-worldwide/"
+    },
+    {
+      "name": "WIPO World Intellectual Property Indicators 2025",
+      "description": "record 3.7 million patent applications worldwide in 2024",
+      "doi": "10.34667/tind.58959"
+    },
+    {
+      "name": "Bowker via Publishers Weekly 2026",
+      "description": "more than 4 million US books with ISBN in 2025, of which more than 3.5 million self-published",
+      "url": "https://www.publishersweekly.com/pw/print/20260323/99943-book-output-topped-4-million-in-2025.html"
+    },
+    {
+      "name": "UNESCO new book titles",
+      "description": "UNESCO estimate of 2.2 million new book titles per year worldwide, without most self-published books and e-books",
+      "url": "https://entertainment.howstuffworks.com/arts/literature/how-many-books.htm"
+    },
+    {
+      "name": "Microsoft Work Trend Index 2023",
+      "description": "time in Microsoft 365 apps: 23 % Teams meetings, 19 % Teams chat, 15 % email, together 57 % communicating",
+      "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work"
+    },
+    {
+      "name": "Pew 2013 photo and video sharing",
+      "description": "Pew Research Center: 54 % of US adult internet users post original photos or videos they created",
+      "url": "https://www.pewresearch.org/internet/2013/10/28/photo-and-video-sharing-grow-online/"
+    },
+    {
+      "name": "Pew 2019 sizing up Twitter users",
+      "description": "Pew Research Center: the most active 10 % of US adult Twitter users create 80 % of the tweets",
+      "url": "https://www.pewresearch.org/internet/2019/04/24/sizing-up-twitter-users/"
+    },
+    {
+      "name": "Nielsen 2006 participation inequality",
+      "description": "Nielsen Norman Group: 90-9-1 rule, 90 % lurkers, 9 % occasional contributors, 1 % heavy contributors",
+      "url": "https://www.nngroup.com/articles/participation-inequality/"
+    },
+    {
+      "name": "Touvron et al. 2023 LLaMA",
+      "description": "Touvron H et al. (2023) LLaMA: Open and Efficient Foundation Language Models, Table 1 pre-training data mixture (sampling proportions)",
+      "doi": "10.48550/arXiv.2302.13971"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "world",
+        "GDP",
+        "trillion",
+        "USD",
+        "2025"
+      ],
+      "number": "117.17",
+      "source": "IMF WEO October 2025"
+    },
+    {
+      "words": [
+        "world",
+        "real growth",
+        "percent",
+        "2025 to 2050"
+      ],
+      "number": "0.025",
+      "source": "Gallup 2026 global GDP outlook"
+    },
+    {
+      "words": [
+        "world",
+        "real growth",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.025",
+      "description": "the 2.5 % per year of the Gallup outlook to 2050 extended to 2076, without the growth that AI itself could add; amounts stay in 2025 USD"
+    },
+    {
+      "words": [
+        "world",
+        "real growth",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4"
+    },
+    {
+      "words": [
+        "world",
+        "cumulative growth",
+        "factor",
+        "calculated"
+      ],
+      "number": "102.4195",
+      "description": "sum over the years t = 2027 to 2076 of (1 + real growth)^(t - 2025) with the assumed real growth of 2.5 %; calculated outside because the engine has no power function"
+    },
+    {
+      "words": [
+        "world",
+        "labour income share",
+        "percent",
+        "2017"
+      ],
+      "number": "0.514",
+      "source": "ILO labour income share 2019",
+      "description": "share of world GDP paid as compensation for work; used as the share for the whole period"
+    },
+    {
+      "words": [
+        "generative AI",
+        "exposed",
+        "employment",
+        "world",
+        "percent",
+        "2025"
+      ],
+      "number": "0.25",
+      "source": "ILO Working Paper 140"
+    },
+    {
+      "words": [
+        "generative AI",
+        "automatable",
+        "work",
+        "world",
+        "percent"
+      ],
+      "number": "0.18",
+      "source": "Goldman Sachs 2023 generative AI GDP"
+    },
+    {
+      "words": [
+        "generative AI",
+        "automatable",
+        "work",
+        "percent",
+        "theoretical",
+        "minimum"
+      ],
+      "number": "0.6",
+      "source": "McKinsey 2023 economic potential of generative AI"
+    },
+    {
+      "words": [
+        "generative AI",
+        "automatable",
+        "work",
+        "percent",
+        "theoretical",
+        "maximum"
+      ],
+      "number": "0.7",
+      "source": "McKinsey 2023 economic potential of generative AI"
+    },
+    {
+      "words": [
+        "generative AI",
+        "GDP contribution",
+        "annual",
+        "trillion",
+        "USD",
+        "minimum"
+      ],
+      "number": "2.6",
+      "source": "McKinsey 2023 economic potential of generative AI"
+    },
+    {
+      "words": [
+        "generative AI",
+        "GDP contribution",
+        "annual",
+        "trillion",
+        "USD",
+        "maximum"
+      ],
+      "number": "4.4",
+      "source": "McKinsey 2023 economic potential of generative AI"
+    },
+    {
+      "words": [
+        "generative AI",
+        "GDP contribution",
+        "percent"
+      ],
+      "number": "0.07",
+      "source": "Goldman Sachs 2023 generative AI GDP"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "addressable share",
+        "labour income",
+        "percent",
+        "assumed",
+        "maximum"
+      ],
+      "number": "0.5",
+      "description": "upper bound of the labour value that text, image and video generation can take over; chosen between the 18 % (Goldman Sachs) and 25 % exposed employment (ILO 2025) and the 60 to 70 % theoretical potential of generative AI together with other technologies (McKinsey 2023)"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "addressable share",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "probability that the real share stays at or below the upper bound"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "output recovery",
+        "percent",
+        "assumed",
+        "maximum"
+      ],
+      "number": "1",
+      "description": "upper bound: the labour freed by AI is redeployed completely at the same productivity and the compute cost is neglected, so the whole value of the replaced work is additional output"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "output recovery",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.9",
+      "description": "probability that the real recovery stays at or below the upper bound"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "average adoption",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.9372",
+      "description": "GDP-weighted mean over 2027 to 2076 of a logistic adoption curve 1 / (1 + exp(-0.5 * (t - 2032))): 8 % in 2027, 50 % in 2032, 98 % in 2040; the fast curve is part of the upper bound"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "welfare per GDP",
+        "factor",
+        "assumed",
+        "maximum"
+      ],
+      "number": "1.5",
+      "description": "upper bound of the total welfare per GDP effect: free and personalised content creates consumer surplus that GDP does not count, as measured for free digital goods by Brynjolfsson, Collis & Eggers 2019 (median search user would need 17'530 USD to give up search for a year)"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "welfare per GDP",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "probability that the real factor stays at or below the upper bound"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "producer share",
+        "percent",
+        "assumed",
+        "maximum"
+      ],
+      "number": "0.2",
+      "description": "upper bound of the part of the GDP effect that the AI firms keep as profit; the rest goes to users and workers through lower prices and higher wages"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "producer share",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "probability that the real share stays at or below the upper bound"
+    },
+    {
+      "words": [
+        "world",
+        "discount rate",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.03",
+      "description": "real social discount rate used to convert the future values to 2026"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "discounted adoption",
+        "factor",
+        "calculated"
+      ],
+      "number": "39.737",
+      "description": "sum over t = 2027 to 2076 of (1.025)^(t - 2025) * adoption(t) / (1.03)^(t - 2026); multiplied by the GDP 2025 it gives the present value of the adoption-weighted world GDP"
+    },
+    {
+      "words": [
+        "world",
+        "population",
+        "million",
+        "2025"
+      ],
+      "number": "8232",
+      "source": "UNFPA world population 2025"
+    },
+    {
+      "words": [
+        "internet use",
+        "person",
+        "million",
+        "2025"
+      ],
+      "number": "6000",
+      "source": "ITU Facts and Figures 2025"
+    },
+    {
+      "words": [
+        "social media",
+        "person",
+        "million",
+        "2025"
+      ],
+      "number": "5660",
+      "source": "DataReportal Digital 2026",
+      "description": "user identities, may include duplicate accounts; October 2025"
+    },
+    {
+      "words": [
+        "WhatsApp",
+        "person",
+        "million",
+        "2025"
+      ],
+      "number": "3000",
+      "source": "Meta Q1 2025 earnings call WhatsApp",
+      "description": "monthly users"
+    },
+    {
+      "words": [
+        "knowledge worker",
+        "person",
+        "million",
+        "2023"
+      ],
+      "number": "1140",
+      "source": "Gartner 2019 knowledge workers",
+      "description": "forecast made in 2019 for 2023"
+    },
+    {
+      "words": [
+        "Google Maps contribution",
+        "contributor",
+        "person",
+        "million",
+        "2026"
+      ],
+      "number": "500",
+      "source": "Google Maps contributor update",
+      "description": "reviews, photos, videos and place edits; cumulative community"
+    },
+    {
+      "words": [
+        "GitHub",
+        "developer",
+        "person",
+        "million",
+        "2025"
+      ],
+      "number": "180",
+      "source": "GitHub Octoverse 2025",
+      "description": "accounts, not all publish public code"
+    },
+    {
+      "words": [
+        "content creator",
+        "person",
+        "million",
+        "2023",
+        "minimum"
+      ],
+      "number": "50",
+      "source": "Goldman Sachs 2023 creator economy"
+    },
+    {
+      "words": [
+        "content creator",
+        "person",
+        "million",
+        "maximum"
+      ],
+      "number": "120",
+      "source": "Citi creator estimate"
+    },
+    {
+      "words": [
+        "English Wikipedia",
+        "editor",
+        "person",
+        "million",
+        "2023"
+      ],
+      "number": "0.812635",
+      "source": "Wikipedia:Wikipedians 2023",
+      "description": "at least one edit in the year"
+    },
+    {
+      "words": [
+        "English Wikipedia",
+        "active editor",
+        "person",
+        "million"
+      ],
+      "number": "0.04",
+      "source": "ITPro Wikipedia editor numbers"
+    },
+    {
+      "words": [
+        "content creator",
+        "professional",
+        "percent",
+        "2023"
+      ],
+      "number": "0.04",
+      "source": "Goldman Sachs 2023 creator economy",
+      "description": "share of the creators earning more than 100'000 USD per year"
+    },
+    {
+      "words": [
+        "researcher",
+        "population share",
+        "percent",
+        "2022"
+      ],
+      "number": "0.00142",
+      "source": "UNESCO UIS SDG 9.5 release February 2025",
+      "description": "1'420 full-time equivalent researchers per million inhabitants"
+    },
+    {
+      "words": [
+        "scientific article",
+        "million",
+        "2023"
+      ],
+      "number": "2.77",
+      "source": "Pesquisa FAPESP Web of Science 2023"
+    },
+    {
+      "words": [
+        "patent application",
+        "million",
+        "2024"
+      ],
+      "number": "3.7",
+      "source": "WIPO World Intellectual Property Indicators 2025"
+    },
+    {
+      "words": [
+        "book",
+        "new title",
+        "million"
+      ],
+      "number": "2.2",
+      "source": "UNESCO new book titles"
+    },
+    {
+      "words": [
+        "book",
+        "new title",
+        "million",
+        "United States",
+        "2025"
+      ],
+      "number": "4.172222",
+      "source": "Bowker via Publishers Weekly 2026"
+    },
+    {
+      "words": [
+        "Microsoft 365",
+        "email",
+        "usage share",
+        "percent",
+        "2023"
+      ],
+      "number": "0.15",
+      "source": "Microsoft Work Trend Index 2023",
+      "description": "share of the time spent in Microsoft 365 apps, not of the whole working time"
+    },
+    {
+      "words": [
+        "Microsoft 365",
+        "chat",
+        "usage share",
+        "percent",
+        "2023"
+      ],
+      "number": "0.19",
+      "source": "Microsoft Work Trend Index 2023"
+    },
+    {
+      "words": [
+        "Microsoft 365",
+        "meeting",
+        "usage share",
+        "percent",
+        "2023"
+      ],
+      "number": "0.23",
+      "source": "Microsoft Work Trend Index 2023"
+    },
+    {
+      "words": [
+        "social media",
+        "usage duration",
+        "hour per week",
+        "2026"
+      ],
+      "number": "18.6",
+      "source": "DataReportal social media statistics April 2026",
+      "description": "18 h 36 min per week per social media user, mostly consuming"
+    },
+    {
+      "words": [
+        "awake duration",
+        "hour per week",
+        "assumed"
+      ],
+      "number": "112",
+      "description": "16 waking hours per day times 7 days"
+    },
+    {
+      "words": [
+        "internet user",
+        "posting",
+        "own content",
+        "percent",
+        "United States",
+        "2013"
+      ],
+      "number": "0.54",
+      "source": "Pew 2013 photo and video sharing",
+      "description": "original photos or videos"
+    },
+    {
+      "words": [
+        "Twitter",
+        "tweet",
+        "top decile",
+        "percent",
+        "United States",
+        "2019"
+      ],
+      "number": "0.8",
+      "source": "Pew 2019 sizing up Twitter users",
+      "description": "share of all tweets of US adults created by the most active 10 % of users"
+    },
+    {
+      "words": [
+        "online community",
+        "lurker",
+        "percent"
+      ],
+      "number": "0.9",
+      "source": "Nielsen 2006 participation inequality"
+    },
+    {
+      "words": [
+        "online community",
+        "heavy contributor",
+        "percent"
+      ],
+      "number": "0.01",
+      "source": "Nielsen 2006 participation inequality"
+    },
+    {
+      "words": [
+        "social media",
+        "posting",
+        "own content",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "share of all social media user identities that have ever posted own photos, videos or texts publicly; the 54 % of US internet users of Pew 2013 applied worldwide and lowered for duplicate and passive accounts"
+    },
+    {
+      "words": [
+        "social media",
+        "posting",
+        "own content",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4"
+    },
+    {
+      "words": [
+        "social media",
+        "posting",
+        "regular",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.1",
+      "description": "share of the social media user identities that post regularly; the 9 % plus 1 % contributors of the 90-9-1 rule (Nielsen 2006)"
+    },
+    {
+      "words": [
+        "social media",
+        "posting",
+        "regular",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4"
+    },
+    {
+      "words": [
+        "GitHub",
+        "public code",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "share of the GitHub accounts that have published public code"
+    },
+    {
+      "words": [
+        "GitHub",
+        "public code",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "Common Crawl",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.67",
+      "source": "Touvron et al. 2023 LLaMA"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "C4",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.15",
+      "source": "Touvron et al. 2023 LLaMA"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "GitHub",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.045",
+      "source": "Touvron et al. 2023 LLaMA"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "Wikipedia",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.045",
+      "source": "Touvron et al. 2023 LLaMA"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "book",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.045",
+      "source": "Touvron et al. 2023 LLaMA",
+      "description": "Project Gutenberg and Books3"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "arXiv",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.025",
+      "source": "Touvron et al. 2023 LLaMA"
+    },
+    {
+      "words": [
+        "LLaMA",
+        "Stack Exchange",
+        "sampling proportion",
+        "percent"
+      ],
+      "number": "0.02",
+      "source": "Touvron et al. 2023 LLaMA"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "text",
+        "value share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "share of the welfare of content generation AI created by text and code generation; chat, writing and coding assistants dominate the use"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "image",
+        "value share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.15"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "video",
+        "value share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.15"
+    },
+    {
+      "words": [
+        "content generation AI",
+        "text",
+        "value share",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3"
+    },
+    {
+      "words": [
+        "web author",
+        "text",
+        "data share",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.82",
+      "description": "Common Crawl 67 % plus C4 15 % of the LLaMA mixture; used as proxy for all text models"
+    },
+    {
+      "words": [
+        "software developer",
+        "text",
+        "data share",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.065",
+      "description": "GitHub 4.5 % plus Stack Exchange 2 % of the LLaMA mixture"
+    },
+    {
+      "words": [
+        "Wikipedia editor",
+        "text",
+        "data share",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.045",
+      "description": "Wikipedia 4.5 % of the LLaMA mixture"
+    },
+    {
+      "words": [
+        "book author",
+        "text",
+        "data share",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.045",
+      "description": "books 4.5 % of the LLaMA mixture"
+    },
+    {
+      "words": [
+        "researcher",
+        "text",
+        "data share",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.025",
+      "description": "arXiv 2.5 % of the LLaMA mixture"
+    },
+    {
+      "words": [
+        "photo poster",
+        "image",
+        "data share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.7",
+      "description": "share of the image training data (web-scraped image and alt-text pairs) made by amateurs"
+    },
+    {
+      "words": [
+        "visual artist",
+        "image",
+        "data share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3",
+      "description": "share of the image training data made by professional photographers, illustrators and designers; they are overrepresented in curated aesthetic subsets"
+    },
+    {
+      "words": [
+        "video creator",
+        "video",
+        "data share",
+        "percent",
+        "assumed"
+      ],
+      "number": "1",
+      "description": "all video training data attributed to the video creators"
+    },
+    {
+      "words": [
+        "software developer",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "90",
+      "description": "180 million GitHub developers times the assumed 50 % with public code"
+    },
+    {
+      "words": [
+        "Wikipedia editor",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "2",
+      "description": "people with substantial edits over 25 years in the 20 languages of the LLaMA Wikipedia dump; the English Wikipedia alone had 812'635 editors with at least one edit in 2023"
+    },
+    {
+      "words": [
+        "book author",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "20",
+      "description": "authors of the books written since about 1970; about 2.2 million new titles per year worldwide (UNESCO) without most self-published books"
+    },
+    {
+      "words": [
+        "visual artist",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "10",
+      "description": "professional photographers, illustrators, painters and designers worldwide"
+    },
+    {
+      "words": [
+        "video creator",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "85",
+      "description": "midpoint of the 50 million (Goldman Sachs 2023) and 120 million (Citi) content creators"
+    },
+    {
+      "words": [
+        "software developer",
+        "person",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4"
+    },
+    {
+      "words": [
+        "Wikipedia editor",
+        "person",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3"
+    },
+    {
+      "words": [
+        "book author",
+        "person",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3"
+    },
+    {
+      "words": [
+        "visual artist",
+        "person",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3"
+    },
+    {
+      "words": [
+        "video creator",
+        "person",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.3"
+    },
+    {
+      "words": [
+        "content producer",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "target"
+      ],
+      "number": "3.2",
+      "description": "target set in the dialogue: the average welfare per content producer is about 3.2 million USD; the number of public posters is back-calculated from it"
+    },
+    {
+      "words": [
+        "public poster",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "1136.205935",
+      "description": "back-calculated: total welfare 4'335.67 trillion USD divided by the target 3.2 million USD per producer gives 1'354.9 million producers, minus the 218.7 million of the other groups; equals 20 % of the 5'660 million social media identities, i.e. only publicly crawlable posters, instead of the 50 % who have ever posted"
+    },
+    {
+      "words": [
+        "public poster",
+        "person",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.2"
+    },
+    {
+      "words": [
+        "public poster",
+        "welfare share",
+        "percent",
+        "calculated"
+      ],
+      "number": "0.679",
+      "description": "text value share 70 % times web data share 82 % plus image value share 15 % times amateur photo data share 70 %"
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "world",
+        "GDP",
+        "trillion",
+        "USD",
+        "2025",
+        "cumulative growth",
+        "factor",
+        "calculated"
+      ],
+      "formula": "cumulative GDP (formula)",
+      "words": [
+        "world",
+        "cumulative GDP",
+        "trillion",
+        "USD",
+        "2027 to 2076"
+      ],
+      "number": "12000.4928",
+      "note": "step 3: world GDP summed over the 50 years"
+    },
+    {
+      "context": [
+        "world",
+        "cumulative GDP",
+        "trillion",
+        "USD",
+        "2027 to 2076",
+        "labour income share",
+        "percent",
+        "2017",
+        "content generation AI",
+        "addressable share",
+        "labour income",
+        "assumed",
+        "maximum",
+        "output recovery",
+        "average adoption",
+        "calculated"
+      ],
+      "formula": "GDP contribution (formula)",
+      "words": [
+        "content generation AI",
+        "GDP contribution",
+        "trillion",
+        "USD",
+        "2027 to 2076",
+        "assumed",
+        "maximum"
+      ],
+      "number": "2890.4435",
+      "note": "steps 4 to 7: upper bound of the additional world output 2027 to 2076"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "GDP contribution",
+        "2027 to 2076",
+        "welfare per GDP",
+        "factor"
+      ],
+      "formula": "welfare (formula)",
+      "words": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076"
+      ],
+      "number": "4335.6652",
+      "note": "step 8: plus consumer surplus outside GDP"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "GDP contribution",
+        "2027 to 2076",
+        "producer share",
+        "percent"
+      ],
+      "formula": "producer profit (formula)",
+      "words": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "producer profit",
+        "2027 to 2076"
+      ],
+      "number": "578.0887",
+      "note": "step 10: profit that the AI firms could keep"
+    },
+    {
+      "context": [
+        "world",
+        "GDP",
+        "trillion",
+        "USD",
+        "2025",
+        "content generation AI",
+        "discounted adoption",
+        "factor",
+        "calculated",
+        "labour income share",
+        "percent",
+        "2017",
+        "addressable share",
+        "labour income",
+        "assumed",
+        "maximum",
+        "output recovery"
+      ],
+      "formula": "discounted GDP contribution (formula)",
+      "words": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "GDP contribution",
+        "present value"
+      ],
+      "number": "1196.588",
+      "note": "step 9: present value 2026 at 3 % discount rate"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "GDP contribution",
+        "present value",
+        "welfare per GDP",
+        "factor"
+      ],
+      "formula": "welfare (formula)",
+      "words": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "present value"
+      ],
+      "number": "1794.8819"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "GDP contribution",
+        "present value",
+        "producer share",
+        "percent"
+      ],
+      "formula": "producer profit (formula)",
+      "words": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "producer profit",
+        "present value"
+      ],
+      "number": "239.3176",
+      "note": "step 11: upper bound of the market value of all content generation AI firms today"
+    },
+    {
+      "context": [
+        "internet use",
+        "person",
+        "million",
+        "2025",
+        "world",
+        "population"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "internet use",
+        "population share",
+        "percent"
+      ],
+      "number": "0.728863"
+    },
+    {
+      "context": [
+        "social media",
+        "person",
+        "million",
+        "2025",
+        "world",
+        "population"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "social media",
+        "population share",
+        "percent"
+      ],
+      "number": "0.687561"
+    },
+    {
+      "context": [
+        "WhatsApp",
+        "person",
+        "million",
+        "2025",
+        "world",
+        "population"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "WhatsApp",
+        "population share",
+        "percent"
+      ],
+      "number": "0.364431"
+    },
+    {
+      "context": [
+        "knowledge worker",
+        "person",
+        "million",
+        "2023",
+        "world",
+        "population",
+        "2025"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "knowledge worker",
+        "population share",
+        "percent"
+      ],
+      "number": "0.138484"
+    },
+    {
+      "context": [
+        "Google Maps contribution",
+        "contributor",
+        "person",
+        "million",
+        "2026",
+        "world",
+        "population",
+        "2025"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "Google Maps contribution",
+        "population share",
+        "percent"
+      ],
+      "number": "0.060739"
+    },
+    {
+      "context": [
+        "GitHub",
+        "developer",
+        "person",
+        "million",
+        "2025",
+        "world",
+        "population"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "GitHub",
+        "population share",
+        "percent"
+      ],
+      "number": "0.021866"
+    },
+    {
+      "context": [
+        "content creator",
+        "person",
+        "million",
+        "2023",
+        "minimum",
+        "world",
+        "population",
+        "2025"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "content creator",
+        "population share",
+        "percent",
+        "minimum"
+      ],
+      "number": "0.006074"
+    },
+    {
+      "context": [
+        "content creator",
+        "person",
+        "million",
+        "maximum",
+        "world",
+        "population",
+        "2025"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "content creator",
+        "population share",
+        "percent",
+        "maximum"
+      ],
+      "number": "0.014577"
+    },
+    {
+      "context": [
+        "English Wikipedia",
+        "editor",
+        "person",
+        "million",
+        "2023",
+        "world",
+        "population",
+        "2025"
+      ],
+      "formula": "population share (formula)",
+      "words": [
+        "English Wikipedia",
+        "editor",
+        "population share",
+        "percent"
+      ],
+      "number": "0.000099"
+    },
+    {
+      "context": [
+        "social media",
+        "population share",
+        "percent",
+        "posting",
+        "own content",
+        "assumed"
+      ],
+      "formula": "poster share (formula)",
+      "words": [
+        "social media",
+        "own content",
+        "poster share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.34378",
+      "note": "ever posted own content publicly"
+    },
+    {
+      "context": [
+        "social media",
+        "population share",
+        "percent",
+        "posting",
+        "regular",
+        "assumed"
+      ],
+      "formula": "poster share (formula)",
+      "words": [
+        "social media",
+        "regular",
+        "poster share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.068756",
+      "note": "posts regularly"
+    },
+    {
+      "context": [
+        "social media",
+        "usage duration",
+        "hour per week",
+        "2026",
+        "awake duration",
+        "assumed"
+      ],
+      "formula": "time share (formula)",
+      "words": [
+        "social media",
+        "time share",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.166071"
+    },
+    {
+      "context": [
+        "social media",
+        "own content",
+        "poster share",
+        "percent",
+        "assumed",
+        "world",
+        "population",
+        "million",
+        "2025"
+      ],
+      "formula": "poster count (formula)",
+      "words": [
+        "social media",
+        "own content",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "number": "2829.99696",
+      "note": "people who have published own content: the producers whose content may have been used for training"
+    },
+    {
+      "context": [
+        "researcher",
+        "population share",
+        "percent",
+        "2022",
+        "world",
+        "population",
+        "million",
+        "2025"
+      ],
+      "formula": "person count (formula)",
+      "words": [
+        "researcher",
+        "person",
+        "million",
+        "calculated"
+      ],
+      "number": "11.68944",
+      "note": "researcher density 2022 times the population 2025"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "social media",
+        "own content",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "formula": "welfare per person (formula)",
+      "words": [
+        "social media",
+        "own content",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "1.532039",
+      "note": "welfare 2027 to 2076 in trillion USD divided by the producers in million gives million USD per person"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "present value",
+        "social media",
+        "own content",
+        "person",
+        "million",
+        "assumed"
+      ],
+      "formula": "welfare per person (formula)",
+      "words": [
+        "social media",
+        "own content",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "present value"
+      ],
+      "number": "0.634235"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "text",
+        "value share",
+        "percent",
+        "web author",
+        "data share",
+        "calculated",
+        "social media",
+        "own content",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "web author",
+        "text",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "0.87939"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "text",
+        "value share",
+        "percent",
+        "software developer",
+        "data share",
+        "calculated",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "software developer",
+        "text",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "2.19192"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "text",
+        "value share",
+        "percent",
+        "Wikipedia editor",
+        "data share",
+        "calculated",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "Wikipedia editor",
+        "text",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "68.286727"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "text",
+        "value share",
+        "percent",
+        "book author",
+        "data share",
+        "calculated",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "book author",
+        "text",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "6.828673"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "text",
+        "value share",
+        "percent",
+        "researcher",
+        "data share",
+        "calculated",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "researcher",
+        "text",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "6.490828"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "image",
+        "value share",
+        "percent",
+        "photo poster",
+        "data share",
+        "social media",
+        "own content",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "photo poster",
+        "image",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "0.160864"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "image",
+        "value share",
+        "percent",
+        "visual artist",
+        "data share",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "visual artist",
+        "image",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "19.510493"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "video",
+        "value share",
+        "percent",
+        "video creator",
+        "data share",
+        "person",
+        "million"
+      ],
+      "formula": "group welfare per person (formula)",
+      "words": [
+        "video creator",
+        "video",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "7.651174"
+    },
+    {
+      "context": [
+        "public poster",
+        "software developer",
+        "Wikipedia editor",
+        "book author",
+        "researcher",
+        "visual artist",
+        "video creator",
+        "person",
+        "million",
+        "assumed",
+        "calculated"
+      ],
+      "formula": "producer count (formula)",
+      "words": [
+        "content producer",
+        "person",
+        "million",
+        "calculated"
+      ],
+      "number": "1354.895375",
+      "note": "unique producers, each counted in one group"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "content producer",
+        "person",
+        "million",
+        "calculated"
+      ],
+      "formula": "welfare per person (formula)",
+      "words": [
+        "content producer",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "3.2"
+    },
+    {
+      "context": [
+        "content generation AI",
+        "trillion",
+        "USD",
+        "assumed",
+        "maximum",
+        "welfare",
+        "2027 to 2076",
+        "public poster",
+        "welfare share",
+        "percent",
+        "calculated",
+        "person",
+        "million"
+      ],
+      "formula": "welfare share per person (formula)",
+      "words": [
+        "public poster",
+        "welfare per person",
+        "million",
+        "USD",
+        "assumed",
+        "maximum",
+        "2027 to 2076"
+      ],
+      "number": "2.591006"
+    }
+  ]
+}

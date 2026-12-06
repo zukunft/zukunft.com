@@ -47,11 +47,13 @@ include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'triples.php';
 include_once html_paths::SHARED_CONST . 'words.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'Config.php';
 
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Config as shared_config;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
@@ -168,16 +170,105 @@ class job_list extends ListBase
      */
     function display_with_actions(bool $is_admin, int $msk_id): string
     {
+        return $this->table_with_actions($this->pending_first(), $is_admin, $msk_id);
+    }
+
+    /**
+     * the job dashboard of a user: the active jobs in the order of their start and below the last ended jobs
+     *
+     * @param bool $is_admin true if the requesting user is an admin, who can also upgrade a job
+     * @param int $msk_id the id of the shown view, so that a job button returns to this view
+     * @param int $ended_limit the number of ended jobs shown below the active jobs e.g. by ended_limit()
+     * @return string with a table of the jobs of dashboard() and the buttons to change an active job
+     */
+    function display_dashboard(bool $is_admin, int $msk_id, int $ended_limit): string
+    {
+        return $this->table_with_actions($this->dashboard($ended_limit), $is_admin, $msk_id);
+    }
+
+    /**
+     * @param array $jobs the jobs in the order of the table rows
+     * @param bool $is_admin true if the requesting user is an admin, who can also upgrade a job
+     * @param int $msk_id the id of the shown view, so that a job button returns to this view
+     * @return string with a table of the given jobs and the buttons to change an open job or the hint that there is
+     *                no job
+     */
+    private function table_with_actions(array $jobs, bool $is_admin, int $msk_id): string
+    {
         global $mtr;
         $html = new html_base();
         $rows = '';
-        foreach ($this->pending_first() as $job) {
+        foreach ($jobs as $job) {
             $rows .= $html->tr($job->display_with_actions($is_admin, $msk_id));
         }
         if ($rows == '') {
             $rows = $html->tr($html->td($mtr->txt(msg_id::INFO_NO_JOBS)));
         }
         return $html->tbl(new job()->header(true) . $rows);
+    }
+
+    /**
+     * @param int $ended_limit the number of ended jobs below the active jobs
+     * @return array the active jobs in the order of their start and below them the given number of the last ended
+     *               jobs, the last ended job first
+     */
+    function dashboard(int $ended_limit): array
+    {
+        return [...$this->active_by_start(), ...$this->ended_newest($ended_limit)];
+    }
+
+    /**
+     * @return array the jobs that have not yet ended: the running jobs by their start time and below them the
+     *               waiting jobs by their request time, because they start after the running jobs
+     */
+    function active_by_start(): array
+    {
+        $jobs = array_values(array_filter($this->lst(), fn(job $job) => $job->is_open()));
+        usort($jobs, fn(job $a, job $b) => $this->start_key($a) <=> $this->start_key($b));
+        return $jobs;
+    }
+
+    /**
+     * @param job $job an active job
+     * @return array the sort key of the job: a running job before a waiting job, then the time of the start or of
+     *               the request, then the id so that the order is the same with every load
+     */
+    private function start_key(job $job): array
+    {
+        $is_waiting = ($job->start_time() === null);
+        $time = $job->start_time();
+        if ($is_waiting) {
+            $time = $job->request_time();
+        }
+        return [$is_waiting, $time, $job->id()];
+    }
+
+    /**
+     * @param int $limit the number of ended jobs to return
+     * @return array the jobs that have ended, the last ended job first
+     */
+    function ended_newest(int $limit): array
+    {
+        $jobs = array_values(array_filter($this->lst(), fn(job $job) => !$job->is_open()));
+        usort($jobs, fn(job $a, job $b) => [$b->end_time(), $b->id()] <=> [$a->end_time(), $a->id()]);
+        return array_slice($jobs, 0, max($limit, 0));
+    }
+
+    /**
+     * @param user_message $msg to report a problem of the config lookup
+     * @return int the number of the last ended jobs on the job dashboard of a user, which is the number of the
+     *             initial entries of a list (config.yaml user > frontend > lists > limit > name list)
+     */
+    static function ended_limit(user_message $msg): int
+    {
+        global $ui_sys;
+        $limit = shared_config::LIMIT_NAME_LIST;
+        if ($ui_sys?->cfg !== null) {
+            $limit = (int)$ui_sys->cfg->get_by(
+                [triples::NAME_LIST, words::LIMIT, words::LISTS, words::FRONTEND, words::USER],
+                $msg, shared_config::LIMIT_NAME_LIST);
+        }
+        return $limit;
     }
 
     /**

@@ -727,7 +727,7 @@
                         </label>
                         <div class="row">
                             <input type="range" id="r-thr" min="0" max="1" step="0.05">
-                            <input type="number" id="n-thr" value="0.25" min="0" max="1" step="0.05">
+                            <input type="number" id="n-thr" value="0.3" min="0" max="1" step="0.05">
                             <span class="unit">Rp/kWh</span>
                         </div>
                         <span class="hint">
@@ -769,7 +769,7 @@
                         </label>
                         <div class="row">
                             <input type="range" id="r-sec" min="0" max="200" step="10">
-                            <input type="number" id="n-sec" value="0" min="0" max="200" step="10">
+                            <input type="number" id="n-sec" value="40" min="0" max="200" step="10">
                             <span class="unit">CHF/MWh</span>
                         </div>
                         <span class="hint">
@@ -1473,7 +1473,7 @@
                             },
                             "sec": {
                                 "unit": "CHF/MWh",
-                                "default": 0,
+                                "default": 40,
                                 "quality": "assumed",
                                 "confidence": 0.3
                             },
@@ -1641,7 +1641,7 @@
                             },
                             "thr": {
                                 "unit": "Rp/kWh",
-                                "default": 0.25,
+                                "default": 0.3,
                                 "quality": "assumed"
                             }
                         },
@@ -1649,7 +1649,8 @@
                             "eth_low": {
                                 "occ": 5000,
                                 "wacc": 5,
-                                "build": 8
+                                "build": 8,
+                                "sec": 120
                             },
                             "bak_base": {
                                 "occ": 8826,
@@ -1658,18 +1659,21 @@
                                 "cap": 1.63,
                                 "cf": 85,
                                 "life": 60,
-                                "opex": 39.3
+                                "opex": 39.3,
+                                "sec": 40
                             },
                             "eth_high": {
                                 "occ": 12000,
                                 "wacc": 5,
-                                "build": 12
+                                "build": 12,
+                                "sec": 40
                             },
                             "academies_high": {
                                 "occ": 19500,
                                 "wacc": 5,
                                 "build": 17,
-                                "cap": 1.63
+                                "cap": 1.63,
+                                "sec": 40
                             }
                         },
                         "format": {
@@ -1796,7 +1800,8 @@
                             if (parts.length > 1) {
                                 result = result + format.dec_point + parts[1];
                             }
-                            if (number < 0) {
+                            // a number that rounds to zero has no sign, e.g. 0.00 and not -0.00
+                            if (number < 0 && Number(fixed) !== 0) {
                                 result = "-" + result;
                             }
                             return result;

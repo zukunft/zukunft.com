@@ -34,6 +34,7 @@ namespace Zukunft\ZukunftCom\test\php\unit_ui;
 
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
+use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\helper\list_size;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
@@ -682,6 +683,30 @@ class phrase_ui_tests
         $dto_no_reasons->val_lst = $t_val->value_list_solution_prio_reasons_ui();
         $dto_no_reasons->phr_lst = $t_phr->list_global_problems_two_reasons_ui();
         $t->assert($test_name, $list->table_with_related_columns($t_trp->global_warming_reason_ui(), $msg, $dto_no_reasons), '');
+
+        $t->subheader($ts . 'mixed scaling');
+
+        // a column shows its numbers in one scaling, so the loss of 1'800 billion EUR is shown as 1.8 in the column of
+        // the losses in trillion EUR; the scaling formulas are preloaded like on a pod
+        $frm_sys_keep = $ui_sys->typ_lst_cache->frm_sys;
+        $ui_sys->typ_lst_cache->frm_sys = $t_frm->formula_list_scaling_ui();
+        $csv_url = [url_var::DISPLAY_LIST_CSV => url_var::TRUE];
+        $test_name = 'a loss in billion EUR is shown in the column of the losses in trillion EUR';
+        $mix_lst = $t_val->value_list_solution_prio_mixed_scaling_ui();
+        $mix_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            false, true, $rel_lst, value_list_ui::LIMIT_ALL, $csv_url);
+        $t->assert_text_not_contains($test_name, $mix_lst->table_csv, word_names::BILLION . ' ' . word_names::EUR);
+        $test_name = '... converted to trillion EUR';
+        $mix_row = $lib->str_left_of_or_all($lib->str_right_of($mix_lst->table_csv, triple_names::PROPRIETARY_SOFTWARE), "\n");
+        $t->assert_text_contains($test_name, $mix_row, ',1.8,');
+        // negative: a scaling without a formula to one cannot be converted, so its numbers keep a column of their own
+        $test_name = 'without the scaling formulas the loss in billion EUR has a column of its own';
+        $ui_sys->typ_lst_cache->frm_sys = new formula_list_ui();
+        $own_lst = $t_val->value_list_solution_prio_mixed_scaling_ui();
+        $own_lst->table_by_related_columns($msg, $t_phr->list_global_problem_context_ui(), $rel_lst->column_names(),
+            false, true, $rel_lst, value_list_ui::LIMIT_ALL, $csv_url);
+        $t->assert_text_contains($test_name, $own_lst->table_csv, word_names::BILLION . ' ' . word_names::EUR);
+        $ui_sys->typ_lst_cache->frm_sys = $frm_sys_keep;
 
         $t->subheader($ts . 'triple list');
 

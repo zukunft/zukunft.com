@@ -863,13 +863,24 @@ class phrase_list extends sandbox_list_named
         $to = $phr->get_to();
         $is_mark = ($phr->get_verb()?->get_code_id() == verbs::CAN_BE and $from != null and $to != null);
         // the cached phrases, because a side of a triple may carry only its id and name
-        if ($is_mark and $this->cached_phrase($to)->obj()?->code_id == $kwd_code_id) {
+        if ($is_mark and $this->cached_code_id($to) == $kwd_code_id) {
             $lnk = $this->cached_phrase($from);
             if ($lnk->get_verb()?->get_code_id() == verbs::HAS and $lnk->get_to() != null) {
                 $result = $lnk;
             }
         }
         return $result;
+    }
+
+    /**
+     * @param phrase $phr a side of a triple that may carry only its id and name e.g. "mandatory"
+     * @return string|null the code id of the phrase of this list e.g. triples::SYSTEM_ADD_MANDATORY_CODE_ID, null if
+     *                     the phrase has none
+     */
+    private function cached_code_id(phrase $phr): ?string
+    {
+        $cac_phr = $this->cached_phrase($phr);
+        return $cac_phr->obj()?->code_id;
     }
 
     /**

@@ -1,26 +1,5 @@
 # pending - list of planned llm prompts with prio 1
 
-## update the ids of the hand made samples by the test
-
-if `AUTO_UPDATE_TEST_FILES` is true, the test that reads a hand made sample with database ids, like
-`src/test/resources/api/phrase_data/phrase_data_pv_install.json`, updates the ids of the sample to the current ids
-of the database and keeps everything else of the sample as it is, so that an id shift does not make the sample name
-another system phrase (e.g. `kWh` 122 = `l` and `year` 105 = `month` after the id shift of 2026-12-05); see also
-"ID check"
-
-## create a calculator for the top 5 global problems
-
-### calculators of the start page numbers: open points
-
-each number of the start page table opens its own calculator: a calculator page phrase *refines* the problem of the row and the measure of the number ("potential loss" or "potential gain"), and a number opens the calculator whose refined phrases are all phrases of the number (phrase_list::calculator_url)
-
-1. a note mark for a number: the value of a statistical life of the climate cost calculator is in USD of 2022 at purchasing power parities, the other numbers of the page in USD of 2025 at market exchange rates; show such a note like the assumed "a" as a grey superscript, e.g. "n" with the value description as the tooltip, for a value with the new value quality phrase "converted" (sandbox_value::quality_mark and the number of calculator_json.js)
-2. the climate cost calculator shows the average cost of 2025 to 2100 in USD (about 12 trillion per year with the mortality cost), the start page row the loss of today of 2.2 trillion EUR (2 % of the world GDP); the other calculators reproduce their table number with the default inputs, so align the climate calculator or name the difference in its headline
-3. a gain calculator builds on the model of its loss calculator: gdp_mismeasurement_loss counts unpaid care work and natural capital depletion, gdp_mismeasurement_gain the free digital goods of Brynjolfsson et al.; wealth_concentration_loss counts the growth lost per Gini point, wealth_concentration_gain the lost demand (share 0.7607, tuned); align each pair to one model
-4. a default input has a source: these inputs are only tuned to reproduce the table number, so find a source or show the sourced number and change the table: reference Gini 25.28 (wealth_concentration_loss), misallocation share 2.16 % (gdp_mismeasurement_loss), wasted share of a biased decision 11.4 % (biased_information_loss), value lost by a disinformed decision 4.4 % (disinformation_loss), work value destroyed 0.94 % (black_box_ai_loss), value lost by a misallocated euro 17.5 % (citizen_participation_loss), lost demand share 0.7607 (wealth_concentration_gain)
-5. one value for the government spending share of the world GDP: disinformation_loss uses 36 %, citizen_participation_loss 37 %, both built from the IMF Fiscal Monitor group values
-6. a gain at 100 %: gdp_mismeasurement_gain (capture, coverage and fulfillment) and citizen_participation_gain (reach and usage) reproduce the table only with a full effect; their notes and presets show the sourced numbers (0.11 and 0.13, 0.0135 trillion EUR per year), so lower the table number or name the full effect in the headline
-
 ## language
 
 ### import sample
@@ -426,14 +405,15 @@ if done remove this prompt from pending.md
 
 ## ID check
 
-include files like phrase_data_pv_install.json in the re-pin id check and if  AUTO_RE_PIN_OBJECT_ID is true update the id
-
-the definition pdf test of `phrase_data_ui_tests` reads this sample together with the system phrases of the pod
+the definition pdf test of `phrase_data_ui_tests` reads the hand made samples `phrase_data_pv_install.json` and
+`phrase_data_portfolio_split.json` together with the system phrases of the pod
 (`calculator_definition_report::page_cache`), so a sample id that is the id of another system phrase breaks the
-page e.g. `kWh` 122 = `l` and `year` 105 = `month` after the id shift of 2026-12-05; on 2026-12-05 the system words
-and triples of the sample and every sample id that hit another system phrase were set by hand to the current ids
-(`unit/word/list.csv`, `unit/triple/list.csv`); the ids of the other phrases still differ from
-`phrase_data_pv_install_actual.json`
+page e.g. `kWh` 122 = `l`. `phrase_data_read_tests` compares the ids of both samples with the phrase data of the
+database (`test_base::assert_sample_ids`) and, if `AUTO_UPDATE_TEST_FILES` is true, writes the ids of the database
+into the text of the sample. Still open:
+- an object of the sample without an id gets the next id of its list (`calculator_definition_report::with_ids`),
+  which can be the id of a system phrase; give it an id above the ids of the system phrases
+- an object whose name, link or phrases are not unique in the sample or in the database keeps its id
 
 ## Calculator editor
 
@@ -1426,7 +1406,10 @@ Extra backend call. In normal mode, frontend::phrase_view_id loads the phrase fr
 
 ## job list
 
-add to the user submenu of the navbar an entry 'jobs' that links to a view that shows an overview of the jobs of an user
+the job dashboard of a user (views::USER_JOBS_ID, linked by 'Jobs' in the user menu) shows the jobs of one page of
+cfg job_list::load_sql_by_user, the newest request first: an active job that has more newer jobs of the user than
+one page (sql_db::ROW_LIMIT) is not shown; load the active jobs of the user and the last ended jobs
+(job_list::ended_limit) in two queries, each with its sql fixture, so that every active job is shown
 
 ## phrase default view
 
@@ -1622,11 +1605,10 @@ four rules that the pattern depends on:
 
 what is still open:
 
-- four inputs are tuned so that the results match the numbers that the start page has used until
-  now, and they are placeholders for a real model: the long run growth factor of 16, the htp to GDP
-  damage factor of 1.15625, the world htp of 1189.19 billion and the effort of 1.3636 person years
-  per trillion EUR. the growth factor should become a damage function of the expected warming and
-  the world htp the population times the horizon of the ranking
+- three inputs are placeholders for a real model, and every problem uses them: the long run growth
+  factor of 16, the htp to GDP damage factor of 1.15625 and the world htp of 1189.19 billion. the
+  growth factor should become a damage function of the expected warming and the world htp the
+  population times the horizon of the ranking
 - the world htp of 1189.19 billion does not fit the other htp numbers of the pod: the global welfare
   baseline of theses_complex_simple.json is 8 billion people * 0.6 waking welfare fraction = 4.8
   billion HTP per year, and `htp = htp percent * global human population` of solution_prio.json

@@ -97,6 +97,8 @@ class sandbox_value extends sandbox
     const string QUALITY_MARK_ASSUMED = 'a';
     const string QUALITY_MARK_NO_SOURCE = '-';
     const string QUALITY_MARK_PEER_REVIEWED = '+';
+    // the note behind a converted number, whose description names the conversion (see note_mark)
+    const string QUALITY_MARK_CONVERTED = 'n';
 
     /*
      * object vars
@@ -609,6 +611,39 @@ class sandbox_value extends sandbox
             $result = $this->quality_sup(self::QUALITY_MARK_NO_SOURCE, msg_id::QUALITY_MARK_NO_SOURCE);
         } elseif (in_array(triples::PEER_REVIEWED, $names)) {
             $result = $this->quality_sup(self::QUALITY_MARK_PEER_REVIEWED, msg_id::QUALITY_MARK_PEER_REVIEWED);
+        }
+        // the note is added to the quality, because e.g. an assumed number can also be converted
+        return $result . $this->note_mark();
+    }
+
+    /**
+     * a number in another unit, currency or price base than the other numbers of the page e.g. the value of a
+     * statistical life in USD of 2022 at purchasing power parities, has the word "converted" and its description
+     * names the conversion
+     *
+     * @return string the html code of the note "n" as a grey superscript with the description as the tooltip or an
+     *                empty text if the number is not converted
+     */
+    function note_mark(): string
+    {
+        $html = new html_base();
+        $result = '';
+        if (in_array(words::CONVERTED, $this->grp->phr_lst()->names())) {
+            $result = $html->sup($html->span(self::QUALITY_MARK_CONVERTED, styles::STYLE_GREY, $this->note_tooltip()));
+        }
+        return $result;
+    }
+
+    /**
+     * @return string the description of the number, which names the conversion, or the general explanation of the
+     *                note if the number has no description
+     */
+    private function note_tooltip(): string
+    {
+        // the description of a value is the description of its group, also for a result
+        $result = $this->grp->get_description();
+        if ($result == '') {
+            $result = msg_id::QUALITY_MARK_CONVERTED->text();
         }
         return $result;
     }

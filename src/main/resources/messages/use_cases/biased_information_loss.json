@@ -9,7 +9,7 @@
       "description": "the page phrase of the loss calculator of biased information, which finds the lists and the texts of the page through biased information loss"
     }
   ],
-  "description": "The calculator page of the potential loss of the biased information row of the start page: 0.45 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.41 % that biased information costs. The public procurement share of the world GDP (Bosio and Djankov) times the share of the procurement spending decided on biased information gives the spending decided on biased information; times the share of this spending that is wasted it gives the share of the world GDP lost, and times the world GDP the loss per year; the procurement share, the biased share and the wasted share are inputs with a slider.",
+  "description": "The calculator page of the potential loss of the biased information row of the start page: 0.87 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.79 % that biased information costs. The public procurement share of the world GDP (Bosio and Djankov) times the share of the procurement spending decided on biased information gives the spending decided on biased information; times the share of this spending that is wasted it gives the share of the world GDP lost, and times the world GDP the loss per year; the procurement share, the biased share and the wasted share are inputs with a slider.",
   "words": [
     {
       "name": "information"
@@ -448,7 +448,7 @@
     },
     {
       "name": "biased information loss hint",
-      "description": "The biased information row of the start page shows a potential loss of 0.45 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.41 % that biased information costs. This page shows how the 0.41 % are built and lets you change the drivers.",
+      "description": "The biased information row of the start page shows a potential loss of 0.87 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.79 % that biased information costs. This page shows how the 0.79 % are built and lets you change the drivers.",
       "from": "biased information loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -553,7 +553,7 @@
     },
     {
       "name": "biased information loss input waste share hint",
-      "description": "Assumed: about half of the 21.9 % of the actual cost that the average cost overrun of 28 % of the estimate is; the rail projects overrun by 44.7 %, the roads by 20.4 % {source:Flyvbjerg, Holm & Buhl (2002)}",
+      "description": "The 21.9 % of the actual cost that the average cost overrun of 28 % of the estimate is; the rail projects overrun by 44.7 %, the roads by 20.4 % {source:Flyvbjerg, Holm & Buhl (2002)}",
       "from": "biased information loss input waste share",
       "verb": "has a",
       "to": "calculator hint"
@@ -618,7 +618,7 @@
     },
     {
       "name": "biased information loss headline hint",
-      "description": "Governments spend {result:biased information loss procurement share:0} % of the world GDP on public procurement; with {result:biased information loss decision share:0} % of it decided on biased information {result:biased information loss biased spending share:1} % of the world GDP are spent on biased decisions. If {result:biased information loss waste share:1} % of this spending buys no value, the world loses {result:biased information loss GDP share:2} % of its GDP or {result:biased information loss per year:2} trillion EUR per year. The start page table shows 0.45 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.41 %.",
+      "description": "Governments spend {result:biased information loss procurement share:0} % of the world GDP on public procurement; with {result:biased information loss decision share:0} % of it decided on biased information {result:biased information loss biased spending share:1} % of the world GDP are spent on biased decisions. If {result:biased information loss waste share:1} % of this spending buys no value, the world loses {result:biased information loss GDP share:2} % of its GDP or {result:biased information loss per year:2} trillion EUR per year. The start page table shows 0.87 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.79 %.",
       "from": "biased information loss headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -819,7 +819,7 @@
     },
     {
       "name": "biased information loss row per year hint",
-      "description": "trillion EUR per year; the start page table shows 0.45, the world GDP of 110.05 trillion EUR times 0.41 %",
+      "description": "trillion EUR per year; the start page table shows 0.87, the world GDP of 110.05 trillion EUR times 0.79 %",
       "from": "biased information loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -1066,8 +1066,8 @@
         "biased information loss waste share"
       ],
       "source": "Flyvbjerg, Holm & Buhl (2002)",
-      "description": "about half of the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of Flyvbjerg, Holm and Buhl is; tuned so that with the measured procurement share and the assumed biased share the loss gives the 0.45 trillion EUR and the 0.41 percent of the start page",
-      "number": 0.114
+      "description": "the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of Flyvbjerg, Holm and Buhl is, as the share of the spending decided on biased information that buys no value",
+      "number": 0.219
     },
     {
       "words": [
@@ -1114,8 +1114,8 @@
         "biased information loss GDP share",
         "percent"
       ],
-      "number": "0.004104",
-      "note": "0.036 * 0.114"
+      "number": "0.007884",
+      "note": "0.036 * 0.219"
     },
     {
       "context": [
@@ -1134,8 +1134,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.451633",
-      "note": "0.004104 * 110.047109"
+      "number": "0.867611",
+      "note": "0.007884 * 110.047109"
     }
   ]
 }
