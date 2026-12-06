@@ -91,6 +91,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -324,14 +327,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -388,8 +391,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.3",
-      "description": "the share of the demand lost by the wealth concentration that the basic income restores; no source states it, so the share is an own assumption with low confidence"
+      "number": "0.283833",
+      "description": "the share of the potential loss of wealth concentration that the basic income of 10 percent of the GDP avoids, as calculated by the gain calculator of wealth concentration: the Gini points removed of the Gini excess, minus the work given up, after the years to full size"
     },
     {
       "words": [
@@ -411,8 +414,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.012722",
-      "description": "the share of the world GDP that the capital misallocation and the lost demand cost per year; no accepted measurement exists, so this is an order of magnitude only; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.011",
+      "description": "the share of the world GDP that the wealth concentration costs per year, as calculated by the loss calculator of wealth concentration: 0.1 percentage points of growth per Gini point (Ostry, Berg & Tsangarides 2014) times the 11 points of the average Gini of 38 above the net Gini of 27 from which more inequality lowers the GDP (Grigoli & Robles 2017)"
     },
     {
       "words": [
@@ -422,8 +425,8 @@
         "percent",
         "assumed"
       ],
-      "number": "7.8604",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -432,8 +435,8 @@
         "factor",
         "assumed"
       ],
-      "number": "1.5",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP, because the concentration of money and power also costs democratic participation that the GDP does not count; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -441,8 +444,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "3.571429",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "3550380.911312",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_wealth_concentration_solutions.json need: their 4297800 person years, each of the 31 parts weighted with its fulfillment probability, divided by the potential loss of 1.210518 trillion EUR"
     },
     {
       "words": [
@@ -452,7 +455,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -461,8 +464,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.29899",
-      "description": "the share of the world htp that the wealth concentration gain uses, because the world htp is tuned to global warming and would give 53.5 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -616,8 +619,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "1.4",
-      "note": "110.047109 trillion EUR world GDP * 1.2722 percent; the comparison rounds to two decimals, so 1.4"
+      "number": "1.210518",
+      "note": "110.047109 trillion EUR world GDP * 1.1 percent"
     },
     {
       "context": [
@@ -635,8 +638,8 @@
         "percent",
         "assumed"
       ],
-      "number": "0.3",
-      "note": "the assumed 30 percent of the lost demand that the basic income restores"
+      "number": "0.283833",
+      "note": "the 28.3833 percent of the loss that the basic income of 10 percent of the GDP avoids, as calculated by the gain calculator of wealth concentration"
     },
     {
       "context": [
@@ -656,8 +659,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.1",
-      "note": "0 - 1.2722 percent annual damage * 7.8604"
+      "number": "-0.176",
+      "note": "0 - 1.1 percent annual damage * 16"
     },
     {
       "context": [
@@ -676,8 +679,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.15",
-      "note": "-0.1 * 1.5"
+      "number": "-0.2035",
+      "note": "-0.176 * 1.15625"
     },
     {
       "context": [
@@ -693,11 +696,12 @@
         "wealth concentration",
         "basic income",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "5",
-      "note": "1.4 trillion EUR * 3.571429 person years per trillion EUR; the comparison rounds to two decimals, so 5"
+      "number": "4.2978",
+      "note": "1.210518 trillion EUR * 3550380.911312 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -723,8 +727,8 @@
         "htp",
         "assumed"
       ],
-      "number": "16",
-      "note": "0 - -0.15 * 1189.19 billion htp * 30 percent * 0.29899"
+      "number": "68.6876",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 28.3833 percent * 1"
     },
     {
       "context": [
@@ -746,8 +750,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.420006",
-      "note": "1.400019 trillion EUR potential loss * 30 percent loss reduction"
+      "number": "0.343585",
+      "note": "1.210518 trillion EUR potential loss * 28.3833 percent loss reduction"
     },
     {
       "context": [
@@ -768,8 +772,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.4667",
-      "note": "1.4 * 0.3333; the comparison rounds to two decimals, so 0.47"
+      "number": "0.403466",
+      "note": "1.21052 * 0.3333"
     },
     {
       "context": [
@@ -790,8 +794,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.2",
-      "note": "1.4 * 3.0"
+      "number": "3.63155",
+      "note": "1.21052 * 3"
     },
     {
       "context": [
@@ -812,8 +816,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.25",
-      "note": "-0.1 * 2.5"
+      "number": "-0.44",
+      "note": "-0.176 * 2.5"
     },
     {
       "context": [
@@ -834,8 +838,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.04",
-      "note": "-0.1 * 0.4"
+      "number": "-0.0704",
+      "note": "-0.176 * 0.4"
     },
     {
       "context": [
@@ -854,8 +858,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.375",
-      "note": "-0.15 * 2.5"
+      "number": "-0.50875",
+      "note": "-0.2035 * 2.5"
     },
     {
       "context": [
@@ -874,8 +878,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.06",
-      "note": "-0.15 * 0.4"
+      "number": "-0.0814",
+      "note": "-0.2035 * 0.4"
     },
     {
       "context": [
@@ -898,8 +902,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "6.4",
-      "note": "16 * 0.4"
+      "number": "27.475",
+      "note": "68.6876 * 0.4"
     },
     {
       "context": [
@@ -922,14 +926,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "40",
-      "note": "16 * 2.5"
+      "number": "171.719",
+      "note": "68.6876 * 2.5"
     },
     {
       "context": [
         "wealth concentration",
         "basic income",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -940,18 +945,20 @@
         "wealth concentration",
         "basic income",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "2",
-      "note": "5 * 0.4"
+      "number": "1.71912",
+      "note": "4.2978 * 0.4"
     },
     {
       "context": [
         "wealth concentration",
         "basic income",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -962,12 +969,13 @@
         "wealth concentration",
         "basic income",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "12.5",
-      "note": "5 * 2.5"
+      "number": "10.7445",
+      "note": "4.2978 * 2.5"
     },
     {
       "context": [
@@ -988,8 +996,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.12",
-      "note": "0.3 * 0.4"
+      "number": "0.113533",
+      "note": "0.283833 * 0.4"
     },
     {
       "context": [
@@ -1010,8 +1018,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.75",
-      "note": "0.3 * 2.5"
+      "number": "0.709583",
+      "note": "0.283833 * 2.5"
     }
   ]
 }

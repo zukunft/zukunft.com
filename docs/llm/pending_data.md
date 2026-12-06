@@ -454,9 +454,8 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   `Walder, Fivaz & Schwarz (2026)`); the urls of Zueger & Asghari, Swiss Federal Chancellery and World Bank / UNESCO point
   to a home or topic page, not the cited document
 - [info] the loss reductions of the parts of a `_solutions.json` against the whole start page solution: health 0.67 vs
-  0.10, market power 0.55 vs 0.30, wealth 1.10 vs 0.30, proprietary 0.57 vs 0.50, populism 1.60 vs 1.00, disinformation
-  0.734 vs 0.10 (gains 88.1 against 12 billion htp), black-box AI 1.21 vs 0.50; the populism gains sum to 6.4 trillion
-  EUR against a loss of 4.0 → name the relation in the file description or scale the potentials (pending.md documents
+  0.10, market power 0.55 vs 0.30, wealth 1.10 vs 0.28, proprietary 0.57 vs 0.50, populism 1.60 vs 1.00, disinformation
+  0.734 vs 0.10, black-box AI 1.21 vs 0.50; the populism gains sum to 9.4 trillion EUR against a loss of 5.86 → name the relation in the file description or scale the potentials (pending.md documents
   it only for biased information and black-box AI)
 - [info] `fulfillment probability` of all `_solutions.json` has no number type (no `percent`), so the page shows 0.6
   instead of 60 % (the populism and global warming templates too)
@@ -605,6 +604,10 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   -0.0104 is a double negative against the convention "a loss as a positive number" → the triple and +0.0104
 - [info] the source `EU rule of law conditionality Hungary` cites the Council Implementing Decision of 15 Dec 2022, but
   the url is a news article → the decision on EUR-Lex
+- [warning] the initial effort of one-click hide is 16.433 million person years in `problem_populism.json` (the potential
+  loss times `person year per trillion EUR`) and 20'000 person years in `problem_populism_solutions.json` (2 billion USD
+  times 10'000 person years per billion USD), so the two efforts of one solution differ by a factor of about 800 →
+  derive the start page effort from the parts or describe the difference
 
 ### poverty
 
@@ -810,7 +813,7 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   while the study gives 0.05 - 0.11 percentage points → drop the source or "anchored by" in the description
 - [warning] stored defaults off their slider step: `GDP mismeasurement loss depletion share` 0.0152257977127271 (step
   0.0001), `health loss lost labour` 0.0562 (step 0.001), `proprietary software loss software spending` 0.952022 (step
-  0.01), `basic income gain for wealth concentration demand share` 0.7607 (step 0.01) → round the value or a finer step
+  0.01) → round the value or a finer step
 - [warning] `public AI gain for black-box AI unchecked share` says "66 % of the people in 47 countries", but the 66 %
   of the KPMG / Melbourne report are employees ("AI at work") → "66 % of the employees"
 - [warning] `ILO (2024) World Employment and Social Outlook September 2024 Update` (PDF, `black_box_ai_loss.json`) and

@@ -39,6 +39,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\system;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SYSTEM . 'list_db_write.php';
+include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_par.php';
 include_once paths::MODEL_SYSTEM . 'list_db_write.php';
@@ -51,6 +52,7 @@ include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -187,7 +189,8 @@ class job_list extends list_db_write
     }
 
     /**
-     * prepare sql to get the jobs requested by the user of this list
+     * prepare sql to get the jobs requested by the user of this list, the newest request first, so that the page
+     * holds the active and the last ended jobs of the job dashboard of the user and not the oldest jobs
      *
      * @param sql_creator $sc with the target db_type set
      * @return sql_par
@@ -197,6 +200,7 @@ class job_list extends list_db_write
         $job = new job($this->usr);
         $qp = $job->load_sql($sc, 'user', self::class);
         $sc->add_where(user_db::FLD_ID, $this->usr->id);
+        $sc->set_order(job_db::FLD_TIME_REQUEST, sql::ORDER_DESC, '', job_db::FLD_ID);
         $sc->set_page($this->limit, $this->offset());
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();

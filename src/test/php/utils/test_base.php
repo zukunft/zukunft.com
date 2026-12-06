@@ -439,6 +439,11 @@ class test_base
     const int BINARY_DIFF_CONTEXT = 60;
     const string FILE_EXT = '.sql';
     const string FILE_MYSQL = '_mysql';
+    // the separator of the keys of the path to an id of a hand made sample e.g. "words/3/id"
+    const string ID_PATH_SEP = '/';
+    // the value of an "id" key of a json text; the quote before the key must not be escaped, so that a description
+    // that names an "id" is not taken, and the value is a text in quotes or a number
+    const string JSON_ID_PATTERN = '/(?<!\\\\)"id"\s*:\s*("(?:[^"\\\\]|\\\\.)*"|[^,\s}\]]+)/';
 
 
     /*
@@ -760,8 +765,15 @@ class test_base
     private function timeout_explain(float $expected): string
     {
         global $sys;
-        $report = $sys?->times?->section_report($expected) ?? '';
-        return $report == '' ? '' : ', ' . $report;
+        $result = '';
+        // a test without the system timer e.g. of a command line report has no time categories
+        if ($sys?->times != null) {
+            $report = $sys->times->section_report($expected);
+            if ($report != '') {
+                $result = ', ' . $report;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -1494,8 +1506,8 @@ class test_base
         } else {
             $needles = $needle;
         }
-        // the needles that the haystack holds, each once and with the key of the needle, so that the
-        // diff names the needles that are missing and not the last positions of the needle list
+        // the needles that the haystack holds, with the key of the needle, so that the diff names
+        // the needles that are missing and not the last positions of the needle list
         $found = array_intersect($needles, $haystack);
         return $this->assert($msg, $found, $needles, $exe_max_time, $comment, $test_type);
     }
@@ -7635,6 +7647,98 @@ class test_base
                 $this->update_path_file($actual_path, $result);
             }
         }
+    }
+
+    /**
+     * check that a hand made sample has the ids of the database and, if AUTO_UPDATE_TEST_FILES is true, write the
+     * ids of the database into the sample and keep everything else of the sample as it is, so that an id shift
+     * does not make the sample name another system phrase e.g. kWh with the id of l
+     *
+     * @param string $test_name the description of the test
+     * @param string $file_path the path of the sample e.g. test_files::PHRASE_DATA_PV_INSTALL
+     * @param array $ids the id of the database by the path of each id of the sample that differs
+     *                   e.g. ["words/3/id" => 134] (see sample_id_path)
+     * @return bool true if the sample has the ids of the database
+     */
+    function assert_sample_ids(string $test_name, string $file_path, array $ids): bool
+    {
+        $result = $this->assert($test_name, $ids, []);
+        if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
+            $updated = $this->sample_with_ids(file_get_contents($file_path), $ids);
+            // never write a sample whose ids cannot be found in its text
+            $is_found = ($updated != '');
+            $this->assert_true($test_name . ': each id is found in the text of ' . $file_path, $is_found);
+            if ($is_found) {
+                $this->update_path_file($file_path, $updated);
+                $this->step('updated ' . $file_path);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $fld the json field of the list e.g. json_fields::WORDS
+     * @param int $pos the position of the object in the list
+     * @return string the path of the id of the object e.g. "words/3/id"
+     */
+    function sample_id_path(string $fld, int $pos): string
+    {
+        return implode(self::ID_PATH_SEP, [$fld, $pos, json_fields::ID]);
+    }
+
+    /**
+     * replace only the given ids in the text of a json, so that the format, the order and every number of the
+     * json stays as it is e.g. 6e-05, which a json_encode would write as 6.0e-5
+     *
+     * @param string $text the json text of a hand made sample
+     * @param array $ids the new id by the path of the id e.g. ["words/3/id" => 134]
+     * @return string the json text with the new ids or an empty text if the ids of the text and of its json differ
+     */
+    function sample_with_ids(string $text, array $ids): string
+    {
+        $data = json_decode($text, true);
+        preg_match_all(self::JSON_ID_PATTERN, $text, $matches, PREG_OFFSET_CAPTURE);
+        $tokens = $matches[1];
+        $paths = [];
+        if (is_array($data)) {
+            $paths = $this->id_paths($data);
+        }
+        $result = '';
+        // the ids of the text are in the order of the json, so the position of an id gives its path
+        if ($paths != [] and count($paths) == count($tokens)) {
+            $result = $text;
+            // from the end, so that a replaced id does not move the position of the ids before it
+            for ($pos = count($tokens) - 1; $pos >= 0; $pos--) {
+                if (array_key_exists($paths[$pos], $ids)) {
+                    [$token, $offset] = $tokens[$pos];
+                    $result = substr_replace($result, json_encode($ids[$paths[$pos]]), $offset, strlen($token));
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $data a json array
+     * @param string $path the path of the json array e.g. "words/3", empty for the whole json
+     * @return array the path of each "id" key in the order of the json text e.g. ["selection/0/id", "words/0/id"]
+     */
+    private function id_paths(array $data, string $path = ''): array
+    {
+        $result = [];
+        foreach ($data as $key => $val) {
+            $key_path = (string)$key;
+            if ($path != '') {
+                $key_path = $path . self::ID_PATH_SEP . $key;
+            }
+            if ($key === json_fields::ID) {
+                $result[] = $key_path;
+            }
+            if (is_array($val)) {
+                $result = array_merge($result, $this->id_paths($val, $key_path));
+            }
+        }
+        return $result;
     }
 
     /**

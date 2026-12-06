@@ -96,6 +96,10 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const DIAGRAM_MARK = '●';
     // the unit of a number field that shows a stored ratio in percent, the same as sandbox_value UNIT_PERCENT
     const UNIT_PERCENT = '%';
+    // the note behind a converted number and the attribute of its tooltip, the same as sandbox_value
+    // QUALITY_MARK_CONVERTED and html_base TOGGLE_TOOLTIP
+    const NOTE_MARK = 'n';
+    const TOOLTIP_TOGGLE = 'data-toggle="tooltip"';
     // the operators of a derived unit symbol e.g. kWh/kWp·a or kW⋅h, the same as chars DIV, UNIT_TIMES and UNIT_DIVISOR_JOIN
     const UNIT_DIV = '/';
     const UNIT_TIMES = '⋅';
@@ -122,7 +126,9 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         copy: 'copy', copyActions: 'copy-actions', fullWidth: 'w-100', rateBox: 'fx',
         button: 'btn btn-outline-primary', chart: 'chart', legend: 'legend', statusOk: 'pill ok', statusFail: 'pill fail',
         // the colours of the flagged columns, the first for a single column, the others cycling for the instances (styles::CALC_COLUMN_COLOURS)
-        colours: ['col-first', 'col-1', 'col-2', 'col-3', 'col-4']
+        colours: ['col-first', 'col-1', 'col-2', 'col-3', 'col-4'],
+        // the grey of a quality mark or a note behind a number (styles::STYLE_GREY)
+        grey: 'grey'
     };
     // a warning ignores only the float noise of a calculation, the same as ui_list CALC_WARNING_DECIMALS
     const WARNING_DECIMALS = 12;
@@ -189,7 +195,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         check_value: 'calculator_check_value', check_expected: 'calculator_check_expected',
         check_calculated: 'calculator_check_calculated', check_status: 'calculator_check_status',
         check_match: 'calculator_check_match', check_differs: 'calculator_check_differs',
-        measured: 'field_tag_measured', assumed: 'field_tag_assumed'
+        measured: 'field_tag_measured', assumed: 'field_tag_assumed', converted: 'quality_mark_converted'
     };
 
     if (host === null || seed === null || settings === null) {
@@ -2196,6 +2202,18 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
         return missing ? '' : result;
     }
 
+    /* the note "n" as a grey superscript behind a number in another unit, currency or price base than the page, with the
+       description of the value that names the conversion as the tooltip, '' for another number (sandbox_value::note_mark) */
+    function noteMark(entry) {
+        let result = '';
+        if (entry !== null && !entry.result && KW.converted && entry.words.indexOf(KW.converted) >= 0) {
+            const tip = entry.description || TEXTS[TXT.converted] || '';
+            result = '<sup><span class="' + STYLE.grey + '"' + titleAttr(tip) + (tip ? ' ' + TOOLTIP_TOGGLE : '') + '>'
+                + NOTE_MARK + '</span></sup>';
+        }
+        return result;
+    }
+
     /* measured for a value with a source, else assumed with its confidence e.g. "assumed 0.6" (ui_list::assumption_tag) */
     function tagText(entry) {
         let result = entry.source ? TEXTS[TXT.measured] : TEXTS[TXT.assumed];
@@ -2287,6 +2305,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             text += ' ' + block('span', esc(tagOwn || tagText(entry)), entry.source ? STYLE.tagMeasured : STYLE.tagAssumed);
             hintText = hintText || entry.description;
         }
+        text += noteMark(entry);
         const limits = limitAttrs(item, name, entry);
         const shown = entry === null ? '' : fieldShown(entry.number, entry);
         const form = formOf(item);

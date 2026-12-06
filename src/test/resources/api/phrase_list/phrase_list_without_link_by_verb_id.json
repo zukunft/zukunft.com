@@ -1,6 +1,6 @@
 [
     {
-        "id": 1046,
+        "id": 1047,
         "name": "agglomeration",
         "description": "urban core plus surrounding built\u2011up areas",
         "type_id": 1,
@@ -50,7 +50,7 @@
         "class": "word"
     },
     {
-        "id": 697,
+        "id": 698,
         "name": "cash",
         "type_id": 1,
         "class": "word"
@@ -106,27 +106,27 @@
         "class": "word"
     },
     {
-        "id": 416,
+        "id": 417,
         "name": "conjecture",
         "description": "an opinion or a number formed without a direct observation",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 451,
+        "id": 452,
         "name": "convention",
         "description": "a rule fixed by agreement, law or definition instead of a measurement",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 706,
+        "id": 707,
         "name": "cooperative",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 474,
+        "id": 475,
         "name": "country",
         "description": "a distinct part of the world, such as a state, nation, or other political entity.",
         "type_id": 1,
@@ -139,7 +139,7 @@
         "class": "triple"
     },
     {
-        "id": 494,
+        "id": 495,
         "name": "currency",
         "description": "A currency is a system of money in common use within a specific environment over time, especially for people in a nation state. It is typically issued and controlled by a central bank or monetary authority and serves as a medium of exchange, unit of account, and store of value.",
         "type_id": 1,
@@ -177,7 +177,7 @@
         "class": "triple"
     },
     {
-        "id": 767,
+        "id": 768,
         "name": "entity",
         "description": "an organisation or administrative body that can influence people",
         "type_id": 1,
@@ -284,7 +284,7 @@
         "class": "triple"
     },
     {
-        "id": 1036,
+        "id": 1037,
         "name": "lake",
         "description": "large inland body of water",
         "type_id": 1,
@@ -373,7 +373,7 @@
         "class": "triple"
     },
     {
-        "id": 510,
+        "id": 511,
         "name": "price",
         "description": "amount of money required to buy something",
         "type_id": 1,
@@ -392,14 +392,14 @@
         "class": "triple"
     },
     {
-        "id": 469,
+        "id": 470,
         "name": "reason",
         "description": "the cause of a problem, e.g. the climate gas emissions of global warming, linked with '<reason> is a reason'; the loss that a reason causes carries the problem, the word reason and the reason",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 1063,
+        "id": 1064,
         "name": "region",
         "description": "an area of land larger than a city and its surroundings",
         "type_id": 1,
@@ -412,7 +412,7 @@
         "class": "triple"
     },
     {
-        "id": 424,
+        "id": 425,
         "name": "report",
         "description": "an account of an observation given by an interested or a single party",
         "type_id": 1,
@@ -426,7 +426,7 @@
         "class": "word"
     },
     {
-        "id": 708,
+        "id": 709,
         "name": "scaling",
         "description": "the multiplication of a quantity by a constant factor",
         "type_id": 1,
@@ -441,7 +441,7 @@
         "class": "word"
     },
     {
-        "id": 713,
+        "id": 714,
         "name": "sector",
         "description": "a distinct part of a whole",
         "type_id": 1,

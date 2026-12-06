@@ -652,6 +652,11 @@ zukunft.com:
             report logo:
               sys-conf-value: ""
               tooltip-comment: "the file name of the jpeg image in the images folder of the server with the logo of the firm that presents a pdf report e.g. firm_logo.jpg; if it is empty, missing or no jpeg the report shows the zukunft.com logo"
+            logo:
+              tooltip-comment: "the zukunft.com logo on top of every page"
+              url:
+                sys-conf-value: "/index.html"
+                tooltip-comment: "the home page that the logo links to e.g. /index.html for the static start page or /http/view.php for the start view; if it is empty the logo links to the static start page"
             colour mode:
               sys-conf-value: 1
               tooltip-comment: "1 to show the pages always light, which is the default, 2 always dark and 0 light or dark like the setting of the browser; the user menu switches between light and dark"

@@ -35,14 +35,14 @@ formula_cache: $dep_cac
 frontend: $app, $ui_unit
 group: $db_grp, $db_rec, $dbo, $dbo_ui, $grp1, $grp2, $grp_2019, $grp_add, $grp_big, $grp_canton, $grp_canton_pct, $grp_ch, $grp_check, $grp_chk, $grp_city, $grp_city_pct, $grp_lst, $grp_map, $grp_no_names, $grp_used, $grp_zh, $obj, $phr_grp, $phr_grp_reload, $result, $unnamed_grp, $val_grp
 import: $csv_imp, $imp_cnt
-job: $calc_request, $dbo, $dbo_ui, $job_closed, $job_db, $job_done, $job_future, $job_high, $job_low, $job_new, $job_newer, $job_older, $job_oldest, $job_upd
-known_phrases: $main
+job: $calc_request, $dbo, $dbo_ui, $job_closed, $job_db, $job_done, $job_ended_first, $job_ended_last, $job_future, $job_high, $job_low, $job_new, $job_newer, $job_older, $job_oldest, $job_started_first, $job_started_later, $job_upd, $job_waiting
+known_phrases: $knw_cac, $knw_files, $knw_txt, $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
-phrase: $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
+phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
 protection_type_list: $lst
 ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
 result: $back_res, $ch_increase, $dbo, $dbo_ui, $grp_res, $k_val, $obj, $res_added, $res_canton, $res_check, $res_city, $res_db, $res_map, $res_no_id, $res_no_time, $res_old, $res_plain, $res_ratio, $res_tab, $res_ui, $res_unit, $res_upd, $res_year, $res_zero, $result, $rst
-source: $dbo, $dbo_ui, $msk, $obj, $src1, $src2, $src_chk, $src_db, $src_filled, $src_imp, $src_map, $src_no_url, $src_other, $src_plain, $src_std, $src_tab, $src_ui, $src_unused, $src_usr, $src_usr2, $src_usr2_reloaded
+source: $dbo, $dbo_ui, $msk, $obj, $src1, $src2, $src_chk, $src_db, $src_ext, $src_filled, $src_imp, $src_map, $src_no_url, $src_other, $src_plain, $src_std, $src_tab, $src_ui, $src_unused, $src_usr, $src_usr2, $src_usr2_reloaded
 sql_message: $msg, $msg_sql
 sys_log: $dbo, $dbo_ui, $err, $err_entry, $log, $log_ui, $new, $slg_ui, $sys_log
 system_time: $long_tim, $new, $short_tim, $sys_exe, $sys_tim_ui
@@ -57,7 +57,7 @@ user_message: $act_msg, $activate_msg, $add_act_msg, $add_msg, $adm_msg, $all_ms
 user_profile_list: $lst
 user_status_list: $lst
 user_type_list: $lst
-value: $add_val, $add_val2, $add_val_ts, $added_val, $added_val2, $added_val_usr2, $best_val, $best_val2, $chg_val, $chk_val, $db_val, $dbo, $dbo_ui, $known_val, $lst_val, $mio_val, $mio_val_ui, $named_val, $new_val, $null_val, $obj, $obj_to_add, $price, $price_val, $res_canton_ui, $res_city_ui, $result, $src_ui, $std, $std_val, $std_val_missing, $val_added, $val_api, $val_bad, $val_best_guess, $val_by_phr_lst, $val_canton, $val_canton_ui, $val_ch, $val_ch_ui, $val_chk, $val_city, $val_city_ui, $val_db, $val_del, $val_good, $val_grp, $val_id, $val_imported, $val_named, $val_no_src, $val_none, $val_phr, $val_pi, $val_plain, $val_protected, $val_req, $val_tab, $val_ui, $val_ui_map, $val_unnamed, $val_upd, $val_usr2, $wrd_val
+value: $add_val, $add_val2, $add_val_ts, $added_val, $added_val2, $added_val_usr2, $best_val, $best_val2, $chg_val, $chk_val, $cnv_plain, $cnv_ui, $db_val, $dbo, $dbo_ui, $known_val, $lst_val, $mio_val, $mio_val_ui, $named_val, $new_val, $null_val, $obj, $obj_to_add, $price, $price_val, $res_canton_ui, $res_city_ui, $result, $src_ui, $std, $std_val, $std_val_missing, $val_added, $val_api, $val_bad, $val_best_guess, $val_by_phr_lst, $val_canton, $val_canton_ui, $val_ch, $val_ch_ui, $val_chk, $val_city, $val_city_ui, $val_db, $val_del, $val_good, $val_grp, $val_id, $val_imported, $val_named, $val_no_src, $val_none, $val_phr, $val_pi, $val_plain, $val_protected, $val_req, $val_tab, $val_ui, $val_ui_map, $val_unnamed, $val_upd, $val_usr2, $wrd_val
 verb: $chk, $dbo, $dbo_ui, $new_vrb, $obj, $result, $vrb_alias, $vrb_empty, $vrb_filled, $vrb_id, $vrb_is, $vrb_map, $vrb_no_frm, $vrb_time_step, $vrb_unused, $vrb_url
 view: $cld, $dbo, $dbo_ui, $msk_alone, $msk_calc, $msk_cols, $msk_db, $msk_empty, $msk_filled, $msk_line, $msk_map, $msk_new, $msk_no_ovr, $msk_old, $msk_owned, $msk_plain, $msk_posted, $msk_reloaded, $msk_renamed, $msk_tab, $msk_terms, $msk_trm, $msk_uc, $msk_ui, $msk_usr2, $msk_usr2_reloaded, $obj, $prt, $result, $single_word, $trp_view, $view_obj, $wrd_view
 view_link_type_list: $lst
@@ -165,7 +165,7 @@ import_wikidata: $fix_imp, $imp, $imp_no_file, $page_imp, $pod_imp, $saved_imp, 
 import_wikidata_preview: $preview
 ip_range: $ip, $ip_off, $ip_on, $ip_range
 ip_range_list: $db_lst, $ip_lst, $ip_range_lst
-job_list: $empty_lst, $job_lst, $jobs, $no_job_lst, $result
+job_list: $dash_lst, $empty_lst, $job_lst, $jobs, $no_job_lst, $result
 job_status: $job_sta
 job_time: $job_tim
 job_type: $job_typ
@@ -179,7 +179,7 @@ log: $log_ui
 markdown: $md
 math_function_report: $mth
 message: $ui_msg
-number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt
+number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
 pdf_writer: $pdf
 phr_ids: $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui

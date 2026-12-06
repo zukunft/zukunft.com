@@ -56,6 +56,13 @@ editors use the one font `--font-page`; the editors set only their font size, an
 rules for the page body and the form elements are nested in the editor host, so the
 navbar keeps the font of the other pages.
 
+The logo of every php page links to the home page of the entry `logo` > `url` below
+layout (`html_base::logo_url`), which is `/index.html`, the static start page, so that
+another home page needs no code change; without the entry the logo links to the docroot
+(`api::START_PAGE`). The logo of the static start page `index.html` itself links to the
+start view `/http/view.php`, so that the logo leads from the start page into the program;
+this link is hand-written and not set by the entry.
+
 The buttons use as few colour sets as possible, each named by a comment in the css:
 the "main button" of `style_html.css` (grey, a grey blue when the mouse is over it,
 the variables `--btn-main`, `--btn-main-hover` and `--btn-main-ink`) for every button
@@ -1034,6 +1041,12 @@ number in every row of its first unit, e.g. the potential loss of a problem in
 trillion EUR, in percent of the GDP and in percent of the happy time points; a
 unit that only some rows have, e.g. the potential loss in htp of global warming
 alone, is left to the full version (`value_list::unit_column_complete`).
+A scaling is no unit of its own: the numbers of one measure share a column whatever
+their scaling, and a number of another scaling is shown in the scaling of most
+numbers of the column, e.g. 1'800 billion EUR as 1.8 in the column of the losses in
+trillion EUR (`value_list::convert_to_column_scaling`), with the factor of the
+preloaded scaling formula e.g. `"one" = "billion" * 1000000000`; a scaling without
+such a formula keeps a column of its own, because its numbers cannot be converted.
 
 A version that leaves out a tier shows exactly the columns of its tiers, never a
 column of a lower tier, and at most the configured number of columns

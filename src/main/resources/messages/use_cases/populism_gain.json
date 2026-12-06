@@ -9,7 +9,7 @@
       "description": "the page phrase of the gain calculator of one-click hide for populism, which finds the lists and the texts of the page through one-click hide gain for populism"
     }
   ],
-  "description": "The gain calculator of the populism row of the start page: the potential gain of one-click hide is the potential loss of populism times the loss reduction, and the loss reduction is the reach of the button (the part of populism that spreads online) times the effect of hiding where it reaches times the usage of the button. With every driver at 100 % the page shows the 4 trillion EUR per year of the start page table; the drivers of the literature give about 0.24 trillion EUR per year.",
+  "description": "The gain calculator of the populism row of the start page: the potential gain of one-click hide is the potential loss of populism times the loss reduction, and the loss reduction is the reach of the button (the part of populism that spreads online) times the effect of hiding where it reaches times the usage of the button. With every driver at 100 % the page shows the 5.86 trillion EUR per year of the start page table; the drivers of the literature give about 0.35 trillion EUR per year.",
   "words": [
     {
       "name": "populism"
@@ -600,7 +600,7 @@
     },
     {
       "name": "one-click hide gain for populism headline hint",
-      "description": "One-click hide avoids {result:one-click hide loss reduction:1} % of the potential loss of populism of {result:potential loss:1} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With every driver at 100 % this is the 4 trillion EUR per year of the start page table; with the drivers of the literature (reach 62 %, effect 16 %, usage 60 %) the loss reduction is 6 % and the gain about 0.24 trillion EUR per year.",
+      "description": "One-click hide avoids {result:one-click hide loss reduction:1} % of the potential loss of populism of {result:potential loss:1} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With every driver at 100 % this is the 5.86 trillion EUR per year of the start page table; with the drivers of the literature (reach 62 %, effect 16 %, usage 60 %) the loss reduction is 6 % and the gain about 0.35 trillion EUR per year.",
       "from": "one-click hide gain for populism headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -781,7 +781,7 @@
     },
     {
       "name": "one-click hide gain for populism preset high hint",
-      "description": "every driver at 100 %: the button avoids the whole loss of populism, 4 trillion EUR per year",
+      "description": "every driver at 100 %: the button avoids the whole loss of populism, 5.86 trillion EUR per year",
       "from": "one-click hide gain for populism preset high",
       "verb": "has a",
       "to": "calculator hint"
@@ -827,7 +827,7 @@
     },
     {
       "name": "one-click hide gain for populism note literature",
-      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)}. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.24 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.38 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
+      "description": "The start page table counts the whole potential loss of populism as the gain of one-click hide, because it assumes that the button fully offsets the loss of populism: the GDP decline of about 1 % per year after a populist leader takes office {source:Populist Leaders and the Economy (American Economic Review 2023)} and the climate and health damage of the populist decisions. The studies give much less. In Europe the mobile internet adds up to about 62 % of the populist vote {source:Guriev, Melnikov & Zhuravskaya 3G internet}, which is the most that a button on the platforms can reach. Four weeks without Facebook lowered the political polarization by 0.16 standard deviations {source:Allcott, Braghieri, Eichmeyer & Gentzkow 2020}, while a third less content from like-minded sources had no measurable effect {source:Nyhan et al. 2023}. With a reach of 62 %, an effect of 16 % and a usage of 60 % the loss reduction is 6 % and the gain about 0.35 trillion EUR per year. The populism solutions comparison counts 16 % times 60 % = 9.6 % and 0.56 trillion EUR, because it applies the 16 % to the whole loss and not only to the part that comes with the internet.",
       "from": "one-click hide gain for populism notes",
       "verb": "has a",
       "to": "one-click hide loss reduction"
@@ -1012,8 +1012,8 @@
         "potential loss",
         "one-click hide gain for populism 2026"
       ],
-      "description": "the potential loss of the populism row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 3.6348 percent (problem_populism.json)",
-      "number": 4
+      "description": "the potential loss of the populism row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 5.321 percent of the loss calculator of populism (problem_populism.json)",
+      "number": 5.855607
     },
     {
       "words": [
@@ -1111,8 +1111,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "4",
-      "note": "4 * 1"
+      "number": "5.855607",
+      "note": "5.855607 * 1"
     }
   ]
 }

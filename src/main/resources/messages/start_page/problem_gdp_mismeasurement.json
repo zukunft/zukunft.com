@@ -91,6 +91,9 @@
       "name": "trillion"
     },
     {
+      "name": "million"
+    },
+    {
       "name": "low"
     },
     {
@@ -321,14 +324,14 @@
     },
     {
       "name": "initial effort of a solution",
-      "description": "the person years needed to set up a solution, the annual damage of the problem in money multiplied by the effort needed per trillion EUR of damage",
-      "expression": "\"initial effort\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\"",
-      "latex": "E_{init} = L_{pot} \\cdot e",
+      "description": "the million person years needed to set up a solution, the annual damage of the problem in money multiplied by the person years needed per trillion EUR of damage and divided by one million",
+      "expression": "\"initial effort\",\"million\",\"person year\" = \"potential loss\",\"trillion\",\"EUR\" * \"person year per trillion EUR\" / 1000000",
+      "latex": "E_{init} = L_{pot} \\cdot e / 10^{6}",
       "assigned_word": "person year per trillion EUR"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -415,8 +418,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.0022718",
-      "description": "the share of the world GDP lost per year by the steering error that the measured understatement of 0.05 to 0.11 percentage points of growth causes, not the unmeasured value itself; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.00258176",
+      "description": "the share of the world GDP lost per year by the steering error that the GDP causes, not the unmeasured value itself; calculated by the GDP mismeasurement loss calculator from three parts of the economy that the GDP does not see: the unpaid care work of 9 percent of the GDP (ILO 2018), the natural capital depletion of 1.52 percent (World Bank WDI) and the free digital goods of 1.43 percent, the 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019 GDP-B) over the 13 years 2004 to 2017 of the study, derived and assumed; together 11.95 percent of the GDP times the assumed misallocation share of about 2.16 percent of the unseen value"
     },
     {
       "words": [
@@ -426,8 +429,8 @@
         "percent",
         "assumed"
       ],
-      "number": "13.2054",
-      "description": "how many times bigger the long run loss is than the loss per year, because the missed growth accumulates; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -436,8 +439,8 @@
         "factor",
         "assumed"
       ],
-      "number": "1",
-      "description": "the loss in happy time points equals the loss in GDP, because the steering error costs welfare in the same proportion as money; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -445,8 +448,8 @@
         "person year per trillion EUR",
         "assumed"
       ],
-      "number": "16",
-      "description": "the person years needed to set up a solution per trillion EUR of annual damage; tuned so that the calculated effort matches the number that the start page has used until now"
+      "number": "2071344.349999",
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_gdp_mismeasurement_solutions.json need: their 588500 person years, each of the 30 parts weighted with its fulfillment probability, divided by the potential loss of 0.284115 trillion EUR"
     },
     {
       "words": [
@@ -456,7 +459,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -466,8 +469,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.112121",
-      "description": "the share of the world htp that the GDP mismeasurement gain uses, because the world htp is tuned to global warming and would give 35.7 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -621,8 +624,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.25",
-      "note": "110.047109 trillion EUR world GDP * 0.22718 percent; the comparison rounds to two decimals, so 0.25"
+      "number": "0.284115",
+      "note": "110.047109 trillion EUR world GDP * 0.258176 percent"
     },
     {
       "context": [
@@ -664,8 +667,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.03",
-      "note": "0 - 0.22718 percent annual damage * 13.2054"
+      "number": "-0.0413082",
+      "note": "0 - 0.258176 percent annual damage * 16"
     },
     {
       "context": [
@@ -684,8 +687,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.03",
-      "note": "-0.03 * 1"
+      "number": "-0.0477626",
+      "note": "-0.0413082 * 1.15625"
     },
     {
       "context": [
@@ -701,11 +704,12 @@
         "GDP mismeasurement",
         "gross domestic usage",
         "initial effort",
+        "million",
         "person year",
         "assumed"
       ],
-      "number": "4",
-      "note": "0.25 trillion EUR * 16 person years per trillion EUR"
+      "number": "0.5885",
+      "note": "0.284115 trillion EUR * 2071344.349999 person years per trillion EUR / 1000000"
     },
     {
       "context": [
@@ -731,8 +735,8 @@
         "htp",
         "assumed"
       ],
-      "number": "4",
-      "note": "0 - -0.03 * 1189.19 billion htp * 100 percent * 0.112121"
+      "number": "56.7988",
+      "note": "0 - -0.0477626 * 1189.19 billion htp * 100 percent * 1"
     },
     {
       "context": [
@@ -754,8 +758,8 @@
         "EUR",
         "assumed"
       ],
-      "number": "0.250005",
-      "note": "0.250005 trillion EUR potential loss * 100 percent loss reduction; the solution avoids the whole loss, so the gain equals the loss"
+      "number": "0.284115",
+      "note": "0.284115 trillion EUR potential loss * 100 percent loss reduction; the solution avoids the whole loss, so the gain equals the loss"
     },
     {
       "context": [
@@ -776,8 +780,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.1",
-      "note": "0.25 * 0.4"
+      "number": "0.113646",
+      "note": "0.284115 * 0.4"
     },
     {
       "context": [
@@ -798,8 +802,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "0.625",
-      "note": "0.25 * 2.5"
+      "number": "0.710288",
+      "note": "0.284115 * 2.5"
     },
     {
       "context": [
@@ -820,8 +824,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.075",
-      "note": "-0.03 * 2.5"
+      "number": "-0.103271",
+      "note": "-0.0413082 * 2.5"
     },
     {
       "context": [
@@ -842,8 +846,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.012",
-      "note": "-0.03 * 0.4"
+      "number": "-0.0165233",
+      "note": "-0.0413082 * 0.4"
     },
     {
       "context": [
@@ -862,8 +866,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "-0.075",
-      "note": "-0.03 * 2.5"
+      "number": "-0.119406",
+      "note": "-0.0477626 * 2.5"
     },
     {
       "context": [
@@ -882,8 +886,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "-0.012",
-      "note": "-0.03 * 0.4"
+      "number": "-0.019105",
+      "note": "-0.0477626 * 0.4"
     },
     {
       "context": [
@@ -906,8 +910,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.6",
-      "note": "4 * 0.4"
+      "number": "22.7195",
+      "note": "56.7988 * 0.4"
     },
     {
       "context": [
@@ -930,14 +934,15 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "10",
-      "note": "4 * 2.5"
+      "number": "141.997",
+      "note": "56.7988 * 2.5"
     },
     {
       "context": [
         "GDP mismeasurement",
         "gross domestic usage",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -948,18 +953,20 @@
         "GDP mismeasurement",
         "gross domestic usage",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.6",
-      "note": "4 * 0.4"
+      "number": "0.2354",
+      "note": "0.5885 * 0.4"
     },
     {
       "context": [
         "GDP mismeasurement",
         "gross domestic usage",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "probability range factor",
@@ -970,12 +977,13 @@
         "GDP mismeasurement",
         "gross domestic usage",
         "initial effort",
+        "million",
         "person year",
         "assumed",
         "variance high (system)"
       ],
-      "number": "10",
-      "note": "4 * 2.5"
+      "number": "1.47125",
+      "note": "0.5885 * 2.5"
     },
     {
       "context": [

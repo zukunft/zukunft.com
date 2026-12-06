@@ -50,6 +50,9 @@
       "name": "assumed"
     },
     {
+      "name": "converted"
+    },
+    {
       "name": "cost"
     },
     {
@@ -1661,7 +1664,7 @@
     },
     {
       "name": "climate change cost headline hint",
-      "description": "From {result:period start:0} to {result:period end:0} the warming costs the world about {result:total climate change cost:0} trillion USD at prices of 2025, {result:climate change cost share:1} % of the world GDP of these years or {result:average annual climate change cost:1} trillion USD per year on average. Discounted to 2025 at {result:discount rate:1} % per year this cost is worth {result:climate change cost present value:0} trillion USD today. This includes the {result:climate change deaths:0} deaths per year, valued at {result:value of a statistical life:1} million USD each, which add {result:climate change mortality cost:2} trillion USD per year. In Germany the heat waves of 2026 alone cost {result:Germany climate change cost share:2} % of the GDP.",
+      "description": "From {result:period start:0} to {result:period end:0} the warming costs the world about {result:total climate change cost:0} trillion USD at prices of 2025, {result:climate change cost share:1} % of the world GDP of these years or {result:average annual climate change cost:1} trillion USD per year on average. Discounted to 2025 at {result:discount rate:1} % per year this cost is worth {result:climate change cost present value:0} trillion USD today. This includes the {result:climate change deaths:0} deaths per year, valued at {result:value of a statistical life:1} million USD each, which add {result:climate change mortality cost:2} trillion USD per year. In Germany the heat waves of 2026 alone cost {result:Germany climate change cost share:2} % of the GDP. The start page table shows a lower number for global warming, the loss of today of 2.2 trillion EUR per year or 2 % of the world GDP, while this page shows the average from {result:period start:0} to {result:period end:0} with the mortality cost, which is higher because the damage grows with the warming.",
       "from": "climate change cost headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -3636,10 +3639,11 @@
         "million",
         "USD",
         "value of a statistical life",
-        "global climate change cost 2026"
+        "global climate change cost 2026",
+        "converted"
       ],
       "source": "OECD value of statistical life meta-analysis 2025",
-      "description": "global population-weighted mean in USD of 2022 at purchasing power parities",
+      "description": "global population-weighted mean in USD of 2022 at purchasing power parities, while the other numbers of the page are in USD of 2025 at market exchange rates",
       "number": 2.7
     },
     {
@@ -4053,7 +4057,8 @@
         "climate change deaths",
         "million",
         "USD",
-        "value of a statistical life"
+        "value of a statistical life",
+        "converted"
       ],
       "formula": "climate change mortality cost formula",
       "words": [

@@ -94,6 +94,22 @@ class phrase_data_read_tests
         json_fields::SOURCES,
         json_fields::VALUES
     ];
+    // the json fields of the lists of a hand made sample whose ids are the ids of the database
+    const array SAMPLE_ID_FIELDS = [
+        json_fields::SELECTION,
+        json_fields::WORDS,
+        json_fields::TRIPLES,
+        json_fields::FORMULAS,
+        json_fields::SOURCES,
+        json_fields::VALUES
+    ];
+    // a json text with an id in a description, which is not an id of the json, and the paths of its two ids
+    const string SAMPLE_ID_TEXT = '{"words": [{"id": 1, "name": "a"}, {"id": 2, "description": "the \"id\": 3"}]}';
+    const string SAMPLE_ID_FIRST = 'words/0/id';
+    const string SAMPLE_ID_SECOND = 'words/1/id';
+    const string SAMPLE_ID_UPDATED = '{"words": [{"id": 1, "name": "a"}, {"id": 7, "description": "the \"id\": 3"}]}';
+    // a json text with more ids in the text than in the json e.g. of a json that cannot be read
+    const string SAMPLE_ID_BROKEN = '{"words": [{"id": 1}, {"id": 2';
 
     function run(test_cleanup $t): void
     {
@@ -125,6 +141,9 @@ class phrase_data_read_tests
         // with the results, so that the written actual file has the numbers of the calculator editor
         $vars = $phd->export_json($phr->id(), phrase_data_walks::FROM, true, $msg);
         $t->write_api_actual_file(test_files::PHRASE_DATA_PV_INSTALL, $vars);
+        $test_name = 'the sample has the database id of each object';
+        $t->assert_sample_ids($test_name, test_files::PHRASE_DATA_PV_INSTALL, $this->sample_id_changes($t, $sample, $vars));
+        $test_name = 'the phrase data contains every word of the sample';
         $names = $this->names($vars[json_fields::WORDS] ?? []);
         $t->assert_contains($test_name, $names, $this->names($sample[json_fields::WORDS]), $t::TIMEOUT_LIMIT_IMPORT);
         $t->assert_msg($test_name, $msg);
@@ -197,10 +216,14 @@ class phrase_data_read_tests
         $split_vars = $phd->export_json($phr_split->id(), phrase_data_walks::FROM, false, $msg);
         // read before the assert, which starts the next section of the time report
         $split_times = $sys->times->section_report();
+        $split_sample = json_decode(file_get_contents(test_files::PHRASE_DATA_PORTFOLIO_SPLIT), true);
+        $split_ids = $this->sample_id_changes($t, $split_sample, $split_vars);
         $split_names = $this->names($split_vars[json_fields::TRIPLES] ?? []);
         $t->assert_contains($test_name, $split_names, [triple_names::FIRST_CHILD_PORTFOLIO_INSTANCE], $t::TIMEOUT_LIMIT_IMPORT);
         $t->assert_msg($test_name, $msg);
         $msg->reset();
+        $test_name = 'the sample of the portfolio split has the database id of each object';
+        $t->assert_sample_ids($test_name, test_files::PHRASE_DATA_PORTFOLIO_SPLIT, $split_ids);
         // negative: the instances are only added for the page that has the repeated input
         $test_name = '... but a page without the repeated input does not';
         $t->assert_contains_not($test_name, $trp_names, [triple_names::FIRST_CHILD_PORTFOLIO_INSTANCE]);
@@ -387,6 +410,27 @@ class phrase_data_read_tests
         $no_ext_name = basename($t->api_actual_path($no_ext_path));
         $t->assert($test_name, $no_ext_name, test_files::PHRASE_DATA_PV_INSTALL_NAME . test_files::API_ACTUAL_SUFFIX);
 
+        // the ids of a hand made sample are updated in its text, so that everything else stays as it is
+        $test_name = 'an id of a sample is replaced in its text';
+        $id_text = $t->sample_with_ids(self::SAMPLE_ID_TEXT, [self::SAMPLE_ID_SECOND => 7]);
+        $t->assert($test_name, $id_text, self::SAMPLE_ID_UPDATED);
+        $test_name = '... by the path of the id in the json';
+        $t->assert($test_name, $t->sample_id_path(json_fields::WORDS, 1), self::SAMPLE_ID_SECOND);
+        // negative: without a new id the text stays as it is, also the id named in a description
+        $test_name = '... and without a new id the text stays as it is';
+        $t->assert($test_name, $t->sample_with_ids(self::SAMPLE_ID_TEXT, []), self::SAMPLE_ID_TEXT);
+        // negative: a text whose ids cannot be matched to its json is not updated
+        $test_name = 'a sample that cannot be read gets no new ids';
+        $t->assert($test_name, $t->sample_with_ids(self::SAMPLE_ID_BROKEN, [self::SAMPLE_ID_FIRST => 7]), '');
+        // the database id is found by the name, the link of a triple or the phrases of a value
+        $test_name = 'a sample word with another id gets the id of the database';
+        $id_sample = [json_fields::WORDS => [[json_fields::ID => 1, json_fields::NAME => word_names::ZH]]];
+        $id_vars = [json_fields::WORDS => [[json_fields::ID => 2, json_fields::NAME => word_names::ZH]]];
+        $t->assert($test_name, $this->sample_id_changes($t, $id_sample, $id_vars), [self::SAMPLE_ID_FIRST => 2]);
+        // negative: a sample with the ids of the database has nothing to update
+        $test_name = '... but a word with the id of the database keeps it';
+        $t->assert($test_name, $this->sample_id_changes($t, $id_vars, $id_vars), []);
+
         // negative: a phrase that does not exist has no data and the user is told why
         $test_name = 'the phrase data of a missing phrase is empty';
         $missing_vars = $phd->export_json(triple_names::MISSING_PHRASE_ID, phrase_data_walks::DEFAULT, false, $msg);
@@ -512,6 +556,87 @@ class phrase_data_read_tests
             if (in_array($phr_name, $val[json_fields::WORDS] ?? []) == $with_phrase) {
                 $result[] = $val;
             }
+        }
+        return $result;
+    }
+
+    /**
+     * @param test_cleanup $t the test environment that names the path of an id
+     * @param array $sample the json of a hand made sample with database ids e.g. of phrase_data_pv_install.json
+     * @param array $vars the phrase data of the same phrase from the database
+     * @return array the id of the database by the path of each id of the sample that differs e.g.
+     *               ["words/3/id" => 134]; an object whose key is not unique in the sample or in the database keeps
+     *               its id, because its object of the database cannot be told
+     */
+    private function sample_id_changes(test_cleanup $t, array $sample, array $vars): array
+    {
+        $result = [];
+        foreach (self::SAMPLE_ID_FIELDS as $fld) {
+            $objects = $sample[$fld] ?? [];
+            $db_ids = $this->ids_by_unique_key($fld, $vars[$fld] ?? []);
+            $sample_ids = $this->ids_by_unique_key($fld, $objects);
+            foreach ($objects as $pos => $obj) {
+                $key = $this->id_key($fld, $obj);
+                $is_known = (array_key_exists($key, $sample_ids) and array_key_exists($key, $db_ids));
+                if ($is_known and (string)$db_ids[$key] != (string)$sample_ids[$key]) {
+                    $result[$t->sample_id_path($fld, $pos)] = $this->id_of_type($db_ids[$key], $sample_ids[$key]);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $fld the json field of the list e.g. json_fields::TRIPLES
+     * @param array $objects the json of the objects of the list
+     * @return array the id by the key of each object with an id whose key is unique in the list
+     */
+    private function ids_by_unique_key(string $fld, array $objects): array
+    {
+        $ids = [];
+        $counts = [];
+        foreach ($objects as $obj) {
+            $key = $this->id_key($fld, $obj);
+            $counts[$key] = ($counts[$key] ?? 0) + 1;
+            if (array_key_exists(json_fields::ID, $obj)) {
+                $ids[$key] = $obj[json_fields::ID];
+            }
+        }
+        // a name of digits e.g. "2018" is an int key of a php array
+        return array_filter($ids, fn(int|string $key) => $counts[$key] == 1, ARRAY_FILTER_USE_KEY);
+    }
+
+    /**
+     * @param string $fld the json field of the list e.g. json_fields::TRIPLES
+     * @param array $obj the json of one object of the list
+     * @return string the key that finds the object in the database: the link of a triple, because the link is the
+     *                identity of a triple, the sorted phrases of a value and the name of every other object
+     */
+    private function id_key(string $fld, array $obj): string
+    {
+        if ($fld == json_fields::TRIPLES) {
+            $result = $this->triple_keys([$obj])[0];
+        } elseif ($fld == json_fields::VALUES) {
+            $result = $this->value_keys([$obj])[0];
+        } else {
+            $result = (string)($obj[json_fields::NAME] ?? '');
+        }
+        return $result;
+    }
+
+    /**
+     * @param int|string $db_id the id of the database
+     * @param int|string $sample_id the id of the sample
+     * @return int|string the id of the database as a text if the sample has a text e.g. the id of the selection
+     *                    and as a number if the sample has a number and the database id is one
+     */
+    private function id_of_type(int|string $db_id, int|string $sample_id): int|string
+    {
+        $result = $db_id;
+        if (is_string($sample_id)) {
+            $result = (string)$db_id;
+        } elseif (ctype_digit((string)$db_id)) {
+            $result = (int)$db_id;
         }
         return $result;
     }

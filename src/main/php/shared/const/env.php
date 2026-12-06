@@ -241,6 +241,8 @@ const ENV_CACHE_TYPES = [
 // the default values used also for unit tests
 const SQL_DB_NAME_DEFAULT = 'zukunft';
 const SQL_DB_HOST_DEFAULT = '127.0.0.1';
+const SQL_DB_PORT_DEFAULT = 5432;
+const SQL_DB_PORT_MYSQL_DEFAULT = 3306;
 const SQL_DB_USER_DEFAULT = 'zukunft';
 const SQL_DB_PASSWD_FALLBACK = 'change_me';
 // a database on the same host is reached without ssl, because ssl protects nothing on the loopback
@@ -376,6 +378,7 @@ define('SOURCE_REPO_URL', getenv(ENV_SOURCE_REPO_URL) ?: SOURCE_REPO_URL_FALLBAC
 define('SQL_DB_TYPE', getenv(ENV_DB) ?: POSTGRES);
 define('SQL_DB_NAME', getenv(ENV_PGSQL_DATABASE) ?: SQL_DB_NAME_DEFAULT);
 define('SQL_DB_HOST', getenv(ENV_PGSQL_HOST) ?: SQL_DB_HOST_DEFAULT);
+define('SQL_DB_PORT', (int)(getenv(ENV_PGSQL_PORT) ?: SQL_DB_PORT_DEFAULT));
 $sql_db_is_local = in_array(SQL_DB_HOST, SQL_DB_LOCAL_HOSTS, true);
 define('SQL_DB_SSLMODE', getenv(ENV_PGSQL_SSLMODE) ?: ($sql_db_is_local ? SQL_DB_SSLMODE_LOCAL : SQL_DB_SSLMODE_DEFAULT));
 // the technical postgres user that is owner of the zukunft database
@@ -389,6 +392,8 @@ define('SQL_DB_ADMIN_PASSWD', getenv(ENV_PGSQL_ADMIN_PASSWORD) ?: '');
 
 define('SQL_DB_NAME_MYSQL', getenv(ENV_MYSQL_DATABASE) ?: SQL_DB_NAME_DEFAULT);
 define('SQL_DB_HOST_MYSQL', getenv(ENV_MYSQL_HOST) ?: SQL_DB_HOST_DEFAULT);
+// used only for a tcp connection, because mysqli connects to localhost via the socket
+define('SQL_DB_PORT_MYSQL', (int)(getenv(ENV_MYSQL_PORT) ?: SQL_DB_PORT_MYSQL_DEFAULT));
 define('SQL_DB_USER_MYSQL', getenv(ENV_MYSQL_USERNAME) ?: SQL_DB_USER_DEFAULT);
 define('SQL_DB_PASSWD_MYSQL', getenv(ENV_MYSQL_PASSWORD) ?: SQL_DB_PASSWD_FALLBACK);
 // the default database for the general postgres server admin user

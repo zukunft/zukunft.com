@@ -9,7 +9,7 @@
       "description": "the page phrase of the gain calculator of fluid democracy for citizen participation, which finds the lists and the texts of the page through fluid democracy gain for citizen participation"
     }
   ],
-  "description": "The gain calculator of the citizen participation row of the start page: the potential gain of fluid democracy is the potential loss of citizen participation times the loss reduction, and the loss reduction is the reach of fluid democracy (the share of the public decisions that it decides) times its usage (the share of the citizens whose positions enter the decision, directly or by delegation) times its effect (the share of the positions lost in a binary referendum that the argument level voting restores). With the drivers of the start page table (100 %, 100 % and 50 %) the page shows the 0.09 trillion EUR per year of the table; with the usage of the LiquidFeedback platform of the German Pirate Party the gain is about 0.01 trillion EUR per year.",
+  "description": "The gain calculator of the citizen participation row of the start page: the potential gain of fluid democracy is the potential loss of citizen participation times the loss reduction, and the loss reduction is the reach of fluid democracy (the share of the public decisions that it decides) times its usage (the share of the citizens whose positions enter the decision, directly or by delegation) times its effect (the share of the positions lost in a binary referendum that the argument level voting restores). With the drivers of the start page table (100 %, 100 % and 50 %) the page shows the 0.12 trillion EUR per year of the table; with the usage of the LiquidFeedback platform of the German Pirate Party the gain is about 0.02 trillion EUR per year.",
   "words": [
     {
       "name": "citizen"
@@ -586,7 +586,7 @@
     },
     {
       "name": "fluid democracy gain for citizen participation assumption potential loss hint",
-      "description": "Trillion EUR per year, the loss of the citizen participation row of the start page table: an assumed 0.16 % of the world GDP of 110 trillion EUR spent against the positions that a binary referendum cannot express; the loss calculator of citizen participation explains it",
+      "description": "Trillion EUR per year, the loss of the citizen participation row of the start page table: 0.22 % of the world GDP of 110 trillion EUR spent against the positions that a binary referendum cannot express; the loss calculator of citizen participation explains it",
       "from": "fluid democracy gain for citizen participation assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -606,7 +606,7 @@
     },
     {
       "name": "fluid democracy gain for citizen participation headline hint",
-      "description": "Fluid democracy avoids {result:fluid democracy loss reduction:1} % of the potential loss of citizen participation of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:3} trillion EUR per year. With the drivers of the start page table (reach 100 %, usage 100 %, effect 50 %) this is the 0.09 trillion EUR per year of the table; with the usage of the LiquidFeedback platform of the German Pirate Party (15 %) the loss reduction is 7.5 % and the gain about 0.01 trillion EUR per year.",
+      "description": "Fluid democracy avoids {result:fluid democracy loss reduction:1} % of the potential loss of citizen participation of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:3} trillion EUR per year. With the drivers of the start page table (reach 100 %, usage 100 %, effect 50 %) this is the full potential of 0.12 trillion EUR per year that the table shows; with the usage of the LiquidFeedback platform of the German Pirate Party (15 %) the loss reduction is 7.5 % and the gain about 0.018 trillion EUR per year.",
       "from": "fluid democracy gain for citizen participation headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -749,7 +749,7 @@
     },
     {
       "name": "fluid democracy gain for citizen participation row potential gain hint",
-      "description": "trillion EUR per year, the loss times the loss reduction; 0.09 in the start page table",
+      "description": "trillion EUR per year, the loss times the loss reduction; 0.12 in the start page table",
       "from": "fluid democracy gain for citizen participation row potential gain",
       "verb": "has a",
       "to": "calculator hint"
@@ -787,7 +787,7 @@
     },
     {
       "name": "fluid democracy gain for citizen participation preset high hint",
-      "description": "reach 100 %, usage 100 % and effect 50 %: fluid democracy avoids half of the loss of citizen participation, 0.09 trillion EUR per year",
+      "description": "reach 100 %, usage 100 % and effect 50 %: fluid democracy avoids half of the loss of citizen participation, 0.12 trillion EUR per year",
       "from": "fluid democracy gain for citizen participation preset high",
       "verb": "has a",
       "to": "calculator hint"
@@ -833,7 +833,7 @@
     },
     {
       "name": "fluid democracy gain for citizen participation note evidence",
-      "description": "The start page table counts half of the potential loss of citizen participation as the gain of fluid democracy, because it assumes that the argument level voting restores half of the positions that a binary referendum cannot express {source:Referendum (Wikipedia)}; no study measures this share. The comparison of the 31 parts of fluid democracy, from participatory budgeting to the citizens' assemblies, adds up to a loss reduction of about 47 %, close to the 50 % of the table, but each of its numbers is assumed too. The only large delegative voting platform that has been studied, LiquidFeedback of the German Pirate Party, had 13'836 registered users among 24'438 members, and 3'658 members voted more than 10 times from 2010 to 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; with this usage of about 15 % the loss reduction is 7.5 % and the gain about 0.01 trillion EUR per year. The delegations raise the usage above the share of the active voters, but the study does not state by how much.",
+      "description": "The start page table counts half of the potential loss of citizen participation as the gain of fluid democracy, because it assumes that the argument level voting restores half of the positions that a binary referendum cannot express {source:Referendum (Wikipedia)}; no study measures this share. The comparison of the 31 parts of fluid democracy, from participatory budgeting to the citizens' assemblies, adds up to a loss reduction of about 47 %, close to the 50 % of the table, but each of its numbers is assumed too. The only large delegative voting platform that has been studied, LiquidFeedback of the German Pirate Party, had 13'836 registered users among 24'438 members, and 3'658 members voted more than 10 times from 2010 to 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; with this usage of about 15 % the loss reduction is 7.5 % and the gain about 0.02 trillion EUR per year. The delegations raise the usage above the share of the active voters, but the study does not state by how much.",
       "from": "fluid democracy gain for citizen participation notes",
       "verb": "has a",
       "to": "fluid democracy loss reduction"
@@ -1012,8 +1012,8 @@
         "potential loss",
         "fluid democracy gain for citizen participation 2026"
       ],
-      "description": "the potential loss of the citizen participation row of the start page table: the world GDP of 110.047109 trillion EUR times the assumed annual loss share of 0.16357 percent (problem_citizen_participation.json)",
-      "number": 0.18
+      "description": "the potential loss of the citizen participation row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.222 percent of the loss calculator of citizen participation (problem_citizen_participation.json)",
+      "number": 0.244305
     },
     {
       "words": [
@@ -1110,8 +1110,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.09",
-      "note": "0.18 * 0.5"
+      "number": "0.122153",
+      "note": "0.244305 * 0.5"
     }
   ]
 }

@@ -2103,8 +2103,8 @@
   "values": [
     {
       "words": ["populism", "reason", "GDP per capita change", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "4",
-      "description": "the potential loss of populism is the measured decline of the GDP per capita under populist leaders (problem_populism.json), so this reason causes the whole loss: 3.6348 percent of the world GDP of 110.047 trillion EUR"
+      "number": "5.86",
+      "description": "the potential loss of populism is the decline of the GDP per capita under populist leaders, including the climate solutions they block and the deaths of their aid cuts (problem_populism.json), so this reason causes the whole loss: 5.321 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["poverty", "reason", "hunger", "potential loss", "trillion", "EUR", "assumed"],
@@ -2123,13 +2123,13 @@
     },
     {
       "words": ["wealth concentration", "reason", "growth loss", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "1.4",
-      "description": "the potential loss of the wealth concentration is the capital misallocation and the lost demand, the growth that is lost (problem_wealth_concentration.json), so this reason causes the whole loss: 1.2722 percent of the world GDP of 110.047 trillion EUR"
+      "number": "1.21",
+      "description": "the potential loss of the wealth concentration is the capital misallocation and the lost demand, the growth that is lost (problem_wealth_concentration.json), so this reason causes the whole loss: 1.1 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["disinformation", "reason", "election interference", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "0.35",
-      "description": "the potential loss of disinformation is its effect on the quality of the political decisions (problem_disinformation.json), so this reason causes the whole loss: 0.318 percent of the world GDP of 110.047 trillion EUR"
+      "number": "1.78",
+      "description": "the potential loss of disinformation is its effect on the quality of the political decisions (problem_disinformation.json), so this reason causes the whole loss: 1.6206 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["market power", "reason", "deadweight loss", "potential loss", "trillion", "EUR", "assumed"],
@@ -2138,23 +2138,23 @@
     },
     {
       "words": ["biased information", "reason", "cost overrun", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "0.45",
-      "description": "the potential loss of the biased information is the value destroyed by public decisions taken on incomplete information, e.g. projects approved on underestimated costs (problem_biased_information.json), so this reason causes the whole loss: 0.4089 percent of the world GDP of 110.047 trillion EUR"
+      "number": "0.87",
+      "description": "the potential loss of the biased information is the value destroyed by public decisions taken on incomplete information, e.g. projects approved on underestimated costs (problem_biased_information.json), so this reason causes the whole loss: 0.7884 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["black-box AI", "reason", "mistake", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "0.22",
-      "description": "the potential loss of the black-box AI is the cost of the wrong decisions taken on an AI output that cannot be checked (problem_black_box_ai.json), so this reason causes the whole loss: 0.1999 percent of the world GDP of 110.047 trillion EUR"
+      "number": "0.45",
+      "description": "the potential loss of the black-box AI is the cost of the wrong decisions taken on an AI output that cannot be checked (problem_black_box_ai.json), so this reason causes the whole loss: 0.406224 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["citizen participation", "reason", "budget misallocation", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "0.18",
-      "description": "the potential loss of the missing citizen participation is the public money spent against the preferences of the citizens (problem_citizen_participation.json), so this reason causes the whole loss: 0.16357 percent of the world GDP of 110.047 trillion EUR"
+      "number": "0.24",
+      "description": "the potential loss of the missing citizen participation is the public money spent against the preferences of the citizens (problem_citizen_participation.json), so this reason causes the whole loss: 0.222 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["GDP mismeasurement", "reason", "GDP revision", "potential loss", "trillion", "EUR", "assumed"],
-      "number": "0.25",
-      "description": "the potential loss of the GDP mismeasurement is the steering error of the understated GDP that a revision of the national accounts corrects (problem_gdp_mismeasurement.json), so this reason causes the whole loss: 0.22718 percent of the world GDP of 110.047 trillion EUR"
+      "number": "0.28",
+      "description": "the potential loss of the GDP mismeasurement is the steering error of the understated GDP that a revision of the national accounts corrects (problem_gdp_mismeasurement.json), so this reason causes the whole loss: 0.258176 percent of the world GDP of 110.047 trillion EUR"
     },
     {
       "words": ["proprietary software", "reason", "licence cost", "potential loss", "trillion", "EUR", "assumed"],

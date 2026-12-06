@@ -6,6 +6,10 @@ add to docs/concept_paper_long_en.md that the fluid democracy can be used also f
 
 include the LateX for https://zenodo.org/records/21315000 in the repository and sync the text with docs/concept_paper_long_en.md
 
+## calculator inputs without a source
+
+the misallocation share of 2.16 % of the value that the GDP does not count (gdp_mismeasurement_loss) is assumed: no study states how much of the unseen value a policy steering by the GDP wastes per year
+
 ## calculator views
 
 ### flooting result

@@ -1,0 +1,24 @@
+---
+# only the rules for the zukunft.com folder; the vhost with the docroot, the server name and https
+# stays with the provider, and the Debian default vhost already serves /var/www/html
+- name: Add the zukunft.com rules for the docroot
+  ansible.builtin.template:
+    src: apache_zukunft.conf.j2
+    dest: /etc/apache2/conf-available/zukunft.conf
+    mode: "0644"
+  notify: Reload apache
+
+- name: Enable the zukunft.com rules
+  ansible.builtin.command: a2enconf zukunft
+  args:
+    creates: /etc/apache2/conf-enabled/zukunft.conf
+  notify: Reload apache
+
+- name: Enable the headers module for the CORS header of the web fonts
+  community.general.apache2_module:
+    name: headers
+    state: present
+  notify: Reload apache
+
+- name: Activate the apache config before the database is created
+  ansible.builtin.meta: flush_handlers

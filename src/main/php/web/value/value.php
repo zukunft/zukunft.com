@@ -60,6 +60,7 @@ include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::SANDBOX . 'sandbox_value.php';
 include_once html_paths::WORD . 'word.php';
 include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
+include_once html_paths::SHARED_CONST . 'sources.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once html_paths::SHARED_CONST_FIELDS . 'group_fields.php';
@@ -87,6 +88,7 @@ use Zukunft\ZukunftCom\main\php\web\ref\source_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
@@ -259,6 +261,17 @@ class value extends sandbox_value
     function source_id(): ?int
     {
         return $this->src?->id;
+    }
+
+    /**
+     * a value with the source "my estimates" has the user as source (see value_base::set_user_table_source),
+     * so e.g. a calculator tags it assumed and does not list the source
+     *
+     * @return bool true if the value names a source other than "my estimates"
+     */
+    function has_external_source(): bool
+    {
+        return $this->source_id() != null and $this->src->code_id != sources::TRUST_ME_BRO_CODE;
     }
 
     /**

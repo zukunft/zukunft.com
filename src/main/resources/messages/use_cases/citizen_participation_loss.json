@@ -9,7 +9,7 @@
       "description": "the page phrase of the loss calculator of citizen participation, which finds the lists and the texts of the page through citizen participation loss"
     }
   ],
-  "description": "The calculator page of the potential loss of the citizen participation row of the start page: 0.18 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.16 % that the lack of citizen participation costs. The government spending share of the world GDP (IMF Fiscal Monitor) times the share of a public budget that is spent otherwise than the citizens would choose (the shift to health and sanitation with participatory budgeting in Brazil, Gonçalves 2014) gives the misallocated spending; times the share of its value that is lost and the world GDP it gives the loss per year; the three shares are inputs with a slider.",
+  "description": "The calculator page of the potential loss of the citizen participation row of the start page: 0.24 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.22 % that the lack of citizen participation costs. The government spending share of the world GDP (IMF Fiscal Monitor) times the share of a public budget that is spent otherwise than the citizens would choose (the shift to health and sanitation with participatory budgeting in Brazil, Gonçalves 2014) gives the misallocated spending; times the share of its value that is lost and the world GDP it gives the loss per year; the three shares are inputs with a slider.",
   "words": [
     {
       "name": "citizen"
@@ -490,21 +490,21 @@
     },
     {
       "name": "citizen participation loss hint",
-      "description": "The citizen participation row of the start page shows a potential loss of 0.18 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.16 % that the lack of citizen participation costs. This page shows how the 0.16 % are built from the public money that is spent otherwise than the citizens would choose and lets you change the drivers.",
+      "description": "The citizen participation row of the start page shows a potential loss of 0.24 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.22 % that the lack of citizen participation costs. This page shows how the 0.22 % are built from the public money that is spent otherwise than the citizens would choose and lets you change the drivers.",
       "from": "citizen participation loss",
       "verb": "has a",
       "to": "calculator hint"
     },
     {
       "name": "citizen participation loss more",
-      "description": "What does it cost that the citizens have no direct say in how the public money is spent? Gonçalves compares the Brazilian municipalities with and without participatory budgeting from 1990 to 2004: where the citizens decide on a part of the budget, the municipality spends 2 to 3 percentage points more of its budget on health and sanitation, and 1 to 2 fewer infants die for every 1000 births {source:Gonçalves (2014)}. The calculator reads this shift as the share of a public budget that is spent otherwise than the citizens would choose and applies it to the government spending of the world, which is about 37 % of the world GDP {source:IMF Fiscal Monitor October 2025}. A misallocated euro still buys something; only the assumed part of its value that the citizens would have gained by their own choice is lost. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of citizen participation in trillion EUR per year, the number of the start page table. Change the three shares with the sliders.",
+      "description": "What does it cost that the citizens have no direct say in how the public money is spent? Gonçalves compares the Brazilian municipalities with and without participatory budgeting from 1990 to 2004: where the citizens decide on a part of the budget, the municipality spends 2 to 3 percentage points more of its budget on health and sanitation, and 1 to 2 fewer infants die for every 1000 births {source:Gonçalves (2014)}. The calculator reads this shift as the share of a public budget that is spent otherwise than the citizens would choose and applies it to the government spending of the world, which is about 37 % of the world GDP {source:IMF Fiscal Monitor October 2025}. A misallocated euro still buys something; only the part of its value that the citizens would have gained by their own choice is lost, for which the 24 % of the road money that went missing in Indonesian village projects is the proxy {source:Olken (2007)}. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of citizen participation in trillion EUR per year, the number of the start page table. Change the three shares with the sliders.",
       "from": "citizen participation loss",
       "verb": "has a",
       "to": "calculator more"
     },
     {
       "name": "citizen participation loss sources",
-      "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:IMF World Economic Outlook 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}",
+      "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:IMF World Economic Outlook 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}",
       "from": "citizen participation loss",
       "verb": "has a",
       "to": "calculator sources"
@@ -609,7 +609,7 @@
     },
     {
       "name": "citizen participation loss input lost value share hint",
-      "description": "A misallocated euro still buys something, but less of what the citizens need; no study states the lost part, so 17.5 % is assumed, which reproduces the 0.16 % of the start page with the other two shares",
+      "description": "A misallocated euro still buys something, but less of what the citizens need; no study states the lost part, so the 24 % of the road money that went missing in Indonesian village projects is the proxy {source:Olken (2007)}",
       "from": "citizen participation loss input lost value share",
       "verb": "has a",
       "to": "calculator hint"
@@ -674,7 +674,7 @@
     },
     {
       "name": "citizen participation loss headline hint",
-      "description": "The governments spend {result:citizen participation loss spending share:0} % of the world GDP. If {result:citizen participation loss misallocated share:1} % of it goes to other purposes than the citizens would choose, {result:citizen participation loss misallocated spending:2} % of the world GDP is misallocated. With {result:citizen participation loss lost value share:1} % of its value lost the world loses {result:citizen participation loss GDP share:2} % of its GDP or {result:citizen participation loss per year:2} trillion EUR per year. The start page table shows 0.18 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.16 %.",
+      "description": "The governments spend {result:citizen participation loss spending share:0} % of the world GDP. If {result:citizen participation loss misallocated share:1} % of it goes to other purposes than the citizens would choose, {result:citizen participation loss misallocated spending:2} % of the world GDP is misallocated. With {result:citizen participation loss lost value share:1} % of its value lost the world loses {result:citizen participation loss GDP share:2} % of its GDP or {result:citizen participation loss per year:2} trillion EUR per year. The start page table shows 0.24 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.22 %.",
       "from": "citizen participation loss headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -875,7 +875,7 @@
     },
     {
       "name": "citizen participation loss row per year hint",
-      "description": "trillion EUR per year; the start page table shows 0.18, the world GDP of 110.05 trillion EUR times 0.16 %",
+      "description": "trillion EUR per year; the start page table shows 0.24, the world GDP of 110.05 trillion EUR times 0.22 %",
       "from": "citizen participation loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -1003,6 +1003,11 @@
     }
   ],
   "sources": [
+    {
+      "name": "Olken (2007)",
+      "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. In 608 Indonesian village road projects engineers estimated the cost of the built roads independently: on average about 24 percent of the reported road expenditure was missing; announcing a central government audit reduced the missing expenditure by about 8 percentage points.",
+      "doi": "10.1086/517935"
+    },
     {
       "name": "Gonçalves (2014)",
       "description": "Gonçalves, S. (2014): The Effects of Participatory Budgeting on Municipal Expenditures and Infant Mortality in Brazil. World Development 53, 94-110. Panel of Brazilian municipalities 1990-2004: participatory budgeting increases the share of the public budget spent on health and sanitation by 2 to 3 percentage points, which is 20 to 30 percent of the sample mean of this budget share in 1990, and the municipalities that adopted it registered a drop of the infant mortality of 1 to 2 infants for every 1000, about 5 to 10 percent of the infant mortality rate in 1990.",
@@ -1145,8 +1150,8 @@
         "citizen participation loss 2026",
         "citizen participation loss lost value share"
       ],
-      "description": "the share of the value of a misallocated euro that is lost; no source states it, so it is an own assumption with low confidence, chosen so that with the other two shares the default gives the 0.16 percent of the world GDP of the start page",
-      "number": 0.175
+      "description": "the share of the value of a misallocated euro that is lost; no source states it, so the 24 percent of the road expenditure that went missing in Indonesian village projects (Olken 2007) are taken as the proxy",
+      "number": 0.24
     },
     {
       "words": [
@@ -1193,8 +1198,8 @@
         "citizen participation loss GDP share",
         "percent"
       ],
-      "number": "0.001619",
-      "note": "0.00925 * 0.175"
+      "number": "0.00222",
+      "note": "0.00925 * 0.24"
     },
     {
       "context": [
@@ -1213,8 +1218,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.178166",
-      "note": "0.001619 * 110.047109"
+      "number": "0.244305",
+      "note": "0.00222 * 110.047109"
     }
   ]
 }

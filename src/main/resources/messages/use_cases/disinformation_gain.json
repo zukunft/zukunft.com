@@ -6,7 +6,7 @@
   "selection": [
     "platform regulation gain for disinformation 2026"
   ],
-  "description": "Use case: the gain calculator of the row disinformation of the start page ranking with its solution platform regulation, the democratically legitimised, transparent and justiciable rules against disinformation on internet platforms, as shown by the system view 'Calculator' for the phrase 'platform regulation gain for disinformation 2026'. The page takes the potential loss of disinformation of the start page table, 0.35 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the loss that spreads over the platforms that the rules cover, the share of it that the enforced rules remove and the probability that such rules are in place for the internet users of the whole world. With the default drivers the loss reduction is the 10 percent of the start page and the potential gain the 0.035 trillion EUR per year that the table shows as 0.04.",
+  "description": "Use case: the gain calculator of the row disinformation of the start page ranking with its solution platform regulation, the democratically legitimised, transparent and justiciable rules against disinformation on internet platforms, as shown by the system view 'Calculator' for the phrase 'platform regulation gain for disinformation 2026'. The page takes the potential loss of disinformation of the start page table, 1.78 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the loss that spreads over the platforms that the rules cover, the share of it that the enforced rules remove and the probability that such rules are in place for the internet users of the whole world. With the default drivers the loss reduction is the 10 percent of the start page and the potential gain the 0.18 trillion EUR per year of the table.",
   "words": [
     {
       "name": "zukunft.com"
@@ -584,7 +584,7 @@
     },
     {
       "name": "platform regulation gain for disinformation assumption potential loss hint",
-      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the assumed 0.318 % of it that disinformation costs per year through its effect on the quality of political decisions; the loss calculator of disinformation explains it",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 1.62 % of it that disinformation costs per year through its effect on the quality of political decisions; the loss calculator of disinformation explains it",
       "from": "platform regulation gain for disinformation assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -604,7 +604,7 @@
     },
     {
       "name": "platform regulation gain for disinformation headline hint",
-      "description": "The platform regulation avoids {result:platform regulation gain for disinformation loss reduction:1} % of the potential loss of disinformation of {result:platform regulation gain for disinformation potential loss:2} trillion EUR per year, a potential gain of {result:platform regulation gain for disinformation potential gain:3} trillion EUR per year: {result:platform regulation gain for disinformation reach:0} % of the loss spreads over the covered platforms, the rules remove {result:platform regulation gain for disinformation effect:0} % of it, and they are in place with a probability of {result:platform regulation gain for disinformation fulfillment probability:0} %. With the default drivers this is the 0.035 trillion EUR per year that the start page table shows rounded as 0.04.",
+      "description": "The platform regulation avoids {result:platform regulation gain for disinformation loss reduction:1} % of the potential loss of disinformation of {result:platform regulation gain for disinformation potential loss:2} trillion EUR per year, a potential gain of {result:platform regulation gain for disinformation potential gain:3} trillion EUR per year: {result:platform regulation gain for disinformation reach:0} % of the loss spreads over the covered platforms, the rules remove {result:platform regulation gain for disinformation effect:0} % of it, and they are in place with a probability of {result:platform regulation gain for disinformation fulfillment probability:0} %. With the default drivers this is the 0.18 trillion EUR per year of the start page table.",
       "from": "platform regulation gain for disinformation headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -792,7 +792,7 @@
     },
     {
       "name": "platform regulation gain for disinformation row potential gain hint",
-      "description": "the potential loss times the loss reduction of {result:platform regulation gain for disinformation loss reduction:1} %; 0.035, shown as 0.04 in the start page table",
+      "description": "the potential loss times the loss reduction of {result:platform regulation gain for disinformation loss reduction:1} %; 0.18 in the start page table",
       "from": "platform regulation gain for disinformation row potential gain",
       "verb": "has a",
       "to": "calculator hint"
@@ -1067,8 +1067,8 @@
         "platform regulation gain for disinformation 2026",
         "platform regulation gain for disinformation potential loss"
       ],
-      "description": "the potential loss of disinformation per year of the start page table: the world GDP of 110.047109 trillion EUR times the assumed 0.318 percent that disinformation costs per year (problem_disinformation.json), rounded to 0.35 as the table shows it and uses it for the gain",
-      "number": 0.35
+      "description": "the potential loss of disinformation per year of the start page table: the world GDP of 110.047109 trillion EUR times the 1.6206 percent that disinformation costs per year by the loss calculator of disinformation (problem_disinformation.json), 1.78342, rounded as the table shows it, so that it fits the steps of the slider",
+      "number": 1.78
     }
   ],
   "calc-validation": [
@@ -1123,8 +1123,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.035",
-      "note": "0.35 * 0.1"
+      "number": "0.178",
+      "note": "1.78 * 0.1"
     }
   ]
 }
