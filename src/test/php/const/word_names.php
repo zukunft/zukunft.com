@@ -200,7 +200,7 @@ class word_names
     const int HIGH_ID = 304;
     // the confidence that the range of a value contains the true value
     const string CONFIDENCE = 'confidence';
-    const int CONFIDENCE_ID = 409;
+    const int CONFIDENCE_ID = 410;
     // the problems and solutions of solution_prio.json that are a word, not a triple
     // with the description of the import, which the start page shows as the tooltip
     const string DISINFORMATION = 'disinformation';
@@ -220,7 +220,7 @@ class word_names
     const string TRILLION = 'trillion';
     const int TRILLION_ID = 365;
     const string USD = 'USD';
-    const int USD_ID = 542;
+    const int USD_ID = 543;
     // the chart types of solution_prio.json and the tiers they are assigned to (see triples::SYSTEM_CHART_TYPE)
     const string DEFAULT = 'default';
     const int DEFAULT_ID = 296;
@@ -229,20 +229,20 @@ class word_names
     const string MINOR = 'minor';
     const int MINOR_ID = 354;
     const string ALTERNATIVE = 'alternative';
-    const int ALTERNATIVE_ID = 461;
+    const int ALTERNATIVE_ID = 462;
     // the reason column of the start page ranking (see triple_names::COLUMN_REASON)
     const string REASON = 'reason';
-    const int REASON_ID = 469;
+    const int REASON_ID = 470;
 
     // words from import file company.json used for the start page in order of appearance
     const string SALES = 'sales';
-    const int SALES_ID = 696;
+    const int SALES_ID = 697;
     const string CASH = 'cash';
-    const int CASH_ID = 697;
+    const int CASH_ID = 698;
     const string STATEMENT = 'statement';
-    const int STATEMENT_ID = 698;
+    const int STATEMENT_ID = 699;
     const string PARTS = 'parts';
-    const int PARTS_ID = 700;
+    const int PARTS_ID = 701;
     const string INCOME = 'income';
     const int INCOME_ID = 396;
     const string TAX = 'tax';
@@ -279,26 +279,26 @@ class word_names
     // the unit of the original quantity of a holding of the split walk e.g. LISP original shares
     const string SHARES = 'shares';
     const string YEAR_2013 = '2013';
-    const int YEAR_2013_ID = 476;
+    const int YEAR_2013_ID = 477;
     const string YEAR_2014 = '2014';
-    const int YEAR_2014_ID = 477;
+    const int YEAR_2014_ID = 478;
     const string YEAR_2015 = '2015';
-    const int YEAR_2015_ID = 478;
+    const int YEAR_2015_ID = 479;
     const string YEAR_2016 = '2016';
-    const int YEAR_2016_ID = 479;
+    const int YEAR_2016_ID = 480;
     const string YEAR_2017 = '2017';
-    const int YEAR_2017_ID = 480;
+    const int YEAR_2017_ID = 481;
     const string YEAR_2018 = '2018';
-    const int YEAR_2018_ID = 481;
+    const int YEAR_2018_ID = 482;
 
     // words from import test file companies.json used for the start page in order of appearance
     const string COMPANY = 'company';
     const string COMPANY_COM = 'legal entity made up of an association of people for the purpose of carrying on a commercial or industrial enterprise';
     const int COMPANY_ID = 271;
     const string ABB = 'ABB';
-    const int ABB_ID = 694;
+    const int ABB_ID = 695;
     const string VESTAS = 'Vestas';
-    const int VESTAS_ID = 695;
+    const int VESTAS_ID = 696;
 
     const string TEXT = 'text';
     const string HTML = 'html';
@@ -315,7 +315,7 @@ class word_names
     const string PROFIT = 'profit';
     const string GROSS = 'gross';
     const string COST = 'cost';
-    const int COST_ID = 407;
+    const int COST_ID = 408;
     const string REVENUE = 'revenue';
     // the parts of the concepts that the base setup defines as a triple, so that the XBRL import
     // re-declares the triple instead of joining the two tokens with "and" (import_convert_xbrl::CONCEPT_TRIPLES)
@@ -365,25 +365,25 @@ class word_names
     const int HOUR_ID = 102;
     const string YEAR_2020_COM = 'the year 2020';
     const string YEAR_2021 = '2021';
-    const int YEAR_2021_ID = 751;
+    const int YEAR_2021_ID = 752;
     const string YEAR_2022 = '2022';
-    const int YEAR_2022_ID = 540;
+    const int YEAR_2022_ID = 541;
     const string YEAR_2023 = '2023';
-    const int YEAR_2023_ID = 750;
+    const int YEAR_2023_ID = 751;
     const string YEAR_2024 = '2024';
     const int YEAR_2024_ID = 373;
     const string YEAR_2025 = '2025';
-    const int YEAR_2025_ID = 749;
+    const int YEAR_2025_ID = 750;
     const string YEAR_2026 = '2026';
-    const int YEAR_2026_ID = 748;
+    const int YEAR_2026_ID = 749;
     const string YEAR_2027 = '2027';
-    const int YEAR_2027_ID = 747;
+    const int YEAR_2027_ID = 748;
     const string YEAR_2028 = '2028';
-    const int YEAR_2028_ID = 746;
+    const int YEAR_2028_ID = 747;
     const string YEAR_2029 = '2029';
-    const int YEAR_2029_ID = 745;
+    const int YEAR_2029_ID = 746;
     const string YEAR_2030 = '2030';
-    const int YEAR_2030_ID = 744;
+    const int YEAR_2030_ID = 745;
     const string LIGHT = 'light';
     const int LIGHT_ID = 84;
     const string SPEED = 'speed';
@@ -435,18 +435,18 @@ class word_names
     const string ANNUAL = 'annual';
     const int ANNUAL_ID = 370;
     const string EURO = 'Euro';
-    const int EURO_ID = 531;
+    const int EURO_ID = 532;
     const string EURO_COM = 'The euro (symbol: €; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.';
     const string DOLLAR = '$';
-    const int DOLLAR_ID = 544;
+    const int DOLLAR_ID = 545;
     const string EURO_SIGN = '€';
-    const int EURO_SIGN_ID = 546;
+    const int EURO_SIGN_ID = 547;
     // the words of the share unit of use_cases/pv_lifetime_balance.json
     const string SHARE = 'share';
     const int SHARE_ID = 398;
     const string RATIO = 'ratio';
-    const int RATIO_ID = 412;
-    const int CURRENCY_ID = 494;
+    const int RATIO_ID = 413;
+    const int CURRENCY_ID = 495;
     const string US = 'US';
     // the words of the test import file travel_scoring_value_list.json, selected by the name only
     // because the file is test data that the initial load imports after the pinned seed data

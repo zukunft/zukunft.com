@@ -1,0 +1,12 @@
+---
+# the ansible collections that the role uses, with their own version numbers (the php version is checked by the role)
+# install with: ansible-galaxy collection install -r requirements.yml
+collections:
+  - name: community.postgresql
+    version: ">=3.0.0"
+  # only used for zukunft_db mariadb
+  - name: community.mysql
+    version: ">=3.0.0"
+  # 8.1.0 is the first collection version with the option add_mode of the module git_config
+  - name: community.general
+    version: ">=8.1.0"

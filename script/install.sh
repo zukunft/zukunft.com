@@ -161,7 +161,8 @@ checkDb() {
     if [[ "$DB" == "postgres" ]]; then
         echo -e "${GREEN}using postgres database${NC}"
     else
-        if [[ "$DB" == "mysql" ]]; then
+        # the same spelling as env.php expects
+        if [[ "$DB" == "MySQL" ]]; then
         echo -e "${GREEN}using mysql database${NC}"
         else
             echo -e "\n${RED}database $DB not yet possible.${NC}"

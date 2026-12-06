@@ -124,10 +124,14 @@ class system_views_read_tests
     // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost without the reserve and the change
     // of the average electricity cost in Rp/kWh incl. the reserve, of the construction cost and the cost of capital of
     // the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
-    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.43)';
-    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.34)';
-    // the change of the average electricity cost of the inputs in the text of the verdict no of the Swiss NPP vote
-    const string NPP_VERDICT_TEXT = 'The average electricity cost rises by 0.43 Rp/kWh';
+    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.27)';
+    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.50)';
+    // the change of the average electricity cost of the inputs in the text of the verdict undecided of the Swiss NPP
+    // vote, just within the threshold of 0.3 Rp/kWh, so the BAK base case is at the border of undecided and no
+    const string NPP_VERDICT_TEXT = 'The difference of 0.27 Rp/kWh is within your threshold of 0.30 Rp/kWh';
+    // the verdict items of the Swiss NPP vote (html_page_diff::add_verdict_items)
+    const string NPP_VERDICT_YES = html_page_diff::KIND_VERDICT . ': Yes - under your assumptions a new plant lowers the cost';
+    const string NPP_VERDICT_UNDECIDED = html_page_diff::KIND_VERDICT . ': Undecided on cost - decide on the other arguments';
     // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
     const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
@@ -1593,11 +1597,22 @@ class system_views_read_tests
             $sample = $brw->page_copy($sample_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
             $page = $brw->page_copy($page_html, test_files::NPP_CH_VOTE_SENSITIVITY_CASES, test_files::USE_CASE_CASES);
             $page_rows = [];
+            $page_cases = [];
             foreach (test_files::NPP_CASES as $case) {
                 $page_items = $this->assert_sample_case($t, $brw, $sample, $page, test_files::NPP_CH_VOTE_SAMPLE,
                     test_files::NPP_CH_VOTE_JS, test_files::NPP_CASE_DIFF_PREFIX, $case, true);
                 $page_rows[$case] = $this->row_items($page_items);
+                $page_cases[$case] = $page_items;
             }
+            // the optimistic preset is on the yes side of the scale and the BAK base case just within the threshold
+            // (NPP_VERDICT_TEXT)
+            $test_name = 'the optimistic preset of the NPP vote says yes';
+            $t->assert_key_exists($test_name, self::NPP_VERDICT_YES, $page_cases[test_files::NPP_CASE_OPTIMISTIC]);
+            $test_name = '... and the BAK base case undecided';
+            $t->assert_key_exists($test_name, self::NPP_VERDICT_UNDECIDED, $page_cases[test_files::NPP_CASE_BASE]);
+            // negative: the BAK base case is no yes
+            $test_name = '... but not yes';
+            $t->assert_key_not_exists($test_name, self::NPP_VERDICT_YES, $page_cases[test_files::NPP_CASE_BASE]);
             $test_name = 'the generated NPP vote page shows its rows without a preset';
             $unchanged_html = $this->page_case($brw, $page, self::CASE_UNCHANGED)[self::CASE_PAGE];
             $unchanged = $this->row_items($hpd->page_items($unchanged_html));

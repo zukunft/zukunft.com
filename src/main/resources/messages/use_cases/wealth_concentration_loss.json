@@ -9,7 +9,7 @@
       "description": "the page phrase of the loss calculator of wealth concentration, which finds the lists and the texts of the page through wealth concentration loss"
     }
   ],
-  "description": "The calculator page of the potential loss of the wealth concentration row of the start page: the growth of the GDP that is lost each year because the inequality is above a reference level, the growth lost per Gini point times the Gini points above the reference, applied to the world GDP. The income Gini is the measured proxy of the wealth concentration. With the default inputs it reproduces the 1.4 trillion EUR per year of the start page, 110.05 trillion EUR times 1.27 percent.",
+  "description": "The calculator page of the potential loss of the wealth concentration row of the start page: the growth of the GDP that is lost each year because the inequality is above a reference level, the growth lost per Gini point times the Gini points above the reference, applied to the world GDP. The income Gini is the measured proxy of the wealth concentration and the reference is the net Gini above which more inequality lowers the GDP per capita. With the default inputs it gives the 1.21 trillion EUR per year of the start page, 110.05 trillion EUR times 1.1 percent.",
   "words": [
     {
       "name": "zukunft.com"
@@ -447,7 +447,7 @@
     },
     {
       "name": "wealth concentration loss hint",
-      "description": "A high inequality lowers the growth of the economy, because the poorer families invest less in the education of their children and the periods of growth end sooner. The page estimates the growth lost each year from the Gini points above a low reference level. With the default inputs it gives the 1.4 trillion EUR per year of the wealth concentration row of the start page: 1.27 % of the world GDP of 110.05 trillion EUR.",
+      "description": "A high inequality lowers the growth of the economy, because the poorer families invest less in the education of their children and the periods of growth end sooner. The page estimates the growth lost each year from the Gini points above the level from which more inequality lowers the GDP. With the default inputs it gives the 1.21 trillion EUR per year of the wealth concentration row of the start page: 1.1 % of the world GDP of 110.05 trillion EUR.",
       "from": "wealth concentration loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -506,7 +506,7 @@
     },
     {
       "name": "wealth concentration loss input reference Gini coefficient hint",
-      "description": "The inequality that costs no growth, about the level of the most equal countries; assumed so that the default gives the 1.4 trillion EUR per year of the start page; 30, the Gini above which the mortality rises faster {source:Kondo et al. (2009)}, gives 0.88 trillion EUR",
+      "description": "The inequality that costs no growth: 27, the net Gini above which more inequality lowers the GDP per capita {source:Grigoli & Robles (2017)}, gives the 1.21 trillion EUR per year of the start page; 30, the Gini above which the mortality rises faster {source:Kondo et al. (2009)}, gives 0.88 trillion EUR; 25.28, about the level of the most equal countries, gives 1.4 trillion EUR",
       "from": "wealth concentration loss input reference Gini coefficient",
       "verb": "has a",
       "to": "calculator hint"
@@ -687,7 +687,7 @@
     },
     {
       "name": "wealth concentration loss row per year hint",
-      "description": "trillion EUR: the world GDP times the loss share; with the default inputs 1.4 = 110.05 times 1.27 %, the number of the wealth concentration row of the start page",
+      "description": "trillion EUR: the world GDP times the loss share; with the default inputs 1.21 = 110.05 times 1.1 %, the number of the wealth concentration row of the start page",
       "from": "wealth concentration loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -732,7 +732,7 @@
     },
     {
       "name": "wealth concentration loss note estimates",
-      "description": "The growth lost per Gini point differs between the studies: 0.1 percentage points per year in a panel of rich and poor countries {source:Ostry, Berg & Tsangarides (2014)} and about 0.12 in the OECD countries, where the rise of the inequality 1985-2005 cost between 6 and 10 percentage points of the cumulative growth 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. The OECD finds no evidence that the pulling away of the high incomes harms the growth; the loss comes from the gap between the low incomes and the rest. The 1.27 % of the world GDP of the start page lies between the cautious reference of 30 and the low inequality of the most equal countries.",
+      "description": "The growth lost per Gini point differs between the studies: 0.1 percentage points per year in a panel of rich and poor countries {source:Ostry, Berg & Tsangarides (2014)} and about 0.12 in the OECD countries, where the rise of the inequality 1985-2005 cost between 6 and 10 percentage points of the cumulative growth 1990-2010 {source:OECD (2014) Focus on Inequality and Growth}. The OECD finds no evidence that the pulling away of the high incomes harms the growth; the loss comes from the gap between the low incomes and the rest. The 1.1 % of the world GDP of the start page use the reference of 27, which lies between the cautious reference of 30 and the low inequality of the most equal countries.",
       "from": "wealth concentration loss notes",
       "verb": "has a",
       "to": "growth loss"
@@ -810,6 +810,12 @@
       "name": "Kondo et al. (2009)",
       "description": "Kondo, N., Sembajwe, G., Kawachi, I., van Dam, R. M., Subramanian, S. V., Yamagata, Z. (2009): Income inequality, mortality, and self rated health: meta-analysis of multilevel studies. BMJ 339, b4471. The cohort relative risk of mortality per 0.05 unit increase of the Gini coefficient is 1.08 (95 percent confidence interval 1.06 to 1.10), stronger above a Gini of 0.3; if the relation is causal, upwards of 1.5 million deaths or 9.6 percent of the adult mortality could be averted in 30 OECD countries by levelling the Gini coefficient below 0.3; the excess risks are 3 percent in Japan, 11 percent in the United States and 38 percent in Mexico.",
       "doi": "10.1136/bmj.b4471"
+    },
+    {
+      "name": "Grigoli & Robles (2017)",
+      "description": "Grigoli, F., Robles, A. (2017): Inequality Overhang. IMF Working Paper WP/17/76. Above a net Gini of about 27 more inequality lowers the real GDP per capita, below it the effect can be positive; the paper states the threshold of a level relationship and no growth loss per Gini point.",
+      "doi": "10.5089/9781475589634.001",
+      "url": "https://www.imf.org/en/publications/wp/issues/2017/03/28/inequality-overhang-44774"
     },
     {
       "name": "IMF World Economic Outlook 2024",
@@ -913,12 +919,12 @@
     },
     {
       "words": [
-        "assumed",
         "wealth concentration loss 2026",
         "wealth concentration loss reference Gini coefficient"
       ],
-      "description": "no source states the Gini index without growth loss; about the level of the most equal countries, tuned so that the default inputs reproduce the 1.4 trillion EUR per year of the wealth concentration row of the start page",
-      "number": 25.28
+      "source": "Grigoli & Robles (2017)",
+      "description": "the net Gini of about 27 above which more inequality lowers the real GDP per capita; the paper states the threshold of a level relationship, which the page uses as the Gini index without growth loss",
+      "number": 27
     },
     {
       "words": [
@@ -947,7 +953,6 @@
     {
       "context": [
         "wealth concentration loss 2026",
-        "assumed",
         "wealth concentration loss Gini coefficient",
         "wealth concentration loss reference Gini coefficient"
       ],
@@ -956,8 +961,8 @@
         "wealth concentration loss 2026",
         "wealth concentration loss Gini excess"
       ],
-      "number": "12.72",
-      "note": "max( 38 - 25.28 ; 0 )"
+      "number": "11",
+      "note": "max( 38 - 27 ; 0 )"
     },
     {
       "context": [
@@ -972,8 +977,8 @@
         "wealth concentration loss share",
         "percent"
       ],
-      "number": "0.01272",
-      "note": "0.001 * 12.72"
+      "number": "0.011",
+      "note": "0.001 * 11"
     },
     {
       "context": [
@@ -992,8 +997,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "1.399799",
-      "note": "110.047109 * 0.01272"
+      "number": "1.210518",
+      "note": "110.047109 * 0.011"
     }
   ]
 }

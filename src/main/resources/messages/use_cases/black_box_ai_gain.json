@@ -6,7 +6,7 @@
   "selection": [
     "public AI gain for black-box AI 2026"
   ],
-  "description": "Use case: the gain calculator of the row black-box AI of the start page ranking with its solution public AI, the AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules, as shown by the system view 'Calculator' for the phrase 'public AI gain for black-box AI 2026'. The page takes the potential loss of black-box AI of the start page table, 0.22 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the wrong decisions that are taken on AI output without evaluating it (University of Melbourne and KPMG 2025), the share of the errors of an AI system that disappears once the system is open to a public audit (Raji and Buolamwini 2019) and the share of the AI use with societal decision relevance that public AI reaches. With the default drivers the loss reduction is about the 50 percent of the start page and the potential gain the 0.11 trillion EUR per year of the table.",
+  "description": "Use case: the gain calculator of the row black-box AI of the start page ranking with its solution public AI, the AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules, as shown by the system view 'Calculator' for the phrase 'public AI gain for black-box AI 2026'. The page takes the potential loss of black-box AI of the start page table, 0.45 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the wrong decisions that are taken on AI output without evaluating it (University of Melbourne and KPMG 2025), the share of the errors of an AI system that disappears once the system is open to a public audit (Raji and Buolamwini 2019) and the share of the AI use with societal decision relevance that public AI reaches. With the default drivers the loss reduction is about the 50 percent of the start page and the potential gain the 0.23 trillion EUR per year of the table.",
   "words": [
     {
       "name": "zukunft.com"
@@ -493,7 +493,7 @@
     },
     {
       "name": "public AI gain for black-box AI more",
-      "description": "The start page counts the potential loss of black-box AI at about 0.2 % of the world GDP, 0.22 trillion EUR per year: the cost of the wrong decisions taken on the output of AI systems whose training data, source code and accountability stay hidden. It names as its solution public AI: the AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules. This page builds the share of the loss that the solution avoids from three drivers. A wrong decision passes when the AI output is used without evaluating it: 66 % of the people in a survey in 47 countries rely on AI output without evaluating the information it provides {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. An open system can be audited, and a public audit removes errors: after the public naming of their errors the three audited facial analysis systems cut their overall error by 64 % to 92 % within seven months {source:Raji and Buolamwini 2019}. And public AI has to reach the AI use with societal decision relevance. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
+      "description": "The start page counts the potential loss of black-box AI at about 0.41 % of the world GDP, 0.45 trillion EUR per year: the cost of the wrong decisions taken on the output of AI systems whose training data, source code and accountability stay hidden. It names as its solution public AI: the AI systems with societal decision relevance organised as a public good with disclosed training data, open source availability and clear liability rules. This page builds the share of the loss that the solution avoids from three drivers. A wrong decision passes when the AI output is used without evaluating it: 66 % of the people in a survey in 47 countries rely on AI output without evaluating the information it provides {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. An open system can be audited, and a public audit removes errors: after the public naming of their errors the three audited facial analysis systems cut their overall error by 64 % to 92 % within seven months {source:Raji and Buolamwini 2019}. And public AI has to reach the AI use with societal decision relevance. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "public AI gain for black-box AI",
       "verb": "has a",
       "to": "calculator more"
@@ -636,7 +636,7 @@
     },
     {
       "name": "public AI gain for black-box AI assumption potential loss hint",
-      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.2 % of it that the wrong decisions taken on black-box AI output are assumed to cost per year; its own loss calculator explains it",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.41 % of it that the wrong decisions taken on black-box AI output cost per year; its own loss calculator explains it",
       "from": "public AI gain for black-box AI assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -656,7 +656,7 @@
     },
     {
       "name": "public AI gain for black-box AI headline hint",
-      "description": "Public AI avoids {result:public AI gain for black-box AI loss reduction:1} % of the potential loss of black-box AI of {result:public AI gain for black-box AI potential loss:2} trillion EUR per year, a potential gain of {result:public AI gain for black-box AI potential gain:2} trillion EUR per year: {result:public AI gain for black-box AI unchecked share:0} % of the wrong decisions are taken on unchecked AI output, a public audit removes {result:public AI gain for black-box AI audit effect:0} % of the errors behind them, and public AI reaches {result:public AI gain for black-box AI reach:0} % of the AI use with societal decision relevance. With the default drivers the gain is the 0.11 trillion EUR per year of the start page table.",
+      "description": "Public AI avoids {result:public AI gain for black-box AI loss reduction:1} % of the potential loss of black-box AI of {result:public AI gain for black-box AI potential loss:2} trillion EUR per year, a potential gain of {result:public AI gain for black-box AI potential gain:2} trillion EUR per year: {result:public AI gain for black-box AI unchecked share:0} % of the wrong decisions are taken on unchecked AI output, a public audit removes {result:public AI gain for black-box AI audit effect:0} % of the errors behind them, and public AI reaches {result:public AI gain for black-box AI reach:0} % of the AI use with societal decision relevance. With the default drivers the gain is the 0.23 trillion EUR per year of the start page table.",
       "from": "public AI gain for black-box AI headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -1122,8 +1122,8 @@
         "public AI gain for black-box AI 2026",
         "public AI gain for black-box AI potential loss"
       ],
-      "description": "the potential loss of black-box AI per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.1999 percent that the wrong decisions taken on unverifiable AI output cost per year (problem_black_box_ai.json), rounded as the table shows it",
-      "number": 0.22
+      "description": "the potential loss of black-box AI per year of the start page table: the world GDP of 110.047109 trillion times the 0.406224 percent that the wrong decisions taken on unverifiable AI output cost per year as calculated by the loss calculator of black-box AI, 0.447038 trillion EUR, rounded to the step of the slider",
+      "number": 0.45
     },
     {
       "words": [
@@ -1188,8 +1188,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.110352",
-      "note": "0.22 * 0.5016"
+      "number": "0.22572",
+      "note": "0.45 * 0.5016"
     }
   ]
 }

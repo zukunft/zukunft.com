@@ -76,7 +76,9 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value as sandbox_value_ui;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
@@ -101,6 +103,10 @@ use DateTime;
 
 class value_tests
 {
+    // the id of the word converted in the api json of a value, above the ids of the other phrases of the value
+    const int CONVERTED_PHRASE_ID = 9001;
+    // the description of a converted value, which names the conversion
+    const string CONVERTED_DESCRIPTION = 'in USD of 2022 at purchasing power parities';
 
     function run(test_cleanup $t): void
     {
@@ -1235,6 +1241,29 @@ class value_tests
         $t->assert($test_name, $val_ui->value_edit($msg_ui), '<a href="' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_DEFAULT_ID . '&amp;id=5">3.14</a>' . $val_ui->quality_mark());
         $test_name = '... with the mark of the missing source';
         $t->assert_text_contains($test_name, $val_ui->quality_mark(), msg_id::QUALITY_MARK_NO_SOURCE->text());
+        // negative: a value that is not converted has no note
+        $test_name = '... but without the note of a converted number';
+        $t->assert($test_name, $val_ui->note_mark(), '');
+        // a number in another unit, currency or price base than the page has the note with its description
+        $test_name = 'a converted value has the note';
+        $cnv_json = json_decode($val->api_json([api_types::INCL_PHRASES]), true);
+        $cnv_json[json_fields::PHRASES][] = [
+            json_fields::ID => self::CONVERTED_PHRASE_ID,
+            json_fields::NAME => words::CONVERTED,
+            json_fields::OBJECT_CLASS => json_fields::CLASS_WORD
+        ];
+        $cnv_json[json_fields::DESCRIPTION] = self::CONVERTED_DESCRIPTION;
+        $cnv_ui = new value_ui(json_encode($cnv_json));
+        $t->assert_text_contains($test_name, $cnv_ui->note_mark(), sandbox_value_ui::QUALITY_MARK_CONVERTED . '</span>');
+        $test_name = '... with the description that names the conversion as the tooltip';
+        $t->assert_text_contains($test_name, $cnv_ui->note_mark(), self::CONVERTED_DESCRIPTION);
+        $test_name = '... also behind the quality mark';
+        $t->assert_text_contains($test_name, $cnv_ui->quality_mark(), self::CONVERTED_DESCRIPTION);
+        // negative: without a description the tooltip explains the note in general
+        $test_name = 'a converted value without a description explains the note in general';
+        unset($cnv_json[json_fields::DESCRIPTION]);
+        $cnv_plain = new value_ui(json_encode($cnv_json));
+        $t->assert_text_contains($test_name, $cnv_plain->note_mark(), msg_id::QUALITY_MARK_CONVERTED->text());
 
         $t->subheader($ts . 'convert and api');
 

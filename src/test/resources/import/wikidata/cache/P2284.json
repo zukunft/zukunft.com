@@ -4,8 +4,8 @@
             "pageid": 23451809,
             "ns": 120,
             "title": "Property:P2284",
-            "lastrevid": 2546116988,
-            "modified": "2026-09-15T09:14:28Z",
+            "lastrevid": 2578289309,
+            "modified": "2026-12-05T18:32:44Z",
             "type": "property",
             "datatype": "quantity",
             "id": "P2284",
@@ -374,7 +374,7 @@
                 },
                 "el": {
                     "language": "el",
-                    "value": "δημοσιευμένη τιμή που καταγράφεται ή καταβάλλεται για ένα προϊόν"
+                    "value": "δημοσιευμένο κόστος που καταγράφεται ή καταβάλλεται για ένα προϊόν"
                 },
                 "uk": {
                     "language": "uk",
@@ -788,6 +788,20 @@
                     {
                         "language": "kaa",
                         "value": "cena"
+                    }
+                ],
+                "el": [
+                    {
+                        "language": "el",
+                        "value": "κόστος"
+                    },
+                    {
+                        "language": "el",
+                        "value": "αξία"
+                    },
+                    {
+                        "language": "el",
+                        "value": "ισοτιμία"
                     }
                 ]
             },

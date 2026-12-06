@@ -519,6 +519,27 @@ class test_formulas extends test_objects
     }
 
     /**
+     * @return formula_list_ui the web formulas that scale a number in billion or trillion to one like the preloaded
+     *                         scaling formulas of solution_prio.json
+     */
+    function formula_list_scaling_ui(): formula_list_ui
+    {
+        $lst = new formula_list_ui();
+        $scl_lst = [
+            [formula_names::SCALE_BIL_TO_ONE_ID, formula_names::SCALE_BIL_TO_ONE, formula_names::SCALE_BIL_TO_ONE_EXP],
+            [formula_names::SCALE_TRILLION_TO_ONE_ID, formula_names::SCALE_TRILLION_TO_ONE, formula_names::SCALE_TRILLION_TO_ONE_EXP],
+        ];
+        foreach ($scl_lst as [$id, $name, $exp]) {
+            $frm = new formula_ui();
+            $frm->set_id($id);
+            $frm->set_name($name);
+            $frm->set_usr_text($exp);
+            $lst->add($frm, new user_message_ui()); // a test builder is an entry point, so it creates the message
+        }
+        return $lst;
+    }
+
+    /**
      * @return formula_list_ui the web formula "annual damage in money", which calculates the
      *         potential loss of a problem of the start page from its annual share of the world GDP
      */

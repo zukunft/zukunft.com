@@ -111,6 +111,8 @@ class files
      */
 
     const string CACHE_CONFIG = 'cfg';
+    // the words and triples of the main data that the converters use (known_phrases::main_data)
+    const string CACHE_KNOWN_PHRASES = 'known_phrases' . self::JSON;
 
     /*
      * db config

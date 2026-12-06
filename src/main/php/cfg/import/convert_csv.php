@@ -673,7 +673,11 @@ class convert_csv
         $result = [];
         foreach ($used as $name) {
             $is_triple = (array_key_exists($name, $this->triples) or in_array($name, $written_names));
-            $known = ($is_triple or array_key_exists($name, $this->words)) ? [] : $this->known_triple($name);
+            // only a name that the definition does not declare can be a triple of the main data
+            $known = [];
+            if (!$is_triple and !array_key_exists($name, $this->words)) {
+                $known = $this->known_triple($name);
+            }
             if ($known != []) {
                 $description = $row_words[$name] ?? null;
                 if ($description !== null) {

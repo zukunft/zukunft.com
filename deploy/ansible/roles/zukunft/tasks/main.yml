@@ -1,0 +1,47 @@
+---
+# the zukunft.com specific steps of script/install.sh, so a change of the install process goes into both;
+# a provider playbook can switch off the parts it manages itself or call one part with tasks_from
+
+- name: Check that the branch matches the environment
+  ansible.builtin.assert:
+    that:
+      - "zukunft_branch == {'prod': 'master', 'test': 'release', 'dev': 'develop'}[zukunft_env]"
+      - not (zukunft_env == 'prod' and zukunft_run_tests)
+      - zukunft_db in ['postgres', 'mariadb']
+    fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested and the database must be postgres or mariadb"
+  tags: [zukunft]
+
+- name: Install the packages
+  ansible.builtin.import_tasks: packages.yml
+  when: zukunft_manage_packages
+  tags: [zukunft, zukunft_packages]
+
+- name: Create the database user and the database
+  ansible.builtin.import_tasks: database.yml
+  when: zukunft_manage_database
+  tags: [zukunft, zukunft_database]
+
+- name: Install the program and its configuration
+  ansible.builtin.import_tasks: program.yml
+  tags: [zukunft, zukunft_program]
+
+- name: Add the zukunft.com rules to apache
+  ansible.builtin.import_tasks: apache.yml
+  when: zukunft_manage_apache
+  tags: [zukunft, zukunft_apache]
+
+- name: Create the tables and the initial users
+  ansible.builtin.import_tasks: setup.yml
+  tags: [zukunft, zukunft_setup]
+
+- name: Install the backend job scheduler
+  ansible.builtin.import_tasks: jobs.yml
+  when: zukunft_manage_jobs
+  tags: [zukunft, zukunft_jobs]
+
+- name: Run all tests, which recreates the database and takes about an hour
+  ansible.builtin.command: php {{ zukunft_www_root }}/test/test.php
+  async: 7200
+  poll: 60
+  when: zukunft_run_tests
+  tags: [zukunft, zukunft_tests]

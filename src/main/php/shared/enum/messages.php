@@ -2090,6 +2090,8 @@ enum messages: string
     case QUALITY_MARK_ASSUMED = 'quality_mark_assumed';
     case QUALITY_MARK_NO_SOURCE = 'quality_mark_no_source';
     case QUALITY_MARK_PEER_REVIEWED = 'quality_mark_peer_reviewed';
+    // the tooltip of the note of a converted number without a description (sandbox_value::note_mark)
+    case QUALITY_MARK_CONVERTED = 'quality_mark_converted';
     // the last line of the tooltip of a result, because the link leads to the page of the result
     case RESULT_TOOLTIP_DETAILS = 'result_tooltip_details';
     // the tag behind the label of an assumption field: a number with a source or an estimate
@@ -3503,6 +3505,8 @@ enum messages: string
     case NAVBAR_LIGHT_MODE = 'navbar_light_mode';
     case NAVBAR_LIGHT_MODE_TIP = 'navbar_light_mode_tip';
     case NAVBAR_SETTINGS = 'navbar_settings';
+    // the job dashboard of a logged-in user (views::USER_JOBS_ID, see system_page::user_jobs)
+    case NAVBAR_JOBS = 'navbar_jobs';
     case NAVBAR_DASHBOARD = 'navbar_dashboard';
     case NAVBAR_LOGOUT = 'navbar_logout';
 

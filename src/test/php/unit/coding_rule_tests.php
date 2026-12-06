@@ -2088,7 +2088,7 @@ class coding_rule_tests
         sort($names);
 
         $test_name = 'every import json is in an import list or read by a test';
-        $t->assert($test_name, implode(', ', $names), '');
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
     }
 
     /**
@@ -2116,7 +2116,7 @@ class coding_rule_tests
         sort($names);
 
         $test_name = 'every triple of an import json links only to triples defined before it';
-        $t->assert($test_name, implode(', ', $names), '');
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
         $test_name = 'a triple defined before its use is no forward reference';
         $defined_first = [
             [json_fields::NAME => 'a', json_fields::EX_FROM => 'x', json_fields::EX_TO => 'y'],

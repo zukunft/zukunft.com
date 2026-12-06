@@ -7,10 +7,8 @@ A proper issue ticket should be created for these TODOs notes:
     TODO Release 0.0.3
     TODO target approche to finish frontend: small commits and final solution
 
-    TODO link the index.html page as standard homepage e.g. if the user clicks on the logo
-    TODO add a link to https://zenodo.org/records/21315000 on docs/idea_and_intro.md
-    TODO add job dashboard to normal users, so create a view that shows the active jobs of a user in order of start time and the last (use an existing config.yaml value for the numer of entries) finished / closed jobs
     TODO create and use the translation e.g. for new_ch_npp
+    TODO create a converter for the 0.0.2 production database to a json for import
 
     ->  launch
 

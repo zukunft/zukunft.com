@@ -29471,7 +29471,7 @@
                         "link_id": 1567,
                         "id": 432,
                         "name": "table problem ranking by potential loss",
-                        "description": "one row per global problem, sorted by the potential loss in trillion EUR per year, descending; shows the solution keyword, the share of the loss the solution can avoid, the initial effort and the resulting reward ratio. The rows are health, populism, global warming, poverty, market power, wealth concentration, education, biased information, disinformation, GDP mismeasurement, black-box AI, citizen participation and proprietary software; only the first five of them are linked to \"global problem\", so the rows cannot yet be named by a single row phrase. The columns are ranking, problem, potential loss, solution, loss reduction, initial effort, reward ratio and probability range; they are no phrases of this file, so they cannot be named by a column phrase either.",
+                        "description": "one row per global problem, sorted by the potential loss in trillion EUR per year, descending; shows the solution keyword, the share of the loss the solution can avoid, the initial effort and the resulting reward ratio. The rows are populism, health, global warming, poverty, disinformation, market power, wealth concentration, biased information, education, black-box AI, GDP mismeasurement, citizen participation and proprietary software; only the first five of them are linked to \"global problem\", so the rows cannot yet be named by a single row phrase. The columns are ranking, problem, potential loss, solution, loss reduction, initial effort, reward ratio and probability range; they are no phrases of this file, so they cannot be named by a column phrase either.",
                         "type_id": 55,
                         "code_id": "solution_prio_ranking_table",
                         "ui_msg_code_id": "solution_prio_ranking_table",
@@ -30011,9 +30011,9 @@
                 "id": 545,
                 "name": "$ is symbol for US dollar",
                 "description": "The dollar sign $ is most commonly used as the symbol for the United States dollar, although it is also used for many other dollar-denominated currencies.",
-                "from_id": 544,
+                "from_id": 545,
                 "from_phrase": {
-                    "id": 544,
+                    "id": 545,
                     "name": "$",
                     "description": "The dollar sign, most commonly used as the symbol for the United States dollar, although it is also used for many other dollar-denominated currencies.",
                     "type_id": 1,
@@ -30048,9 +30048,9 @@
             {
                 "id": 563,
                 "name": "\u00a3 is symbol for Pound (sterling)",
-                "from_id": 549,
+                "from_id": 550,
                 "from_phrase": {
-                    "id": 549,
+                    "id": 550,
                     "name": "\u00a3",
                     "description": "The pound sign (\u00a3), the currency symbol for pound sterling.",
                     "type_id": 1,
@@ -30086,9 +30086,9 @@
                 "id": 544,
                 "name": "\u00a5 is symbol for Japanese yen",
                 "description": "The \u00a5 symbol is used to denote the Japanese yen, although the same glyph is also used for the Chinese yuan.",
-                "from_id": 541,
+                "from_id": 542,
                 "from_phrase": {
-                    "id": 541,
+                    "id": 542,
                     "name": "\u00a5",
                     "description": "The yen and yuan sign (\u00a5) is a currency symbol used both for the Japanese yen and the Chinese yuan (the primary unit of the renminbi). It consists of the Latin letter Y crossed by one or two horizontal strokes.",
                     "type_id": 1,
@@ -30145,9 +30145,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 532,
+                "to_id": 533,
                 "to_phrase": {
-                    "id": 532,
+                    "id": 533,
                     "name": "Renminbi",
                     "description": "The renminbi (symbol: \u00a5; currency code: CNY; abbreviation: RMB) is the official currency of the People's Republic of China. Its primary unit is the yuan. Issued by the People's Bank of China, the renminbi is one of the world's most-traded currencies and is included in the IMF's Special Drawing Rights basket.",
                     "type_id": 1,
@@ -30197,9 +30197,9 @@
             {
                 "id": 642,
                 "name": "\u0e3f is symbol for Thai baht",
-                "from_id": 580,
+                "from_id": 581,
                 "from_phrase": {
-                    "id": 580,
+                    "id": 581,
                     "name": "\u0e3f",
                     "description": "The baht sign (\u0e3f), the currency symbol for the Thai baht.",
                     "type_id": 1,
@@ -30271,9 +30271,9 @@
             {
                 "id": 734,
                 "name": "\u20aa is symbol for Israeli new shekel",
-                "from_id": 582,
+                "from_id": 583,
                 "from_phrase": {
-                    "id": 582,
+                    "id": 583,
                     "name": "\u20aa",
                     "description": "The new shekel sign (\u20aa), the currency symbol for the Israeli new shekel.",
                     "type_id": 1,
@@ -30308,9 +30308,9 @@
             {
                 "id": 521,
                 "name": "\u20ac is symbol for Euro",
-                "from_id": 546,
+                "from_id": 547,
                 "from_phrase": {
-                    "id": 546,
+                    "id": 547,
                     "name": "\u20ac",
                     "description": "The euro sign (\u20ac), the currency symbol for the euro.",
                     "type_id": 1,
@@ -30330,9 +30330,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 531,
+                "to_id": 532,
                 "to_phrase": {
-                    "id": 531,
+                    "id": 532,
                     "name": "Euro",
                     "description": "The euro (symbol: \u20ac; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.",
                     "type_id": 1,
@@ -30345,9 +30345,9 @@
             {
                 "id": 684,
                 "name": "\u20b1 is symbol for Philippine peso",
-                "from_id": 598,
+                "from_id": 599,
                 "from_phrase": {
-                    "id": 598,
+                    "id": 599,
                     "name": "\u20b1",
                     "description": "The peso sign (\u20b1), the currency symbol for the Philippine peso.",
                     "type_id": 1,
@@ -30382,9 +30382,9 @@
             {
                 "id": 614,
                 "name": "\u20b9 is symbol for Indian rupee",
-                "from_id": 567,
+                "from_id": 568,
                 "from_phrase": {
-                    "id": 567,
+                    "id": 568,
                     "name": "\u20b9",
                     "description": "The Indian rupee sign (\u20b9), officially adopted in 2010 as the currency symbol for the Indian rupee.",
                     "type_id": 1,
@@ -30419,9 +30419,9 @@
             {
                 "id": 664,
                 "name": "\u20ba is symbol for Turkish lira",
-                "from_id": 590,
+                "from_id": 591,
                 "from_phrase": {
-                    "id": 590,
+                    "id": 591,
                     "name": "\u20ba",
                     "description": "The Turkish lira sign (\u20ba), introduced in 2012 as the currency symbol for the Turkish lira.",
                     "type_id": 1,
@@ -30456,9 +30456,9 @@
             {
                 "id": 699,
                 "name": "\u20bd is symbol for Russian ruble",
-                "from_id": 604,
+                "from_id": 605,
                 "from_phrase": {
-                    "id": 604,
+                    "id": 605,
                     "name": "\u20bd",
                     "description": "The Russian ruble sign (\u20bd), officially adopted in 2013 as the currency symbol for the Russian ruble.",
                     "type_id": 1,
@@ -30641,9 +30641,9 @@
             {
                 "id": 571,
                 "name": "A$ is symbol for Australian dollar",
-                "from_id": 552,
+                "from_id": 553,
                 "from_phrase": {
-                    "id": 552,
+                    "id": 553,
                     "name": "A$",
                     "description": "Symbol or abbreviation for the Australian dollar, used to disambiguate from other dollar-denominated currencies.",
                     "type_id": 1,
@@ -30701,9 +30701,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 694,
+                "to_id": 695,
                 "to_phrase": {
-                    "id": 694,
+                    "id": 695,
                     "name": "ABB",
                     "description": "ABB (ASEA Brown Boveri) is a Swedish-Swiss multinational corporation headquartered in Z\u00fcrich",
                     "type_id": 1,
@@ -30716,9 +30716,9 @@
             {
                 "id": 657,
                 "name": "AED is symbol for UAE dirham",
-                "from_id": 587,
+                "from_id": 588,
                 "from_phrase": {
-                    "id": 587,
+                    "id": 588,
                     "name": "AED",
                     "description": "ISO 4217 alphabetic code for the United Arab Emirates dirham.",
                     "type_id": 1,
@@ -30751,7 +30751,7 @@
                 "class": "triple"
             },
             {
-                "id": 544,
+                "id": 545,
                 "name": "$",
                 "description": "The dollar sign, most commonly used as the symbol for the United States dollar, although it is also used for many other dollar-denominated currencies.",
                 "type_id": 1,
@@ -30764,7 +30764,7 @@
                 "class": "triple"
             },
             {
-                "id": 549,
+                "id": 550,
                 "name": "\u00a3",
                 "description": "The pound sign (\u00a3), the currency symbol for pound sterling.",
                 "type_id": 1,
@@ -30777,7 +30777,7 @@
                 "class": "triple"
             },
             {
-                "id": 541,
+                "id": 542,
                 "name": "\u00a5",
                 "description": "The yen and yuan sign (\u00a5) is a currency symbol used both for the Japanese yen and the Chinese yuan (the primary unit of the renminbi). It consists of the Latin letter Y crossed by one or two horizontal strokes.",
                 "type_id": 1,
@@ -30796,7 +30796,7 @@
                 "class": "triple"
             },
             {
-                "id": 532,
+                "id": 533,
                 "name": "Renminbi",
                 "description": "The renminbi (symbol: \u00a5; currency code: CNY; abbreviation: RMB) is the official currency of the People's Republic of China. Its primary unit is the yuan. Issued by the People's Bank of China, the renminbi is one of the world's most-traded currencies and is included in the IMF's Special Drawing Rights basket.",
                 "type_id": 1,
@@ -30809,7 +30809,7 @@
                 "class": "triple"
             },
             {
-                "id": 580,
+                "id": 581,
                 "name": "\u0e3f",
                 "description": "The baht sign (\u0e3f), the currency symbol for the Thai baht.",
                 "type_id": 1,
@@ -30834,7 +30834,7 @@
                 "class": "triple"
             },
             {
-                "id": 582,
+                "id": 583,
                 "name": "\u20aa",
                 "description": "The new shekel sign (\u20aa), the currency symbol for the Israeli new shekel.",
                 "type_id": 1,
@@ -30847,21 +30847,21 @@
                 "class": "triple"
             },
             {
-                "id": 546,
+                "id": 547,
                 "name": "\u20ac",
                 "description": "The euro sign (\u20ac), the currency symbol for the euro.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 531,
+                "id": 532,
                 "name": "Euro",
                 "description": "The euro (symbol: \u20ac; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 598,
+                "id": 599,
                 "name": "\u20b1",
                 "description": "The peso sign (\u20b1), the currency symbol for the Philippine peso.",
                 "type_id": 1,
@@ -30874,7 +30874,7 @@
                 "class": "triple"
             },
             {
-                "id": 567,
+                "id": 568,
                 "name": "\u20b9",
                 "description": "The Indian rupee sign (\u20b9), officially adopted in 2010 as the currency symbol for the Indian rupee.",
                 "type_id": 1,
@@ -30887,7 +30887,7 @@
                 "class": "triple"
             },
             {
-                "id": 590,
+                "id": 591,
                 "name": "\u20ba",
                 "description": "The Turkish lira sign (\u20ba), introduced in 2012 as the currency symbol for the Turkish lira.",
                 "type_id": 1,
@@ -30900,7 +30900,7 @@
                 "class": "triple"
             },
             {
-                "id": 604,
+                "id": 605,
                 "name": "\u20bd",
                 "description": "The Russian ruble sign (\u20bd), officially adopted in 2013 as the currency symbol for the Russian ruble.",
                 "type_id": 1,
@@ -30957,7 +30957,7 @@
                 "class": "word"
             },
             {
-                "id": 552,
+                "id": 553,
                 "name": "A$",
                 "description": "Symbol or abbreviation for the Australian dollar, used to disambiguate from other dollar-denominated currencies.",
                 "type_id": 1,
@@ -30977,14 +30977,14 @@
                 "class": "word"
             },
             {
-                "id": 694,
+                "id": 695,
                 "name": "ABB",
                 "description": "ABB (ASEA Brown Boveri) is a Swedish-Swiss multinational corporation headquartered in Z\u00fcrich",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 587,
+                "id": 588,
                 "name": "AED",
                 "description": "ISO 4217 alphabetic code for the United Arab Emirates dirham.",
                 "type_id": 1,
@@ -31073,9 +31073,9 @@
             {
                 "id": 3935,
                 "name": "a is symbol for year (duration unit)",
-                "from_id": 1259,
+                "from_id": 1260,
                 "from_phrase": {
-                    "id": 1259,
+                    "id": 1260,
                     "name": "a",
                     "description": null,
                     "type_id": 1,
@@ -31110,9 +31110,9 @@
             {
                 "id": 723,
                 "name": "ARG$ is symbol for Argentine peso",
-                "from_id": 613,
+                "from_id": 614,
                 "from_phrase": {
-                    "id": 613,
+                    "id": 614,
                     "name": "ARG$",
                     "description": "Symbol or abbreviation for the Argentine peso.",
                     "type_id": 1,
@@ -31147,9 +31147,9 @@
             {
                 "id": 721,
                 "name": "ARS is symbol for Argentine peso",
-                "from_id": 612,
+                "from_id": 613,
                 "from_phrase": {
-                    "id": 612,
+                    "id": 613,
                     "name": "ARS",
                     "description": "ISO 4217 alphabetic code for the Argentine peso.",
                     "type_id": 1,
@@ -31184,9 +31184,9 @@
             {
                 "id": 569,
                 "name": "AUD is symbol for Australian dollar",
-                "from_id": 551,
+                "from_id": 552,
                 "from_phrase": {
-                    "id": 551,
+                    "id": 552,
                     "name": "AUD",
                     "description": "ISO 4217 alphabetic code for the Australian dollar.",
                     "type_id": 1,
@@ -31261,9 +31261,9 @@
                 "id": 3842,
                 "name": "a (year)",
                 "description": "a as the symbol of the year in a unit per year e.g. kWh\/kWp\u00b7a",
-                "from_id": 1259,
+                "from_id": 1260,
                 "from_phrase": {
-                    "id": 1259,
+                    "id": 1260,
                     "name": "a",
                     "description": null,
                     "type_id": 1,
@@ -31299,9 +31299,9 @@
             {
                 "id": 717,
                 "name": "BGN is symbol for Bulgarian lev",
-                "from_id": 611,
+                "from_id": 612,
                 "from_phrase": {
-                    "id": 611,
+                    "id": 612,
                     "name": "BGN",
                     "description": "ISO 4217 alphabetic code for the Bulgarian lev, also widely used as the currency's typographic symbol.",
                     "type_id": 1,
@@ -31336,9 +31336,9 @@
             {
                 "id": 712,
                 "name": "BHD is symbol for Bahraini dinar",
-                "from_id": 609,
+                "from_id": 610,
                 "from_phrase": {
-                    "id": 609,
+                    "id": 610,
                     "name": "BHD",
                     "description": "ISO 4217 alphabetic code for the Bahraini dinar.",
                     "type_id": 1,
@@ -31488,9 +31488,9 @@
             {
                 "id": 626,
                 "name": "BRL is symbol for Brazilian real",
-                "from_id": 574,
+                "from_id": 575,
                 "from_phrase": {
-                    "id": 574,
+                    "id": 575,
                     "name": "BRL",
                     "description": "ISO 4217 alphabetic code for the Brazilian real.",
                     "type_id": 1,
@@ -31525,9 +31525,9 @@
             {
                 "id": 576,
                 "name": "C$ is symbol for Canadian dollar",
-                "from_id": 554,
+                "from_id": 555,
                 "from_phrase": {
-                    "id": 554,
+                    "id": 555,
                     "name": "C$",
                     "description": "Symbol or abbreviation for the Canadian dollar, used to disambiguate from other dollar-denominated currencies.",
                     "type_id": 1,
@@ -31562,9 +31562,9 @@
             {
                 "id": 574,
                 "name": "CAD is symbol for Canadian dollar",
-                "from_id": 553,
+                "from_id": 554,
                 "from_phrase": {
-                    "id": 553,
+                    "id": 554,
                     "name": "CAD",
                     "description": "ISO 4217 alphabetic code for the Canadian dollar.",
                     "type_id": 1,
@@ -31675,9 +31675,9 @@
             {
                 "id": 579,
                 "name": "CHF is symbol for Swiss franc",
-                "from_id": 555,
+                "from_id": 556,
                 "from_phrase": {
-                    "id": 555,
+                    "id": 556,
                     "name": "CHF",
                     "description": "ISO 4217 alphabetic code for the Swiss franc (Confoederatio Helvetica Franc), also widely used as the currency's typographic symbol.",
                     "type_id": 2,
@@ -31712,9 +31712,9 @@
             {
                 "id": 674,
                 "name": "CLP$ is symbol for Chilean peso",
-                "from_id": 594,
+                "from_id": 595,
                 "from_phrase": {
-                    "id": 594,
+                    "id": 595,
                     "name": "CLP$",
                     "description": "Symbol or abbreviation for the Chilean peso.",
                     "type_id": 1,
@@ -31774,7 +31774,7 @@
                 "class": "word"
             },
             {
-                "id": 1259,
+                "id": 1260,
                 "name": "a",
                 "type_id": 1,
                 "class": "word"
@@ -31787,7 +31787,7 @@
                 "class": "triple"
             },
             {
-                "id": 613,
+                "id": 614,
                 "name": "ARG$",
                 "description": "Symbol or abbreviation for the Argentine peso.",
                 "type_id": 1,
@@ -31800,14 +31800,14 @@
                 "class": "triple"
             },
             {
-                "id": 612,
+                "id": 613,
                 "name": "ARS",
                 "description": "ISO 4217 alphabetic code for the Argentine peso.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 551,
+                "id": 552,
                 "name": "AUD",
                 "description": "ISO 4217 alphabetic code for the Australian dollar.",
                 "type_id": 1,
@@ -31838,7 +31838,7 @@
                 "class": "word"
             },
             {
-                "id": 611,
+                "id": 612,
                 "name": "BGN",
                 "description": "ISO 4217 alphabetic code for the Bulgarian lev, also widely used as the currency's typographic symbol.",
                 "type_id": 1,
@@ -31851,7 +31851,7 @@
                 "class": "triple"
             },
             {
-                "id": 609,
+                "id": 610,
                 "name": "BHD",
                 "description": "ISO 4217 alphabetic code for the Bahraini dinar.",
                 "type_id": 1,
@@ -31902,7 +31902,7 @@
                 "class": "word"
             },
             {
-                "id": 574,
+                "id": 575,
                 "name": "BRL",
                 "description": "ISO 4217 alphabetic code for the Brazilian real.",
                 "type_id": 1,
@@ -31915,7 +31915,7 @@
                 "class": "triple"
             },
             {
-                "id": 554,
+                "id": 555,
                 "name": "C$",
                 "description": "Symbol or abbreviation for the Canadian dollar, used to disambiguate from other dollar-denominated currencies.",
                 "type_id": 1,
@@ -31928,7 +31928,7 @@
                 "class": "triple"
             },
             {
-                "id": 553,
+                "id": 554,
                 "name": "CAD",
                 "description": "ISO 4217 alphabetic code for the Canadian dollar.",
                 "type_id": 1,
@@ -31963,7 +31963,7 @@
                 "class": "triple"
             },
             {
-                "id": 555,
+                "id": 556,
                 "name": "CHF",
                 "description": "ISO 4217 alphabetic code for the Swiss franc (Confoederatio Helvetica Franc), also widely used as the currency's typographic symbol.",
                 "type_id": 2,
@@ -31976,7 +31976,7 @@
                 "class": "triple"
             },
             {
-                "id": 594,
+                "id": 595,
                 "name": "CLP$",
                 "description": "Symbol or abbreviation for the Chilean peso.",
                 "type_id": 1,
@@ -31991,9 +31991,9 @@
             {
                 "id": 672,
                 "name": "CLP is symbol for Chilean peso",
-                "from_id": 593,
+                "from_id": 594,
                 "from_phrase": {
-                    "id": 593,
+                    "id": 594,
                     "name": "CLP",
                     "description": "ISO 4217 alphabetic code for the Chilean peso.",
                     "type_id": 1,
@@ -32067,9 +32067,9 @@
             {
                 "id": 523,
                 "name": "CNY is symbol for Renminbi",
-                "from_id": 550,
+                "from_id": 551,
                 "from_phrase": {
-                    "id": 550,
+                    "id": 551,
                     "name": "CNY",
                     "description": "ISO 4217 alphabetic code for the renminbi (Chinese Yuan).",
                     "type_id": 1,
@@ -32089,9 +32089,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 532,
+                "to_id": 533,
                 "to_phrase": {
-                    "id": 532,
+                    "id": 533,
                     "name": "Renminbi",
                     "description": "The renminbi (symbol: \u00a5; currency code: CNY; abbreviation: RMB) is the official currency of the People's Republic of China. Its primary unit is the yuan. Issued by the People's Bank of China, the renminbi is one of the world's most-traded currencies and is included in the IMF's Special Drawing Rights basket.",
                     "type_id": 1,
@@ -32104,9 +32104,9 @@
             {
                 "id": 694,
                 "name": "COL$ is symbol for Colombian peso",
-                "from_id": 602,
+                "from_id": 603,
                 "from_phrase": {
-                    "id": 602,
+                    "id": 603,
                     "name": "COL$",
                     "description": "Symbol or abbreviation for the Colombian peso.",
                     "type_id": 1,
@@ -32141,9 +32141,9 @@
             {
                 "id": 692,
                 "name": "COP is symbol for Colombian peso",
-                "from_id": 601,
+                "from_id": 602,
                 "from_phrase": {
-                    "id": 601,
+                    "id": 602,
                     "name": "COP",
                     "description": "ISO 4217 alphabetic code for the Colombian peso.",
                     "type_id": 1,
@@ -32256,9 +32256,9 @@
             {
                 "id": 652,
                 "name": "CZK is symbol for Czech koruna",
-                "from_id": 585,
+                "from_id": 586,
                 "from_phrase": {
-                    "id": 585,
+                    "id": 586,
                     "name": "CZK",
                     "description": "ISO 4217 alphabetic code for the Czech koruna.",
                     "type_id": 1,
@@ -32330,9 +32330,9 @@
             {
                 "id": 631,
                 "name": "DKK is symbol for Danish krone",
-                "from_id": 576,
+                "from_id": 577,
                 "from_phrase": {
-                    "id": 576,
+                    "id": 577,
                     "name": "DKK",
                     "description": "ISO 4217 alphabetic code for the Danish krone.",
                     "type_id": 1,
@@ -32467,9 +32467,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 1108,
+                "to_id": 1109,
                 "to_phrase": {
-                    "id": 1108,
+                    "id": 1109,
                     "name": "Eidgen\u00f6ssische Technische Hochschule",
                     "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne",
                     "type_id": 1,
@@ -32545,9 +32545,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 531,
+                "to_id": 532,
                 "to_phrase": {
-                    "id": 531,
+                    "id": 532,
                     "name": "Euro",
                     "description": "The euro (symbol: \u20ac; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.",
                     "type_id": 1,
@@ -32560,9 +32560,9 @@
             {
                 "id": 669,
                 "name": "Ft is symbol for Hungarian forint",
-                "from_id": 592,
+                "from_id": 593,
                 "from_phrase": {
-                    "id": 592,
+                    "id": 593,
                     "name": "Ft",
                     "description": "Symbol or abbreviation for the Hungarian forint.",
                     "type_id": 1,
@@ -32636,9 +32636,9 @@
             {
                 "id": 561,
                 "name": "GBP is symbol for Pound (sterling)",
-                "from_id": 548,
+                "from_id": 549,
                 "from_phrase": {
-                    "id": 548,
+                    "id": 549,
                     "name": "GBP",
                     "description": "ISO 4217 alphabetic code for pound sterling (Great Britain Pound).",
                     "type_id": 1,
@@ -32747,7 +32747,7 @@
                 "class": "triple"
             },
             {
-                "id": 593,
+                "id": 594,
                 "name": "CLP",
                 "description": "ISO 4217 alphabetic code for the Chilean peso.",
                 "type_id": 1,
@@ -32770,14 +32770,14 @@
                 "class": "word"
             },
             {
-                "id": 550,
+                "id": 551,
                 "name": "CNY",
                 "description": "ISO 4217 alphabetic code for the renminbi (Chinese Yuan).",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 602,
+                "id": 603,
                 "name": "COL$",
                 "description": "Symbol or abbreviation for the Colombian peso.",
                 "type_id": 1,
@@ -32790,7 +32790,7 @@
                 "class": "triple"
             },
             {
-                "id": 601,
+                "id": 602,
                 "name": "COP",
                 "description": "ISO 4217 alphabetic code for the Colombian peso.",
                 "type_id": 1,
@@ -32829,7 +32829,7 @@
                 "class": "word"
             },
             {
-                "id": 585,
+                "id": 586,
                 "name": "CZK",
                 "description": "ISO 4217 alphabetic code for the Czech koruna.",
                 "type_id": 1,
@@ -32854,7 +32854,7 @@
                 "class": "triple"
             },
             {
-                "id": 576,
+                "id": 577,
                 "name": "DKK",
                 "description": "ISO 4217 alphabetic code for the Danish krone.",
                 "type_id": 1,
@@ -32895,7 +32895,7 @@
                 "class": "word"
             },
             {
-                "id": 1108,
+                "id": 1109,
                 "name": "Eidgen\u00f6ssische Technische Hochschule",
                 "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne",
                 "type_id": 1,
@@ -32925,7 +32925,7 @@
                 "class": "word"
             },
             {
-                "id": 592,
+                "id": 593,
                 "name": "Ft",
                 "description": "Symbol or abbreviation for the Hungarian forint.",
                 "type_id": 1,
@@ -32954,7 +32954,7 @@
                 "class": "word"
             },
             {
-                "id": 548,
+                "id": 549,
                 "name": "GBP",
                 "description": "ISO 4217 alphabetic code for pound sterling (Great Britain Pound).",
                 "type_id": 1,
@@ -33264,9 +33264,9 @@
             {
                 "id": 585,
                 "name": "HK$ is symbol for Hong Kong dollar",
-                "from_id": 557,
+                "from_id": 558,
                 "from_phrase": {
-                    "id": 557,
+                    "id": 558,
                     "name": "HK$",
                     "description": "Symbol or abbreviation for the Hong Kong dollar.",
                     "type_id": 1,
@@ -33301,9 +33301,9 @@
             {
                 "id": 583,
                 "name": "HKD is symbol for Hong Kong dollar",
-                "from_id": 556,
+                "from_id": 557,
                 "from_phrase": {
-                    "id": 556,
+                    "id": 557,
                     "name": "HKD",
                     "description": "ISO 4217 alphabetic code for the Hong Kong dollar.",
                     "type_id": 1,
@@ -33375,9 +33375,9 @@
             {
                 "id": 667,
                 "name": "HUF is symbol for Hungarian forint",
-                "from_id": 591,
+                "from_id": 592,
                 "from_phrase": {
-                    "id": 591,
+                    "id": 592,
                     "name": "HUF",
                     "description": "ISO 4217 alphabetic code for the Hungarian forint.",
                     "type_id": 1,
@@ -33490,9 +33490,9 @@
             {
                 "id": 647,
                 "name": "IDR is symbol for Indonesian rupiah",
-                "from_id": 583,
+                "from_id": 584,
                 "from_phrase": {
-                    "id": 583,
+                    "id": 584,
                     "name": "IDR",
                     "description": "ISO 4217 alphabetic code for the Indonesian rupiah.",
                     "type_id": 1,
@@ -33527,9 +33527,9 @@
             {
                 "id": 733,
                 "name": "ILS is symbol for Israeli new shekel",
-                "from_id": 581,
+                "from_id": 582,
                 "from_phrase": {
-                    "id": 581,
+                    "id": 582,
                     "name": "ILS",
                     "description": "ISO 4217 alphabetic code for the Israeli new shekel.",
                     "type_id": 1,
@@ -33564,9 +33564,9 @@
             {
                 "id": 612,
                 "name": "INR is symbol for Indian rupee",
-                "from_id": 566,
+                "from_id": 567,
                 "from_phrase": {
-                    "id": 566,
+                    "id": 567,
                     "name": "INR",
                     "description": "ISO 4217 alphabetic code for the Indian rupee.",
                     "type_id": 1,
@@ -33639,9 +33639,9 @@
             {
                 "id": 556,
                 "name": "JPY is symbol for Japanese yen",
-                "from_id": 547,
+                "from_id": 548,
                 "from_phrase": {
-                    "id": 547,
+                    "id": 548,
                     "name": "JPY",
                     "description": "ISO 4217 alphabetic code for the Japanese yen.",
                     "type_id": 1,
@@ -33861,7 +33861,7 @@
                 "class": "triple"
             },
             {
-                "id": 557,
+                "id": 558,
                 "name": "HK$",
                 "description": "Symbol or abbreviation for the Hong Kong dollar.",
                 "type_id": 1,
@@ -33874,7 +33874,7 @@
                 "class": "triple"
             },
             {
-                "id": 556,
+                "id": 557,
                 "name": "HKD",
                 "description": "ISO 4217 alphabetic code for the Hong Kong dollar.",
                 "type_id": 1,
@@ -33894,7 +33894,7 @@
                 "class": "triple"
             },
             {
-                "id": 591,
+                "id": 592,
                 "name": "HUF",
                 "description": "ISO 4217 alphabetic code for the Hungarian forint.",
                 "type_id": 1,
@@ -33933,7 +33933,7 @@
                 "class": "word"
             },
             {
-                "id": 583,
+                "id": 584,
                 "name": "IDR",
                 "description": "ISO 4217 alphabetic code for the Indonesian rupiah.",
                 "type_id": 1,
@@ -33946,14 +33946,14 @@
                 "class": "triple"
             },
             {
-                "id": 581,
+                "id": 582,
                 "name": "ILS",
                 "description": "ISO 4217 alphabetic code for the Israeli new shekel.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 566,
+                "id": 567,
                 "name": "INR",
                 "description": "ISO 4217 alphabetic code for the Indian rupee.",
                 "type_id": 1,
@@ -33975,7 +33975,7 @@
                 "class": "word"
             },
             {
-                "id": 547,
+                "id": 548,
                 "name": "JPY",
                 "description": "ISO 4217 alphabetic code for the Japanese yen.",
                 "type_id": 1,
@@ -34016,9 +34016,9 @@
             {
                 "id": 654,
                 "name": "K\u010d is symbol for Czech koruna",
-                "from_id": 586,
+                "from_id": 587,
                 "from_phrase": {
-                    "id": 586,
+                    "id": 587,
                     "name": "K\u010d",
                     "description": "The 'K\u010d' abbreviation, the currency symbol for the Czech koruna.",
                     "type_id": 1,
@@ -34093,9 +34093,9 @@
                 "id": 427,
                 "name": "k is symbol for thousand",
                 "type_id": 6,
-                "from_id": 485,
+                "from_id": 486,
                 "from_phrase": {
-                    "id": 485,
+                    "id": 486,
                     "name": "k",
                     "description": null,
                     "type_id": 1,
@@ -34248,9 +34248,9 @@
             {
                 "id": 632,
                 "name": "kr is symbol for Danish krone",
-                "from_id": 561,
+                "from_id": 562,
                 "from_phrase": {
-                    "id": 561,
+                    "id": 562,
                     "name": "kr",
                     "description": "Abbreviation shared by several Scandinavian krona\/krone currencies, including the Swedish krona, Norwegian krone, and Danish krone.",
                     "type_id": 1,
@@ -34285,9 +34285,9 @@
             {
                 "id": 604,
                 "name": "kr is symbol for Norwegian krone",
-                "from_id": 561,
+                "from_id": 562,
                 "from_phrase": {
-                    "id": 561,
+                    "id": 562,
                     "name": "kr",
                     "description": "Abbreviation shared by several Scandinavian krona\/krone currencies, including the Swedish krona, Norwegian krone, and Danish krone.",
                     "type_id": 1,
@@ -34322,9 +34322,9 @@
             {
                 "id": 595,
                 "name": "kr is symbol for Swedish krona",
-                "from_id": 561,
+                "from_id": 562,
                 "from_phrase": {
-                    "id": 561,
+                    "id": 562,
                     "name": "kr",
                     "description": "Abbreviation shared by several Scandinavian krona\/krone currencies, including the Swedish krona, Norwegian krone, and Danish krone.",
                     "type_id": 1,
@@ -34359,9 +34359,9 @@
             {
                 "id": 598,
                 "name": "KRW is symbol for South Korean won",
-                "from_id": 562,
+                "from_id": 563,
                 "from_phrase": {
-                    "id": 562,
+                    "id": 563,
                     "name": "KRW",
                     "description": "ISO 4217 alphabetic code for the South Korean won.",
                     "type_id": 1,
@@ -34552,9 +34552,9 @@
             {
                 "id": 704,
                 "name": "L is symbol for Romanian leu",
-                "from_id": 606,
+                "from_id": 607,
                 "from_phrase": {
-                    "id": 606,
+                    "id": 607,
                     "name": "L",
                     "description": "Symbol or abbreviation for the Romanian leu (and also several other currencies, such as the Albanian lek).",
                     "type_id": 1,
@@ -34781,7 +34781,7 @@
                 "class": "triple"
             },
             {
-                "id": 586,
+                "id": 587,
                 "name": "K\u010d",
                 "description": "The 'K\u010d' abbreviation, the currency symbol for the Czech koruna.",
                 "type_id": 1,
@@ -34804,7 +34804,7 @@
                 "class": "word"
             },
             {
-                "id": 485,
+                "id": 486,
                 "name": "k",
                 "type_id": 1,
                 "class": "word"
@@ -34866,7 +34866,7 @@
                 "class": "word"
             },
             {
-                "id": 561,
+                "id": 562,
                 "name": "kr",
                 "description": "Abbreviation shared by several Scandinavian krona\/krone currencies, including the Swedish krona, Norwegian krone, and Danish krone.",
                 "type_id": 1,
@@ -34885,7 +34885,7 @@
                 "class": "triple"
             },
             {
-                "id": 562,
+                "id": 563,
                 "name": "KRW",
                 "description": "ISO 4217 alphabetic code for the South Korean won.",
                 "type_id": 1,
@@ -34956,7 +34956,7 @@
                 "class": "word"
             },
             {
-                "id": 606,
+                "id": 607,
                 "name": "L",
                 "description": "Symbol or abbreviation for the Romanian leu (and also several other currencies, such as the Albanian lek).",
                 "type_id": 1,
@@ -35507,9 +35507,9 @@
             {
                 "id": 619,
                 "name": "MX$ is symbol for Mexican peso",
-                "from_id": 569,
+                "from_id": 570,
                 "from_phrase": {
-                    "id": 569,
+                    "id": 570,
                     "name": "MX$",
                     "description": "Symbol or abbreviation for the Mexican peso.",
                     "type_id": 1,
@@ -35544,9 +35544,9 @@
             {
                 "id": 617,
                 "name": "MXN is symbol for Mexican peso",
-                "from_id": 568,
+                "from_id": 569,
                 "from_phrase": {
-                    "id": 568,
+                    "id": 569,
                     "name": "MXN",
                     "description": "ISO 4217 alphabetic code for the Mexican peso.",
                     "type_id": 1,
@@ -35581,9 +35581,9 @@
             {
                 "id": 687,
                 "name": "MYR is symbol for Malaysian ringgit",
-                "from_id": 599,
+                "from_id": 600,
                 "from_phrase": {
-                    "id": 599,
+                    "id": 600,
                     "name": "MYR",
                     "description": "ISO 4217 alphabetic code for the Malaysian ringgit.",
                     "type_id": 1,
@@ -35618,9 +35618,9 @@
             {
                 "id": 603,
                 "name": "NOK is symbol for Norwegian krone",
-                "from_id": 563,
+                "from_id": 564,
                 "from_phrase": {
-                    "id": 563,
+                    "id": 564,
                     "name": "NOK",
                     "description": "ISO 4217 alphabetic code for the Norwegian krone.",
                     "type_id": 1,
@@ -35655,9 +35655,9 @@
             {
                 "id": 728,
                 "name": "NT$ is symbol for New Taiwan dollar",
-                "from_id": 571,
+                "from_id": 572,
                 "from_phrase": {
-                    "id": 571,
+                    "id": 572,
                     "name": "NT$",
                     "description": "Symbol or abbreviation for the New Taiwan dollar.",
                     "type_id": 1,
@@ -35731,9 +35731,9 @@
             {
                 "id": 609,
                 "name": "NZ$ is symbol for New Zealand dollar",
-                "from_id": 565,
+                "from_id": 566,
                 "from_phrase": {
-                    "id": 565,
+                    "id": 566,
                     "name": "NZ$",
                     "description": "Symbol or abbreviation for the New Zealand dollar.",
                     "type_id": 1,
@@ -35768,9 +35768,9 @@
             {
                 "id": 607,
                 "name": "NZD is symbol for New Zealand dollar",
-                "from_id": 564,
+                "from_id": 565,
                 "from_phrase": {
-                    "id": 564,
+                    "id": 565,
                     "name": "NZD",
                     "description": "ISO 4217 alphabetic code for the New Zealand dollar.",
                     "type_id": 1,
@@ -35969,7 +35969,7 @@
                 "class": "word"
             },
             {
-                "id": 569,
+                "id": 570,
                 "name": "MX$",
                 "description": "Symbol or abbreviation for the Mexican peso.",
                 "type_id": 1,
@@ -35982,14 +35982,14 @@
                 "class": "triple"
             },
             {
-                "id": 568,
+                "id": 569,
                 "name": "MXN",
                 "description": "ISO 4217 alphabetic code for the Mexican peso.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 599,
+                "id": 600,
                 "name": "MYR",
                 "description": "ISO 4217 alphabetic code for the Malaysian ringgit.",
                 "type_id": 1,
@@ -36002,14 +36002,14 @@
                 "class": "triple"
             },
             {
-                "id": 563,
+                "id": 564,
                 "name": "NOK",
                 "description": "ISO 4217 alphabetic code for the Norwegian krone.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 571,
+                "id": 572,
                 "name": "NT$",
                 "description": "Symbol or abbreviation for the New Taiwan dollar.",
                 "type_id": 1,
@@ -36038,7 +36038,7 @@
                 "class": "word"
             },
             {
-                "id": 565,
+                "id": 566,
                 "name": "NZ$",
                 "description": "Symbol or abbreviation for the New Zealand dollar.",
                 "type_id": 1,
@@ -36051,7 +36051,7 @@
                 "class": "triple"
             },
             {
-                "id": 564,
+                "id": 565,
                 "name": "NZD",
                 "description": "ISO 4217 alphabetic code for the New Zealand dollar.",
                 "type_id": 1,
@@ -36136,9 +36136,9 @@
             {
                 "id": 707,
                 "name": "PEN is symbol for Peruvian sol",
-                "from_id": 607,
+                "from_id": 608,
                 "from_phrase": {
-                    "id": 607,
+                    "id": 608,
                     "name": "PEN",
                     "description": "ISO 4217 alphabetic code for the Peruvian sol.",
                     "type_id": 1,
@@ -36173,9 +36173,9 @@
             {
                 "id": 682,
                 "name": "PHP is symbol for Philippine peso",
-                "from_id": 597,
+                "from_id": 598,
                 "from_phrase": {
-                    "id": 597,
+                    "id": 598,
                     "name": "PHP",
                     "description": "ISO 4217 alphabetic code for the Philippine peso.",
                     "type_id": 1,
@@ -36210,9 +36210,9 @@
             {
                 "id": 736,
                 "name": "p is symbol for pence",
-                "from_id": 692,
+                "from_id": 693,
                 "from_phrase": {
-                    "id": 692,
+                    "id": 693,
                     "name": "p",
                     "description": "probability of obtaining the observed result under the null hypothesis",
                     "type_id": 1,
@@ -36232,9 +36232,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 691,
+                "to_id": 692,
                 "to_phrase": {
-                    "id": 691,
+                    "id": 692,
                     "name": "pence",
                     "description": null,
                     "type_id": 1,
@@ -36286,9 +36286,9 @@
             {
                 "id": 635,
                 "name": "PLN is symbol for Polish z\u0142oty",
-                "from_id": 577,
+                "from_id": 578,
                 "from_phrase": {
-                    "id": 577,
+                    "id": 578,
                     "name": "PLN",
                     "description": "ISO 4217 alphabetic code for the Polish z\u0142oty.",
                     "type_id": 1,
@@ -36362,9 +36362,9 @@
             {
                 "id": 628,
                 "name": "R$ is symbol for Brazilian real",
-                "from_id": 575,
+                "from_id": 576,
                 "from_phrase": {
-                    "id": 575,
+                    "id": 576,
                     "name": "R$",
                     "description": "Symbol or abbreviation for the Brazilian real.",
                     "type_id": 1,
@@ -36438,9 +36438,9 @@
             {
                 "id": 731,
                 "name": "R is symbol for South African rand",
-                "from_id": 573,
+                "from_id": 574,
                 "from_phrase": {
-                    "id": 573,
+                    "id": 574,
                     "name": "R",
                     "description": "Symbol or abbreviation for the South African rand.",
                     "type_id": 1,
@@ -36475,9 +36475,9 @@
             {
                 "id": 689,
                 "name": "RM is symbol for Malaysian ringgit",
-                "from_id": 600,
+                "from_id": 601,
                 "from_phrase": {
-                    "id": 600,
+                    "id": 601,
                     "name": "RM",
                     "description": "Symbol or abbreviation for the Malaysian ringgit, derived from 'Ringgit Malaysia'.",
                     "type_id": 1,
@@ -36512,9 +36512,9 @@
             {
                 "id": 702,
                 "name": "RON is symbol for Romanian leu",
-                "from_id": 605,
+                "from_id": 606,
                 "from_phrase": {
-                    "id": 605,
+                    "id": 606,
                     "name": "RON",
                     "description": "ISO 4217 alphabetic code for the Romanian leu.",
                     "type_id": 1,
@@ -36550,9 +36550,9 @@
                 "id": 649,
                 "name": "Rp (Indonesian rupiah)",
                 "description": "Rp as the symbol for the Indonesian rupiah",
-                "from_id": 584,
+                "from_id": 585,
                 "from_phrase": {
-                    "id": 584,
+                    "id": 585,
                     "name": "Rp",
                     "description": "Symbol or abbreviation for the Indonesian rupiah.",
                     "type_id": 1,
@@ -36588,9 +36588,9 @@
                 "id": 4038,
                 "name": "Rp (Swiss Rappen)",
                 "description": "Rp as the symbol for the Swiss Rappen",
-                "from_id": 584,
+                "from_id": 585,
                 "from_phrase": {
-                    "id": 584,
+                    "id": 585,
                     "name": "Rp",
                     "description": "Symbol or abbreviation for the Indonesian rupiah.",
                     "type_id": 1,
@@ -36625,9 +36625,9 @@
             {
                 "id": 697,
                 "name": "RUB is symbol for Russian ruble",
-                "from_id": 603,
+                "from_id": 604,
                 "from_phrase": {
-                    "id": 603,
+                    "id": 604,
                     "name": "RUB",
                     "description": "ISO 4217 alphabetic code for the Russian ruble.",
                     "type_id": 1,
@@ -36662,9 +36662,9 @@
             {
                 "id": 590,
                 "name": "S$ is symbol for Singapore dollar",
-                "from_id": 559,
+                "from_id": 560,
                 "from_phrase": {
-                    "id": 559,
+                    "id": 560,
                     "name": "S$",
                     "description": "Symbol or abbreviation for the Singapore dollar.",
                     "type_id": 1,
@@ -36699,9 +36699,9 @@
             {
                 "id": 677,
                 "name": "SAR is symbol for Saudi riyal",
-                "from_id": 595,
+                "from_id": 596,
                 "from_phrase": {
-                    "id": 595,
+                    "id": 596,
                     "name": "SAR",
                     "description": "ISO 4217 alphabetic code for the Saudi riyal.",
                     "type_id": 1,
@@ -36736,9 +36736,9 @@
             {
                 "id": 593,
                 "name": "SEK is symbol for Swedish krona",
-                "from_id": 560,
+                "from_id": 561,
                 "from_phrase": {
-                    "id": 560,
+                    "id": 561,
                     "name": "SEK",
                     "description": "ISO 4217 alphabetic code for the Swedish krona.",
                     "type_id": 1,
@@ -36773,9 +36773,9 @@
             {
                 "id": 588,
                 "name": "SGD is symbol for Singapore dollar",
-                "from_id": 558,
+                "from_id": 559,
                 "from_phrase": {
-                    "id": 558,
+                    "id": 559,
                     "name": "SGD",
                     "description": "ISO 4217 alphabetic code for the Singapore dollar.",
                     "type_id": 1,
@@ -36837,7 +36837,7 @@
                 "class": "word"
             },
             {
-                "id": 607,
+                "id": 608,
                 "name": "PEN",
                 "description": "ISO 4217 alphabetic code for the Peruvian sol.",
                 "type_id": 1,
@@ -36850,21 +36850,21 @@
                 "class": "triple"
             },
             {
-                "id": 597,
+                "id": 598,
                 "name": "PHP",
                 "description": "ISO 4217 alphabetic code for the Philippine peso.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 692,
+                "id": 693,
                 "name": "p",
                 "description": "probability of obtaining the observed result under the null hypothesis",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 691,
+                "id": 692,
                 "name": "pence",
                 "type_id": 1,
                 "class": "word"
@@ -36886,7 +36886,7 @@
                 "class": "word"
             },
             {
-                "id": 577,
+                "id": 578,
                 "name": "PLN",
                 "description": "ISO 4217 alphabetic code for the Polish z\u0142oty.",
                 "type_id": 1,
@@ -36915,7 +36915,7 @@
                 "class": "triple"
             },
             {
-                "id": 575,
+                "id": 576,
                 "name": "R$",
                 "description": "Symbol or abbreviation for the Brazilian real.",
                 "type_id": 1,
@@ -36938,7 +36938,7 @@
                 "class": "word"
             },
             {
-                "id": 573,
+                "id": 574,
                 "name": "R",
                 "description": "Symbol or abbreviation for the South African rand.",
                 "type_id": 1,
@@ -36951,21 +36951,21 @@
                 "class": "triple"
             },
             {
-                "id": 600,
+                "id": 601,
                 "name": "RM",
                 "description": "Symbol or abbreviation for the Malaysian ringgit, derived from 'Ringgit Malaysia'.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 605,
+                "id": 606,
                 "name": "RON",
                 "description": "ISO 4217 alphabetic code for the Romanian leu.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 584,
+                "id": 585,
                 "name": "Rp",
                 "description": "Symbol or abbreviation for the Indonesian rupiah.",
                 "type_id": 1,
@@ -36979,14 +36979,14 @@
                 "class": "word"
             },
             {
-                "id": 603,
+                "id": 604,
                 "name": "RUB",
                 "description": "ISO 4217 alphabetic code for the Russian ruble.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 559,
+                "id": 560,
                 "name": "S$",
                 "description": "Symbol or abbreviation for the Singapore dollar.",
                 "type_id": 1,
@@ -36999,7 +36999,7 @@
                 "class": "triple"
             },
             {
-                "id": 595,
+                "id": 596,
                 "name": "SAR",
                 "description": "ISO 4217 alphabetic code for the Saudi riyal.",
                 "type_id": 1,
@@ -37012,14 +37012,14 @@
                 "class": "triple"
             },
             {
-                "id": 560,
+                "id": 561,
                 "name": "SEK",
                 "description": "ISO 4217 alphabetic code for the Swedish krona.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 558,
+                "id": 559,
                 "name": "SGD",
                 "description": "ISO 4217 alphabetic code for the Singapore dollar.",
                 "type_id": 1,
@@ -37065,9 +37065,9 @@
             {
                 "id": 709,
                 "name": "S\/ is symbol for Peruvian sol",
-                "from_id": 608,
+                "from_id": 609,
                 "from_phrase": {
-                    "id": 608,
+                    "id": 609,
                     "name": "S\/",
                     "description": "Symbol or abbreviation for the Peruvian sol.",
                     "type_id": 1,
@@ -37257,9 +37257,9 @@
             {
                 "id": 640,
                 "name": "THB is symbol for Thai baht",
-                "from_id": 579,
+                "from_id": 580,
                 "from_phrase": {
-                    "id": 579,
+                    "id": 580,
                     "name": "THB",
                     "description": "ISO 4217 alphabetic code for the Thai baht.",
                     "type_id": 1,
@@ -37410,9 +37410,9 @@
             {
                 "id": 662,
                 "name": "TRY is symbol for Turkish lira",
-                "from_id": 589,
+                "from_id": 590,
                 "from_phrase": {
-                    "id": 589,
+                    "id": 590,
                     "name": "TRY",
                     "description": "ISO 4217 alphabetic code for the Turkish lira.",
                     "type_id": 1,
@@ -37525,9 +37525,9 @@
             {
                 "id": 727,
                 "name": "TWD is symbol for New Taiwan dollar",
-                "from_id": 570,
+                "from_id": 571,
                 "from_phrase": {
-                    "id": 570,
+                    "id": 571,
                     "name": "TWD",
                     "description": "ISO 4217 alphabetic code for the New Taiwan dollar.",
                     "type_id": 1,
@@ -37640,9 +37640,9 @@
             {
                 "id": 551,
                 "name": "US$ is symbol for US dollar",
-                "from_id": 543,
+                "from_id": 544,
                 "from_phrase": {
-                    "id": 543,
+                    "id": 544,
                     "name": "US$",
                     "description": "Symbol or abbreviation for the United States dollar, used to disambiguate from other dollar-denominated currencies.",
                     "type_id": 1,
@@ -37677,9 +37677,9 @@
             {
                 "id": 549,
                 "name": "USD is symbol for US dollar",
-                "from_id": 542,
+                "from_id": 543,
                 "from_phrase": {
-                    "id": 542,
+                    "id": 543,
                     "name": "USD",
                     "description": "ISO 4217 alphabetic code for the United States dollar.",
                     "type_id": 2,
@@ -37804,7 +37804,7 @@
                 "class": "triple"
             },
             {
-                "id": 608,
+                "id": 609,
                 "name": "S\/",
                 "description": "Symbol or abbreviation for the Peruvian sol.",
                 "type_id": 1,
@@ -37874,7 +37874,7 @@
                 "class": "word"
             },
             {
-                "id": 579,
+                "id": 580,
                 "name": "THB",
                 "description": "ISO 4217 alphabetic code for the Thai baht.",
                 "type_id": 1,
@@ -37919,7 +37919,7 @@
                 "class": "word"
             },
             {
-                "id": 589,
+                "id": 590,
                 "name": "TRY",
                 "description": "ISO 4217 alphabetic code for the Turkish lira.",
                 "type_id": 1,
@@ -37950,7 +37950,7 @@
                 "class": "word"
             },
             {
-                "id": 570,
+                "id": 571,
                 "name": "TWD",
                 "description": "ISO 4217 alphabetic code for the New Taiwan dollar.",
                 "type_id": 1,
@@ -37989,14 +37989,14 @@
                 "class": "word"
             },
             {
-                "id": 543,
+                "id": 544,
                 "name": "US$",
                 "description": "Symbol or abbreviation for the United States dollar, used to disambiguate from other dollar-denominated currencies.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 542,
+                "id": 543,
                 "name": "USD",
                 "description": "ISO 4217 alphabetic code for the United States dollar.",
                 "type_id": 2,
@@ -38152,9 +38152,9 @@
             {
                 "id": 730,
                 "name": "ZAR is symbol for South African rand",
-                "from_id": 572,
+                "from_id": 573,
                 "from_phrase": {
-                    "id": 572,
+                    "id": 573,
                     "name": "ZAR",
                     "description": "ISO 4217 alphabetic code for the South African rand.",
                     "type_id": 1,
@@ -38189,9 +38189,9 @@
             {
                 "id": 637,
                 "name": "z\u0142 is symbol for Polish z\u0142oty",
-                "from_id": 578,
+                "from_id": 579,
                 "from_phrase": {
-                    "id": 578,
+                    "id": 579,
                     "name": "z\u0142",
                     "description": "The 'z\u0142' abbreviation, the currency symbol for the Polish z\u0142oty.",
                     "type_id": 1,
@@ -38305,9 +38305,9 @@
             {
                 "id": 659,
                 "name": "\u062f.\u0625 is symbol for UAE dirham",
-                "from_id": 588,
+                "from_id": 589,
                 "from_phrase": {
-                    "id": 588,
+                    "id": 589,
                     "name": "\u062f.\u0625",
                     "description": "The Arabic abbreviation \u062f.\u0625, the currency symbol for the UAE dirham.",
                     "type_id": 1,
@@ -38342,9 +38342,9 @@
             {
                 "id": 714,
                 "name": ".\u062f.\u0628 is symbol for Bahraini dinar",
-                "from_id": 610,
+                "from_id": 611,
                 "from_phrase": {
-                    "id": 610,
+                    "id": 611,
                     "name": ".\u062f.\u0628",
                     "description": "The Arabic abbreviation .\u062f.\u0628, the currency symbol for the Bahraini dinar.",
                     "type_id": 1,
@@ -38379,9 +38379,9 @@
             {
                 "id": 679,
                 "name": "\ufdfc is symbol for Saudi riyal",
-                "from_id": 596,
+                "from_id": 597,
                 "from_phrase": {
-                    "id": 596,
+                    "id": 597,
                     "name": "\ufdfc",
                     "description": "The Arabic ligature \ufdfc, used as the currency symbol for several riyal currencies including the Saudi riyal.",
                     "type_id": 1,
@@ -38460,14 +38460,14 @@
                 "class": "word"
             },
             {
-                "id": 572,
+                "id": 573,
                 "name": "ZAR",
                 "description": "ISO 4217 alphabetic code for the South African rand.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 578,
+                "id": 579,
                 "name": "z\u0142",
                 "description": "The 'z\u0142' abbreviation, the currency symbol for the Polish z\u0142oty.",
                 "type_id": 1,
@@ -38506,21 +38506,21 @@
                 "class": "word"
             },
             {
-                "id": 588,
+                "id": 589,
                 "name": "\u062f.\u0625",
                 "description": "The Arabic abbreviation \u062f.\u0625, the currency symbol for the UAE dirham.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 610,
+                "id": 611,
                 "name": ".\u062f.\u0628",
                 "description": "The Arabic abbreviation .\u062f.\u0628, the currency symbol for the Bahraini dinar.",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 596,
+                "id": 597,
                 "name": "\ufdfc",
                 "description": "The Arabic ligature \ufdfc, used as the currency symbol for several riyal currencies including the Saudi riyal.",
                 "type_id": 1,
@@ -38530,9 +38530,9 @@
                 "id": 725,
                 "name": "$ is alias of US dollar",
                 "description": "The dollar sign is used in place of the currency name, so it names the same currency and not only a symbol pointing to it.",
-                "from_id": 544,
+                "from_id": 545,
                 "from_phrase": {
-                    "id": 544,
+                    "id": 545,
                     "name": "$",
                     "description": "The dollar sign, most commonly used as the symbol for the United States dollar, although it is also used for many other dollar-denominated currencies.",
                     "type_id": 1,
@@ -38568,9 +38568,9 @@
                 "id": 526,
                 "name": "\u20ac is alias of Euro",
                 "description": "The euro sign is used in place of the currency name, so it names the same currency and not only a symbol pointing to it.",
-                "from_id": 546,
+                "from_id": 547,
                 "from_phrase": {
-                    "id": 546,
+                    "id": 547,
                     "name": "\u20ac",
                     "description": "The euro sign (\u20ac), the currency symbol for the euro.",
                     "type_id": 1,
@@ -38590,9 +38590,9 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 531,
+                "to_id": 532,
                 "to_phrase": {
-                    "id": 531,
+                    "id": 532,
                     "name": "Euro",
                     "description": "The euro (symbol: \u20ac; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.",
                     "type_id": 1,
@@ -38799,9 +38799,9 @@
             {
                 "id": 782,
                 "name": "Nestle is alias of Nestl\u00e9",
-                "from_id": 717,
+                "from_id": 718,
                 "from_phrase": {
-                    "id": 717,
+                    "id": 718,
                     "name": "Nestle",
                     "description": null,
                     "type_id": 1,
@@ -38821,9 +38821,9 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 704,
+                "to_id": 705,
                 "to_phrase": {
-                    "id": 704,
+                    "id": 705,
                     "name": "Nestl\u00e9",
                     "description": null,
                     "type_id": 1,
@@ -38972,9 +38972,9 @@
                 "id": 724,
                 "name": "US-Dollar is alias of US dollar",
                 "description": "The new file uses 'US-Dollar' while the original enriched dataset uses 'US dollar'. Both names refer to the same currency (USD).",
-                "from_id": 545,
+                "from_id": 546,
                 "from_phrase": {
-                    "id": 545,
+                    "id": 546,
                     "name": "US-Dollar",
                     "description": "Alternative (German) spelling of the United States dollar; an alias of 'US dollar'.",
                     "type_id": 1,
@@ -39065,13 +39065,13 @@
                 "class": "triple"
             },
             {
-                "id": 717,
+                "id": 718,
                 "name": "Nestle",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 704,
+                "id": 705,
                 "name": "Nestl\u00e9",
                 "type_id": 1,
                 "class": "word"
@@ -39104,7 +39104,7 @@
                 "class": "triple"
             },
             {
-                "id": 545,
+                "id": 546,
                 "name": "US-Dollar",
                 "description": "Alternative (German) spelling of the United States dollar; an alias of 'US dollar'.",
                 "type_id": 1,
@@ -39187,9 +39187,9 @@
             {
                 "id": 4039,
                 "name": "Rp can be symbol for Rp (Indonesian rupiah)",
-                "from_id": 584,
+                "from_id": 585,
                 "from_phrase": {
-                    "id": 584,
+                    "id": 585,
                     "name": "Rp",
                     "description": "Symbol or abbreviation for the Indonesian rupiah.",
                     "type_id": 1,
@@ -39224,9 +39224,9 @@
             {
                 "id": 4104,
                 "name": "Rp can be symbol for Rp (Swiss Rappen)",
-                "from_id": 584,
+                "from_id": 585,
                 "from_phrase": {
-                    "id": 584,
+                    "id": 585,
                     "name": "Rp",
                     "description": "Symbol or abbreviation for the Indonesian rupiah.",
                     "type_id": 1,
@@ -39348,7 +39348,7 @@
                 "class": "word"
             },
             {
-                "id": 773,
+                "id": 774,
                 "name": "HTP",
                 "description": "Happy Time Point, the zukunft.com DALY-extended wellbeing unit",
                 "type_id": 2,
@@ -39388,7 +39388,7 @@
                 "class": "word"
             },
             {
-                "id": 1147,
+                "id": 1148,
                 "name": "CO2",
                 "description": "a colourless greenhouse gas with the formula CO2, the main driver of present-day global warming.",
                 "type_id": 34,

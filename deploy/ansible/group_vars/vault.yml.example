@@ -1,0 +1,14 @@
+---
+# the secrets of a pod: copy to group_vars/zukunft_test/vault.yml and group_vars/zukunft_prod/vault.yml
+# (ignored by git), set other values for each pod and encrypt with: ansible-vault encrypt <file>
+# no value may contain a # or a line break, because the .env reads everything from a # as a comment
+vault_db_password: placeholder-not-a-real-password
+vault_server_admin_pw: placeholder-not-a-real-password
+vault_admin_pw: placeholder-not-a-real-password
+vault_co_admin_pw: placeholder-not-a-real-password
+# optional
+# vault_server_admin_2_pw:
+# vault_server_admin_3_pw:
+# vault_user_pw:
+# vault_co_user_pw:
+# vault_signup_mail_pw:

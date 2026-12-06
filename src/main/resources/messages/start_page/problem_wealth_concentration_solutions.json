@@ -1170,7 +1170,7 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, like the avoided welfare loss, but multiplied by a factor of the problem, because the shared world htp is tuned to one problem and does not fit the others until the horizon of the ranking is stated; the result is stated positive, because it is a gain",
+      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
       "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
       "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
@@ -1321,8 +1321,8 @@
         "annual",
         "assumed"
       ],
-      "number": "0.012722",
-      "description": "the share of the world GDP that the capital misallocation and the lost demand cost per year; no accepted measurement exists, so this is an order of magnitude only; tuned so that the calculated loss matches the number that the start page has used until now"
+      "number": "0.011",
+      "description": "the share of the world GDP that the wealth concentration costs per year, as calculated by the loss calculator of wealth concentration: 0.1 percentage points of growth per Gini point (Ostry, Berg & Tsangarides 2014) times the 11 points of the average Gini of 38 above the net Gini of 27 from which more inequality lowers the GDP (Grigoli & Robles 2017)"
     },
     {
       "words": [
@@ -1332,8 +1332,8 @@
         "percent",
         "assumed"
       ],
-      "number": "7.8604",
-      "description": "how many times bigger the long run loss is than the loss per year; tuned so that the calculated long run share matches the number that the start page has used until now"
+      "number": "16",
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -1342,8 +1342,8 @@
         "factor",
         "assumed"
       ],
-      "number": "1.5",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP, because the concentration of money and power also costs democratic participation that the GDP does not count; tuned so that the calculated share matches the number that the start page has used until now"
+      "number": "1.15625",
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
     },
     {
       "words": [
@@ -1353,7 +1353,7 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking as in problem_global_warming.json, where it is tuned to the global warming gain"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
     },
     {
       "words": [
@@ -1362,8 +1362,8 @@
         "factor",
         "assumed"
       ],
-      "number": "0.29899",
-      "description": "the share of the world htp that the wealth concentration gain uses, because the world htp is tuned to global warming and would give 53.5 billion htp here; tuned so that the calculated gain matches the number that the start page has used until now, to be removed once the horizon of the ranking is stated; shared by the solution and its parts, so it does not name the solution"
+      "number": "1",
+      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -2916,8 +2916,8 @@
         "GDP",
         "assumed"
       ],
-      "number": "-0.1",
-      "note": "0 - 1.2722 percent annual damage * 7.8604"
+      "number": "-0.176",
+      "note": "0 - 1.1 percent annual damage * 16"
     },
     {
       "context": [
@@ -2936,8 +2936,8 @@
         "percent htp",
         "assumed"
       ],
-      "number": "-0.15",
-      "note": "-0.1 * 1.5"
+      "number": "-0.2035",
+      "note": "-0.176 * 1.15625"
     },
     {
       "context": [
@@ -3021,8 +3021,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.1333",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.04 * 0.29899"
+      "number": "9.68001",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -3043,8 +3043,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8533",
-      "note": "2.1333 * 0.4"
+      "number": "3.872",
+      "note": "9.68001 * 0.4"
     },
     {
       "context": [
@@ -3065,8 +3065,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.3333",
-      "note": "2.1333 * 2.5"
+      "number": "24.2",
+      "note": "9.68001 * 2.5"
     },
     {
       "context": [
@@ -3210,8 +3210,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.56",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.048 * 0.29899"
+      "number": "11.616",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.048 * 1"
     },
     {
       "context": [
@@ -3232,8 +3232,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.024",
-      "note": "2.56 * 0.4"
+      "number": "4.6464",
+      "note": "11.616 * 0.4"
     },
     {
       "context": [
@@ -3254,8 +3254,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.4",
-      "note": "2.56 * 2.5"
+      "number": "29.04",
+      "note": "11.616 * 2.5"
     },
     {
       "context": [
@@ -3399,8 +3399,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.6",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.03 * 0.29899"
+      "number": "7.26",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -3421,8 +3421,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.64",
-      "note": "1.6 * 0.4"
+      "number": "2.904",
+      "note": "7.26 * 0.4"
     },
     {
       "context": [
@@ -3443,8 +3443,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4",
-      "note": "1.6 * 2.5"
+      "number": "18.15",
+      "note": "7.26 * 2.5"
     },
     {
       "context": [
@@ -3588,8 +3588,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.24",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.042 * 0.29899"
+      "number": "10.164",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.042 * 1"
     },
     {
       "context": [
@@ -3610,8 +3610,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.896",
-      "note": "2.24 * 0.4"
+      "number": "4.0656",
+      "note": "10.164 * 0.4"
     },
     {
       "context": [
@@ -3632,8 +3632,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.6",
-      "note": "2.24 * 2.5"
+      "number": "25.41",
+      "note": "10.164 * 2.5"
     },
     {
       "context": [
@@ -3777,8 +3777,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.6667",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.05 * 0.29899"
+      "number": "12.1",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.05 * 1"
     },
     {
       "context": [
@@ -3799,8 +3799,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0667",
-      "note": "2.6667 * 0.4"
+      "number": "4.84",
+      "note": "12.1 * 0.4"
     },
     {
       "context": [
@@ -3821,8 +3821,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.6668",
-      "note": "2.6667 * 2.5"
+      "number": "30.25",
+      "note": "12.1 * 2.5"
     },
     {
       "context": [
@@ -3966,8 +3966,8 @@
         "htp",
         "assumed"
       ],
-      "number": "3.2",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.06 * 0.29899"
+      "number": "14.52",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -3988,8 +3988,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.28",
-      "note": "3.2 * 0.4"
+      "number": "5.808",
+      "note": "14.52 * 0.4"
     },
     {
       "context": [
@@ -4010,8 +4010,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "8",
-      "note": "3.2 * 2.5"
+      "number": "36.3",
+      "note": "14.52 * 2.5"
     },
     {
       "context": [
@@ -4155,8 +4155,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8533",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.016 * 0.29899"
+      "number": "3.872",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.016 * 1"
     },
     {
       "context": [
@@ -4177,8 +4177,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3413",
-      "note": "0.8533 * 0.4"
+      "number": "1.5488",
+      "note": "3.872 * 0.4"
     },
     {
       "context": [
@@ -4199,8 +4199,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.1332",
-      "note": "0.8533 * 2.5"
+      "number": "9.68",
+      "note": "3.872 * 2.5"
     },
     {
       "context": [
@@ -4344,8 +4344,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.7067",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.032 * 0.29899"
+      "number": "7.74401",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.032 * 1"
     },
     {
       "context": [
@@ -4366,8 +4366,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6827",
-      "note": "1.7067 * 0.4"
+      "number": "3.0976",
+      "note": "7.74401 * 0.4"
     },
     {
       "context": [
@@ -4388,8 +4388,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.2668",
-      "note": "1.7067 * 2.5"
+      "number": "19.36",
+      "note": "7.74401 * 2.5"
     },
     {
       "context": [
@@ -4533,8 +4533,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.7067",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.032 * 0.29899"
+      "number": "7.74401",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.032 * 1"
     },
     {
       "context": [
@@ -4555,8 +4555,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.6827",
-      "note": "1.7067 * 0.4"
+      "number": "3.0976",
+      "note": "7.74401 * 0.4"
     },
     {
       "context": [
@@ -4577,8 +4577,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.2668",
-      "note": "1.7067 * 2.5"
+      "number": "19.36",
+      "note": "7.74401 * 2.5"
     },
     {
       "context": [
@@ -4722,8 +4722,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -4744,8 +4744,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -4766,8 +4766,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -4911,8 +4911,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -4933,8 +4933,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -4955,8 +4955,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -5100,8 +5100,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.6",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.03 * 0.29899"
+      "number": "7.26",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -5122,8 +5122,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.64",
-      "note": "1.6 * 0.4"
+      "number": "2.904",
+      "note": "7.26 * 0.4"
     },
     {
       "context": [
@@ -5144,8 +5144,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4",
-      "note": "1.6 * 2.5"
+      "number": "18.15",
+      "note": "7.26 * 2.5"
     },
     {
       "context": [
@@ -5289,8 +5289,8 @@
         "htp",
         "assumed"
       ],
-      "number": "3.2",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.06 * 0.29899"
+      "number": "14.52",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -5311,8 +5311,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.28",
-      "note": "3.2 * 0.4"
+      "number": "5.808",
+      "note": "14.52 * 0.4"
     },
     {
       "context": [
@@ -5333,8 +5333,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "8",
-      "note": "3.2 * 2.5"
+      "number": "36.3",
+      "note": "14.52 * 2.5"
     },
     {
       "context": [
@@ -5478,8 +5478,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -5500,8 +5500,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -5522,8 +5522,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -5667,8 +5667,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -5689,8 +5689,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -5711,8 +5711,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -5856,8 +5856,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.6667",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.05 * 0.29899"
+      "number": "12.1",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.05 * 1"
     },
     {
       "context": [
@@ -5878,8 +5878,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0667",
-      "note": "2.6667 * 0.4"
+      "number": "4.84",
+      "note": "12.1 * 0.4"
     },
     {
       "context": [
@@ -5900,8 +5900,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.6668",
-      "note": "2.6667 * 2.5"
+      "number": "30.25",
+      "note": "12.1 * 2.5"
     },
     {
       "context": [
@@ -6045,8 +6045,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.56",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.048 * 0.29899"
+      "number": "11.616",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.048 * 1"
     },
     {
       "context": [
@@ -6067,8 +6067,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.024",
-      "note": "2.56 * 0.4"
+      "number": "4.6464",
+      "note": "11.616 * 0.4"
     },
     {
       "context": [
@@ -6089,8 +6089,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.4",
-      "note": "2.56 * 2.5"
+      "number": "29.04",
+      "note": "11.616 * 2.5"
     },
     {
       "context": [
@@ -6234,8 +6234,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.1333",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.04 * 0.29899"
+      "number": "9.68001",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -6256,8 +6256,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8533",
-      "note": "2.1333 * 0.4"
+      "number": "3.872",
+      "note": "9.68001 * 0.4"
     },
     {
       "context": [
@@ -6278,8 +6278,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.3333",
-      "note": "2.1333 * 2.5"
+      "number": "24.2",
+      "note": "9.68001 * 2.5"
     },
     {
       "context": [
@@ -6423,8 +6423,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.6",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.03 * 0.29899"
+      "number": "7.26",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.03 * 1"
     },
     {
       "context": [
@@ -6445,8 +6445,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.64",
-      "note": "1.6 * 0.4"
+      "number": "2.904",
+      "note": "7.26 * 0.4"
     },
     {
       "context": [
@@ -6467,8 +6467,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4",
-      "note": "1.6 * 2.5"
+      "number": "18.15",
+      "note": "7.26 * 2.5"
     },
     {
       "context": [
@@ -6612,8 +6612,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.1333",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.04 * 0.29899"
+      "number": "9.68001",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.04 * 1"
     },
     {
       "context": [
@@ -6634,8 +6634,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.8533",
-      "note": "2.1333 * 0.4"
+      "number": "3.872",
+      "note": "9.68001 * 0.4"
     },
     {
       "context": [
@@ -6656,8 +6656,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.3333",
-      "note": "2.1333 * 2.5"
+      "number": "24.2",
+      "note": "9.68001 * 2.5"
     },
     {
       "context": [
@@ -6801,8 +6801,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -6823,8 +6823,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -6845,8 +6845,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -6990,8 +6990,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.6667",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.05 * 0.29899"
+      "number": "12.1",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.05 * 1"
     },
     {
       "context": [
@@ -7012,8 +7012,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.0667",
-      "note": "2.6667 * 0.4"
+      "number": "4.84",
+      "note": "12.1 * 0.4"
     },
     {
       "context": [
@@ -7034,8 +7034,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.6668",
-      "note": "2.6667 * 2.5"
+      "number": "30.25",
+      "note": "12.1 * 2.5"
     },
     {
       "context": [
@@ -7179,8 +7179,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.64",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.012 * 0.29899"
+      "number": "2.904",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.012 * 1"
     },
     {
       "context": [
@@ -7201,8 +7201,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.256",
-      "note": "0.64 * 0.4"
+      "number": "1.1616",
+      "note": "2.904 * 0.4"
     },
     {
       "context": [
@@ -7223,8 +7223,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "1.6",
-      "note": "0.64 * 2.5"
+      "number": "7.26",
+      "note": "2.904 * 2.5"
     },
     {
       "context": [
@@ -7368,8 +7368,8 @@
         "htp",
         "assumed"
       ],
-      "number": "3.2",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.06 * 0.29899"
+      "number": "14.52",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.06 * 1"
     },
     {
       "context": [
@@ -7390,8 +7390,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.28",
-      "note": "3.2 * 0.4"
+      "number": "5.808",
+      "note": "14.52 * 0.4"
     },
     {
       "context": [
@@ -7412,8 +7412,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "8",
-      "note": "3.2 * 2.5"
+      "number": "36.3",
+      "note": "14.52 * 2.5"
     },
     {
       "context": [
@@ -7557,8 +7557,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.56",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.048 * 0.29899"
+      "number": "11.616",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.048 * 1"
     },
     {
       "context": [
@@ -7579,8 +7579,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "1.024",
-      "note": "2.56 * 0.4"
+      "number": "4.6464",
+      "note": "11.616 * 0.4"
     },
     {
       "context": [
@@ -7601,8 +7601,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "6.4",
-      "note": "2.56 * 2.5"
+      "number": "29.04",
+      "note": "11.616 * 2.5"
     },
     {
       "context": [
@@ -7746,8 +7746,8 @@
         "htp",
         "assumed"
       ],
-      "number": "2.24",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.042 * 0.29899"
+      "number": "10.164",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.042 * 1"
     },
     {
       "context": [
@@ -7768,8 +7768,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.896",
-      "note": "2.24 * 0.4"
+      "number": "4.0656",
+      "note": "10.164 * 0.4"
     },
     {
       "context": [
@@ -7790,8 +7790,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "5.6",
-      "note": "2.24 * 2.5"
+      "number": "25.41",
+      "note": "10.164 * 2.5"
     },
     {
       "context": [
@@ -7935,8 +7935,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -7957,8 +7957,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -7979,8 +7979,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -8124,8 +8124,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8533",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.016 * 0.29899"
+      "number": "3.872",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.016 * 1"
     },
     {
       "context": [
@@ -8146,8 +8146,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3413",
-      "note": "0.8533 * 0.4"
+      "number": "1.5488",
+      "note": "3.872 * 0.4"
     },
     {
       "context": [
@@ -8168,8 +8168,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.1332",
-      "note": "0.8533 * 2.5"
+      "number": "9.68",
+      "note": "3.872 * 2.5"
     },
     {
       "context": [
@@ -8313,8 +8313,8 @@
         "htp",
         "assumed"
       ],
-      "number": "0.8533",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.016 * 0.29899"
+      "number": "3.872",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.016 * 1"
     },
     {
       "context": [
@@ -8335,8 +8335,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.3413",
-      "note": "0.8533 * 0.4"
+      "number": "1.5488",
+      "note": "3.872 * 0.4"
     },
     {
       "context": [
@@ -8357,8 +8357,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "2.1332",
-      "note": "0.8533 * 2.5"
+      "number": "9.68",
+      "note": "3.872 * 2.5"
     },
     {
       "context": [
@@ -8502,8 +8502,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.28",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.024 * 0.29899"
+      "number": "5.808",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
     },
     {
       "context": [
@@ -8524,8 +8524,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.512",
-      "note": "1.28 * 0.4"
+      "number": "2.3232",
+      "note": "5.808 * 0.4"
     },
     {
       "context": [
@@ -8546,8 +8546,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "3.2",
-      "note": "1.28 * 2.5"
+      "number": "14.52",
+      "note": "5.808 * 2.5"
     },
     {
       "context": [
@@ -8691,8 +8691,8 @@
         "htp",
         "assumed"
       ],
-      "number": "1.92",
-      "note": "0 - -0.15 * 1189.19 billion htp * 0.036 * 0.29899"
+      "number": "8.71201",
+      "note": "0 - -0.2035 * 1189.19 billion htp * 0.036 * 1"
     },
     {
       "context": [
@@ -8713,8 +8713,8 @@
         "assumed",
         "variance low (system)"
       ],
-      "number": "0.768",
-      "note": "1.92 * 0.4"
+      "number": "3.4848",
+      "note": "8.71201 * 0.4"
     },
     {
       "context": [
@@ -8735,8 +8735,8 @@
         "assumed",
         "variance high (system)"
       ],
-      "number": "4.8",
-      "note": "1.92 * 2.5"
+      "number": "21.78",
+      "note": "8.71201 * 2.5"
     },
     {
       "context": [

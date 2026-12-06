@@ -6,7 +6,7 @@
   "selection": [
     "gross domestic usage gain for GDP mismeasurement 2026"
   ],
-  "description": "Use case: the gain calculator of the row GDP mismeasurement of the start page ranking with its solution gross domestic usage, a measure of the actual usage instead of the market turnover, as shown by the system view 'Calculator' for the phrase 'gross domestic usage gain for GDP mismeasurement 2026'. The page takes the potential loss of GDP mismeasurement of the start page table, 0.25 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the growth missed by the GDP that the gross domestic usage captures (Brynjolfsson et al. 2019, GDP-B), the share of the world economy whose statistics publish it and the probability that the policy steers by it. The start page assumes that the solution avoids the whole loss, so with the default drivers the loss reduction is 100 percent and the potential gain the 0.25 trillion EUR per year of the table; the notes show the lower numbers that the study range and the compared solutions suggest.",
+  "description": "Use case: the gain calculator of the row GDP mismeasurement of the start page ranking with its solution gross domestic usage, a measure of the actual usage instead of the market turnover, as shown by the system view 'Calculator' for the phrase 'gross domestic usage gain for GDP mismeasurement 2026'. The page takes the potential loss of GDP mismeasurement of the start page table, 0.28 trillion EUR per year, as an assumption and builds the loss reduction of the solution from three drivers: the share of the growth missed by the GDP that the gross domestic usage captures (Brynjolfsson et al. 2019, GDP-B), the share of the world economy whose statistics publish it and the probability that the policy steers by it. The start page assumes that the solution avoids the whole loss, so with the default drivers the loss reduction is 100 percent and the potential gain the 0.28 trillion EUR per year of the table; the notes show the lower numbers that the study range and the compared solutions suggest.",
   "words": [
     {
       "name": "zukunft.com"
@@ -498,7 +498,7 @@
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement more",
-      "description": "The start page counts the potential loss of GDP mismeasurement at about 0.23 % of the world GDP, 0.25 trillion EUR per year: the cost of the wrong policy decisions that follow from a growth number that counts free goods as zero. One single free service alone would have added 0.05 to 0.11 percentage points per year to the measured growth of the US {source:Brynjolfsson et al. (2019) GDP-B}. The solution of the start page is the gross domestic usage, a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result. The start page assumes that it captures the upper end of the missed growth and so avoids the whole loss. This page builds the share of the loss that the solution avoids from three drivers: how much of the missed growth it captures, how much of the world economy publishes it and how likely the policy steers by it. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
+      "description": "The start page counts the potential loss of GDP mismeasurement at about 0.26 % of the world GDP, 0.28 trillion EUR per year: the cost of the wrong policy decisions that follow from a growth number that counts the unpaid care work and the free goods as zero and does not deduct the natural capital used up. One single free service alone would have added 0.05 to 0.11 percentage points per year to the measured growth of the US {source:Brynjolfsson et al. (2019) GDP-B}. The solution of the start page is the gross domestic usage, a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result. The start page assumes that it captures the upper end of the missed growth and so avoids the whole loss. This page builds the share of the loss that the solution avoids from three drivers: how much of the missed growth it captures, how much of the world economy publishes it and how likely the policy steers by it. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
       "to": "calculator more"
@@ -641,7 +641,7 @@
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss hint",
-      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.23 % of it that the steering by the GDP is assumed to cost per year; its own calculator, GDP mismeasurement loss 2026, explains it",
+      "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.26 % of it that the steering by the GDP is assumed to cost per year; its own calculator, GDP mismeasurement loss 2026, explains it",
       "from": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
       "verb": "has a",
       "to": "calculator hint"
@@ -661,7 +661,7 @@
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline hint",
-      "description": "The gross domestic usage avoids {result:gross domestic usage gain for GDP mismeasurement loss reduction:1} % of the potential loss of GDP mismeasurement of {result:gross domestic usage gain for GDP mismeasurement potential loss:2} trillion EUR per year, a potential gain of {result:gross domestic usage gain for GDP mismeasurement potential gain:2} trillion EUR per year: it captures {result:gross domestic usage gain for GDP mismeasurement capture share:0} % of the missed growth, is published for {result:gross domestic usage gain for GDP mismeasurement coverage share:0} % of the world economy and the policy steers by it with a probability of {result:gross domestic usage gain for GDP mismeasurement fulfillment probability:0} %. With the default drivers the gain is the 0.25 trillion EUR per year of the start page table.",
+      "description": "The gross domestic usage avoids {result:gross domestic usage gain for GDP mismeasurement loss reduction:1} % of the potential loss of GDP mismeasurement of {result:gross domestic usage gain for GDP mismeasurement potential loss:2} trillion EUR per year, a potential gain of {result:gross domestic usage gain for GDP mismeasurement potential gain:2} trillion EUR per year: it captures {result:gross domestic usage gain for GDP mismeasurement capture share:0} % of the missed growth, is published for {result:gross domestic usage gain for GDP mismeasurement coverage share:0} % of the world economy and the policy steers by it with a probability of {result:gross domestic usage gain for GDP mismeasurement fulfillment probability:0} %. With the default drivers of 100 % each the gain is the full potential of 0.28 trillion EUR per year that the start page table shows; with the lower end of the study, 0.05 of 0.11 percentage points, the gain is about 0.13 and with the 30 compared parts of the solution weighted by their fulfillment about 0.15 trillion EUR per year (see the notes).",
       "from": "gross domestic usage gain for GDP mismeasurement headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -900,7 +900,7 @@
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note free good",
-      "description": "The start page sets the loss reduction of the gross domestic usage to the growth that it captures divided by the upper end of the growth that the GDP misses for one single free service, 0.11 of 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}, so 100 %. This page keeps the 100 % as the default and builds it from the three drivers above. The study range is 0.05 to 0.11 percentage points: if the gross domestic usage captures only the lower end, the capture share is 0.05 of 0.11, about 45 %, and the potential gain about 0.11 instead of 0.25 trillion EUR per year.",
+      "description": "The start page sets the loss reduction of the gross domestic usage to the growth that it captures divided by the upper end of the growth that the GDP misses for one single free service, 0.11 of 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}, so 100 %. This page keeps the 100 % as the default and builds it from the three drivers above. The study range is 0.05 to 0.11 percentage points: if the gross domestic usage captures only the lower end, the capture share is 0.05 of 0.11, about 45 %, and the potential gain about 0.13 trillion EUR per year.",
       "from": "gross domestic usage gain for GDP mismeasurement notes",
       "verb": "has a",
       "to": "free good"
@@ -914,7 +914,7 @@
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note reduction potential",
-      "description": "The start page compares 30 parts of the gross domestic usage, from the natural capital accounting to the wellbeing budget, each with an assumed reduction potential and an assumed fulfillment probability (problem_gdp_mismeasurement_solutions.json). Their reduction potentials add up to 150 %, so they overlap; weighted by their fulfillment probabilities they add up to a loss reduction of 53.4 %, which is a potential gain of about 0.13 trillion EUR per year. Set the probability that the policy steers by it to 53 % to see this alternative.",
+      "description": "The start page compares 30 parts of the gross domestic usage, from the natural capital accounting to the wellbeing budget, each with an assumed reduction potential and an assumed fulfillment probability (problem_gdp_mismeasurement_solutions.json). Their reduction potentials add up to 150 %, so they overlap; weighted by their fulfillment probabilities they add up to a loss reduction of 53.4 %, which is a potential gain of about 0.15 trillion EUR per year. Set the probability that the policy steers by it to 53 % to see this alternative.",
       "from": "gross domestic usage gain for GDP mismeasurement notes",
       "verb": "has a",
       "to": "reduction potential"
@@ -1166,8 +1166,8 @@
         "gross domestic usage gain for GDP mismeasurement 2026",
         "gross domestic usage gain for GDP mismeasurement potential loss"
       ],
-      "description": "the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.22718 percent that the steering by the GDP costs per year (problem_gdp_mismeasurement.json), 0.250005, rounded as the table shows it",
-      "number": 0.25
+      "description": "the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the 0.258176 percent that the steering by the GDP costs per year by the loss calculator of GDP mismeasurement (problem_gdp_mismeasurement.json), 0.284115, rounded as the table shows it, so that it fits the steps of the slider",
+      "number": 0.28
     },
     {
       "words": [
@@ -1233,8 +1233,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.25",
-      "note": "0.25 * 1"
+      "number": "0.28",
+      "note": "0.28 * 1"
     }
   ]
 }

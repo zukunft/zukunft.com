@@ -9,7 +9,7 @@
       "description": "the page phrase of the loss calculator of GDP mismeasurement, which finds the lists and the texts of the page through GDP mismeasurement loss"
     }
   ],
-  "description": "The calculator page of the potential loss of the GDP mismeasurement row of the start page: 0.25 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.23 % that the GDP mismeasurement costs. The value that the GDP does not count correctly, the unpaid care work (ILO 2018) and the depletion of the natural capital (World Bank), is added up as a share of the world GDP; the assumed part of this unseen value that a policy steering by the GDP wastes each year gives the share of the world GDP lost, times the world GDP the loss in trillion EUR per year; the care work share, the depletion share and the wasted part are inputs with a slider.",
+  "description": "The calculator page of the potential loss of the GDP mismeasurement row of the start page: 0.28 trillion EUR per year, the world GDP of 110.05 trillion EUR times the 0.26 % that the GDP mismeasurement costs. The value that the GDP does not count correctly, the unpaid care work (ILO 2018), the depletion of the natural capital (World Bank) and the free digital goods (Brynjolfsson et al. 2019), is added up as a share of the world GDP; the assumed part of this unseen value that a policy steering by the GDP wastes each year gives the share of the world GDP lost, times the world GDP the loss in trillion EUR per year; the care work share, the depletion share, the free goods share and the wasted part are inputs with a slider.",
   "words": [
     {
       "name": "GDP"
@@ -391,7 +391,7 @@
     },
     {
       "name": "GDP mismeasurement loss",
-      "description": "the world GDP lost per year because the policy steers by a GDP that does not count the unpaid care work and does not deduct the depletion of the natural capital; the base phrase of the loss calculator of GDP mismeasurement with its lists and texts",
+      "description": "the world GDP lost per year because the policy steers by a GDP that does not count the unpaid care work and the free digital goods and does not deduct the depletion of the natural capital; the base phrase of the loss calculator of GDP mismeasurement with its lists and texts",
       "from": "loss",
       "verb": "of",
       "to": "GDP mismeasurement"
@@ -433,8 +433,15 @@
       "to": "world GDP"
     },
     {
+      "name": "GDP mismeasurement loss free good share",
+      "description": "the value of the free digital goods as share of the world GDP, valued by the willingness of the users to accept a compensation; the GDP counts them as zero",
+      "from": "free good",
+      "verb": "per",
+      "to": "world GDP"
+    },
+    {
       "name": "GDP mismeasurement loss unseen share",
-      "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the depletion of the natural capital",
+      "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the depletion of the natural capital plus the free digital goods",
       "from": "GDP mismeasurement",
       "verb": "per",
       "to": "world GDP"
@@ -473,6 +480,12 @@
       "to": "number with limits"
     },
     {
+      "name": "field GDP mismeasurement loss free good share",
+      "from": "GDP mismeasurement loss free good share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
       "name": "field GDP mismeasurement loss misallocation share",
       "from": "GDP mismeasurement loss misallocation share",
       "verb": "can be",
@@ -487,14 +500,14 @@
     },
     {
       "name": "GDP mismeasurement loss hint",
-      "description": "The GDP mismeasurement row of the start page shows a potential loss of 0.25 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.23 % that the GDP mismeasurement costs. This page shows how the 0.23 % are built and lets you change the drivers.",
+      "description": "The GDP mismeasurement row of the start page shows a potential loss of 0.28 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.26 % that the GDP mismeasurement costs. This page shows how the 0.26 % are built and lets you change the drivers.",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
       "to": "calculator hint"
     },
     {
       "name": "GDP mismeasurement loss more",
-      "description": "What does it cost the world that the policy steers by the GDP? The GDP counts the market production and not the benefit. It leaves out the unpaid care work, which valued at an hourly minimum wage is worth 9 % of the global GDP {source:ILO (2018) Care work and care jobs}, and it does not deduct the natural capital used up in a year, 1.52 % of the world GNI in 2021 {source:World Bank WDI Adjusted savings natural resources depletion}. A policy that steers by the GDP does not see this value and wastes a part of it each year, e.g. by too little care infrastructure or by subsidising the extraction of resources. The calculator adds up the unseen value as share of the world GDP, takes the assumed part of it that the wrong steering wastes each year and multiplies the result with the world GDP of 2024 {source:IMF World Economic Outlook 2024}: the potential loss of GDP mismeasurement in trillion EUR per year, the number of the start page table. Change the shares with the sliders.",
+      "description": "What does it cost the world that the policy steers by the GDP? The GDP counts the market production and not the benefit. It leaves out the unpaid care work, which valued at an hourly minimum wage is worth 9 % of the global GDP {source:ILO (2018) Care work and care jobs}, and it does not deduct the natural capital used up in a year, 1.52 % of the world GNI in 2021 {source:World Bank WDI Adjusted savings natural resources depletion}, and it counts the free digital goods as zero, although one single free service would have added up to 0.11 percentage points of growth per year {source:Brynjolfsson et al. (2019) GDP-B}. A policy that steers by the GDP does not see this value and wastes a part of it each year, e.g. by too little care infrastructure or by subsidising the extraction of resources. The calculator adds up the unseen value as share of the world GDP, takes the assumed part of it that the wrong steering wastes each year and multiplies the result with the world GDP of 2024 {source:IMF World Economic Outlook 2024}: the potential loss of GDP mismeasurement in trillion EUR per year, the number of the start page table. Change the shares with the sliders.",
       "from": "GDP mismeasurement loss",
       "verb": "has a",
       "to": "calculator more"
@@ -578,6 +591,38 @@
       "to": "GDP mismeasurement loss input care work share"
     },
     {
+      "name": "GDP mismeasurement loss input free good share",
+      "from": "GDP mismeasurement loss inputs",
+      "verb": "has a",
+      "to": "GDP mismeasurement loss free good share"
+    },
+    {
+      "name": "GDP mismeasurement loss input free good share label",
+      "description": "Free digital goods in percent of the world GDP",
+      "from": "GDP mismeasurement loss input free good share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "GDP mismeasurement loss input free good share hint",
+      "description": "Valued by the willingness of the users to accept a compensation, one single free service, Facebook, would have raised the measured US growth by 0.05 to 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}; assumed: the upper end over the 13 years 2004 to 2017 of the study gives 1.43 % of the GDP, applied to the world GDP",
+      "from": "GDP mismeasurement loss input free good share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "GDP mismeasurement loss input free good share slider",
+      "from": "GDP mismeasurement loss input free good share",
+      "verb": "has a",
+      "to": "calculator slider"
+    },
+    {
+      "name": "GDP mismeasurement loss input free good share order",
+      "from": "GDP mismeasurement loss input free good share",
+      "verb": "is follower of",
+      "to": "GDP mismeasurement loss input depletion share"
+    },
+    {
       "name": "GDP mismeasurement loss input misallocation share",
       "from": "GDP mismeasurement loss inputs",
       "verb": "has a",
@@ -592,7 +637,7 @@
     },
     {
       "name": "GDP mismeasurement loss input misallocation share hint",
-      "description": "Assumed: no study measures how much of the value that the GDP does not count is lost by the wrong steering; 2.16 % reproduce the 0.23 % of the world GDP of the start page",
+      "description": "Assumed: no study measures how much of the value that the GDP does not count is lost by the wrong steering",
       "from": "GDP mismeasurement loss input misallocation share",
       "verb": "has a",
       "to": "calculator hint"
@@ -607,7 +652,7 @@
       "name": "GDP mismeasurement loss input misallocation share order",
       "from": "GDP mismeasurement loss input misallocation share",
       "verb": "is follower of",
-      "to": "GDP mismeasurement loss input depletion share"
+      "to": "GDP mismeasurement loss input free good share"
     },
     {
       "name": "GDP mismeasurement loss assumptions",
@@ -657,7 +702,7 @@
     },
     {
       "name": "GDP mismeasurement loss headline hint",
-      "description": "The GDP does not count the unpaid care work of {result:GDP mismeasurement loss care work share:1} % of the world GDP and does not deduct the natural capital used up of {result:GDP mismeasurement loss depletion share:2} %, together {result:GDP mismeasurement loss unseen share:1} % of the world GDP. If a policy that steers by the GDP wastes {result:GDP mismeasurement loss misallocation share:2} % of this unseen value each year, the world loses {result:GDP mismeasurement loss GDP share:2} % of its GDP or {result:GDP mismeasurement loss per year:2} trillion EUR per year. The start page table shows 0.25 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.23 %.",
+      "description": "The GDP does not count the unpaid care work of {result:GDP mismeasurement loss care work share:1} % of the world GDP and does not deduct the natural capital used up of {result:GDP mismeasurement loss depletion share:2} % and counts the free digital goods of {result:GDP mismeasurement loss free good share:2} % as zero, together {result:GDP mismeasurement loss unseen share:1} % of the world GDP. If a policy that steers by the GDP wastes {result:GDP mismeasurement loss misallocation share:2} % of this unseen value each year, the world loses {result:GDP mismeasurement loss GDP share:2} % of its GDP or {result:GDP mismeasurement loss per year:2} trillion EUR per year. The start page table shows 0.28 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.26 %.",
       "from": "GDP mismeasurement loss headline",
       "verb": "has a",
       "to": "calculator hint"
@@ -773,7 +818,7 @@
     },
     {
       "name": "GDP mismeasurement loss row unseen share hint",
-      "description": "the unpaid care work plus the natural capital used up, in percent of the world GDP",
+      "description": "the unpaid care work plus the natural capital used up plus the free digital goods, in percent of the world GDP",
       "from": "GDP mismeasurement loss row unseen share",
       "verb": "has a",
       "to": "calculator hint"
@@ -858,7 +903,7 @@
     },
     {
       "name": "GDP mismeasurement loss row per year hint",
-      "description": "trillion EUR per year; the start page table shows 0.25, the world GDP of 110.05 trillion EUR times 0.23 %",
+      "description": "trillion EUR per year; the start page table shows 0.28, the world GDP of 110.05 trillion EUR times 0.26 %",
       "from": "GDP mismeasurement loss row per year",
       "verb": "has a",
       "to": "calculator hint"
@@ -917,7 +962,7 @@
     },
     {
       "name": "GDP mismeasurement loss note free good",
-      "description": "The key figure of the start page row: if the free digital goods are valued by the willingness of the users to accept a compensation, one single free service, Facebook, would have raised the measured US growth by 0.05 to 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}. The free goods are not part of the unseen value of this calculator, because no study states their value for the world as share of the GDP; they would raise the unseen value and with it the loss.",
+      "description": "The key figure of the start page row: if the free digital goods are valued by the willingness of the users to accept a compensation, one single free service, Facebook, would have raised the measured US growth by 0.05 to 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}. No study states the value of the free goods for the world as share of the GDP, so the calculator adds the upper end of this growth over the 13 years 2004 to 2017 of the study, 1.43 % of the GDP, to the unseen value; one service stands for all free goods, and the US value for the world.",
       "from": "GDP mismeasurement loss notes",
       "verb": "has a",
       "to": "free good"
@@ -937,7 +982,7 @@
     },
     {
       "name": "GDP mismeasurement loss note model limits",
-      "description": "the unpaid care work is valued at an hourly minimum wage in USD at the purchasing power parity of 2011 and its share is applied to the world GDP of 2024 at market exchange rates; the depletion is a share of the GNI and not of the GDP; the two shares are simply added, although a policy can steer wrongly on the one and correctly on the other; the part of the unseen value that the steering by the GDP wastes is assumed and tuned to the number of the start page, no study measures it; the free digital goods, the informal economy and the air pollution damage that the GDP also misses are not counted",
+      "description": "the unpaid care work is valued at an hourly minimum wage in USD at the purchasing power parity of 2011 and its share is applied to the world GDP of 2024 at market exchange rates; the depletion is a share of the GNI and not of the GDP; the free digital goods are the growth that one US service added over 13 years, applied to the world; the three shares are simply added, although a policy can steer wrongly on the one and correctly on the other; the part of the unseen value that the steering by the GDP wastes is assumed, no study measures it; the informal economy and the air pollution damage that the GDP also misses are not counted",
       "from": "GDP mismeasurement loss notes",
       "verb": "has a",
       "to": "model limits"
@@ -959,12 +1004,13 @@
   "formulas": [
     {
       "name": "GDP mismeasurement loss unseen share formula",
-      "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the natural capital used up",
-      "expression": "\"GDP mismeasurement loss unseen share\",\"percent\" = \"GDP mismeasurement loss care work share\" + \"GDP mismeasurement loss depletion share\"",
-      "latex": "\\text{GDP mismeasurement loss unseen share} = \\text{GDP mismeasurement loss care work share} + \\text{GDP mismeasurement loss depletion share}",
+      "description": "the value that the GDP does not count correctly as share of the world GDP: the unpaid care work plus the natural capital used up plus the free digital goods",
+      "expression": "\"GDP mismeasurement loss unseen share\",\"percent\" = \"GDP mismeasurement loss care work share\" + \"GDP mismeasurement loss depletion share\" + \"GDP mismeasurement loss free good share\"",
+      "latex": "\\text{GDP mismeasurement loss unseen share} = \\text{GDP mismeasurement loss care work share} + \\text{GDP mismeasurement loss depletion share} + \\text{GDP mismeasurement loss free good share}",
       "assigned": [
         "GDP mismeasurement loss care work share",
-        "GDP mismeasurement loss depletion share"
+        "GDP mismeasurement loss depletion share",
+        "GDP mismeasurement loss free good share"
       ]
     },
     {
@@ -1054,6 +1100,27 @@
     {
       "words": [
         "field limit up",
+        "GDP mismeasurement loss free good share"
+      ],
+      "number": 0.05
+    },
+    {
+      "words": [
+        "field limit down",
+        "GDP mismeasurement loss free good share"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "field step",
+        "GDP mismeasurement loss free good share"
+      ],
+      "number": 0.0001
+    },
+    {
+      "words": [
+        "field limit up",
         "GDP mismeasurement loss misallocation share"
       ],
       "number": 0.2
@@ -1116,11 +1183,21 @@
     {
       "words": [
         "assumed",
+        "GDP mismeasurement loss 2026",
+        "GDP mismeasurement loss free good share"
+      ],
+      "source": "Brynjolfsson et al. (2019) GDP-B",
+      "description": "the value of the free digital goods as share of the GDP: the upper end of the 0.05 to 0.11 percentage points of growth per year that one single free service, Facebook, would have added to the US GDP-B, over the 13 years 2004 to 2017 of the study, 13 times 0.11 percentage points; one service stands for all free goods and the US value for the world, so it is assumed",
+      "number": 0.0143
+    },
+    {
+      "words": [
+        "assumed",
         "percent",
         "GDP mismeasurement loss 2026",
         "GDP mismeasurement loss misallocation share"
       ],
-      "description": "the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year; no study measures it, tuned so that with the measured care work and depletion shares it gives the 0.23 percent of the world GDP of the start page",
+      "description": "the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year; no study measures it, so it is assumed",
       "number": 0.0216
     },
     {
@@ -1142,6 +1219,8 @@
         "GDP mismeasurement loss 2026",
         "GDP mismeasurement loss care work share",
         "GDP mismeasurement loss depletion share",
+        "GDP mismeasurement loss free good share",
+        "assumed",
         "percent"
       ],
       "formula": "GDP mismeasurement loss unseen share formula",
@@ -1150,8 +1229,8 @@
         "GDP mismeasurement loss unseen share",
         "percent"
       ],
-      "number": "0.105226",
-      "note": "0.09 + 0.015226"
+      "number": "0.119526",
+      "note": "0.09 + 0.015226 + 0.0143"
     },
     {
       "context": [
@@ -1167,8 +1246,8 @@
         "GDP mismeasurement loss GDP share",
         "percent"
       ],
-      "number": "0.002273",
-      "note": "0.105226 * 0.0216"
+      "number": "0.00258176",
+      "note": "0.119526 * 0.0216"
     },
     {
       "context": [
@@ -1187,8 +1266,8 @@
         "trillion",
         "EUR"
       ],
-      "number": "0.250137",
-      "note": "0.002273 * 110.047109"
+      "number": "0.284115",
+      "note": "0.00258176 * 110.047109"
     }
   ]
 }

@@ -87,6 +87,7 @@ Why a chatbot by concept cannot guarantee the same result for a complex question
 **Conceptual overview:**
 
 - **The whole idea:** The [concept paper](concept_paper_en.md) connects Rawls' Veil of Ignorance, the Real-Time Delphi method, and the Giant Global Graph into a procedure for fair, evidence-based decisions. (Also available [in German](konzeptpapier_de.md).)
+- **The published paper:** [Implementing the Categorical Imperative in Practice](https://zenodo.org/records/21315000) on Zenodo – the long version of the concept paper with a DOI to cite.
 - **The idea in short:** [concept.md](concept.md) – why numbers without words are useless, and why pure RDF is not used.
 - **Common questions:** the [FAQ](faq.md), e.g. why this cannot simply be done by an AI chatbot.
 

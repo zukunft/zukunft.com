@@ -2165,9 +2165,6 @@
         },
         {
             "name": "bought"
-        },
-        {
-            "name": "calculated"
         }
     ],
     "triples": [
@@ -45683,8 +45680,7 @@
                 "ABB",
                 "gross profit",
                 "2013",
-                "USD",
-                "calculated"
+                "USD"
             ],
             "number": "11992000000"
         }

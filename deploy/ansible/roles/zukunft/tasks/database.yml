@@ -1,0 +1,42 @@
+---
+- name: Ensure the zukunft postgres user exists
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ zukunft_db_user }}"
+    password: "{{ vault_db_password }}"
+    role_attr_flags: LOGIN
+  no_log: true
+  when: zukunft_db == 'postgres'
+
+- name: Ensure the zukunft postgres database exists
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_db:
+    name: "{{ zukunft_db_name }}"
+    owner: "{{ zukunft_db_user }}"
+    encoding: UTF8
+  when: zukunft_db == 'postgres'
+
+# as root via the socket, because the mariadb root of Debian logs in by the unix user without a password
+- name: Ensure the zukunft mariadb database exists
+  community.mysql.mysql_db:
+    name: "{{ zukunft_db_name }}"
+    encoding: utf8mb4
+    collation: utf8mb4_unicode_ci
+    login_unix_socket: "{{ zukunft_mariadb_socket }}"
+  when: zukunft_db == 'mariadb'
+
+# for localhost and 127.0.0.1, because php connects via the socket for localhost and else via tcp
+- name: Ensure the zukunft mariadb user exists with all rights on the zukunft database only
+  community.mysql.mysql_user:
+    name: "{{ zukunft_db_user }}"
+    host: "{{ item }}"
+    password: "{{ vault_db_password }}"
+    priv: "{{ zukunft_db_name }}.*:ALL"
+    login_unix_socket: "{{ zukunft_mariadb_socket }}"
+  loop:
+    - localhost
+    - 127.0.0.1
+  no_log: true
+  when: zukunft_db == 'mariadb'
