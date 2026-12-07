@@ -1360,6 +1360,8 @@ class sandbox extends db_object_seq_id_user
         $sc->set_fields($this->all_sandbox_fields());
         $sc->add_where($this->id_field(), $this->id());
         $sc->add_where(user_db::FLD_ID, $this->get_user()->id);
+        // the user row of a user is the row of the default language, the other rows hold its translations
+        $sc->add_where_default_language();
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
         return $qp;

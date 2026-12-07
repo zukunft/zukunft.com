@@ -22,5 +22,6 @@ PREPARE triple_by_name_generated (bigint, text) AS
           FROM triples s
      LEFT JOIN user_triples u ON s.triple_id = u.triple_id
                              AND u.user_id = $1
+                             AND u.language_id = 1
          WHERE (u.name_generated = $2 OR (s.name_generated = $2
            AND u.name_generated IS NULL));

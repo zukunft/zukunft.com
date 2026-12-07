@@ -13,7 +13,8 @@ BEGIN
     DELETE
       FROM user_triples
      WHERE triple_id = _triple_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

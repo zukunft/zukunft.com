@@ -222,6 +222,26 @@ class rest_call
     }
 
     /**
+     * add the language of the page url to the url of an api call of any method, so that the backend answers in
+     * this language (see user_message::set_language_by_code_id); in the url, because a put sends its data as json body
+     * @param string $url the url of the api call with the url vars of a get or delete call
+     * @param user_message $msg with the language of the page url
+     * @return string the url with the language; unchanged if the page url names no language
+     */
+    function url_with_language(string $url, user_message $msg): string
+    {
+        $result = $url;
+        if ($msg->lan != null) {
+            $sep = url_var::PAR;
+            if (str_contains($url, url_var::PAR)) {
+                $sep = url_var::ADD;
+            }
+            $result .= $sep . http_build_query([rest_ctrl::LANGUAGE => $msg->lan]);
+        }
+        return $result;
+    }
+
+    /**
      * create and execute an api post call add an object to the database based on the given json
      *
      * @param string $class the frontend class name that should be loaded
@@ -590,6 +610,7 @@ class rest_call
                 $url = sprintf("%s?%s", $url, http_build_query($data));
 
         }
+        $url = $this->url_with_language($url, $msg);
 
         // send the anti csrf token of the session so that the api write calls pass
         // the csrf check of the backend (see server_guard::csrf_token_valid)

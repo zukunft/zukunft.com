@@ -16,6 +16,7 @@ PREPARE word_list_by_ids (bigint, bigint[]) AS
           FROM words s
      LEFT JOIN user_words u ON s.word_id = u.word_id
                            AND u.user_id = $1
+                           AND u.language_id = 1
          WHERE s.word_id = ANY ($2)
       ORDER BY s.usage   DESC,
                word_name;

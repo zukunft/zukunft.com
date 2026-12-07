@@ -445,9 +445,46 @@ class frontend
         }
         */
 
+        // the language of the page url for the api calls (rest_call::url_with_language) and the ui texts;
+        // only a frontend message carries it, because http/setup.php starts with a backend message
+        $url_lan = self::url_language($url_arr);
+        if ($msg instanceof user_message_ui) {
+            $msg->lan = $url_lan;
+        }
+
         // an invalid session token no longer blocks the db open: the page is still shown (the action
         // is skipped in http/view.php), so the user gets a helpful page instead of a hard failure
-        return $this->open_db($code_name);
+        return $this->open_db($code_name, $url_lan);
+    }
+
+    /**
+     * @param array $url_arr the parameters given with the url for the request
+     * @return string|null the code id of the language that the url names (url_var::LANGUAGE) e.g. "de"; null if none
+     */
+    static function url_language(array $url_arr): ?string
+    {
+        $result = null;
+        $lan = $url_arr[url_var::LANGUAGE] ?? '';
+        if (is_string($lan) and $lan != '') {
+            $result = $lan;
+        }
+        return $result;
+    }
+
+    /**
+     * the language of the ui texts ($mtr) of the page (see docs/llm/state-and-messages.md)
+     *
+     * @param string|null $url_lan the code id of the language of the page url; null if the url names none
+     * @param string $cfg_lan the code id of the configured ui language
+     * @return string the language of the url if the ui texts exist in it (languages::MAIN_LANGUAGES), else the configured one
+     */
+    static function ui_language(?string $url_lan, string $cfg_lan): string
+    {
+        $result = $cfg_lan;
+        if (in_array($url_lan, languages::MAIN_LANGUAGES, true)) {
+            $result = $url_lan;
+        }
+        return $result;
     }
 
     /**
@@ -612,9 +649,10 @@ class frontend
      * TODO Prio 1 to be deprecated and use the api only for the frontend
      * open the database connection and load the base cache
      * @param string $code_name the place that is displayed to the user e.g. add word
+     * @param string|null $url_lan the code id of the language of the page url for the ui texts; null to use the configured language
      * @return sql_db the open database connection
      */
-    private function open_db(string $code_name): sql_db
+    private function open_db(string $code_name, ?string $url_lan): sql_db
     {
 
         global $db_con;    // the database connection
@@ -671,7 +709,7 @@ class frontend
                 // TODO Prio 2 cache the system config json and detect
                 $cfg = new config_numbers($usr_sys);
                 $cfg->load_cfg($sys_msg, null, $usr_sys);
-                $mtr = new Translator($cfg->language());
+                $mtr = new Translator(self::ui_language($url_lan, $cfg->language()));
 
                 // honor the pod switch for the types cache, which is only known once the config is loaded
                 $sys->typ_lst->reload_if_cache_denied($db_con, $sys_msg, $cfg->cache_allowed(db_cache_types::TYPES));

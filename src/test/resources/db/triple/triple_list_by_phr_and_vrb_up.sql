@@ -38,6 +38,7 @@ PREPARE triple_list_by_phr_and_vrb_up (bigint, bigint, bigint) AS
           FROM triples s
      LEFT JOIN user_triples u   ON s.triple_id      = u.triple_id
                                AND u.user_id = $1
+                               AND u.language_id = 1
      LEFT JOIN phrases l        ON s.from_phrase_id = l.phrase_id
      LEFT JOIN user_phrases ul  ON l.phrase_id      = ul.phrase_id
                                AND ul.user_id = $1

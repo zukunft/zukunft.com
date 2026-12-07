@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1837 of 6662 public functions have at least 2 unit test calls; the 4617 functions below do not; the 208 functions of the last section are called nowhere
+1843 of 6671 public functions have at least 2 unit test calls; the 4620 functions below do not; the 208 functions of the last section are called nowhere
 
-## 1824 functions of main backend have no test at all
+## 1813 functions of main backend have no test at all
 
 ```
 \-- application
@@ -134,7 +134,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_ui_msg_code_id_vars - 0 unit test calls shared by 2 classes
     \-- get_ui_msg_value_exception - 0 unit test calls shared by 2 classes
     \-- load_sql - 0 unit test calls shared by 45 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- name_field - 0 unit test calls shared by 36 classes
     \-- reload_col_phrase - 0 unit test calls
     \-- reload_formula - 0 unit test calls shared by 2 classes
@@ -170,7 +169,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_by_link_and_pos - 0 unit test calls
     \-- load_sql_by_link_and_type - 0 unit test calls
     \-- load_sql_max_pos - 0 unit test calls
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- message_from_invalid - 0 unit test calls shared by 4 classes
     \-- message_to_invalid - 0 unit test calls shared by 4 classes
     \-- move_down - 0 unit test calls
@@ -406,7 +404,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- formula_link
     \-- from_field - 0 unit test calls shared by 7 classes
     \-- load_sql - 0 unit test calls shared by 45 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- log_upd_field - 0 unit test calls shared by 4 classes
     \-- message_from_invalid - 0 unit test calls shared by 4 classes
     \-- message_to_invalid - 0 unit test calls shared by 4 classes
@@ -463,7 +460,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_exp_terms - 0 unit test calls
     \-- load_missing_terms - 0 unit test calls
     \-- load_sql - 0 unit test calls shared by 45 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- load_sql_user_changes_frm - 0 unit test calls
     \-- load_terms - 0 unit test calls
     \-- name_field - 0 unit test calls shared by 36 classes
@@ -499,7 +495,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_obj_vars - 0 unit test calls shared by 3 classes
     \-- load_sql_standard - 0 unit test calls shared by 7 classes
     \-- load_sql_standard_by_name - 0 unit test calls shared by 4 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- load_standard_by_name - 0 unit test calls shared by 3 classes
     \-- load_standard_qp - 0 unit test calls
     \-- name_field - 0 unit test calls shared by 36 classes
@@ -855,7 +850,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_of_users_that_changed_by_ids - 0 unit test calls shared by 2 classes
     \-- load_sql_standard - 0 unit test calls shared by 7 classes
     \-- load_sql_standard_by_ids - 0 unit test calls shared by 3 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- load_sql_usr_num - 0 unit test calls shared by 2 classes
     \-- load_standard_rows_by_ids - 0 unit test calls shared by 2 classes
     \-- load_user_changes - 0 unit test calls shared by 2 classes
@@ -1124,7 +1118,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_changer - 0 unit test calls shared by 2 classes
     \-- load_sql_median_user - 0 unit test calls shared by 3 classes
     \-- load_sql_standard - 0 unit test calls shared by 7 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- match_all - 0 unit test calls shared by 2 classes
     \-- set_phrase_lst - 0 unit test calls
     \-- sql_foreign_key - 0 unit test calls shared by 7 classes
@@ -1159,7 +1152,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- all_sandbox_fields - 0 unit test calls shared by 10 classes
     \-- del_links - 0 unit test calls shared by 9 classes
     \-- load_sql - 0 unit test calls shared by 45 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- name_field - 0 unit test calls shared by 36 classes
     \-- not_changed - 0 unit test calls shared by 8 classes
     \-- not_changed_sql - 0 unit test calls shared by 6 classes
@@ -1169,6 +1161,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_like - 0 unit test calls shared by 5 classes
 \-- sql_creator
     \-- add_usr_grp_field - 0 unit test calls
+    \-- add_where_default_language - 0 unit test calls
     \-- add_where_fvt - 0 unit test calls
     \-- add_where_no_par - 0 unit test calls
     \-- add_where_par - 0 unit test calls
@@ -1383,7 +1376,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- db_row_id_lst - 0 unit test calls shared by 2 classes
     \-- get_message - 0 unit test calls shared by 3 classes
     \-- get_row_id - 0 unit test calls shared by 3 classes
-    \-- has_msg - 0 unit test calls shared by 2 classes
     \-- has_row - 0 unit test calls shared by 2 classes
     \-- set_added_depending - 0 unit test calls shared by 2 classes
     \-- set_checksum - 0 unit test calls shared by 2 classes
@@ -1611,7 +1603,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_by_link - 0 unit test calls shared by 2 classes
     \-- load_sql_by_name_generated - 0 unit test calls
     \-- load_sql_standard_by_name - 0 unit test calls shared by 4 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- log_del_link - 0 unit test calls shared by 4 classes
     \-- log_link_add - 0 unit test calls shared by 5 classes
     \-- log_upd - 0 unit test calls shared by 5 classes
@@ -1768,7 +1759,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_all_messages - 0 unit test calls shared by 2 classes
     \-- get_message - 0 unit test calls shared by 3 classes
     \-- get_row_id - 0 unit test calls shared by 3 classes
-    \-- has_msg - 0 unit test calls shared by 2 classes
     \-- has_row - 0 unit test calls shared by 2 classes
     \-- set_added_depending - 0 unit test calls shared by 2 classes
     \-- set_checksum - 0 unit test calls shared by 2 classes
@@ -1887,7 +1877,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- has_components - 0 unit test calls
     \-- load_components_sql - 0 unit test calls
     \-- load_sql - 0 unit test calls shared by 45 classes
-    \-- load_sql_user_changes - 0 unit test calls shared by 10 classes
     \-- load_terms_related - 0 unit test calls
     \-- name_field - 0 unit test calls shared by 36 classes
     \-- save_component_links - 0 unit test calls
@@ -3094,7 +3083,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1227 functions of main backend have incomplete tests
+## 1241 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -3148,6 +3137,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_style_id - 2 unit test calls shared by 8 classes
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- link - 3 unit test calls shared by 2 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
     \-- row_mapper_sandbox - 13 unit test calls shared by 19 classes
     \-- set_formula - 4 unit test calls shared by 4 classes
@@ -3168,6 +3158,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- is_key_updated - 1 unit test calls shared by 7 classes
     \-- load_by_link - 2 unit test calls shared by 2 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- load_standard_by_link - 2 unit test calls shared by 6 classes
     \-- load_standard_by_type_link - 2 unit test calls shared by 4 classes
     \-- reload_objects - 1 unit test calls shared by 8 classes
@@ -3182,7 +3173,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_ids - 7 unit test calls shared by 21 classes
     \-- load_components - 1 unit test calls shared by 2 classes
     \-- load_sql_by_ids - 5 unit test calls shared by 18 classes
-    \-- load_sql_by_view - 2 unit test calls shared by 3 classes
+    \-- load_sql_by_view - 4 unit test calls shared by 3 classes
     \-- view_ids - 1 unit test calls shared by 2 classes
 \-- component_link_type_list
     \-- load_dummy - 3 unit test calls shared by 37 classes
@@ -3243,7 +3234,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- load_by_email - 1 unit test calls shared by 2 classes
     \-- set_from_api - 2 unit test calls shared by 4 classes
-    \-- sql_delete - 4 unit test calls shared by 6 classes
+    \-- sql_delete - 7 unit test calls shared by 6 classes
 \-- db_object
     \-- row_mapper - 8 unit test calls shared by 22 classes
 \-- db_object_key
@@ -3255,7 +3246,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- is_id_set - 5 unit test calls shared by 6 classes
     \-- load_by_id_with_related - 3 unit test calls shared by 17 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- row_mapper_multi - 1 unit test calls shared by 3 classes
 \-- db_object_multi_user
     \-- diff_msg - 49 unit test calls shared by 28 classes
@@ -3278,14 +3269,14 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_id_key_updated - 2 unit test calls shared by 3 classes
     \-- is_key_updated - 1 unit test calls shared by 7 classes
     \-- load_by_id_with_related - 3 unit test calls shared by 17 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- row_mapper - 8 unit test calls shared by 22 classes
-    \-- sql_delete - 4 unit test calls shared by 6 classes
+    \-- sql_delete - 7 unit test calls shared by 6 classes
     \-- sql_insert - 4 unit test calls shared by 9 classes
     \-- sql_update - 5 unit test calls shared by 8 classes
 \-- db_object_seq_id_user
     \-- clone_all - 3 unit test calls shared by 6 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 28 unit test calls shared by 44 classes
     \-- delta - 2 unit test calls shared by 32 classes
@@ -3304,10 +3295,10 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_excluded - 8 unit test calls shared by 7 classes
     \-- is_triple - 1 unit test calls shared by 5 classes
     \-- is_word - 2 unit test calls shared by 5 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- row_mapper_sandbox - 13 unit test calls shared by 19 classes
     \-- set_type - 3 unit test calls shared by 14 classes
-    \-- sql_delete - 4 unit test calls shared by 6 classes
+    \-- sql_delete - 7 unit test calls shared by 6 classes
     \-- sql_insert - 4 unit test calls shared by 9 classes
     \-- sql_update - 5 unit test calls shared by 8 classes
 \-- element_group
@@ -3366,6 +3357,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_predicate_code_id - 1 unit test calls shared by 7 classes
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- load_by_link - 2 unit test calls shared by 2 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- load_standard_by_link - 2 unit test calls shared by 6 classes
     \-- phrase_id - 4 unit test calls shared by 3 classes
     \-- reload_objects - 1 unit test calls shared by 8 classes
@@ -3408,6 +3400,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_obj - 6 unit test calls shared by 18 classes
     \-- is_std - 6 unit test calls shared by 5 classes
     \-- load_phrases - 2 unit test calls shared by 7 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
     \-- row_mapper_sandbox - 13 unit test calls shared by 19 classes
     \-- set_type - 3 unit test calls shared by 14 classes
@@ -3439,8 +3432,9 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_ids - 7 unit test calls shared by 21 classes
     \-- load_by_phr_lst - 9 unit test calls shared by 6 classes
     \-- load_phrases - 2 unit test calls shared by 7 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- name_generated - 3 unit test calls shared by 2 classes
     \-- needs_similar_check - 2 unit test calls shared by 2 classes
     \-- row_mapper - 8 unit test calls shared by 22 classes
@@ -3467,6 +3461,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- convert_folder_to_file - 1 unit test calls
     \-- convert_to_file - 1 unit test calls shared by 2 classes
     \-- instance_file_name - 1 unit test calls
+\-- import_file
+    \-- has_unique_keys - 2 unit test calls shared by 2 classes
 \-- import_wikidata
     \-- convert_to_file - 1 unit test calls shared by 2 classes
     \-- for_page - 1 unit test calls
@@ -3494,7 +3490,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- db_fields_changed - 28 unit test calls shared by 44 classes
     \-- del - 31 unit test calls shared by 22 classes
     \-- get_source_id - 2 unit test calls shared by 2 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- row_mapper - 8 unit test calls shared by 22 classes
     \-- set_source_id - 5 unit test calls shared by 3 classes
     \-- set_type - 3 unit test calls shared by 14 classes
@@ -3522,6 +3518,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- job_type_list
     \-- default_id - 1 unit test calls shared by 46 classes
     \-- load_dummy - 3 unit test calls shared by 37 classes
+\-- json_key_scan
+    \-- has_unique_keys - 2 unit test calls shared by 2 classes
 \-- known_phrases
     \-- add_json - 1 unit test calls
     \-- from_cache - 2 unit test calls shared by 2 classes
@@ -3553,7 +3551,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_view - 8 unit test calls shared by 7 classes
 \-- phrase
     \-- can_be_ready - 2 unit test calls shared by 8 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- del - 31 unit test calls shared by 22 classes
     \-- direct_children - 1 unit test calls shared by 3 classes
     \-- fill - 17 unit test calls shared by 37 classes
@@ -3575,7 +3573,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_type - 11 unit test calls shared by 7 classes
     \-- is_word - 2 unit test calls shared by 5 classes
     \-- load - 6 unit test calls shared by 18 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
     \-- phrases - 1 unit test calls shared by 3 classes
@@ -3733,6 +3731,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_same_std - 2 unit test calls shared by 6 classes
     \-- is_similar - 6 unit test calls shared by 11 classes
     \-- load_owner - 3 unit test calls shared by 2 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
     \-- other_overwrites_api_array - 2 unit test calls shared by 2 classes
     \-- reload_objects - 1 unit test calls shared by 8 classes
@@ -3742,7 +3741,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_from_api - 2 unit test calls shared by 4 classes
     \-- set_share - 1 unit test calls shared by 2 classes
     \-- set_share_id - 3 unit test calls shared by 2 classes
-    \-- sql_delete - 4 unit test calls shared by 6 classes
+    \-- sql_delete - 7 unit test calls shared by 6 classes
     \-- sql_insert - 4 unit test calls shared by 9 classes
     \-- sql_insert_switch - 1 unit test calls shared by 3 classes
     \-- sql_update - 5 unit test calls shared by 8 classes
@@ -3771,7 +3770,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- sandbox_link
     \-- can_be_ready - 2 unit test calls shared by 8 classes
     \-- clone_all - 3 unit test calls shared by 6 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- cloned - 5 unit test calls shared by 4 classes
     \-- db_fields_changed - 28 unit test calls shared by 44 classes
     \-- delta - 2 unit test calls shared by 32 classes
@@ -3862,7 +3861,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_from_api - 2 unit test calls shared by 4 classes
     \-- set_saved - 1 unit test calls shared by 2 classes
     \-- set_share_id - 3 unit test calls shared by 2 classes
-    \-- sql_delete - 4 unit test calls shared by 6 classes
+    \-- sql_delete - 7 unit test calls shared by 6 classes
     \-- sql_insert - 4 unit test calls shared by 9 classes
     \-- sql_insert_switch - 1 unit test calls shared by 3 classes
     \-- sql_update_user - 3 unit test calls shared by 2 classes
@@ -3926,12 +3925,13 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_saved - 2 unit test calls shared by 3 classes
     \-- load_phrases - 2 unit test calls shared by 7 classes
     \-- load_sql_by_grp - 6 unit test calls shared by 4 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- row_mapper_multi - 1 unit test calls shared by 3 classes
     \-- set_description - 15 unit test calls shared by 10 classes
     \-- set_last_update - 3 unit test calls shared by 2 classes
     \-- set_value - 2 unit test calls shared by 6 classes
-    \-- sql_delete - 4 unit test calls shared by 6 classes
+    \-- sql_delete - 7 unit test calls shared by 6 classes
     \-- sql_insert - 4 unit test calls shared by 9 classes
     \-- sql_update - 5 unit test calls shared by 8 classes
     \-- table_extension - 5 unit test calls shared by 7 classes
@@ -3953,6 +3953,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_view_id - 7 unit test calls shared by 5 classes
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- is_same - 6 unit test calls shared by 14 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- load_values_related - 1 unit test calls shared by 3 classes
     \-- load_views_related - 4 unit test calls shared by 5 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
@@ -4000,8 +4001,9 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- add_warning_with_vars - 1 unit test calls shared by 3 classes
     \-- api_array - 21 unit test calls shared by 37 classes
     \-- checksum - 1 unit test calls shared by 3 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- get_last_message - 4 unit test calls shared by 3 classes
+    \-- has_msg - 1 unit test calls shared by 2 classes
     \-- merge - 12 unit test calls shared by 12 classes
     \-- url - 5 unit test calls shared by 7 classes
 \-- sql_par
@@ -4023,7 +4025,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 28 unit test calls shared by 44 classes
     \-- get_user - 4 unit test calls shared by 17 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- row_mapper - 8 unit test calls shared by 22 classes
     \-- set - 4 unit test calls shared by 16 classes
     \-- set_user - 15 unit test calls shared by 15 classes
@@ -4059,7 +4061,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_dummy - 3 unit test calls shared by 37 classes
 \-- term
     \-- can_be_ready - 2 unit test calls shared by 8 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- fill - 17 unit test calls shared by 37 classes
     \-- get_impact - 1 unit test calls shared by 4 classes
     \-- get_user - 4 unit test calls shared by 17 classes
@@ -4070,7 +4072,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_similar - 6 unit test calls shared by 11 classes
     \-- is_triple - 1 unit test calls shared by 5 classes
     \-- is_word - 2 unit test calls shared by 5 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
     \-- row_mapper - 8 unit test calls shared by 22 classes
@@ -4104,7 +4106,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_term - 1 unit test calls shared by 2 classes
     \-- load_sql_by_ids - 5 unit test calls shared by 18 classes
     \-- load_sql_by_term - 2 unit test calls shared by 2 classes
-    \-- load_sql_by_view - 2 unit test calls shared by 3 classes
+    \-- load_sql_by_view - 4 unit test calls shared by 3 classes
     \-- term_list - 7 unit test calls shared by 7 classes
     \-- view_list - 3 unit test calls shared by 4 classes
 \-- text_log
@@ -4134,6 +4136,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_similar - 6 unit test calls shared by 11 classes
     \-- is_type - 11 unit test calls shared by 7 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- load_standard_by_link - 2 unit test calls shared by 6 classes
     \-- load_standard_by_type_link - 2 unit test calls shared by 4 classes
     \-- load_values_related - 1 unit test calls shared by 3 classes
@@ -4194,7 +4197,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_similar - 6 unit test calls shared by 11 classes
     \-- is_type - 11 unit test calls shared by 7 classes
     \-- load_by_code_id - 1 unit test calls shared by 6 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
     \-- row_mapper_typ_obj - 5 unit test calls shared by 12 classes
     \-- set_code_id - 3 unit test calls shared by 8 classes
@@ -4206,7 +4209,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- can_change - 4 unit test calls shared by 4 classes
     \-- can_set_code_id - 2 unit test calls shared by 2 classes
     \-- check - 1 unit test calls shared by 6 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- cloned - 5 unit test calls shared by 4 classes
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 28 unit test calls shared by 44 classes
@@ -4226,7 +4229,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_unique - 2 unit test calls shared by 4 classes
     \-- load_by_code_id - 1 unit test calls shared by 6 classes
     \-- load_by_email - 1 unit test calls shared by 2 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
     \-- row_mapper - 8 unit test calls shared by 22 classes
     \-- set - 4 unit test calls shared by 16 classes
@@ -4264,8 +4267,9 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- add_warning_with_vars - 1 unit test calls shared by 3 classes
     \-- api_array - 21 unit test calls shared by 37 classes
     \-- checksum - 1 unit test calls shared by 3 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- get_last_message - 4 unit test calls shared by 3 classes
+    \-- has_msg - 1 unit test calls shared by 2 classes
     \-- merge - 12 unit test calls shared by 12 classes
     \-- url - 5 unit test calls shared by 7 classes
 \-- user_profile
@@ -4360,7 +4364,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_mapper - 37 unit test calls shared by 38 classes
     \-- import_obj - 6 unit test calls shared by 18 classes
     \-- load_by_code_id - 1 unit test calls shared by 6 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_sql_by_name - 6 unit test calls shared by 8 classes
     \-- row_mapper_typ_obj - 5 unit test calls shared by 12 classes
     \-- set - 4 unit test calls shared by 16 classes
@@ -4386,6 +4390,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_by_term - 1 unit test calls shared by 2 classes
     \-- load_components - 1 unit test calls shared by 2 classes
     \-- load_sql_by_term - 2 unit test calls shared by 2 classes
+    \-- load_sql_user_changes - 2 unit test calls shared by 10 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
     \-- row_mapper_sandbox - 13 unit test calls shared by 19 classes
     \-- save_term_links - 1 unit test calls
@@ -4425,7 +4430,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- del - 31 unit test calls shared by 22 classes
     \-- load_by_ids - 7 unit test calls shared by 21 classes
     \-- load_sql_by_ids - 5 unit test calls shared by 18 classes
-    \-- load_sql_by_view - 2 unit test calls shared by 3 classes
+    \-- load_sql_by_view - 4 unit test calls shared by 3 classes
     \-- view_ids - 1 unit test calls shared by 2 classes
 \-- view_relation_type_list
     \-- default_id - 1 unit test calls shared by 46 classes
@@ -4458,7 +4463,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- is_scaling - 5 unit test calls shared by 6 classes
     \-- is_type - 11 unit test calls shared by 7 classes
     \-- load_by_id_with_related - 3 unit test calls shared by 17 classes
-    \-- load_sql_by_id - 5 unit test calls shared by 13 classes
+    \-- load_sql_by_id - 7 unit test calls shared by 13 classes
     \-- load_values_related - 1 unit test calls shared by 3 classes
     \-- load_views_assigned - 2 unit test calls shared by 3 classes
     \-- load_views_related - 4 unit test calls shared by 5 classes
@@ -4497,20 +4502,20 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_obj - 1 unit test calls shared by 2 classes
 \-- IdObject
     \-- clone_all - 3 unit test calls shared by 6 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- needs_db_update - 6 unit test calls shared by 17 classes
 \-- ListOf
     \-- set_lst - 5 unit test calls shared by 5 classes
 \-- ListOfIdNamedCodeObjects
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- set_lst - 5 unit test calls shared by 5 classes
 \-- ListOfIdNamedObjects
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- id_by_name - 3 unit test calls shared by 3 classes
     \-- set_lst - 5 unit test calls shared by 5 classes
 \-- ListOfIdObjects
     \-- add_by_key - 6 unit test calls shared by 5 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
     \-- diff - 4 unit test calls shared by 3 classes
     \-- get - 23 unit test calls shared by 14 classes
     \-- has_id - 4 unit test calls shared by 4 classes
@@ -4521,7 +4526,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- merge - 12 unit test calls shared by 12 classes
 \-- TextIdObject
     \-- clone_all - 3 unit test calls shared by 6 classes
-    \-- clone_reset - 12 unit test calls shared by 12 classes
+    \-- clone_reset - 14 unit test calls shared by 12 classes
 \-- Translator
     \-- get - 23 unit test calls shared by 14 classes
     \-- has - 1 unit test calls shared by 4 classes

@@ -36,11 +36,16 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\language_form;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\types\language_list;
 use Zukunft\ZukunftCom\main\php\web\system\language as ui_language;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
@@ -50,6 +55,9 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class language_tests
 {
+
+    // a language code that languages.csv does not name
+    const string LANGUAGE_CODE_UNKNOWN = 'xx';
 
     function run(test_cleanup $t): void
     {
@@ -241,6 +249,92 @@ class language_tests
         $url = $html->url_back(views::START_ID);
         $target = $t->file('unit/language/header_select_list.html');
         $t->assert_html($test_name, $ui_lst->select_list_item($url), $target);
+
+
+        // start the test section (ts)
+        $ts = 'unit language of the request ';
+        $t->header($ts);
+
+        $t->subheader($ts . 'backend message');
+
+        $test_name = 'a request without language uses the default language';
+        $t->assert($test_name, $msg->lan_id, languages::DEFAULT_ID);
+
+        $test_name = 'an absent language parameter keeps the default language';
+        $msg->set_language_by_code_id(null);
+        $t->assert($test_name, $msg->lan_id, languages::DEFAULT_ID);
+
+        $test_name = 'an absent language parameter reports nothing';
+        $t->assert_false($test_name, $msg->has_msg());
+        $msg->reset();
+
+        // negative: an unknown code is reported and the request continues in the default language
+        $test_name = 'an unknown language keeps the default language';
+        $msg->set_language_by_code_id(self::LANGUAGE_CODE_UNKNOWN);
+        $t->assert($test_name, $msg->lan_id, languages::DEFAULT_ID);
+
+        $test_name = 'an unknown language is only a warning';
+        $t->assert_true($test_name, $msg->is_ok());
+
+        $test_name = 'an unknown language names the code';
+        $t->assert_text_contains($test_name, $msg->text(), self::LANGUAGE_CODE_UNKNOWN);
+
+        $test_name = 'an unknown language names the known codes';
+        $t->assert_text_contains($test_name, $msg->text(), languages::TRANSLATE);
+        $msg->reset();
+
+        $test_name = 'the language parameter sets the language of the request';
+        $msg->set_language_by_code_id(languages::TRANSLATE);
+        $t->assert($test_name, $msg->lan_id, languages::TRANSLATE_ID);
+
+        $test_name = 'a buffer of the request keeps the language';
+        $lan_id = $msg->clone_reset()->lan_id;
+        $t->assert($test_name, $lan_id, languages::TRANSLATE_ID);
+
+        $test_name = 'a buffer of a request without language keeps the default language';
+        $lan_id = new user_message()->clone_reset()->lan_id;
+        $t->assert($test_name, $lan_id, languages::DEFAULT_ID);
+        $msg->reset();
+
+        $t->subheader($ts . 'page url');
+
+        $test_name = 'the page url names the language';
+        $url_lan = frontend::url_language([url_var::LANGUAGE => languages::TRANSLATE]);
+        $t->assert($test_name, $url_lan, languages::TRANSLATE);
+
+        $test_name = 'a page url without language names none';
+        $url_lan = frontend::url_language([url_var::MASK => views::START_ID]);
+        $t->assert_null($test_name, $url_lan);
+
+        $test_name = 'the ui texts follow the language of the page url';
+        $ui_lan = frontend::ui_language(languages::TRANSLATE, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, languages::TRANSLATE);
+
+        $test_name = 'the ui texts of a page url without language keep the configured language';
+        $ui_lan = frontend::ui_language(null, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        $test_name = 'the ui texts of a language without ui translation keep the configured language';
+        $ui_lan = frontend::ui_language(languages::NICE, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        $t->subheader($ts . 'api call');
+
+        $rest = new rest_call();
+        $api_url = rest_ctrl::PATH . url_var::PAR . url_var::ID . url_var::EQ . languages::DEFAULT_ID;
+        $lan_par = rest_ctrl::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+
+        // negative: a page without q sends the api call unchanged
+        $test_name = 'the api call of a page without language is unchanged';
+        $t->assert($test_name, $rest->url_with_language($api_url, $msg_ui), $api_url);
+
+        $test_name = 'the api call of a page with language names it';
+        $msg_ui->lan = languages::TRANSLATE;
+        $t->assert($test_name, $rest->url_with_language($api_url, $msg_ui), $api_url . url_var::ADD . $lan_par);
+
+        $test_name = 'the api call without url vars names the language as the first var';
+        $t->assert($test_name, $rest->url_with_language(rest_ctrl::PATH, $msg_ui), rest_ctrl::PATH . url_var::PAR . $lan_par);
+        $msg_ui->reset();
 
     }
 

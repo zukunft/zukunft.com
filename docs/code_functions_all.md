@@ -1333,6 +1333,8 @@
     \-- add_where_fvt - section for function add_where_fvt not yet defined that it should be where in /db/sql_creator.ph
             p
     \-- add_where - section for function add_where not yet defined that it should be where in /db/sql_creator.php
+    \-- add_where_default_language - section for function add_where_default_language not yet defined that it should be w
+            here in /db/sql_creator.php
     \-- add_where_par - section for function add_where_par not yet defined that it should be where in /db/sql_creator.ph
             p
     \-- add_where_no_par - section for function add_where_no_par not yet defined that it should be where in /db/sql_crea
@@ -1373,6 +1375,8 @@
             l_creator.php
     \-- add_usr_grp_field - section for function add_usr_grp_field not yet defined that it should be statement in /db/sq
             l_creator.php
+    \-- has_language_key - section for function has_language_key not yet defined that it should be internal where in /db
+            /sql_creator.php
     \-- key_match - section for function key_match not yet defined that it should be internal where in /db/sql_creator.p
             hp
     \-- get_order - section for function get_order is expected to be set and get in /db/sql_creator.php
@@ -2626,6 +2630,8 @@
     \-- __construct - section for function __construct is expected to be construct and map in /import/import_file.php
     \-- json_file - section for function json_file not yet defined that it should be set and get in /import/import_file.
             php
+    \-- has_unique_keys - section for function has_unique_keys not yet defined that it should be set and get in /import/
+            import_file.php
     \-- yaml_file - section for function yaml_file not yet defined that it should be set and get in /import/import_file.
             php
     \-- import_config_yaml - section for function import_config_yaml not yet defined that it should be set and get in /i
@@ -2683,6 +2689,9 @@
             _wikidata_preview.php
     \-- import_of_entity - section for function import_of_entity not yet defined that it should be preview in /import/im
             port_wikidata_preview.php
+\-- json_key_scan
+    \-- duplicate_keys - section for function duplicate_keys missing in /import/json_key_scan.php
+    \-- has_unique_keys - section for function has_unique_keys missing in /import/json_key_scan.php
 \-- known_phrases
     \-- json_files - section for function json_files not yet defined that it should be load in /import/known_phrases.php
     \-- add_files - section for function add_files not yet defined that it should be load in /import/known_phrases.php
@@ -4208,7 +4217,8 @@
     \-- has_msg - section for function has_msg not yet defined that it should be get in /user/user_message.php
     \-- has_row - section for function has_row not yet defined that it should be get in /user/user_message.php
     \-- get_all_messages - section for function get_all_messages is expected to be set and get in /user/user_message.php
-    \-- order error - order of section get has difference at get_message should be before error_text
+    \-- order error - order of section set and get has difference at set_db_row_id should be before set_language_by_code
+            _id,order of section get has difference at get_message should be before error_text
 \-- user_profile
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /user/user_profile.php
@@ -4746,6 +4756,11 @@
                 a test resource file
     \-- store_text
         \-- import_wikidata - store the given json for the given wikidata id as a formatted test resource file
+    \-- duplicate_keys
+        \-- json_key_scan - the keys that are used a second time in the same object of a json text
+    \-- has_unique_keys
+        \-- json_key_scan - report each key that is used twice in one object of a json text,
+                 so that the text is not imported
     \-- has_table_ids
         \-- change_field_list - @return bool true if each change field names its table,
                  which the table of a change log row is taken from
@@ -5580,6 +5595,8 @@
         \-- convert_csv - read the format of a csv from its definition
     \-- json_file
         \-- import_file - import a single json file
+    \-- has_unique_keys
+        \-- import_file - report each key that is used twice in one object of the json text before it is decoded,
     \-- yaml_file
         \-- import_file - import a single yaml file
     \-- import_config_yaml
@@ -5706,6 +5723,9 @@
         \-- sql_creator - set the where condition based on a field. value and type list
     \-- add_where
         \-- sql_creator - add a where condition a list of id are one field or another
+    \-- add_where_default_language
+        \-- sql_creator - select only the row of the default language if the user table of the class can hold one row pe
+                r language
     \-- add_where_par
         \-- sql_creator - add the parameter for a where condition a list of id are one field or another
     \-- add_where_no_par
@@ -5750,6 +5770,8 @@
     \-- add_usr_grp_field
         \-- sql_creator - define the fields that should be returned in a select query
 \-- internal where
+    \-- has_language_key
+        \-- sql_creator - @param string $class the class of a sandbox object e.g. word::class
     \-- key_match
         \-- sql_creator - the case-sensitive match of the key of a phrase within a group id (see sql_par_type::LIKE_KEY)
                 :
@@ -8267,6 +8289,7 @@
     \-- api_call_name - section for function api_call_name missing in /html/rest_call.php
     \-- api_get - section for function api_get missing in /html/rest_call.php
     \-- data_with_user - section for function data_with_user missing in /html/rest_call.php
+    \-- url_with_language - section for function url_with_language missing in /html/rest_call.php
     \-- api_post - section for function api_post missing in /html/rest_call.php
     \-- api_put - section for function api_put missing in /html/rest_call.php
     \-- api_del - section for function api_del missing in /html/rest_call.php
@@ -10746,6 +10769,9 @@
         \-- rest_call - create and execute an api get call to get a json message of a database object
     \-- data_with_user
         \-- rest_call - add the id of the requesting user to the url vars of an api get call, so that the backend
+    \-- url_with_language
+        \-- rest_call - add the language of the page url to the url of an api call of any method,
+                 so that the backend answers in
     \-- api_post
         \-- rest_call - create and execute an api post call add an object to the database based on the given json
     \-- api_put

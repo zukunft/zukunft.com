@@ -13,7 +13,8 @@ BEGIN
     DELETE
       FROM user_views
      WHERE view_id = _view_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END
 $$ LANGUAGE plpgsql;

@@ -63,6 +63,8 @@ class user_message extends Message
     private int|string $db_row_id;
 
     public ?user $usr;
+    // the code id of the language of the page url (url_var::LANGUAGE) for the api calls; null if the url names none
+    public ?string $lan = null;
 
     // a list of solutions suggested by the program
     //private user_actions $actions;

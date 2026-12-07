@@ -44,10 +44,30 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::MODEL_COMPONENT . 'component_link_list.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_REF . 'source.php';
+include_once paths::MODEL_VIEW . 'view.php';
+include_once paths::MODEL_VIEW . 'view_relation_list.php';
+include_once paths::MODEL_WORD . 'word.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_sources.php';
 include_once test_paths::CREATE . 'test_sql.php';
+include_once test_paths::CREATE . 'test_views.php';
+include_once test_paths::CREATE . 'test_words.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_views;
+use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
@@ -244,6 +264,58 @@ class sql_tests
         $t->assert_text_contains($test_name, $mysql_like, phrase::FLD_NAME . ' ' . sql::LIKE_LOWER_CASE . ' ?');
         $test_name = ' ... without the postgres ILIKE';
         $t->assert_text_not_contains($test_name, $mysql_like, sql::LIKE_NO_UP_CASE);
+
+        // a user table with the language in its key can hold one row per language, so the existing reads
+        // and the delete of a user row use only the row of the default language (pending.md "language 1")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $wrd = new test_words($t)->word();
+        $src = new test_sources($t)->source();
+        $msk = new test_views($t)->view();
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+
+        $test_name = 'the user table of a word has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(word::class));
+        $test_name = '... and the one of a triple';
+        $t->assert_true($test_name, $sc->has_language_key(triple::class));
+        $test_name = '... and the one of a view';
+        $t->assert_true($test_name, $sc->has_language_key(view::class));
+        $test_name = '... but not the one of a source';
+        $t->assert_false($test_name, $sc->has_language_key(source::class));
+
+        $test_name = 'the user join of a word reads the default language';
+        $qp = $wrd->load_sql_by_id($sc, $wrd->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = '... but the user join of a source has no language';
+        $qp = $src->load_sql_by_id($sc, $src->id());
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
+        $test_name = 'the first joined user view reads the default language';
+        $qp = new view_relation_list($t->usr1)->load_sql_by_view($sc, $msk);
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::ULK_TBL . '.' . $lan_cond);
+        $test_name = '... and the second joined user view as well';
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::ULK2_TBL . '.' . $lan_cond);
+        $test_name = '... but a joined user component has no language';
+        $qp = new component_link_list($t->usr1)->load_sql_by_view($sc, $msk);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
+        $test_name = 'the user row check of a word reads the default language';
+        $qp = $wrd->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... but the user row check of a source has no language';
+        $qp = $src->load_sql_user_changes($sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+
+        $test_name = 'the delete of the user row of a word deletes the default language';
+        $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... also with the change log';
+        $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... but the delete of the user row of a source has no language';
+        $qp = $src->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        $msg->reset();
 
         $t->subheader($ts . 'message api mapper');
 

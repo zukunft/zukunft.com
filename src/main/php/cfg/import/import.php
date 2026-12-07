@@ -56,6 +56,7 @@ include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::MODEL_IMPORT . 'json_key_scan.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_VALUE . 'value_text.php';
@@ -585,7 +586,7 @@ class import
                     msg_id::VAR_FILE_TYPE => files::JSON,
                     msg_id::VAR_FILE_NAME => $this->file_name
                 ]);
-            } else {
+            } elseif (new json_key_scan()->has_unique_keys($this->file_name, $json_str, $msg)) {
                 // the import writes its progress for the console, which is no part of the page
                 ob_start();
                 $result = $this->put_json($json_str, $msg);

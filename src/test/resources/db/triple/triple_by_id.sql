@@ -22,4 +22,5 @@ PREPARE triple_by_id (bigint, bigint) AS
           FROM triples s
      LEFT JOIN user_triples u ON s.triple_id = u.triple_id
                              AND u.user_id = $1
+                             AND u.language_id = 1
          WHERE s.triple_id = $2;

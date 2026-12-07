@@ -14,5 +14,6 @@ PREPARE view_list_by_type (bigint, bigint) AS
           FROM views s
      LEFT JOIN user_views u ON s.view_id = u.view_id
                            AND u.user_id = $1
+                           AND u.language_id = 1
          WHERE s.view_type_id = $2
       ORDER BY s.view_name;

@@ -5174,6 +5174,7 @@ CREATE OR REPLACE VIEW user_prime_phrases AS
            w.protect_id
     FROM user_words AS w
     WHERE w.word_id < 32767
+      AND w.language_id = 1
 UNION
     SELECT t.triple_id * -1 AS phrase_id,
            t.user_id,
@@ -5190,7 +5191,8 @@ UNION
            t.share_type_id,
            t.protect_id
     FROM user_triples AS t
-    WHERE t.triple_id < 32767;
+    WHERE t.triple_id < 32767
+      AND t.language_id = 1;
 
 --
 -- structure for view user_phrases (phrases with an id that is not prime)
@@ -5208,6 +5210,7 @@ CREATE OR REPLACE VIEW user_phrases AS
            w.share_type_id,
            w.protect_id
     FROM user_words AS w
+    WHERE w.language_id = 1
 UNION
     SELECT t.triple_id * -1 AS phrase_id,
            t.user_id,
@@ -5223,7 +5226,8 @@ UNION
            t.excluded,
            t.share_type_id,
            t.protect_id
-    FROM user_triples AS t;
+    FROM user_triples AS t
+    WHERE t.language_id = 1;
 
 -- --------------------------------------------------------
 
@@ -5392,6 +5396,7 @@ CREATE OR REPLACE VIEW user_prime_terms AS
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
        AND w.word_id < 32767
+       AND w.language_id = 1
 UNION
     SELECT t.triple_id * -2 + 1       AS term_id,
            t.user_id,
@@ -5412,6 +5417,7 @@ UNION
            ''                         AS latex
       FROM user_triples AS t
      WHERE t.triple_id < 32767
+       AND t.language_id = 1
 UNION
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,
@@ -5465,6 +5471,7 @@ CREATE OR REPLACE VIEW user_terms AS
            ''                AS latex
       FROM user_words AS w
      WHERE (w.phrase_type_id <> 21 OR w.phrase_type_id IS NULL)
+       AND w.language_id = 1
 UNION
     SELECT t.triple_id * -2 + 1       AS term_id,
            t.user_id,
@@ -5484,6 +5491,7 @@ UNION
            ''                         AS resolved_text,
            ''                         AS latex
       FROM user_triples AS t
+     WHERE t.language_id = 1
 UNION
     SELECT f.formula_id * 2  AS term_id,
            f.user_id,

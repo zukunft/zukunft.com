@@ -50,6 +50,7 @@ include_once paths::MODEL_CONST . 'def.php';
 //include_once paths::MODEL_HELPER . 'db_cache_page.php';
 //include_once paths::MODEL_HELPER . 'db_cache_status.php';
 //include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
+//include_once paths::MODEL_LANGUAGE . 'language.php'; // language.php includes this file
 //include_once paths::MODEL_LOG . 'change_value.php';
 //include_once paths::MODEL_FORMULA . 'formula_link.php';
 //include_once paths::MODEL_GROUP . 'group.php';
@@ -111,6 +112,7 @@ include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'group_id_url.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 // loaded by sql_db.php, because system_time_type extends type_object, which is still being included here
 //include_once paths::SHARED_TYPES . 'system_time_type.php';
 
@@ -125,6 +127,7 @@ use Zukunft\ZukunftCom\main\php\cfg\element\element;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_value;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_values_geo_big;
@@ -181,6 +184,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use DateTime;
 
@@ -362,6 +366,7 @@ class sql_creator
     private bool $join3_sub_query;             // same as $usr_join_query but for the third join
     private bool $join4_sub_query;             // same as $usr_join_query but for the fourth join
     private bool $join_usr_added;              // true, if the user join statement has been created
+    private array $join_lan_types;             // the joined types whose user table has the language in its key
     private ?string $join_type;                // the type name of the table to join
     private ?string $join2_type;               // the type name of the second table to join (maybe later switch to join n tables)
     private ?string $join3_type;               // the type name of the third table to join (maybe later switch to join n tables)
@@ -481,6 +486,7 @@ class sql_creator
         $this->join3_sub_query = false;
         $this->join4_sub_query = false;
         $this->join_usr_added = false;
+        $this->join_lan_types = [];
         $this->join_type = '';
         $this->join2_type = '';
         $this->join3_type = '';
@@ -953,6 +959,7 @@ class sql_creator
                                  string $join_to_field = '',
                                  bool   $force_rename = false): void
     {
+        $this->add_join_language($join_type);
         $join_type = $this->class_to_name($join_type);
         // fill up the join field places or add settings to a matching join link
         // e.g. add the user fields to an existing not user-specific join
@@ -1003,6 +1010,7 @@ class sql_creator
                                      string $join_to_field = '',
                                      bool   $force_rename = false): void
     {
+        $this->add_join_language($join_type);
         $join_type = $this->class_to_name($join_type);
         // fill up the join field places or add settings to a matching join link
         // e.g. add the user fields to an existing not user-specific join
@@ -1053,6 +1061,7 @@ class sql_creator
                                      string $join_to_field = '',
                                      bool   $force_rename = false): void
     {
+        $this->add_join_language($join_type);
         $join_type = $this->class_to_name($join_type);
         // fill up the join field places or add settings to a matching join link
         // e.g. add the user fields to an existing not user-specific join
@@ -1118,6 +1127,17 @@ class sql_creator
         $this->add_where_par($fld, $fld_val, $spt, $tbl, $name, $offset);
         // add the added parameter to the where list
         $this->add_where_no_par($tbl, $fld, $spt, $this->get_par_pos());
+    }
+
+    /**
+     * select only the row of the default language if the user table of the class can hold one row per language
+     * as a fixed value and not a parameter, so that the parameters of the statement stay the same
+     */
+    function add_where_default_language(): void
+    {
+        if ($this->has_language_key($this->class)) {
+            $this->add_where(language::FLD_ID, languages::DEFAULT_ID, sql_par_type::CONST);
+        }
     }
 
     /**
@@ -2723,6 +2743,10 @@ class sql_creator
         } else {
             $sql_where = $this->sql_where($id_field, $id);
         }
+        // the user row of a user is the row of the default language, the other rows hold its translations
+        if ($sc_par_lst->is_usr_tbl_and_select() and $this->has_language_key($this->class)) {
+            $sql_where .= $this->and_default_language();
+        }
 
         if ($sc_par_lst->incl_log()) {
             if ($sc_par_lst->create_function()) {
@@ -2966,9 +2990,54 @@ class sql_creator
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
+                if ($this->has_language_key($this->class)) {
+                    $this->join .= $this->and_default_language(sql_db::USR_TBL);
+                }
                 $this->join_usr_added = true;
             }
         }
+    }
+
+    /**
+     * @param string $class the class of a sandbox object e.g. word::class
+     * @return bool true if the user table of the class has the language in its key, so it can hold one row per language
+     */
+    function has_language_key(string $class): bool
+    {
+        $result = false;
+        $fld_lst_const = $class . '::FLD_LST_MUST_BUT_USER_CAN_CHANGE';
+        if (defined($fld_lst_const)) {
+            $fld_names = array_column(constant($fld_lst_const), self::FLD_POS_NAME);
+            $result = in_array(language::FLD_ID, $fld_names);
+        }
+        return $result;
+    }
+
+    /**
+     * remember a joined type whose user table has the language in its key
+     * because the join is created later with the type name, which does no longer name the class
+     * @param string $join_class the class of the joined user table e.g. view::class
+     */
+    private function add_join_language(string $join_class): void
+    {
+        if ($this->has_language_key($join_class)) {
+            $this->join_lan_types[] = $this->class_to_name($join_class);
+        }
+    }
+
+    /**
+     * the condition that only the row of the default language of a user table is used
+     * as a fixed value and not a parameter, so that the parameters of the statement stay the same
+     * @param string $tbl_chr the alias of the user table e.g. "u" or empty if the statement has only the user table
+     * @return string the sql condition e.g. " AND u.language_id = 1"
+     */
+    private function and_default_language(string $tbl_chr = ''): string
+    {
+        $fld = language::FLD_ID;
+        if ($tbl_chr != '') {
+            $fld = $tbl_chr . '.' . $fld;
+        }
+        return ' ' . sql::AND . ' ' . $fld . ' = ' . languages::DEFAULT_ID;
     }
 
     /**
@@ -3626,6 +3695,9 @@ class sql_creator
                             $this->join .= $this->join_usr_par_name;
                         }
                     }
+                    if (in_array($this->join_type, $this->join_lan_types)) {
+                        $this->join .= $this->and_default_language(sql_db::ULK_TBL);
+                    }
                 }
                 if ($this->join_select_field != '') {
                     if ($this->where == '') {
@@ -3666,6 +3738,9 @@ class sql_creator
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
+                if (in_array($this->join2_type, $this->join_lan_types)) {
+                    $this->join .= $this->and_default_language(sql_db::ULK2_TBL);
+                }
             }
             if ($this->join2_select_field != '') {
                 if ($this->where == '') {
@@ -3705,6 +3780,9 @@ class sql_creator
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
+                if (in_array($this->join3_type, $this->join_lan_types)) {
+                    $this->join .= $this->and_default_language(sql_db::ULK3_TBL);
+                }
             }
             if ($this->join3_select_field != '') {
                 if ($this->where == '') {
@@ -3743,6 +3821,9 @@ class sql_creator
                         }
                         $this->join .= $this->join_usr_par_name;
                     }
+                }
+                if (in_array($this->join4_type, $this->join_lan_types)) {
+                    $this->join .= $this->and_default_language(sql_db::ULK4_TBL);
                 }
             }
             if ($this->join4_select_field != '') {

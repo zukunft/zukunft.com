@@ -8,21 +8,26 @@ make here a plan how to add other languages. this should include
 
 allow in import json files to import a translation for where a name is used a translation section like this
 
-`"words": [
+```json
+"words": [
     {
         "name": "problem",
-        "translations": [
+        "description": "A problem is ...",
+        "translations": {
             "de": {
-                  {
-                    "name": "Problem",
-                    "description": "Ein Problem ist ..."
-                  }
-             }
-        ]
-    },
-`
+                "name": "Problem",
+                "description": "Ein Problem ist ..."
+            },
+            "fr": {
+                "name": "problème",
+                "description": "Un problème est ..."
+            }
+        }
+    }
+]
+```
 
-where 'translations' is the json field name and 'de' is the wikipedia_code as saved in the table languages
+where 'translations' is the json field name and 'de' is the code_id as saved in the table languages
 
 add the translations to src/main/resources/messages/solution_prio.json
 
@@ -47,38 +52,32 @@ if done remove this prompt from pending.md
 
 findings of the review of the prompt above against the code; the plan below is built on them
 
-1. the json sample is not valid json (`[ "de": { { ... } } ]` is a list with a key and an object in an object); the
-   translations are an object keyed by the language: `"translations": {"de": {"name": "Problem", "description": "Ein
-   Problem ist ..."}}`
-2. the key cannot be the wikimedia code (the field is `wikimedia_code`, not `wikipedia_code`): it is not unique, e.g.
-   `en` and `en_us` both have `en` in `languages.csv`; the key is the `code_id` of the language (`de`, `en_us`), which
-   is also the value of the url var `q` (`url_var::LANGUAGE`) and of `languages::DEFAULT` / `languages::TRANSLATE`
-3. "json_structure.md" is `docs/llm/json_structure.md` (the import rules); `docs/json_structure.md` is the json of the
+1. "json_structure.md" is `docs/llm/json_structure.md` (the import rules); `docs/json_structure.md` is the json of the
    calculator editor, which gets the translations only with the phrase data (task "language 8")
-4. the existing reads do not filter the language: `sql_creator::set_user_join` joins `user_words u ON s.word_id =
+2. the existing reads do not filter the language: `sql_creator::set_user_join` joins `user_words u ON s.word_id =
    u.word_id AND u.user_id = $1`, and so do the db views `user_phrases`, `user_prime_phrases`, `user_terms` and
    `user_prime_terms`; the first translation row of a user would give a second row to every load of that object, so
    the existing reads must read the default language first (task "language 1"); this changes 122 sql fixtures
    (41 `user_words`, 52 `user_triples`, 36 `user_views`, postgres and mysql)
-5. no code is duplicated for the `*_lan` statements: the user join is built in one place
+3. no code is duplicated for the `*_lan` statements: the user join is built in one place
    (`sql_creator::set_user_join`), so one language switch of the sql creator builds every `*_lan` statement; only the
    fixtures are added, one per statement that a translated page uses, and the English statements keep their names
-6. not every field of a user row is language specific: `excluded`, `phrase_type_id`, `view_id`, `share_type_id`,
+4. not every field of a user row is language specific: `excluded`, `phrase_type_id`, `view_id`, `share_type_id`,
    `protect_id`, `usage` and `impact` must be the same in every language, so a row of another language carries only
    the text fields (name, plural, description) and the other fields stay null and are read from the default language
-7. the change log has no language: `changes` names table, field, row and user, so a German name change could not be
+5. the change log has no language: `changes` names table, field, row and user, so a German name change could not be
    told from an English one (top rule 4); `changes` needs a `language_id` (null = the default language)
-8. the uniqueness of a name holds per language: a translated name must be unique within the terms (word, triple,
+6. the uniqueness of a name holds per language: a translated name must be unique within the terms (word, triple,
    formula, verb) of its language, so the import and the save check it in the language of the name
-9. only `user_words`, `user_triples` and `user_views` have `language_id` in their primary key; the texts of
+7. only `user_words`, `user_triples` and `user_views` have `language_id` in their primary key; the texts of
    `user_formulas`, `user_sources`, `user_components`, `user_groups`, `user_refs`, `user_formula_links`,
    `user_view_relations` and `user_term_views` have no language yet, and the verbs have no user table at all; the
    generated name of a triple (`<from> <verb> <to>`) needs the translated verb
-10. the url var exists: `?q=de` (`url_var::LANGUAGE`, the code id); `frontend.php` reads it only for the page cache
-    key and the api parameter `rest_ctrl::LANGUAGE` is unused, so no load knows the language of the request yet
-11. adding translations to `solution_prio.json` adds no object, so no id shifts; the generated export baselines of
-    that file change
-12. the prompt is larger than one commit: a `###` task of this file is one commit with one error free `test/test.php`,
+8. the url var exists: `?q=de` (`url_var::LANGUAGE`, the code id); `frontend.php` reads it only for the page cache
+   key and the api parameter `rest_ctrl::LANGUAGE` is unused, so no load knows the language of the request yet
+9. adding translations to `solution_prio.json` adds no object, so no id shifts; the generated export baselines of
+   that file change
+10. the prompt is larger than one commit: a `###` task of this file is one commit with one error free `test/test.php`,
     so the plan is split into the tasks below; each gets its own log file in `docs/llm/log/` when it is started
 
 #### the standard translation
@@ -98,18 +97,115 @@ a sandbox object has the standard in its own table (`words`) and the deviation o
 
 #### Questions to the developer
 
-1. the standard translation: A (owner row, recommended), B or C?
+1. the standard translation: A (owner row, recommended), B or C? -> A (owner row)
 2. the language of the request: a field of the user message set at the entry point next to `$msg->usr`
-   (recommended, because every load already gets `$msg`) or a new parameter of the load functions?
+   (recommended, because every load already gets `$msg`) or a new parameter of the load functions? -> yes field of user message
 3. `changes.language_id` (null = default language) for the log of a translation: ok? (a new db field goes into the
-   setup sql and `db_upgrade_0_0_4`, without a version raise)
+   setup sql and `db_upgrade_0_0_4`, without a version raise) -> yes a new field but still without db_upgrade process, because there is now prod version yet
 4. `solution_prio.json`: translate all 185 words and 194 triples into German, or a sample (e.g. the words of the
-   first problem) first?
+   first problem) first? -> translate all 185 words and 194 triples, no sample
 5. the verbs: a table `verb_translations` (verb_id, language_id and the name fields, imported from `translations`
    in `verbs.json`) or the ui translation files `translations/de.yaml` keyed by the verb code_id? A verb without code
-   id cannot use the yaml, so the table is recommended
+   id cannot use the yaml, so the table is recommended -> a ui translation because thw few verbs anyway needs program code
 6. a name without translation is shown in English: mark it (e.g. a grey superscript like the value quality mark) or
-   show it plain?
+   show it plain? show it plain, but create a warning log entry once so that the missing translation can be listed and be fixed
+
+### language agents: the tasks in four waves of parallel agents
+
+the nine tasks below cannot be done by several agents at once in one go: tasks 2, 3 and 5 build on each other and
+change the same files (`sql_creator.php`, `sandbox.php`, `sandbox_named.php`), and only the developer runs the tests,
+so the result of a wave is checked before the next wave builds on it; the plan therefore runs in four waves; the
+agents of one wave work in parallel on separate files, and each wave ends with a test gate of the developer and one
+commit
+
+#### brief for every agent (copy it into each agent prompt)
+
+- read the section `## language` of `docs/llm/pending.md` (the prompt, the findings, the standard translation and the
+  answers after `->`) and `docs/llm/coding.md`; your task is only the named bullets of the named task section
+- change only the files you own (table below); the shared files `shared/enum/messages.php`,
+  `shared/json_fields.php`, `translations/en.yaml` and `translations/de.yaml` you only append to, each edit after a
+  fresh read, because the other agents of the wave append there too; a change needed in any other file of another
+  agent or outside your list: stop and report it, never edit it
+- every change with the Edit or Write tool, never with sed or a python rewrite; `php8.4 -l <file>` is allowed as a
+  syntax check
+- never run a `/test/*` script, never set `AUTO_UPDATE_TEST_FILES`, never hand-edit a generated file (sql and api
+  fixtures, html snapshots, `list.csv`, `docs/code_*`), never commit; write the tests first, the developer runs them
+- write the log `docs/llm/log/<date>_language_<agent>.md`: what is done, what is open, every changed file
+- the final report names the changed files, the new `msg_id`s and what the developer must run or review
+
+#### wave 1: four agents, no dependency between them
+
+| agent | task bullets | owns |
+| --- | --- | --- |
+| L1a default language reads | task 1, all bullets | `cfg/db/sql_creator.php`, the user row checks in `cfg/sandbox/sandbox.php`, the views in the postgres and mysql setup sql, the unit tests of the sql builders |
+| L1b duplicate json keys | task 3, the bullet "`json_decode` silently keeps the last of two equal keys" | a new helper class for the raw text scan, `src/test/php/utils/json_validation.php`, `cfg/import/import_file.php` |
+| L1c language of the request | task 2, the bullet "the language of the request on `$msg`"; task 9, the bullets on `rest_call` and `$mtr` | `cfg/user/user_message.php`, the api entry point that creates the request message, `web/html/rest_call.php`, the `Translator` creation in `web/frontend.php` and `cfg/application.php` |
+| L1d verb names | task 6, the bullet on the verb names, only the yaml data | the verb block of `translations/en.yaml` and `translations/de.yaml` |
+
+gate 1: the developer sets `AUTO_UPDATE_TEST_FILES`, runs `/test/reset_db.php` and `/test/test.php`, reviews the 122
+rewritten sql fixtures and the duplicate key report of all resource files (an existing duplicate is fixed as its own
+task before wave 2), then commits
+
+wave 1 result (2026-12-07, logs `docs/llm/log/2026-12-07_language_L1a.md` to `_L1d.md`): all four agents done, not
+yet tested; added after the agents: the phrase and term view generator `combine_named::sql_create_view` writes the
+same default language condition as the setup sql (else `db_setup_tests` fails), the duplicate key check also for an
+upload (`import::put_upload`, via `json_key_scan::has_unique_keys`) and the registration of `json_key_scan_tests`;
+the open points that the later waves take over:
+
+- L2a: the legacy `sql_db` builders with their own user join without the language, `verb_list::load_by_linked_phrases_sql`
+  (`user_triples`) and `word::view_sql` (counts `user_words`), and the unused `phrase::sql_list`; decide whether a
+  translation counts as a change of the object for `load_sql_changer`, `load_sql_not_changed`,
+  `load_sql_of_users_that_changed` (and `_by_ids`), `sql_creator::count_sql` and `user_list_by_count_*`; the user row
+  update `sql_update` with `USER` still updates the rows of all languages, so the save of a translation adds the
+  language
+- L2a: an end to end write test of `import_file::json_file` with a duplicate key file in
+  `src/test/resources/import/inconsistency_tests/`
+- L3a: `api/json/index.php` creates a new `user_message` for the export without the language: copy `lan_id`
+- L3c: `group::load_sql_user_changes` builds its own statement and needs `$sc->add_where_default_language()` once
+  `user_groups` has the language key
+- L4c: the page links do not carry `q` yet (`html_base::ref` adds only `u`), so a click on a German page leads to an
+  English one; the human url form `language=de` is not read, because `frontend::url_language` reads the raw url
+  before `url_mapper`; the frontend shows no own message for an unknown `q`; the TODO in `http/view.php:84` is done
+  by `frontend::open_db` and can be removed
+- for the developer to decide: the German verb texts at the end of `de.yaml` (unsure: `can_be`/`can_have`/`can_use`/
+  `can_cause` with "möglicherweise", `has` "hat ein" and `is a` "ist ein" without the gender, `to` "bis", `issue`
+  "emittiert", `must_be_one_of`, `by_parts`, `measure_type`, `term_jump`, `term_needed` and the reverses of
+  `expected_from`, `lowers_barrier`, `on`, `can_be_made_of`, `can_be_packed_in`); whether `IMPORT_STEP_SKIPPED` is
+  wanted after the duplicate key message; the language set centrally in `application::start_api` and the
+  `instanceof` guard in `frontend::start`
+
+#### wave 2: two agents
+
+| agent | task bullets | owns |
+| --- | --- | --- |
+| L2a word in a language | task 2 (without the `$msg` bullet of L1c) and task 3 (without the bullet of L1b); one agent, because task 3 checks the unique name with the load of task 2 and both change the same files | `cfg/db/sql_creator.php`, `cfg/sandbox/sandbox.php`, `cfg/sandbox/sandbox_named.php`, `cfg/sandbox/sandbox_multi.php` (`take_ownership`), `cfg/word/word.php`, the word, phrase and term list loads, the new `cfg/language/translation.php` and `translation_list.php`, `cfg/log/change.php` and the change log, `changes.language_id` in the setup sql, `docs/llm/json_structure.md`, the tests |
+| L2b German data | task 4 | `src/main/resources/messages/solution_prio.json` only |
+
+L2b translates all words and triples (question 4); its file is valid only together with the mapper of L2a, so both
+are checked by the same gate
+
+gate 2: the developer runs `/test/reset_db.php` and `/test/test.php` (with `AUTO_UPDATE_TEST_FILES` for the new `_lan`
+fixtures and the export baselines of `solution_prio.json`), reviews and commits
+
+#### wave 3: three agents
+
+| agent | task bullets | owns |
+| --- | --- | --- |
+| L3a export | task 5 | `export_json` of `cfg/sandbox/sandbox_named.php` and `cfg/word/word.php`, `openapi/zukunft_com_api.yaml`, the round trip test |
+| L3b triples and views | task 6, the load, import and save of tasks 2 and 3 for `triple` and `view`, the verb name lookup from the yaml of L1d and the generated triple name in a language | `cfg/word/triple.php`, `cfg/word/triple_list.php`, `cfg/verb/verb.php`, `cfg/view/view.php`, their tests |
+| L3c user tables of the other objects | task 7, the first bullet: `language_id` in the key of the other user tables and the default language reads of task 1 for them | the postgres and mysql setup sql (these tables only), the field lists of `formula`, `source`, `component`, `group`, `ref`, `formula_link`, `view_relation` and `term_view` (the `*_db` class where one exists, e.g. `formula_db.php`, `view_relation_db.php`, else the class itself), the unit tests of their sql builders |
+
+gate 3: as gate 1 (the sql fixtures of the other objects change), then commit
+
+#### wave 4: three agents
+
+| agent | task bullets | owns |
+| --- | --- | --- |
+| L4a other objects in a language | task 7, the load, import, save and export of tasks 2, 3 and 5 for the objects of L3c, the export of `triple` and `view` (task 6 with task 5) and the formula text in a language | the classes of these objects, the formula parser, their tests |
+| L4b calculator editor | task 8 | `cfg/export/phrase_data.php`, `cfg/import/update_put.php`, the calculator editor script, `docs/json_structure.md`, their tests |
+| L4c page in a language | task 9, the bullets on the caches and the `?q=de` snapshot | the backend caches that hold names, the use case page test |
+
+gate 4: the full test run with re-pin below, then commit and remove the section `## language` from this file
 
 ### language 1: the existing reads read the default language
 
@@ -119,11 +215,14 @@ no change of a result; prepares that a user table may hold a row of another lang
   `view_db` `FLD_LST_MUST_BUT_USER_CAN_CHANGE`) add `AND u.language_id = ` `languages::DEFAULT_ID`; the same for
   the user joins of `set_join_usr_fields` and the second to fourth join
 - the db views `user_phrases`, `user_prime_phrases`, `user_terms`, `user_prime_terms`: `WHERE language_id =` the
-  default id, in the postgres and mysql setup sql and in `db_upgrade_0_0_4`
+  default id, in the postgres and mysql setup sql only; no `db_upgrade_0_0_4` step and no version raise, because
+  there is no prod version yet (question 3); the same for every db and json format change of the tasks below
 - the user row checks (`sandbox::has_usr_cfg`, `del_usr_cfg_if_not_needed`, `load_sql_user_changes`) read and delete
   the row of the default language only
-- tests: the 122 sql fixtures are rewritten by the unit tests (`AUTO_UPDATE_TEST_FILES`) and reviewed by the
-  developer; one unit test per changed builder that the statement names the language; the write tests unchanged
+- tests: one unit test per changed builder that the statement names the language; the write tests unchanged
+- the 122 sql fixtures: the LLM never sets `AUTO_UPDATE_TEST_FILES` and never runs a `/test/*` script; the task ends
+  with the code change and the list of the changed builders, then the developer sets the flag, runs the tests,
+  reviews the rewritten fixtures and reports the result
 
 ### language 2: the load of a word in a language
 
@@ -132,6 +231,11 @@ no change of a result; prepares that a user table may hold a row of another lang
   s.user_id`, same language), and reads each text field as the first of `ul`, `ol`, `u`, `s` that is set; the other
   fields as today from `u` and `s`; the statement name gets the suffix `_lan` and the language is a parameter, so
   one statement serves every language
+- the `_lan` statement also returns per text field whether a row of the language (`ul` or `ol`) was found; a name
+  without translation is shown plain in the default language (question 6) and written once as a warning to the
+  system log, with the object, its name and the language in the text, so that the missing translations can be
+  listed and fixed; "once" holds across requests: no new entry while an open `sys_log` entry with the same text
+  exists, because the dedup of `log_msg` (`$sys->log_msg_lst`) holds only within one request
 - `word::load_sql_by_id`, `sandbox_named::load_sql_by_name`, the word list loads by ids and by names, the phrase and
   term list loads that a page uses: call `set_language` with the language of the request
 - the language of the request on `$msg` (question 2), set from `rest_ctrl::LANGUAGE` at the api entry point
@@ -141,22 +245,40 @@ no change of a result; prepares that a user table may hold a row of another lang
 ### language 3: import and save the translations of a word
 
 - `json_fields::TRANSLATIONS = 'translations'`; `json_validation` allows it as soon as a mapper reads it
+- the format is the sample of the prompt: an object keyed by the language, not a list of objects with a `language`
+  field, so that the format itself allows only one translation per language and `json_decode` gives the map
+  `code_id => fields` directly; the key is the `code_id` of the language (`de`, `en_us`), the same as the url var `q`
+  (`url_var::LANGUAGE`) and `languages::DEFAULT` / `languages::TRANSLATE`, never the `wikimedia_code`, which is not
+  unique (`en` and `en_us` both have `en` in `languages.csv`)
+- an entry holds only the text fields (`name`, `plural`, `description`, finding 4); any other field is reported
+- `json_decode` silently keeps the last of two equal keys, so the json check of the test run reports a duplicate
+  language key instead of losing a translation without an error; no such check exists yet and `json_validation`
+  sees only the decoded array, which no longer holds the duplicate, so the check scans the raw text of the file
+  before `json_decode` (a small tokenizer that tracks the keys of each open object and reports a second equal key
+  with the file, the object and the key); the import runs the same check, so a user file with a duplicate language
+  key gets a `msg_id` error instead of a lost translation
 - a new class `cfg/language/translation.php` (language, name, plural, description) and `translation_list`, a member
   of `sandbox_named`, because every named object can be translated
 - `sandbox_named::import_mapper` reads the translations (name, description), `word::import_mapper` the plural; the
   language from the type cache (`$sys->typ_lst->lan`, no db read); an unknown code is a new `msg_id` that names the
   code, the object and the known codes; the default language as a translation is reported as well
 - `sandbox::save` saves the translations after the object: one prepared insert, update and delete per field set with
-  `sql_type::LOG` and the language in the change log (question 3); the owner writes the standard row (question 1),
-  another user their own row; a row equal to the standard translation is not needed and removed like an unneeded
-  user row today
+  `sql_type::LOG` and the language in the change log: the new field `changes.language_id` (null = the default
+  language) in the postgres and mysql setup sql (question 3); the owner writes the standard row (question 1),
+  another user their own row; a row of another user equal to the standard translation is not needed and removed
+  like an unneeded user row today, but the row of the owner is never removed by this check, because it is the
+  standard itself
+- `sandbox::take_ownership` (and `sandbox_multi::take_ownership`) moves the translation rows of the old owner to the
+  new owner, so that the standard translation stays the row of the owner; if the new owner has an own row of that
+  language, it becomes the standard and the row of the old owner is kept as a normal user row
 - the check that a translated name is unique within the terms of its language, with `load_sql_by_name` of task 2
 - `docs/llm/json_structure.md`: a section "Translations" in "Words" with the format, the key and who writes the
   standard
 - tests first: unit (`import_mapper` with a valid, an unknown and the default code; the insert, update and delete
   fixtures with the language); read (a word imported with `de` is loaded in German, the English load unchanged, the
   own translation of usr2 not seen by usr1); write (add, change and remove a translation, the change log with the
-  language, the owner row is the standard)
+  language, the owner row is the standard and stays when it equals the default, a change of the owner moves the
+  standard); negative: a file with a duplicate language key is reported by the json check and by the import
 
 ### language 4: the German translations of solution_prio.json
 
@@ -175,15 +297,16 @@ no change of a result; prepares that a user table may hold a row of another lang
 ### language 6: triples and views
 
 - the same as tasks 2, 3 and 5 for `triple` and `view` (their user tables have the language already)
-- the generated name of a triple in a language from the translated from, verb and to; until task 7 the verb stays
-  English, which the log of this task names as a gap
+- the verb names in the ui translation files (`translations/de.yaml`, question 5), keyed by the verb `code_id`
+  (all 62 verbs of `verbs.json` have one) with the name, the reverse and their plurals; no verb table and no
+  `translations` in `verbs.json`
+- the generated name of a triple in a language from the translated from, verb and to
 
 ### language 7: the other objects with texts
 
 - `language_id` in the key of `user_formulas`, `user_sources`, `user_components`, `user_groups`, `user_refs`,
-  `user_formula_links`, `user_view_relations`, `user_term_views` (setup sql and `db_upgrade_0_0_4`), then tasks 1, 2,
-  3 and 5 for each
-- the verbs as decided in question 5
+  `user_formula_links`, `user_view_relations`, `user_term_views` (postgres and mysql setup sql only, question 3),
+  then tasks 1, 2, 3 and 5 for each
 - the formula text in a language: the stored `ref_text` uses ids, so the text shown is built from the translated
   names; the parser of a formula typed in a language resolves the names in that language
 

@@ -20,6 +20,7 @@ PREPARE component_link_list_by_ids (bigint, bigint[]) AS
      LEFT JOIN views l                ON s.view_id           = l.view_id
      LEFT JOIN user_views ul          ON l.view_id           = ul.view_id
                                      AND ul.user_id = $1
+                                     AND ul.language_id = 1
      LEFT JOIN components l2          ON s.component_id      = l2.component_id
      LEFT JOIN user_components ul2    ON l2.component_id     = ul2.component_id
                                      AND ul2.user_id = $1
