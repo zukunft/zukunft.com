@@ -52,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_link_conceptnet;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
@@ -60,6 +61,7 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\ref_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\ref_fields;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -130,6 +132,30 @@ class ref_tests
         $t->assert_sql_standard($sc, $ref);
         $ref = $t_ref->reference();
         $t->assert_sql_standard_by_type_link($sc, $ref);
+
+        // the user table of a reference can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $ref = $t_ref->reference();
+        $msg_lan = new user_message($t->usr1);
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a reference has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(ref::class));
+        $test_name = 'the user join of a reference reads the default language';
+        $qp = $ref->load_sql_by_id($sc, $ref->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a reference reads the default language';
+        $qp = $ref->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a reference deletes the default language';
+        $qp = $ref->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $t->assert_true($test_name . ' without problems', $msg_lan->is_ok());
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a reference has no language';
+        $qp = $ref->load_sql_standard($ref->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $t->subheader($ts . 'sql read all type');
         $ref_type_list = new ref_type_list();

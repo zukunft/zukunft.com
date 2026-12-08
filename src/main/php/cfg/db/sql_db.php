@@ -159,6 +159,7 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'language_codes.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
@@ -291,6 +292,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_statuum;
@@ -4200,6 +4202,10 @@ class sql_db
                         $this->join_usr_par_name = $this->par_name();
                         $this->join .= $this->join_usr_par_name;
                     }
+                }
+                // the other rows of a user are the translations of the texts (see sql_creator::set_user_join)
+                if ($this->sql_creator()->has_language_key($this->class)) {
+                    $this->join .= ' AND ' . sql_db::USR_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
                 }
                 $this->join_usr_added = true;
             }

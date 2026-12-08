@@ -492,6 +492,8 @@
             verb.php
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /verb/verb.php
+    \-- name_translated - section for function name_translated not yet defined that it should be set and get in /verb/ve
+            rb.php
     \-- load_triples_related - section for function load_triples_related is expected to be load in /verb/verb.php
     \-- delta - section for function delta is expected to be del in /verb/verb.php
     \-- is_valid - section for function is_valid is expected to be check in /verb/verb.php
@@ -827,6 +829,8 @@
         \-- verb - @return string the description of the verb
     \-- get_user
         \-- verb - @return user|null the person who wants to see this verb
+    \-- name_translated
+        \-- verb - the name of this verb in the language of the translator
     \-- components
         \-- view - @return component_list the list of the linked components of this view
     \-- component_links
@@ -2740,10 +2744,15 @@
     \-- log_missing - section for function log_missing is expected to be log in /language/translation.php
     \-- load_sql_open_log - section for function load_sql_open_log is expected to be load sql in /language/translation.p
             hp
+    \-- export_json - section for function export_json is expected to be im- and export in /language/translation.php
 \-- translation_list
     \-- add - section for function add not yet defined that it should be modify in /language/translation_list.php
     \-- lst - section for function lst not yet defined that it should be info in /language/translation_list.php
     \-- get - section for function get not yet defined that it should be info in /language/translation_list.php
+    \-- add_seen_by_user - section for function add_seen_by_user not yet defined that it should be export in /language/t
+            ranslation_list.php
+    \-- export_json - section for function export_json is expected to be im- and export in /language/translation_list.ph
+            p
 \-- change
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /log/change.
             php
@@ -3312,6 +3321,9 @@
             dbox/sandbox.php
     \-- row_mapper_std - section for function row_mapper_std not yet defined that it should be construct and map in /san
             dbox/sandbox.php
+    \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
+             in /sandbox/sandbox.php
+    \-- is_translatable - section for function is_translatable is expected to be info in /sandbox/sandbox.php
     \-- load_changes_related - section for function load_changes_related is expected to be load in /sandbox/sandbox.php
     \-- user_overwrites_api_array - section for function user_overwrites_api_array not yet defined that it should be api
              in /sandbox/sandbox.php
@@ -3340,6 +3352,7 @@
             /sandbox/sandbox.php
     \-- type_name_field - section for function type_name_field is expected to be sql fields in /sandbox/sandbox.php
     \-- name_field - section for function name_field is expected to be sql fields in /sandbox/sandbox.php
+    \-- load_sql_by_name - section for function load_sql_by_name is expected to be load sql in /sandbox/sandbox.php
     \-- type_field - section for function type_field is expected to be sql fields in /sandbox/sandbox.php
     \-- from_field - section for function from_field is expected to be sql fields in /sandbox/sandbox.php
     \-- from_name - section for function from_name not yet defined that it should be placeholder in /sandbox/sandbox.php
@@ -3350,6 +3363,9 @@
     \-- fob - section for function fob not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- tob - section for function tob not yet defined that it should be placeholder in /sandbox/sandbox.php
     \-- fill_api_obj - section for function fill_api_obj not yet defined that it should be cast in /sandbox/sandbox.php
+    \-- load_by_id - section for function load_by_id is expected to be load in /sandbox/sandbox.php
+    \-- load_by_name_in_language - section for function load_by_name_in_language is expected to be load in /sandbox/sand
+            box.php
     \-- load_standard - section for function load_standard is expected to be load in /sandbox/sandbox.php
     \-- load_user_changes - section for function load_user_changes is expected to be load in /sandbox/sandbox.php
     \-- load_sql_standard - section for function load_sql_standard is expected to be load sql in /sandbox/sandbox.php
@@ -3416,6 +3432,17 @@
     \-- is_same - section for function is_same is expected to be info in /sandbox/sandbox.php
     \-- get_similar - section for function get_similar is expected to be save in /sandbox/sandbox.php
     \-- add - section for function add not yet defined that it should be add in /sandbox/sandbox.php
+    \-- load_sql_translations - section for function load_sql_translations is expected to be load sql in /sandbox/sandbo
+            x.php
+    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox.php
+    \-- save_related - section for function save_related is expected to be save in /sandbox/sandbox.php
     \-- del - section for function del is expected to be del in /sandbox/sandbox.php
     \-- merged_info_message - section for function merged_info_message not yet defined that it should be delete in /sand
             box/sandbox.php
@@ -3578,6 +3605,16 @@
     \-- filter_readable_by - section for function filter_readable_by not yet defined that it should be filter in /sandbo
             x/sandbox_link_list.php
 \-- sandbox_link_named
+    \-- translation_fields - section for function translation_fields not yet defined that it should be translation in /s
+            andbox/sandbox_link_named.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_link_na
+            med.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_link_named.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_link_named.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox_link_named.php
     \-- name - section for function name is expected to be debug in /sandbox/sandbox_link_named.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /sandbox/sandb
             ox_link_named.php
@@ -3734,8 +3771,8 @@
     \-- set_owner - section for function set_owner is expected to be set and get in /sandbox/sandbox_multi.php
     \-- not_changed - section for function not_changed is expected to be sandbox in /sandbox/sandbox_multi.php
     \-- not_used - section for function not_used is expected to be sandbox in /sandbox/sandbox_multi.php
-    \-- changer_sql - section for function changer_sql not yet defined that it should be save helper - ownership and acc
-            ess in /sandbox/sandbox_multi.php
+    \-- load_sql_changer - section for function load_sql_changer is expected to be load sql in /sandbox/sandbox_multi.ph
+            p
     \-- changer - section for function changer not yet defined that it should be save helper - ownership and access in /
             sandbox/sandbox_multi.php
     \-- load_sql_of_users_that_changed - section for function load_sql_of_users_that_changed is expected to be load sql 
@@ -3858,12 +3895,6 @@
             d.php
     \-- load_standard_by_name - section for function load_standard_by_name is expected to be load in /sandbox/sandbox_na
             med.php
-    \-- save - section for function save is expected to be save in /sandbox/sandbox_named.php
-    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox_named.php
-    \-- take_ownership - section for function take_ownership not yet defined that it should be translation in /sandbox/s
-            andbox_named.php
-    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
-            andbox/sandbox_named.php
     \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_named.p
             hp
     \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
@@ -4446,8 +4477,11 @@
     \-- ids - section for function ids not yet defined that it should be extract in /verb/verb_list.php
     \-- get_verb - section for function get_verb is expected to be set and get in /verb/verb_list.php
     \-- get_verb_by_id - section for function get_verb_by_id is expected to be set and get in /verb/verb_list.php
-    \-- selector_list - section for function selector_list not yet defined that it should be extract in /verb/verb_list.
-            php
+    \-- name_in_language - section for function name_in_language not yet defined that it should be language in /verb/ver
+            b_list.php
+    \-- translator - section for function translator not yet defined that it should be language in /verb/verb_list.php
+    \-- selector_list - section for function selector_list not yet defined that it should be language in /verb/verb_list
+            .php
 \-- term_view_list
     \-- load_by_ids - section for function load_by_ids is expected to be load in /view/term_view_list.php
     \-- load_by_view - section for function load_by_view is expected to be load in /view/term_view_list.php
@@ -5078,9 +5112,9 @@
         \-- change_log_list - load the changes of one user including the value changes,
                  which are logged in one table per
     \-- load_obj_last
-        \-- change_log_list - load the latest changes of one object
+        \-- change_log_list - load the latest changes of one object in the language of the request,
     \-- load_obj_field_last
-        \-- change_log_list - load the latest changes of one object
+        \-- change_log_list - load the latest changes of one field of one object in the language of the request
     \-- load_by_obj_fld
         \-- change_log_list - load a list of sandbox object changes
     \-- load_by_fld_of_wrd
@@ -6309,8 +6343,15 @@
         \-- sandbox_link_list - drop the links the requesting user may not read,
                  so a list returned by the api never discloses
 \-- export
+    \-- 1
+        \-- translation_list - add the translation of each language that a user sees: the own row of the user,
+                 else the standard
     \-- export_json
         \-- phrase_data - all data of one phrase in the import format with the database id of each object
+        \-- translation - the texts of this translation as one entry of the json "translations" object,
+                 which import_mapper reads back:
+        \-- translation_list - the json "translations" object in the format that import_mapper reads back,
+                 keyed by the code of the language
 \-- id lists
     \-- term_id_list
         \-- expression - get a term list with all term ids used in the formula expression
@@ -6755,8 +6796,6 @@
         \-- verb_list - get a single verb from this list selected by the code id
     \-- get_verb_by_id
         \-- verb_list - get a single verb from this list
-    \-- selector_list
-        \-- verb_list - get a single verb from this list
 \-- check
     \-- same_user
         \-- sandbox_list - check if the user of the object to add matches the user of the list
@@ -6869,6 +6908,13 @@
 \-- write
     \-- save
         \-- value_time_series - insert or update a time series in the database or save user-specific time series numbers
+\-- language
+    \-- name_in_language
+        \-- verb_list - the name of a verb in a language from the translation file, because a verb has no user rows
+    \-- translator
+        \-- verb_list - @param int $lan_id the database id of the language
+    \-- selector_list
+        \-- verb_list - @param int $lan_id the database id of the language
 ```
 
 ### frontend errors

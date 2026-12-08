@@ -498,6 +498,8 @@ class word_names
     const string TEST_ADD_TO = 'System Test Word To';
     // the fixed snapshot id of the 'System Test Word To' (like TEST_ADD_ID for the 'System Test Word')
     const int TEST_ADD_TO_ID = 997;
+    // a word whose only setting is a translation, which the export must not drop (translations.json)
+    const string TEST_ONLY_TRANSLATED = 'System Test Word only translated';
     const string TEST_ADD_VIA_FUNC = 'System Test Word added via sql function';
     const string TEST_ADD_GROUP_PRIME = 'System Test Word for prime values';
     const string TEST_ADD_GROUP_PRIME_FUNC = 'System Test Word for prime group add via sql function';
@@ -559,6 +561,7 @@ class word_names
     const array TEST_WORDS = array(
         self::TEST_ADD,
         self::TEST_ADD_TO,
+        self::TEST_ONLY_TRANSLATED,
         self::TEST_ADD_VIA_FUNC,
         self::TEST_ADD_GROUP_PRIME,
         self::TEST_ADD_GROUP_PRIME_FUNC,

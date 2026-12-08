@@ -1,0 +1,33 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-08 12:00:00",
+  "user": "zukunft.com system batch job",
+  "description": "test file for the round trip of the translations: imported, exported and compared with this file; a word with a translation of all its texts, a word without translation, which the export writes without the translations key, and a word whose only setting is a translation, which the export must not drop",
+  "words": [
+    {
+      "name": "System Test Word",
+      "description": "test description added to the word via import",
+      "plural": "System Test Words",
+      "translations": {
+        "de": {
+          "name": "Systemtestwort",
+          "description": "Testbeschreibung, die der Export als deutsche Übersetzung des Systemtestworts schreibt",
+          "plural": "Systemtestwörter"
+        }
+      }
+    },
+    {
+      "name": "System Test Word To",
+      "description": "the test word without translation, which the export writes without translations"
+    },
+    {
+      "name": "System Test Word only translated",
+      "translations": {
+        "de": {
+          "name": "Systemtestwort nur übersetzt"
+        }
+      }
+    }
+  ]
+}

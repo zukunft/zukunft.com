@@ -16,6 +16,7 @@ PREPARE ref_list_by_type_keys FROM
           FROM refs s
      LEFT JOIN user_refs u ON s.ref_id = u.ref_id
                           AND u.user_id = ?
+                          AND u.language_id = 1
          WHERE s.ref_type_id = ?
            AND (u.external_key IN (?) OR (s.external_key IN (?)
            AND u.external_key IS NULL))';

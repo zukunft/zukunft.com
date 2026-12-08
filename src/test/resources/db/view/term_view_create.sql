@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 (
     term_view_id      bigint       NOT NULL,
     user_id           bigint       NOT NULL,
+    language_id       smallint     NOT NULL DEFAULT 1,
     view_link_type_id smallint DEFAULT NULL,
     order_nbr         bigint   DEFAULT NULL,
     view_style_id     smallint DEFAULT NULL,

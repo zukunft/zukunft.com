@@ -1837,6 +1837,12 @@ class sql_creator
                 $sql_where = $this->sql_where($id_field, $id, $offset, $id_field_par);
             }
         }
+        // like create_sql_update: the update of a user row e.g. of a group changes only the row of its language,
+        // the other rows are its translations (docs/llm/log/2026-12-08_language_L3b.md);
+        // the user id is one of the id fields given by the caller e.g. value::id_fvt_lst
+        if ($this->is_usr_table_with_language() and !$sc_par_lst->incl_log()) {
+            $sql_where .= $this->and_language($use_named_par);
+        }
 
         // create a prepare SQL statement if possible
         $sql_type = sql::UPDATE;

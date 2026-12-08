@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 (
     term_view_id      bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id           bigint       NOT NULL COMMENT 'the changer of the term_view',
+    language_id       smallint     NOT NULL DEFAULT 1,
     view_link_type_id smallint DEFAULT NULL,
     order_nbr         bigint   DEFAULT NULL COMMENT 'to set the priority of the views linked to one term',
     view_style_id     smallint DEFAULT NULL COMMENT 'the display style of the view if it is shown for this term',
@@ -44,7 +45,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
     excluded          smallint DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id     smallint DEFAULT NULL COMMENT 'to restrict the access',
     protect_id        smallint DEFAULT NULL COMMENT 'to protect against unwanted changes',
-    PRIMARY KEY (term_view_id, user_id)
+    PRIMARY KEY (term_view_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8

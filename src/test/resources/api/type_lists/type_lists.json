@@ -7382,6 +7382,76 @@
                 "description": "",
                 "id": 909,
                 "table_id": 26
+            },
+            {
+                "name": "39language_id",
+                "code_id": "39language_id",
+                "description": "",
+                "id": 910,
+                "table_id": 39
+            },
+            {
+                "name": "41language_id",
+                "code_id": "41language_id",
+                "description": "",
+                "id": 911,
+                "table_id": 41
+            },
+            {
+                "name": "43language_id",
+                "code_id": "43language_id",
+                "description": "",
+                "id": 912,
+                "table_id": 43
+            },
+            {
+                "name": "34language_id",
+                "code_id": "34language_id",
+                "description": "",
+                "id": 913,
+                "table_id": 34
+            },
+            {
+                "name": "37language_id",
+                "code_id": "37language_id",
+                "description": "",
+                "id": 914,
+                "table_id": 37
+            },
+            {
+                "name": "90language_id",
+                "code_id": "90language_id",
+                "description": "",
+                "id": 915,
+                "table_id": 90
+            },
+            {
+                "name": "93language_id",
+                "code_id": "93language_id",
+                "description": "",
+                "id": 916,
+                "table_id": 93
+            },
+            {
+                "name": "101language_id",
+                "code_id": "101language_id",
+                "description": "",
+                "id": 917,
+                "table_id": 101
+            },
+            {
+                "name": "107language_id",
+                "code_id": "107language_id",
+                "description": "",
+                "id": 918,
+                "table_id": 107
+            },
+            {
+                "name": "104language_id",
+                "code_id": "104language_id",
+                "description": "",
+                "id": 919,
+                "table_id": 104
             }
         ],
         "db_cache_types": [

@@ -17,6 +17,7 @@ PREPARE term_view_list_by_view (bigint, bigint) AS
           FROM term_views s
      LEFT JOIN user_term_views u ON s.term_view_id = u.term_view_id
                                 AND u.user_id = $1
+                                AND u.language_id = 1
      LEFT JOIN views l           ON s.view_id      = l.view_id
      LEFT JOIN user_views ul     ON l.view_id      = ul.view_id
                                 AND ul.user_id = $1

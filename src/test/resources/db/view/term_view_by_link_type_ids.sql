@@ -14,6 +14,7 @@ PREPARE term_view_by_link_type_ids (bigint, bigint, bigint, bigint) AS
           FROM term_views s
      LEFT JOIN user_term_views u ON s.term_view_id = u.term_view_id
                                 AND u.user_id = $1
+                                AND u.language_id = 1
          WHERE s.view_id = $2
            AND s.view_link_type_id = $3
            AND s.term_id = $4;

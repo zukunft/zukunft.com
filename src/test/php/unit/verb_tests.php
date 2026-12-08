@@ -43,6 +43,9 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -226,6 +229,39 @@ class verb_tests
         $trp_name_only = $t_trp->triple_name_only();
         $name_generated = $trp_name_only->generate_name();
         $t->assert($test_name, $name_generated, '');
+
+        // the verb names in a language are the texts of the translation file, because verbs have no user rows
+        // (docs/llm/log/2026-12-08_language_L3b.md)
+        $t->subheader($ts . 'name in a language');
+        global $sys;
+        $mtr_de = new Translator(languages::TRANSLATE);
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $test_name = 'a verb has its German name from the translation file';
+        $vrb = $t_vrb->verb_is();
+        $t->assert($test_name, $vrb->name_translated($mtr_de), $mtr_de->txt(msg_id::VERB_NAME_IS));
+        $test_name = '... and its German reverse name';
+        $vrb = new verb(verbs::PART_ID, verbs::PART_NAME, verbs::PART);
+        $t->assert($test_name, $vrb->name_translated($mtr_de, true), $mtr_de->txt(msg_id::VERB_NAME_REVERSE_CONTAINS));
+        $test_name = 'the verb list gives the German name of a verb by its id';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID, languages::TRANSLATE_ID, $msg_de);
+        $t->assert($test_name, $vrb_name, $mtr_de->txt(msg_id::VERB_NAME_CONTAINS));
+        $test_name = '... and the German reverse name by the negative id';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID * -1, languages::TRANSLATE_ID, $msg_de);
+        $t->assert($test_name, $vrb_name, $mtr_de->txt(msg_id::VERB_NAME_REVERSE_CONTAINS));
+        // negative: the default language and a verb that the translation file does not have
+        $test_name = 'the verb list gives the name of the verb in the default language';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID, languages::DEFAULT_ID, $msg);
+        $t->assert($test_name, $vrb_name, verbs::PART_NAME);
+        $test_name = 'a verb without text in the translation file has no German name, so its default name is shown';
+        $vrb = $t_vrb->verb_add();
+        $t->assert_true($test_name, $vrb->name_translated($mtr_de) === null);
+        $test_name = '... also a verb without code id';
+        $vrb = $t_vrb->verb_name_only();
+        $t->assert_true($test_name, $vrb->name_translated($mtr_de) === null);
+        $test_name = 'an unknown verb id has no name in a language';
+        $vrb_name = $sys->typ_lst->vrb->name_in_language(0, languages::TRANSLATE_ID, $msg_de);
+        $t->assert($test_name, $vrb_name, '');
 
         $t->subheader($ts . 'debug id');
 

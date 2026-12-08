@@ -5,4 +5,5 @@ PREPARE source_update_0022002020000_user (text, text, smallint, text, bigint, bi
            source_type_id = $3,
            url            = $4
      WHERE source_id = $5
-       AND user_id = $6;
+       AND user_id = $6
+       AND language_id = 1;

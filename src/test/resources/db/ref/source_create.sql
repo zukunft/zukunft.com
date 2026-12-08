@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 (
     source_id      bigint           NOT NULL,
     user_id        bigint           NOT NULL,
+    language_id    smallint         NOT NULL DEFAULT 1,
     source_name    varchar(255) DEFAULT NULL,
     description    text         DEFAULT NULL,
     source_type_id smallint     DEFAULT NULL,

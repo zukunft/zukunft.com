@@ -50,11 +50,14 @@ include_once test_paths::UTILS . 'test_cleanup.php';
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view_list;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_link_types;
@@ -145,6 +148,30 @@ class term_view_tests
         // TODO Prio 2 check if all links have the check
         $t->assert_sql_by_link($sc, $lnk);
         $t->assert_sql_user_changes($sc, $lnk);
+
+        // the user table of a term view can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'term_view default language');
+        $sc->reset(sql_db::POSTGRES);
+        $lnk = $t_lnk->term_view();
+        $msg_lan = new user_message($t->usr1);
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a term view has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(term_view::class));
+        $test_name = 'the user join of a term view reads the default language';
+        $qp = $lnk->load_sql_by_id($sc, $lnk->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a term view reads the default language';
+        $qp = $lnk->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a term view deletes the default language';
+        $qp = $lnk->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $t->assert_true($test_name . ' without problems', $msg_lan->is_ok());
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a term view has no language';
+        $qp = $lnk->load_sql_standard($lnk->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $t->subheader($ts . 'term_view list sql read');
         $lnk_lst = new term_view_list($t->usr1);

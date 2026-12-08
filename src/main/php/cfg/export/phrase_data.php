@@ -74,6 +74,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\export;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::API_OBJECT . 'api_message.php';
+include_once paths::EXPORT . 'export_type.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
@@ -1231,6 +1232,9 @@ class phrase_data
      * sorted by the id, because the database returns the rows in no fixed order, so that the same
      * data gives the same answer e.g. the same numbering of the sources in the calculator editor
      *
+     * without the translations, because the phrase data has the names in the request language
+     * and a query per object for the translations would slow down the page
+     *
      * @param array $lst the words, triples, formulas, sources, values or results of the data
      * @param user_message $msg to collect the export problems
      * @return array the export json of each object with its database id as the first field
@@ -1238,9 +1242,10 @@ class phrase_data
     private function with_ids(array $lst, user_message $msg): array
     {
         usort($lst, fn($a, $b) => $this->compare_ids($this->client_id($a), $this->client_id($b)));
+        $exp_typ = [export_type::EXCL_TRANSLATIONS];
         $result = [];
         foreach ($lst as $obj) {
-            $result[] = [json_fields::ID => $this->client_id($obj)] + $obj->export_json($msg);
+            $result[] = [json_fields::ID => $this->client_id($obj)] + $obj->export_json($msg, $exp_typ);
         }
         return $result;
     }

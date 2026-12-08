@@ -83,6 +83,7 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
+include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
@@ -117,6 +118,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
@@ -578,8 +580,11 @@ class word_list extends sandbox_list_named
         $wrd_lst = [];
         foreach ($this->lst() as $wrd) {
             if (get_class($wrd) == word::class) {
-                if ($wrd->has_cfg()) {
-                    $wrd_lst[] = $wrd->export_json($msg, $exp_typ, $do_load);
+                // the export loads the translations from the database, so export first and keep also
+                // a word whose only setting is a translation, which has_cfg can see only in memory
+                $wrd_vars = $wrd->export_json($msg, $exp_typ, $do_load);
+                if ($wrd->has_cfg() or array_key_exists(json_fields::TRANSLATIONS, $wrd_vars)) {
+                    $wrd_lst[] = $wrd_vars;
                 }
             } else {
                 log_err('The function wrd_lst->export_json returns ' . $wrd->dsp_id() . ', which is ' . get_class($wrd) . ', but not a word.', 'export->get');

@@ -177,4 +177,50 @@ class translation_list
         return $this->lst == [];
     }
 
+
+    /*
+     * export
+     */
+
+    /**
+     * add the translation of each language that a user sees: the own row of the user, else the standard
+     * translation, which is the row of the owner of the object, but never the own row of another user
+     *
+     * @param array $db_trl_lst the translations of all users of the object by the user id and the language id
+     * @param int $usr_id the id of the user who sees the translations e.g. the exporting user
+     * @param int $owner_id the id of the owner of the object, whose rows are the standard translations
+     */
+    function add_seen_by_user(array $db_trl_lst, int $usr_id, int $owner_id): void
+    {
+        foreach ($db_trl_lst[$owner_id] ?? [] as $trl) {
+            $this->add($trl);
+        }
+        // the own row of the user replaces the standard of its language
+        foreach ($db_trl_lst[$usr_id] ?? [] as $trl) {
+            $this->add($trl);
+        }
+    }
+
+    /**
+     * the json "translations" object in the format that import_mapper reads back, keyed by the code of the language
+     * and sorted by the language id, so that the same translations always give the same export
+     *
+     * @param user_message $msg to report a field without object var, which is a program error
+     * @param array $fields the json fields that the object can translate e.g. translation::JSON_FIELDS
+     * @return array the texts by the language code e.g. ["de" => ["name" => "Problem"]]
+     */
+    function export_json(user_message $msg, array $fields): array
+    {
+        global $sys;
+
+        $vars = [];
+        $lst = $this->lst;
+        ksort($lst);
+        foreach ($lst as $lan_id => $trl) {
+            $code_id = $sys->typ_lst->lan->code_id($lan_id);
+            $vars[$code_id] = $trl->export_json($msg, $fields);
+        }
+        return $vars;
+    }
+
 }

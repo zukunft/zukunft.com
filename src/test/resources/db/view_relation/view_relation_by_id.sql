@@ -13,4 +13,5 @@ PREPARE view_relation_by_id (bigint, bigint) AS
           FROM view_relations s
      LEFT JOIN user_view_relations u ON s.view_relation_id = u.view_relation_id
                                     AND u.user_id = $1
+                                    AND u.language_id = 1
          WHERE s.view_relation_id = $2;

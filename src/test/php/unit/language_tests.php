@@ -37,13 +37,20 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
+include_once paths::EXPORT . 'export_type.php';
+include_once paths::EXPORT . 'export_type_list.php';
+include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once test_paths::CONST . 'word_names.php';
+include_once test_paths::CONST . 'files.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\language_form;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
@@ -51,6 +58,7 @@ use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
@@ -66,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\web\system\language as ui_language;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\create\test_types;
+use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class language_tests
@@ -352,6 +361,7 @@ class language_tests
         $msg_ui->reset();
 
         $this->run_translation($t);
+        $this->run_translation_export($t);
     }
 
     /**
@@ -445,6 +455,129 @@ class language_tests
         $t->assert_qp($trl->load_sql_open_log($sc, $name_de), $sc->db_type, $test_name);
         $sc->reset(sql_db::MYSQL);
         $t->assert_qp($trl->load_sql_open_log($sc, $name_de), $sc->db_type, $test_name);
+    }
+
+    /**
+     * the export of the translations in the import format, so that an import of the export gives the same object
+     * (docs/llm/json_structure.md "Translations")
+     * @param test_cleanup $t the test environment
+     */
+    private function run_translation_export(test_cleanup $t): void
+    {
+        $ts = 'unit translation ';
+        $t->subheader($ts . 'export');
+        $msg = new user_message($t->usr1);
+        $t_wrd = new test_words($t);
+        $name_de = word_names::MATH . ' ' . languages::TRANSLATE;
+        $name_de2 = $name_de . ' 2';
+        $plural_de = word_names::MATH_PLURAL . ' ' . languages::TRANSLATE;
+
+        $test_name = 'a word exports the translations in memory in the import format with the plural';
+        $trl_json = [languages::TRANSLATE => [json_fields::NAME => $name_de, json_fields::PLURAL => $plural_de]];
+        $wrd = new word($t->usr1);
+        $wrd->import_mapper([json_fields::NAME => word_names::MATH, json_fields::TRANSLATIONS => $trl_json], $msg);
+        $exp = $wrd->export_json($msg, [], false);
+        $exp_txt = json_encode($exp[json_fields::TRANSLATIONS] ?? null);
+        $target = json_encode($trl_json);
+        $t->assert($test_name, $exp_txt, $target);
+        $msg->reset();
+
+        // negative: the phrase data of a page has the names of the request language and no translations block,
+        // which also spares the page one query per object
+        $test_name = 'a word exports no translations if the export excludes them, even with translations in memory';
+        $exp = $wrd->export_json($msg, [export_type::EXCL_TRANSLATIONS], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        $test_name = '... but exports them if the export types do not exclude them';
+        $exp = $wrd->export_json($msg, new export_type_list([export_type::INCL_LINKED]), false);
+        $t->assert_key_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // negative: no empty translations object, so that the export of an object without translation is unchanged
+        $test_name = 'a word without translation exports no translations';
+        $exp = $t_wrd->word()->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // negative: the import of an object that cannot translate the plural would refuse it
+        $test_name = 'a field that the object cannot translate is not exported';
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name_de;
+        $trl->plural = $plural_de;
+        $trl_lst = new translation_list();
+        $trl_lst->add($trl);
+        $exp = $trl_lst->export_json($msg, translation::JSON_FIELDS);
+        $exp_de = $exp[languages::TRANSLATE] ?? [];
+        $t->assert_key_not_exists($test_name, json_fields::PLURAL, $exp_de);
+        $msg->reset();
+
+        $t->subheader($ts . 'seen by the user');
+        $std = new translation(languages::TRANSLATE_ID);
+        $std->name = $name_de;
+        $own = new translation(languages::TRANSLATE_ID);
+        $own->name = $name_de2;
+        $owner_id = $t->usr1->id();
+        $usr_id = $t->usr2->id();
+
+        $test_name = 'a user sees the own translation';
+        $db_trl_lst = [$owner_id => [languages::TRANSLATE_ID => $std], $usr_id => [languages::TRANSLATE_ID => $own]];
+        $trl_lst = new translation_list();
+        $trl_lst->add_seen_by_user($db_trl_lst, $usr_id, $owner_id);
+        $seen_name = $trl_lst->get(languages::TRANSLATE_ID)?->name;
+        $t->assert($test_name, $seen_name, $name_de2);
+
+        $test_name = 'a user without own translation sees the standard translation of the owner';
+        $db_trl_lst = [$owner_id => [languages::TRANSLATE_ID => $std]];
+        $trl_lst = new translation_list();
+        $trl_lst->add_seen_by_user($db_trl_lst, $usr_id, $owner_id);
+        $seen_name = $trl_lst->get(languages::TRANSLATE_ID)?->name;
+        $t->assert($test_name, $seen_name, $name_de);
+
+        // negative: the own translation of a user is not the standard of the others
+        $test_name = 'the own translation of another user is not seen';
+        $db_trl_lst = [$usr_id => [languages::TRANSLATE_ID => $own]];
+        $trl_lst = new translation_list();
+        $trl_lst->add_seen_by_user($db_trl_lst, $owner_id, $owner_id);
+        $t->assert_true($test_name, $trl_lst->is_empty());
+
+        // the file has a word whose only setting is a translation, which the export must not drop
+        $t->subheader($ts . 'round trip');
+        $file_json = json_decode(file_get_contents(test_files::IMPORT_TRANSLATIONS), true);
+        $wrd_lst_json = $file_json[json_fields::WORDS];
+        $target = json_encode(array_column($wrd_lst_json, json_fields::TRANSLATIONS, json_fields::NAME));
+        $dto = $this->data_object_of_words($wrd_lst_json, $msg);
+
+        $test_name = 'the translations of the file are the same after the import and the export of the word list';
+        $exp_lst = $dto->word_list()->export_json($msg, [], false);
+        $exp_txt = json_encode(array_column($exp_lst, json_fields::TRANSLATIONS, json_fields::NAME));
+        $t->assert($test_name, $exp_txt, $target, $t::TIMEOUT_LIMIT_FILE, $msg->text());
+        $msg->reset();
+
+        // the compact word-list has only names, so a translated word there would lose the translation
+        $test_name = '... and after the export of the data object, which writes a translated word in full';
+        $exp_lst = $dto->export_json($msg)[json_fields::WORDS] ?? [];
+        $exp_txt = json_encode(array_column($exp_lst, json_fields::TRANSLATIONS, json_fields::NAME));
+        $t->assert($test_name, $exp_txt, $target, $t::TIMEOUT_LIMIT_FILE, $msg->text());
+        $msg->reset();
+    }
+
+    /**
+     * map the words of an import file to a data object without database, in the same way as the import does
+     * @param array $wrd_lst_json the "words" of an import file
+     * @param user_message $msg with the user who imports and to collect the problems
+     * @return data_object with the words of the file
+     */
+    private function data_object_of_words(array $wrd_lst_json, user_message $msg): data_object
+    {
+        $dto = new data_object($msg->usr);
+        foreach ($wrd_lst_json as $wrd_json) {
+            $wrd = new word($msg->usr);
+            if ($wrd->import_mapper($wrd_json, $msg, $dto)) {
+                $dto->add_word($wrd, $msg);
+            }
+        }
+        return $dto;
     }
 
 }

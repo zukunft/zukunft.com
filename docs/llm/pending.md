@@ -260,17 +260,68 @@ without a message; reproduced with 22 parallel fresh `valueList` calls, of which
   query plan (`pg_stat_user_tables`); the self-healing points to a time limit, e.g. the cache age `CACHE_TIME`;
   next step: render the start page with a debug level within 15 minutes after a `test_part` run
 
-#### wave 3: three agents
+#### wave 3: four agents
 
 | agent | task bullets | owns |
 | --- | --- | --- |
-| L3a export | task 5 | `export_json` of `cfg/sandbox/sandbox_named.php` and `cfg/word/word.php`, `openapi/zukunft_com_api.yaml`, the round trip test |
-| L3b triples and views | task 6, the load, import and save of tasks 2 and 3 for `triple` and `view`, the verb name lookup from the yaml of L1d and the generated triple name in a language | `cfg/word/triple.php`, `cfg/word/triple_list.php`, `cfg/verb/verb.php`, `cfg/view/view.php`, their tests |
-| L3c user tables of the other objects | task 7, the first bullet: `language_id` in the key of the other user tables and the default language reads of task 1 for them | the postgres and mysql setup sql (these tables only), the field lists of `formula`, `source`, `component`, `group`, `ref`, `formula_link`, `view_relation` and `term_view` (the `*_db` class where one exists, e.g. `formula_db.php`, `view_relation_db.php`, else the class itself), the unit tests of their sql builders |
-
+| L3a export | task 5; the wave 1 point on `api/json/index.php` (decided by L3a: the export runs in the default language, set explicitly, because since wave 2 a load in another language returns the translated names and every import runs in the default language, so an export in the language of the request would break the round trip) | in `cfg/sandbox/sandbox_named.php` only `export_json` and new helpers placed directly after it, `export_json` of `cfg/word/word.php`, the export functions appended to `cfg/language/translation.php` and `translation_list.php`, `api/json/index.php`, `openapi/zukunft_com_api.yaml`, the round trip test (`unit_write/export_write_tests.php`, a new hand written input file in `src/test/resources/`) |
+| L3b triples and views | task 6, the load, import and save of tasks 2 and 3 for `triple` and `view`, the verb name lookup from the yaml of L1d and the generated triple name in a language; the wave 2 point: the triple and view loads ask for the language (`add_language()`) | `cfg/sandbox/sandbox.php`, `cfg/sandbox/sandbox_named.php` (all but `export_json`), `cfg/sandbox/sandbox_link_named.php`, `cfg/db/sql_creator.php`, `cfg/word/triple.php`, `triple_list.php`, `cfg/verb/verb.php`, `verb_list.php`, `cfg/view/view.php`, `view_list.php`, `src/test/php/utils/json_validation.php` (only if the triple translations need it), the tests `unit/triple_tests.php`, `triple_list_tests.php`, `view_tests.php`, `view_list_tests.php`, `verb_tests.php`, `unit_write/triple_write_tests.php`, `view_write_tests.php` |
+| L3c user tables of the other objects | task 7, the first bullet: `language_id` in the key of the other user tables and the default language reads of task 1 for them; the wave 1 point: `group::load_sql_user_changes` | the postgres and mysql setup sql (these tables only), the field lists of `formula`, `source`, `component`, `group`, `ref`, `formula_link`, `view_relation` and `term_view` (`formula_db.php`, `source_db.php`, `component_db.php`, `group_db.php`, `ref_db.php`, `view_relation_db.php`, else the class itself: `formula_link.php`, `term_view.php`), `cfg/group/group.php`, `cfg/sandbox/sandbox_multi.php`, the unit tests of their sql builders (`formula_tests`, `source_tests`, `component_tests`, `group_tests`, `ref_tests`, `formula_link_tests`, `term_view_tests`, `component_link_tests`) |
 | L3d German data of the triples | task 4 for the 194 triples: a translated `name` only for the 115 triples with an explicit name (the generated name of the others is built from the translated from, verb and to), and the description | `src/main/resources/messages/solution_prio.json` only |
 
+ownership adjusted at the start of wave 3 (2026-12-08): the translation code of wave 2 is in `sandbox_named`, but
+`triple` extends `sandbox_link_named` and the link objects of wave 4 (`formula_link`, `view_relation`, `term_view`,
+`ref`) extend `sandbox_link`; so L3b moves the generic translation functions from `sandbox_named` up into `sandbox`
+(the common parent, which already holds `$lan_id`, `is_translation()` and `sql_common`), without a copy and without a
+trait (the project has none); `sandbox_named.php` is shared by L3a (`export_json`) and L3b (the rest), each edit
+after a fresh read. Shared and append-only in this wave, as `messages.php`, `json_fields.php` and the two yaml files:
+`src/test/php/const/files.php`, `docs/llm/json_structure.md`, `unit/sql_tests.php`, `unit/language_tests.php`,
+`unit/all_unit_tests.php`. L3c reports (never edits) a change needed in `sandbox.php` or `sql_creator.php`, e.g. a
+generic `has_language_key` path such as `sql_delete_translations` that does not fit a link object without a name
+
 gate 3: as gate 1 (the sql fixtures of the other objects change), then commit
+
+wave 3 result (2026-12-08, logs `docs/llm/log/2026-12-08_language_L3a.md` to `_L3d.md`): all four agents done, not
+yet tested; L3b moved the translation code up to `sandbox` (`is_translatable()`: translation fields and the language
+key, which also guards the translation delete of the link objects); L3a's export opts out for the phrase data
+(`export_type::EXCL_TRANSLATIONS`, task 8 decides the phrase data in a language) and exports a word whose only
+setting is a translation; L3d translated 116 of 194 triples (113 names, 107 descriptions); added by the coordinator:
+the default language in the legacy user join `sql_db::set_user_join` (it is used by the legacy reads of words,
+triples, phrases and terms too, which could return a second row per translated word since wave 2), the user id in
+`group::id_fvt_lst` (the user row update of a group renamed the row of every user, older than the language plan),
+the triple assertion in `sql_tests` turned positive, the legacy sql tests of `sandbox_tests` on
+`assert_sql_and_update` (so that their `db/sql_creator/` fixtures are rewritten by the developer's run), and the
+language of the change list of an object (the wave 2 point for L4a: the triple page listed the German translation
+"15-jährig" as a change of the English name): `change_log_list::load_sql_obj_last` and `load_sql_obj_fld` read only
+the changes of the language of the request (`language_id` compared null-safe, null for the default language, one
+`_lan` statement for every language), while the cleanup of a test row still reads every language; the open points
+that wave 4 takes over:
+
+- L4a: formula, component and ref build `_lan` statements already (`sandbox::load_sql_usr_num`), so a page in German
+  logs the missing translation of every formula and component shown until their translations exist
+- L4a: the export of triple and view reuses `translation_list::add_seen_by_user` and `export_json`, and
+  `sandbox_named::export_translation_list` then moves up to `sandbox`; a triple, formula or source whose only setting
+  is a translation needs the `has_cfg` fix of `word`; the export reads the translations once per object, a list
+  load would be faster
+- L4a: the `save_translations` loops of `word_list`, `triple_list` and `view_list` move to `sandbox_list_named`
+- L4a: the generated name of a triple in a language is not stored, so `load_by_name` in a language finds a triple
+  only by an explicit translated name; in the triple list a from or to that is itself a triple keeps its default
+  name inside the generated name
+- L4a: the new `language_id` columns have no comment; a central `language::FLD_ID_USR_COM` for all user tables
+- open, not part of the plan: `sandbox_multi::load_sql_of_users_that_changed` selects `excluded`, which the group
+  tables do not have (no caller for a group); `test_verbs::verb_part()` passes the name as its code id
+  (`verbs::PART_NAME` instead of `verbs::PART`)
+- for the developer to decide (L3d): the triples use "Studie" for trial and "Standard-" for default, the words of
+  L2b "Versuch" and "Vorgabe"; "zeitgewichtete Punkte" for time points, but the German description of the word `htp`
+  says "glückliche Zeitpunkte"; five explicit English triple names repeat their generated name (`EUR per person
+  year`, `range bars of potential loss`, `potential gain and initial effort`, `scatter plot of potential gain and
+  initial effort`, `numeric descending of potential loss`) and could be removed
+
+gate 3 review hints: the phraseData api fixtures and the use case snapshots with phrase data must not change (else
+the opt-out is broken); the delete log fixtures of `ref`, `formula_link`, `term_view` and `view_relation` must not
+contain a translation delete; expected: about 150 fixtures of the L3c tables, the new `_lan` and `_by_translations`
+fixtures of triple and view, `u.language_id = 1` in the legacy statements, `user_id` in the group user row update,
+the export baselines of `solution_prio.json`
 
 #### wave 4: three agents
 

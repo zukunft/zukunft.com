@@ -941,6 +941,11 @@ class sandbox_multi extends db_object_multi_user
                 $sc->add_where(group_fields::FLD_ID, $sub_ids,
                     sql_par_type::TEXT_LIST, null, '', $par_offset);
             }
+            if ($with_user) {
+                // the users that have changed the rows count the row of the default language only
+                // (no condition for values and results without a language key)
+                $sc->add_where_default_language();
+            }
             $qp_tbl = new sql_par($this::class, $sc_par_lst);
             $qp_tbl->sql = $sc->sql($par_offset, true, false);
             $qp_tbl->par = $sc->get_par();
@@ -1951,24 +1956,38 @@ class sandbox_multi extends db_object_multi_user
 
     /**
      * create the sql statement to get the users that has changed to sandbox object
+     * used for a group, because the values and results use sandbox_value::load_sql_changer
      *
-     * @param sql_db $db_con the database connection with the active database type
+     * @param sql_creator $sc with the target db_type set
      * @return sql_par the sql statement and the parameters to get the users that have changed the sandbox object
      */
-    function changer_sql(sql_db $db_con): sql_par
+    function load_sql_changer(sql_creator $sc): sql_par
     {
-        $qp = new sql_par($this::class);
-        $qp->name .= 'changer';
+        $ext = 'changer';
         if ($this->owner_id() > 0) {
-            $qp->name .= sql::NAME_SEP . sql::NAME_EXT_EX_OWNER;
+            $ext .= sql::NAME_SEP . sql::NAME_EXT_EX_OWNER;
         }
-        $db_con->set_class($this::class, true);
-        $db_con->set_name($qp->name);
-        $db_con->set_usr($this->get_user()->id);
-        $db_con->set_fields(array(user_db::FLD_ID));
-        $qp->sql = $db_con->select_by_id_not_owner($this->id(), $this->owner_id());
-
-        $qp->par = $db_con->get_par();
+        // e.g. a group is stored in one table per id type, so the user table e.g. user_groups_prime is selected
+        // and the user parameter is added only after the name has been created like in load_sql_user_changes
+        $sc_par_lst = new sql_type_list([$this->table_type()]);
+        $qp = new sql_par($this::class, $sc_par_lst, $ext);
+        $sc_par_lst->add(sql_type::USER);
+        $sc->set_class($this::class, $sc_par_lst);
+        $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id);
+        $sc->set_fields(array(user_db::FLD_ID));
+        $sc->add_where($this->id_field(), $this->id());
+        if ($this->owner_id() > 0) {
+            $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
+        }
+        // the user tables of a group have no excluded field
+        if (in_array(fields::FLD_EXCLUDED, $this->all_sandbox_fields())) {
+            $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        }
+        // a translation e.g. of a group name is no change, so only the row of the default language counts
+        $sc->add_where_default_language();
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }
@@ -1988,7 +2007,7 @@ class sandbox_multi extends db_object_multi_user
         $user_id = 0;
         $db_con->set_class($this::class);
         $db_con->set_usr($this->get_user()->id);
-        $qp = $this->changer_sql($db_con);
+        $qp = $this->load_sql_changer($db_con->sql_creator());
         $db_row = $db_con->get1($qp, $msg);
         if ($db_row) {
             $user_id = $db_row[user_db::FLD_ID];
@@ -2035,6 +2054,9 @@ class sandbox_multi extends db_object_multi_user
             $sc->add_where($id_flds, $this->id());
         }
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        // a translation is no change of the object e.g. of a group name, so like sandbox::load_sql_of_users_that_changed
+        // only the row of the default language counts (no condition for values and results without a language key)
+        $sc->add_where_default_language();
 
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();

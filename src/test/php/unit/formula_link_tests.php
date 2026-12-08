@@ -49,9 +49,11 @@ use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_type;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -123,6 +125,29 @@ class formula_link_tests
 
         // sql to load the user formula link by id
         $t->assert_sql_user_changes($sc, $lnk);
+
+        // the user table of a formula link can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $lnk = $t_frm->formula_link();
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a formula link has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(formula_link::class));
+        $test_name = 'the user join of a formula link reads the default language';
+        $qp = $lnk->load_sql_by_id($sc, $lnk->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a formula link reads the default language';
+        $qp = $lnk->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a formula link deletes the default language';
+        $qp = $lnk->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $msg->reset();
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a formula link has no language';
+        $qp = $lnk->load_sql_standard($lnk->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $t->subheader($ts . 'formula link sql write');
         $lnk = $t_frm->formula_link();

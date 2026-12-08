@@ -14,7 +14,8 @@ BEGIN
     DELETE
       FROM user_sources
      WHERE source_id = _source_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 

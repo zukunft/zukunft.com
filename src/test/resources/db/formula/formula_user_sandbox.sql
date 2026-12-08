@@ -16,4 +16,5 @@ PREPARE formula_user_sandbox (bigint) AS
                share_type_id,
                protect_id
           FROM user_formulas
-         WHERE formula_id = $1;
+         WHERE formula_id = $1
+           AND language_id = 1;

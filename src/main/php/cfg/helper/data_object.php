@@ -1265,7 +1265,8 @@ class data_object
 
         // a word with only a name goes into the compact word-list to keep the json short;
         // a word with refs needs a full entry, because has_cfg does not cover the refs
-        // and a name-only entry would lose them
+        // and a name-only entry would lose them; a word with translations needs it too,
+        // which has_cfg covers, because this export without load has only the translations in memory
         $wrd_vars = [];
         $wrd_names = [];
         $wrd_ref_keys = [];

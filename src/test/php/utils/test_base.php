@@ -3821,12 +3821,16 @@ class test_base
      * @param string $name the unique name of the query
      * @param string $dialect the db dialect that selects the expected file
      * @param string $created the created SQL statement that should be checked
+     * @param string $test_name the description of the test if it should differ from the query name
      * @return bool true if the created SQL statement matches the expected statement
      */
-    function assert_sql_and_update(string $name, string $dialect, string $created): bool
+    function assert_sql_and_update(string $name, string $dialect, string $created, string $test_name = ''): bool
     {
         $expected_sql = $this->assert_sql_expected($name, $dialect);
-        $result = $this->assert_sql($name, $created, $expected_sql);
+        if ($test_name == '') {
+            $test_name = $name;
+        }
+        $result = $this->assert_sql($test_name, $created, $expected_sql);
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
             // format the created sql the same way as the existing test resource files
             // and write it to the resource path (assert_sql_file_path is relative to it)

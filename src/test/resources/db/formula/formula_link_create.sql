@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 (
     formula_link_id      bigint       NOT NULL,
     user_id              bigint       NOT NULL,
+    language_id          smallint     NOT NULL DEFAULT 1,
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
     description          text     DEFAULT NULL,

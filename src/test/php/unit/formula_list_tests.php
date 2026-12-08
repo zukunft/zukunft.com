@@ -39,11 +39,13 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -85,6 +87,9 @@ class formula_list_tests
         $t->assert_sql_by_names($sc, $frm_lst, array(formula_names::INCREASE, formula_names::INCREASE));
         $t->assert_sql_like($sc, $frm_lst, 'i');
         $t->assert_sql_all_paged($db_con, $frm_lst);
+        $t->assert_text_contains('the list of all formulas reads the default language',
+            $frm_lst->load_sql_all($db_con, 10, 2)->sql,
+            sql_db::USR_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID);
         $this->assert_sql_by_word_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_triple_ref($t, $db_con, $frm_lst);
         $this->assert_sql_by_verb_ref($t, $db_con, $frm_lst);

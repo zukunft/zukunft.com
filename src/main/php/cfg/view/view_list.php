@@ -188,6 +188,9 @@ class view_list extends sandbox_list_named
         $qp = new sql_par(self::class);
         $qp->name .= $query_name;
         $sc->set_name($qp->name); // assign incomplete name to force the usage of the user as a parameter
+        // the texts in the language of the request; the caller gives the complete name, because this adds "_lan"
+        // at the end, and before the user fields, which create the joins of the language
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(view_db::FLD_NAMES);
         $sc->set_usr_fields(view_db::FLD_NAMES_USR);
@@ -204,7 +207,6 @@ class view_list extends sandbox_list_named
     function load_sql_by_component_id(sql_creator $sc, int $id): sql_par
     {
         $qp = $this->load_sql($sc, 'component_id');
-        $sc->set_name($qp->name);
         $sc->set_join_fields(
             component_link::FLD_NAMES,
             component_link::class,
@@ -240,11 +242,12 @@ class view_list extends sandbox_list_named
      */
     function load_sql_by_pattern(sql_creator $sc, string $pattern = ''): sql_par
     {
-        $qp = $this->load_sql($sc, 'pattern');
+        // the complete name before load_sql, which adds the extension of the language at the end
+        $query_name = 'pattern';
         if ($pattern != '') {
-            $qp->name .= '_like';
+            $query_name .= '_like';
         }
-        $sc->set_name($qp->name);
+        $qp = $this->load_sql($sc, $query_name);
         if ($pattern != '') {
             $sc->add_where(view_fields::FLD_NAME, $pattern, sql_par_type::LIKE_R);
         }
@@ -265,7 +268,6 @@ class view_list extends sandbox_list_named
     {
         $qp = $this->load_sql($sc, 'type');
         if ($type_id > 0) {
-            $sc->set_name($qp->name);
             $sc->add_where(view_fields::FLD_TYPE, $type_id, sql_par_type::INT);
             $sc->set_order(view_fields::FLD_NAME);
             $qp->sql = $sc->sql();
@@ -304,11 +306,21 @@ class view_list extends sandbox_list_named
      */
     function load_by_component_id(int $id, user_message $msg): bool
     {
-        global $db_con;
-
         log_debug($id);
-        $qp = $this->load_sql_by_component_id($db_con->sql_creator(), $id);
+        $qp = $this->load_sql_by_component_id($this->sql_creator_in_language($msg), $id);
         return parent::load($qp, $msg);
+    }
+
+    /**
+     * @param user_message $msg with the language of the request
+     * @return sql_creator for the statements that read the views in the language of the request
+     */
+    private function sql_creator_in_language(user_message $msg): sql_creator
+    {
+        global $db_con;
+        $sc = $db_con->sql_creator();
+        $sc->set_language($msg->lan_id);
+        return $sc;
     }
 
     /**
@@ -318,9 +330,7 @@ class view_list extends sandbox_list_named
      */
     function load_by_pattern(string $pattern, user_message $msg): bool
     {
-        global $db_con;
-
-        $qp = $this->load_sql_by_pattern($db_con->sql_creator(), $pattern);
+        $qp = $this->load_sql_by_pattern($this->sql_creator_in_language($msg), $pattern);
         return parent::load($qp, $msg);
     }
 
@@ -331,9 +341,7 @@ class view_list extends sandbox_list_named
      */
     function load_by_type(int $type_id, user_message $msg): bool
     {
-        global $db_con;
-
-        $qp = $this->load_sql_by_type($db_con->sql_creator(), $type_id);
+        $qp = $this->load_sql_by_type($this->sql_creator_in_language($msg), $type_id);
         return parent::load($qp, $msg);
     }
 
@@ -344,9 +352,7 @@ class view_list extends sandbox_list_named
      */
     function load_by_ids(array $ids, user_message $msg): bool
     {
-        global $db_con;
-
-        $qp = $this->load_sql_by_ids($db_con->sql_creator(), $ids);
+        $qp = $this->load_sql_by_ids($this->sql_creator_in_language($msg), $ids);
         return parent::load($qp, $msg);
     }
 
@@ -441,6 +447,11 @@ class view_list extends sandbox_list_named
             $trm_lnk_usr_msg = $msg->clone_reset();
             $msk->save_term_links($trm_lnk_usr_msg);
             $msg->merge($trm_lnk_usr_msg);
+            // the translations after the view itself, because they need the view id, like word_list::save
+            // TODO Prio 2 move to sandbox_list_named for all lists of translated objects (docs/llm/log/2026-12-08_language_L3b.md)
+            $trl_usr_msg = $msg->clone_reset();
+            $msk->save_translations($trl_usr_msg);
+            $msg->merge($trl_usr_msg);
         }
         return $msg->is_ok();
     }

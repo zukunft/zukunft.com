@@ -147,6 +147,8 @@ class group extends sandbox_multi
 
     // forward the const to enable usage of $this::CONST_NAME
     const array FLD_NAMES = group_db::FLD_NAMES;
+    // the language in the key of the user tables (see sql_creator::has_language_key)
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = group_db::FLD_LST_MUST_BUT_USER_CAN_CHANGE;
 
 
     /*
@@ -746,7 +748,11 @@ class group extends sandbox_multi
         $fields = array_merge($key_fld, sandbox_value::FLD_ALL_OWNER, group_db::FLD_LST_USER_CAN_CHANGE);
         $usr_tbl = $sc_par_lst->is_usr_tbl();
         if ($usr_tbl) {
-            $fields = array_merge($key_fld, sandbox_value::FLD_ALL_CHANGER, group_db::FLD_LST_USER_CAN_CHANGE);
+            $fields = array_merge(
+                $key_fld,
+                sandbox_value::FLD_ALL_CHANGER,
+                group_db::FLD_LST_MUST_BUT_USER_CAN_CHANGE,
+                group_db::FLD_LST_USER_CAN_CHANGE);
         }
         $sql_lst[0] .= parent::sql_table_create($sc, $sc_par_lst, $fields, $tbl_comment);
         $sql_lst[1] .= parent::sql_index_create($sc, $sc_par_lst, $fields);
@@ -1075,6 +1081,8 @@ class group extends sandbox_multi
         // the user table select needs the user as an explicit where condition
         // like the id_fvt_lst based queries of the values and results
         $sc->add_where(user_db::FLD_ID, $this->get_user()->id);
+        // the other rows of the user are the translations of the group name
+        $sc->add_where_default_language();
 
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -2236,6 +2244,16 @@ class group extends sandbox_multi
                 $this->id_field_group(),
                 $this->id(),
                 sql_field_type::KEY_512
+            );
+        }
+        // the user table has one row per user, so the update of a user row selects the row of the user like
+        // sandbox_value::id_fvt_lst; the insert gets the user id from the changed fields (db_fields_all) and the delete
+        // adds it itself (sandbox_multi::sql_delete)
+        if ($sc_par_lst->is_usr_tbl() and !$sc_par_lst->is_insert()) {
+            $lst->add_field(
+                user_db::FLD_ID,
+                $this->get_user()->id,
+                user_db::FLD_ID_SQL_TYP
             );
         }
         return $lst;

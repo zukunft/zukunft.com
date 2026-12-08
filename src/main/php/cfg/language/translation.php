@@ -241,4 +241,49 @@ class translation
         return $qp;
     }
 
+
+    /*
+     * export
+     */
+
+    /**
+     * the texts of this translation as one entry of the json "translations" object, which import_mapper reads back:
+     * each field that the object can translate and that this translation sets, also an empty text like the import
+     *
+     * @param user_message $msg to report a field without object var, which is a program error
+     * @param array $fields the json fields that the object can translate e.g. translation::JSON_FIELDS
+     * @return array the texts by the json field e.g. ["name" => "Problem"]
+     */
+    function export_json(user_message $msg, array $fields): array
+    {
+        $vars = [];
+        foreach ($fields as $fld) {
+            $txt = $this->text($fld, $msg);
+            if (is_string($txt)) {
+                $vars[$fld] = $txt;
+            }
+        }
+        return $vars;
+    }
+
+    /**
+     * @param string $fld the json field e.g. json_fields::NAME
+     * @param user_message $msg to report a field without object var
+     * @return string|null the text of the field in the language or null if this translation does not set it
+     */
+    private function text(string $fld, user_message $msg): ?string
+    {
+        $txt = null;
+        if ($fld == json_fields::NAME) {
+            $txt = $this->name;
+        } elseif ($fld == json_fields::PLURAL) {
+            $txt = $this->plural;
+        } elseif ($fld == json_fields::DESCRIPTION) {
+            $txt = $this->description;
+        } else {
+            log_err_msg('the translation field ' . $fld . ' has no object var to export', $msg);
+        }
+        return $txt;
+    }
+
 }

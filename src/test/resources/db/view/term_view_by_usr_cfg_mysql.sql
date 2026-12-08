@@ -9,4 +9,5 @@ PREPARE term_view_by_usr_cfg FROM
                protect_id
           FROM user_term_views
          WHERE term_view_id = ?
-           AND user_id = ?';
+           AND user_id = ?
+           AND language_id = 1';

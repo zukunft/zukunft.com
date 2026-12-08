@@ -53,6 +53,9 @@ include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'type_list.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_USER . 'user.php';
@@ -78,6 +81,8 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
@@ -261,6 +266,67 @@ class sandbox_link_named extends sandbox_link
         $vars[json_fields::TYPE] = $this->type_id($msg);
 
         return $vars;
+    }
+
+
+    /*
+     * translation
+     */
+
+    // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
+    // which uses the texts of a named link given here (docs/llm/log/2026-12-08_language_L3b.md)
+
+    /**
+     * @return array the json fields of the texts that can be translated, the same as of a named object
+     */
+    function translation_fields(): array
+    {
+        return translation::JSON_FIELDS;
+    }
+
+    /**
+     * set the texts of this named link from a translation
+     * a translation without name keeps the name e.g. the generated name of a triple
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        if ($trl->name !== null) {
+            $this->set_name($trl->name);
+        }
+        $this->set_description($trl->description);
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = new translation($db_row[language::FLD_ID]);
+        $trl->name = $db_row[$this->name_field()];
+        $trl->description = $db_row[fields::FLD_DESCRIPTION];
+        return $trl;
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated
+     */
+    function translation_db_fields(): array
+    {
+        return [$this->name_field(), fields::FLD_DESCRIPTION];
+    }
+
+    /**
+     * the copy of a translation keeps the linked objects, because the change log of a link names them
+     * @param translation $trl the texts of one language
+     * @return sandbox_link_named a copy of this link with the id, the user, the links, the language and the texts
+     */
+    function translation_object(translation $trl): sandbox_link_named
+    {
+        $obj = parent::translation_object($trl);
+        $this->set_link_objects($obj);
+        return $obj;
     }
 
 

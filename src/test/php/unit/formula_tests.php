@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_PHRASE . 'term.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
@@ -51,7 +52,9 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -61,8 +64,10 @@ use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
@@ -129,6 +134,36 @@ class formula_tests
         $frm = new formula($t->usr1);
         $frm->set_name(formula_names::SCALE_MIO_EXP);
         $t->assert_sql_standard_by_name($sc, $frm);
+
+        // the user table of a formula can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $frm = $t_frm->formula();
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a formula has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(formula::class));
+        $test_name = 'the user join of a formula reads the default language';
+        $qp = $frm->load_sql_by_id($sc, $frm->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a formula reads the default language';
+        $qp = $frm->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... also the user sandbox read of a formula';
+        $qp = $frm->load_sql_user_changes_frm($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a formula deletes the default language';
+        $qp = $frm->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $msg->reset();
+        // the db views of the terms of a user show a formula in the default language only
+        $test_name = 'the user terms read the formula of the default language';
+        $sql_view = new term($t->usr1)->sql_view($sc, new library()->class_to_name(term::class));
+        $t->assert_text_contains($test_name, $sql_view, 'f.' . $lan_cond);
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a formula has no language';
+        $qp = $frm->load_sql_standard($frm->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $t->subheader($ts . 'sql write insert');
         $frm = $t_frm->formula();
@@ -677,18 +712,18 @@ class formula_tests
      */
     private function assert_sql_user_changes_frm(test_cleanup $t, formula $frm): void
     {
-        $db_con = new sql_db();
+        $sc = new sql_creator();
 
         // check the Postgres query syntax
-        $db_con->db_type = sql_db::POSTGRES;
-        $qp = $frm->load_sql_user_changes_frm($db_con);
-        $result = $t->assert_qp($qp, $db_con->db_type);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $frm->load_sql_user_changes_frm($sc);
+        $result = $t->assert_qp($qp, $sc->db_type);
 
         // ... and check the MySQL query syntax
         if ($result) {
-            $db_con->db_type = sql_db::MYSQL;
-            $qp = $frm->load_sql_user_changes_frm($db_con);
-            $t->assert_qp($qp, $db_con->db_type);
+            $sc->reset(sql_db::MYSQL);
+            $qp = $frm->load_sql_user_changes_frm($sc);
+            $t->assert_qp($qp, $sc->db_type);
         }
     }
 

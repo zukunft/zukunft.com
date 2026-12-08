@@ -680,6 +680,46 @@ is not unique:
   translated); the change log names the language (`changes.language_id`)
 - a name without translation is shown in English and written once to the
   system log as a warning, so that the missing translations can be listed
+- the export (`api/json`, `sandbox_named::export_json`) writes the same format,
+  so that an import of the export gives the same object: the `name`,
+  `description` and `plural` in the default language, also if the request names
+  another language, and per language the translation that the exporting user
+  sees, which is the own row of the user, else the standard (the row of the
+  owner), never the own row of another user; an entry has the texts that the
+  row sets, the languages are sorted by their id, and an object without
+  translation has no `translations` key
+- a word whose only setting is a translation is a full entry of `words` (not a
+  name of the `word-list`), so that the export keeps the translation
+- the phrase data of a page has no `translations` (`export_type::EXCL_TRANSLATIONS`),
+  which also spares the query per object
+- a **triple** has `translations` with `name` and `description` like a word.
+  A triple without an explicit `name` gets no translated `name`, because its
+  name in a language is generated from the translated `from`, the verb in the
+  language and the translated `to` (e.g. "Pi ist Teil von Mathematik"); give
+  only the `description` in its entry. A translated name of a triple is unique
+  within the words and triples of the language. A triple with an explicit name
+  but without a translation shows the default name and is written to the system
+  log like a word.
+
+  ```json
+  {
+    "from": "Pi",
+    "verb": "is part of",
+    "to": "math",
+    "translations": {
+      "de": {
+        "description": "Die Kreiszahl ..."
+      }
+    }
+  }
+  ```
+
+- a **verb** has no `translations` in `verbs.json`: its names in a language are
+  the texts `verb_name_<code_id>` and `verb_name_reverse_<code_id>` of
+  `translations/<code>.yaml`; a verb without such a text shows its default name
+  and is written to the system log
+- a **view** has `translations` with `name` and `description` like a word; a
+  translated view name is unique within the views of the language
 
 ## Triples
 

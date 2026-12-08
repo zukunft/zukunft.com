@@ -17,4 +17,5 @@ ALTER TABLE formula_links
 ALTER TABLE user_formula_links
     ADD KEY user_formula_links_formula_link_idx (formula_link_id),
     ADD KEY user_formula_links_user_idx (user_id),
+    ADD KEY user_formula_links_language_idx (language_id),
     ADD KEY user_formula_links_formula_link_type_idx (formula_link_type_id);

@@ -16,5 +16,6 @@ PREPARE ref_by_link_ids (bigint, bigint, bigint) AS
           FROM refs s
      LEFT JOIN user_refs u ON s.ref_id = u.ref_id
                           AND u.user_id = $1
+                          AND u.language_id = 1
          WHERE s.phrase_id = $2
            AND s.ref_type_id = $3;

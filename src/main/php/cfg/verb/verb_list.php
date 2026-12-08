@@ -49,6 +49,9 @@ include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_db.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::SHARED_HELPER . 'Translator.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'triple_fields.php';
@@ -65,7 +68,10 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
@@ -78,6 +84,8 @@ class verb_list extends type_list
     // search and load fields
     public ?word $wrd = null;  // to load a list related to this word
     public ?array $ids = array(); // list of the verb ids to load a list from the database
+    // the texts of the translation file by the language id for the verb names in a language, read once per language
+    private array $mtr_lst = [];
 
 
     /*
@@ -752,6 +760,60 @@ class verb_list extends type_list
         }
 
         return $result;
+    }
+
+
+    /*
+     * language
+     */
+
+    /**
+     * the name of a verb in a language from the translation file, because a verb has no user rows
+     * a verb without text in the translation file shows its default name, which is written to the system log
+     * like a word without translation (docs/llm/log/2026-12-08_language_L3b.md)
+     *
+     * @param int $id the id of the verb; negative for the reverse name like the verb id of a triple
+     * @param int $lan_id the database id of the language of the name
+     * @param user_message $msg with the user of the request for the log of a missing translation
+     * @return string the name of the verb in the language or an empty string if the verb is unknown
+     */
+    function name_in_language(int $id, int $lan_id, user_message $msg): string
+    {
+        $result = '';
+        $reverse = $id < 0;
+        $vrb = $this->get(abs($id));
+        if ($vrb != null) {
+            if ($reverse) {
+                $result = $vrb->reverse ?? '';
+            } else {
+                $result = $vrb->name() ?? '';
+            }
+            if ($lan_id != languages::DEFAULT_ID) {
+                $name_lan = $vrb->name_translated($this->translator($lan_id), $reverse);
+                if ($name_lan != null) {
+                    $result = $name_lan;
+                } else {
+                    $trl = new translation($lan_id);
+                    $trl->log_missing(verb::class, $result, $msg);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param int $lan_id the database id of the language
+     * @return Translator the texts of the translation file of the language, read once per language
+     */
+    function translator(int $lan_id): Translator
+    {
+        global $sys;
+        if (!array_key_exists($lan_id, $this->mtr_lst)) {
+            // an unknown language id is reported by code_id and shows the default names
+            $lan_code = $sys->typ_lst->lan->code_id($lan_id) ?? languages::DEFAULT;
+            $this->mtr_lst[$lan_id] = new Translator($lan_code);
+        }
+        return $this->mtr_lst[$lan_id];
     }
 
 

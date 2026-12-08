@@ -16,4 +16,5 @@ PREPARE formula_user_sandbox FROM
                share_type_id,
                protect_id
           FROM user_formulas
-         WHERE formula_id = ?';
+         WHERE formula_id = ?
+           AND language_id = 1';

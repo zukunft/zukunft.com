@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS components
     linked_component_id      bigint       DEFAULT NULL COMMENT 'to link this component to another component',
     component_link_type_id   smallint     DEFAULT NULL COMMENT 'to define how this entry links to the other entry',
     link_type_id             smallint     DEFAULT NULL COMMENT 'e.g. for type 4 to select possible terms',
-    `usage`                  bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
+    `usage`                  bigint       DEFAULT NULL COMMENT 'the number of linked objects (values, triples and formulas) to the object (e.g. word), which gives an indication of the importance and is used as fallback value for sorting',
     code_id                  varchar(255) DEFAULT NULL COMMENT 'used for system components to select the component by the program code',
     ui_msg_code_id           varchar(255) DEFAULT NULL COMMENT 'used for system components the id to select the language specific user interface message e.g. "add word"',
     ui_msg_code_id_vars      varchar(255) DEFAULT NULL COMMENT 'used for system components the id to select the language specific user interface message where some variable placeholders are replaced with system values',
@@ -46,8 +46,9 @@ ALTER TABLE components
 
 CREATE TABLE IF NOT EXISTS user_components
 (
-    component_id           bigint       NOT     NULL COMMENT 'with the user_id the internal unique primary index',
-    user_id                bigint       NOT     NULL COMMENT 'the changer of the component',
+    component_id           bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
+    user_id                bigint           NOT NULL COMMENT 'the changer of the component',
+    language_id            smallint         NOT NULL DEFAULT 1,
     component_name         varchar(255) DEFAULT NULL COMMENT 'the unique name used to select a component by the user',
     description            text         DEFAULT NULL COMMENT 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry',
     component_type_id      smallint     DEFAULT NULL COMMENT 'to select the predefined functionality',
@@ -59,11 +60,11 @@ CREATE TABLE IF NOT EXISTS user_components
     linked_component_id    bigint       DEFAULT NULL COMMENT 'to link this component to another component',
     component_link_type_id smallint     DEFAULT NULL COMMENT 'to define how this entry links to the other entry',
     link_type_id           smallint     DEFAULT NULL COMMENT 'e.g. for type 4 to select possible terms',
-    `usage`                bigint       DEFAULT NULL COMMENT 'the number of linked objects (values,triples and formulas) to the object (e.g. word),which gives an indication of the importance and is used as fallback value for sorting',
+    `usage`                bigint       DEFAULT NULL COMMENT 'the number of linked objects (values, triples and formulas) to the object (e.g. word), which gives an indication of the importance and is used as fallback value for sorting',
     excluded               smallint     DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id          smallint     DEFAULT NULL COMMENT 'to restrict the access',
     protect_id             smallint     DEFAULT NULL COMMENT 'to protect against unwanted changes',
-    PRIMARY KEY (component_id, user_id)
+    PRIMARY KEY (component_id, user_id, language_id)
 )
     ENGINE = InnoDB
     DEFAULT CHARSET = utf8

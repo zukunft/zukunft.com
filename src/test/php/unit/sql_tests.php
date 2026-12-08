@@ -42,6 +42,7 @@ include_once paths::DB . 'sql_type_list.php';
 include_once paths::DB . 'sql_where_list.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
@@ -52,6 +53,8 @@ include_once paths::MODEL_VIEW . 'view_relation_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_components.php';
+include_once test_paths::CREATE . 'test_groups.php';
 include_once test_paths::CREATE . 'test_sources.php';
 include_once test_paths::CREATE . 'test_sql.php';
 include_once test_paths::CREATE . 'test_triples.php';
@@ -60,14 +63,18 @@ include_once test_paths::CREATE . 'test_words.php';
 include_once paths::MODEL_USER . 'user_db.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
-use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
+use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
+use Zukunft\ZukunftCom\test\php\create\test_components;
+use Zukunft\ZukunftCom\test\php\create\test_groups;
+use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
 use Zukunft\ZukunftCom\test\php\create\test_views;
@@ -97,6 +104,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\user\user;
@@ -127,16 +135,17 @@ class sql_tests
         //$test_name = ' user role mysql';
 
         $t->subheader($ts . 'count');
+        // assert_file rewrites the expected statement in the developer's run with AUTO_UPDATE_TEST_FILES,
+        // formatted like assert_qp does, so that the file keeps the layout of the other sql fixtures
+        $lib = new library();
         $test_name = ' count of formulas';
         $sc->set_class(formula::class);
-        $created = $sc->count_sql();
-        $expected = file_get_contents(test_files::FORMULA_COUNT);
-        $t->assert_sql($test_name, $created, $expected);
+        $created = $lib->sql_format($sc->count_sql());
+        $t->assert_file($test_name, $created, test_files::FORMULA_COUNT, test_files::SQL);
         $test_name = ' count of users';
         $sc->set_class(user::class);
-        $created = $sc->count_sql();
-        $expected = file_get_contents(test_files::USER_COUNT);
-        $t->assert_sql($test_name, $created, $expected);
+        $created = $lib->sql_format($sc->count_sql());
+        $t->assert_file($test_name, $created, test_files::USER_COUNT, test_files::SQL);
 
         // a delete of a row that cannot be addressed any more afterwards e.g. a value of a phrase
         // that is deleted must never write a user sandbox row, which the caller requests with
@@ -275,6 +284,8 @@ class sql_tests
         $sc->reset(sql_db::POSTGRES);
         $wrd = new test_words($t)->word();
         $src = new test_sources($t)->source();
+        // a component link has no text, so its user table has one row per user (no language in the key)
+        $cmp_lnk = new test_components($t)->component_link();
         $msk = new test_views($t)->view();
         $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
 
@@ -284,14 +295,14 @@ class sql_tests
         $t->assert_true($test_name, $sc->has_language_key(triple::class));
         $test_name = '... and the one of a view';
         $t->assert_true($test_name, $sc->has_language_key(view::class));
-        $test_name = '... but not the one of a source';
-        $t->assert_false($test_name, $sc->has_language_key(source::class));
+        $test_name = '... but not the one of a component link';
+        $t->assert_false($test_name, $sc->has_language_key(component_link::class));
 
         $test_name = 'the user join of a word reads the default language';
         $qp = $wrd->load_sql_by_id($sc, $wrd->id());
         $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
-        $test_name = '... but the user join of a source has no language';
-        $qp = $src->load_sql_by_id($sc, $src->id());
+        $test_name = '... but the user join of a component link has no language';
+        $qp = $cmp_lnk->load_sql_by_id($sc, $cmp_lnk->id());
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $test_name = 'the first joined user view reads the default language';
@@ -299,15 +310,15 @@ class sql_tests
         $t->assert_text_contains($test_name, $qp->sql, sql_db::ULK_TBL . '.' . $lan_cond);
         $test_name = '... and the second joined user view as well';
         $t->assert_text_contains($test_name, $qp->sql, sql_db::ULK2_TBL . '.' . $lan_cond);
-        $test_name = '... but a joined user component has no language';
+        $test_name = '... and a joined user component as well';
         $qp = new component_link_list($t->usr1)->load_sql_by_view($sc, $msk);
-        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
 
         $test_name = 'the user row check of a word reads the default language';
         $qp = $wrd->load_sql_user_changes($sc);
         $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
-        $test_name = '... but the user row check of a source has no language';
-        $qp = $src->load_sql_user_changes($sc);
+        $test_name = '... but the user row check of a component link has no language';
+        $qp = $cmp_lnk->load_sql_user_changes($sc);
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $test_name = 'the delete of the user row of a word deletes the default language';
@@ -316,8 +327,8 @@ class sql_tests
         $test_name = '... also with the change log';
         $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG, sql_type::USER]));
         $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
-        $test_name = '... but the delete of the user row of a source has no language';
-        $qp = $src->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
+        $test_name = '... but the delete of the user row of a component link has no language';
+        $qp = $cmp_lnk->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
         $msg->reset();
 
@@ -357,12 +368,44 @@ class sql_tests
         $t->assert($test_name, $qp_def->sql, $qp->sql);
         $test_name = '... with the name of today';
         $t->assert($test_name, $qp_def->name, $qp->name);
-        $test_name = 'a source in a language reads as before, because it has no row per language';
+        $test_name = 'a source in a language reads as before, because its load is not yet prepared for it';
         $qp = $src->load_sql_by_id($sc_lan, $src->id());
         $t->assert_text_not_contains($test_name, $qp->sql, sql_creator::LAN_USR_TBL . '.');
-        $test_name = 'a triple in a language reads as before, because its load is not yet prepared for it';
+        $test_name = 'a triple in a language has an own statement, because its load is prepared for it since wave 3';
         $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
-        $t->assert_text_not_contains($test_name, $qp->name, $lan_ext);
+        $t->assert_text_contains($test_name, $qp->name, $lan_ext);
+
+        // the other user tables with texts have the language in their key (docs/llm/log/2026-12-08_language_L3c.md);
+        // the view relation needs the forward of the const in view_relation.php
+        $t->subheader($ts . 'default language of the other user tables');
+        $sc->reset(sql_db::POSTGRES);
+        $test_name = 'the user table of a view relation has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(view_relation::class));
+        $test_name = '... so its user row check reads the default language';
+        $qp = new test_views($t)->view_relation()->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        // negative: a component link has no text, so its user table has one row per user
+        $test_name = '... but the user table of a component link has not';
+        $t->assert_false($test_name, $sc->has_language_key(component_link::class));
+
+        // the update of a user row by its list of id fields, e.g. of a group, changes only the row of the user in
+        // the default language like the update of a word (create_sql_update_fvt, docs/llm/log/2026-12-08_language_L3b.md)
+        $t->subheader($ts . 'update of a user row by its id fields');
+        $msg_grp = new user_message($t->usr1);
+        $sc->reset(sql_db::POSTGRES);
+        $grp = new test_groups($t)->group();
+        $test_name = 'the user row update of a group changes the default language';
+        $qp = $grp->renamed(groups::TN_RENAMED)->sql_update($sc, $grp, $msg_grp, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp?->sql ?? '', $lan_cond);
+        // needs the user id in group::id_fvt_lst like value::id_fvt_lst (docs/llm/log/2026-12-08_language_L3b.md "Open")
+        $test_name = '... and only the row of the user';
+        $t->assert_text_contains($test_name, $qp?->sql ?? '', user_db::FLD_ID . ' = ');
+        // negative: the standard row is the same for all languages
+        $test_name = 'the standard row update of a group has no language';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $grp->renamed(groups::TN_RENAMED)->sql_update($sc, $grp, $msg_grp, new sql_type_list());
+        $t->assert_text_not_contains($test_name, $qp?->sql ?? '', language::FLD_ID);
+        $msg_grp->reset();
 
         $t->subheader($ts . 'message api mapper');
 

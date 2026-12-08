@@ -120,7 +120,6 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
-use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\element\element;
@@ -1590,22 +1589,24 @@ class formula_map extends sandbox_code_id
      * create an SQL statement to retrieve all user-specific changes of this formula
      * TODO Prio 2 combine with load_sql_user_changes ?
      *
-     * @param sql_db $db_con the db connection object as a function parameter for unit testing
+     * @param sql_creator $sc with the target db_type set
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_user_changes_frm(sql_db $db_con): sql_par
+    function load_sql_user_changes_frm(sql_creator $sc): sql_par
     {
         $lib = new library();
         $class = $lib->class_to_name($this::class);
-        $db_con->set_class(formula::class, true);
+        $sc->set_class(formula::class, new sql_type_list([sql_type::USER]));
         $qp = new sql_par($class);
         $qp->name = $class . '_user_sandbox';
-        $db_con->set_name($qp->name);
-        $db_con->set_usr($this->get_user()->id());
-        $db_con->set_fields(array_merge(array(user_db::FLD_ID), formula_db::FLD_NAMES_USR, formula_db::FLD_NAMES_NUM_USR));
-        $db_con->add_par(sql_par_type::INT, strval($this->id()));
-        $qp->sql = $db_con->select_by_field(formula_fields::FLD_ID);
-        $qp->par = $db_con->get_par();
+        $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id());
+        $sc->set_fields(array_merge(array(user_db::FLD_ID), formula_db::FLD_NAMES_USR, formula_db::FLD_NAMES_NUM_USR));
+        $sc->add_where(formula_fields::FLD_ID, $this->id());
+        // the user rows of the other languages are translations of the formula, not user changes
+        $sc->add_where_default_language();
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }

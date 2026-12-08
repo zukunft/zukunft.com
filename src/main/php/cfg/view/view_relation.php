@@ -115,6 +115,8 @@ class view_relation extends sandbox_link
     const string FLD_ID = view_relation_db::FLD_ID;
     const array FLD_LST_LINK = view_relation_db::FLD_LST_LINK;
     const array FLD_LST_MUST_BUT_STD_ONLY = view_relation_db::FLD_LST_MUST_BUT_STD_ONLY;
+    // the language in the key of the user table (see sql_creator::has_language_key)
+    const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = view_relation_db::FLD_LST_MUST_BUT_USER_CAN_CHANGE;
     const array FLD_LST_USER_CAN_CHANGE = view_relation_db::FLD_LST_USER_CAN_CHANGE;
     const array FLD_NAMES = view_relation_db::FLD_NAMES;
     const array FLD_NAMES_USR = view_relation_db::FLD_NAMES_USR;

@@ -24,4 +24,5 @@ PREPARE component_link_list_by_ids FROM
      LEFT JOIN components l2          ON s.component_id      = l2.component_id
      LEFT JOIN user_components ul2    ON l2.component_id     = ul2.component_id
                                      AND ul2.user_id = ?
+                                     AND ul2.language_id = 1
          WHERE s.component_link_id IN (?)';
