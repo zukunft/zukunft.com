@@ -148,21 +148,24 @@ class verb_list extends type_list
         }
 
         if ($qp->name != '') {
-            $db_con->set_class(triple::class);
-            $db_con->set_name($qp->name);
-            $db_con->set_usr($this->get_user()->id);
-            $db_con->set_usr_num_fields(array(fields::FLD_EXCLUDED));
-            $db_con->set_join_fields(array_merge(verb_db::FLD_NAMES, array(verb_db::FLD_NAME)), verb::class);
-            $db_con->set_fields(array(verb_db::FLD_ID));
+            // the sql creator and not the legacy sql_db builder, because its user join reads the default language
+            // only, so that a translation row of a user does not repeat the triple (L2a, docs/llm/pending.md)
+            $sc = $db_con->sql_creator();
+            $sc->set_class(triple::class);
+            $sc->set_name($qp->name);
+            $sc->set_usr($this->get_user()->id);
+            $sc->set_usr_num_fields(array(fields::FLD_EXCLUDED));
+            $sc->set_join_fields(array_merge(verb_db::FLD_NAMES, array(verb_db::FLD_NAME)), verb::class);
+            $sc->set_fields(array(verb_db::FLD_ID));
             // set the where clause depending on the values given
             // definition of up: if "Zurich" is a city, then "Zurich" is "from" and "city" is "to", so staring from "Zurich" and "up", the result should include "is a"
-            $db_con->add_par(sql_par_type::INT, $phr->id());
             if ($direction == foaf_direction::UP) {
-                $qp->sql = $db_con->select_by_field(triple_fields::FLD_FROM);
+                $sc->add_where(triple_fields::FLD_FROM, $phr->id());
             } else {
-                $qp->sql = $db_con->select_by_field(triple_fields::FLD_TO);
+                $sc->add_where(triple_fields::FLD_TO, $phr->id());
             }
-            $qp->par = $db_con->get_par();
+            $qp->sql = $sc->sql();
+            $qp->par = $sc->get_par();
         }
 
         return $qp;

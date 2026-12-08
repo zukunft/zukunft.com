@@ -171,6 +171,7 @@ class base_ui_tests
     function run(test_cleanup $t): void
     {
         global $mtr;
+        global $sys;
         global $ui_sys;
 
         $lib = new library();
@@ -2012,6 +2013,38 @@ class base_ui_tests
         $t->assert($test_name, 'HTTP_' . strtoupper(str_replace('-', '_', api::STATUS_HEADER)), api::STATUS_SERVER_KEY);
         $test_name = '... but not without the header';
         $t->assert_false($test_name, api_status::requested([]));
+        // the answer ends the status lines, because a status line behind it, e.g. of the database writes of
+        // application::end_api, makes the answer unreadable for the frontend
+        $test_name = 'the answer of a slow api call is sent as it is';
+        $sys->times->on_switch = fn(string $step) => null; // stands for the status lines of application::start_status
+        ob_start();
+        new controller()->send_answer($api_json);
+        $sent = ob_get_clean();
+        // read before the assert, because each assert sets the progress line of the test log again (attach_progress)
+        $has_status = isset($sys->times->on_switch);
+        $t->assert($test_name, $sent, $api_json);
+        $test_name = '... and ends its status lines';
+        $t->assert_false($test_name, $has_status);
+        // the frontend tells the user if it cannot read an answer, so that a page never misses its data silently
+        $test_name = 'an api answer is read as json';
+        $read_msg = new user_message_ui();
+        $api_name = new rest_call()->class_to_api_name(value_list_ui::class);
+        $answer = rest_call::json_of_answer($api_json, $api_name, $read_msg);
+        $t->assert($test_name, $answer, [json_fields::NAME => word_names::MATH]);
+        $test_name = '... without a message for the user';
+        $t->assert_true($test_name, $read_msg->is_ok());
+        $read_msg->reset();
+        // negative: an answer with a status line behind it cannot be read, which the user is told
+        $test_name = 'an api answer with a status line behind it is reported';
+        rest_call::json_of_answer($api_json . $status_line, $api_name, $read_msg);
+        $is_reported = $read_msg->has_msg_id(msg_id::API_ANSWER_UNREADABLE);
+        $t->assert_true($test_name, $is_reported);
+        $test_name = '... as a warning, so that e.g. the save of the same request is still done';
+        $t->assert_true($test_name, $read_msg->is_ok());
+        $read_msg->reset();
+        $test_name = '... but an empty answer is no error';
+        rest_call::json_of_answer('', $api_name, $read_msg);
+        $t->assert_true($test_name, $read_msg->is_ok());
         // the backend sends the log links of the internal errors of an api request with its answer,
         // which the frontend shows to the user and removes, so that the answer is passed on as created
         $links = ['link of the first error', 'link of the second error'];

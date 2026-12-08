@@ -92,6 +92,8 @@ include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_VERB . 'verb_db.php';
 include_once paths::MODEL_VERB . 'verb_list.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -103,6 +105,7 @@ include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED . 'api.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
@@ -131,6 +134,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -145,6 +149,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
@@ -1522,22 +1527,24 @@ class phrase extends combine_named
 
         $sql_type_from = '';
         $sql_type_where = '';
+        // a user row of another language is a translation, so only the user row of the default language is used
+        $usr_lan = ' ' . sql::AND . ' u.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID . ' ';
 
         // if no phrase type is define, list all words and triples
         // TODO Prio 2 but if word has several types don't offer to the user to select the simple word
         //                                                      ^
-        $sql_words = 'SELECT DISTINCT w.word_id AS id, 
+        $sql_words = 'SELECT DISTINCT w.word_id AS id,
                              ' . $db_con->get_usr_field("word_name", "w", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                              ' . $db_con->get_usr_field("excluded", "w", "u", sql_db::FLD_FORMAT_BOOL) . '
-                        FROM words w   
-                   LEFT JOIN user_words u ON u.word_id = w.word_id 
-                                         AND u.user_id = ' . $this->get_user()->id . ' ';
-        $sql_triples = 'SELECT DISTINCT l.triple_id * -1 AS id, 
+                        FROM words w
+                   LEFT JOIN user_words u ON u.word_id = w.word_id
+                                         AND u.user_id = ' . $this->get_user()->id . $usr_lan;
+        $sql_triples = 'SELECT DISTINCT l.triple_id * -1 AS id,
                                ' . $db_con->get_usr_field("name_given", "l", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                           FROM triples l
-                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                AND u.user_id = ' . $this->get_user()->id . ' ';
+                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                AND u.user_id = ' . $this->get_user()->id . $usr_lan;
 
         if (isset($type)) {
             if ($type->id > 0) {
@@ -1550,9 +1557,9 @@ class phrase extends combine_named
                                                l.from_phrase_id,    
                                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                                           FROM triples l
-                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                                AND u.user_id = ' . $this->get_user()->id() . '
-                                         WHERE l.to_phrase_id = ' . $type->id() . ' 
+                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                                AND u.user_id = ' . $this->get_user()->id() . $usr_lan . '
+                                         WHERE l.to_phrase_id = ' . $type->id() . '
                                            AND l.verb_id = ' . $sys->typ_lst->vrb->id(verbs::IS) . ' ) AS a 
                                          WHERE ' . $sql_where_exclude . ' ';
 
@@ -1562,9 +1569,9 @@ class phrase extends combine_named
                                                l.from_phrase_id,    
                                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                                           FROM triples l
-                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                                AND u.user_id = ' . $this->get_user()->id() . '
-                                         WHERE l.to_phrase_id <> ' . $type->id() . ' 
+                                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                                AND u.user_id = ' . $this->get_user()->id() . $usr_lan . '
+                                         WHERE l.to_phrase_id <> ' . $type->id() . '
                                            AND l.verb_id = ' . $sys->typ_lst->vrb->id(verbs::IS) . '
                                            AND l.from_phrase_id IN (' . $sql_wrd_all . ') ) AS o 
                                          WHERE ' . $sql_where_exclude . ' ';
@@ -1576,9 +1583,9 @@ class phrase extends combine_named
                              ' . $db_con->get_usr_field("word_name", "w", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                              ' . $db_con->get_usr_field("excluded", "w", "u", sql_db::FLD_FORMAT_BOOL) . '
                         FROM ( ' . $sql_wrd_all . ' ) a, words w
-                   LEFT JOIN user_words u ON u.word_id = w.word_id 
-                                         AND u.user_id = ' . $this->get_user()->id . '
-                       WHERE w.word_id NOT IN ( ' . $sql_wrd_other . ' )                                        
+                   LEFT JOIN user_words u ON u.word_id = w.word_id
+                                         AND u.user_id = ' . $this->get_user()->id . $usr_lan . '
+                       WHERE w.word_id NOT IN ( ' . $sql_wrd_other . ' )                                      
                          AND w.word_id = a.id ) AS w 
                        WHERE ' . $sql_where_exclude . ' ';
 
@@ -1589,9 +1596,9 @@ class phrase extends combine_named
                                ' . $db_con->get_usr_field("name_given", "l", "u", sql_db::FLD_FORMAT_TEXT, "name") . ',
                                ' . $db_con->get_usr_field("excluded", "l", "u", sql_db::FLD_FORMAT_BOOL) . '
                           FROM triples l
-                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id 
-                                                AND u.user_id = ' . $this->get_user()->id . '
-                         WHERE l.from_phrase_id IN ( ' . $sql_wrd_other . ')                                        
+                     LEFT JOIN user_triples u ON u.triple_id = l.triple_id
+                                                AND u.user_id = ' . $this->get_user()->id . $usr_lan . '
+                         WHERE l.from_phrase_id IN ( ' . $sql_wrd_other . ')                                      
                            AND l.verb_id = ' . $sys->typ_lst->vrb->id(verbs::IS) . '
                            AND l.to_phrase_id = ' . $type->id . ' ) AS t 
                          WHERE ' . $sql_where_exclude . ' ';

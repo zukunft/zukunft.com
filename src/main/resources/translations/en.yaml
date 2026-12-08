@@ -970,6 +970,7 @@ messages:
   calc_editor_no_lists: "“z$VarPhraseName$z” has no calculator lists yet. The lists you add here are added to “z$VarObjName$z”."
   calc_editor_phrase_not_found: "the phrase z$VarObjId$z was not found"
   api_phrase_id_missing: "the answer of the pod names the phrase z$VarObjId$z without its name, so the number is shown without this phrase"
+  api_answer_unreadable: "the answer of the pod to z$VarRequest$z cannot be read (z$VarErrorText$z), so this page misses its data"
   calc_editor_verb_unknown: "the verb “z$VarObjName$z” is not in the type lists of the page"
   calc_editor_read_failed: "The calculator could not be read from the database: z$VarValue$z."
   calc_editor_enter_name: "Enter the name of a word or triple first."
@@ -1933,3 +1934,10 @@ messages:
   verb_name_plural_alternative_follow: "are alternative followers of"
   verb_name_reverse_alternative_follow: "is alternatively followed by"
   verb_name_plural_reverse_alternative_follow: "are alternatively followed by"
+  # the translations of a named object (docs/llm/json_structure.md "Translations")
+  translation_missing: "The z$VarClassName$z \"z$VarObjName$z\" has no translation to z$VarLanguage$z, so it is shown in English."
+  import_translations_not_an_object: "The translations of \"z$VarObjName$z\" are not imported, because they must be an object keyed by the language code e.g. {\"de\": {\"name\": \"...\"}}, but they are z$VarJsonText$z."
+  import_translation_language_unknown: "The translation of \"z$VarObjName$z\" to z$VarLanguage$z is not imported, because the language code is not known; please use one of z$VarObjNameList$z."
+  import_translation_default_language: "The translation of \"z$VarObjName$z\" to z$VarLanguage$z is not imported, because z$VarLanguage$z is the language of the name and description of the object itself; please set the texts there and remove this translation."
+  import_translation_field_not_allowed: "The field \"z$VarFieldName$z\" of the translation of \"z$VarObjName$z\" to z$VarLanguage$z is not imported, because only the texts z$VarObjNameList$z can be translated."
+  translation_name_used: "The translation \"z$VarObjName$z\" to z$VarLanguage$z is not saved, because \"z$VarObjNameCheck$z\" already has this name in z$VarLanguage$z; please use another name."

@@ -38,6 +38,8 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::DB . 'sql_db.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_db.php';
@@ -48,6 +50,7 @@ include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_const.php';
 include_once test_paths::CREATE . 'test_users.php';
@@ -57,6 +60,8 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -76,6 +81,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -130,6 +136,14 @@ class word_tests
         $t->assert_sql_by_id($sc, $wrd);
         $t->assert_sql_by_name($sc, $wrd);
         $this->assert_sql_formula_name($t, $sc, $wrd);
+
+        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $wrd = new word($t->usr1);
+        $t->assert_sql_by_id($sc_lan, $wrd);
+        $t->assert_sql_by_name($sc_lan, $wrd);
 
         $t->subheader($ts . 'sql read default and user changes');
         $wrd = new word($t->usr1);
@@ -288,6 +302,39 @@ class word_tests
         $t->assert_sql_delete($sc, $wrd, [sql_type::USER, sql_type::EXCLUDE]);
         // the exclusion of a word that is still used, which keeps the word for the other users
         $t->assert_sql_exclude($sc, $wrd);
+
+        // a translation is the user row of its language with the language in the change log
+        // an own sql creator, because a write sets the language of the creator to the one of the object
+        $t->subheader($ts . 'sql write of a translation');
+        $sc_trl = new sql_creator();
+        $msg_trl = new user_message($t->usr1);
+        $wrd = $t_wrd->word();
+        $wrd_renamed = $wrd->cloned(word_names::TEST_RENAMED);
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $wrd->name() . ' ' . languages::TRANSLATE;
+        $wrd_de = $wrd->translation_object($trl);
+        $t->assert_sql_insert($sc_trl, $wrd_de, [sql_type::LOG, sql_type::USER]);
+        $trl_chg = clone $trl;
+        $trl_chg->plural = $trl->name . languages::DEFAULT_PLURAL_SUFFIX;
+        $wrd_de_chg = $wrd->translation_object($trl_chg);
+        $t->assert_sql_update($sc_trl, $wrd_de_chg, $wrd_de, [sql_type::LOG, sql_type::USER]);
+        $t->assert_sql_delete($sc_trl, $wrd_de, [sql_type::LOG, sql_type::USER]);
+        $test_name = 'the translations of all users of a word are loaded together';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $t->assert_qp($wrd->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $sc_trl->reset(sql_db::MYSQL);
+        $t->assert_qp($wrd->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        // negative: the update of the user row of the default language does not change a translation
+        $test_name = 'the user row update of the default language selects the default language';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $wrd_renamed->sql_update($sc_trl, $wrd, $msg_trl, new sql_type_list([sql_type::USER]));
+        $sql = $qp?->sql ?? '';
+        $t->assert_text_contains($test_name, $sql, language::FLD_ID . ' = ' . languages::DEFAULT_ID);
+        $test_name = '... and the one of a translation its language as parameter';
+        $qp = $wrd_de_chg->sql_update($sc_trl, $wrd_de, $msg_trl, new sql_type_list([sql_type::USER]));
+        $sql = $qp?->sql ?? '';
+        $t->assert_text_contains($test_name, $sql, language::FLD_ID . ' = $');
+        $msg_trl->reset();
         // a word that is not in the database is used by no data, so the check needs no database;
         // the words that data uses are checked in word_write_tests
         $test_name = 'a word without id is used by no data';

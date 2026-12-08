@@ -47,6 +47,8 @@ include_once paths::MODEL_VERB . 'verb_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
+// loaded via phrase_list.php, because word_list.php includes this file
+//include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_PHRASE . 'term.php';
@@ -65,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\library;
 
 class term_list extends sandbox_list_named
@@ -156,6 +159,7 @@ class term_list extends sandbox_list_named
 
         $qp = $this->load_sql_by_ids($db_con->sql_creator(), $ids);
         $result = $this->load($qp, $msg);
+        new word_list($this->get_user())->translate_words($this->lst(), $msg);
         if ($load_all) {
             // reload the missing triple and formula parameters
             // TODO Prio 1 reload including excluded terms

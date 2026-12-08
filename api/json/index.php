@@ -114,7 +114,7 @@ if ($db_con->is_open()) {
             if (!headers_sent()) {
                 header('Content-Type: ' . rest_ctrl::EXPORT_MIME_TYPES[$format]);
             }
-            echo $result;
+            $ctrl->send_answer($result);
         }
     }
 

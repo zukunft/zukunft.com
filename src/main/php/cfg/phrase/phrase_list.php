@@ -277,6 +277,7 @@ class phrase_list extends sandbox_list_named
             $sc = $db_con->sql_creator();
             $qp = $this->load_sql_by_ids($sc, $ids_to_load);
             $result = $this->load($qp, $msg);
+            new word_list($this->get_user())->translate_words($this->lst(), $msg);
         }
         if ($phr_lst != null) {
             $phr_lst_to_add = $phr_lst->filter_by_ids($ids);

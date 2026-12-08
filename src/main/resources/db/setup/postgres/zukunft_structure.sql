@@ -644,7 +644,8 @@ CREATE TABLE IF NOT EXISTS changes
     old_value        text   DEFAULT NULL,
     new_value        text   DEFAULT NULL,
     old_id           bigint DEFAULT NULL,
-    new_id           bigint DEFAULT NULL
+    new_id           bigint DEFAULT NULL,
+    language_id      smallint DEFAULT NULL
 );
 
 COMMENT ON TABLE changes IS 'to log all changes done by any user on all tables except value and link changes';
@@ -655,6 +656,7 @@ COMMENT ON COLUMN changes.change_action_id IS 'the crud action';
 COMMENT ON COLUMN changes.row_id IS 'the prime id in the table with the change';
 COMMENT ON COLUMN changes.old_id IS 'old value id';
 COMMENT ON COLUMN changes.new_id IS 'new value id';
+COMMENT ON COLUMN changes.language_id IS 'the language of a changed translation; null for the default language';
 
 -- --------------------------------------------------------
 
@@ -7381,7 +7383,8 @@ ALTER TABLE change_fields
 ALTER TABLE changes
     ADD CONSTRAINT changes_user_fk FOREIGN KEY (user_id) REFERENCES users (user_id),
     ADD CONSTRAINT changes_change_action_fk FOREIGN KEY (change_action_id) REFERENCES change_actions (change_action_id),
-    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id);
+    ADD CONSTRAINT changes_change_field_fk FOREIGN KEY (change_field_id) REFERENCES change_fields (change_field_id),
+    ADD CONSTRAINT changes_language_fk FOREIGN KEY (language_id) REFERENCES languages (language_id);
 
 -- --------------------------------------------------------
 

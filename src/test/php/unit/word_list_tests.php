@@ -42,6 +42,7 @@ include_once html_paths::WORD . 'word_list.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'files.php';
 
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\web\word\word_list as word_list_ui;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
@@ -97,6 +99,15 @@ class word_list_tests
         $wrd_lst = new word_list($t->usr1);
         $wrd_names = array(word_names::MATH, word_names::TEST_ADD);
         $this->assert_sql_by_names($t, $db_con, $wrd_lst, $wrd_names);
+
+        // the same loads with the texts in the language of the request
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $test_name = 'load words by ids in a language';
+        $wrd_lst = new word_list($t->usr1);
+        $t->assert_sql_by_ids($test_name, $sc_lan, $wrd_lst, array(3, 2, 4));
+        $wrd_lst = new word_list($t->usr1);
+        $t->assert_sql_by_names($sc_lan, $wrd_lst, $wrd_names);
 
         // load by type
         $wrd_lst = new word_list($t->usr1);

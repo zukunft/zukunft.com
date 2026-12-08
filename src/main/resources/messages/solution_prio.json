@@ -15,7 +15,12 @@
           "name": "Problem_solving",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Problem"
+        }
+      }
     },
     {
       "name": "global",
@@ -28,7 +33,13 @@
     },
     {
       "name": "solution",
-      "description": "a homogeneous mixture of a solute dissolved in a solvent"
+      "description": "a homogeneous mixture of a solute dissolved in a solvent",
+      "translations": {
+        "de": {
+          "name": "Lösung",
+          "description": "ein homogenes Gemisch aus einem Stoff, der in einem Lösungsmittel gelöst ist"
+        }
+      }
     },
     {
       "name": "priority",
@@ -42,10 +53,21 @@
           "name": "Q11888847",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Priorität",
+          "description": "der Rang, der entscheidet, an welchem Problem zuerst gearbeitet wird"
+        }
+      }
     },
     {
-      "name": "ranking"
+      "name": "ranking",
+      "translations": {
+        "de": {
+          "name": "Rangfolge"
+        }
+      }
     },
     {
       "name": "probability",
@@ -55,11 +77,23 @@
           "name": "Probability",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wahrscheinlichkeit",
+          "description": "Die Wahrscheinlichkeit ist ein allgemeines Maß dafür, wie sehr ein unsicheres Ereignis zu erwarten ist; die Mathematik behandelt sie in der Wahrscheinlichkeitstheorie."
+        }
+      }
     },
     {
       "name": "expected",
-      "description": "the value weighted by its probability, as opposed to the value of a single outcome"
+      "description": "the value weighted by its probability, as opposed to the value of a single outcome",
+      "translations": {
+        "de": {
+          "name": "erwartet",
+          "description": "der mit seiner Wahrscheinlichkeit gewichtete Wert, im Gegensatz zum Wert eines einzelnen Ergebnisses"
+        }
+      }
     },
     {
       "name": "return",
@@ -69,15 +103,33 @@
           "name": "Rate_of_return",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rendite",
+          "description": "Kennzahl für den wirtschaftlichen Erfolg einer Investition oder eines Unternehmens über einen Zeitraum, als Wertänderung oder als Anteil am eingesetzten Kapital"
+        }
+      }
     },
     {
       "name": "score",
-      "description": "a standardized value derived from data, e.g. a z score"
+      "description": "a standardized value derived from data, e.g. a z score",
+      "translations": {
+        "de": {
+          "name": "Punktwert",
+          "description": "ein aus Daten abgeleiteter standardisierter Wert, z. B. ein z-Wert"
+        }
+      }
     },
     {
       "name": "standard",
-      "description": "describes the conventional reference form, e.g. standard deviation"
+      "description": "describes the conventional reference form, e.g. standard deviation",
+      "translations": {
+        "de": {
+          "name": "Standard",
+          "description": "bezeichnet die übliche Bezugsform, z. B. die Standardabweichung"
+        }
+      }
     },
     {
       "name": "deviation",
@@ -87,7 +139,13 @@
           "name": "Deviation_(statistics)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Abweichung",
+          "description": "In Mathematik und Statistik ist die Abweichung ein Maß für den Unterschied zwischen dem beobachteten Wert einer Variablen und einem anderen Wert, oft dem Mittelwert dieser Variablen."
+        }
+      }
     },
     {
       "name": "potential",
@@ -101,15 +159,33 @@
           "name": "Q1202245",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Potenzial",
+          "description": "die Größe, die eine Wirkung erreichen kann, wenn ihr nichts entgegenwirkt"
+        }
+      }
     },
     {
       "name": "gain",
-      "description": "the ratio of output to input of a system or amplifier"
+      "description": "the ratio of output to input of a system or amplifier",
+      "translations": {
+        "de": {
+          "name": "Gewinn",
+          "description": "das Verhältnis von Ausgang zu Eingang eines Systems oder Verstärkers"
+        }
+      }
     },
     {
       "name": "effort",
-      "description": "the work needed to implement a solution, the counterpart of the gain"
+      "description": "the work needed to implement a solution, the counterpart of the gain",
+      "translations": {
+        "de": {
+          "name": "Aufwand",
+          "description": "die Arbeit, die für die Umsetzung einer Lösung nötig ist, das Gegenstück zum Gewinn"
+        }
+      }
     },
     {
       "name": "loss",
@@ -119,10 +195,21 @@
           "name": "Loss",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verlust",
+          "description": "der Teil eines Wertes, der zerstört oder nie geschaffen wird"
+        }
+      }
     },
     {
-      "name": "percent"
+      "name": "percent",
+      "translations": {
+        "de": {
+          "name": "Prozent"
+        }
+      }
     },
     {
       "name": "climate",
@@ -136,7 +223,13 @@
           "name": "Q7937",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Klima",
+          "description": "Das Klima ist der mit meteorologischen Methoden ermittelte Durchschnitt der Vorgänge in der Erdatmosphäre, der das Wetter eines Ortes oder eines größeren Gebiets samt seinen Schwankungen im Jahresverlauf zusammenfasst."
+        }
+      }
     },
     {
       "name": "warm",
@@ -150,19 +243,43 @@
           "name": "Q4311765",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "warm",
+          "description": "Wärme habend oder abgebend; Wärme ist der Teil der Energie, den ein System bei einem Vorgang aufnimmt oder abgibt, ohne dass es Arbeit ist"
+        }
+      }
     },
     {
       "name": "warming",
-      "description": "the process of getting warmer"
+      "description": "the process of getting warmer",
+      "translations": {
+        "de": {
+          "name": "Erwärmung",
+          "description": "der Vorgang des Wärmerwerdens"
+        }
+      }
     },
     {
       "name": "warmer",
-      "description": "having a higher temperature than before"
+      "description": "having a higher temperature than before",
+      "translations": {
+        "de": {
+          "name": "wärmer",
+          "description": "mit einer höheren Temperatur als zuvor"
+        }
+      }
     },
     {
       "name": "reduce",
-      "description": "to make something smaller in size or amount"
+      "description": "to make something smaller in size or amount",
+      "translations": {
+        "de": {
+          "name": "reduzieren",
+          "description": "etwas in Größe oder Menge kleiner machen"
+        }
+      }
     },
     {
       "name": "gas",
@@ -176,11 +293,23 @@
           "name": "Q11432",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gas",
+          "description": "Neben fest und flüssig ist gasförmig einer der drei klassischen Aggregatzustände, in dem sich die Teilchen in großem Abstand frei bewegen und den verfügbaren Raum ausfüllen."
+        }
+      }
     },
     {
       "name": "emissions",
-      "description": "the substances released into the air by a process"
+      "description": "the substances released into the air by a process",
+      "translations": {
+        "de": {
+          "name": "Emissionen",
+          "description": "die Stoffe, die durch einen Vorgang in die Luft abgegeben werden"
+        }
+      }
     },
     {
       "name": "populism",
@@ -194,7 +323,13 @@
           "name": "Q180490",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Populismus",
+          "description": "eine Form der Politik, die das Volk einer als korrupt und selbstgefällig dargestellten politischen oder wirtschaftlichen Elite gegenüberstellt und vorhandene Stimmungen für einen politischen Vorteil nutzt."
+        }
+      }
     },
     {
       "name": "right",
@@ -204,7 +339,13 @@
           "name": "Right_(direction)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "rechts",
+          "description": "auf der rechten Seite oder, bei Antworten, der richtigen Option entsprechend"
+        }
+      }
     },
     {
       "name": "left",
@@ -214,50 +355,121 @@
           "name": "Left_(direction)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "links",
+          "description": "die der rechten gegenüberliegende Seite oder Richtung, auch die politische Linke"
+        }
+      }
     },
     {
       "name": "wing",
-      "description": "a side of the political spectrum, left or right"
+      "description": "a side of the political spectrum, left or right",
+      "translations": {
+        "de": {
+          "name": "Flügel",
+          "description": "eine Seite des politischen Spektrums, links oder rechts"
+        }
+      }
     },
     {
       "name": "simple",
-      "description": "built from few parts and therefore easy to understand"
+      "description": "built from few parts and therefore easy to understand",
+      "translations": {
+        "de": {
+          "name": "einfach",
+          "description": "aus wenigen Teilen aufgebaut und darum leicht zu verstehen"
+        }
+      }
     },
     {
       "name": "ordinary",
-      "description": "the plain form of a method, without weighting or another refinement"
+      "description": "the plain form of a method, without weighting or another refinement",
+      "translations": {
+        "de": {
+          "name": "gewöhnlich",
+          "description": "die einfache Form einer Methode, ohne Gewichtung oder eine andere Verfeinerung"
+        }
+      }
     },
     {
       "name": "least",
-      "description": "the smallest of the compared values"
+      "description": "the smallest of the compared values",
+      "translations": {
+        "de": {
+          "name": "kleinste",
+          "description": "der kleinste der verglichenen Werte"
+        }
+      }
     },
     {
-      "name": "square"
+      "name": "square",
+      "translations": {
+        "de": {
+          "name": "Quadrat"
+        }
+      }
     },
     {
       "name": "OLS",
-      "description": "the symbol used in formulas for ordinary least squares"
+      "description": "the symbol used in formulas for ordinary least squares",
+      "translations": {
+        "de": {
+          "name": "OLS",
+          "description": "das in Formeln verwendete Symbol für die gewöhnliche Methode der kleinsten Quadrate"
+        }
+      }
     },
     {
       "name": "aftermath",
-      "description": "the period following an event, in which its consequences are measured"
+      "description": "the period following an event, in which its consequences are measured",
+      "translations": {
+        "de": {
+          "name": "Folgezeit",
+          "description": "der Zeitraum nach einem Ereignis, in dem seine Folgen gemessen werden"
+        }
+      }
     },
     {
       "name": "5",
-      "description": "the number five"
+      "description": "the number five",
+      "translations": {
+        "de": {
+          "name": "5",
+          "description": "die Zahl fünf"
+        }
+      }
     },
     {
       "name": "15",
-      "description": "the number fifteen"
+      "description": "the number fifteen",
+      "translations": {
+        "de": {
+          "name": "15",
+          "description": "die Zahl fünfzehn"
+        }
+      }
     },
     {
       "name": "avoid",
-      "description": "to keep something from happening"
+      "description": "to keep something from happening",
+      "translations": {
+        "de": {
+          "name": "vermeiden",
+          "description": "verhindern, dass etwas geschieht"
+        }
+      }
     },
     {
       "name": "wrong",
-      "description": "not matching the facts or not reaching the intended goal"
+      "description": "not matching the facts or not reaching the intended goal",
+      "translations": {
+        "de": {
+          "name": "falsch",
+          "description": "nicht den Tatsachen entsprechend oder das angestrebte Ziel nicht erreichend"
+        }
+      }
     },
     {
       "name": "decisions",
@@ -267,11 +479,23 @@
           "name": "Decision-making",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Entscheidungen",
+          "description": "Entscheidungen entstehen in einem Entscheidungsverfahren, das die Entscheidungstheorie als ein Verfahren der Gewinnung und Verarbeitung von Informationen beschreibt."
+        }
+      }
     },
     {
       "name": "artificial",
-      "description": "made by humans rather than occurring in nature"
+      "description": "made by humans rather than occurring in nature",
+      "translations": {
+        "de": {
+          "name": "künstlich",
+          "description": "vom Menschen gemacht, statt in der Natur vorkommend"
+        }
+      }
     },
     {
       "name": "intelligence",
@@ -281,7 +505,13 @@
           "name": "Intelligence",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Intelligenz",
+          "description": "Intelligenz ist die kognitive oder geistige Leistungsfähigkeit von Menschen und zum Teil auch Tieren, besonders beim Lösen von Problemen; der Begriff umfasst die Gesamtheit verschieden ausgeprägter kognitiver Fähigkeiten."
+        }
+      }
     },
     {
       "name": "health",
@@ -291,7 +521,13 @@
           "name": "Health",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gesundheit",
+          "description": "der körperliche und geistige Zustand eines Menschen oder einer Gruppe, für den es verschiedene Definitionen gibt."
+        }
+      }
     },
     {
       "name": "research",
@@ -301,7 +537,13 @@
           "name": "Research",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Forschung",
+          "description": "die systematische Suche nach neuen Erkenntnissen, im Gegensatz zum zufälligen Entdecken, sowie deren Dokumentation und Veröffentlichung"
+        }
+      }
     },
     {
       "name": "poverty",
@@ -311,7 +553,13 @@
           "name": "Poverty",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Armut",
+          "description": "im materiellen Sinn vor allem die mangelnde Befriedigung der Grundbedürfnisse; Geldmangel allein ist nicht zwingend Armut, wenn die Bedürfnisse auf andere Weise gedeckt werden."
+        }
+      }
     },
     {
       "name": "taxes",
@@ -321,7 +569,13 @@
           "name": "Tax",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Steuern",
+          "description": "Eine Steuer ist eine Geldleistung ohne Anspruch auf eine konkrete Gegenleistung, die ein öffentlich-rechtliches Gemeinwesen allen auferlegt, die einen steuerpflichtigen Tatbestand erfüllen."
+        }
+      }
     },
     {
       "name": "education",
@@ -331,51 +585,120 @@
           "name": "Education",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bildung",
+          "description": "die Vermittlung von Fertigkeiten und Wissen durch eine dazu befugte Einrichtung wie eine Schule, eine Hochschule oder ein Unternehmen"
+        }
+      }
     },
     {
       "name": "spending",
-      "description": "an outlay of money for goods or services"
+      "description": "an outlay of money for goods or services",
+      "translations": {
+        "de": {
+          "name": "Ausgaben",
+          "description": "eine Auslage von Geld für Waren oder Dienstleistungen"
+        }
+      }
     },
     {
       "name": "zukunft.com",
-      "description": "the name of this system, used to mark its internal keywords"
+      "description": "the name of this system, used to mark its internal keywords",
+      "translations": {
+        "de": {
+          "name": "zukunft.com",
+          "description": "der Name dieses Systems, mit dem seine internen Schlüsselwörter gekennzeichnet werden"
+        }
+      }
     },
     {
-      "name": "system"
+      "name": "system",
+      "translations": {
+        "de": {
+          "name": "System"
+        }
+      }
     },
     {
       "name": "column",
-      "description": "a vertical arrangement e.g. the column of a table or a pillar of a building"
+      "description": "a vertical arrangement e.g. the column of a table or a pillar of a building",
+      "translations": {
+        "de": {
+          "name": "Spalte",
+          "description": "eine senkrechte Anordnung, z. B. die Spalte einer Tabelle oder die Säule eines Gebäudes"
+        }
+      }
     },
     {
       "name": "prime",
-      "description": "of the first rank, shown before everything else"
+      "description": "of the first rank, shown before everything else",
+      "translations": {
+        "de": {
+          "name": "erstrangig",
+          "description": "vom ersten Rang, vor allem anderen angezeigt"
+        }
+      }
     },
     {
       "name": "third",
-      "description": "the third in an order"
+      "description": "the third in an order",
+      "translations": {
+        "de": {
+          "name": "dritte",
+          "description": "an dritter Stelle einer Reihenfolge"
+        }
+      }
     },
     {
-      "name": "mayor"
+      "name": "mayor",
+      "translations": {
+        "de": {
+          "name": "wichtig"
+        }
+      }
     },
     {
       "name": "main",
-      "description": "the most important or principal one of several"
+      "description": "the most important or principal one of several",
+      "translations": {
+        "de": {
+          "name": "hauptsächlich",
+          "description": "das wichtigste oder führende von mehreren"
+        }
+      }
     },
     {
-      "name": "minor"
+      "name": "minor",
+      "translations": {
+        "de": {
+          "name": "untergeordnet"
+        }
+      }
     },
     {
       "name": "marginal"
     },
     {
       "name": "before",
-      "description": "placed ahead of another element in an order"
+      "description": "placed ahead of another element in an order",
+      "translations": {
+        "de": {
+          "name": "vor",
+          "description": "in einer Reihenfolge vor einem anderen Element platziert"
+        }
+      }
     },
     {
       "name": "after",
-      "description": "placed behind another element in an order"
+      "description": "placed behind another element in an order",
+      "translations": {
+        "de": {
+          "name": "nach",
+          "description": "in einer Reihenfolge hinter einem anderen Element platziert"
+        }
+      }
     },
     {
       "name": "pension",
@@ -389,22 +712,51 @@
           "name": "Q156223",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rente",
+          "description": "ein regelmäßig ausgezahltes Einkommen zur Altersversorgung einer Person nach dem Eintritt in den Ruhestand"
+        }
+      }
     },
     {
       "name": "happy",
-      "description": "feeling or showing pleasure or contentment"
+      "description": "feeling or showing pleasure or contentment",
+      "translations": {
+        "de": {
+          "name": "glücklich",
+          "description": "Freude oder Zufriedenheit empfindend oder zeigend"
+        }
+      }
     },
     {
       "name": "unhappy",
-      "description": "feeling worse than the personal normal state"
+      "description": "feeling worse than the personal normal state",
+      "translations": {
+        "de": {
+          "name": "unglücklich",
+          "description": "sich schlechter fühlend als im persönlichen Normalzustand"
+        }
+      }
     },
     {
-      "name": "time"
+      "name": "time",
+      "translations": {
+        "de": {
+          "name": "Zeit"
+        }
+      }
     },
     {
       "name": "points",
-      "description": "a counted unit on a rating scale"
+      "description": "a counted unit on a rating scale",
+      "translations": {
+        "de": {
+          "name": "Punkte",
+          "description": "eine gezählte Einheit auf einer Bewertungsskala"
+        }
+      }
     },
     {
       "name": "DALY",
@@ -418,7 +770,13 @@
           "name": "Q55627",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "DALY",
+          "description": "krankheitsbereinigte Lebensjahre: ein Indikator der Gesamtkrankheitslast, der die durch Krankheit, Behinderung und vorzeitigen Tod verlorenen Lebensjahre zusammenfasst; ein DALY ist ein verlorenes Jahr gesunden Lebens."
+        }
+      }
     },
     {
       "name": "human",
@@ -431,7 +789,12 @@
           "name": "Q5",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mensch"
+        }
+      }
     },
     {
       "name": "population",
@@ -449,75 +812,173 @@
           "name": "P1082",
           "type": "wikidata_property"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bevölkerung",
+          "description": "die Anzahl der Menschen, die zur selben Zeit in einem abgegrenzten Gebiet wohnen"
+        }
+      }
     },
     {
       "name": "htp",
       "type": "measure_unit",
-      "description": "the symbol used in formulas for happy time points"
+      "description": "the symbol used in formulas for happy time points",
+      "translations": {
+        "de": {
+          "name": "htp",
+          "description": "das in Formeln verwendete Symbol für glückliche Zeitpunkte (happy time points)"
+        }
+      }
     },
     {
-      "name": "one"
+      "name": "one",
+      "translations": {
+        "de": {
+          "name": "eins"
+        }
+      }
     },
     {
-      "name": "million"
+      "name": "million",
+      "translations": {
+        "de": {
+          "name": "Million"
+        }
+      }
     },
     {
-      "name": "billion"
+      "name": "billion",
+      "translations": {
+        "de": {
+          "name": "Milliarde"
+        }
+      }
     },
     {
       "name": "trillion",
       "type": "scaling",
-      "description": "the scaling factor of 10^12"
+      "description": "the scaling factor of 10^12",
+      "translations": {
+        "de": {
+          "name": "Billion (Skalierung)",
+          "description": "der Skalierungsfaktor 10^12"
+        }
+      }
     },
     {
       "name": "mio",
       "description": "the symbol used in formulas for million",
-      "type": "scaling"
+      "type": "scaling",
+      "translations": {
+        "de": {
+          "name": "Mio",
+          "description": "das in Formeln verwendete Symbol für Million"
+        }
+      }
     },
     {
       "name": "m"
     },
     {
       "name": "b",
-      "description": "the symbol used in formulas for billion"
+      "description": "the symbol used in formulas for billion",
+      "translations": {
+        "de": {
+          "name": "Mrd",
+          "description": "das in Formeln verwendete Symbol für Milliarde"
+        }
+      }
     },
     {
       "name": "bn",
-      "description": "the symbol used in formulas for billion"
+      "description": "the symbol used in formulas for billion",
+      "translations": {
+        "de": {
+          "name": "bn",
+          "description": "das in Formeln verwendete Symbol für Milliarde"
+        }
+      }
     },
     {
       "name": "tn",
-      "description": "the ambiguous symbol for trillion and for tonne, which a page uses for one of them only"
+      "description": "the ambiguous symbol for trillion and for tonne, which a page uses for one of them only",
+      "translations": {
+        "de": {
+          "name": "tn",
+          "description": "das mehrdeutige Symbol für Billion und für Tonne, das eine Seite nur für eines davon verwendet"
+        }
+      }
     },
     {
-      "name": "tonne"
+      "name": "tonne",
+      "translations": {
+        "de": {
+          "name": "Tonne"
+        }
+      }
     },
     {
       "name": "EUR",
       "type": "measure_unit",
-      "description": "ISO 4217 alphabetic code for the euro."
+      "description": "ISO 4217 alphabetic code for the euro.",
+      "translations": {
+        "de": {
+          "name": "EUR",
+          "description": "ISO-4217-Buchstabencode für den Euro."
+        }
+      }
     },
     {
       "name": "world",
-      "description": "all countries of the earth taken together"
+      "description": "all countries of the earth taken together",
+      "translations": {
+        "de": {
+          "name": "Welt",
+          "description": "alle Länder der Erde zusammengenommen"
+        }
+      }
     },
     {
       "name": "annual",
-      "description": "measured over one year"
+      "description": "measured over one year",
+      "translations": {
+        "de": {
+          "name": "jährlich",
+          "description": "über ein Jahr gemessen"
+        }
+      }
     },
     {
       "name": "GDP",
       "description": "a monetary measure of the market value of all the final goods and services produced and rendered in a specific time period by a country.",
-      "type": "measure_non_unit"
+      "type": "measure_non_unit",
+      "translations": {
+        "de": {
+          "name": "BIP",
+          "description": "ein monetäres Maß für den Marktwert aller Endprodukte und Dienstleistungen, die ein Land in einem bestimmten Zeitraum herstellt und erbringt."
+        }
+      }
     },
     {
       "name": "decline",
-      "description": "downward change of a quantity over a period"
+      "description": "downward change of a quantity over a period",
+      "translations": {
+        "de": {
+          "name": "Rückgang",
+          "description": "Abnahme einer Größe über einen Zeitraum"
+        }
+      }
     },
     {
       "name": "2024",
-      "description": "the year 2024"
+      "description": "the year 2024",
+      "translations": {
+        "de": {
+          "name": "2024",
+          "description": "das Jahr 2024"
+        }
+      }
     },
     {
       "name": "disinformation",
@@ -527,7 +988,13 @@
           "name": "Disinformation",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Desinformation",
+          "description": "das gezielte Verbreiten von Informationen, um die öffentliche Meinung, Gruppen oder Einzelpersonen im Sinne politischer oder wirtschaftlicher Interessen zu täuschen; selten auch die Falschinformation selbst."
+        }
+      }
     },
     {
       "name": "wealth",
@@ -537,11 +1004,23 @@
           "name": "Wealth",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vermögen",
+          "description": "der Gesamtwert der Güter einer Person, einer Gemeinschaft oder eines Landes abzüglich der Schulden; im weiteren Sinn Reichtum, der Überfluss an gegenständlichen oder geistigen Werten."
+        }
+      }
     },
     {
       "name": "concentration",
-      "description": "the gathering of something in one place or in few hands, e.g. of wealth, or the amount of a substance in a volume"
+      "description": "the gathering of something in one place or in few hands, e.g. of wealth, or the amount of a substance in a volume",
+      "translations": {
+        "de": {
+          "name": "Konzentration",
+          "description": "die Ansammlung von etwas an einem Ort oder in wenigen Händen, z. B. von Vermögen, oder die Menge eines Stoffes in einem Volumen"
+        }
+      }
     },
     {
       "name": "market",
@@ -551,15 +1030,33 @@
           "name": "Market_(economics)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Markt",
+          "description": "in der Wirtschaftswissenschaft das Zusammentreffen von Angebot und Nachfrage nach einem ökonomischen Gut"
+        }
+      }
     },
     {
       "name": "power",
-      "description": "Power is the amount of energy transferred or converted per unit time; the SI unit is the watt."
+      "description": "Power is the amount of energy transferred or converted per unit time; the SI unit is the watt.",
+      "translations": {
+        "de": {
+          "name": "Leistung",
+          "description": "Leistung ist die pro Zeiteinheit übertragene oder umgewandelte Energie; die SI-Einheit ist das Watt."
+        }
+      }
     },
     {
       "name": "biased",
-      "description": "systematically leaning to one side instead of showing the full picture"
+      "description": "systematically leaning to one side instead of showing the full picture",
+      "translations": {
+        "de": {
+          "name": "einseitig",
+          "description": "systematisch zu einer Seite neigend, statt das ganze Bild zu zeigen"
+        }
+      }
     },
     {
       "name": "information",
@@ -569,19 +1066,43 @@
           "name": "Information",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Information",
+          "description": "in der Informationstheorie das Wissen, das ein Absender einem Empfänger über einen Kanal vermittelt und das beim Empfänger zu einem Zuwachs an Wissen führt"
+        }
+      }
     },
     {
       "name": "AI",
-      "description": "the symbol used in formulas for artificial intelligence"
+      "description": "the symbol used in formulas for artificial intelligence",
+      "translations": {
+        "de": {
+          "name": "KI",
+          "description": "das in Formeln verwendete Symbol für künstliche Intelligenz"
+        }
+      }
     },
     {
       "name": "box",
-      "description": "a closed container whose content is not seen from the outside"
+      "description": "a closed container whose content is not seen from the outside",
+      "translations": {
+        "de": {
+          "name": "Kasten",
+          "description": "ein geschlossener Behälter, dessen Inhalt von außen nicht zu sehen ist"
+        }
+      }
     },
     {
       "name": "black",
-      "description": "of the darkest colour, which lets no light through"
+      "description": "of the darkest colour, which lets no light through",
+      "translations": {
+        "de": {
+          "name": "schwarz",
+          "description": "von der dunkelsten Farbe, die kein Licht durchlässt"
+        }
+      }
     },
     {
       "name": "citizen",
@@ -591,19 +1112,43 @@
           "name": "Citizenship",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bürger",
+          "description": "Die Staatsbürgerschaft baut auf der Staatsangehörigkeit auf und bestimmt die Rechte und Pflichten einer Person in dem Staat, dem sie angehört."
+        }
+      }
     },
     {
       "name": "participation",
-      "description": "taking part in a decision that affects oneself"
+      "description": "taking part in a decision that affects oneself",
+      "translations": {
+        "de": {
+          "name": "Beteiligung",
+          "description": "die Teilnahme an einer Entscheidung, die einen selbst betrifft"
+        }
+      }
     },
     {
       "name": "mismeasurement",
-      "description": "measuring something other than what is meant to be measured"
+      "description": "measuring something other than what is meant to be measured",
+      "translations": {
+        "de": {
+          "name": "Fehlmessung",
+          "description": "das Messen von etwas anderem als dem, was gemessen werden soll"
+        }
+      }
     },
     {
       "name": "proprietary",
-      "description": "owned by one party, who decides who may use and change it"
+      "description": "owned by one party, who decides who may use and change it",
+      "translations": {
+        "de": {
+          "name": "proprietär",
+          "description": "im Besitz einer Partei, die entscheidet, wer es nutzen und ändern darf"
+        }
+      }
     },
     {
       "name": "software",
@@ -617,19 +1162,43 @@
           "name": "Q7397",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Software",
+          "description": "Software ist ein Sammelbegriff für Computerprogramme und die zugehörigen Daten, oft ergänzt durch eine Dokumentation."
+        }
+      }
     },
     {
       "name": "reduction",
-      "description": "the act or the amount of making something smaller, e.g. of a loss or of emissions"
+      "description": "the act or the amount of making something smaller, e.g. of a loss or of emissions",
+      "translations": {
+        "de": {
+          "name": "Reduktion",
+          "description": "der Vorgang oder das Ausmaß, etwas kleiner zu machen, z. B. einen Verlust oder Emissionen"
+        }
+      }
     },
     {
       "name": "avoidance",
-      "description": "the act of keeping something from happening"
+      "description": "the act of keeping something from happening",
+      "translations": {
+        "de": {
+          "name": "Vermeidung",
+          "description": "das Verhindern, dass etwas geschieht"
+        }
+      }
     },
     {
       "name": "platform",
-      "description": "a service that hosts and distributes the content of other people"
+      "description": "a service that hosts and distributes the content of other people",
+      "translations": {
+        "de": {
+          "name": "Plattform",
+          "description": "ein Dienst, der die Inhalte anderer Menschen bereitstellt und verbreitet"
+        }
+      }
     },
     {
       "name": "regulation",
@@ -639,19 +1208,43 @@
           "name": "Regulation",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Regulierung",
+          "description": "Regulierung ist die Steuerung komplexer Systeme nach einem Satz von Regeln und Trends."
+        }
+      }
     },
     {
       "name": "Delphi",
-      "description": "the ancient oracle after which the Delphi method is named"
+      "description": "the ancient oracle after which the Delphi method is named",
+      "translations": {
+        "de": {
+          "name": "Delphi",
+          "description": "das antike Orakel, nach dem die Delphi-Methode benannt ist"
+        }
+      }
     },
     {
       "name": "method",
-      "description": "a defined procedure for reaching a result"
+      "description": "a defined procedure for reaching a result",
+      "translations": {
+        "de": {
+          "name": "Methode",
+          "description": "ein festgelegtes Vorgehen, um ein Ergebnis zu erreichen"
+        }
+      }
     },
     {
       "name": "basic",
-      "description": "covering the minimum that is needed"
+      "description": "covering the minimum that is needed",
+      "translations": {
+        "de": {
+          "name": "grundlegend",
+          "description": "das abdeckend, was mindestens nötig ist"
+        }
+      }
     },
     {
       "name": "income",
@@ -661,15 +1254,33 @@
           "name": "Income",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Einkommen",
+          "description": "Einkommen ist in der Wirtschaft der Zufluss an Geld oder Gütern, den ein Wirtschaftssubjekt in einem Zeitraum durch den Einsatz mindestens eines Produktionsfaktors erhält."
+        }
+      }
     },
     {
       "name": "public",
-      "description": "provided by or open to the general population"
+      "description": "provided by or open to the general population",
+      "translations": {
+        "de": {
+          "name": "öffentlich",
+          "description": "von der Allgemeinheit bereitgestellt oder ihr offenstehend"
+        }
+      }
     },
     {
       "name": "share",
-      "description": "attributable proportion of a whole, 0..1"
+      "description": "attributable proportion of a whole, 0..1",
+      "translations": {
+        "de": {
+          "name": "Anteil",
+          "description": "der zurechenbare Teil eines Ganzen, 0..1"
+        }
+      }
     },
     {
       "name": "tax",
@@ -679,15 +1290,33 @@
           "name": "Tax",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Steuer",
+          "description": "eine Geldleistung an ein öffentlich-rechtliches Gemeinwesen ohne Anspruch auf eine konkrete Gegenleistung"
+        }
+      }
     },
     {
       "name": "free",
-      "description": "not restricted or bound by something; the triple names by what e.g. free software is usable, studyable, shareable and improvable by everyone, a smoke-free place is without smoke"
+      "description": "not restricted or bound by something; the triple names by what e.g. free software is usable, studyable, shareable and improvable by everyone, a smoke-free place is without smoke",
+      "translations": {
+        "de": {
+          "name": "frei",
+          "description": "nicht durch etwas eingeschränkt oder gebunden; das Triple nennt, wodurch, z. B. ist freie Software von allen nutzbar, untersuchbar, weitergebbar und verbesserbar, ein rauchfreier Ort ist ohne Rauch"
+        }
+      }
     },
     {
       "name": "fluid",
-      "description": "changing continuously instead of only at fixed points in time"
+      "description": "changing continuously instead of only at fixed points in time",
+      "translations": {
+        "de": {
+          "name": "fließend",
+          "description": "sich laufend verändernd statt nur zu festen Zeitpunkten"
+        }
+      }
     },
     {
       "name": "democracy",
@@ -697,29 +1326,65 @@
           "name": "Democracy",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Demokratie",
+          "description": "eine Form der Herrschaftsorganisation, die auf der Teilhabe aller an der politischen Willensbildung beruht"
+        }
+      }
     },
     {
       "name": "gross",
-      "description": "counted before any deduction"
+      "description": "counted before any deduction",
+      "translations": {
+        "de": {
+          "name": "brutto",
+          "description": "vor jedem Abzug gezählt"
+        }
+      }
     },
     {
       "name": "domestic",
-      "description": "within the borders of one country"
+      "description": "within the borders of one country",
+      "translations": {
+        "de": {
+          "name": "inländisch",
+          "description": "innerhalb der Grenzen eines Landes"
+        }
+      }
     },
     {
       "name": "usage",
-      "description": "how frequently a word, term, or service is used"
+      "description": "how frequently a word, term, or service is used",
+      "translations": {
+        "de": {
+          "name": "Nutzung",
+          "description": "wie häufig ein Wort, ein Begriff oder ein Dienst verwendet wird"
+        }
+      }
     },
     {
       "name": "assumed",
       "description": "qualifier: value is an explicit modelling assumption",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "angenommen",
+          "description": "Kennzeichen: der Wert ist eine ausdrückliche Modellannahme"
+        }
+      }
     },
     {
       "name": "converted",
       "description": "qualifier: value is stated in another unit, currency or price base than the other values of the page, e.g. in USD of 2022 at purchasing power parities; the description of the value names the conversion",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "umgerechnet",
+          "description": "Kennzeichen: der Wert ist in einer anderen Einheit, Währung oder Preisbasis angegeben als die übrigen Werte der Seite, z. B. in USD von 2022 zu Kaufkraftparitäten; die Beschreibung des Wertes nennt die Umrechnung"
+        }
+      }
     },
     {
       "name": "cost",
@@ -729,279 +1394,682 @@
           "name": "Cost",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kosten",
+          "description": "die in Geld bewerteten Belastungen, die einer Wirtschaftseinheit durch die Nutzung von Produktionsfaktoren entstehen"
+        }
+      }
     },
     {
       "name": "source",
-      "description": "The origin or starting point of something, e.g. the publication a number is taken from."
+      "description": "The origin or starting point of something, e.g. the publication a number is taken from.",
+      "translations": {
+        "de": {
+          "name": "Quelle",
+          "description": "Der Ursprung oder Ausgangspunkt von etwas, z. B. die Veröffentlichung, aus der eine Zahl stammt."
+        }
+      }
     },
     {
       "name": "confidence",
-      "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."
+      "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value.",
+      "translations": {
+        "de": {
+          "name": "Konfidenz",
+          "description": "Subjektive Wahrscheinlichkeit (0 bis 1), dass der markierte Schätzbereich den wahren Wert enthält."
+        }
+      }
     },
     {
       "name": "initial",
-      "description": "the first of a series: of a work the first step before any repetition or roll-out, of a measure the value before any correction or exclusion"
+      "description": "the first of a series: of a work the first step before any repetition or roll-out, of a measure the value before any correction or exclusion",
+      "translations": {
+        "de": {
+          "name": "anfänglich",
+          "description": "das erste einer Reihe: bei einer Arbeit der erste Schritt vor jeder Wiederholung oder Einführung, bei einer Messgröße der Wert vor jeder Korrektur oder jedem Ausschluss"
+        }
+      }
     },
     {
       "name": "reward",
-      "description": "the part of the potential loss that a solution can avoid"
+      "description": "the part of the potential loss that a solution can avoid",
+      "translations": {
+        "de": {
+          "name": "Ertrag",
+          "description": "der Teil des potenziellen Verlusts, den eine Lösung vermeiden kann"
+        }
+      }
     },
     {
       "name": "ratio",
-      "description": "the quotient of two values of the same or of a different unit"
+      "description": "the quotient of two values of the same or of a different unit",
+      "translations": {
+        "de": {
+          "name": "Verhältnis",
+          "description": "der Quotient zweier Werte derselben oder einer anderen Einheit"
+        }
+      }
     },
     {
-      "name": "person"
+      "name": "person",
+      "translations": {
+        "de": {
+          "name": "Person"
+        }
+      }
     },
     {
-      "name": "year"
+      "name": "year",
+      "translations": {
+        "de": {
+          "name": "Jahr"
+        }
+      }
     },
     {
       "name": "validation",
-      "description": "the check that a shown table can be reproduced from the values"
+      "description": "the check that a shown table can be reproduced from the values",
+      "translations": {
+        "de": {
+          "name": "Validierung",
+          "description": "die Prüfung, dass eine angezeigte Tabelle aus den Werten nachvollzogen werden kann"
+        }
+      }
     },
     {
-      "name": "low"
+      "name": "low",
+      "translations": {
+        "de": {
+          "name": "niedrig"
+        }
+      }
     },
     {
-      "name": "high"
+      "name": "high",
+      "translations": {
+        "de": {
+          "name": "hoch"
+        }
+      }
     },
     {
-      "name": "variance"
+      "name": "variance",
+      "translations": {
+        "de": {
+          "name": "Varianz"
+        }
+      }
     },
     {
       "name": "centre",
-      "description": "the middle of a range or of an area; of a value it is the best guess between the low and the high bound, so a value without a range word is the centre"
+      "description": "the middle of a range or of an area; of a value it is the best guess between the low and the high bound, so a value without a range word is the centre",
+      "translations": {
+        "de": {
+          "name": "Mitte",
+          "description": "die Mitte eines Bereichs oder einer Fläche; bei einem Wert die beste Schätzung zwischen der unteren und der oberen Grenze, daher ist ein Wert ohne Bereichswort die Mitte"
+        }
+      }
     },
     {
       "name": "range",
-      "description": "the interval between a lower and an upper bound"
+      "description": "the interval between a lower and an upper bound",
+      "translations": {
+        "de": {
+          "name": "Bereich",
+          "description": "das Intervall zwischen einer unteren und einer oberen Grenze"
+        }
+      }
     },
     {
       "name": "conjecture",
-      "description": "an opinion or a number formed without a direct observation"
+      "description": "an opinion or a number formed without a direct observation",
+      "translations": {
+        "de": {
+          "name": "Vermutung",
+          "description": "eine Meinung oder eine Zahl, die ohne direkte Beobachtung gebildet wurde"
+        }
+      }
     },
     {
       "name": "estimate",
-      "description": "an approximate judgement of a number"
+      "description": "an approximate judgement of a number",
+      "translations": {
+        "de": {
+          "name": "Schätzung",
+          "description": "eine ungefähre Beurteilung einer Zahl"
+        }
+      }
     },
     {
       "name": "expert",
-      "description": "a person with a comprehensive and authoritative knowledge of a particular field"
+      "description": "a person with a comprehensive and authoritative knowledge of a particular field",
+      "translations": {
+        "de": {
+          "name": "Experte",
+          "description": "eine Person mit umfassendem und maßgeblichem Wissen in einem bestimmten Gebiet"
+        }
+      }
     },
     {
       "name": "consensus",
-      "description": "the general agreement of a group"
+      "description": "the general agreement of a group",
+      "translations": {
+        "de": {
+          "name": "Konsens",
+          "description": "die allgemeine Übereinstimmung einer Gruppe"
+        }
+      }
     },
     {
       "name": "extrapolated",
       "description": "value quality: projected from past data beyond the observed range",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "extrapoliert",
+          "description": "Wertqualität: aus vergangenen Daten über den beobachteten Bereich hinaus fortgeschrieben"
+        }
+      }
     },
     {
       "name": "interpolated",
       "description": "value quality: filled in between two known values",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "interpoliert",
+          "description": "Wertqualität: zwischen zwei bekannten Werten ergänzt"
+        }
+      }
     },
     {
       "name": "modelled",
       "description": "value quality: the output of a simulation or model, so the quality is bounded by its inputs",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "modelliert",
+          "description": "Wertqualität: das Ergebnis einer Simulation oder eines Modells, daher ist die Qualität durch seine Eingangswerte begrenzt"
+        }
+      }
     },
     {
       "name": "calculated",
       "description": "value quality: the result of a formula inside zukunft.com, which inherits the lowest quality of its inputs",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "berechnet",
+          "description": "Wertqualität: das Ergebnis einer Formel in zukunft.com, das die niedrigste Qualität seiner Eingangswerte übernimmt"
+        }
+      }
     },
     {
       "name": "report",
-      "description": "an account of an observation given by an interested or a single party"
+      "description": "an account of an observation given by an interested or a single party",
+      "translations": {
+        "de": {
+          "name": "Bericht",
+          "description": "die Darstellung einer Beobachtung durch eine interessierte oder eine einzelne Partei"
+        }
+      }
     },
     {
       "name": "reported",
-      "description": "stated or published by someone"
+      "description": "stated or published by someone",
+      "translations": {
+        "de": {
+          "name": "berichtet",
+          "description": "von jemandem angegeben oder veröffentlicht"
+        }
+      }
     },
     {
-      "name": "self"
+      "name": "self",
+      "translations": {
+        "de": {
+          "name": "selbst"
+        }
+      }
     },
     {
       "name": "measurement",
-      "description": "the act of finding the size of a quantity by comparing it with a unit"
+      "description": "the act of finding the size of a quantity by comparing it with a unit",
+      "translations": {
+        "de": {
+          "name": "Messung",
+          "description": "das Bestimmen der Größe einer Menge durch den Vergleich mit einer Einheit"
+        }
+      }
     },
     {
       "name": "single",
-      "description": "only one"
+      "description": "only one",
+      "translations": {
+        "de": {
+          "name": "einzeln",
+          "description": "nur eines"
+        }
+      }
     },
     {
       "name": "repeated",
-      "description": "done several times with the same method by the same team"
+      "description": "done several times with the same method by the same team",
+      "translations": {
+        "de": {
+          "name": "wiederholt",
+          "description": "mehrmals mit derselben Methode vom selben Team durchgeführt"
+        }
+      }
     },
     {
       "name": "statistics",
-      "description": "Statistics is the discipline that concerns the collection, organization, analysis, interpretation, and presentation of data."
+      "description": "Statistics is the discipline that concerns the collection, organization, analysis, interpretation, and presentation of data.",
+      "translations": {
+        "de": {
+          "name": "Statistik",
+          "description": "Statistik ist die Disziplin, die sich mit dem Erheben, Ordnen, Analysieren, Interpretieren und Darstellen von Daten befasst."
+        }
+      }
     },
     {
       "name": "official",
-      "description": "issued by a public authority e.g. a statistical office, a central bank or a regulator"
+      "description": "issued by a public authority e.g. a statistical office, a central bank or a regulator",
+      "translations": {
+        "de": {
+          "name": "amtlich",
+          "description": "von einer Behörde herausgegeben, z. B. einem statistischen Amt, einer Zentralbank oder einer Aufsichtsbehörde"
+        }
+      }
     },
     {
       "name": "audited",
       "description": "value quality: checked by an independent third party e.g. a financial audit or a certified lab",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "geprüft",
+          "description": "Wertqualität: von einer unabhängigen dritten Partei geprüft, z. B. durch eine Wirtschaftsprüfung oder ein zertifiziertes Labor"
+        }
+      }
     },
     {
-      "name": "science"
+      "name": "science",
+      "translations": {
+        "de": {
+          "name": "Wissenschaft"
+        }
+      }
     },
     {
       "name": "preprint",
       "description": "value quality: published, but not yet peer reviewed",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "Vorabdruck",
+          "description": "Wertqualität: veröffentlicht, aber noch nicht von Fachkollegen begutachtet"
+        }
+      }
     },
     {
       "name": "study",
-      "description": "systematic investigation undertaken to discover facts or reach new conclusions"
+      "description": "systematic investigation undertaken to discover facts or reach new conclusions",
+      "translations": {
+        "de": {
+          "name": "Studie",
+          "description": "eine systematische Untersuchung, um Tatsachen zu ermitteln oder zu neuen Schlüssen zu kommen"
+        }
+      }
     },
     {
       "name": "observational",
-      "description": "based on observing a cohort, a case-control group or a cross-section without assigning a treatment"
+      "description": "based on observing a cohort, a case-control group or a cross-section without assigning a treatment",
+      "translations": {
+        "de": {
+          "name": "beobachtend",
+          "description": "beruhend auf der Beobachtung einer Kohorte, einer Fall-Kontroll-Gruppe oder eines Querschnitts, ohne eine Behandlung zuzuweisen"
+        }
+      }
     },
     {
       "name": "reviewed",
-      "description": "examined by someone else before it is accepted"
+      "description": "examined by someone else before it is accepted",
+      "translations": {
+        "de": {
+          "name": "begutachtet",
+          "description": "von jemand anderem geprüft, bevor es angenommen wird"
+        }
+      }
     },
     {
       "name": "peer",
-      "description": "a person of the same rank, age or field"
+      "description": "a person of the same rank, age or field",
+      "translations": {
+        "de": {
+          "name": "Fachkollege",
+          "description": "eine Person gleichen Rangs, Alters oder Fachgebiets"
+        }
+      }
     },
     {
       "name": "journal",
-      "description": "a periodical that publishes scientific articles"
+      "description": "a periodical that publishes scientific articles",
+      "translations": {
+        "de": {
+          "name": "Fachzeitschrift",
+          "description": "eine Zeitschrift, die wissenschaftliche Artikel veröffentlicht"
+        }
+      }
     },
     {
       "name": "quality",
-      "description": "the degree to which something is good"
+      "description": "the degree to which something is good",
+      "translations": {
+        "de": {
+          "name": "Qualität",
+          "description": "das Maß, in dem etwas gut ist"
+        }
+      }
     },
     {
       "name": "registered",
-      "description": "recorded in an official list"
+      "description": "recorded in an official list",
+      "translations": {
+        "de": {
+          "name": "registriert",
+          "description": "in einem amtlichen Verzeichnis eingetragen"
+        }
+      }
     },
     {
       "name": "pre",
-      "description": "prefix: before, earlier than the part that follows"
+      "description": "prefix: before, earlier than the part that follows",
+      "translations": {
+        "de": {
+          "name": "vorab",
+          "description": "Vorsilbe: vor, früher als der folgende Teil"
+        }
+      }
     },
     {
       "name": "trial",
-      "description": "a test of the performance or the effect of something e.g. of a medical treatment"
+      "description": "a test of the performance or the effect of something e.g. of a medical treatment",
+      "translations": {
+        "de": {
+          "name": "Versuch",
+          "description": "eine Prüfung der Leistung oder der Wirkung von etwas, z. B. einer medizinischen Behandlung"
+        }
+      }
     },
     {
       "name": "controlled",
-      "description": "compared with a control group that does not get the treatment"
+      "description": "compared with a control group that does not get the treatment",
+      "translations": {
+        "de": {
+          "name": "kontrolliert",
+          "description": "mit einer Kontrollgruppe verglichen, die die Behandlung nicht erhält"
+        }
+      }
     },
     {
       "name": "randomized",
-      "description": "with the participants assigned to the groups by chance"
+      "description": "with the participants assigned to the groups by chance",
+      "translations": {
+        "de": {
+          "name": "randomisiert",
+          "description": "mit einer zufälligen Zuteilung der Teilnehmenden zu den Gruppen"
+        }
+      }
     },
     {
       "name": "blind",
-      "description": "not able to see; in a trial not knowing who is in which group"
+      "description": "not able to see; in a trial not knowing who is in which group",
+      "translations": {
+        "de": {
+          "name": "blind",
+          "description": "nicht sehend; in einem Versuch ohne das Wissen, wer in welcher Gruppe ist"
+        }
+      }
     },
     {
-      "name": "double"
+      "name": "double",
+      "translations": {
+        "de": {
+          "name": "doppelt"
+        }
+      }
     },
     {
       "name": "replicated",
-      "description": "reproduced with the same result"
+      "description": "reproduced with the same result",
+      "translations": {
+        "de": {
+          "name": "repliziert",
+          "description": "mit demselben Ergebnis nachvollzogen"
+        }
+      }
     },
     {
       "name": "independently",
-      "description": "by a different team without the influence of the first one"
+      "description": "by a different team without the influence of the first one",
+      "translations": {
+        "de": {
+          "name": "unabhängig",
+          "description": "von einem anderen Team ohne den Einfluss des ersten"
+        }
+      }
     },
     {
       "name": "analysis",
-      "description": "a detailed examination of the parts of something"
+      "description": "a detailed examination of the parts of something",
+      "translations": {
+        "de": {
+          "name": "Analyse",
+          "description": "eine genaue Untersuchung der Teile von etwas"
+        }
+      }
     },
     {
       "name": "meta",
-      "description": "about something of the same kind e.g. a study of studies"
+      "description": "about something of the same kind e.g. a study of studies",
+      "translations": {
+        "de": {
+          "name": "meta",
+          "description": "über etwas derselben Art, z. B. eine Studie über Studien"
+        }
+      }
     },
     {
       "name": "convention",
-      "description": "a rule fixed by agreement, law or definition instead of a measurement"
+      "description": "a rule fixed by agreement, law or definition instead of a measurement",
+      "translations": {
+        "de": {
+          "name": "Konvention",
+          "description": "eine Regel, die durch Vereinbarung, Gesetz oder Definition festgelegt ist, statt durch eine Messung"
+        }
+      }
     },
     {
       "name": "defined",
       "description": "value quality: exact by definition e.g. the speed of light in SI units",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "definiert",
+          "description": "Wertqualität: per Definition exakt, z. B. die Lichtgeschwindigkeit in SI-Einheiten"
+        }
+      }
     },
     {
       "name": "legal",
       "description": "value quality: set by law or contract e.g. a tax rate or a CBAM benchmark",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "rechtlich",
+          "description": "Wertqualität: durch Gesetz oder Vertrag festgelegt, z. B. ein Steuersatz oder ein CBAM-Referenzwert"
+        }
+      }
     },
     {
       "name": "proven",
       "description": "value quality: mathematically derived, so without an empirical uncertainty",
-      "type": "value_quality"
+      "type": "value_quality",
+      "translations": {
+        "de": {
+          "name": "bewiesen",
+          "description": "Wertqualität: mathematisch hergeleitet, daher ohne empirische Unsicherheit"
+        }
+      }
     },
     {
       "name": "disputed",
       "description": "value status: challenged by a published objection that is not yet resolved",
-      "type": "value_status"
+      "type": "value_status",
+      "translations": {
+        "de": {
+          "name": "umstritten",
+          "description": "Wertstatus: durch einen veröffentlichten, noch nicht ausgeräumten Einwand angefochten"
+        }
+      }
     },
     {
       "name": "retracted",
       "description": "value status: withdrawn by the authors or the publisher, so the number must not be used any more",
-      "type": "value_status"
+      "type": "value_status",
+      "translations": {
+        "de": {
+          "name": "zurückgezogen",
+          "description": "Wertstatus: von den Autoren oder vom Verlag zurückgezogen, daher darf die Zahl nicht mehr verwendet werden"
+        }
+      }
     },
     {
       "name": "superseded",
       "description": "value status: replaced by a corrected or a newer number of the same source e.g. a revised statistic",
-      "type": "value_status"
+      "type": "value_status",
+      "translations": {
+        "de": {
+          "name": "ersetzt",
+          "description": "Wertstatus: durch eine korrigierte oder neuere Zahl derselben Quelle ersetzt, z. B. eine revidierte Statistik"
+        }
+      }
     },
     {
       "name": "outdated",
       "description": "value status: right when it was found, but no longer valid because the measured thing has changed",
-      "type": "value_status"
+      "type": "value_status",
+      "translations": {
+        "de": {
+          "name": "veraltet",
+          "description": "Wertstatus: richtig, als er ermittelt wurde, aber nicht mehr gültig, weil sich das Gemessene verändert hat"
+        }
+      }
     },
     {
-      "name": "chart"
+      "name": "chart",
+      "translations": {
+        "de": {
+          "name": "Diagramm"
+        }
+      }
     },
     {
-      "name": "type"
+      "name": "type",
+      "translations": {
+        "de": {
+          "name": "Typ"
+        }
+      }
     },
     {
       "name": "default",
-      "description": "the one used if nothing else is selected"
+      "description": "the one used if nothing else is selected",
+      "translations": {
+        "de": {
+          "name": "Vorgabe",
+          "description": "das, was verwendet wird, wenn nichts anderes ausgewählt ist"
+        }
+      }
     },
     {
       "name": "alternative",
-      "description": "the one offered beside the default"
+      "description": "the one offered beside the default",
+      "translations": {
+        "de": {
+          "name": "Alternative",
+          "description": "das, was neben der Vorgabe angeboten wird"
+        }
+      }
     },
     {
-      "name": "bars"
+      "name": "bars",
+      "translations": {
+        "de": {
+          "name": "Balken"
+        }
+      }
     },
     {
-      "name": "plot"
+      "name": "plot",
+      "translations": {
+        "de": {
+          "name": "Plot"
+        }
+      }
     },
     {
-      "name": "scatter"
+      "name": "scatter",
+      "translations": {
+        "de": {
+          "name": "Streuung"
+        }
+      }
     },
     {
-      "name": "sort"
+      "name": "sort",
+      "translations": {
+        "de": {
+          "name": "Sortierung"
+        }
+      }
     },
     {
-      "name": "order"
+      "name": "order",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge"
+        }
+      }
     },
     {
-      "name": "descending"
+      "name": "descending",
+      "translations": {
+        "de": {
+          "name": "absteigend"
+        }
+      }
     },
     {
-      "name": "numeric"
+      "name": "numeric",
+      "translations": {
+        "de": {
+          "name": "numerisch"
+        }
+      }
     },
     {
       "name": "reason",
-      "description": "the cause of a problem, e.g. the climate gas emissions of global warming, linked with '<reason> is a reason'; the loss that a reason causes carries the problem, the word reason and the reason"
+      "description": "the cause of a problem, e.g. the climate gas emissions of global warming, linked with '<reason> is a reason'; the loss that a reason causes carries the problem, the word reason and the reason",
+      "translations": {
+        "de": {
+          "name": "Ursache",
+          "description": "die Ursache eines Problems, z. B. die Klimagasemissionen der globalen Erwärmung, verknüpft mit '<reason> is a reason'; der Verlust, den eine Ursache bewirkt, trägt das Problem, das Wort Ursache und die Ursache"
+        }
+      }
     }
   ],
   "triples": [

@@ -179,13 +179,86 @@ the open points that the later waves take over:
 | agent | task bullets | owns |
 | --- | --- | --- |
 | L2a word in a language | task 2 (without the `$msg` bullet of L1c) and task 3 (without the bullet of L1b); one agent, because task 3 checks the unique name with the load of task 2 and both change the same files | `cfg/db/sql_creator.php`, `cfg/sandbox/sandbox.php`, `cfg/sandbox/sandbox_named.php`, `cfg/sandbox/sandbox_multi.php` (`take_ownership`), `cfg/word/word.php`, the word, phrase and term list loads, the new `cfg/language/translation.php` and `translation_list.php`, `cfg/log/change.php` and the change log, `changes.language_id` in the setup sql, `docs/llm/json_structure.md`, the tests |
-| L2b German data | task 4 | `src/main/resources/messages/solution_prio.json` only |
+| L2b German data of the words | task 4 for the 186 words | `src/main/resources/messages/solution_prio.json` only |
 
-L2b translates all words and triples (question 4); its file is valid only together with the mapper of L2a, so both
-are checked by the same gate
+L2b translates all words (question 4); its file is valid only together with the mapper of L2a, so both are checked
+by the same gate; the 194 triples follow in wave 3 (L3d), because a triple is a `sandbox_link_named`, not a
+`sandbox_named`, so its translations are read only after L3b
 
 gate 2: the developer runs `/test/reset_db.php` and `/test/test.php` (with `AUTO_UPDATE_TEST_FILES` for the new `_lan`
 fixtures and the export baselines of `solution_prio.json`), reviews and commits
+
+wave 2 result (2026-12-07, logs `docs/llm/log/2026-12-07_language_L2a.md` and `_L2b.md`): both agents done, not yet
+tested; L2a also deletes the translation rows with their log when the standard row of a word, triple or view is
+deleted, and runs every import in the default language (`import::import_message`); L2b translated 183 of 186 words
+(`global`, `marginal`, `m` skipped as identical); decided by L2a: a translation is no change of the object, so the
+changer, not changed, changed by and count reads use the default language only, but `user_list_by_count_*` counts
+all rows, because a translation is the work of the user; the open points that the later waves take over:
+
+- L3b: the triple and view loads ask for the language (`add_language()`, like `sandbox::load_sql_usr_num` and
+  `word_list::load_sql`)
+- L4a: `word::view_sql` counts `user_words` of every language; its count join is built in `sql_db.php`
+  (`set_join_usr_count_fields`), so either `sql_db` adds the default language or the function moves to the sql
+  creator; the non-log delete of a standard row (`sql_delete` without `LOG`) does not remove the translation rows
+- L4a: the uniqueness of a translated name is checked within words only, and an English name of a word without
+  translation counts as a name of the language (e.g. the German "Tonne" of `tonne` and the English word "Tonne" of
+  the ABB XBRL test file); decide whether the fallback name takes part in the check
+- L4a: the change log language is read only from `changes`, because `changes_norm` and `changes_big` have no
+  `language_id`; `take_ownership` logs the move with the new owner as the changing user, not the requesting admin;
+  no db test yet for the missing translation warning
+- L4a: the `_lan` statements repeat the `?` placeholder for the user and the language in mysql, like the existing
+  `TEXT_USR` where; a positional mysql execute cannot bind that
+- L4a: `word_list_by_names_lan` selects with `WHERE s.word_name IN (...)`, so a list load by names in a language
+  finds only the names of the default language; the single load `word_by_name_lan` already searches the
+  translated names first (`lu`, then `lo`, then `u`, then `s`), and the list load should do the same
+- L4a: the `*_translated` flag is per row since gate 2 (a row of the language exists for the user or the owner),
+  so `word_name_translated`, `plural_translated` and `description_translated` carry the same expression; one flag
+  per row is enough
+- L4a: the change log of an object shows the change of a translation like a change of the object, e.g. the word page of
+  the workflow `wikidata_refresh_wf45` lists `added user description "der körperliche und geistige Zustand…"` without
+  the language; decided by L2a, a translation is no change of the object, so the change log list of an object either
+  leaves the translations out or names their language (`changes.language_id`)
+- L4b: a save from a page with `q=de` (e.g. an api put) still writes the request language into the default row; the
+  edited German name must be saved as the translation
+- for the developer to decide: ß (L2b, `solution_prio.json`) or the Swiss ss (L1d, `de.yaml`) for all German texts;
+  whether a German name must also differ from the English name of another word (L2b followed this stricter rule,
+  e.g. `trillion` → "Billion (Skalierung)", `pre` → "vorab") or only within German (finding 6); the word `mayor` is
+  probably a misspelling of "major" (`mayor column (system)`); the German word names L2b was unsure about (log)
+
+gate 2 fix (2026-12-08), not caused by the language changes: the start page snapshot
+`views_by_id/start_page/1_start_page_details.html` lost the 13 tooltips of the potential loss in about every second
+test run, because a slow api call could send a status line behind its json answer: `application::end_api` writes the
+`system_times` rows of a slow request after the answer, each of these database calls switches the time category, and
+`api_status::send` sent the next due status line; the frontend strips the status lines only before the answer
+(`rest_call::status_split`), so `json_decode` failed and `controller::check_api_msg(null)` dropped the world GDP values
+without a message; reproduced with 22 parallel fresh `valueList` calls, of which 3 ended with `{"api_status":...}`
+
+- fixed: `controller::send_answer` ends the status lines before it sends the answer (`get_response`, `curl_response`
+  and the csv and xml export of `api/json`), and `rest_call::json_of_answer` tells the user `API_ANSWER_UNREADABLE`
+  instead of dropping the answer; tests in `base_ui_tests` next to the status line tests
+- fixed: the formula pages have called the api `formulaLinkList` since 2025-11, which did not exist, so the 404 page was
+  dropped silently; reported as an error, it stopped the save of the same request (`db_object::update` hands the
+  request message to the backend save), so the formula workflows wf15, wf16 and wf37 to wf40 stayed on the confirm
+  view; now `api/formulaLinkList` answers with `formula_link_list::load_by_frm_id` and the readable links
+  (`sandbox_link_list::filter_readable_by`, api test `formula_link_list_by_formula`), and an answer that cannot be
+  read is a warning, which never stops an action
+- open: the five copies of `filter_readable_by` (`sandbox_list_named`, `sandbox_link_list`, `ref_list`,
+  `figure_list`, `sandbox_value_list`) could be one function of `sandbox_list` with a `static` return type
+- open: `ListBase::set_from_json` and `combine_object::set_from_json` pass an answer that cannot be read as null to
+  `api_mapper(array)`, which is a php fatal instead of a message; `phrase_data::load_from_walk` reports an answer that
+  cannot be read as `API_MESSAGE_EMPTY` ("has not returned any response"); `api/config` with the debug time report
+  echoes the report behind the json answer
+- open, cause not found: after each `test/test_part.php` run of 2026-12-08 (12:04 and 12:17) the start page lost the
+  ", ..." of the 13 cells of the effect column (e.g. "GDP per capita change" linked to its own page `m=4&id=1312`
+  instead of the row page `m=2&id=-1578` with ", ..."), for every visitor and every url until about 12:23, and was
+  complete again from 12:25 without any change (four renders); a broken render takes another api path: the first
+  `valueList` of the 15 problems in `ui_list::add_start_page_cache` returns its full answer, but the phrase list loaded
+  next (`phraseList?il=406,...`) has only the phrases of the results, so `$dto->val_lst` holds no usable value, the
+  table finds no value in `value_related_list` and falls back to `child_values` (a second `valueList` with 28 ids),
+  whose values set no `phr_cells_more`; ruled out: an unreadable answer (no `API_ANSWER_UNREADABLE`, the fresh answers
+  decode to `phrases` and `values`), the type lists, the url (`dlp`, `nc`, `q`), a new guest user, a job and a new
+  query plan (`pg_stat_user_tables`); the self-healing points to a time limit, e.g. the cache age `CACHE_TIME`;
+  next step: render the start page with a debug level within 15 minutes after a `test_part` run
 
 #### wave 3: three agents
 
@@ -194,6 +267,8 @@ fixtures and the export baselines of `solution_prio.json`), reviews and commits
 | L3a export | task 5 | `export_json` of `cfg/sandbox/sandbox_named.php` and `cfg/word/word.php`, `openapi/zukunft_com_api.yaml`, the round trip test |
 | L3b triples and views | task 6, the load, import and save of tasks 2 and 3 for `triple` and `view`, the verb name lookup from the yaml of L1d and the generated triple name in a language | `cfg/word/triple.php`, `cfg/word/triple_list.php`, `cfg/verb/verb.php`, `cfg/view/view.php`, their tests |
 | L3c user tables of the other objects | task 7, the first bullet: `language_id` in the key of the other user tables and the default language reads of task 1 for them | the postgres and mysql setup sql (these tables only), the field lists of `formula`, `source`, `component`, `group`, `ref`, `formula_link`, `view_relation` and `term_view` (the `*_db` class where one exists, e.g. `formula_db.php`, `view_relation_db.php`, else the class itself), the unit tests of their sql builders |
+
+| L3d German data of the triples | task 4 for the 194 triples: a translated `name` only for the 115 triples with an explicit name (the generated name of the others is built from the translated from, verb and to), and the description | `src/main/resources/messages/solution_prio.json` only |
 
 gate 3: as gate 1 (the sql fixtures of the other objects change), then commit
 

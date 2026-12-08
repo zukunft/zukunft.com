@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 829 |
-| load until the test script (ms) | 72.64 | 123.60 |
-| test call of the page load (ms) | 86.51 | 134.34 |
-| test call of the edits (ms) | 52.89 | 473.46 |
-| test call of the parts of an edit (ms) |  | 236.92 |
+| load until the test script (ms) | 80.92 | 126.58 |
+| test call of the page load (ms) | 99.67 | 138.69 |
+| test call of the edits (ms) | 73.37 | 489.95 |
+| test call of the parts of an edit (ms) |  | 235.01 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 30.72 |
-| calc recalculate | step | 2.00 | 6.10 |
-| calc read only fields | step | 2.00 | 0.18 |
-| calc warnings | step | 2.00 | 0.04 |
+| calc result panel | step | 2.00 | 35.70 |
+| calc recalculate | step | 2.00 | 4.16 |
+| calc read only fields | step | 2.00 | 0.20 |
+| calc warnings | step | 2.00 | 0.06 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 2.96 |
-| allKinds | function | 240.00 | 2.76 |
-| calculated | function | 890.00 | 1.82 |
-| isPercent | function | 8608.00 | 1.74 |
-| sorted | function | 1740.00 | 1.70 |
-| hasType | function | 21194.00 | 1.56 |
-| unitOf | function | 1152.00 | 1.46 |
-| property | function | 4920.00 | 1.22 |
-| generalEntry | function | 24.00 | 1.14 |
-| scaledUnit | function | 1328.00 | 1.12 |
+| decimalsOf | function | 490.00 | 3.70 |
+| allKinds | function | 240.00 | 3.22 |
+| hasType | function | 21194.00 | 2.16 |
+| isPercent | function | 8608.00 | 1.92 |
+| unitOf | function | 1152.00 | 1.86 |
+| sorted | function | 1740.00 | 1.76 |
+| property | function | 4920.00 | 1.44 |
+| scaledUnit | function | 1328.00 | 1.30 |
+| isPercentEntry | function | 1172.00 | 1.30 |
+| calculated | function | 890.00 | 1.26 |
 
 ## Most time consuming parts of the sample
 

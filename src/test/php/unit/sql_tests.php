@@ -54,8 +54,10 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_sources.php';
 include_once test_paths::CREATE . 'test_sql.php';
+include_once test_paths::CREATE . 'test_triples.php';
 include_once test_paths::CREATE . 'test_views.php';
 include_once test_paths::CREATE . 'test_words.php';
+include_once paths::MODEL_USER . 'user_db.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
@@ -65,7 +67,9 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_triples;
 use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
@@ -316,6 +320,49 @@ class sql_tests
         $qp = $src->sql_delete($sc, $msg, new sql_type_list([sql_type::USER]));
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
         $msg->reset();
+
+        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        $t->subheader($ts . 'statement in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $sc->reset(sql_db::POSTGRES);
+        $lan_ext = sql_creator::SEP . sql_creator::LAN;
+        $lan_join = sql_db::USER_PREFIX . 'words ' . sql_creator::LAN_USR_TBL;
+        $own_join = sql_creator::LAN_OWN_TBL . '.' . user_db::FLD_ID . ' = ' . sql_db::STD_TBL . '.' . user_db::FLD_ID;
+        $trp = new test_triples($t)->triple();
+
+        $test_name = 'a word in a language has an own statement';
+        $qp = $wrd->load_sql_by_id($sc_lan, $wrd->id());
+        $t->assert($test_name, $qp->name, 'word_by_id' . $lan_ext);
+        $test_name = '... that joins the row of the user in the language';
+        $t->assert_text_contains($test_name, $qp->sql, $lan_join);
+        $test_name = '... and the row of the owner, which is the standard translation';
+        $t->assert_text_contains($test_name, $qp->sql, $own_join);
+        $test_name = '... and says if the name has been found in the language';
+        $t->assert_text_contains($test_name, $qp->sql, word_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
+        $test_name = '... and the creator keeps the language after a reset';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd->load_sql_by_id($sc_lan, $wrd->id());
+        $t->assert($test_name, $qp->name, 'word_by_id' . $lan_ext);
+        $test_name = 'the name in a language is selected in the language';
+        $qp = $wrd->load_sql_by_name($sc_lan, word_names::MATH);
+        $t->assert_text_contains($test_name, $qp->sql, sql_creator::LAN_USR_TBL . '.' . word_fields::FLD_NAME . ' = ');
+
+        // negative: the default language and an object without translation read as before
+        $test_name = 'the default language builds the statement of today';
+        $sc_def = new sql_creator();
+        $sc_def->set_language(languages::DEFAULT_ID);
+        $qp_def = $wrd->load_sql_by_id($sc_def, $wrd->id());
+        $qp = $wrd->load_sql_by_id($sc, $wrd->id());
+        $t->assert($test_name, $qp_def->sql, $qp->sql);
+        $test_name = '... with the name of today';
+        $t->assert($test_name, $qp_def->name, $qp->name);
+        $test_name = 'a source in a language reads as before, because it has no row per language';
+        $qp = $src->load_sql_by_id($sc_lan, $src->id());
+        $t->assert_text_not_contains($test_name, $qp->sql, sql_creator::LAN_USR_TBL . '.');
+        $test_name = 'a triple in a language reads as before, because its load is not yet prepared for it';
+        $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
+        $t->assert_text_not_contains($test_name, $qp->name, $lan_ext);
 
         $t->subheader($ts . 'message api mapper');
 

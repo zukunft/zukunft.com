@@ -74,6 +74,7 @@ include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -107,6 +108,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -531,6 +533,7 @@ class import
             triples::EXPECTED_TIME, words::IMPORT], def::FALLBACK_IMPORT_BYTE_PER_SEC);
 
         $size = strlen($json_str);
+        $imp_msg = $this->import_message($msg);
 
         // read the import file
         $this->step_main_start(msg_id::READ, $this->est_time_decode);
@@ -540,18 +543,18 @@ class import
         $this->step_main_end();
 
         if ($json_array == null) {
-            $msg->add(msg_id::JSON_DECODE,
+            $imp_msg->add(msg_id::JSON_DECODE,
                 [msg_id::VAR_JSON_TEXT => $json_str]);
         } else {
 
             // analyse the import file
             $this->step_main_start(msg_id::COUNT, $this->est_time_create);
-            $dto = $this->get_data_object($json_array, $msg, $size);
+            $dto = $this->get_data_object($json_array, $imp_msg, $size);
             $this->step_main_end();
 
             // write to the database
             $this->step_main_start(msg_id::SAVE, $this->est_time_store);
-            $dto->save($msg, $this);
+            $dto->save($imp_msg, $this);
             $this->counts = $dto->counts_by_table();
             $this->step_main_end();
 
@@ -560,10 +563,26 @@ class import
         }
 
         // show the import result
-        $this->end($msg, $size, $store_per_sec);
+        $this->end($imp_msg, $size, $store_per_sec);
+        $msg->merge($imp_msg);
 
         $sys->times->switch();
         return $msg->is_ok();
+    }
+
+    /**
+     * the message of an import: a buffer in the default language, because the names of an import file are in the
+     * default language and its translations are explicit, so an upload from a page with ?q=de must not compare the
+     * file with the German texts; the message of the request keeps its language for the rest of the request
+     *
+     * @param user_message $msg the message of the request e.g. with the language of the page
+     * @return user_message the buffer of the import, which the caller merges into $msg after the import
+     */
+    function import_message(user_message $msg): user_message
+    {
+        $imp_msg = $msg->clone_reset(); // a buffer in the default language, merged by the caller after the import
+        $imp_msg->lan_id = languages::DEFAULT_ID;
+        return $imp_msg;
     }
 
     /**
@@ -667,17 +686,19 @@ class import
 
         // the work of the import itself; the database steps are counted in their own sections
         $sys->times->switch(system_time_type::IMPORT);
+        $imp_msg = $this->import_message($msg);
         $json_array = json_decode($json_str, true);
         if ($json_array == null) {
             if ($json_str != '') {
-                $msg->add(msg_id::JSON_DECODE_FAILED, [msg_id::VAR_JSON_TEXT => $json_str]);
+                $imp_msg->add(msg_id::JSON_DECODE_FAILED, [msg_id::VAR_JSON_TEXT => $json_str]);
             } else {
-                $msg->add_id(msg_id::JSON_STRING_EMPTY);
+                $imp_msg->add_id(msg_id::JSON_STRING_EMPTY);
             }
         } else {
-            $this->put($json_array, $msg);
+            $this->put($json_array, $imp_msg);
             $this->drop_cached_answers();
         }
+        $msg->merge($imp_msg);
         // no step runs anymore, so the note timer has nothing to show or to repeat
         $this->end_notes();
         $sys->times->switch();

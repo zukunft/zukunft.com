@@ -639,6 +639,48 @@ incumbents whose reputation is contested. The data ships as part of the product;
 the names we pick should not endorse bad actors. The same applies to people,
 products and sources.
 
+### Translations
+
+The `name`, `description` and (for a word) `plural` of an object are in the
+default language, English. The texts in another language are an object
+`translations` keyed by the `code_id` of the language in `languages.csv`
+(`de`, `en_us`, the same as the url var `q`), never the `wikimedia_code`, which
+is not unique:
+
+```json
+{
+  "name": "problem",
+  "description": "A problem is ...",
+  "translations": {
+    "de": {
+      "name": "Problem",
+      "description": "Ein Problem ist ..."
+    }
+  }
+}
+```
+
+- an entry holds only the texts: `name` and `description`, for a word also
+  `plural`; any other field, an unknown code and the default language `en` as a
+  key are reported and the entry is not imported
+- one entry per language: a language given twice is reported by the duplicate
+  key check of the import (`json_key_scan`), because the decode would keep only
+  the last one
+- a language that the file does not name keeps its translation; an empty entry
+  (`"de": {}`) removes the translation of the importing user
+- who writes the standard: the row of the **owner** of the object in its user
+  table (e.g. `user_words` with the language) is the standard translation, so
+  the import of the seed by the system user and of a use case by its owner
+  writes the standard; another user gets an own row only if the texts differ
+  from the standard, and a row that equals the standard is removed again, but
+  the row of the owner never; a change of the owner moves the standard
+  translations to the new owner
+- a translated name is unique within its language like the English name within
+  the terms (checked within the words until triples, formulas and verbs can be
+  translated); the change log names the language (`changes.language_id`)
+- a name without translation is shown in English and written once to the
+  system log as a warning, so that the missing translations can be listed
+
 ## Triples
 
 A triple combines two phrases with a verb:

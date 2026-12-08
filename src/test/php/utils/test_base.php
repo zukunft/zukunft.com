@@ -2583,16 +2583,14 @@ class test_base
         // check the Postgres query syntax
         $sc = new sql_creator(sql_db::POSTGRES);
         $name = $class . '_view';
-        $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
         $actual_sql = $usr_obj->sql_view($sc, $class);
-        $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+        $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
 
         // ... and check the MySQL query syntax
-        if ($result) {
+        if ($result or test_files::AUTO_UPDATE_TEST_FILES) {
             $sc->reset(sql_db::MYSQL);
-            $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
             $actual_sql = $usr_obj->sql_view($sc, $class);
-            $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+            $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
         }
         return $result;
     }
@@ -2611,16 +2609,14 @@ class test_base
         // check the Postgres query syntax
         $sc = new sql_creator(sql_db::POSTGRES);
         $name = $class . '_view';
-        $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
         $actual_sql = $usr_obj->sql_view_link($sc, $usr_obj::FLD_LST_VIEW);
-        $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+        $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
 
         // ... and check the MySQL query syntax
-        if ($result) {
+        if ($result or test_files::AUTO_UPDATE_TEST_FILES) {
             $sc->reset(sql_db::MYSQL);
-            $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
             $actual_sql = $usr_obj->sql_view_link($sc, $usr_obj::FLD_LST_VIEW);
-            $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+            $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
         }
         return $result;
     }

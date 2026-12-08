@@ -46,7 +46,8 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
  * step that runs and the seconds so far, and again after each further target period until the answer, so that
  * the client can show the user what the call does; a status line is one json object in one line without data,
  * and only a client that asks for them by the header api::STATUS_HEADER gets them, so that every other client
- * gets the same answer as before; a fast call sends none; shared, because the backend sends them for an api call
+ * gets the same answer as before; a fast call sends none; the status lines end with the answer (controller::send_answer),
+ * because a status line behind the answer makes it unreadable; shared, because the backend sends them for an api call
  * and the html frontend for the pdf of the calculator editor
  */
 class api_status

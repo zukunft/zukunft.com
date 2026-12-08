@@ -508,6 +508,8 @@ class files
     CONST string IMPORT_VALUE_SOURCE_NOT_A_NAME = test_paths::IMPORT_INCONSISTENCY . 'value_source_not_a_name';
     CONST string IMPORT_REFS_NOT_A_LIST = test_paths::IMPORT_INCONSISTENCY . 'phrase_refs_not_a_list';
     CONST string IMPORT_VERSION_NEWER_TEST = test_paths::IMPORT_INCONSISTENCY . 'version_newer_test' . self::JSON;
+    // a json key given twice, which the import refuses before the decode keeps only the last of the two
+    CONST string IMPORT_TRANSLATION_LANGUAGE_DOUBLE = test_paths::IMPORT_INCONSISTENCY . 'translation_language_double' . self::JSON;
     CONST string IMPORT_TRIPLE_LINK_RENAME_1 = test_paths::IMPORT . 'triple_link_rename_1';
     CONST string IMPORT_TRIPLE_LINK_RENAME_2 = test_paths::IMPORT . 'triple_link_rename_2';
     CONST string IMPORT_TRIPLE_DESCRIPTION_1 = test_paths::IMPORT . 'triple_description_1';

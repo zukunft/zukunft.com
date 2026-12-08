@@ -595,6 +595,13 @@
             order of section preloaded has difference at type_code_id should be before type_name,
             order of section load sql has difference at load_sql should be before load_sql_user_changes
 \-- word
+    \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
+             in /word/word.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be construct a
+            nd map in /word/word.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /word/word.php
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be construct and
+             map in /word/word.php
     \-- update_usage - section for function update_usage not yet defined that it should be related in /word/word.php
     \-- calc_usage - section for function calc_usage is expected to be ui support in /word/word.php
     \-- load_related - section for function load_related is expected to be load in /word/word.php
@@ -1306,6 +1313,10 @@
     \-- set_name - section for function set_name is expected to be set and get in /db/sql_creator.php
     \-- name - section for function name is expected to be debug in /db/sql_creator.php
     \-- set_usr - section for function set_usr is expected to be set and get in /db/sql_creator.php
+    \-- set_language - section for function set_language is expected to be set and get in /db/sql_creator.php
+    \-- log_language - section for function log_language is expected to be log in /db/sql_creator.php
+    \-- add_language - section for function add_language not yet defined that it should be basic interface function for 
+            the private class parameter in /db/sql_creator.php
     \-- set_fields - section for function set_fields is expected to be set and get in /db/sql_creator.php
     \-- set_fields_dummy - section for function set_fields_dummy is expected to be set and get in /db/sql_creator.php
     \-- set_fields_num_dummy - section for function set_fields_num_dummy is expected to be set and get in /db/sql_creato
@@ -1377,6 +1388,8 @@
             l_creator.php
     \-- has_language_key - section for function has_language_key not yet defined that it should be internal where in /db
             /sql_creator.php
+    \-- sql_delete_translations - section for function sql_delete_translations not yet defined that it should be interna
+            l where in /db/sql_creator.php
     \-- key_match - section for function key_match not yet defined that it should be internal where in /db/sql_creator.p
             hp
     \-- get_order - section for function get_order is expected to be set and get in /db/sql_creator.php
@@ -2564,6 +2577,8 @@
             rocess for continuous timestamp reporting in /import/import.php
     \-- put_json - section for function put_json not yet defined that it should be use to apply the time of the parent p
             rocess for continuous timestamp reporting in /import/import.php
+    \-- import_message - section for function import_message not yet defined that it should be use to apply the time of 
+            the parent process for continuous timestamp reporting in /import/import.php
     \-- put_upload - section for function put_upload not yet defined that it should be use to apply the time of the pare
             nt process for continuous timestamp reporting in /import/import.php
     \-- put_json_direct - section for function put_json_direct not yet defined that it should be use to apply the time o
@@ -2721,11 +2736,21 @@
              in /language/language_form.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
             j
+\-- translation
+    \-- log_missing - section for function log_missing is expected to be log in /language/translation.php
+    \-- load_sql_open_log - section for function load_sql_open_log is expected to be load sql in /language/translation.p
+            hp
+\-- translation_list
+    \-- add - section for function add not yet defined that it should be modify in /language/translation_list.php
+    \-- lst - section for function lst not yet defined that it should be info in /language/translation_list.php
+    \-- get - section for function get not yet defined that it should be info in /language/translation_list.php
 \-- change
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /log/change.
             php
     \-- load_sql - section for function load_sql is expected to be load sql in /log/change.php
     \-- load_sql_by_user - section for function load_sql_by_user is expected to be load sql in /log/change.php
+    \-- load_sql_by_field_row_and_language - section for function load_sql_by_field_row_and_language is expected to be l
+            oad sql in /log/change.php
     \-- use_type_id - section for function use_type_id not yet defined that it should be info in /log/change.php
     \-- sql_type - section for function sql_type not yet defined that it should be sql write in /log/change.php
     \-- sql_sub_type - section for function sql_sub_type not yet defined that it should be sql write in /log/change.php
@@ -3219,6 +3244,8 @@
     \-- row_mapper_typ_obj - section for function row_mapper_typ_obj not yet defined that it should be construct and map
              in /ref/ref_type.php
     \-- api_mapper - section for function api_mapper is expected to be construct and map in /ref/ref_type.php
+    \-- order error - order of section construct and map has difference at import_mapper should be before row_mapper_typ
+            _obj
 \-- ref_type_list
     \-- load_dummy - section for function load_dummy is expected to be load in /ref/ref_type_list.php
     \-- default_id - section for function default_id not yet defined that it should be database link in /ref/ref_type_li
@@ -3280,6 +3307,7 @@
             d if one formula has been updated in /result/result_list.php
     \-- order error - order of section load has difference at load_sql_by_ids should be before load
 \-- sandbox
+    \-- is_translation - section for function is_translation is expected to be info in /sandbox/sandbox.php
     \-- row_mapper_usr - section for function row_mapper_usr not yet defined that it should be construct and map in /san
             dbox/sandbox.php
     \-- row_mapper_std - section for function row_mapper_std not yet defined that it should be construct and map in /san
@@ -3459,12 +3487,12 @@
             andbox/sandbox.php
     \-- chk_owner - section for function chk_owner not yet defined that it should be check functions in /sandbox/sandbox
             .php
-    \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_usr,
-            order of section set and get has difference at set_share should be before set_from_api,
+    \-- order error - order of section construct and map has difference at row_mapper_sandbox should be before is_transl
+            ation,order of section set and get has difference at set_share should be before set_from_api,
             order of section info has difference at delta should be before diff_msg
 \-- sandbox_code_id
     \-- delta - section for function delta is expected to be del in /sandbox/sandbox_code_id.php
-    \-- order error - order of section info has difference at diff_msg should be before is_similar
+    \-- order error - order of section info has difference at diff_msg should be before is_same
 \-- sandbox_link
     \-- clone_all - section for function clone_all not yet defined that it should be construct and map in /sandbox/sandb
             ox_link.php
@@ -3540,13 +3568,15 @@
             update a link guard in /sandbox/sandbox_link.php
     \-- link_id - section for function link_id is expected to be link in /sandbox/sandbox_link.php
     \-- order error - order of section construct and map has difference at api_mapper should be before clone_reset,
-            order of section info has difference at is_valid should be before db_ready
+            order of section info has difference at db_ready should be before is_same
 \-- sandbox_link_list
     \-- add - section for function add not yet defined that it should be modify in /sandbox/sandbox_link_list.php
     \-- add_link - section for function add_link not yet defined that it should be modify in /sandbox/sandbox_link_list.
             php
     \-- add_link_by_key - section for function add_link_by_key not yet defined that it should be modify in /sandbox/sand
             box_link_list.php
+    \-- filter_readable_by - section for function filter_readable_by not yet defined that it should be filter in /sandbo
+            x/sandbox_link_list.php
 \-- sandbox_link_named
     \-- name - section for function name is expected to be debug in /sandbox/sandbox_link_named.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /sandbox/sandb
@@ -3571,7 +3601,8 @@
     \-- log_last_field_msg - section for function log_last_field_msg is expected to be log in /sandbox/sandbox_link_name
             d.php
     \-- is_named_obj - section for function is_named_obj is expected to be info in /sandbox/sandbox_link_named.php
-    \-- order error - order of section set and get has difference at set_description should be before name_or_null
+    \-- order error - order of section set and get has difference at set_description should be before name_or_null,
+            order of section info has difference at is_same should be before needs_db_update
 \-- sandbox_list
     \-- load_sql_names - section for function load_sql_names is expected to be load sql in /sandbox/sandbox_list.php
     \-- add_obj - section for function add_obj not yet defined that it should be modify in /sandbox/sandbox_list.php
@@ -3815,6 +3846,8 @@
             x_multi,order of section set and get has difference at exclude should be before set_from_api,
             order of section info has difference at diff_msg should be before has_id
 \-- sandbox_named
+    \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
+             in /sandbox/sandbox_named.php
     \-- name - section for function name is expected to be debug in /sandbox/sandbox_named.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /sandbox/sandb
             ox_named.php
@@ -3825,6 +3858,18 @@
             d.php
     \-- load_standard_by_name - section for function load_standard_by_name is expected to be load in /sandbox/sandbox_na
             med.php
+    \-- save - section for function save is expected to be save in /sandbox/sandbox_named.php
+    \-- save_translations - section for function save_translations is expected to be save in /sandbox/sandbox_named.php
+    \-- take_ownership - section for function take_ownership not yet defined that it should be translation in /sandbox/s
+            andbox_named.php
+    \-- translation_object - section for function translation_object not yet defined that it should be translation in /s
+            andbox/sandbox_named.php
+    \-- set_translation - section for function set_translation is expected to be set and get in /sandbox/sandbox_named.p
+            hp
+    \-- translation_from_row - section for function translation_from_row not yet defined that it should be translation i
+            n /sandbox/sandbox_named.php
+    \-- translation_db_fields - section for function translation_db_fields not yet defined that it should be translation
+             in /sandbox/sandbox_named.php
     \-- can_be_ready - section for function can_be_ready is expected to be check in /sandbox/sandbox_named.php
     \-- db_ready - section for function db_ready is expected to be check in /sandbox/sandbox_named.php
     \-- is_valid - section for function is_valid is expected to be check in /sandbox/sandbox_named.php
@@ -4477,6 +4522,8 @@
     \-- get_ready - section for function get_ready is expected to be save helper in /word/triple_list.php
     \-- order error - order of section load has difference at load_by_ids should be before load_names
 \-- word_list
+    \-- translate_words - section for function translate_words not yet defined that it should be load in /word/word_list
+            .php
     \-- load_user_changes_sql - section for function load_user_changes_sql is expected to be load in /word/word_list.php
     \-- load - section for function load not yet defined that it should be load sql in /word/word_list.php
     \-- load_linked_words - section for function load_linked_words is expected to be load in /word/word_list.php
@@ -5009,6 +5056,10 @@
                  because it says more
     \-- load_sql_by_user
         \-- change - create an SQL statement to retrieve a change long entry by the changing user
+    \-- load_by_field_row_and_language
+        \-- change - load the last change of a field of a row in a language e.g. the removal of a German name
+    \-- load_sql_by_field_row_and_language
+        \-- change - create an SQL statement to retrieve the last change of a field of a row in a language
     \-- load_by_user_sql
         \-- change - create the SQL statement to retrieve the parameters of the change log by name
     \-- load_by_field_row
@@ -5132,7 +5183,6 @@
         \-- ip_range - import an ip range from an imported json object
     \-- export_json
         \-- component_link_list - create an array with the export json fields
-        \-- ref_type - create an array with the export json fields
         \-- sandbox_list - create an array with one export json array for each list item
         \-- ip_range - create an array with the export json fields
         \-- value_geo - create an array with the export json fields
@@ -5162,6 +5212,7 @@
         \-- element_list - add one formula element to the list and keep the order (contrary to the parent function)
         \-- export_type_list - add a type to the list
         \-- figure_list - add one figure to the figure list, but only if it is not yet part of the figure list
+        \-- translation_list - add or replace the translation of its language
         \-- change_log_list - add one change log entry to the change list
         \-- sandbox_link_list - add a link based on parts to this list without saving it to the database
         \-- sandbox_value_list - add one value to the value list, but only if it is not yet part of the list
@@ -5305,6 +5356,14 @@
         \-- sandbox_value_list - reports the difference to the given value list as a human-readable messages
     \-- has
         \-- type_list - return a user-specific type name based on the database row id
+    \-- 2
+        \-- translation_list - @param int $lan_id the database id of the language
+    \-- is_empty
+        \-- translation - @return bool true if no text is set, which removes the translation of the user
+        \-- translation_list - @return bool true if the list has no translation
+    \-- is_same
+        \-- translation - @param translation|null $trl the translation to compare with e.g. the standard translation of 
+                the owner
     \-- use_type_id
         \-- change - create an array for the api json message
     \-- first_msg
@@ -5391,6 +5450,7 @@
         \-- system_object - always set the user because someone must always have requested to create the list
         \-- type_list - @param bool $usr_can_add true if some types might not yet have a code id
         \-- type_lists - 
+        \-- translation - @param int $lan_id the database id of the language of the texts
         \-- change_log - always set the user because a change log list is always user-specific
         \-- text_log - 
         \-- phrase_types - @param bool $usr_can_add true by default to allow searching by name for new added phrase type
@@ -5411,7 +5471,6 @@
         \-- combine_named - set the object vars of a phrase or term to the neutral initial value
         \-- db_cache - clear all cache object values e.g. to detect the changed fields
         \-- db_cache_page - clear all cache page object values e.g. to detect the changed fields
-        \-- ref_type - set the vars of this reference type object to the default values
         \-- source_type - set the vars of this source type object to the default values
         \-- sandbox_predicated_link - reset the type of the link object
         \-- ip_range - 
@@ -5444,17 +5503,18 @@
         \-- user_log_sum - map one row of the summed sessions of a user
     \-- row_mapper_multi
         \-- db_object_multi - map the database fields to the object fields
+    \-- import_mapper
+        \-- translation - set the texts of this translation from one entry of the json "translations" object
+        \-- translation_list - set the translations from the json "translations" object of an import,
+                 which is keyed by the language code
+        \-- ip_range - set the vars of this ip range object based on the given json without writing to the database
     \-- load_dummy
         \-- phrase_types - fill the list for the unit tests from db_code_links/phrase_types.csv,
     \-- default_id
         \-- phrase_types - @return int the database id of the default word type
     \-- row_mapper_typ_obj
-        \-- ref_type - fill the reference type object vars based on an array of fields from the database
         \-- source_type - fill the source type object vars based on an array of fields from the database or the code lin
                 k csv
-    \-- import_mapper
-        \-- ref_type - function to import the core reference type values from a json string
-        \-- ip_range - set the vars of this ip range object based on the given json without writing to the database
 \-- set and get
     \-- set_db_type
         \-- sql_creator - set the database type and reset the object
@@ -5680,6 +5740,13 @@
         \-- sql_creator - set the query name for the prepared query
     \-- set_usr
         \-- sql_creator - set the user id of the user who has requested the database access
+    \-- set_language
+        \-- sql_creator - set the language of the request for the next statements of this creator;
+    \-- log_language
+        \-- sql_creator - @return int|null the language of the change log of a translation or null for the default langu
+                age
+    \-- add_language
+        \-- sql_creator - read the texts of the next statement in the language set by set_language,
     \-- set_fields
         \-- sql_creator - define the fields that should be returned in a select query
     \-- set_fields_dummy
@@ -5772,6 +5839,9 @@
 \-- internal where
     \-- has_language_key
         \-- sql_creator - @param string $class the class of a sandbox object e.g. word::class
+    \-- sql_delete_translations
+        \-- sql_creator - the part of the delete function of an object that deletes its translations of every user and l
+                anguage,
     \-- key_match
         \-- sql_creator - the case-sensitive match of the key of a phrase within a group id (see sql_par_type::LIKE_KEY)
                 :
@@ -5886,7 +5956,6 @@
         \-- list_db_read - create the api json message string for this list
     \-- api_mapper
         \-- sql_message - fill the vars with this database message object based on the given api json array
-        \-- ref_type - function to import the core reference type values from a json string
     \-- api_json_array
         \-- element - create an array for the api json creation
         \-- combine_object - create an array for the api json message
@@ -5901,7 +5970,6 @@
         \-- change_log_list - create the api json array with one entry per change so that the frontend
         \-- change_value - create an array for the api json message
         \-- ref_list - @param string $code_id the code id of the reference type e.g. ref_types::WIKIPEDIA
-        \-- ref_type - TODO Prio 2 use parent function for setting the name, ...
         \-- list_db_read - create an array for the api json message
         \-- system_time - create an array for the api json creation e.g. of the slow requests for the admin dashboard
         \-- user_log_sum - @return array the summed sessions of the user for the api json message to the admin dashboard
@@ -6160,7 +6228,6 @@
         \-- element - to get a list of all database fields that might be changed,
         \-- db_cache - get a list of all database fields that might be changed
         \-- db_cache_page - get a list of all database fields that might be changed
-        \-- ref_type - get a list of all database fields that might be changed
         \-- source_type - get a list of all database fields that might be changed
         \-- ip_range - get a list of all database fields that might be changed
         \-- system_time - @param sql_type_list $sc_par_lst not used, because the fields are the same for all writes
@@ -6169,7 +6236,6 @@
         \-- element - get a list of database field names, values and types that have been updated
         \-- db_cache - get a list of database field names, values and types that have been updated
         \-- db_cache_page - get a list of database field names, values and types that have been updated
-        \-- ref_type - get a list of database field names, values and types that have been updated
         \-- source_type - get a list of database field names, values and types that have been updated
         \-- ip_range - get a list of database field names, values and types that have been updated
         \-- system_time - get the database field names, values and types that differ from the given row
@@ -6239,6 +6305,9 @@
         \-- element_list - remove all duplicate links from this list
     \-- phrases
         \-- expression - get the phrases that are user to calculate the expression result
+    \-- filter_readable_by
+        \-- sandbox_link_list - drop the links the requesting user may not read,
+                 so a list returned by the api never discloses
 \-- export
     \-- export_json
         \-- phrase_data - all data of one phrase in the import format with the database id of each object
@@ -6543,6 +6612,9 @@
         \-- import - drop a zukunft.com yaml object to the database
     \-- put_json
         \-- import - drop a zukunft.com json message object to the database
+    \-- import_message
+        \-- import - the message of an import: a buffer in the default language,
+                 because the names of an import file are in the
     \-- put_upload
         \-- import - import the json file that a user has uploaded on the import view as the requesting user,
                  like the put of
@@ -6599,6 +6671,13 @@
         \-- update_put - save the changes of an update put message and create the answer for the api
     \-- put
         \-- update_put - save the changes of an update put message
+\-- missing translation
+    \-- log_missing
+        \-- translation - write a name that is shown in the default language, because it has no translation,
+                 once to the system log,
+    \-- load_sql_open_log
+        \-- translation - create the sql statement to find a warning of the system log that is not yet resolved by its t
+                ext
 \-- format
     \-- dsp
         \-- change - @return string the current change as a human-readable text

@@ -98,6 +98,8 @@ include_once paths::MODEL_HELPER . 'type_object.php';
 //include_once paths::MODEL_FORMULA . 'formula_db.php';
 //include_once paths::MODEL_FORMULA . 'formula_link.php';
 //include_once paths::MODEL_FORMULA . 'formula_link_type.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 //include_once paths::MODEL_LOG . 'change_link.php';
@@ -119,6 +121,7 @@ include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_WORD . 'word.php';
 //include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
@@ -156,6 +159,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id_user;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
@@ -175,6 +179,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
@@ -268,6 +273,9 @@ class sandbox extends db_object_seq_id_user
     // but for calculation, use and display an excluded should not be used
     // when loading the word and saving the excluded field is handled as a normal user sandbox field,
     // but for calculation, use and display an excluded should not be used
+    // the language of the texts; another than the default makes this object the translation written to the user row
+    // of the language (docs/llm/json_structure.md "Translations")
+    public int $lan_id = languages::DEFAULT_ID;
 
     /*
      * dummy var because many child objects use a type_id and to enable to add the common code here
@@ -320,11 +328,20 @@ class sandbox extends db_object_seq_id_user
         $this->set_share_id(null);
         $this->set_protection_id(null);
         $this->excluded = null;
+        $this->lan_id = languages::DEFAULT_ID;
         // TODO Prio 2 move to the objects that actually use the type
         $this->type_id = null;
         if ($keep_user) {
             $this->set_user($usr);
         }
+    }
+
+    /**
+     * @return bool true if this object holds the texts of another language than the default, so it is a translation
+     */
+    function is_translation(): bool
+    {
+        return $this->lan_id != languages::DEFAULT_ID;
     }
 
     /**
@@ -1382,6 +1399,7 @@ class sandbox extends db_object_seq_id_user
 
         $sc->set_class($sbx::class);
         $sc->set_name($qp->name);
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields($sbx::FLD_NAMES);
         $sc->set_usr_fields($sbx::FLD_NAMES_USR);
@@ -1772,6 +1790,8 @@ class sandbox extends db_object_seq_id_user
             $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
         }
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::CONST_OR_NULL);
+        // a translation does not change the object, so it never keeps the owner from changing the standard
+        $sc->add_where_default_language();
         $qp->sql = $sc->sql();
 
         $qp->par = $sc->get_par();
@@ -1828,6 +1848,8 @@ class sandbox extends db_object_seq_id_user
             user_db::FLD_ID);
         $sc->add_where($this->id_field(), $this->id());
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        // a translation does not change the object and would list the user once more
+        $sc->add_where_default_language();
 
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -1865,6 +1887,8 @@ class sandbox extends db_object_seq_id_user
             user_db::FLD_ID);
         $sc->add_where($this->id_field(), $ids);
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        // like load_sql_of_users_that_changed a translation does not count as a change
+        $sc->add_where_default_language();
 
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -3741,6 +3765,28 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * the common part of a write statement and its language: a translation has an own statement name
+     * and writes only the user row of its language (sql_creator::and_language) with the language in the change log
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
+     * @param string $ext the name extension e.g. of the changed fields
+     * @return sql_par with the name of the statement set
+     */
+    protected function sql_common(
+        sql_creator   $sc,
+        sql_type_list $sc_par_lst = new sql_type_list(),
+        string        $ext = ''): sql_par
+    {
+        if ($this->is_translation()) {
+            $ext .= sql_creator::SEP . sql_creator::LAN;
+        }
+        $qp = parent::sql_common($sc, $sc_par_lst, $ext);
+        $sc->set_language($this->lan_id);
+        return $qp;
+    }
+
+    /**
      * create the sql statement to insert a sandbox object in the database
      * always all fields are included in the query to be able to remove overwrites with a null value
      * overwritten by link objects
@@ -3842,6 +3888,10 @@ class sandbox extends db_object_seq_id_user
                 $qp->sql = $sc->create_sql_delete(
                     [$this->id_field(), user_db::FLD_ID], [$this->id(), $this->get_user_id()], $sc_par_lst_used);
                 $par_lst[] = $this->get_user_id();
+                // the language of a translation is the last parameter (sql_creator::and_language)
+                if ($this->is_translation()) {
+                    $par_lst[] = $this->lan_id;
+                }
             } else {
                 $qp->sql = $sc->create_sql_delete($this->id_field(), $this->id(), $sc_par_lst_used);
             }
@@ -4026,10 +4076,16 @@ class sandbox extends db_object_seq_id_user
                 sql_par_type::INT_SMALL);
         }
 
+        // the language of a translation selects the user row to delete and is part of the change log entry
+        if ($this->is_translation()) {
+            $fvt_lst_out->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
+
         // create the insert log statement
         $sc_log = clone $sc;
         if ($this->is_named_obj()) {
             $log = new change($this->get_user());
+            $log->language_id = $sc->log_language();
             $log->set_class($this::class, $msg);
             $log->set_field($name_fld, $msg);
             $log->old_value = $this->name();
@@ -4071,6 +4127,16 @@ class sandbox extends db_object_seq_id_user
                 $id_fld, $id_val, $sc_par_lst_usr);
             // add the deleting of the user overwrites to the function body
             $sql .= ' ' . $qp_del_usr->sql . ' ';
+            // the translations of every user keep the foreign key to the standard row, so they go with it, each logged
+            if ($sc->has_language_key($this::class)) {
+                $fld_id_fld = sql::FLD_LOG_FIELD_PREFIX . $name_fld . sql::NAME_EXT_USER;
+                $usr_table_id = $sc->table_id($this::class, new sql_type_list([sql_type::USER]));
+                $fvt_lst_out->add_field(
+                    $fld_id_fld,
+                    $sys->typ_lst->cng_fld->id($usr_table_id . $name_fld),
+                    sql_par_type::INT_SMALL);
+                $sql .= ' ' . $sc_user->sql_delete_translations($name_fld, $fld_id_fld) . ' ';
+            }
         }
 
         // create the actual delete or exclude statement
@@ -4346,6 +4412,10 @@ class sandbox extends db_object_seq_id_user
             $sys->typ_lst->cng_act->id(change_actions::ADD),
             type_object::FLD_ID_SQL_TYP
         );
+        // the language of a translation is a key field of its user row and part of every change log entry
+        if ($this->is_translation()) {
+            $fvt_lst->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
         if ($this->is_link_obj()) {
             // TODO Prio 2 add the linked objects with names to the log entry
             $lib = new library();
@@ -4445,13 +4515,20 @@ class sandbox extends db_object_seq_id_user
             $qp_log = $sc->sql_func_log($this::class, $this->get_user(), $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
             $sql .= ' ' . $qp_log->sql;
             $par_lst_out->add_list($qp_log->par_fld_lst);
+            if ($this->is_translation()) {
+                $par_lst_out->add($fvt_lst->get(language::FLD_ID, $msg));
+            }
         }
 
         if ($msg->is_ok()) {
             if (!$sc_par_lst->is_call_only()) {
                 if ($usr_tbl) {
-                    // insert a new row in the user table
-                    $fld_lst_ex_log_and_key = array_merge([$this->id_field(), user_db::FLD_ID], $fld_lst_ex_log);
+                    // insert a new row in the user table, for a translation with its language
+                    $key_fld_lst = [$this->id_field(), user_db::FLD_ID];
+                    if ($this->is_translation()) {
+                        $key_fld_lst[] = language::FLD_ID;
+                    }
+                    $fld_lst_ex_log_and_key = array_merge($key_fld_lst, $fld_lst_ex_log);
                     // without the fields that define the link, but e.g. with the external key of a reference
                     if ($this->is_link_obj()) {
                         $fld_lst_ex_log_and_key = array_diff($fld_lst_ex_log_and_key, $this->link_key_fields());
@@ -4697,6 +4774,10 @@ class sandbox extends db_object_seq_id_user
         $qp_log = $sc->sql_func_log_update($this::class, $this->get_user(), $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
         $sql .= ' ' . $qp_log->sql;
         $par_lst_out->add_list($qp_log->par_fld_lst);
+        // the language of a translation selects the user row to update and is part of every change log entry
+        if ($this->is_translation()) {
+            $par_lst_out->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
 
         // the removal is logged only by the update that excludes the row, not e.g. by the reorder of an excluded link
         $is_excluded_now = ($this->is_excluded() and $fvt_lst->has_name(fields::FLD_EXCLUDED));

@@ -61,6 +61,8 @@ the object structure is:
 ├── json_key_scan - $jks - find the keys that are used twice in one object of a raw json text
 ├── known_phrases - $knw - the words and triples of the main data that a converter uses as they are
 ├── update_put - $upd - save the changes of an update put message with the database ids
+├── translation - $trl - the texts of a named object in one other language
+├── translation_list - $trl_lst - the texts of a named object in the other languages
 ├── change_table_field - helper class to create the database view with the log table and field name
 ├── text_log - object to handle standard io logging
 ├── phr_ids - helper class for phrase id lists

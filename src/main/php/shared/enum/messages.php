@@ -2396,6 +2396,8 @@ enum messages: string
     case CALC_EDITOR_PHRASE_NOT_FOUND = 'calc_editor_phrase_not_found';
     // a list answer with each phrase once names a phrase id that its phrase list does not contain
     case API_PHRASE_ID_MISSING = 'api_phrase_id_missing';
+    // the answer of an api call cannot be read as json, e.g. because a status line follows it
+    case API_ANSWER_UNREADABLE = 'api_answer_unreadable';
     case CALC_EDITOR_VERB_UNKNOWN = 'calc_editor_verb_unknown';
     case CALC_EDITOR_READ_FAILED = 'calc_editor_read_failed';
     case CALC_EDITOR_ENTER_NAME = 'calc_editor_enter_name';
@@ -4185,6 +4187,15 @@ enum messages: string
     case VERB_NAME_PLURAL_ALTERNATIVE_FOLLOW = 'verb_name_plural_alternative_follow';
     case VERB_NAME_REVERSE_ALTERNATIVE_FOLLOW = 'verb_name_reverse_alternative_follow';
     case VERB_NAME_PLURAL_REVERSE_ALTERNATIVE_FOLLOW = 'verb_name_plural_reverse_alternative_follow';
+
+    // the translations of a named object (docs/llm/json_structure.md "Translations")
+    // the system log text of a name that is shown in the default language, because it has no translation
+    case TRANSLATION_MISSING = 'translation_missing';
+    case IMPORT_TRANSLATIONS_NOT_AN_OBJECT = 'import_translations_not_an_object';
+    case IMPORT_TRANSLATION_LANGUAGE_UNKNOWN = 'import_translation_language_unknown';
+    case IMPORT_TRANSLATION_DEFAULT_LANGUAGE = 'import_translation_default_language';
+    case IMPORT_TRANSLATION_FIELD_NOT_ALLOWED = 'import_translation_field_not_allowed';
+    case TRANSLATION_NAME_USED = 'translation_name_used';
 
     public const array FORM_TYPE_SELECTOR_LABELS_SORT_BY_ALPHA_WITH_DEFAULT = [
         self::FORM_SELECT_PHRASE_TYPE,

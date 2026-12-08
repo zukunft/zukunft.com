@@ -38,11 +38,19 @@ use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
+include_once paths::DB . 'sql_type.php';
+include_once paths::DB . 'sql_type_list.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
+include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_FORMULA . 'formula_link.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_USER . 'user_db.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_WORD . 'triple.php';
@@ -60,12 +68,20 @@ include_once test_paths::CONST . 'formula_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
@@ -404,6 +420,9 @@ class word_write_tests
         $target = 'A word with the name "'.word_names::TEST_ADD.'" already exists. Please use another word name.';
         $t->assert($test_name, $result, $target, $t::TIMEOUT_LIMIT_DB);
         $msg->reset();
+
+        // before the owner tests, which set the owner of the standard row back to the first user
+        $this->assert_translations($t, $ts);
 
         // before the protection tests, because the admin protection would also protect the owner of the standard row
         $t->subheader($ts . 'owner');
@@ -797,6 +816,179 @@ class word_write_tests
      * @param word $wrd the word that is expected to be no longer used
      * @return string the objects that still use the word, empty if nothing uses it
      */
+    /**
+     * the translation of a word: the owner writes the standard, another user an own row only if it differs,
+     * the load in a language reads the translation of the user before the standard and the default language
+     * stays unchanged (docs/llm/log/2026-12-07_language_L2a.md)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_translations(test_cleanup $t, string $ts): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'translation');
+        $msg = new user_message($t->usr1);
+        // the language of a request is the field of the message that the api entry point sets
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $msg_de2 = new user_message($t->usr2);
+        $msg_de2->lan_id = languages::TRANSLATE_ID;
+        $name_de = word_names::TEST_ADD . ' ' . languages::TRANSLATE;
+        $name_de2 = $name_de . ' 2';
+
+        $test_name = 'the owner adds the standard translation';
+        $wrd = $t_db->load_word($msg, word_names::TEST_ADD);
+        $wrd_id = $wrd->id();
+        $this->save_translation($wrd, $name_de, $msg);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd_id, $msg_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de, $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        $test_name = '... the name in the default language is unchanged';
+        $wrd_en = new word($t->usr1);
+        $wrd_en->load_by_id($wrd_id, $msg);
+        $t->assert($test_name, $wrd_en->name(), word_names::TEST_ADD);
+        $test_name = '... and the translated name finds the word in its language';
+        $wrd_by_name = new word($t->usr1);
+        $found_id = $wrd_by_name->load_by_name_in_language($name_de, languages::TRANSLATE_ID, $msg);
+        $t->assert($test_name, $found_id, $wrd_id);
+        $test_name = '... but not in the default language';
+        $wrd_by_name = new word($t->usr1);
+        $found_id = $wrd_by_name->load_by_name($name_de, $msg);
+        $t->assert($test_name, $found_id, 0);
+
+        $test_name = 'another user adds an own translation';
+        $wrd2 = $t_db->load_word(new user_message($t->usr2), word_names::TEST_ADD);
+        $this->save_translation($wrd2, $name_de2, $msg_de2);
+        $wrd_de = new word($t->usr2);
+        $wrd_de->load_by_id($wrd_id, $msg_de2);
+        $t->assert($test_name, $wrd_de->name(), $name_de2, $t::TIMEOUT_LIMIT_DB, $msg_de2->text());
+        $test_name = '... which the owner does not see';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd_id, $msg_de);
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+        $test_name = '... and is removed if it is the same as the standard';
+        $this->save_translation($wrd2, $name_de, $msg_de2);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr1->id()]);
+
+        $test_name = 'the owner changes the standard translation';
+        $this->save_translation($wrd, $name_de2, $msg);
+        $wrd_de = new word($t->usr2);
+        $wrd_de->load_by_id($wrd_id, $msg_de2);
+        $t->assert($test_name, $wrd_de->name(), $name_de2);
+        $test_name = '... and the row of the owner stays also if it is the same as the default language';
+        $this->save_translation($wrd, word_names::TEST_ADD, $msg);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr1->id()]);
+
+        // negative: a translated name that another word already has in the language is refused
+        $test_name = 'a translated name that another word has in the language is refused';
+        $this->save_translation($wrd, $name_de, $msg);
+        $wrd_other = $t_db->load_word($msg, word_names::TEST_2021);
+        $other_msg = new user_message($t->usr1);
+        $this->save_translation($wrd_other, $name_de, $other_msg);
+        $t->assert_text_contains($test_name, $other_msg->text(), $name_de);
+
+        $test_name = 'a new owner takes over the standard translation';
+        $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
+        $wrd_adm->take_ownership($t->usr2, $msg);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr2->id()]);
+        // the first user is the owner again for the following tests
+        $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
+        $wrd_adm->take_ownership($t->usr1, $msg);
+
+        $test_name = 'the owner removes the standard translation';
+        $wrd = $t_db->load_word($msg, word_names::TEST_ADD);
+        $this->save_translation($wrd, '', $msg);
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, []);
+        $msg->reset();
+
+        $this->assert_translation_delete($t, $ts);
+    }
+
+    /**
+     * the delete of a word removes its translations of every user and language, which would else keep the
+     * foreign key to the deleted standard row, and logs each removal with its language
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_translation_delete(test_cleanup $t, string $ts): void
+    {
+        global $sys;
+
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'delete with translations');
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+        $name_de = word_names::TEST_ADD_GROUP_PRIME . ' ' . languages::TRANSLATE;
+        $wrd = $t_db->test_word($msg, word_names::TEST_ADD_GROUP_PRIME);
+        $wrd_id = $wrd->id();
+        $this->save_translation($wrd, $name_de, $msg);
+        $wrd2 = $t_db->load_word($msg2, word_names::TEST_ADD_GROUP_PRIME);
+        $this->save_translation($wrd2, $name_de . ' 2', $msg2);
+        $test_name = 'the word has the translation of the owner and of another user';
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, [$t->usr1->id(), $t->usr2->id()]);
+
+        $test_name = 'a word with translations of two users is deleted';
+        $wrd->del($msg);
+        $wrd_del = new word($t->usr1);
+        $wrd_del->load_by_id($wrd_id, $msg);
+        $t->assert($test_name, $wrd_del->id(), 0, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... together with its translations';
+        $rows = $this->translation_users($wrd, $msg);
+        $t->assert($test_name, $rows, []);
+        $test_name = '... and the change log names the language of a removed translation';
+        $usr_tbl_id = new sql_creator()->table_id(word::class, new sql_type_list([sql_type::USER]));
+        $fld_id = $sys->typ_lst->cng_fld->id($usr_tbl_id . word_fields::FLD_NAME);
+        $log = new change($t->usr1);
+        $log->load_by_field_row_and_language($fld_id, $wrd_id, languages::TRANSLATE_ID, $msg);
+        $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
+        $msg->reset();
+
+        // the change log of the deleted test word is found by its reserved name in the logged values
+        $t->cleanup_change_log(new word($t->usr1), [word_names::TEST_ADD_GROUP_PRIME]);
+    }
+
+    /**
+     * @param word $wrd the word with the user who writes the translation
+     * @param string $name the name in the language; empty to remove the translation of the user
+     * @param user_message $msg to collect the problems of the save
+     */
+    private function save_translation(word $wrd, string $name, user_message $msg): void
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        $wrd->trl_lst = new translation_list();
+        $wrd->trl_lst->add($trl);
+        $wrd->save_translations($msg);
+    }
+
+    /**
+     * @param word $wrd the word as loaded from the database
+     * @param user_message $msg to collect the problems of the load
+     * @return array the ids of the users that have a translation of the word, sorted
+     */
+    private function translation_users(word $wrd, user_message $msg): array
+    {
+        global $db_con;
+        $qp = $wrd->load_sql_translations($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'translation test');
+        // a failed read is reported on $msg and gives no user
+        if (!is_array($db_rows)) {
+            $db_rows = [];
+        }
+        $usr_ids = array_column($db_rows, user_db::FLD_ID);
+        sort($usr_ids);
+        return $usr_ids;
+    }
+
     private function used_by_text(word $wrd): string
     {
         $msg = new user_message($wrd->get_user());

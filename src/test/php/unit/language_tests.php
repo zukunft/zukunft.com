@@ -32,10 +32,25 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+
+include_once paths::DB . 'sql_creator.php';
+include_once paths::DB . 'sql_db.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
+include_once paths::MODEL_WORD . 'word.php';
+include_once test_paths::CONST . 'word_names.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\language_form;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
@@ -336,6 +351,100 @@ class language_tests
         $t->assert($test_name, $rest->url_with_language(rest_ctrl::PATH, $msg_ui), rest_ctrl::PATH . url_var::PAR . $lan_par);
         $msg_ui->reset();
 
+        $this->run_translation($t);
+    }
+
+    /**
+     * the import of the translations of a named object (docs/llm/json_structure.md "Translations")
+     * @param test_cleanup $t the test environment
+     */
+    private function run_translation(test_cleanup $t): void
+    {
+        $ts = 'unit translation ';
+        $t->header($ts);
+        $t->subheader($ts . 'import mapper');
+        $msg = new user_message($t->usr1);
+        $obj_name = word_names::MATH;
+        $name_de = word_names::MATH . ' ' . languages::TRANSLATE;
+        $unknown_code = self::LANGUAGE_CODE_UNKNOWN;
+
+        $test_name = 'a translation keyed by the language code is mapped';
+        $trl_lst = new translation_list();
+        $json = [languages::TRANSLATE => [json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $trl_name = $trl_lst->get(languages::TRANSLATE_ID)?->name;
+        $t->assert($test_name, $trl_name, $name_de);
+        $test_name = '... without a message';
+        $t->assert_true($test_name, $msg->is_ok());
+        $msg->reset();
+
+        $test_name = 'the plural of a word is translated';
+        $wrd = new word($t->usr1);
+        $trl_json = [languages::TRANSLATE => [json_fields::PLURAL => $name_de]];
+        $wrd->import_mapper([json_fields::NAME => $obj_name, json_fields::TRANSLATIONS => $trl_json], $msg);
+        $trl_plural = $wrd->trl_lst?->get(languages::TRANSLATE_ID)?->plural;
+        $t->assert($test_name, $trl_plural, $name_de);
+        $msg->reset();
+
+        $test_name = 'an empty translation removes the translation of the user';
+        $trl_lst = new translation_list();
+        $trl_lst->import_mapper([languages::TRANSLATE => []], translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_true($test_name, $trl_lst->get(languages::TRANSLATE_ID)?->is_empty());
+        $msg->reset();
+
+        // negative: an unknown code, the default language, a field that is no text and a list are reported
+        $test_name = 'a translation to an unknown language code is reported';
+        $trl_lst = new translation_list();
+        $json = [$unknown_code => [json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_text_contains($test_name, $msg->text(), $unknown_code);
+        $test_name = '... and not added';
+        $t->assert_true($test_name, $trl_lst->is_empty());
+        $msg->reset();
+
+        $test_name = 'a translation to the default language is reported';
+        $trl_lst = new translation_list();
+        $json = [languages::DEFAULT => [json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_false($test_name, $msg->is_ok());
+        $msg->reset();
+
+        $test_name = 'a field that cannot be translated is reported';
+        $trl_lst = new translation_list();
+        $json = [languages::TRANSLATE => [json_fields::PLURAL => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_text_contains($test_name, $msg->text(), json_fields::PLURAL);
+        $msg->reset();
+
+        $test_name = 'translations given as a list are reported';
+        $trl_lst = new translation_list();
+        $json = [[json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_false($test_name, $msg->is_ok());
+        $msg->reset();
+
+        $t->subheader($ts . 'compare');
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name_de;
+        $trl_same = clone $trl;
+        $test_name = 'a translation with the same texts is the same';
+        $t->assert_true($test_name, $trl->is_same($trl_same));
+        $test_name = '... but not one with another description';
+        $trl_same->description = $obj_name;
+        $t->assert_false($test_name, $trl->is_same($trl_same));
+        $test_name = '... and not a missing standard';
+        $t->assert_false($test_name, $trl->is_same(null));
+        $test_name = 'a translation with a name is not empty';
+        $t->assert_false($test_name, $trl->is_empty());
+
+        $t->subheader($ts . 'missing translation');
+        $t->resource_path = 'db/sys_log/';
+        $sc = new sql_creator();
+        $test_name = 'an open warning of the system log is found by its text';
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($trl->load_sql_open_log($sc, $name_de), $sc->db_type, $test_name);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($trl->load_sql_open_log($sc, $name_de), $sc->db_type, $test_name);
     }
 
 }

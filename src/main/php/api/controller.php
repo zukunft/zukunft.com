@@ -448,7 +448,23 @@ class controller
                 array(json_fields::MSG => $msg)
             );
         }
-        echo $this->with_internal_errors($this->with_time(ob_get_clean()));
+        $this->send_answer($this->with_internal_errors($this->with_time(ob_get_clean())));
+    }
+
+    /**
+     * send the answer after the end of the status lines of a slow call (see api_status), because a status line
+     * behind the answer, e.g. of the database writes of application::end_api, makes the answer unreadable
+     *
+     * @param string $answer the complete answer of the api call e.g. the json message or an exported csv file
+     * @return void
+     */
+    function send_answer(string $answer): void
+    {
+        global $sys;
+        if ($sys != null) {
+            $sys->times->on_switch = null;
+        }
+        echo $answer;
     }
 
     /**
@@ -572,7 +588,7 @@ class controller
                 }
                 break;
         }
-        echo $this->with_internal_errors($this->with_time(ob_get_clean()));
+        $this->send_answer($this->with_internal_errors($this->with_time(ob_get_clean())));
     }
 
     /**

@@ -56,6 +56,9 @@ include_once paths::MODEL_USER . 'user.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_WORD . 'triple_db.php';
 include_once html_paths::LOG . 'user_log_display.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
@@ -70,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_db;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
@@ -98,6 +102,7 @@ use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
@@ -109,6 +114,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -232,6 +238,21 @@ class change_log_tests
         $t->assert_sql_insert($sc, $log);
         $log = $t_log->log_big();
         $t->assert_sql_insert($sc, $log);
+
+        // the change of a translation names its language (docs/llm/log/2026-12-07_language_L2a.md)
+        $t->subheader($ts . 'translation sql read');
+        $log = new change($t->usr1);
+        $test_name = 'the last change of a field of a row in a language';
+        $db_con->db_type = sql_db::POSTGRES;
+        $qp = $log->load_sql_by_field_row_and_language($db_con->sql_creator(), 1, 2, languages::TRANSLATE_ID);
+        $t->assert_qp($qp, $db_con->db_type, $test_name);
+        $db_con->db_type = sql_db::MYSQL;
+        $qp = $log->load_sql_by_field_row_and_language($db_con->sql_creator(), 1, 2, languages::TRANSLATE_ID);
+        $t->assert_qp($qp, $db_con->db_type, $test_name);
+        $test_name = '... is mapped with the language';
+        $log->row_mapper($this->translation_log_row($t), $msg, '', $t->usr1);
+        $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
+        $msg->reset();
 
         $t->subheader($ts . 'value sql write');
         $log_val = $t_log->log_value();
@@ -630,6 +651,26 @@ class change_log_tests
         $dsp = $chg->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, word_names::CONST_NAME);
 
+    }
+
+    /**
+     * @param test_cleanup $t the test environment
+     * @return array a database row of the changes table with the language of a removed translation
+     */
+    private function translation_log_row(test_cleanup $t): array
+    {
+        return [
+            change_log::FLD_ID => 1,
+            change_log::FLD_TIME => '2026-12-07 12:00:00',
+            user_db::FLD_ID => $t->usr1->id(),
+            user_db::FLD_NAME => $t->usr1->name(),
+            change_log::FLD_ACTION => 3,
+            change::FLD_FIELD_ID => 1,
+            change_log::FLD_ROW_ID => 2,
+            change::FLD_OLD_VALUE => word_names::MATH,
+            change::FLD_NEW_VALUE => null,
+            language::FLD_ID => languages::TRANSLATE_ID
+        ];
     }
 
     /**

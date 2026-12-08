@@ -9,7 +9,7 @@ that needs a comment behind the creation on the same line explaining why a local
 message is needed - typically a buffer that is merged back or a message of
 a different user; only a block of sibling buffers shares one comment above it
 
-254 creations below the entry points: 227 explained, 22 parameter defaults and 5 still unexplained
+253 creations below the entry points: 226 explained, 22 parameter defaults and 5 still unexplained
 and 0 nullable message parameters and 8 messages that never reach the caller
 
 ## parameter defaults

@@ -73,6 +73,7 @@ include_once test_paths::UNIT_WORKFLOW . 'word_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'ref_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'login_url_tests.php';
 include_once test_paths::UNIT_WORKFLOW . 'verb_url_tests.php';
+include_once test_paths::UNIT_WORKFLOW . 'formula_url_tests.php';
 include_once test_paths::UNIT_WRITE . 'horizontal_write_tests.php';
 include_once test_paths::UNIT_WRITE . 'all_unit_write_tests.php';
 include_once test_paths::UNIT_WRITE . 'value_by_id_write_tests.php';
@@ -233,6 +234,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\value_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\verb_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\view_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\word_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_workflow\formula_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\login_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\ref_url_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\verb_url_tests;
@@ -300,7 +302,7 @@ class a_selected_test extends all_unit_tests
 
     // true to check and rebuild the start page snapshot
     // views_by_id/start_page/1_start_page_details.html, which localhost_ui_tests fetches from the pod
-    const bool SELECTED_START_PAGE = false;
+    const bool SELECTED_START_PAGE = true;
 
     /**
      * the data files of the start page in the import order of the db setup (sql_db):
@@ -732,7 +734,8 @@ class a_selected_test extends all_unit_tests
             // triples e.g. CO2-eq and the unit symbols built from their parts
             //new phrase_data_read_tests()->run($this);
             //$msk_tests->run_web_frontend($this);
-            //new api_tests()->run($this);
+            // the new api formulaLinkList with its fixture formula_link_list_by_formula
+            new api_tests()->run($this);
             //new graph_tests()->run($this);
             $this->cleanup($msg);
 
@@ -745,8 +748,8 @@ class a_selected_test extends all_unit_tests
             // because the cache that the api loaded above has the names of the database e.g. of the formulas
             $tl->ui_test_cache($this->usr_dev, $this, $msg_ui);
             $u_env->init_unit_tests($this->usr1);
-            // the digits of a chemical formula as subscript
-            //new base_ui_tests()->run($this);
+            // the digits of a chemical formula as subscript and the end of the status lines with the api answer
+            new base_ui_tests()->run($this);
             //new user_ui_tests()->run($this);
             //new horizontal_ui_tests()->run($this, $ui);
             //new word_ui_tests()->run($this, $ui->dto->typ_lst_cache);
@@ -808,7 +811,8 @@ class a_selected_test extends all_unit_tests
             // the url snapshot tests and the same workflows as db write tests in the order of all_workflow_tests::run
             //new word_url_tests()->run($this);
             //new triple_url_tests()->run($this);
-            //new formula_url_tests()->run($this);
+            // the formula workflows wf15, wf16 and wf37 to wf40, whose save the missing api formulaLinkList has stopped
+            new formula_url_tests()->run($this);
             //new source_url_tests()->run($this);
             //new view_url_tests()->run($this);
             //new component_url_tests()->run($this);

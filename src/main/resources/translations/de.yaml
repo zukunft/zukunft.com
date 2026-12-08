@@ -322,6 +322,7 @@ messages:
   calc_editor_no_lists: "„z$VarPhraseName$z“ hat noch keine Rechnerlisten. Die hier hinzugefügten Listen werden zu „z$VarObjName$z“ hinzugefügt."
   calc_editor_phrase_not_found: "die Phrase z$VarObjId$z wurde nicht gefunden"
   api_phrase_id_missing: "die Antwort des Pods nennt die Phrase z$VarObjId$z ohne ihren Namen, daher wird die Zahl ohne diese Phrase angezeigt"
+  api_answer_unreadable: "die Antwort des Pods auf z$VarRequest$z kann nicht gelesen werden (z$VarErrorText$z), daher fehlen dieser Seite ihre Daten"
   calc_editor_verb_unknown: "das Verb „z$VarObjName$z“ ist nicht in den Typlisten der Seite"
   calc_editor_read_failed: "Der Rechner konnte nicht aus der Datenbank gelesen werden: z$VarValue$z."
   calc_editor_enter_name: "Zuerst den Namen eines Worts oder Tripels eingeben."
@@ -2374,3 +2375,10 @@ messages:
   verb_name_plural_alternative_follow: "sind alternative Nachfolger von"
   verb_name_reverse_alternative_follow: "wird alternativ gefolgt von"
   verb_name_plural_reverse_alternative_follow: "werden alternativ gefolgt von"
+  # die Übersetzungen eines benannten Objekts (docs/llm/json_structure.md "Translations")
+  translation_missing: "z$VarClassName$z \"z$VarObjName$z\" hat keine Übersetzung in z$VarLanguage$z und wird daher auf Englisch gezeigt."
+  import_translations_not_an_object: "Die Übersetzungen von \"z$VarObjName$z\" wurden nicht importiert, weil sie ein Objekt mit dem Sprachcode als Schlüssel sein müssen, z.B. {\"de\": {\"name\": \"...\"}}, aber sie sind z$VarJsonText$z."
+  import_translation_language_unknown: "Die Übersetzung von \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht importiert, weil der Sprachcode nicht bekannt ist; bitte einen von z$VarObjNameList$z verwenden."
+  import_translation_default_language: "Die Übersetzung von \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht importiert, weil z$VarLanguage$z die Sprache des Namens und der Beschreibung des Objekts selbst ist; bitte die Texte dort setzen und diese Übersetzung entfernen."
+  import_translation_field_not_allowed: "Das Feld \"z$VarFieldName$z\" der Übersetzung von \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht importiert, weil nur die Texte z$VarObjNameList$z übersetzt werden können."
+  translation_name_used: "Die Übersetzung \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht gespeichert, weil \"z$VarObjNameCheck$z\" in z$VarLanguage$z bereits diesen Namen hat; bitte einen anderen Namen verwenden."
