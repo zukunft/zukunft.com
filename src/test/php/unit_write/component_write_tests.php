@@ -34,15 +34,19 @@ namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
@@ -117,6 +121,11 @@ class component_write_tests
         $result = $cmp_added->description;
         $target = components::TEST_ADD_COM;
         $t->assert($test_name, $result, $target);
+
+        // the description in another language, removed again before the change log checks below
+        // (docs/llm/log/2026-12-09_language_L4a.md)
+        $txt_de = components::TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        new language_write_tests()->run_description_translation($t, $cmp_added, $txt_de);
 
         // check if the component adding has been logged; re-adding a component that a previous run
         // left excluded can land in the user sandbox row, shown with 'user' after the action

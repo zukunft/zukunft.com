@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 COMMENT ON TABLE user_sources                 IS 'for the original sources for the numeric, time and geo values';
 COMMENT ON COLUMN user_sources.source_id      IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_sources.user_id        IS 'the changer of the source';
+COMMENT ON COLUMN user_sources.language_id    IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_sources.source_name    IS 'the unique name of the source used e.g. as the primary search key';
 COMMENT ON COLUMN user_sources.description    IS 'the user-specific description of the source for mouse over helps';
 COMMENT ON COLUMN user_sources.source_type_id IS 'link to the source type';

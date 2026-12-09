@@ -155,6 +155,7 @@ include_once html_paths::MODEL_HELPER . 'db_cache.php';
 include_once html_paths::MODEL_HELPER . 'db_cache_page.php';
 include_once html_paths::SHARED_TYPES . 'db_cache_types.php';
 include_once html_paths::MODEL_IMPORT . 'import.php';
+include_once html_paths::MODEL_LANGUAGE . 'language_list.php';
 include_once html_paths::MODEL_LOG . 'change_log.php';
 include_once html_paths::MODEL_SYSTEM . 'job.php';
 include_once html_paths::MODEL_SYSTEM . 'sys_log.php';
@@ -175,6 +176,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\language\language_list as language_list_backend;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\job as job_backend;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log as sys_log_backend;
@@ -445,30 +447,70 @@ class frontend
         }
         */
 
-        // the language of the page url for the api calls (rest_call::url_with_language) and the ui texts;
-        // only a frontend message carries it, because http/setup.php starts with a backend message
+        // the language of the page url for the ui texts
         $url_lan = self::url_language($url_arr);
-        if ($msg instanceof user_message_ui) {
-            $msg->lan = $url_lan;
-        }
 
         // an invalid session token no longer blocks the db open: the page is still shown (the action
         // is skipped in http/view.php), so the user gets a helpful page instead of a hard failure
-        return $this->open_db($code_name, $url_lan);
+        $db_con = $this->open_db($code_name, $url_lan);
+
+        // the language of the page for the api calls (rest_call::url_with_language) and the links,
+        // which is known only after the db open has loaded the languages; only a frontend message
+        // carries it, because http/setup.php starts with a backend message
+        if ($msg instanceof user_message_ui and $db_con->is_open()) {
+            $msg->lan = self::known_language($url_lan, $sys->typ_lst->lan, $msg);
+        }
+        return $db_con;
     }
 
     /**
-     * @param array $url_arr the parameters given with the url for the request
-     * @return string|null the code id of the language that the url names (url_var::LANGUAGE) e.g. "de"; null if none
+     * @param array $url_arr the parameters given with the url for the request in any url format
+     * @return string|null the code id of the language that the url names e.g. "de" for "q=de" or for the
+     *                     human url "language=de" (see url_mapper::language_of_url); null if none
      */
     static function url_language(array $url_arr): ?string
     {
-        $result = null;
-        $lan = $url_arr[url_var::LANGUAGE] ?? '';
-        if (is_string($lan) and $lan != '') {
-            $result = $lan;
+        return new url_mapper()->language_of_url($url_arr);
+    }
+
+    /**
+     * the language of the page if the url names a known language
+     * an unknown code is reported as a notice and not used, so the page is in the default language
+     * and no api call and no link repeats the unknown code
+     *
+     * @param string|null $url_lan the code id of the language that the url names; null if none
+     * @param language_list_backend $lan_lst the languages of the pod
+     * @param user_message_ui $msg to tell the user that the language is not known
+     * @return string|null the code id of the language of the page e.g. "de"; null for the default language
+     */
+    static function known_language(?string $url_lan, language_list_backend $lan_lst, user_message_ui $msg): ?string
+    {
+        $result = $url_lan;
+        if ($url_lan !== null and !$lan_lst->has_code_id($url_lan)) {
+            // only a notice, so that no step of this request is skipped
+            $msg->add(msg_id::LANGUAGE_UNKNOWN, [
+                msg_id::VAR_LANGUAGE => $url_lan,
+                msg_id::VAR_NAME_LIST => implode(', ', $lan_lst->code_ids())
+            ], true);
+            $result = null;
         }
         return $result;
+    }
+
+    /**
+     * the url of the request without the language if it is not known, after the notice of
+     * known_language, so that the page is cached once for all unknown codes and no link repeats it
+     *
+     * @param array $url_array the url of the request e.g. [url_var::LANGUAGE => 'xx']
+     * @param user_message_ui $msg_ui with the known language of the page or null
+     * @return array the url without url_var::LANGUAGE if the page has no known language, else unchanged
+     */
+    static function url_without_unknown_language(array $url_array, user_message_ui $msg_ui): array
+    {
+        if ($msg_ui->lan === null) {
+            unset($url_array[url_var::LANGUAGE]);
+        }
+        return $url_array;
     }
 
     /**
@@ -550,7 +592,8 @@ class frontend
      * token and a typed password are left out, because a url is visible and stored in the history
      *
      * @param array $url_array the url of the next page as returned by url_to_action
-     * @param user_message_ui $msg_ui with the user after the action, whose id the next url carries if logged in
+     * @param user_message_ui $msg_ui with the user after the action, whose id the next url carries if logged in,
+     *                                and the language of the page, which the next url carries if it is not the default
      * @return string the url to redirect to, or empty if the next page is itself an action (e.g. logout)
      */
     static function redirect_url(array $url_array, user_message_ui $msg_ui): string
@@ -561,6 +604,11 @@ class frontend
         $usr_id = $msg_ui->usr?->id_for_url() ?? 0;
         if ($usr_id > 0) {
             $next_url[url_var::USER] = $usr_id;
+        }
+        // the language of the page, because e.g. the back target of a save names none
+        $lan = $msg_ui->lan ?? languages::DEFAULT;
+        if ($lan != languages::DEFAULT) {
+            $next_url[url_var::LANGUAGE] = $lan;
         }
         $result = '';
         if (array_key_exists(url_var::START_PAGE, $next_url)) {
@@ -1226,6 +1274,9 @@ class frontend
         if ($usr != null) {
             $dto->usr = $usr;
         }
+        // the language of the page for the links (html_base::url_with_language), which get no message;
+        // set for every render, so that a page in the default language never keeps the language of another page
+        $dto->lan = $msg_ui->lan;
 
         $lib = new library();
 
@@ -1253,7 +1304,8 @@ class frontend
         $step = $url_array[url_var::STEP];
         $action = $url_array[url_var::ACTION] ?? null;
         $id = $url_array[url_var::ID] ?? 0; // the database id of the prime object to display
-        $lan = $url_array[url_var::LANGUAGE] ?? languages::DEFAULT;
+        // the known language of the page and not the url, which can name an unknown code
+        $lan = $msg_ui->lan ?? languages::DEFAULT;
 
         $new_view_id = $url_array[rest_ctrl::PAR_VIEW_NEW_ID] ?? '';
         $view_words = $url_array[url_var::WORDS] ?? '';
@@ -2886,11 +2938,16 @@ class frontend
             $log_id = (int)($url_array[url_var::ID] ?? 0);
             $status_id = (int)($url_array[rest_ctrl::PAR_LOG_STATUS] ?? 0);
             if ($log_id > 0 and $status_id > 0) {
+                // the admin who closes the entry is the user of its change log entry
+                $load_msg = new backend_user_message(); // a buffer of the admin load, merged into the close message
+                $adm = new user_backend();
+                $adm->load_by_id($usr->id(), $load_msg);
+                $save_msg = new backend_user_message($adm); // the problems of the close, shown by the frontend message below
+                $save_msg->merge($load_msg);
+                // loaded first, because the save writes every field that differs from the database row
                 $err_entry = new sys_log_backend();
-                $err_entry->set_user_id($usr->id());
-                $err_entry->id = $log_id;
+                $err_entry->load_by_id($log_id, $save_msg);
                 $err_entry->status_id = $status_id;
-                $save_msg = new backend_user_message();
                 $err_entry->save($save_msg);
                 $msg_ui->api_mapper($save_msg->api_array($save_msg), $msg_ui);
             }

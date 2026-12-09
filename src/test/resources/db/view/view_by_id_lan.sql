@@ -7,7 +7,6 @@ PREPARE view_by_id_lan (bigint, bigint, bigint) AS
                CASE WHEN (lu.view_name <> '' IS NOT TRUE) THEN CASE WHEN (lo.view_name <> '' IS NOT TRUE) THEN CASE WHEN (u.view_name <> '' IS NOT TRUE) THEN s.view_name ELSE u.view_name END ELSE lo.view_name END ELSE lu.view_name END AS view_name,
                CASE WHEN (lu.language_id IS NULL) THEN CASE WHEN (lo.language_id IS NULL) THEN 0 ELSE 1 END ELSE 1 END AS view_name_translated,
                CASE WHEN (lu.description IS NULL) THEN CASE WHEN (lo.description IS NULL) THEN CASE WHEN (u.description IS NULL) THEN s.description ELSE u.description END ELSE lo.description END ELSE lu.description END AS description,
-               CASE WHEN (lu.language_id IS NULL) THEN CASE WHEN (lo.language_id IS NULL) THEN 0 ELSE 1 END ELSE 1 END AS description_translated,
                CASE WHEN (u.view_type_id  IS     NULL) THEN s.view_type_id  ELSE u.view_type_id  END AS view_type_id,
                CASE WHEN (u.view_style_id IS     NULL) THEN s.view_style_id ELSE u.view_style_id END AS view_style_id,
                CASE WHEN (u.excluded      IS     NULL) THEN s.excluded      ELSE u.excluded      END AS excluded,

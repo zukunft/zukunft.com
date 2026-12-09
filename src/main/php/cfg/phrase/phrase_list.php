@@ -92,6 +92,7 @@ include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'trm_ids.php';
 include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -123,6 +124,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -277,7 +279,14 @@ class phrase_list extends sandbox_list_named
             $sc = $db_con->sql_creator();
             $qp = $this->load_sql_by_ids($sc, $ids_to_load);
             $result = $this->load($qp, $msg);
-            new word_list($this->get_user())->translate_words($this->lst(), $msg);
+            if ($msg->lan_id != languages::DEFAULT_ID) {
+                // so that get_by_name finds a phrase also by its default name like term_list::translate
+                $this->keep_default_names();
+                new word_list($this->get_user())->translate_words($this->lst(), $msg);
+                new triple_list($this->get_user())->translate_triples($this->lst(), $msg);
+                // the name index of the list has been built with the names of the default language
+                $this->set_hash_dirty();
+            }
         }
         if ($phr_lst != null) {
             $phr_lst_to_add = $phr_lst->filter_by_ids($ids);

@@ -323,15 +323,164 @@ contain a translation delete; expected: about 150 fixtures of the L3c tables, th
 fixtures of triple and view, `u.language_id = 1` in the legacy statements, `user_id` in the group user row update,
 the export baselines of `solution_prio.json`
 
-#### wave 4: three agents
+#### wave 4: five agents
+
+L4a of the first plan held task 7, the export of triple and view, the formula text and the open points of waves 2 and
+3, which is too much for one agent and one review; so it is split into L4a (the objects with texts), L4d (the lists
+and the sql statements) and L4e (the formula text), each with the open points of its files
 
 | agent | task bullets | owns |
 | --- | --- | --- |
-| L4a other objects in a language | task 7, the load, import, save and export of tasks 2, 3 and 5 for the objects of L3c, the export of `triple` and `view` (task 6 with task 5) and the formula text in a language | the classes of these objects, the formula parser, their tests |
-| L4b calculator editor | task 8 | `cfg/export/phrase_data.php`, `cfg/import/update_put.php`, the calculator editor script, `docs/json_structure.md`, their tests |
-| L4c page in a language | task 9, the bullets on the caches and the `?q=de` snapshot | the backend caches that hold names, the use case page test |
+| L4a other objects in a language | task 7, tasks 2, 3 and 5 for `source`, `component`, `ref`, `formula_link`, `view_relation` and `term_view` (a link has only a description); task 5 for `triple` and `view` (`export_translation_list` up to `sandbox`, the `has_cfg` of an object whose only setting is a translation); the wave 2 points: the translated name unique also within the formulas and verbs of the language, the translation rows of a standard row deleted without log, the change log of `take_ownership` with the requesting admin, a db test of the missing translation warning | `cfg/sandbox/sandbox.php`, `sandbox_named.php`, `sandbox_link.php`, `sandbox_link_named.php`, `cfg/language/translation.php`, `translation_list.php`, `cfg/ref/source.php`, `ref.php`, `cfg/component/component.php`, `cfg/view/view.php`, `view_relation.php`, `term_view.php` and `cfg/formula/formula_link.php` (not their field list line of the language), in `cfg/word/triple.php` only `export_json` and `has_cfg`; the tests `unit/source_tests`, `component_tests`, `ref_tests`, `formula_link_tests`, `term_view_tests`, `view_tests`, `unit_read/language_read_tests`, `unit_write/export_write_tests`, `source_write_tests`, `component_write_tests`, `ref_write_tests`, `formula_link_write_tests`, `view_relation_write_tests`, `view_write_tests` |
+| L4b calculator editor | task 8; the wave 2 point: a save from a page with `q=de` writes the translation, never the default row | `cfg/export/phrase_data.php`, `export_type.php`, `export_type_list.php`, `cfg/import/update_put.php`, `api/phraseData/`, `api/updatePut/`, `api/controller.php`, the editor scripts in `src/main/resources/script/`, `docs/json_structure.md`; in `sandbox.php` only new functions at the end of the section `translation`; the tests `unit_read/phrase_data_read_tests`, `unit_ui/phrase_data_ui_tests`, `unit_write/update_put_write_tests` |
+| L4c page in a language | task 9, the bullets on the caches and the `?q=de` snapshot; the wave 1 points: `q` in the page links, the human url form `language=de`, a message for an unknown `q`, the done TODO in `http/view.php` | `web/html/html_base.php`, `web/frontend.php`, `http/view.php`, `web/helper/url_mapper.php`, `web/component/execute/ui_list.php` (the start page cache), `cfg/helper/db_cache.php`, `cfg/helper/data_object.php`; the tests `unit_ui/use_case_ui_tests`, `language_ui_tests`, `base_ui_tests` |
+| L4d lists and sql statements | the wave 2 points: `word::view_sql`, the repeated mysql `?`, `word_list_by_names_lan`, one translated flag per row, the language of `changes_norm` and `changes_big`; the wave 3 points: the `save_translations` loops to `sandbox_list_named`, the generated name of a triple in a language, `language::FLD_ID_USR_COM`; the translations of `group` (a `sandbox_multi`: decide or report); the optional `user_message` of `triple::generate_name` | `cfg/db/sql_creator.php`, `sql_db.php`, `cfg/sandbox/sandbox_list_named.php`, `sandbox_multi.php`, `cfg/word/word.php`, `word_list.php`, `triple_list.php`, in `triple.php` all but `export_json` and `has_cfg`, `cfg/view/view_list.php`, `cfg/verb/`, `cfg/language/language.php`, `cfg/group/`, `cfg/log/`, the postgres and mysql setup sql, the `*_db.php` field lists of the L3c objects and the field list line of the language in `formula_link.php` and `term_view.php`; the tests `unit/word_tests`, `word_list_tests`, `triple_tests`, `triple_list_tests`, `view_list_tests`, `verb_tests`, `group_tests`, `change_log_tests`, `unit_write/word_write_tests`, `word_list_write_tests`, `triple_write_tests`, `group_write_tests` |
+| L4e formula text in a language | task 7, the bullet on the formula text: the text shown from the translated names, the parser of a formula typed in a language; the import, save and export of the formula translations (the `has_cfg` of a formula) | `cfg/formula/formula.php`, `formula_map.php`, `formula_db.php` (not the field list line of the language), `formula_list.php`, `expression.php`, `shared/calc/expression.php`, `cfg/phrase/term_list.php`; the tests `unit/formula_tests`, `formula_list_tests`, `expression_tests`, `formula_calc_tests`, `unit_write/formula_write_tests` |
 
-gate 4: the full test run with re-pin below, then commit and remove the section `## language` from this file
+shared and append-only in this wave, each edit after a fresh read: `shared/enum/messages.php`, `shared/json_fields.php`,
+`translations/en.yaml` and `de.yaml`, `src/test/php/const/files.php`, `docs/llm/json_structure.md`,
+`unit/sql_tests.php`, `unit/language_tests.php`, `unit/all_unit_tests.php` and the other test registries,
+`utils/test_base.php` (a new assert only); a file used by two agents (`sandbox.php`, `triple.php`, `formula_link.php`,
+`term_view.php`, `formula_db.php`) is changed only in the functions or lines of the table
+
+gate 4: the full test run with re-pin below, then commit and remove the section `## language` from this file; the open
+points of the wave 4 result move to `docs/llm/pending_prio_2.md` before the section is removed
+
+wave 4 result (2026-12-09, logs `docs/llm/log/2026-12-09_language_L4a.md` to `_L4e.md`): all five agents done, not yet
+tested; decided by the developer during the wave: a load by name in a language finds the default name as the fallback,
+and a name that an object has in the language wins over the same default name of another object (`sql_creator::
+where_language` with a `NOT EXISTS` sub-select, the same in memory in `sandbox_list_named::get_by_name`); a translated
+name equal to the default name of another object is refused (`sandbox::translated_name_is_free`), so a German page
+never shows two objects with the same name; in the data only the German "Tonne" of `tonne` equals the English word
+"Tonne" of the ABB XBRL file, which is imported later and so not found by that name in German; added by the
+coordinator: the source assertion of `sql_tests` turned positive with a component link as the negative
+
+review fixes of the coding rules (2026-12-09, after the wave, before gate 4): `sql::NOT_EXISTS` instead of a const in
+`sql_creator`; `language_write_tests` closes the warnings of the test like an admin (`sys_log::save` of the loaded row
+with the status closed, fixture `sys_log_update_log_10000000008`) instead of a plain delete without fixture, and checks
+that the warning is closed again; for that (decided by the developer) `sys_log` gets its `check`, without which every
+`sys_log::save` has reported `MISSING_FUNCTION_OVERWRITE`, and `frontend::action_error_update` (the close of an error
+by an admin) loads the row before the save, so that the save no longer writes null to the text, the description and
+the update time, and saves with a message of the admin, whose id the change log entry needs; the word or triple by its name in a language is one function
+`phrase::load_by_name_in_language` for `triple::load_by_name` and `update_put`; `phrase_data::fixed_names` and
+`unique_names` report a loop stopped by `def::MAX_LOOP` like the walk; `phrase_data::loaded_name` and `source_ids`,
+`expression::has_verb_list` split long lines; `test_base::assert_null` also takes an object, so the unit tests use
+`assert_null`, `assert_key_not_exists` and `assert_text_ends` instead of `assert_true` / `assert_false`
+
+#### gate 4 review hints
+
+- English unchanged: the English html snapshots, the phraseData api fixtures and the use case snapshots must not change
+  (only `q` of another language adds a link parameter or a cache key part)
+- new: the `_lan`, `_by_translations` and translation insert, update and delete fixtures of source, component, ref,
+  formula, formula_link, term_view and view_relation (`*_lan_user`, `component_delete_log_lan_user_description`),
+  `formula_list_by_frm_ids_lan`, `source_list_by_ids_lan`, the snapshot `use_cases/start_page_details_de.html`
+- changed: every `*_lan` fixture keeps only the flag of the name (`<name>_translated`); every `*_by_name_lan` and
+  `*_list_by_names_lan` and `ref_by_ex_key_lan` get the fallback where; `word_view_most_used` gets `AND l.language_id
+  = 1`; the `*_create` fixtures of the 11 objects get the comment of the language column; the `*_delete_log` of ref,
+  formula_link, term_view and view_relation remove the translations with log
+- generated docs: `docs/code_user_message_exceptions.md` shrinks by 18 (the web buffers are `clone_reset` copies now)
+- to review in the code: a translatable standard row is always deleted with log (`sandbox::sql_delete` forces `LOG`;
+  the only callers without log, result and element, have no translations); the phrase data in a language is a walk in
+  the default language plus a rename pass with `phrase_data::FIXED_NAMES`; the save from a German page splits the texts
+  into the translation (`update_put::texts_in_language`, also used by `controller::put_json`, which therefore includes
+  `update_put.php`); `sandbox_list_named::name_pos_lst` prefers the name of the language; one `save_translations` call
+  at the end of `sandbox_list_named::save_block_wise`; `language_write_tests` simulates a second request through
+  `$sys->log_msg_lst` and closes its warnings as the admin, so the change log gets a status change of `sys_log` by
+  the admin user per run; `sys_log::check` and the load before the save in `frontend::action_error_update` are
+  production changes outside the plan (review fixes)
+- two producers of one fixture (found in the first run): since the forced `LOG` the delete without log of the unit
+  test of each translatable class wrote the same `*_delete_log` fixture as `horizontal_tests` with another test object,
+  so source, ref, formula, view, term_view and component flipped with every run; the unit tests no longer create it,
+  and the next run writes the version of `horizontal_tests` again, which is the committed one
+- the removal of a translation without name (found in the first run, `source_write_tests`): the function got the
+  log field as suffix (`*_delete_log_lan_user_description`), but the call used the name without it, so the db
+  rejected the call; `sandbox::sql_delete_and_log` calls the function by its own name now, with a unit test in
+  `component_tests`; the run rewrites `component_delete_log_lan_user_description*.sql`, which pinned the wrong call
+- the description translation write test of a ref failed on `assert(null, null)`, because the test ref has no
+  description in the default language; `run_description_translation` compares the default text with `assert_same`,
+  which accepts null now; the same for the test triple of `update_put_write_tests` ("... but the English
+  description is unchanged")
+- the guest user `::1` could not be removed by the cleanup (`sys_log_user_fk`): the German start page of
+  `language_ui_tests::run_page_language_pod` is fetched as guest, and `translation::log_missing` wrote its warnings
+  with the user of the request; they are written with the system user now, tested in `run_log_missing`; the rows of
+  the failed run stay until `test/reset_db.php`
+- the same German start page left its warnings open, so the next run without reset found them as leftovers:
+  `sys_log_read_tests` (read tests run before the ui tests) did not find the four setup entries on the first page of
+  100 open entries; `run_page_language_pod` closes them now like an admin (decided by the developer), found by the
+  function `translation::LOG_MISSING_FUNCTION` and by an id above the newest open entry before the fetch, with the
+  existing `sys_log_list` load and `sys_log::save`, so without a new statement
+- the same error came again in the next run (817 s); to find the source the read test checks now that the page is
+  not full (`assert_below`, which got the optional comment of the other asserts) and its error names the function of
+  each open entry with its count, and the check of an api answer that should contain a file names the parts of the
+  file that the answer does not have (`library::json_missing`)
+- the next run (1455 s) named the source: 99 open warnings of `translation->log_missing` and one `user_login_failed`;
+  besides the German start page other loads in German leave their warnings open, e.g. the German loads of the write
+  tests (`word_write_tests`, `triple_write_tests`, `formula_write_tests`, `view_write_tests`,
+  `word_list_write_tests`, `update_put_write_tests`) and `phrase_data_read_tests`; so the warnings are now closed
+  once for the whole run: `test_cleanup::set_log_start` remembers the newest open entry at the start of the run
+  (`all_tests`, `a_selected_test`) and again after the db recreate, and `test_cleanup::cleanup` closes every
+  `log_missing` warning above it; the helpers of `language_ui_tests` moved to `test_cleanup`, the German page test
+  still closes its own warnings and asserts that, also for a run of selected tests; the warnings that are open now
+  are older than the start of the next run, so the next run without `test/reset_db.php` reports this error once
+  more
+- the error came twice more (977 s, 1060 s): the close at the end of the write tests helps only a run that gets
+  there; the German phrase data of `phrase_data_read_tests::run_language` (read tests, after `sys_log_read_tests`)
+  writes its warnings before the db recreate, so a run that stops before the recreate (stopped by hand or more errors
+  than `ERROR_LIMIT`) leaves them to the next run, and as a warning is written only once per open text, no later run
+  writes them again inside its own window; `run_language` closes them now itself like the German start page and
+  asserts that; the warnings that are open now stay until a run gets to the db recreate or `test/reset_db.php`
+- found on the way and fixed (asked by the developer): `library::array_recursive_diff` missed an entry of a list with
+  an id when a later entry of the needle was found, because `$haystack_key` was not reset per entry, so
+  `json_contains` could be true although an entry was missing; each entry of a list is now found by its own id
+  (`array_key_by_id`), an entry without id by its position; the diff lists a missing or changed entry once at its
+  position in the needle, so the expected results of "array_recursive_diff - diff expected" and "... - without
+  match" in `lib_tests` are changed from the old flattened form; the only api check with "contains" is
+  `sys_log_read_tests`, so no other api check can change its result
+- `type_lists.json` was rewritten by that run with the leftover test word "System Test Measure Word e.g. CHF"
+  (id 3575) in `system_phrases`; not to be committed in this state, the cause of the leftover is still open; the
+  next run without `test/reset_db.php` rewrote 15 html snapshots with the word in the phrase selectors (`triple_add`,
+  `ref_add`, `component_add`, `component_edit_component_1`, `object_pages/all_component_types` and 11 under
+  `use_cases/`), also not to be committed
+- suggested first run: `test/reset_db.php` (the setup sql has the new column comments), then `test/test_part.php` with
+  `sql_tests`, `language_tests`, the unit tests of word, triple, view, verb, formula, expression, source, component, ref,
+  formula_link and term_view, `db_setup_tests`, `language_ui_tests`, `phrase_data_read_tests`, `export_write_tests`,
+  `language_write_tests`, `word_list_write_tests`, `triple_write_tests`, `formula_write_tests` and
+  `update_put_write_tests`, then the full run below
+
+#### can be deleted after next full test.php
+
+- the sql fixtures without log that no test reads any more since L4a (`assert_sql_delete` builds `*_delete_log` for a
+  translatable object): `*_delete.sql` and `*_delete_mysql.sql` of word, triple, formula, source, component, view, ref,
+  formula_link and term_view, after the review of the run
+
+#### open points of wave 4 (to `docs/llm/pending_prio_2.md` at gate 4)
+
+- the change log of `take_ownership` names the new owner instead of the requesting admin, also in `set_owner`; the
+  sql functions use `_user_id` as the row key and the log user, so a separate log user parameter is needed (L4a)
+- a page in German: an empty text does not remove the German text; a new object gets its German texts in the standard
+  row; the editor builds the names of new items with English parts ("option", "side result", ...); the source names in
+  `refs` stay English; the types cache keeps units, symbols and view names in English until `db_cache` has a language
+  column; the page refresh job must take the language from the cache key (L4b, L4c)
+- the formula: the latex and its linked terms stay in the default language; the verb forms (plural, reverse) of a term
+  list stay in the default language; the formula word is not translated with the formula; `resolved_text` loses the
+  spaces between terms after a save in another language; `formula::generate_usr_text` is dead code that converts the
+  wrong way (L4e)
+- the lists: terms added to a list after it was named in a language (`term_list::load_additional_by_id`) are found
+  only by the name in the language; `name_pos_lst_all` does not prefer the name in the language; no production code
+  uses `*_list_by_names_lan`, because `sandbox_list_named::load_by_names` must stay in the default language for
+  `save_block_wise`; an excluded object still hides the default name of another object in the `NOT EXISTS` check; the
+  generated name search of a triple in a language costs up to five reads per candidate split (L4d, L4e)
+- `group` has no translations: a proposal is a translation helper class used by `sandbox` and `sandbox_multi`, then
+  `json_fields::TRANSLATIONS` in the group mappers and `language_id` in `changes_norm` and `changes_big` (L4d)
+- found, older than the plan: the mysql parameter order of `triple_list_by_*` (the user of the phrase joins is added
+  after the where parameters) and `sql_db::exe_mysql` binds only one or two parameters; `word::view_sql` binds the
+  user id to `s.word_id`; `source_list::load_sql` never calls `set_usr`; `htp` and `HTP` are one name in the case
+  insensitive mysql collation (L4d)
+- `sys_log::check` rejects nothing, so it has no negative unit test; a check e.g. that an update keeps the text of the
+  entry needs a new message id with its translations; the close of an error by an admin has no write test of its own,
+  only `language_write_tests::close_log` uses the same save (review fixes)
+- for the developer to decide: whether `db_cache_page::api_key` gets a required language parameter (L4c); the names
+  `html_base::form_user` and `url_with_user`, which now also add `q` (L4c)
 
 ### language 1: the existing reads read the default language
 
@@ -453,6 +602,79 @@ no change of a result; prepares that a user table may hold a row of another lang
 - the ui texts of `$mtr` follow the same `q`
 - tests: a use case page with `?q=de` as a new snapshot next to the English one; negative: without `q` the English
   snapshot is unchanged
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## static start page in the language of the user
+
+target: on http://localhost/index.html the footer link "Deutsch" opens the same static start page in German,
+http://localhost/index_de.html, and its link "English" opens index.html again; the same for every other language
+that has a ui translation file
+
+decided by the developer (2026-12-09): a static start page is written only for a language with a translation file
+in `src/main/resources/translations/` (now `en.yaml` and `de.yaml`), because only these have all texts; the links of
+the other major languages (it, fr, es, zh, ar) keep opening `/http/view.php?q=<code>` until their file exists, and a
+new translation file adds its page with the next test run
+
+as it is now:
+- `index.html` is a hand-written template whose blocks between html comments (`html_base::WELCOME_BEGIN`,
+  `PINNED_VIEWS_BEGIN`, `SEARCH_TEXT_BEGIN`, `PINNED_LINKS_BEGIN`, `LOGIN_TEXT_BEGIN`, `LANGUAGES_BEGIN`, `THEME_BEGIN`)
+  the test run rewrites: `system_views_read_tests::run_pinned_views` reads `test_files::START_PAGE`, fills it by
+  `html_base::start_page` and writes it back with `assert_file`
+- the texts come from config.yaml in English only (`test_base::start_texts`, the name and tooltip of
+  `test_base::pinned_views`), the languages of the footer from the database (`test_base::start_languages`)
+- `html_base::start_languages` links every language to `/http/view.php?q=<code>`
+- outside the blocks the page is English by hand: `<html lang="en">`, the title, the label, placeholder, button and
+  suggestions of the search field, "signup", "or", "login", "About", "Privacy Policy" and the licence paragraph
+- the search field of index.html is named `q`, which is `url_var::LANGUAGE` since wave 4 reads it
+  (`frontend::known_language`): a search for "decision" opens the start view with the message that the language
+  "decision" is unknown; the search field of the page header uses `url_var::PATTERN_HUMAN` with the find view
+- the login and signup links of index.html return to `api::START_PAGE` (`url_var::START_PAGE`,
+  `frontend::redirect_url`), which is the English page also for a German user
+
+suggested changes:
+1. the file name of a start page by its language in one place, e.g. `html_base::start_page_url(string $lan)`:
+   `/index.html` for the default language and `/index_<code>.html` for a language with a translation file, else
+   `api::MAIN_SCRIPT` with `q=<code>`; `test_files::START_PAGE` stays the template and a new
+   `test_files::start_page_file(string $lan)` names the written file
+2. `html_base::start_languages` links each language by `start_page_url`; the link of the language of the page is
+   marked as the current one (no link, `aria-current`)
+3. the English texts outside the blocks become blocks of their own (or one block per area), filled from message ids
+   of `en.yaml` and `de.yaml` (reuse `navbar_search`, `navbar_search_placeholder`, `privacy_policy`; new ids for the
+   title, "signup", "or", "login", "About", the licence paragraph and the search suggestions); `start_page` gets the
+   language and sets `<html lang="...">`, so that index_de.html is completely generated from the template
+   index.html and never edited by hand
+4. in a page of another language every link carries the language: the logo, the pinned views, signup and login
+   (`q=<code>`), the search form (hidden `q`); About only if `about.php` reads `q`, the privacy policy stays the
+   English static page
+5. the search field of index.html is renamed to `url_var::PATTERN_HUMAN` with the hidden find view like the search of
+   the page header, so that a search is no unknown language any more (also needed for the English page)
+6. the back target of the login from a static start page returns to the start page of the language of the request
+   (`frontend::redirect_url` with `start_page_url($lan)` instead of `api::START_PAGE`)
+7. `run_pinned_views` writes one page per language with a translation file by `assert_file`, and removes a written
+   page of a language without one by `assert_no_file`
+
+open question to the developer: where do the German texts of config.yaml live (welcome text, intro link, search
+text, login text, name and tooltip of each pinned view)?
+- a) suggested: a `translations` entry next to each `sys-conf-value` of config.yaml, e.g.
+  `translations: de: "Willkommen bei zukunft.com ..."`, like the `translations` object of the json import, so the
+  texts of one key stay together; `test_base::start_texts` and `pinned_views` get the language
+- b) message ids in `en.yaml` and `de.yaml`, like the other ui texts; config.yaml keeps the English text, so both
+  have to be kept in sync
+
+tests first (`base_ui_tests` for `start_page`, `system_views_read_tests` for the written files):
+- the English page links "Deutsch" to `/index_de.html` and "Italiano" to `/http/view.php?q=it`; negative: no link
+  of the English page points to `/http/view.php?q=en`
+- the German page has `lang="de"`, the German welcome text and the German labels, links "English" to `/index.html`
+  and marks "Deutsch" as the current language; its pinned views, signup and login links carry `q=de`
+- negative: the English page is unchanged apart from the language links and the search field
+- a search from the start page opens the find view with the pattern and no unknown language message
+- the login from index_de.html returns to index_de.html
+- no `index_it.html` is written while `it.yaml` does not exist
+
+if done remove this prompt from pending.md
 
 **next prompt**
 
@@ -589,14 +811,12 @@ Open before the code:
 
 ### Swiss NPP
 
-**Prompt:** id check, use cases of the calculator editor, the sample compare and pure HTML views (size L; re-pin,
-because the ahv vat use case gets new data). One phase, four agents in parallel:
+**Prompt:** id check, use cases of the calculator editor and the sample compare (size L; re-pin, because the ahv vat
+use case gets new data). One phase, three agents in parallel:
 - agent id check: "ID check", the api fixtures like `phrase_data_pv_install.json` in the re-pin check
 - agent ahv vat: "ahv vat", the other targets, their weights and the combined index rating in the use case json
 - agent samples: "config yaml", "more sample" and "compare" of the calculator section below: the pinned views, one
   check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
-- agent pure html: "pure HTML and JavaScript views", the url parameter with its `*_HUMAN` twin and the JavaScript
-  version of the formula editor
 
 #### add costs of CO2-eq reduction to the npp
 
@@ -646,6 +866,9 @@ contradicting values / results
 
 ## create JavaScript based add, edit and del views
 
+a view that gets a JavaScript version is added to `views::JAVASCRIPT_PAGES`, so that the url parameter
+`url_var::JAVASCRIPT` ('sc') selects its pure HTML or its JavaScript version
+
 if done remove this prompt from pending.md
 
 **next prompt**
@@ -692,14 +915,6 @@ create a selection calculator with editor for the Swiss National Science Fund (s
 write a script that for all *_sample.html files within src/test/resources/web/html/use_cases
 a generated file exists and is generated
 
-## pure HTML and JavaScript views
-
-the url parameter `url_var::JAVASCRIPT` ('sc') selects the pure HTML or the JavaScript version of the views of
-`views::JAVASCRIPT_PAGES` (calculator, table editor); it still needs its `*_HUMAN` twin and has to cover every view
-that gets a JavaScript version
-
-create a JavaScript version of the formula editor view
-
 if done remove this prompt from pending.md
 
 **next prompt**
@@ -714,9 +929,10 @@ asks the developer the rename of point 3 of "base on json" first.
     data but not calculated" in all five evaluators
   - agent law: steps 1 and 2 of "functions used in the data but not calculated": the law formula type, the skip in
     `math_function_report` and the IRF formula in the data
-  - agent tests: "list functions", "assert_contains names the wrong entry" and "saved result of a failed calculation"
+  - agent tests: "list functions" and "saved result of a failed calculation"
   - agent load once: "load the phrase data once per step", the fix of `phrase_list::get_by_ids` with its test first
-  - agent conversions: point 1 of "base on json", the unit test of `number_format::unit_conversions`
+  - agent conversions: point 1 of "base on json", the open tests of `number_format::unit_conversions` and of the
+    page settings
 - phase 2, three agents in parallel, after the agent evaluators:
   - agent formula editor: "formula editor", the blocked save and the test of the "... more" buttons
   - agent json script: points 5 and 6 of "base on json" and "PV calculator page compared with its sample": the shared
@@ -741,7 +957,6 @@ fix the edge cases that `docs/math.md` marks as a diff:
 ### list functions
 
 - the unit_read test of `formula::fill_list_element_group` has no stored value with a variance or a confidence, so the exclusion of `words::LIST_FUNCTION_EXCLUDED` is only tested on the page (`use_case_ui_tests`)
-- the import calc validation (`data_object::expression_with_values`) replaces an operand by one number, so a list formula in a calc validation needs the same list selection
 
 ### functions used in the data but not calculated
 
@@ -768,10 +983,6 @@ Keep the error message for a formula without the law type, because a function th
 the remaining differences of `pv_lifetime_balance_diff.md`:
 - the numbers in a row sub text are not updated by `calculator.js` of the server page when an input changes, like the number in a row label; `calculator_json.js` builds them again
 
-### assert_contains names the wrong entry
-
-`test_base::assert_contains` compares by position, so one missing entry is reported as the last entry of the list e.g. "+zukunft.com" for a missing "modelled"; report the entries that are really missing
-
 ### saved result of a failed calculation
 
 a failed formula calculation overwrites the stored result with nothing (`docs/json_structure.md`); add a test that `formula::calc_result` and `result::save_if_updated` really write the empty number, and fix the save path if they do not
@@ -779,9 +990,9 @@ a failed formula calculation overwrites the stored result with nothing (`docs/js
 ### compare
 
 add the other *_sample.html files in src/test/resources/web/html/use_cases in the compare (ahv_vat_vote,
-CBAM_tree_calculator, share_buy_sell_abb, calculator_editor and formula_editor; pv_lifetime_balance,
-portfolio_split, npp_ch_vote and table_editor are compared with `assert_sample_diff`) and add a check script that
-all *_sample.html files are part of the compare and generation build
+CBAM_tree_calculator, calculator_editor and formula_editor; pv_lifetime_balance, portfolio_split, npp_ch_vote,
+table_editor and share_buy_sell_abb are compared with `assert_sample_diff`) and add a check script that all
+*_sample.html files are part of the compare and generation build
 
 ### base on json
 
@@ -793,10 +1004,9 @@ and `use_cases/pv_lifetime_balance_no_js.html`; every "which value, which format
 data, the code only applies plain rules (phrase match, the arithmetic, the number format)
 
 open points of the review:
-1. `number_format::unit_conversions` has no unit test of its own: a conversion formula e.g.
-   "kg" = "tonne" * 1000 gives both directions, and a formula that is no conversion e.g.
-   "t" = ln( 2 ) / "η" is left out; the page settings (`system_page::calculator_page_settings`,
-   `calculator_type_names`) are only checked indirectly
+1. `number_format::unit_conversions` is tested in both directions (`number_format_ui_tests`), but not that a
+   formula that is no conversion e.g. "t" = ln( 2 ) / "η" is left out; the page settings
+   (`system_page::calculator_page_settings`, `calculator_type_names`) are only checked indirectly
 2. the open differences of the two snapshots: the server numbers the operand sources by the results
    in the preferred order of numbers (`sandbox_value::sorted`, first by the `impact`), which the
    phraseData answer does not carry, so the script numbers e.g. the monthly mixes of treeze 2025
@@ -1163,9 +1373,10 @@ if done remove this prompt from pending.md
 
 **full test run: /test/test.php**
 
-**Prompt:** no `TODO Prio 1` left and the test clean up (size L). This block keeps the order, the rules and the file
-list of each step. The rules of "TODO" stay; a file that two steps name belongs to the agent of the lower step, which
-takes the TODO of the other step as well.
+**Prompt:** no `TODO Prio 1` left and the test clean up (size L). The file lists of the first steps are done (they
+named the `TODO Prio 0` comments, none is left), so the lead makes the steps again from `git grep "TODO Prio 1"`. The
+rules of "TODO" stay; a file that two steps name belongs to the agent of the lower step, which takes the TODO of the
+other step as well.
 
 ### TODO
 
@@ -1173,8 +1384,7 @@ goal: no `TODO Prio 1` is left in the code; each one is either solved (the comme
 together with the fix) or, if the work shows that it is less urgent, given a Prio 1, 2 or 3
 with a concrete text
 
-starting point: 158 `TODO Prio 1` in src, test, http and api (the paths below are relative to
-`src/main/php/` resp. `src/test/php/`)
+starting point: 398 `TODO Prio 1` in src, http and api (`git grep "TODO Prio 1"`, 2026-12-09)
 
 rules for every step:
 - one step or one class per prompt, so that each diff stays reviewable
@@ -1191,100 +1401,6 @@ rules for every step:
   goes into its "Unexpected changes"
 - the report of each prompt names the number of solved and re-prioritised TODOs, the number left (counted with
   `git grep "TODO Prio 1"`), the line balance, the tests to run and a short commit message
-
-1. triage the bare "review" TODOs, because they do not say what is wrong; this step is done by the human developer,
-   not by an agent: read the code, then replace each by a concrete TODO with a Prio 1, 2 or 3, or solve it if it is a
-   one-line fix:
-   `cfg/db/sql_db.php:1282`, `cfg/phrase/phrase.php:931`, `cfg/phrase/term.php:1418`,
-   `cfg/result/result.php:2021` and `:2049`, `cfg/user/user.php:2213`,
-   `web/component/execute/system_form.php:2826`, `web/frontend.php:701`,
-   `unit_write/group_write_tests.php:130`, `unit_write/triple_write_tests.php:387`,
-   `unit_write/word_write_tests.php:403`, and `cfg/value/value_list.php:1309` ("review error")
-2. report every failure instead of failing silently (top rule 3):
-   - read an optional array key with `key_exists`: `cfg/result/result.php:1676`,
-     `cfg/sandbox/sandbox_multi.php:1667`, `cfg/system/ip_range.php:323`,
-     `cfg/verb/verb.php:706`, `cfg/view/view.php:565`
-   - turn the warnings back into errors: `cfg/phrase/phrase_list.php:2309`,
-     `web/phrase/phrase_list.php:2174`
-   - return or report the failure to the caller: `cfg/db/sql_db.php:3408` (return false),
-     `cfg/db/sql_db.php:4748` and `cfg/import/import_file.php:85` (take the `user_message` of
-     the caller), `cfg/sandbox/sandbox_typed.php:140` (a not mapped row on `$msg`),
-     `cfg/view/term_view.php:563` (use a `msg_id`), `cfg/formula/formula_map.php:698` and
-     `shared/calc/expression.php:214` (the ref text check with the user message)
-   - log a missing mapper overwrite: `web/sandbox/ListBase.php:121`, `utils/test_lib.php:311`
-   - one message per request: `http/about.php:45` (all frontend calls),
-     `cfg/component/component_link_list.php:479` (the reset of all lists), and the shared message
-     status const of `cfg/db/sql_message.php:232` and `cfg/user/user_message.php:238`
-3. close the gaps in security and data correctness of the backend:
-   - `cfg/db/db_check.php:126`: in prod and test the setup runs only if the setup flag is on
-   - `cfg/db/sql_par.php:168`: the unique check includes the keys
-   - `cfg/user/user.php:237`: every user field is saved and in the api message, and
-     `:732` / `:2280` write each DateTime as `DateTimeInterface::ATOM` with `?` for null
-   - `cfg/word/triple.php:572`: the mapper does not save, the save moves to `import_obj`
-   - `cfg/sandbox/sandbox.php:1180`, `:1181`, `:1433`: the removed `load_owner` and the
-     component `reload_phrases` are called where the load needs them
-   - `cfg/helper/db_object_seq_id_user.php:143`, `cfg/helper/type_list.php:316` (save a new
-     type), `cfg/sandbox/sandbox_list.php:370` (fill), `cfg/phrase/phrase_list.php:1533` (the
-     time type check), `cfg/log/change_link.php:386` and `:412`,
-     `cfg/view/view_relation.php:571` (the export if requested), `cfg/sandbox/sandbox.php:3282`
-     (use it for the import)
-   - the usage field is maintained by the backend, so that the workaround of
-     `unit_workflow/triple_url_tests.php:494` and `unit_workflow/word_url_tests.php:758` is
-     removed
-   - the type cache: `cfg/formula/formula_link_type.php:199` and `:253`,
-     `cfg/helper/type_lists.php:288`, `web/sandbox/sandbox.php:123` (the dto cache in the api
-     mapper)
-4. activate the disabled tests, one test file per prompt, and fix what they report:
-   - the unit tests that only need a db write: `unit/group_tests.php:378`,
-     `unit/result_tests.php:179`, `:188`, `:199`, `unit/triple_tests.php:121`,
-     `unit/value_tests.php:580`
-   - `unit_write/triple_write_tests.php` (the Prio 0 TODO left after the "fix it" ones),
-     `all_unit_write_tests.php:152`, `api_write_tests.php:88`, `element_group_write_tests.php:197`,
-     `element_write_tests.php:125`, `expression_write_tests.php:157`,
-     `formula_trigger_tests.php:137`, `import_write_tests.php:339`,
-     `term_write_tests.php:95`, `view_relation_write_tests.php:57` and `:76`,
-     `xbrl_write_tests.php:88` and `:95`
-   - `unit_read/formula_list_read_tests.php:83`, `unit_read/value_list_read_tests.php:79` (load
-     both values), `unit_api/api_tests.php:215`, `unit_ui/localhost_ui_tests.php:114`
-   - the disabled source parts: `cfg/const/files.php:317`, `web/component/component.php:994`,
-     `cfg/sandbox/sandbox.php:4523` (activate or remove)
-5. replace the frontend stubs by real code, so that each system page shows its content:
-   `web/component/execute/system_page.php` (the 14 "fill with real code" and `:561` the title
-   of a search result), `ui_base.php:117`, `ui_list.php:4000`, `ui_rank.php:61` and `:71`,
-   `system_form.php:3005` (wire up the request action) and `:672` (system to web language),
-   `web/formula/formula.php:911` (the formula links in the mask), `web/value/value.php:1372`
-   (the source selector) and `:1015` (the database part moves to the backend),
-   `web/view/view_exe.php:770` (tooltip and url), `web/system/sys_log.php:71` (the missing
-   backend fields), `web/helper/data_object.php:285` (the missing objects e.g. view_link_list),
-   `web/word/word.php:288` (all fields in the url); each page gets its html snapshot test
-6. add the missing unit tests (together with "test coverage"):
-   `cfg/phrase/phrase_list.php:2247` and `:2265`, `cfg/sandbox/sandbox.php:2539`,
-   `cfg/word/triple.php:2229` and `:2250`, `shared/helper/ListOfIdNamedCodeObjects.php:204` and
-   `:276`, `shared/helper/ListOfIdNamedObjects.php:206`, `shared/json_fields.php:63`,
-   `unit/base_object_tests.php:389` (add and unset), `unit/element_list_tests.php:95` (fail
-   cases), `unit/type_tests.php:402` and `:403` (language, position and system time types),
-   `utils/test_base.php:3259` (the test view relation)
-7. deprecate, merge and rename, each with the callers in the same prompt:
-   - deprecate: `web/frontend.php:839` (`$usr_backend`), `web/user/user.php:148`,
-     `cfg/formula/formula_map.php:224`, `cfg/formula/formula_list.php:847` (remove),
-     `web/html/html_base.php:2527`
-   - merge: `cfg/application.php:337` with `frontend.php`, `cfg/user/user.php:1586`
-   - one way for all: `web/html/html_base.php:1911` (all input fields),
-     `web/html/html_selector.php:118`, `web/types/type_list.php:529` (the var order of all
-     selectors), `cfg/helper/type_list.php:391` (the load_sql overwrites),
-     `cfg/phrase/phrase_type.php:143` (one field conversion), `cfg/user/user.php:627` (an object
-     mapper library), `cfg/component/component_type_list.php:53` (load_dummy)
-   - consts and config: `shared/const/views.php:1334` (a key value map),
-     `shared/helper/Config.php:77` and `:81` (only the fallback of config.yaml),
-     `shared/types/component_types.php:362`
-   - rename: `web/helper/data_object.php:213` (`$typ_lst`), `unit_write/expression_write_tests.php:114`
-     (`user_text`)
-   - the test factories: `create/test_formulas.php:335`, `create/test_triples.php:285` and
-     `:307` (a to_url function), `create/test_verbs.php:112` (a real filled verb),
-     `create/test_views.php:556`, `unit_read/all_unit_read_tests.php:97`,
-     `unit/coding_rule_tests.php:1073`
-   - the rule of `cfg/word/triple.php:375` ("explicit is better than implicit") is added to
-     `docs/llm/coding.md` with this case as the sample
 
 #### clean up
 
@@ -1426,20 +1542,14 @@ renderer, never by adapting the sample
     - user without login: the save button could say "login to save" before the user enters numbers
     - the selected option of a phrase selector (e.g. the replacement mix) is not saved, because a
       selector names a phrase and not a value; saving it needs a value or a triple of the user
-4. formula sample - the sub texts of the table are shown; add the parameter 'show formula sample'
-   to the field (`calculator_keywords.json`) so that the sample is created from the formula and
-   the database values by this keyword, and the third saving row shows "payback 3.0 a" as the
-   sample (today "2.97 a")
 5. notes: only the three notes of the page with their own titles and sources ("How the CO₂
    saving is counted.", "Seasonal Swiss mix. … [3]", "Self-consumption model.") in `strong`,
    instead of the description of every formula (19 notes with the formula name in `b`)
 6. sources - more sources is an excepted difference: the seven sources with their full citation
-   are shown; open are the order of the sample ([3] treeze before [4] Swissolar) and
-   `target="_blank" rel="noopener"` on the source links
+   are shown; open is `target="_blank" rel="noopener"` on the source links
 7. the comparison: `system_views_read_tests::run_pv_lifetime_balance_diff` compares the normalised
-   page with the sample and writes `pv_lifetime_balance_diff.md` (one difference left: the
-   hydropower "8.3" against "8.30"); when no difference is left, the test asserts zero
-   differences instead of the report file
+   page with the sample and writes `pv_lifetime_balance_diff.md`, which has no difference left;
+   open: the test asserts zero differences instead of the report file
 
 ### general
 
@@ -1472,7 +1582,6 @@ open for the calculator page:
 - judge the page only after a database recreation: `test_part.php` imports into the existing
   database and never removes an object that a newer json left out
 - inputs: the maximum of the three number fields
-- replacement mix selector: check that the gross formula uses the selected mix
 - context load: an api that answers with the values within a phrase set would be leaner than
   loading the derived assumptions and the sources by any phrase of a result
 - notes: only the notes meant for the page, with their own titles (open point of the guide:
@@ -1757,8 +1866,7 @@ if done remove this prompt from pending.md
 
 **Prompt:** group id follow ups, email accounts, the value and word edit views and two import and triple details (size
 L; re-pin, because the value line component is split into new system components). "todo from group id change" are
-review notes: points 6 to 9 are checked and removed by the lead, points 1 to 5 are fixed. One phase, five agents in
-parallel:
+review notes, whose points 1 to 5 are fixed. One phase, five agents in parallel:
 - agent group id: points 1 to 5 of "todo from group id change"
 - agent email: "email accounts", the two accounts in `.env.example` and the error mail limit of `config.yaml`
 - agent value line: "add value", the split of `system form phrase value line`
@@ -1774,10 +1882,6 @@ Things to fix or check
 3. The unit majority counts every number. split_by_unit counts low/high range numbers as well, so a unit stored with ranges counts up to three per row against one per row for another unit. That's fine for the start page today; counting distinct rows would be exact.
 4. The MySQL search needs MySQL 8. REGEXP_LIKE(…, 'c') doesn't exist in MariaDB, which docs/todo.md names as a possible target.
 5. pg_unpadded does a little per-row work. It checks the field types of every Postgres row. PHP caches the type names, so it's cheap, but the char columns could be found once per result instead.
-6. The group_id_url.php header says "see docs/llm/group_id.md", which is only correct once that new file is committed. It's already staged (AM), so this just means committing it together.
-7. Three pieces are new or unverified. pg_unpadded, the main-delete fix and the unit-majority rule are only lint-checked, and MySQL is untested throughout. A full test.php run after the DB reset and syncing /var/www/html is still needed.
-8. The start-page snapshot will still differ from the committed one. Expect trillion EUR in the header with the calculated results (2.2, 4, …), not the old values.
-9. The memory-recorded no-plain-delete rule is followed. result::del_row_of_other_table deletes without a change log, but results are derived data (MAIN_CLASSES_NO_CHANGE_LOG), which matches the documented exception.
 
 
 ## email accounts
@@ -1811,15 +1915,13 @@ if done remove this prompt from pending.md
 **full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
 
 **Prompt:** the open points of the start page results (size M; re-pin, because the problem files change). Every
-problem file follows the pattern of the global warming row. One phase, three agents in parallel: agent percent with
-the '%' format of a percent column with an empty cell, agent reasons with the 'reasons' column extension and agent
-meanings with the qualifier triples of `power` and `displacement`, if the developer accepts the changed phrase groups
+problem file follows the pattern of the global warming row. One phase, two agents in parallel: agent percent with
+the '%' format of a percent column with an empty cell and agent meanings with the qualifier triples of `power` and
+`displacement`, if the developer accepts the changed phrase groups
 
 ## start page
 
 if in the component 'table with related columns' all values of the column are in 'percent' the values of this column are formatted with '%', but if one cell is empty, that default format is used. Change it, so that all 'percent' values use the '%' format independent from the other values of the table.
-
-add column 'reasons' with sub column to start page as a second column extensions option so click ... once add the 'reason' column and the next time it will add the minor columns
 
 the global warming row of `start_page/problem_global_warming.json` is the pattern of all problem
 files: seventeen of the eighteen numbers of the row are results, five target
@@ -1866,10 +1968,6 @@ what is still open:
 - the probability range factor is stated per measure. it is a step function of the confidence in the
   view-validation table of solution_prio.json, and `factor = 0.5 / confidence` reproduces every row
   of that table, so it could be calculated from the confidence value instead
-- one pair of formulas per file, because a formula names its operands by phrase and the centre has
-  no phrase of its own. marking the centre with the word `centre` (already declared in
-  solution_prio.json and used by nothing) would let all problem files share one pair, but it changes
-  the phrase group of every start page number
 
 the 46 climate solutions of the former `start_page/co2_eq_reduction_ranking.json` live in
 `problem_global_warming.json` since 2026-09-25, because the ranking of the solutions and the
@@ -1880,9 +1978,6 @@ gain and initial effort in the measures of the start page ranking, with bounds, 
 solution. the file is self-consistent again, so no import order and no database is needed to check
 it. what is still open:
 
-- the file is imported by every database setup (`files::SAMPLE_VIEW_DATA_FILES`), so the ids of
-  everything imported after it shift once and the pinned ids need a re-baseline from the
-  regenerated `list.csv`
 - the emissions 52.4 and 65.6 (`minimum`/`maximum` of `global greenhouse gas emissions 2019`) would
   make every context with `minimum` or `maximum` ambiguous, so the chain computes the expected
   return centre without the emissions first and divides by the emissions in a context without the
@@ -1964,11 +2059,6 @@ solution. what is still open:
 the 34 poverty solutions of `problem_poverty.json` (since 2026-09-25) follow the same pattern as
 parts of the poverty research, the gain factor 17.92188 shared with the solution. what is still open:
 
-- the gain factor is tuned so that the 1 percent loss reduction of the research gives 34.1 billion
-  htp, so the parts get gains far above every row of the ranking: economic growth 614, unconditional
-  cash transfers 273, vaccination 164 billion htp (global warming 320). this is the consequence of the
-  34.1 of the row, which is probably a copy of the populism gain (the htp share gives 13.6, see
-  above); once the row is corrected the factor and all 34 gains follow from the regenerated chain
 - own estimates without a source; the potentials sum to about 2.6
 - `negative income tax` is merged into `universal basic income` and `mobile money` into `financial
   inclusion`; `anti-corruption` of the list is the existing word `anti-corruption measures`
@@ -2252,7 +2342,7 @@ if done remove this prompt from pending.md
 - phase 1, lead: check each item against the code, remove what is done or no longer true and sort the rest into the
   groups of phase 2; ask the developer the items of "Worth deciding"
 - phase 2, up to five agents in parallel, each with one group: agent reset (the silent not-ok of the forced reset,
-  `Message::add_err`, the type of a no update import and the dropped fill results), agent buttons (the button review,
+  the type of a no update import and the dropped fill results), agent buttons (the button review,
   `dsp_edit`, the tooltips with the object name and the dead code in `web/`), agent lists (the verb list add button,
   the docblocks, `text_h4`, the sort test), agent fixtures (the snapshot that was never regenerated) and agent views
   (the last component without `div_row`, the owner field, the view relation position, the empty changes tab)
@@ -2264,10 +2354,6 @@ config check of db_check with status NOK but without any error text (only the DO
 a sub step of the fresh-db startup (user creation, type fill or base import) returns a failed message without recording
 the reason - a 'never fail silently' violation; the broken-sql side effect is fixed (db_object_seq_id::sql_write now
 uses a build-scoped message), so the next forced reset should surface which step it is
-
-review Message::add_err: it passes ok=true to add (), so an error added via add_err never sets the message to not ok
-(is_ok () stays true), which inverts the intent of the plain add () that flips to not ok even for infos; decide the
-intended contract and align add, add_err, add_id and add_info_id
 
 decide how a no update import should treat the object type: sandbox_typed::diff_msg skips the type when $ex_def is set,
 so a re-declaration with another type is never reported and the later import file silently wins; company.json declares

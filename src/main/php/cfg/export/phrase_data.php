@@ -38,11 +38,17 @@
     - on request the results of the phrase with their context, the phrases that select the
       values used for the calculation, and the phrases of both
 
+    the data is in the language of the request: the walk and the export run in the default language,
+    then the names and the descriptions of the words, triples, formulas and sources are set in the
+    language at every place that names them, but a name that the scripts of the page find by their
+    name e.g. a keyword stays in the default language (docs/json_structure.md "Language")
+
     The main sections of this object are
     - export:            the json array of the phrase data
     - walk:              the phrases that are followed and the keywords that are not
     - add:               the phrases that the walked phrases need
     - internal:          the header and the objects with their id
+    - language:          the names and texts of the data in the language of the request
 
 
     This file is part of zukunft.com - calc with words
@@ -84,17 +90,24 @@ include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_REF . 'source.php';
+include_once paths::MODEL_REF . 'source_list.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
+include_once paths::MODEL_WORD . 'word.php';
+include_once paths::MODEL_WORD . 'word_list.php';
+include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'phrase_data_walks.php';
+include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -111,19 +124,26 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\def as shared_def;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\phrase_data_walks;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -136,6 +156,45 @@ class phrase_data
     const string TIME_FORMAT = 'Y-m-d H:i:s';
     // a source that a text names by its placeholder e.g. {source:ABB Ltd, ...} (web calculator::text_sources)
     const string SOURCE_PLACEHOLDER_PATTERN = '/\{source:([^{}]+)\}/';
+    // the separator of the from, verb and to of a triple without name in the data, which the names in a language find
+    const string LINK_KEY_SEP = '|';
+    // the json fields of the parts of the data whose objects have a name and texts in a language, in the order in
+    // which a name in the language is taken, so that a word keeps its name if a formula has the same one
+    const array LANGUAGE_PARTS = [
+        json_fields::WORDS,
+        json_fields::TRIPLES,
+        json_fields::FORMULAS,
+        json_fields::SOURCES
+    ];
+    // the json fields of the parts of the data that only name the objects of the data
+    const array REFERENCE_PARTS = [
+        json_fields::VALUES,
+        json_fields::RESULTS
+    ];
+    // the json fields that name one object of the data e.g. the from of a triple or the source of a value
+    const array NAME_FIELDS = [
+        json_fields::EX_FROM,
+        json_fields::EX_TO,
+        json_fields::SOURCE_NAME,
+        json_fields::FORMULA_NAME
+    ];
+    // the json fields that name a list of objects of the data e.g. the words of a value or the context of a result
+    const array NAME_LIST_FIELDS = [
+        json_fields::WORDS,
+        json_fields::CONTEXT,
+        json_fields::ASSIGNED
+    ];
+    // the names that the scripts of the calculator page find by their name, which therefore stay in the default
+    // language in the data of every language, like the keywords (system_page::CALC_PAGE_KEYWORD_NAMES and
+    // calculator_json.js PRIOR_NAME and EXPECTED_WORD)
+    const array FIXED_NAMES = [
+        triples::SYSTEM_CALCULATOR,
+        triples::CSV_CONTEXT,
+        words::CONFIDENCE,
+        words::CONVERTED,
+        words::EXPECTED,
+        phrase_types::PRIOR_NAME
+    ];
 
 
     /*
@@ -144,11 +203,12 @@ class phrase_data
 
     /**
      * all data of one phrase in the import format with the database id of each object
+     * and with the names and texts in the language of the request (in_language)
      *
      * @param int $phr_id the id of the requested phrase e.g. -2757 for the triple example PV installation
      * @param phrase_data_walks $walk VALUE for the values of the phrase, FROM for the triples on its from side
      * @param bool $incl_res true to add the results of the phrase
-     * @param user_message $msg with the requesting user, to report e.g. a phrase that does not exist
+     * @param user_message $msg with the requesting user and the language of the request, to report e.g. a phrase that does not exist
      * @return array the json array of the phrase data or an empty array if the phrase does not exist
      */
     function export_json(int $phr_id, phrase_data_walks $walk, bool $incl_res, user_message $msg): array
@@ -162,7 +222,12 @@ class phrase_data
                 msg_id::VAR_ID => (string)$phr_id
             ]);
         } else {
-            $result = $this->phrase_vars($phr, $walk, $incl_res, $msg);
+            // the walk and the export in the default language, so that each name of the data is the name that the
+            // data refers to, because the loads of the walk read the names in different languages
+            $def_msg = $msg->clone_reset(); // the problems of the walk, merged into $msg below
+            $def_msg->lan_id = languages::DEFAULT_ID;
+            $result = $this->phrase_vars($phr, $walk, $incl_res, $def_msg, $msg->lan_id);
+            $msg->merge($def_msg);
         }
         return $result;
     }
@@ -171,10 +236,17 @@ class phrase_data
      * @param phrase $phr the loaded requested phrase
      * @param phrase_data_walks $walk VALUE for the values of the phrase, FROM for the triples on its from side
      * @param bool $incl_res true to add the results of the phrase
-     * @param user_message $msg with the requesting user
+     * @param user_message $msg with the requesting user in the default language
+     * @param int $lan_id the language of the request, in which the names and texts of the data are given at the end
      * @return array the header and the objects of the phrase data in the order of an import file
      */
-    private function phrase_vars(phrase $phr, phrase_data_walks $walk, bool $incl_res, user_message $msg): array
+    private function phrase_vars(
+        phrase            $phr,
+        phrase_data_walks $walk,
+        bool              $incl_res,
+        user_message      $msg,
+        int               $lan_id
+    ): array
     {
         global $sys;
         $usr = $msg->usr;
@@ -254,13 +326,21 @@ class phrase_data
         $this->debug_step('triples exported', count($vars[json_fields::TRIPLES]));
         $vars[json_fields::FORMULAS] = $this->with_ids($frm_lst->lst(), $msg);
         $this->debug_step('formulas exported', count($vars[json_fields::FORMULAS]));
-        $vars[json_fields::SOURCES] = $this->with_ids($this->sources($val_lst, $phr_lst, $trp_lst, $msg), $msg);
+        $src_lst = $this->sources($val_lst, $phr_lst, $trp_lst, $msg);
+        $vars[json_fields::SOURCES] = $this->with_ids($src_lst, $msg);
         $this->debug_step('sources exported', count($vars[json_fields::SOURCES]));
         $vars[json_fields::VALUES] = $this->with_ids($val_lst->lst(), $msg);
         $this->debug_step('values exported', count($vars[json_fields::VALUES]));
         if ($incl_res) {
             $vars[json_fields::RESULTS] = $this->with_ids($res_lst->lst(), $msg);
             $this->debug_step('results exported', count($vars[json_fields::RESULTS]));
+        }
+        if ($lan_id != languages::DEFAULT_ID) {
+            $lan_msg = $msg->clone_reset(); // the reads in the language of the request, merged into $msg below
+            $lan_msg->lan_id = $lan_id;
+            $vars = $this->in_language($vars, $phr_lst->words(), $trp_lst, $frm_lst, $src_lst, $lan_msg);
+            $msg->merge($lan_msg);
+            $this->debug_step('names and texts in the language', $lan_id);
         }
         $sys->times->switch();
         return $vars;
@@ -1232,8 +1312,9 @@ class phrase_data
      * sorted by the id, because the database returns the rows in no fixed order, so that the same
      * data gives the same answer e.g. the same numbering of the sources in the calculator editor
      *
-     * without the translations, because the phrase data has the names in the request language
-     * and a query per object for the translations would slow down the page
+     * without the translations, because the phrase data has one name per object, the name in the language
+     * of the request that the page shows (in_language), and the translations of all languages would make the
+     * answer larger and need a query per object (docs/llm/log/2026-12-09_language_L4b.md)
      *
      * @param array $lst the words, triples, formulas, sources, values or results of the data
      * @param user_message $msg to collect the export problems
@@ -1279,6 +1360,388 @@ class phrase_data
             $result = $id_a <=> $id_b;
         }
         return $result;
+    }
+
+
+    /*
+     * language
+     */
+
+    /**
+     * the phrase data in the language of the request: the names and descriptions of the words, triples, formulas
+     * and sources in the language, and also each name that refers to one of them e.g. the words of a value, the
+     * from and to of a triple or a name in the expression of a formula, so that the data refers only to its own
+     * names; the words, the triples, the formulas and the sources are read by one statement each
+     *
+     * @param array $vars the phrase data in the default language
+     * @param word_list $wrd_lst the words of the data in the default language
+     * @param triple_list $trp_lst the triples of the data in the default language
+     * @param formula_list $frm_lst the formulas of the data in the default language
+     * @param array $src_lst the sources of the data in the default language
+     * @param user_message $msg with the user and the language of the request
+     * @return array the phrase data in the language of the request
+     */
+    private function in_language(
+        array        $vars,
+        word_list    $wrd_lst,
+        triple_list  $trp_lst,
+        formula_list $frm_lst,
+        array        $src_lst,
+        user_message $msg
+    ): array
+    {
+        $lan_wrd_lst = new word_list($msg->usr);
+        if ($wrd_lst->ids() != []) {
+            $lan_wrd_lst->load_by_ids($wrd_lst->ids(), $msg);
+        }
+        $lan_trp_lst = new triple_list($msg->usr);
+        if ($trp_lst->ids() != []) {
+            $lan_trp_lst->load_by_ids($trp_lst->ids(), $msg);
+        }
+        // each object of the data with the same object in the language, by the part of the data
+        $pairs = [];
+        foreach ($wrd_lst->lst() as $wrd) {
+            $pairs[] = [json_fields::WORDS, $wrd, $lan_wrd_lst->get($wrd->id())];
+        }
+        foreach ($trp_lst->lst() as $trp) {
+            $pairs[] = [json_fields::TRIPLES, $trp, $lan_trp_lst->get($trp->id())];
+        }
+        $lan_frm_lst = new formula_list($msg->usr);
+        if ($frm_lst->ids() != []) {
+            $lan_frm_lst->load_by_ids($frm_lst->ids(), $msg);
+        }
+        foreach ($frm_lst->lst() as $frm) {
+            $pairs[] = [json_fields::FORMULAS, $frm, $lan_frm_lst->get($frm->id())];
+        }
+        $src_ids = $this->source_ids($src_lst);
+        $lan_src_lst = new source_list($msg->usr);
+        if ($src_ids != []) {
+            $lan_src_lst->load_by_ids($src_ids, $msg);
+        }
+        foreach ($src_lst as $src) {
+            $pairs[] = [json_fields::SOURCES, $src, $lan_src_lst->get($src->id())];
+        }
+        $fixed = $this->fixed_names($trp_lst, $msg);
+        $names = $this->derived_names($this->names_in_language($pairs, $fixed), $trp_lst, $fixed);
+        $names = $this->unique_names($names, $this->default_names($pairs), $msg);
+        return $this->renamed($vars, $names, $this->texts_in_language($pairs), $this->link_names($trp_lst));
+    }
+
+    /**
+     * @param array $src_lst the sources of the data in the default language
+     * @return array the ids of the sources that are in the database, without a source of a text that is not in the
+     *               database, which has no texts in a language
+     */
+    private function source_ids(array $src_lst): array
+    {
+        $result = [];
+        foreach ($src_lst as $src) {
+            if ($src->id() != 0) {
+                $result[] = $src->id();
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the names that the scripts of the page or the import find by their name, which stay in the default language:
+     * the calculator and table keywords and the phrases that they are built from e.g. column of calculator result
+     * column, because the import compares a keyword with calculator_keywords.json, and the FIXED_NAMES
+     *
+     * @param triple_list $trp_lst the triples of the data in the default language
+     * @param user_message $msg to report a loop that has been stopped by its limit
+     * @return array the names of the data that stay in the default language
+     */
+    private function fixed_names(triple_list $trp_lst, user_message $msg): array
+    {
+        $result = array_merge(
+            array_keys(triples::CALCULATOR_KEYWORDS),
+            array_keys(triples::TABLE_KEYWORDS),
+            self::FIXED_NAMES);
+        $added = true;
+        $loops = 0;
+        while ($added and $loops < def::MAX_LOOP) {
+            $added = false;
+            foreach ($trp_lst->lst() as $trp) {
+                if (in_array($trp->name(), $result)) {
+                    foreach ([$trp->get_from()?->name() ?? '', $trp->get_to()?->name() ?? ''] as $side) {
+                        if ($side != '' and !in_array($side, $result)) {
+                            $result[] = $side;
+                            $added = true;
+                        }
+                    }
+                }
+            }
+            $loops++;
+        }
+        $this->report_loop_limit($added, 'fixed names', $msg);
+        return $result;
+    }
+
+    /**
+     * @param array $pairs the part, the object in the default language and the same object in the language or null
+     * @param array $fixed the names that stay in the default language
+     * @return array the name in the language by the name in the default language of each object whose name differs
+     */
+    private function names_in_language(array $pairs, array $fixed): array
+    {
+        $result = [];
+        foreach ($pairs as [, $obj, $lan_obj]) {
+            $name = $obj->name() ?? '';
+            $lan_name = $this->loaded_name($lan_obj);
+            // the first object of a name decides e.g. the word of a formula before the formula
+            $is_new = ($lan_name != '' and $lan_name != $name and !array_key_exists($name, $result));
+            if ($name != '' and $is_new and !in_array($name, $fixed)) {
+                $result[$name] = $lan_name;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param object|null $lan_obj the object read in the language or null if the read has not found it
+     * @return string the name of the object in the language or an empty string if the object has not been read
+     */
+    private function loaded_name(?object $lan_obj): string
+    {
+        $result = '';
+        if ($lan_obj !== null and $lan_obj->id() != 0) {
+            $result = $lan_obj->name() ?? '';
+        }
+        return $result;
+    }
+
+    /**
+     * a triple without own name in the language whose name starts with the name of its from phrase e.g.
+     * "PV option east" of "PV" starts with the name of the from in the language, because the calculator editor
+     * finds e.g. the options of a selector by the name of the from (calculator_editor.js "option" and "side result")
+     *
+     * @param array $names the name in the language by the name in the default language
+     * @param triple_list $trp_lst the triples of the data in the default language
+     * @param array $fixed the names that stay in the default language
+     * @return array the names in the language with the names of these triples
+     */
+    private function derived_names(array $names, triple_list $trp_lst, array $fixed): array
+    {
+        $result = $names;
+        foreach ($trp_lst->lst() as $trp) {
+            $name = $trp->name() ?? '';
+            $from = $trp->get_from()?->name() ?? '';
+            $from_lan = $result[$from] ?? '';
+            $is_derived = ($from_lan != '' and str_starts_with($name, $from . ' '));
+            if ($is_derived and !array_key_exists($name, $result) and !in_array($name, $fixed)) {
+                $result[$name] = $from_lan . substr($name, strlen($from));
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pairs the part, the object in the default language and the same object in the language or null
+     * @return array the names of all objects of the data in the default language, each once
+     */
+    private function default_names(array $pairs): array
+    {
+        $result = [];
+        foreach ($pairs as [, $obj]) {
+            $name = $obj->name() ?? '';
+            if ($name != '' and !in_array($name, $result)) {
+                $result[] = $name;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * drop a name in the language that would be the name of two objects of the data e.g. if the German name of a
+     * word is the English name of another word of the data that has no German name; both objects keep their name
+     * in the default language, so that each name of the data still names one object
+     *
+     * @param array $names the name in the language by the name in the default language
+     * @param array $def_names all names of the data in the default language
+     * @param user_message $msg to report a loop that has been stopped by its limit
+     * @return array the names in the language that are unique within the data
+     */
+    private function unique_names(array $names, array $def_names, user_message $msg): array
+    {
+        $result = $names;
+        $dropped = true;
+        $loops = 0;
+        while ($dropped and $loops < def::MAX_LOOP) {
+            $dropped = false;
+            $by_name = [];
+            foreach ($def_names as $name) {
+                $by_name[$result[$name] ?? $name][] = $name;
+            }
+            foreach ($by_name as $same_names) {
+                if (count($same_names) > 1) {
+                    foreach ($same_names as $name) {
+                        if (array_key_exists($name, $result)) {
+                            unset($result[$name]);
+                            $dropped = true;
+                        }
+                    }
+                }
+            }
+            $loops++;
+        }
+        $this->report_loop_limit($dropped, 'unique names', $msg);
+        return $result;
+    }
+
+    /**
+     * @param array $pairs the part, the object in the default language and the same object in the language or null
+     * @return array the description and the plural in the language by the part and the name in the default language
+     */
+    private function texts_in_language(array $pairs): array
+    {
+        $result = [];
+        foreach ($pairs as [$part, $obj, $lan_obj]) {
+            if ($lan_obj?->id() != 0) {
+                $texts = [];
+                if (($lan_obj->description ?? '') != '') {
+                    $texts[json_fields::DESCRIPTION] = $lan_obj->description;
+                }
+                if ($lan_obj instanceof word and ($lan_obj->plural ?? '') != '') {
+                    $texts[json_fields::PLURAL] = $lan_obj->plural;
+                }
+                $result[$part][$obj->name() ?? ''] = $texts;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param triple_list $trp_lst the triples of the data in the default language
+     * @return array the name of each triple by its from, verb and to, which also names a triple without name in the data
+     */
+    private function link_names(triple_list $trp_lst): array
+    {
+        $result = [];
+        foreach ($trp_lst->lst() as $trp) {
+            $key = $this->link_key($trp->get_from()?->name() ?? '', $trp->get_verb_name(), $trp->get_to()?->name() ?? '');
+            $result[$key] = $trp->name() ?? '';
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $from the name of the from phrase
+     * @param string $verb the name of the verb
+     * @param string $to the name of the to phrase
+     * @return string the key of a triple by its from, verb and to
+     */
+    private function link_key(string $from, string $verb, string $to): string
+    {
+        return $from . self::LINK_KEY_SEP . $verb . self::LINK_KEY_SEP . $to;
+    }
+
+    /**
+     * @param array $vars the phrase data in the default language
+     * @param array $names the name in the language by the name in the default language
+     * @param array $texts the description and the plural in the language by the part and the name in the default language
+     * @param array $link_names the name of each triple by its from, verb and to in the default language
+     * @return array the phrase data with the names and texts in the language
+     */
+    private function renamed(array $vars, array $names, array $texts, array $link_names): array
+    {
+        $result = $vars;
+        foreach ($result[json_fields::SELECTION] ?? [] as $pos => $entry) {
+            $part = array_key_exists(json_fields::EX_FROM, $entry) ? json_fields::TRIPLES : json_fields::WORDS;
+            $result[json_fields::SELECTION][$pos] = $this->entry_renamed($entry, $part, $names, $texts, $link_names);
+        }
+        foreach (self::LANGUAGE_PARTS as $part) {
+            foreach ($result[$part] ?? [] as $pos => $entry) {
+                $result[$part][$pos] = $this->entry_renamed($entry, $part, $names, $texts, $link_names);
+            }
+        }
+        foreach (self::REFERENCE_PARTS as $part) {
+            foreach ($result[$part] ?? [] as $pos => $entry) {
+                $result[$part][$pos] = $this->references_renamed($entry, $names);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * a word, triple, formula or source of the data with its name and texts in the language; a triple without name
+     * whose name in the language differs gets it as its name, because a client builds the name of a triple without
+     * name from the from, the verb and the to, but the verb stays in the default language
+     *
+     * @param array $entry the json of the object in the default language
+     * @param string $part the part of the data e.g. json_fields::WORDS
+     * @param array $names the name in the language by the name in the default language
+     * @param array $texts the description and the plural in the language by the part and the name in the default language
+     * @param array $link_names the name of each triple by its from, verb and to in the default language
+     * @return array the json of the object in the language
+     */
+    private function entry_renamed(array $entry, string $part, array $names, array $texts, array $link_names): array
+    {
+        $key = $this->link_key($entry[json_fields::EX_FROM] ?? '', $entry[json_fields::EX_VERB] ?? '', $entry[json_fields::EX_TO] ?? '');
+        $name = $entry[json_fields::NAME] ?? $link_names[$key] ?? '';
+        $result = $this->references_renamed($entry, $names);
+        if (array_key_exists($name, $names)) {
+            $result[json_fields::NAME] = $names[$name];
+        }
+        foreach ($texts[$part][$name] ?? [] as $fld => $txt) {
+            $result[$fld] = $txt;
+        }
+        if (array_key_exists(json_fields::DESCRIPTION, $result)) {
+            $result[json_fields::DESCRIPTION] = $this->placeholders_renamed($result[json_fields::DESCRIPTION], $names);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $entry the json of an object of the data
+     * @param array $names the name in the language by the name in the default language
+     * @return array the json of the object that names the other objects of the data by their name in the language
+     */
+    private function references_renamed(array $entry, array $names): array
+    {
+        $result = $entry;
+        foreach (self::NAME_FIELDS as $fld) {
+            if (is_string($result[$fld] ?? null)) {
+                $result[$fld] = $names[$result[$fld]] ?? $result[$fld];
+            }
+        }
+        foreach (self::NAME_LIST_FIELDS as $fld) {
+            if (is_array($result[$fld] ?? null)) {
+                $result[$fld] = array_map(fn($name) => is_string($name) ? $names[$name] ?? $name : $name, $result[$fld]);
+            }
+        }
+        if (is_string($result[json_fields::EXPRESSION] ?? null)) {
+            $result[json_fields::EXPRESSION] = $this->expression_renamed($result[json_fields::EXPRESSION], $names);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $expression the expression of a formula in the user format e.g. "a" = "b" * "c"
+     * @param array $names the name in the language by the name in the default language
+     * @return string the expression with each name of a phrase or formula in the language
+     */
+    private function expression_renamed(string $expression, array $names): string
+    {
+        $dlm = preg_quote(chars::TERM_DELIMITER, '/');
+        $pattern = '/' . $dlm . '([^' . $dlm . ']+)' . $dlm . '/';
+        return preg_replace_callback($pattern,
+            fn(array $found) => chars::TERM_DELIMITER . ($names[$found[1]] ?? $found[1]) . chars::TERM_DELIMITER,
+            $expression);
+    }
+
+    /**
+     * @param string $text a description that names a source by a placeholder e.g. {source:ABB Ltd, ...}
+     * @param array $names the name in the language by the name in the default language
+     * @return string the description with the name of each source in the language
+     */
+    private function placeholders_renamed(string $text, array $names): string
+    {
+        return preg_replace_callback(self::SOURCE_PLACEHOLDER_PATTERN,
+            fn(array $found) => array_key_exists($found[1], $names)
+                ? str_replace($found[1], $names[$found[1]], $found[0])
+                : $found[0],
+            $text);
     }
 
 }

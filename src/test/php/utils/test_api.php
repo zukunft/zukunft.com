@@ -1211,7 +1211,13 @@ class test_api extends test_base
             $json_expected = json_encode($expected);
             if ($contains) {
                 // the actual json comes from a real http REST call, so a REST timeout is used to avoid a false timeout
-                $result = $this->assert($class . ' API GET', $lib->json_contains($expected, $actual), true, self::TIMEOUT_LIMIT_REST);
+                // the parts of the expected file that the answer does not have explain a failed check
+                $missing = $lib->json_missing($expected, $actual);
+                $comment = '';
+                if (count($missing) > 0) {
+                    $comment = 'the answer does not have these parts of ' . $file . ': ' . json_encode($missing);
+                }
+                $result = $this->assert($class . ' API GET', count($missing) == 0, true, self::TIMEOUT_LIMIT_REST, $comment);
             } else {
                 $result = $this->assert_json($class . ' API GET', $actual, $expected);
                 // a failed compare updates the expected file if the auto update is on, so that one

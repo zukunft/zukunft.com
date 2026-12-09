@@ -185,7 +185,7 @@ class term_view extends sandbox_link
     // list of fields that CAN be CHANGEd by the user
     // the language is part of the key of the user table, so a user row can be the translation of the description
     const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
-        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, ''],
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
         [view_link_type::FLD_ID, type_object::FLD_ID_SQL_TYP, sql_field_default::NULL, sql::INDEX, view_link_type::class, ''],
         [self::FLD_ORDER, sql_field_type::INT, sql_field_default::NULL, '', '', self::FLD_ORDER_COM],
         [fields::FLD_STYLE, type_object::FLD_ID_SQL_TYP, sql_field_default::NULL, sql::INDEX, view_style::class, self::FLD_STYLE_COM],
@@ -425,6 +425,10 @@ class term_view extends sandbox_link
         }
         if (array_key_exists(json_fields::STYLE, $in_ex_json)) {
             $this->set_style($in_ex_json[json_fields::STYLE], $msg);
+        }
+        // after the view and the term, because the messages of the translations name the link
+        if (array_key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
         }
 
         return $msg->is_ok();
@@ -820,6 +824,8 @@ class term_view extends sandbox_link
 
         $sc->set_class($class);
         $sc->set_name($qp->name);
+        // the description in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(self::FLD_NAMES);
         $sc->set_usr_fields(self::FLD_NAMES_USR);

@@ -1687,27 +1687,8 @@ class word_list extends sandbox_list_named
      */
     function save(user_message $msg, ?import $imp = null): bool
     {
-        $result = parent::save_block_wise($imp, words::WORDS, word::class, new word_list($this->get_user()), $msg);
-        if ($result) {
-            $result = $this->save_translations($msg);
-        }
-        return $result;
-    }
-
-    /**
-     * save the translations of the words of this list after the words themselves, because they need the word id
-     * @param user_message $msg to collect the problems of the translations
-     * @return bool true if all translations have been saved
-     */
-    private function save_translations(user_message $msg): bool
-    {
-        foreach ($this->lst() as $wrd) {
-            // the translations of each word are independent of the other words, see docs/llm/dependent-errors.md
-            $wrd_msg = $msg->clone_reset(); // merged below
-            $wrd->save_translations($wrd_msg);
-            $msg->merge($wrd_msg);
-        }
-        return $msg->is_ok();
+        // including the translations after the words themselves
+        return parent::save_block_wise($imp, words::WORDS, word::class, new word_list($this->get_user()), $msg);
     }
 
 }

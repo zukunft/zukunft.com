@@ -300,7 +300,7 @@ the object structure is:
 │       │           ├── share_type_list - a database based enum list for the data share types
 │       │           ├── job_status_list - $job_sta_lst - list of predefined system batch jobs
 │       │           ├── job_type_list - list of predefined system batch jobs
-│       │           ├── sys_log_function_list - to group the system log entries by function
+│       │           ├── sys_log_function_list - $log_fnc_lst - to group the system log entries by function
 │       │           ├── sys_log_level_list - list of the system log types
 │       │           ├── sys_log_status_list - list of the system log statuum
 │       │           ├── system_time_type_list - $sys_tim_typ_lst - the areas of the execution times e.g. a slow api request or one step of it

@@ -36,20 +36,34 @@ namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_FORMULA . 'formula_db.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
+include_once paths::MODEL_LOG . 'change.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\log\change;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\trm_ids;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
@@ -63,6 +77,7 @@ use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\results;
@@ -70,7 +85,9 @@ use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use DateTime;
 
@@ -606,12 +623,177 @@ class formula_write_tests
 
         // TODO Prio 2 check if the word assignment can be done for each user
 
+        $this->run_translations($t);
+
         // cleanup - fallback delete
         $t_frm->cleanup($ts);
 
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(formula::class));
 
+    }
+
+    /**
+     * the translation of a formula and the formula text in a language: the translation holds the name and the
+     * description, the expression is shown with the names of the terms in the language and a formula typed in
+     * the language gives the same reference text (docs/llm/log/2026-12-09_language_L4e.md)
+     *
+     * @param test_cleanup $t the test environment
+     */
+    function run_translations(test_cleanup $t): void
+    {
+        global $sys;
+
+        $t_db = new test_db_load($t);
+        $t->subheader('db write formula translation');
+        $msg = new user_message($t->usr1);
+        // the language of a request is the field of the message that the api entry point sets
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+
+        $frm = $t_db->test_formula($msg, formula_names::SYSTEM_TEST_RATIO, formula_names::SYSTEM_TEST_RATIO_EXP);
+        $frm_id = $frm->id();
+        $name_de = formula_names::SYSTEM_TEST_RATIO . ' ' . languages::TRANSLATE;
+
+        $test_name = 'the owner adds the standard translation of the formula';
+        $this->save_translation($frm, $name_de, $msg);
+        $frm_de = new formula($t->usr1);
+        $frm_de->load_by_id($frm_id, $msg_de);
+        $t->assert($test_name, $frm_de->name(), $name_de, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... with the reference text of the default language';
+        $t->assert($test_name, $frm_de->ref_text, $frm->ref_text);
+        $test_name = '... which finds the formula by its name in German';
+        $frm_by_name = new formula($t->usr1);
+        $t->assert($test_name, $frm_by_name->load_by_name($name_de, $msg_de), $frm_id);
+        // negative: the German name is not a name in the default language
+        $test_name = '... but not in the default language';
+        $frm_by_name = new formula($t->usr1);
+        $t->assert($test_name, $frm_by_name->load_by_name($name_de, $msg), 0);
+        $test_name = '... and the change log names the language of the translation';
+        $usr_tbl_id = new sql_creator()->table_id(formula::class, new sql_type_list([sql_type::USER]));
+        $fld_id = $sys->typ_lst->cng_fld->id($usr_tbl_id . formula_fields::FLD_NAME);
+        $log = new change($t->usr1);
+        $log->load_by_field_row_and_language($fld_id, $frm_id, languages::TRANSLATE_ID, $msg);
+        $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
+
+        $name_de_chg = $name_de . ' 2';
+        $test_name = 'the owner changes the standard translation of the formula';
+        $this->save_translation($frm, $name_de_chg, $msg);
+        $frm_de = new formula($t->usr1);
+        $frm_de->load_by_id($frm_id, $msg_de);
+        $t->assert($test_name, $frm_de->name(), $name_de_chg, $t::TIMEOUT_LIMIT_DB, $msg->text());
+
+        // the expression in German with the German name of one word; the other words have no German name,
+        // so the load in German shows and finds them by the name of the default language
+        $wrd = $t_db->test_word($msg, word_names::TEST_EARNING);
+        $wrd_name_de = word_names::TEST_EARNING . ' ' . languages::TRANSLATE;
+        $this->save_translation($wrd, $wrd_name_de, $msg);
+        $wrd_sym_de = chars::TERM_DELIMITER . $wrd_name_de . chars::TERM_DELIMITER;
+        $test_name = 'a formula shown in German uses the German name of a word';
+        $frm_de = new formula($t->usr1);
+        $frm_de->load_by_id($frm_id, $msg_de);
+        $t->assert_text_contains($test_name, $frm_de->usr_text_in_language($msg_de), $wrd_sym_de);
+        $test_name = '... also in the api message';
+        $api_json = $frm_de->api_json_array([], $msg_de);
+        $t->assert_text_contains($test_name, $api_json[json_fields::USR_TEXT] ?? '', $wrd_sym_de);
+        // negative: in English the stored user text with the English names
+        $test_name = 'a formula shown in English uses the English name of the word';
+        $frm_en = new formula($t->usr1);
+        $frm_en->load_by_id($frm_id, $msg);
+        $t->assert($test_name, $frm_en->usr_text_in_language($msg), formula_names::SYSTEM_TEST_RATIO_EXP);
+        $test_name = 'the German name typed in German gives the same reference text';
+        $usr_txt_de = str_replace(
+            chars::TERM_DELIMITER . word_names::TEST_EARNING . chars::TERM_DELIMITER,
+            $wrd_sym_de, formula_names::SYSTEM_TEST_RATIO_EXP);
+        $frm_typed = new formula($t->usr1);
+        $frm_typed->set_user_text($usr_txt_de, $msg_de);
+        $t->assert($test_name, $frm_typed->ref_text, $frm_en->ref_text, $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        $test_name = '... and the save keeps the user text with the English name of the word';
+        $frm_typed->reload_objects($msg_de);
+        $t->assert_text_contains($test_name, $frm_typed->usr_text,
+            chars::TERM_DELIMITER . word_names::TEST_EARNING . chars::TERM_DELIMITER);
+        // negative: the German name is only shown, never stored
+        $test_name = '... but not the German name';
+        $t->assert_text_not_contains($test_name, $frm_typed->usr_text, $wrd_name_de);
+        // the default name is the fallback of the load by name in a language (follow-up of the log)
+        $test_name = 'the English name of a word with a German name typed in German gives the same reference text';
+        $fb_msg = new user_message($t->usr1);
+        $fb_msg->lan_id = languages::TRANSLATE_ID;
+        $frm_typed = new formula($t->usr1);
+        $frm_typed->set_user_text(formula_names::SYSTEM_TEST_RATIO_EXP, $fb_msg);
+        $t->assert($test_name, $frm_typed->ref_text, $frm_en->ref_text, $t::TIMEOUT_LIMIT_DB, $fb_msg->text());
+        // negative: a name that is neither the German nor the English name of a term is reported
+        $test_name = 'a name that is no term in German nor in English typed in German is reported as missing';
+        $miss_msg = new user_message($t->usr1);
+        $miss_msg->lan_id = languages::TRANSLATE_ID;
+        $frm_typed = new formula($t->usr1);
+        $frm_typed->set_user_text(formula_names::SYSTEM_TEST_INVALID_EXP, $miss_msg);
+        // the message names the term with its delimiters like the left side of the expression
+        $t->assert_msg_false($test_name, $miss_msg, strstr(formula_names::SYSTEM_TEST_INVALID_EXP, ' =', true));
+        // the lists loaded in a language find a term by the name in the language and by its default name
+        // like the load by name in a language (follow-up 2 of the log)
+        $test_name = 'a phrase list loaded in German finds a word by its German name';
+        $phr_lst_de = new phrase_list($t->usr1);
+        $phr_lst_de->load_by_ids(new phr_ids([$wrd->phrase()->id()]), $msg_de);
+        $t->assert($test_name, $phr_lst_de->get_by_name($wrd_name_de, $msg_de)?->obj_id(), $wrd->id());
+        $test_name = '... and by its English name';
+        $t->assert($test_name, $phr_lst_de->get_by_name(word_names::TEST_EARNING, $msg_de)?->obj_id(), $wrd->id());
+        // negative: a name that is neither the German nor the English name of a phrase of the list
+        $test_name = '... but not by a name that is no phrase of the list in German nor in English';
+        $t->assert_null($test_name, $phr_lst_de->get_by_name(word_names::TEST_PRICE, $msg_de)?->id());
+        $test_name = 'a term list loaded in German finds a word by its German name';
+        $trm_lst_de = new term_list($t->usr1);
+        $trm_lst_de->load_by_ids(new trm_ids([$wrd->term()->id()]), $msg_de);
+        $t->assert($test_name, $trm_lst_de->get_by_name($wrd_name_de, $msg_de)?->obj_id(), $wrd->id());
+        $test_name = '... and by its English name';
+        $t->assert($test_name, $trm_lst_de->get_by_name(word_names::TEST_EARNING, $msg_de)?->obj_id(), $wrd->id());
+        // negative: a name that is neither the German nor the English name of a term of the list
+        $test_name = '... but not by a name that is no term of the list in German nor in English';
+        $t->assert_null($test_name, $trm_lst_de->get_by_name(word_names::TEST_PRICE, $msg_de)?->id());
+        $this->save_translation($wrd, '', $msg);
+        $msg_de->reset();
+
+        $test_name = 'the owner removes the standard translation of the formula';
+        $this->save_translation($frm, '', $msg);
+        $t->assert($test_name, $this->translation_users($frm, $msg), []);
+        $test_name = '... so the formula has its default name also in German';
+        $frm_de = new formula($t->usr1);
+        $frm_de->load_by_id($frm_id, $msg_de);
+        $t->assert($test_name, $frm_de->name(), formula_names::SYSTEM_TEST_RATIO);
+        $msg->reset();
+    }
+
+    /**
+     * @param formula|word $obj the formula or word with the user who writes the translation
+     * @param string $name the name in the language; empty to remove the translation of the user
+     * @param user_message $msg to collect the problems of the save
+     */
+    private function save_translation(formula|word $obj, string $name, user_message $msg): void
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        $obj->trl_lst = new translation_list();
+        $obj->trl_lst->add($trl);
+        $obj->save_translations($msg);
+    }
+
+    /**
+     * @param formula $frm the formula as loaded from the database
+     * @param user_message $msg to collect the problems of the load
+     * @return array the ids of the users that have a translation of the formula, sorted
+     */
+    private function translation_users(formula $frm, user_message $msg): array
+    {
+        global $db_con;
+        $qp = $frm->load_sql_translations($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'translation test');
+        // a failed read is reported on $msg and gives no user
+        if (!is_array($db_rows)) {
+            $db_rows = [];
+        }
+        $usr_ids = array_column($db_rows, user_db::FLD_ID);
+        sort($usr_ids);
+        return $usr_ids;
     }
 
     function run_list(test_cleanup $t): void

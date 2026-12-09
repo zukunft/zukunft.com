@@ -1409,7 +1409,7 @@ CREATE TABLE IF NOT EXISTS user_words
 (
     word_id        bigint       NOT NULL              COMMENT 'with the user_id the internal unique primary index',
     user_id        bigint       NOT NULL              COMMENT 'the changer of the word',
-    language_id    smallint     NOT NULL DEFAULT 1    COMMENT 'the text used for searching',
+    language_id    smallint     NOT NULL DEFAULT 1    COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     word_name      varchar(255)          DEFAULT NULL COMMENT 'the text used for searching',
     plural         varchar(255)          DEFAULT NULL COMMENT 'to be replaced by a language form entry; TODO to be move to language forms',
     description    text                  DEFAULT NULL COMMENT 'to be replaced by a language form entry',
@@ -1505,7 +1505,7 @@ CREATE TABLE IF NOT EXISTS user_triples
 (
     triple_id           bigint             NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id             bigint             NOT NULL COMMENT 'the changer of the triple',
-    language_id         smallint NOT NULL DEFAULT 1 COMMENT 'the name used which must be unique within the terms of the user',
+    language_id         smallint NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     triple_name         varchar(255)   DEFAULT NULL COMMENT 'the name used which must be unique within the terms of the user',
     name_given          varchar(255)   DEFAULT NULL COMMENT 'the unique name manually set by the user,which can be null if the generated name should be used',
     name_generated      varchar(255)   DEFAULT NULL COMMENT 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name',
@@ -1620,7 +1620,7 @@ CREATE TABLE IF NOT EXISTS `groups` (
 CREATE TABLE IF NOT EXISTS user_groups (
     group_id    char(112)     NOT NULL COMMENT 'the 512-bit prime index to find the user group',
     user_id     bigint        NOT NULL COMMENT 'the changer of the group',
-    language_id smallint      NOT NULL DEFAULT 1,
+    language_id smallint      NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     group_name  text      DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
     description text      DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
     PRIMARY KEY (group_id, user_id, language_id)
@@ -1645,7 +1645,7 @@ CREATE TABLE IF NOT EXISTS groups_prime (
 CREATE TABLE IF NOT EXISTS user_groups_prime (
     group_id    bigint     NOT NULL COMMENT 'the 64-bit prime index to find the user group',
     user_id     bigint     NOT NULL COMMENT 'the changer of the group',
-    language_id smallint   NOT NULL DEFAULT 1,
+    language_id smallint   NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     group_name  text   DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
     description text   DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
     PRIMARY KEY (group_id, user_id, language_id)
@@ -1670,7 +1670,7 @@ CREATE TABLE IF NOT EXISTS groups_big (
 CREATE TABLE IF NOT EXISTS user_groups_big (
     group_id    char(255)     NOT NULL COMMENT 'the text index for more than 16 phrases to find the group',
     user_id     bigint        NOT NULL COMMENT 'the changer of the group',
-    language_id smallint      NOT NULL DEFAULT 1,
+    language_id smallint      NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     group_name  text      DEFAULT NULL COMMENT 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)',
     description text      DEFAULT NULL COMMENT 'the user-specific description for mouse over helps',
     PRIMARY KEY (group_id, user_id, language_id)
@@ -1741,7 +1741,7 @@ ALTER TABLE sources
 CREATE TABLE IF NOT EXISTS user_sources (
     source_id      bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id        bigint           NOT NULL COMMENT 'the changer of the source',
-    language_id    smallint         NOT NULL DEFAULT 1,
+    language_id    smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     source_name    varchar(255) DEFAULT NULL COMMENT 'the unique name of the source used e.g. as the primary search key',
     description    text         DEFAULT NULL COMMENT 'the user-specific description of the source for mouse over helps',
     source_type_id smallint     DEFAULT NULL COMMENT 'link to the source type',
@@ -1825,7 +1825,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 (
     ref_id        bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id       bigint           NOT NULL COMMENT 'the changer of the ref',
-    language_id   smallint         NOT NULL DEFAULT 1,
+    language_id   smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     external_key  varchar(255) DEFAULT NULL COMMENT 'the unique external key used in the other system',
     `url`         text          DEFAULT NULL COMMENT 'the concrete url for the entry including the item id',
     source_id     bigint        DEFAULT NULL COMMENT 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid',
@@ -2677,7 +2677,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 (
     formula_id        bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id           bigint           NOT NULL COMMENT 'the changer of the formula',
-    language_id       smallint         NOT NULL DEFAULT 1,
+    language_id       smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     formula_name      varchar(255) DEFAULT NULL COMMENT 'the text used to search for formulas that must also be unique for all terms (words, triples, verbs and formulas)',
     formula_text      text         DEFAULT NULL COMMENT 'the internal formula expression with the database references e.g. {f1} for formula with id 1',
     resolved_text     text         DEFAULT NULL COMMENT 'the formula expression in user readable format as shown to the user which can include formatting for better readability',
@@ -2762,7 +2762,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 (
     formula_link_id      bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id              bigint       NOT NULL COMMENT 'the changer of the formula_link',
-    language_id          smallint     NOT NULL DEFAULT 1,
+    language_id          smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
     description          text     DEFAULT NULL,
@@ -3868,7 +3868,7 @@ CREATE TABLE IF NOT EXISTS user_views
 (
     view_id       bigint   NOT NULL            COMMENT 'with the user_id the internal unique primary index',
     user_id       bigint   NOT NULL            COMMENT 'the changer of the view',
-    language_id   smallint NOT NULL DEFAULT 1  COMMENT 'the name of the view used for searching',
+    language_id   smallint NOT NULL DEFAULT 1  COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     view_name     varchar(255)    DEFAULT NULL COMMENT 'the name of the view used for searching',
     description   text            DEFAULT NULL COMMENT 'to explain the view to the user with a mouse over text; to be replaced by a language form entry',
     view_type_id  smallint        DEFAULT NULL COMMENT 'to link coded functionality to views e.g. to use a view for the startup page',
@@ -3946,7 +3946,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 (
     term_view_id bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id           bigint       NOT NULL COMMENT 'the changer of the term_view',
-    language_id       smallint     NOT NULL DEFAULT 1,
+    language_id       smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     view_link_type_id smallint DEFAULT NULL,
     order_nbr         bigint   DEFAULT NULL COMMENT 'to set the priority of the views linked to one term',
     view_style_id     smallint DEFAULT NULL COMMENT 'the display style of the view if it is shown for this term',
@@ -4022,7 +4022,7 @@ CREATE TABLE IF NOT EXISTS user_view_relations
 (
     view_relation_id bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id          bigint       NOT NULL COMMENT 'the changer of the view_relation',
-    language_id      smallint     NOT NULL DEFAULT 1,
+    language_id      smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     start_pos        bigint   DEFAULT NULL,
     description      text     DEFAULT NULL,
     excluded         smallint DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
@@ -4156,7 +4156,7 @@ CREATE TABLE IF NOT EXISTS user_components
 (
     component_id           bigint       NOT     NULL COMMENT 'with the user_id the internal unique primary index',
     user_id                bigint       NOT     NULL COMMENT 'the changer of the component',
-    language_id            smallint     NOT     NULL DEFAULT 1,
+    language_id            smallint     NOT     NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     component_name         varchar(255) DEFAULT NULL COMMENT 'the unique name used to select a component by the user',
     description            text         DEFAULT NULL COMMENT 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry',
     component_type_id      smallint     DEFAULT NULL COMMENT 'to select the predefined functionality',

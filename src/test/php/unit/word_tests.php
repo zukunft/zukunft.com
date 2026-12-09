@@ -56,6 +56,7 @@ include_once test_paths::CREATE . 'test_const.php';
 include_once test_paths::CREATE . 'test_users.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -64,6 +65,7 @@ use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -157,6 +159,25 @@ class word_tests
         $t->assert_sql_standard_by_ids($sc, $wrd);
         $t->assert_sql_changing_users_by_ids($sc, $wrd);
         $this->assert_sql_view($t, $wrd);
+        // a user has one row per language, so the most used view counts the rows of the default language only
+        // (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = 'the most used view of a word counts the user rows of the default language';
+        $lan_cond = sql_db::LNK_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $db_con = new sql_db();
+        $db_con->db_type = sql_db::POSTGRES;
+        $qp = $wrd->view_sql($db_con);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        // negative: the count of a user table without a row per language has no language
+        $test_name = '... but the count of the user rows of a component link has no language';
+        $db_con = new sql_db();
+        $db_con->db_type = sql_db::POSTGRES;
+        $db_con->set_class(component_link::class);
+        $db_con->set_usr($t->usr1->id());
+        $db_con->set_fields([component_link::FLD_ORDER_NBR]);
+        $db_con->set_join_usr_count_fields([user_db::FLD_ID], component_link::class);
+        $db_con->set_name('component_link_count_test');
+        $cnt_sql = $db_con->select_by_set_id();
+        $t->assert_text_not_contains($test_name, $cnt_sql, language::FLD_ID);
 
         $t->subheader($ts . 'sql write insert');
         $wrd = new word($t->usr1);
@@ -293,9 +314,9 @@ class word_tests
         $t->assert_true($test_name, $wrd_pub->is_readable_by($t->usr2));
 
         $t->subheader($ts . 'sql write delete');
-        $t->assert_sql_delete($sc, $wrd);
         $t->assert_sql_delete($sc, $wrd, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $wrd, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $wrd, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $wrd, [sql_type::EXCLUDE]);

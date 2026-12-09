@@ -386,41 +386,6 @@ class sandbox_named extends sandbox
         return $vars;
     }
 
-    /**
-     * the translations of the export: from the database per language the row that the user sees, because the
-     * database has every language, while the list in memory e.g. of an import has only the languages of the file
-     *
-     * @param user_message $msg to report a failed read
-     * @param export_type_list|array $exp_typ with export_type::EXCL_TRANSLATIONS for an export without translations
-     * @param bool $do_load false to export the translations in memory e.g. in a unit test without database
-     * @return translation_list the translations to export, empty if the object has none
-     */
-    private function export_translation_list(
-        user_message           $msg,
-        export_type_list|array $exp_typ,
-        bool                   $do_load
-    ): translation_list
-    {
-        if (is_array($exp_typ)) {
-            $exp_typ = new export_type_list($exp_typ);
-        }
-        $trl_lst = new translation_list();
-        $sc = new sql_creator();
-        // excluded translations are also not loaded, which spares e.g. the phrase data of a page one query per object
-        if (!$exp_typ->excl_translations()) {
-            // an object without id has no row yet, and a user table without the language in its key has no translation
-            if ($do_load and $this->id() != 0 and $sc->has_language_key($this::class)) {
-                $db_trl_lst = $this->load_translation_rows($msg);
-                if ($db_trl_lst != []) {
-                    $trl_lst->add_seen_by_user($db_trl_lst, $this->get_user()->id, $this->owner_id_loaded($msg));
-                }
-            } elseif ($this->trl_lst != null) {
-                $trl_lst = $this->trl_lst;
-            }
-        }
-        return $trl_lst;
-    }
-
 
     /*
      * set and get

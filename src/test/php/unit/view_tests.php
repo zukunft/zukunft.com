@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -61,6 +62,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_figures;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
@@ -177,9 +179,9 @@ class view_tests
         $t->assert_sql_update($sc, $msk_renamed, $msk, [sql_type::LOG, sql_type::USER]);
 
         $t->subheader($ts . 'sql write delete');
-        $t->assert_sql_delete($sc, $msk);
         $t->assert_sql_delete($sc, $msk, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $msk, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $msk, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $msk, [sql_type::EXCLUDE]);
@@ -213,13 +215,28 @@ class view_tests
         $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
         $test_name = 'a view has texts to translate';
         $t->assert_true($test_name, $msk->is_translatable());
-        // negative: a link without texts has no translation, also if its user table has the language in the key
-        $test_name = 'a view relation has no texts to translate';
+        // a view relation has the description as its text to translate (docs/llm/log/2026-12-09_language_L4a.md)
+        $test_name = 'a view relation has a description to translate';
         $mrl = $t_msk->view_relation();
-        $t->assert_false($test_name, $mrl->is_translatable());
-        $test_name = '... so its delete removes no translation';
+        $t->assert_true($test_name, $mrl->is_translatable());
+        $test_name = '... so its delete removes its translations';
         $sc_trl->reset(sql_db::POSTGRES);
         $qp = $mrl->sql_delete($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $trl_mrl = new translation(languages::TRANSLATE_ID);
+        $trl_mrl->description = views::TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        $trl_mrl_chg = clone $trl_mrl;
+        $trl_mrl_chg->description .= ' 2';
+        $t->assert_sql_translation($mrl->translation_object($trl_mrl), $mrl->translation_object($trl_mrl_chg));
+        $sc_lan->reset(sql_db::POSTGRES);
+        $t->assert_sql_by_id($sc_lan, new view_relation($t->usr1));
+        // negative: a link without the language in the key of its user table has no translation
+        $test_name = 'a component link has no texts to translate';
+        $cmp_lnk = new test_components($t)->component_link();
+        $t->assert_false($test_name, $cmp_lnk->is_translatable());
+        $test_name = '... so its delete removes no translation';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $cmp_lnk->sql_delete($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG]));
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
         $msg_trl->reset();
 
@@ -715,6 +732,30 @@ class view_tests
         $mrl = $t_msk->view_relation();
         $exp = $mrl->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
+        $msg->reset();
+
+        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        $test_name = 'the import reads the translation of a view relation';
+        $dto = new data_object($t->usr1);
+        $dto->add_view($mrl->parent(), $msg);
+        $dto->add_view($mrl->child(), $msg);
+        $trl_txt = test_const::VIEW_RELATION_COM . ' ' . languages::TRANSLATE;
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $trl_txt]];
+        $mrl_json = $mrl->export_json($msg, [], false);
+        $mrl_json[json_fields::TRANSLATIONS] = $trl_json;
+        $mrl_in = new view_relation($t->usr1);
+        $mrl_in->import_mapper($mrl_json, $msg, $dto);
+        $t->assert($test_name, $mrl_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, $trl_txt);
+        $test_name = '... which the export writes';
+        $exp = $mrl_in->export_json($msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        $t->assert_msg($test_name . ' without message', $msg);
+        // negative: a view relation without translations in the import keeps the translations of the database
+        $test_name = 'a view relation imported without translations keeps the ones of the database';
+        unset($mrl_json[json_fields::TRANSLATIONS]);
+        $mrl_in = new view_relation($t->usr1);
+        $mrl_in->import_mapper($mrl_json, $msg, $dto);
+        $t->assert_null($test_name, $mrl_in->trl_lst);
         $msg->reset();
 
         // the start position of a view relation is exported if it is set

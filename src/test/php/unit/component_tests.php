@@ -41,12 +41,14 @@ include_once paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -56,6 +58,7 @@ use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\component_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -170,11 +173,96 @@ class component_tests
         $t->assert_sql_update($sc, $cmp_renamed, $cmp, [sql_type::LOG, sql_type::USER]);
 
         $t->subheader($ts . 'component sql delete');
-        $t->assert_sql_delete($sc, $cmp);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $cmp, [sql_type::LOG]);
         // the removal of a user overwrite is logged too (sandbox::del_usr_cfg_exe)
         $t->assert_sql_delete($sc, $cmp, [sql_type::LOG, sql_type::USER]);
+
+        // the texts of a component in the language of the request like a word (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'component sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $cmp = new component($t->usr1);
+        $t->assert_sql_by_id($sc_lan, $cmp);
+        $t->assert_sql_by_name($sc_lan, $cmp);
+        $test_name = 'a component in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $cmp->load_sql_by_id($sc_lan, $cmp->id());
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language builds the statement of today
+        $test_name = 'a component in the default language reads as before';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cmp->load_sql_by_id($sc, $cmp->id());
+        $t->assert_text_not_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+
+        $t->subheader($ts . 'component sql write of a translation');
+        $cmp = $t_cmp->component();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = components::TEST_ADD_NAME . ' ' . languages::TRANSLATE;
+        $trl_chg = clone $trl;
+        $trl_chg->description = components::TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        $t->assert_sql_translation($cmp->translation_object($trl), $cmp->translation_object($trl_chg));
+        $test_name = 'a component has texts to translate';
+        $t->assert_true($test_name, $cmp->is_translatable());
+        $test_name = 'the delete of a component removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cmp->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        // negative: the link of a component to a view has no language in the key of its user table
+        $test_name = 'a component link has no texts to translate';
+        $t->assert_false($test_name, $t_cmp->component_link()->is_translatable());
+        $test_name = '... so its delete removes no translation';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $t_cmp->component_link()->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+
+        // an object with translations is deleted only with log, because only the logged delete removes them
+        $test_name = 'the delete without log of a component also removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cmp->sql_delete($sc, $msg_lan);
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        // negative: the delete without log of a component link stays a delete without log
+        $test_name = '... but the delete without log of a component link removes only the link';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $t_cmp->component_link()->sql_delete($sc, $msg_lan);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+
+        // e.g. the translation of only the description, which an empty name in the change log would hide
+        $test_name = 'the removal of a translation without name logs its description';
+        $trl_com = new translation(languages::TRANSLATE_ID);
+        $trl_com->description = $trl_chg->description;
+        $cmp_com = $cmp->translation_object($trl_com);
+        $t->assert_sql_delete($sc, $cmp_com, [sql_type::LOG, sql_type::USER]);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cmp_com->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, sql::PAR_PREFIX . fields::FLD_DESCRIPTION);
+        // negative: the removal of a translation with name logs the name
+        $test_name = '... but of a translation with name the name';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cmp->translation_object($trl_chg)->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, sql::PAR_PREFIX . fields::FLD_DESCRIPTION);
+
+        // the function of the removal of a translation without name has the log field as suffix, the call too
+        $test_name = 'the removal of a translation without name calls its own function';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cmp_com->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->call_sql, sql::SELECT . ' ' . $qp->name . ' (');
+
+        $test_name = 'the import reads the translation of a component';
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $trl_chg->description]];
+        $cmp_in = new component($t->usr1);
+        $cmp_in->import_mapper([json_fields::NAME => components::TEST_ADD_NAME, json_fields::TRANSLATIONS => $trl_json], $msg_lan);
+        $t->assert($test_name, $cmp_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, $trl_chg->description);
+        $test_name = '... which the export writes';
+        $exp = $cmp_in->export_json($msg_lan, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        // negative: a component without translations in the import keeps the translations of the database
+        $test_name = 'a component imported without translations keeps the ones of the database';
+        $cmp_in = new component($t->usr1);
+        $cmp_in->import_mapper([json_fields::NAME => components::TEST_ADD_NAME], $msg_lan);
+        $t->assert_null($test_name, $cmp_in->trl_lst);
+        $t->assert_msg($ts . 'the translation of a component has no message', $msg_lan);
 
         $t->subheader($ts . 'component base object handling');
         $cmp = $t_cmp->component_filled();

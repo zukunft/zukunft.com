@@ -999,17 +999,18 @@ class test_base
 
     /**
      * check if the result is identical to the target including its type e.g. that a numeric text id
-     * has become a number; both are shown with their type, because the text "1" and the number 1 look the same
+     * has become a number; both are shown with their type, because the text "1" and the number 1 look the same,
+     * also a text that can be empty e.g. the description of a ref, which assert does not accept as expected null
      *
      * @param string $msg (unique) description of the test
-     * @param int|string $result the result of the previously called test
-     * @param int|string $target the expected result
+     * @param int|string|null $result the result of the previously called test
+     * @param int|string|null $target the expected result
      * @return bool true is the result is fine
      */
     function assert_same(
-        string     $msg,
-        int|string $result,
-        int|string $target
+        string          $msg,
+        int|string|null $result,
+        int|string|null $target
     ): bool
     {
         $ok = true;
@@ -1023,18 +1024,22 @@ class test_base
      * check if the result is null
      *
      * @param string $msg (unique) description of the test
-     * @param string|null $result the result of the previously called test
+     * @param string|int|object|null $result the result of the previously called test e.g. the translations of an object
      * @return bool true is the result is fine
      */
     function assert_null(
-        string          $msg,
-        string|int|null $result,
-        float           $exe_max_time = self::TIMEOUT_LIMIT
+        string                 $msg,
+        string|int|object|null $result,
+        float                  $exe_max_time = self::TIMEOUT_LIMIT
     ): bool
     {
         if ($result === null) {
             return true;
         } else {
+            // an object is shown by its class, because the result display shows a text
+            if (is_object($result)) {
+                $result = $result::class;
+            }
             return $this->assert_dsp($msg, false, 'null', $result, '', $exe_max_time);
         }
     }
@@ -1470,16 +1475,22 @@ class test_base
      * @param int $max the number that the actual number must stay below
      * @param int $actual the actual number e.g. the bytes that a step has used
      * @param float $exe_max_time the expected max time to create the result
+     * @param string $comment to explain a failed check e.g. what the counted items are
      * @return bool true is the result is fine
      */
-    function assert_below(string $msg, int $max, int $actual, float $exe_max_time = self::TIMEOUT_LIMIT): bool
+    function assert_below(
+        string $msg,
+        int    $max,
+        int    $actual,
+        float  $exe_max_time = self::TIMEOUT_LIMIT,
+        string $comment = ''): bool
     {
         $target = '< ' . $max;
         $received = (string)$actual;
         if ($actual < $max) {
             $received = $target;
         }
-        return $this->assert($msg, $received, $target, $exe_max_time);
+        return $this->assert($msg, $received, $target, $exe_max_time, $comment);
     }
 
     /**
@@ -7827,6 +7838,36 @@ class test_base
         $usr->set(users::SYSTEM_ID, users::SYSTEM_NAME, users::SYSTEM_EMAIL);
         $usr->profile_id = user_profiles::SYSTEM_ID;
         return $usr;
+    }
+
+    /**
+     * check the sql of a translation, which is the user row of its language with the language in the change log:
+     * the insert, the update and the delete of the row and the load of the translations of all users
+     * with an own sql creator, because a write sets the language of the creator to the one of the object
+     *
+     * @param sandbox $sbx_trl the object with the texts of the new translation e.g. of sandbox::translation_object
+     * @param sandbox $sbx_chg the same object with changed texts in the same language
+     * @return bool true if all statements are the same as in the fixtures
+     */
+    function assert_sql_translation(sandbox $sbx_trl, sandbox $sbx_chg): bool
+    {
+        $sc = new sql_creator();
+        $par_lst = [sql_type::LOG, sql_type::USER];
+        $result = $this->assert_sql_insert($sc, $sbx_trl, $par_lst);
+        if ($result) {
+            $result = $this->assert_sql_update($sc, $sbx_chg, $sbx_trl, $par_lst);
+        }
+        if ($result) {
+            $result = $this->assert_sql_delete($sc, $sbx_trl, $par_lst);
+        }
+        $test_name = 'the translations of all users of a ' . library::class_to_name($sbx_trl::class) . ' are loaded together';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            if ($result) {
+                $sc->reset($db_type);
+                $result = $this->assert_qp($sbx_trl->load_sql_translations($sc), $db_type, $test_name);
+            }
+        }
+        return $result;
     }
 
 }

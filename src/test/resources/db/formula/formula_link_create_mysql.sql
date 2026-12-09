@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 (
     formula_link_id      bigint       NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id              bigint       NOT NULL COMMENT 'the changer of the formula_link',
-    language_id          smallint     NOT NULL DEFAULT 1,
+    language_id          smallint     NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     formula_link_type_id smallint DEFAULT NULL,
     order_nbr            bigint   DEFAULT NULL,
     description          text     DEFAULT NULL,

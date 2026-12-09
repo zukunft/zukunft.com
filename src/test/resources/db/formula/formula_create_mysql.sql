@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 (
     formula_id        bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id           bigint           NOT NULL COMMENT 'the changer of the formula',
-    language_id       smallint         NOT NULL DEFAULT 1,
+    language_id       smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     formula_name      varchar(255) DEFAULT NULL COMMENT 'the text used to search for formulas that must also be unique for all terms (words, triples, verbs and formulas)',
     formula_text      text         DEFAULT NULL COMMENT 'the internal formula expression with the database references e.g. {f1} for formula with id 1',
     resolved_text     text         DEFAULT NULL COMMENT 'the formula expression in user readable format as shown to the user which can include formatting for better readability',

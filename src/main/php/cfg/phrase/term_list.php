@@ -52,6 +52,7 @@ include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_PHRASE . 'phr_ids.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_PHRASE . 'term.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
@@ -68,6 +69,7 @@ use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\library;
 
 class term_list extends sandbox_list_named
@@ -159,7 +161,6 @@ class term_list extends sandbox_list_named
 
         $qp = $this->load_sql_by_ids($db_con->sql_creator(), $ids);
         $result = $this->load($qp, $msg);
-        new word_list($this->get_user())->translate_words($this->lst(), $msg);
         if ($load_all) {
             // reload the missing triple and formula parameters
             // TODO Prio 1 reload including excluded terms
@@ -186,7 +187,82 @@ class term_list extends sandbox_list_named
                 $this->fill_by_id($frm_lst);
             }
         }
+        // after the reload of the details, because the verbs are filled again with their default names
+        $this->translate($msg);
         return $result;
+    }
+
+    /**
+     * set the names and descriptions of the terms of this list in the language of the request, because the term
+     * view holds the default language only: the words, triples and formulas are read by their list in the
+     * language, which also writes a missing translation to the system log, and a verb, which has no user rows,
+     * is named by the translation file (docs/llm/log/2026-12-09_language_L4e.md);
+     * the default names are kept before, so that get_by_name finds a term also by its default name
+     *
+     * @param user_message $msg with the language of the request
+     */
+    private function translate(user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID) {
+            $this->keep_default_names();
+            new word_list($this->get_user())->translate_words($this->lst(), $msg);
+            $this->translate_by_list(new triple_list($this->get_user()), triple::class, $msg);
+            $this->translate_by_list(new formula_list($this->get_user()), formula::class, $msg);
+            $this->translate_verbs($msg);
+            // the name index of the list has been built with the names of the default language
+            $this->set_hash_dirty();
+        }
+    }
+
+    /**
+     * set the names and descriptions of the terms of one class from the list of this class read in the language
+     *
+     * @param triple_list|formula_list $lst an empty list of the class, which reads the terms in the language
+     * @param string $class the class of the terms e.g. triple::class
+     * @param user_message $msg with the language of the request
+     */
+    private function translate_by_list(triple_list|formula_list $lst, string $class, user_message $msg): void
+    {
+        $trm_by_id = [];
+        foreach ($this->lst() as $trm) {
+            if ($trm->obj() != null and $trm->obj()::class == $class) {
+                $trm_by_id[$trm->obj_id()][] = $trm;
+            }
+        }
+        if ($trm_by_id != [] and $lst->load_by_ids(array_keys($trm_by_id), $msg)) {
+            foreach ($lst->lst() as $obj) {
+                foreach ($trm_by_id[$obj->id()] ?? [] as $trm) {
+                    $trm->set_name($obj->name());
+                    $trm->set_description($obj->get_description());
+                }
+            }
+        }
+    }
+
+    /**
+     * set the names of the verbs of this list in the language of the request from the translation file, because a
+     * verb has no user rows; a verb without text in the translation file keeps its default name, which is written to
+     * the system log; public, because it reads no term from the database e.g. for the terms of a unit test;
+     * the default names are kept before like in translate, which has kept them already if it calls this function
+     *
+     * @param user_message $msg with the language of the request
+     */
+    function translate_verbs(user_message $msg): void
+    {
+        global $sys;
+        if ($msg->lan_id != languages::DEFAULT_ID and $sys?->typ_lst?->vrb != null) {
+            $this->keep_default_names();
+            foreach ($this->lst() as $trm) {
+                if ($trm->is_verb()) {
+                    $name_lan = $sys->typ_lst->vrb->name_in_language($trm->obj_id(), $msg->lan_id, $msg);
+                    if ($name_lan != '') {
+                        $trm->set_name($name_lan);
+                    }
+                }
+            }
+            // the name index of the list has been built with the default names
+            $this->set_hash_dirty();
+        }
     }
 
     /**

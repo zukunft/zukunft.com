@@ -36,21 +36,32 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::EXPORT . 'export.php';
+include_once paths::EXPORT . 'export_type.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
+include_once paths::SHARED_CONST . 'components.php';
+include_once paths::SHARED_CONST . 'sources.php';
+include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_TYPES . 'share_types.php';
 include_once test_paths::CONST . 'files.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\export\export;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\const\sources;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
@@ -175,7 +186,41 @@ class export_write_tests
         $t->assert($test_name, $exp_trl, $std_trl, $t::TIMEOUT_LIMIT_DB_MULTI, $msg->text());
         $msg->reset();
 
-        // cleanup through the logged delete, which removes the translations of every user with their change log
+        // a triple, a source and a view export their translations with the same code as a word
+        // (docs/llm/log/2026-12-09_language_L4a.md)
+        $trp = $t_db->load_triple($msg, word_names::TEST_ADD, verbs::IS, word_names::TEST_ADD_TO);
+        $src = $t_db->load_source(sources::SYSTEM_TEST_ADD);
+        $msk = $t_db->load_view(views::TEST_ADD_NAME);
+        $test_name = 'the export of the imported triple has the translation of its description of the file';
+        $target = $file_json[json_fields::TRIPLES][0][json_fields::TRANSLATIONS];
+        $t->assert($test_name, $this->object_translations($trp, $msg), $target, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... and the export of the source the translation of the file';
+        $target = $file_json[json_fields::SOURCES][0][json_fields::TRANSLATIONS];
+        $t->assert($test_name, $this->object_translations($src, $msg), $target, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... and the export of the view the translation of the file';
+        $target = $file_json[json_fields::VIEWS][0][json_fields::TRANSLATIONS];
+        $t->assert($test_name, $this->object_translations($msk, $msg), $target, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        // the import saves the sources and the components block-wise, which saves their translations once after
+        // the objects (docs/llm/log/2026-12-09_language_L4d.md, follow-up 2)
+        $cmp = $t_db->load_component(components::TEST_ADD_NAME, $msg);
+        $test_name = '... and the export of the component the translation of the file';
+        $target = $file_json[json_fields::COMPONENTS][0][json_fields::TRANSLATIONS];
+        $t->assert($test_name, $this->object_translations($cmp, $msg), $target, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        // negative: the phrase data of a page has no translations, also not of a triple
+        $test_name = 'the export of the triple without translations has none';
+        $exp = $trp->export_json($msg, [export_type::EXCL_TRANSLATIONS]);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // cleanup through the logged delete, which removes the translations of every user with their change log;
+        // the triple before its words
+        $test_name = 'the test triple, source, component and view with translations are removed again';
+        $trp->del($msg);
+        $src->del($msg);
+        $cmp->del($msg);
+        $t_db->del_view(views::TEST_ADD_NAME, $t->usr1, $msg);
+        $t->assert_msg($test_name, $msg, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $msg->reset();
         $test_name = 'the test words with translations are removed again';
         $t_db->load_word($msg, word_names::TEST_ONLY_TRANSLATED)->del($msg);
         $t_db->load_word($msg, word_names::TEST_ADD_TO)->del($msg);
@@ -197,6 +242,16 @@ class export_write_tests
         $trl_by_name = array_column($wrd_lst_json, json_fields::TRANSLATIONS, json_fields::NAME);
         // without the related phrases of the export, which another test may have linked to the given words
         return array_intersect_key($trl_by_name, array_flip($names));
+    }
+
+    /**
+     * @param sandbox $sbx the object as loaded from the database
+     * @param user_message $msg with the user whose data is exported and to collect the problems of the export
+     * @return array the "translations" of the export of the object with the translations of the database
+     */
+    private function object_translations(sandbox $sbx, user_message $msg): array
+    {
+        return $sbx->export_json($msg)[json_fields::TRANSLATIONS] ?? [];
     }
 
 }

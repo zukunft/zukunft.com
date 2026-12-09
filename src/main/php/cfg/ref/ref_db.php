@@ -111,7 +111,7 @@ class ref_db
     // list of fields that must be set, but CAN be changed by the user
     // the language is part of the key of the user table, so a user row can be the translation of the reference
     const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
-        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, ''],
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
         [ref_fields::FLD_EX_KEY, self::FLD_EX_KEY_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', ref_fields::FLD_EX_KEY_COM],
     );
     // list of fields that CAN be changed by the user

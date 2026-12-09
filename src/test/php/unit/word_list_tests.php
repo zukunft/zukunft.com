@@ -46,8 +46,10 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'files.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
@@ -108,6 +110,33 @@ class word_list_tests
         $t->assert_sql_by_ids($test_name, $sc_lan, $wrd_lst, array(3, 2, 4));
         $wrd_lst = new word_list($t->usr1);
         $t->assert_sql_by_names($sc_lan, $wrd_lst, $wrd_names);
+        // the names in the language first like a word by name (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = 'the names of a list in a language are searched in the language';
+        $lan_match = sql_creator::LAN_USR_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $wrd_lst->load_sql_by_names($sc_lan, $wrd_names);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_match);
+        $test_name = '... then in the standard translation';
+        $own_match = sql_creator::LAN_OWN_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
+        $t->assert_text_contains($test_name, $qp->sql, $own_match);
+        // each name selects the word with a translation of this name and only if there is none the word with this
+        // name in the default language (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $test_name = '... and per name in the default language if no word has a translation with this name';
+        $default_name = sql::COALESCE . '(' . sql_db::USR_TBL . '.' . word_fields::FLD_NAME . ', '
+            . sql_db::STD_TBL . '.' . word_fields::FLD_NAME . ')';
+        $chk_match = sql_creator::LAN_CHK_USR_TBL . '.' . word_fields::FLD_NAME . ' = ' . $default_name;
+        $t->assert_text_contains($test_name, $qp->sql, $chk_match);
+        $test_name = '... which is a check of each row';
+        $t->assert_text_contains($test_name, $qp->sql, sql::AND . ' ' . sql::NOT_EXISTS . ' (');
+        // negative: the default language searches the standard name as before, e.g. for the import
+        $test_name = 'the names of a list in the default language are searched in the standard row only';
+        $usr_match = sql_db::USR_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
+        $sc_def = new sql_creator();
+        $sc_def->reset(sql_db::POSTGRES);
+        $qp = $wrd_lst->load_sql_by_names($sc_def, $wrd_names);
+        $t->assert_text_not_contains($test_name, $qp->sql, $usr_match);
+        $test_name = '... without a check of the translations';
+        $t->assert_text_not_contains($test_name, $qp->sql, sql::NOT_EXISTS);
 
         // load by type
         $wrd_lst = new word_list($t->usr1);

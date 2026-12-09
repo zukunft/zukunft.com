@@ -212,6 +212,12 @@ class sql_creator
     // translation; not "ul", because that is the user row of a linked table (sql_db::ULK_TBL)
     const string LAN_USR_TBL = 'lu';
     const string LAN_OWN_TBL = 'lo';
+    // the aliases of the sub-select of a name in a language that checks if any object has a translation with the name
+    // of the row in the default language: the standard row and the rows in the language of the user and of the owner
+    // (where_no_translation_of_default_name)
+    const string LAN_CHK_STD_TBL = 'ns';
+    const string LAN_CHK_USR_TBL = 'nlu';
+    const string LAN_CHK_OWN_TBL = 'nlo';
     // the extension of the result field that is 1 if a row of the language exists for the user or the owner;
     // an unset text of that row is the same as in the default language
     const string FLD_EXT_TRANSLATED = '_translated';
@@ -284,6 +290,7 @@ class sql_creator
     // the language of the request, kept by reset() like the database type (see set_language)
     private int $lan_id = languages::DEFAULT_ID;
     private bool $lan_query;        // true, if the next query reads the texts in the language (see add_language)
+    private string $lan_par_name = '';  // the placeholder of the language of the joins of a language (language_joins)
     private ?string $class;         // the object class name used for the table name and the standard fields are defined e.g. for type "cfg\word" the table "words" and the field "word_name" is used
     private ?string $table;         // name of the table that is used for the next query including the extension if one class lead to many tables e.g. values_prime
     private ?string $query_name;    // unique name of the query to precompile and use the query
@@ -415,6 +422,7 @@ class sql_creator
         $this->usr_id = null;
         $this->usr_view_id = null;
         $this->lan_query = false;
+        $this->lan_par_name = '';
         $this->class = '';
         $this->table = '';
         $this->query_name = '';
@@ -745,6 +753,15 @@ class sql_creator
             $this->query_name .= $ext;
         }
         return $ext;
+    }
+
+    /**
+     * @return bool true if the next statement reads the texts in the language of the request (add_language),
+     *              e.g. so that a list selects the names in the language and not only the standard names
+     */
+    function reads_language(): bool
+    {
+        return $this->lan_query;
     }
 
     /**
@@ -1184,6 +1201,37 @@ class sql_creator
         $this->add_where_par($fld, $fld_val, $spt, $tbl, $name, $offset);
         // add the added parameter to the where list
         $this->add_where_no_par($tbl, $fld, $spt, $this->get_par_pos());
+        $this->add_where_par_mysql_repeat($spt);
+    }
+
+    /**
+     * mysql has one parameter value per placeholder "?" in the order of the sql text, so the user text of a where,
+     * which is compared with the user and the standard row (where_expression) and in a language first with the row
+     * of the user and of the owner in the language (where_language), is given once per compare
+     * and in a language the user and the language of the check that no object has a translation with the text of
+     * the default language (where_no_translation_of_default_name)
+     * not for INT_USR, because the value list unions read the parameters by their position
+     *
+     * @param sql_par_type $spt the parameter type of the last added where condition
+     */
+    private function add_where_par_mysql_repeat(sql_par_type $spt): void
+    {
+        if ($this->db_type == sql_db::MYSQL
+            and ($spt == sql_par_type::TEXT_USR or $spt == sql_par_type::TEXT_USR_LIST)) {
+            $par = $this->par_lst->get($this->get_par_pos());
+            $repeat = 1;
+            if ($this->lan_query) {
+                $repeat = 3;
+            }
+            for ($i = 0; $i < $repeat; $i++) {
+                $this->add_par($par->type, $par->value);
+            }
+            if ($this->lan_query) {
+                $this->add_par(sql_par_type::INT, $this->usr_id);
+                $this->add_par(sql_par_type::INT, $this->lan_id);
+                $this->add_par(sql_par_type::INT, $this->lan_id);
+            }
+        }
     }
 
     /**
@@ -3078,16 +3126,37 @@ class sql_creator
      */
     private function language_joins(): string
     {
+        // mysql has one parameter value per placeholder in the order of the sql text, so the user of the row of the
+        // user in the language is given again before the language and the language again for the row of the owner
+        $is_mysql = ($this->db_type == sql_db::MYSQL);
+        if ($is_mysql) {
+            $this->add_par(sql_par_type::INT, $this->usr_id);
+        }
         $this->add_par(sql_par_type::INT, $this->lan_id, self::LAN_USR_TBL . '.' . language::FLD_ID);
-        $lan_par = $this->par_name($this->par_lst->count());
-        $usr_tbl = $this->name_sql_esc(sql_db::USER_PREFIX . $this->table);
-        $owner = sql_db::STD_TBL . '.' . user_db::FLD_ID;
+        $this->lan_par_name = $this->par_name($this->par_lst->count());
+        if ($is_mysql) {
+            $this->add_par(sql_par_type::INT, $this->lan_id);
+        }
+        return $this->language_join_sql(sql_db::STD_TBL, self::LAN_USR_TBL, self::LAN_OWN_TBL);
+    }
+
+    /**
+     * the joins of the rows of a language to the standard row of the same table
+     * @param string $std_tbl the alias of the standard row e.g. "s"
+     * @param string $usr_tbl the alias of the row of the user in the language e.g. "lu"
+     * @param string $own_tbl the alias of the row of the owner in the language e.g. "lo"
+     * @return string e.g. " LEFT JOIN user_words lu ON s.word_id = lu.word_id AND lu.user_id = $1 AND lu.language_id = $2 ..."
+     */
+    private function language_join_sql(string $std_tbl, string $usr_tbl, string $own_tbl): string
+    {
+        $usr_tbl_name = $this->name_sql_esc(sql_db::USER_PREFIX . $this->table);
+        $owner = $std_tbl . '.' . user_db::FLD_ID;
         $result = '';
-        foreach ([self::LAN_USR_TBL => $this->join_usr_par_name, self::LAN_OWN_TBL => $owner] as $tbl => $usr) {
-            $result .= ' ' . sql::LEFT_JOIN . ' ' . $usr_tbl . ' ' . $tbl
-                . ' ' . sql::ON . ' ' . sql_db::STD_TBL . '.' . $this->id_field . ' = ' . $tbl . '.' . $this->id_field
+        foreach ([$usr_tbl => $this->join_usr_par_name, $own_tbl => $owner] as $tbl => $usr) {
+            $result .= ' ' . sql::LEFT_JOIN . ' ' . $usr_tbl_name . ' ' . $tbl
+                . ' ' . sql::ON . ' ' . $std_tbl . '.' . $this->id_field . ' = ' . $tbl . '.' . $this->id_field
                 . ' ' . sql::AND . ' ' . $tbl . '.' . user_db::FLD_ID . ' = ' . $usr
-                . ' ' . sql::AND . ' ' . $tbl . '.' . language::FLD_ID . ' = ' . $lan_par;
+                . ' ' . sql::AND . ' ' . $tbl . '.' . language::FLD_ID . ' = ' . $this->lan_par_name;
         }
         return $result;
     }
@@ -4231,27 +4300,75 @@ class sql_creator
     }
 
     /**
-     * the selection by a user text in a language: the text of the row of the user in the language,
-     * if the user has none the standard translation and if there is none either the text of the default language
+     * the selection by a user text in a language: the text of the translation of the user, if the user has none
+     * the standard translation, and the text of the default language of the user or of the standard row only if no
+     * object has a translation with that text, so that the translation wins deterministically and each text of a list
+     * selects either the objects with a translation of it or the object with it in the default language
+     * e.g. a German user who types an English name (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
      *
      * @param string $sql_where the selection by the user text of the default language
      * @param string $fld the name of the text field e.g. word_name
      * @param string $par_name the placeholder of the text or text list e.g. $3
      * @param sql_par_type $typ TEXT_USR for one text or TEXT_USR_LIST for a list of texts
-     * @return string e.g. "(lu.word_name = $3 OR (lu.word_name IS NULL AND (lo.word_name = $3 OR (...))))"
+     * @return string e.g. "((lu.word_name = $3 OR (lu.word_name IS NULL AND lo.word_name = $3)) OR ((u.word_name = $3 OR ...) AND NOT EXISTS (...)))"
      */
     private function where_language(string $sql_where, string $fld, string $par_name, sql_par_type $typ): string
     {
-        foreach ([self::LAN_OWN_TBL, self::LAN_USR_TBL] as $tbl) {
-            $tbl_fld = $tbl . '.' . $fld;
-            $match = $tbl_fld . ' = ' . $par_name;
-            if ($typ == sql_par_type::TEXT_USR_LIST) {
-                $match = $this->list_match($tbl_fld, $par_name);
-            }
-            $is_null = $tbl_fld . ' ' . sql::IS_NULL;
-            $sql_where = '(' . $match . ' ' . sql::OR . ' (' . $is_null . ' ' . sql::AND . ' ' . $sql_where . '))';
+        $is_list = ($typ == sql_par_type::TEXT_USR_LIST);
+        $translated = $this->where_translation($fld, $par_name, $is_list, self::LAN_USR_TBL, self::LAN_OWN_TBL);
+        $default_only = $sql_where . ' ' . sql::AND . ' ' . $this->where_no_translation_of_default_name($fld);
+        return '(' . $translated . ' ' . sql::OR . ' (' . $default_only . '))';
+    }
+
+    /**
+     * the match of a text with the translation of the user or, if the user has none, with the standard translation
+     *
+     * @param string $fld the name of the text field e.g. word_name
+     * @param string $value the placeholder of the text or text list e.g. $3 or a field of the main query
+     * @param bool $is_list true if the value is a list of texts
+     * @param string $usr_tbl the alias of the row of the user in the language e.g. "lu"
+     * @param string $own_tbl the alias of the row of the owner in the language e.g. "lo"
+     * @return string e.g. "(lu.word_name = $3 OR (lu.word_name IS NULL AND lo.word_name = $3))"
+     */
+    private function where_translation(
+        string $fld,
+        string $value,
+        bool   $is_list,
+        string $usr_tbl,
+        string $own_tbl
+    ): string
+    {
+        $usr_fld = $usr_tbl . '.' . $fld;
+        $own_fld = $own_tbl . '.' . $fld;
+        $usr_match = $usr_fld . ' = ' . $value;
+        $own_match = $own_fld . ' = ' . $value;
+        if ($is_list) {
+            $usr_match = $this->list_match($usr_fld, $value);
+            $own_match = $this->list_match($own_fld, $value);
         }
-        return $sql_where;
+        $usr_unset = $usr_fld . ' ' . sql::IS_NULL;
+        return '(' . $usr_match . ' ' . sql::OR . ' (' . $usr_unset . ' ' . sql::AND . ' ' . $own_match . '))';
+    }
+
+    /**
+     * the condition that no object of the class has a translation with the text of the row in the default language,
+     * read by a sub-select with the same user and language as the joins of the language of the main query
+     * the placeholders of the user and the language are given again in mysql (add_where_par_mysql_repeat)
+     *
+     * @param string $fld the name of the text field e.g. word_name
+     * @return string e.g. "NOT EXISTS (SELECT ns.word_id FROM words ns LEFT JOIN user_words nlu ... WHERE (nlu.word_name = COALESCE(u.word_name, s.word_name) OR ...))"
+     */
+    private function where_no_translation_of_default_name(string $fld): string
+    {
+        $default_name = sql::COALESCE . '('
+            . sql_db::USR_TBL . '.' . $fld . ', ' . sql_db::STD_TBL . '.' . $fld . ')';
+        $chk_std = self::LAN_CHK_STD_TBL;
+        $chk_where = $this->where_translation(
+            $fld, $default_name, false, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL);
+        return sql::NOT_EXISTS . ' (' . sql::SELECT . ' ' . $chk_std . '.' . $this->id_field
+            . ' ' . sql::FROM . ' ' . $this->name_sql_esc($this->table) . ' ' . $chk_std
+            . $this->language_join_sql($chk_std, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL)
+            . ' ' . sql::WHERE . ' ' . $chk_where . ')';
     }
 
     /**
@@ -6101,7 +6218,9 @@ class sql_creator
     /**
      * a text field of a statement in a language: the first set text of the row of the user in the language,
      * of the standard translation of the owner, of the user row and of the standard row;
-     * and the field that says whether the text has been found in the language
+     * and for the name field the field that says whether the name has been found in the language, which is the
+     * only one, because it is the same for all texts of the row and only the name is read
+     * (sandbox::log_missing_translation)
      * @param string $field the name of the text field e.g. word_name
      * @return string e.g. " CASE WHEN (lu.word_name <> '' IS NOT TRUE) THEN CASE ... END AS word_name, CASE ... END AS word_name_translated"
      */
@@ -6115,13 +6234,17 @@ class sql_creator
         $txt = $this->sql_if_unset($usr, $fmt, sql_db::STD_TBL . '.' . $fld, $usr);
         $txt = $this->sql_if_unset($lan_own, $fmt, $txt, $lan_own);
         $txt = $this->sql_if_unset($lan_usr, $fmt, $txt, $lan_usr);
-        // translated if a row of the language exists, because a text of that row is only set if it differs from
-        // the default language, e.g. the German name "EUR" is stored as null in the German row of the word EUR
-        $lan_key = $this->name_sql_esc(language::FLD_ID);
-        $found = $this->sql_if_unset(self::LAN_OWN_TBL . '.' . $lan_key, sql_db::FLD_FORMAT_VAL, '0', '1');
-        $found = $this->sql_if_unset(self::LAN_USR_TBL . '.' . $lan_key, sql_db::FLD_FORMAT_VAL, $found, '1');
-        $fld_found = $this->name_sql_esc($field . self::FLD_EXT_TRANSLATED);
-        return ' ' . $txt . ' ' . sql::AS . ' ' . $fld . ', ' . $found . ' ' . sql::AS . ' ' . $fld_found;
+        $result = ' ' . $txt . ' ' . sql::AS . ' ' . $fld;
+        if ($field == $this->name_field()) {
+            // translated if a row of the language exists, because a text of that row is only set if it differs from
+            // the default language, e.g. the German name "EUR" is stored as null in the German row of the word EUR
+            $lan_key = $this->name_sql_esc(language::FLD_ID);
+            $found = $this->sql_if_unset(self::LAN_OWN_TBL . '.' . $lan_key, sql_db::FLD_FORMAT_VAL, '0', '1');
+            $found = $this->sql_if_unset(self::LAN_USR_TBL . '.' . $lan_key, sql_db::FLD_FORMAT_VAL, $found, '1');
+            $fld_found = $this->name_sql_esc($field . self::FLD_EXT_TRANSLATED);
+            $result .= ', ' . $found . ' ' . sql::AS . ' ' . $fld_found;
+        }
+        return $result;
     }
 
     /**

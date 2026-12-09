@@ -44,6 +44,8 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -51,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -403,6 +406,49 @@ class triple_write_tests
         $trp_en->load_by_id($trp_id, $msg);
         $t->assert($test_name, $trp_en->name(), $name_en);
 
+        // the generated name in a language is not stored, so the search splits it into the from, the verb and the to
+        // (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = 'a triple without own translation is found by its generated German name';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg_de), $trp_id);
+        // negative: the generated German name is not a name in the default language
+        $test_name = '... but not in the default language';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg), 0);
+
+        // a triple whose from is a triple has the name of that triple in the language, also in a triple list
+        $trp_nested = $t_db->test_triple($msg, $name_en, verbs::IS, word_names::TEST_PARENT);
+        $trp_nested_id = $trp_nested->id();
+        $name_nested_de = $name_gen_de . ' (' . $to_de . ')';
+        $test_name = 'a triple list has the German name of a triple whose from is a triple';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->load_by_ids([$trp_nested_id], $msg_de);
+        $trp_nested_de = $trp_lst->get($trp_nested_id);
+        $name_lst_de = $trp_nested_de?->name() ?? '';
+        $t->assert($test_name, $name_lst_de, $name_nested_de, $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        $test_name = '... which finds the triple by its generated German name';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_nested_de, $msg_de), $trp_nested_id);
+        // negative: the default language keeps the name of today
+        $test_name = '... but the default name in the default language';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->load_by_ids([$trp_nested_id], $msg);
+        $trp_nested_en = $trp_lst->get($trp_nested_id);
+        $name_lst_en = $trp_nested_en?->name() ?? '';
+        $t->assert($test_name, $name_lst_en, $name_en . ' (' . word_names::TEST_PARENT . ')');
+        // the phrase view holds the default language only, so the phrase list translates its triples like its words
+        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $test_name = 'a phrase list has the German name of a triple';
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_ids(new phr_ids(null, [$trp_nested_id]), $msg_de);
+        $t->assert($test_name, $phr_lst->names(), [$name_nested_de], $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        // negative: the default language keeps the name of the phrase view
+        $test_name = '... but the default name in the default language';
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_ids(new phr_ids(null, [$trp_nested_id]), $msg);
+        $t->assert($test_name, $phr_lst->names(), [$name_en . ' (' . word_names::TEST_PARENT . ')']);
+        $msg_de->reset();
+
         $name_de = $name_en . ' ' . languages::TRANSLATE;
         $test_name = 'the owner adds the standard translation of the triple';
         $this->save_translation($trp_en, $name_de, $msg);
@@ -412,9 +458,18 @@ class triple_write_tests
         $test_name = '... which finds the triple by its name in German';
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_de, $msg_de), $trp_id);
+        // the name in the default language, because no triple has a translation with this name
+        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $test_name = '... and on a German load also by its name in the default language';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_en, $msg_de), $trp_id);
         $test_name = '... but not in the default language';
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_de, $msg), 0);
+        // negative: a triple with an own name in the language is found only by this name
+        $test_name = '... and no longer by its generated German name';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg_de), 0);
         $test_name = '... and the name in the default language is still unchanged';
         $trp_en = new triple($t->usr1);
         $trp_en->load_by_id($trp_id, $msg);
@@ -488,12 +543,13 @@ class triple_write_tests
         $t->assert($test_name, $this->translation_users($trp_en, $msg), []);
         $msg->reset();
 
-        // the words keep no translation and the triple is removed with its change log
+        // the words keep no translation and the triples are removed with their change log
         $this->save_translation($wrd_from, '', $msg);
         $this->save_translation($wrd_to, '', $msg);
+        $trp_nested->del($msg);
         $trp_en->del($msg);
-        $t->assert_msg('remove the triple of the translation test', $msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
-        $t->cleanup_change_log_of_deleted([$trp_en]);
+        $t->assert_msg('remove the triples of the translation test', $msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $t->cleanup_change_log_of_deleted([$trp_nested, $trp_en]);
     }
 
     /**

@@ -431,6 +431,7 @@ class view_list extends sandbox_list_named
      */
     function save(user_message $msg, ?import $imp = null): bool
     {
+        // including the translations after the views themselves
         parent::save_block_wise($imp, words::VIEWS, view::class, new view_list($this->get_user()), $msg);
         // TODO Prio 2 use list based saving of the component links
         foreach ($this->lst() as $msk) {
@@ -447,11 +448,6 @@ class view_list extends sandbox_list_named
             $trm_lnk_usr_msg = $msg->clone_reset();
             $msk->save_term_links($trm_lnk_usr_msg);
             $msg->merge($trm_lnk_usr_msg);
-            // the translations after the view itself, because they need the view id, like word_list::save
-            // TODO Prio 2 move to sandbox_list_named for all lists of translated objects (docs/llm/log/2026-12-08_language_L3b.md)
-            $trl_usr_msg = $msg->clone_reset();
-            $msk->save_translations($trl_usr_msg);
-            $msg->merge($trl_usr_msg);
         }
         return $msg->is_ok();
     }

@@ -86,7 +86,7 @@ class group_db
     // the must fields of the user tables only: the language is part of the key of the user table,
     // so a user row can be the translation of the group name
     const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
-        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, ''],
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
     );
     const array FLD_LST_USER_CAN_CHANGE = array(
         [group_fields::FLD_NAME, self::FLD_NAME_SQL_TYP, sql_field_default::NULL, '', '', group_fields::FLD_NAME_COM],

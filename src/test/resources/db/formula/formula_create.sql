@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 COMMENT ON TABLE user_formulas                    IS 'the mathematical expression to calculate results based on values and results';
 COMMENT ON COLUMN user_formulas.formula_id        IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formulas.user_id           IS 'the changer of the formula';
+COMMENT ON COLUMN user_formulas.language_id       IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formulas.formula_name      IS 'the text used to search for formulas that must also be unique for all terms (words, triples, verbs and formulas)';
 COMMENT ON COLUMN user_formulas.formula_text      IS 'the internal formula expression with the database references e.g. {f1} for formula with id 1';
 COMMENT ON COLUMN user_formulas.resolved_text     IS 'the formula expression in user readable format as shown to the user which can include formatting for better readability';

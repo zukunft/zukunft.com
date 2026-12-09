@@ -47,6 +47,9 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -460,6 +463,90 @@ class expression_tests
         $test_name = 'a triple left of a word is listed after the word';
         $wrd_ref = chars::WORD_START . words::PCT_ID . chars::WORD_END;
         $t->assert($test_name, $exp_no_calc->phr_id_lst($trp_ref . $wrd_ref)->lst, [words::PCT_ID, -triple_names::PI_ID]);
+
+        // a formula typed in a language gives the same reference text as in the default language, because the
+        // reference text has the ids of the terms; the user text shows the names of the terms in the language and
+        // a verb, which has no user rows, is named by the translation file (docs/llm/log/2026-12-09_language_L4e.md)
+        $t->subheader($ts . 'convert in a language');
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $vrb_of_de = new Translator(languages::TRANSLATE)->txt(msg_id::VERB_NAME_OF);
+        $vrb_of_sym = chars::TERM_DELIMITER . $vrb_of_de . chars::TERM_DELIMITER;
+        $trm_lst_en = $t_trm->term_list_all();
+        $trm_lst_de = $t_trm->term_list_all();
+        $frm = $t_frm->formula();
+        $test_name = 'a verb of a term list is named in the language';
+        $trm_lst_de->translate_verbs($msg_de);
+        $t->assert($test_name, $trm_lst_de->get_by_name($vrb_of_de, $msg_de)?->id_obj(), verbs::OF_ID);
+        $test_name = '... so the reference text shows the verb by its name in the language';
+        $exp_de = new expression($frm);
+        $exp_de->set_language(languages::TRANSLATE_ID);
+        $exp_de->set_ref_text(formula_names::PARTS_IN_PERCENT_DB, $msg_de, $trm_lst_de);
+        $usr_txt_de = $exp_de->user_text($msg_de, $trm_lst_de);
+        $t->assert_text_contains($test_name, $usr_txt_de, $vrb_of_sym);
+        $test_name = 'the names in the language typed in the language give the same reference text';
+        $exp_typed = new expression($frm);
+        $exp_typed->set_language(languages::TRANSLATE_ID);
+        $exp_typed->set_user_text($usr_txt_de, $msg_de, $trm_lst_de);
+        $t->assert($test_name, $exp_typed->ref_text($msg_de, $trm_lst_de), formula_names::PARTS_IN_PERCENT_DB);
+        $t->assert_msg($ts . 'the conversion in a language has no message', $msg_de);
+        // like the load by name in a language, the name in the default language is the fallback, so the English
+        // name of a term with a German name typed in German is found as well (follow-up of the log);
+        // the preloaded terms in the language need the default names for this as well (see the log, "Open")
+        $test_name = 'the English name of a verb typed in German gives the same reference text';
+        $fb_msg = new user_message($t->usr1);
+        $fb_msg->lan_id = languages::TRANSLATE_ID;
+        $exp_fb = new expression($frm);
+        $exp_fb->set_language(languages::TRANSLATE_ID);
+        $exp_fb->set_user_text(formula_names::PARTS_IN_PERCENT_EXP, $fb_msg, $trm_lst_de);
+        $t->assert($test_name, $exp_fb->ref_text($fb_msg, $trm_lst_de), formula_names::PARTS_IN_PERCENT_DB);
+        $t->assert_msg($ts . 'the English name typed in German has no message', $fb_msg);
+        // negative: a name that is neither the name in the language nor the default name of a term is reported
+        $test_name = 'a name that is no term in German nor in English is reported as missing';
+        $miss_msg = new user_message($t->usr1);
+        $miss_msg->lan_id = languages::TRANSLATE_ID;
+        $exp_miss = new expression($frm);
+        $exp_miss->set_language(languages::TRANSLATE_ID);
+        $exp_miss->set_user_text(formula_names::SYSTEM_TEST_INVALID_EXP, $miss_msg, $trm_lst_de);
+        // the message names the term with its delimiters like the left side of the expression
+        $t->assert_msg_false($test_name, $miss_msg, strstr(formula_names::SYSTEM_TEST_INVALID_EXP, ' =', true));
+        $test_name = 'the same reference text in English shows the English names';
+        $exp_en = new expression($frm);
+        $exp_en->set_ref_text(formula_names::PARTS_IN_PERCENT_DB, $msg, $trm_lst_en);
+        $t->assert($test_name, $exp_en->user_text($msg, $trm_lst_en), formula_names::PARTS_IN_PERCENT_FROM_DB);
+        $test_name = 'the parser finds a verb by its name in the language';
+        $t->assert($test_name, $exp_de->verb_id_by_name($vrb_of_de, $msg_de), verbs::OF_ID);
+        $test_name = '... and by its default name as the fallback';
+        $t->assert($test_name, $exp_de->verb_id_by_name(verbs::OF_NAME, $msg_de), verbs::OF_ID);
+        // negative: a word name is no verb name in German nor in English
+        $test_name = 'a name that is no verb in German nor in English finds no verb';
+        $t->assert($test_name, $exp_de->verb_id_by_name(words::PERCENT, $msg_de), 0);
+        $msg->reset();
+
+        // the preloaded terms of a conversion like the load by name in a language (follow-up 2 of the log):
+        // first the names in the language, the default names only if no term has the name in the language
+        $t->subheader($ts . 'preloaded terms in a language');
+        $test_name = 'a term list named in German finds a verb by its English name';
+        $t->assert($test_name, $trm_lst_de->get_by_name(verbs::OF_NAME, $msg_de)?->id_obj(), verbs::OF_ID);
+        $test_name = '... and by its German name';
+        $t->assert($test_name, $trm_lst_de->get_by_name($vrb_of_de, $msg_de)?->id_obj(), verbs::OF_ID);
+        // negative: a name that is neither a German nor an English name of a term of the list
+        $test_name = 'a name that is no term of the list in German nor in English finds no term';
+        $t->assert_null($test_name, $trm_lst_de->get_by_name(word_names::TEST_EARNING, $msg_de)?->id());
+        // the conflict: a word added after the verb "of" whose English name is the German name of the verb
+        $wrd_von = new word($t->usr1);
+        $wrd_von->set(word_names::PERCENT_SYMBOL_ID, $vrb_of_de);
+        $trm_lst_cf = $t_trm->term_list_all();
+        $trm_lst_cf->add($wrd_von->term());
+        $test_name = 'in English the German name of the verb "of" finds the word with this English name';
+        $trm_found = $trm_lst_cf->get_by_name($vrb_of_de, $msg);
+        $t->assert($test_name, $trm_found?->id(), $wrd_von->term()->id());
+        $test_name = '... but in German it finds the verb, because the name in the language wins';
+        $trm_lst_cf->translate_verbs($msg_de);
+        $t->assert($test_name, $trm_lst_cf->get_by_name($vrb_of_de, $msg_de)?->id_obj(), verbs::OF_ID);
+        $test_name = '... and the English name still finds the verb';
+        $t->assert($test_name, $trm_lst_cf->get_by_name(verbs::OF_NAME, $msg_de)?->id_obj(), verbs::OF_ID);
+        $t->assert_msg($ts . 'the term lookup in a language has no message', $msg_de);
 
         $t->subheader($ts . 'debug id');
 

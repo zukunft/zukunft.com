@@ -31,6 +31,8 @@ request, so it is always an explicit parameter — the session user comes from
 takes it from the test environment (`$t->usr1`, `$t->usr2`, …), see
 [testing.md](testing.md#the-user-of-a-test-comes-from-the-test-environment--never-global-usr).
 
+The known language of the page (`q`) is `$ui_sys->lan` next to the session user `$ui_sys->usr`, because the link builders get no message (`html_base::url_with_language`); for the api calls it is `$msg->lan`, which a buffer keeps with `$msg->clone_reset()`.
+
 ## Unit-testability
 
 Every function must be fully unit-testable:

@@ -2032,12 +2032,14 @@ class lib_tests
         $result = json_encode($lib->array_recursive_diff(
             json_decode($json_haystack_with_diff, true),
             json_decode($json_needle, true)));
-        $expected = '{"array":{"text field":"text value"}}';
+        // the diff of a list entry is listed at the position of the entry in the needle
+        $expected = '{"array":[{"text field":"text value"}]}';
         $t->assert("array_recursive_diff - diff expected", $result, $expected);
+        // the list entry with an id that the haystack does not have is listed once and complete
         $result = json_encode($lib->array_recursive_diff(
             json_decode($json_haystack_without_match, true),
             json_decode($json_needle, true)));
-        $expected = '{"array":{"id":1,"text field":"text value","0":{"id":1,"text field":"text value"}}}';
+        $expected = '{"array":[{"id":1,"text field":"text value"}]}';
         $t->assert("array_recursive_diff - without match", $result, $expected);
         $result = json_encode($lib->array_recursive_diff(
             json_decode($json_haystack_without_array, true),
@@ -2062,6 +2064,27 @@ class lib_tests
         $test_name = 'json_contains a null needle';
         $result = $lib->json_contains(null, $haystack);
         $t->assert_true($test_name, $result);
+
+        // the missing part explains a failed json_contains e.g. in the error message of an api check
+        $test_name = 'json_missing names the changed field of the needle';
+        $result = $lib->json_missing($needle, $haystack_diff);
+        $t->assert($test_name, $result, ['a' => 'x']);
+        // also if a later entry of the needle is found, which has hidden the missing entry before
+        $test_name = 'json_missing names the entry of a list that the haystack does not have';
+        $needle_lst = ['body' => [['id' => 1, 'text' => 'setup'], ['id' => 2, 'text' => 'import']]];
+        $haystack_lst = ['body' => [['id' => 2, 'text' => 'import']]];
+        $result = $lib->json_missing($needle_lst, $haystack_lst);
+        $t->assert($test_name, $result, ['body' => [['id' => 1, 'text' => 'setup']]]);
+        $test_name = '... so json_contains is false';
+        $t->assert_false($test_name, $lib->json_contains($needle_lst, $haystack_lst));
+        // negative: the same entries in another order are contained
+        $test_name = 'json_contains finds the entries of a list by their id in any order';
+        $haystack_lst_turned = ['body' => [['id' => 2, 'text' => 'import'], ['id' => 1, 'text' => 'setup']]];
+        $t->assert_true($test_name, $lib->json_contains($needle_lst, $haystack_lst_turned));
+        // negative: a contained needle has no missing part
+        $test_name = 'json_missing is empty for a contained needle';
+        $result = $lib->json_missing($needle, $haystack);
+        $t->assert($test_name, $result, []);
 
         // the developer format escapes the slash
         $test_name = 'json_for_dev pretty prints';

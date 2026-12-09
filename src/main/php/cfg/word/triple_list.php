@@ -175,6 +175,35 @@ class triple_list extends sandbox_list_named
     }
 
     /**
+     * set the names and descriptions of the triples of a phrase or term list in the language of the request like
+     * word_list::translate_words, e.g. of a from or to of a triple that is a triple; the triples are loaded with
+     * load_by_ids, which sets the name in the language also of a triple whose from or to is a triple, which ends,
+     * because a triple can only link triples that have been added before it
+     *
+     * @param array $cmb_lst the phrases or terms of a list; only the triples are translated
+     * @param user_message $msg with the language of the request
+     */
+    function translate_triples(array $cmb_lst, user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID) {
+            $cmb_by_trp_id = [];
+            foreach ($cmb_lst as $cmb) {
+                if ($cmb->is_triple() and $cmb->obj_id() > 0) {
+                    $cmb_by_trp_id[$cmb->obj_id()][] = $cmb;
+                }
+            }
+            if ($cmb_by_trp_id != [] and $this->load_by_ids(array_keys($cmb_by_trp_id), $msg)) {
+                foreach ($this->lst() as $trp) {
+                    foreach ($cmb_by_trp_id[$trp->id()] ?? [] as $cmb) {
+                        $cmb->set_name($trp->name());
+                        $cmb->set_description($trp->description);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * @param user_message $msg with the language of the request
      * @return sql_creator for the statements that read the triples in the language of the request
      */
@@ -306,8 +335,8 @@ class triple_list extends sandbox_list_named
     /**
      * set the generated name in the language of the request of the triples without an own name in the language
      * and without a given name, like triple::set_name_in_language does for a single triple, but with the words of
-     * all triples translated by one statement (docs/llm/log/2026-12-08_language_L3b.md)
-     * TODO Prio 2 translate also a triple that is the from or to of a triple
+     * all triples translated by one statement (docs/llm/log/2026-12-08_language_L3b.md) and the from or to that is
+     * a triple by one statement of a triple list (docs/llm/log/2026-12-09_language_L4d.md)
      *
      * @param array $trp_ids the ids of the triples of this list whose name is generated in the language
      * @param user_message $msg with the language of the request
@@ -327,8 +356,10 @@ class triple_list extends sandbox_list_named
             }
             $wrd_lst = new word_list($this->get_user());
             $wrd_lst->translate_words($phr_lst, $msg);
+            $lnk_lst = new triple_list($this->get_user());
+            $lnk_lst->translate_triples($phr_lst, $msg);
             foreach ($trp_lst as $trp) {
-                $name_lan = $trp->generate_name($msg->lan_id, $msg);
+                $name_lan = $trp->generate_name_in_language($msg->lan_id, $msg);
                 if ($name_lan != '') {
                     $trp->set_name($name_lan);
                 }
@@ -1111,23 +1142,6 @@ class triple_list extends sandbox_list_named
             $this->save_translations($msg);
         }
 
-        return $msg->is_ok();
-    }
-
-    /**
-     * save the translations of the triples of this list like word_list::save_translations
-     * TODO Prio 2 move to sandbox_list_named for all lists of translated objects (docs/llm/log/2026-12-08_language_L3b.md)
-     * @param user_message $msg to collect the problems of the translations
-     * @return bool true if all translations have been saved
-     */
-    private function save_translations(user_message $msg): bool
-    {
-        foreach ($this->lst() as $trp) {
-            // the translations of each triple are independent of the other triples, see docs/llm/dependent-errors.md
-            $trp_msg = $msg->clone_reset(); // merged below
-            $trp->save_translations($trp_msg);
-            $msg->merge($trp_msg);
-        }
         return $msg->is_ok();
     }
 

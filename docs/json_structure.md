@@ -44,6 +44,28 @@ added in the editor and exported before it is saved, has no id yet.
 A number is found by its words: the value with the words `sample house`,
 `heat pump efficiency` and `assumed` is the assumed efficiency of the sample house.
 
+## Language
+
+The answer of the pod is in the language of the request, e.g. German for a page with `q=de`, and in English
+without `q`. Each object has one name, the name that the page shows, and no `translations`:
+
+- the `name`, `description` and `plural` of the words, triples, formulas and sources are in the language; a text
+  without translation stays in English
+- every place that names an object uses the same name: the `from` and `to` of a triple, the `words` and the `source`
+  of a value, the `words`, `formula` and `context` of a result, the `expression` and the `assigned` phrases of a
+  formula, the `selection` and the `{source:...}` placeholders of a description
+- a triple without own translation whose name starts with the name of its `from`, e.g. `PV option east` of `PV`,
+  starts with the name of the `from` in the language, so that the editor still finds e.g. the options of a selector
+- a triple without name gets its name in the language as `name`, e.g. with the German verb
+- in English stay: the verbs, the keywords e.g. `calculator input` and the phrases they are built from e.g.
+  `column`, and the words that the page finds by their name: `confidence`, `converted`, `expected` and `prior`
+- a name in the language that another object of the file already has is not used; both keep their English name
+
+The editor sends the shown names back: the pod finds a phrase first by its name in the language and saves a changed
+name, description or plural as the translation of the user in that language, so the English texts stay as they are.
+An import file is always read in English; its other languages are in the `translations` of each object
+(see "Translations" in [json_structure.md](llm/json_structure.md)).
+
 ## The critical parts
 
 What a file written by hand or by an llm must get right, so that the page shows its numbers. Before it sends a file,

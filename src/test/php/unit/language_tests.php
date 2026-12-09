@@ -76,6 +76,12 @@ use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\create\test_types;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\test\php\create\test_triples;
 
 class language_tests
 {
@@ -362,6 +368,7 @@ class language_tests
 
         $this->run_translation($t);
         $this->run_translation_export($t);
+        $this->run_translation_other_objects($t);
     }
 
     /**
@@ -578,6 +585,73 @@ class language_tests
             }
         }
         return $dto;
+    }
+
+    /**
+     * the translations of a triple and of a link without name, which the export writes with the same code as for
+     * a word, and the uniqueness check of a translated name also within the formulas and the verbs of the language
+     * (docs/llm/log/2026-12-09_language_L4a.md)
+     * @param test_cleanup $t the test environment
+     */
+    private function run_translation_other_objects(test_cleanup $t): void
+    {
+        $ts = 'unit translation of other objects ';
+        $t->subheader($ts . 'export');
+        $msg = new user_message($t->usr1);
+        $t_trp = new test_triples($t);
+        $com_de = triple_names::MATH_CONST_COM . ' ' . languages::TRANSLATE;
+
+        $test_name = 'a triple exports the translation of its description in memory';
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $com_de]];
+        $trp = $t_trp->triple();
+        $trp->trl_lst = new translation_list();
+        $trp->trl_lst->import_mapper($trl_json, $trp->translation_fields(), $trp->name(), $msg);
+        $exp = $trp->export_json($msg, [], false);
+        $t->assert($test_name, json_encode($exp[json_fields::TRANSLATIONS] ?? null), json_encode($trl_json));
+        $msg->reset();
+
+        // negative: the export of a triple without translation is unchanged
+        $test_name = 'a triple without translation exports no translations';
+        $exp = $t_trp->triple()->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // the classes in which a translated name must be free
+        $t->subheader($ts . 'unique name');
+        $test_name = 'a translated word name is checked within the words, triples and formulas';
+        $chk_classes = array_map(fn($chk) => $chk::class, new word($t->usr1)->translated_name_check_objects());
+        $t->assert($test_name, $chk_classes, [word::class, triple::class, formula::class]);
+        // negative: the objects of another class may have the same name in the language e.g. a source as a word
+        $test_name = 'a translated source name is checked only within the sources';
+        $chk_classes = array_map(fn($chk) => $chk::class, new source($t->usr1)->translated_name_check_objects());
+        $t->assert($test_name, $chk_classes, [source::class]);
+
+        // a verb has no user rows, so its name in the language is the text of the translation file
+        global $sys;
+        $mtr_de = $sys->typ_lst->vrb->translator(languages::TRANSLATE_ID);
+        $wrd = new word($t->usr1);
+        $test_name = 'the German name of a verb is not free for a word';
+        $vrb_de = $this->translation_with_name($sys->verb(verbs::IS)->name_translated($mtr_de) ?? '');
+        $t->assert($test_name, $wrd->verb_of_translated_name($vrb_de)?->get_code_id(), verbs::IS);
+        // negative: a German name that no verb has in the translation file
+        $test_name = 'a name that no verb has in German is free';
+        $wrd_de = $this->translation_with_name(word_names::MATH . ' ' . languages::TRANSLATE);
+        $t->assert_null($test_name, $wrd->verb_of_translated_name($wrd_de)?->get_code_id());
+        // negative: the reverse name of a verb is no term
+        $test_name = 'the German reverse name of a verb is free';
+        $vrb_rev_de = $this->translation_with_name($sys->verb(verbs::PART)->name_translated($mtr_de, true) ?? '');
+        $t->assert_null($test_name, $wrd->verb_of_translated_name($vrb_rev_de)?->get_code_id());
+    }
+
+    /**
+     * @param string $name the name in the language
+     * @return translation with only the name in German
+     */
+    private function translation_with_name(string $name): translation
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        return $trl;
     }
 
 }

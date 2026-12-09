@@ -459,6 +459,8 @@ class a_selected_test extends all_unit_tests
         $this->set_users();
         $usr = $this->usr1;
         $this->step('test users set');
+        // so that the cleanup closes the warnings of names without translation that the loads in German write
+        $this->set_log_start();
 
         if ($usr->id > 0) {
 

@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 COMMENT ON TABLE user_refs                IS 'to link external data to internal for synchronisation';
 COMMENT ON COLUMN user_refs.ref_id        IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_refs.user_id       IS 'the changer of the ref';
+COMMENT ON COLUMN user_refs.language_id   IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_refs.external_key  IS 'the unique external key used in the other system';
 COMMENT ON COLUMN user_refs.url           IS 'the concrete url for the entry including the item id';
 COMMENT ON COLUMN user_refs.source_id     IS 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid';

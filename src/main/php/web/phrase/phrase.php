@@ -1265,7 +1265,7 @@ class phrase extends combine_named
     {
         $result = $url_array;
         foreach (url_var::ref_rows($url_array) as $row => $fields) {
-            $row_msg = new user_message($msg->usr); // the result of this row only, merged into $msg right away
+            $row_msg = $msg->clone_reset(); // the result of this row only, merged into $msg right away
             $this->save_ref_row($fields, $row_msg);
             $msg->merge($row_msg);
             if ($row_msg->is_ok()) {
@@ -1287,7 +1287,7 @@ class phrase extends combine_named
     {
         $result = $url_array;
         foreach (url_var::triple_rows($url_array) as $row => $fields) {
-            $row_msg = new user_message($msg->usr); // the result of this row only, merged into $msg right away
+            $row_msg = $msg->clone_reset(); // the result of this row only, merged into $msg right away
             $this->add_triple_of_row($fields, $row_msg);
             $msg->merge($row_msg);
             if ($row_msg->is_ok()) {
@@ -1322,7 +1322,7 @@ class phrase extends combine_named
     private function phrase_of_row(string $name, user_message $msg): ?phrase
     {
         $result = new phrase();
-        $find_msg = new user_message($msg->usr); // an unknown name is no error here, because the word is added then
+        $find_msg = $msg->clone_reset(); // an unknown name is no error here, because the word is added then
         if (!$result->load_by_name($name, $find_msg)) {
             $wrd = new word();
             $wrd->set_name($name);

@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 (
     ref_id        bigint           NOT NULL COMMENT 'with the user_id the internal unique primary index',
     user_id       bigint           NOT NULL COMMENT 'the changer of the ref',
-    language_id   smallint         NOT NULL DEFAULT 1,
+    language_id   smallint         NOT NULL DEFAULT 1 COMMENT 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation',
     external_key  varchar(255) DEFAULT NULL COMMENT 'the unique external key used in the other system',
     `url`         text         DEFAULT NULL COMMENT 'the concrete url for the entry including the item id',
     source_id     bigint       DEFAULT NULL COMMENT 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid',

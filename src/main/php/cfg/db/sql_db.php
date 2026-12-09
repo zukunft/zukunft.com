@@ -709,6 +709,7 @@ class sql_db
     private ?array $join3_usr_num_field_lst = [];   // same as $join_usr_num_field_lst but for the third join
     private ?array $join4_usr_num_field_lst = [];   // same as $join_usr_num_field_lst but for the fourth join
     private ?array $join_usr_count_field_lst = [];  // list of fields that should be returned to the next select query where the count are taken from a joined table
+    private bool $join_usr_count_lan = false;       // true if the user table of the count join has one row per language, so only the default language is counted
     private ?string $join_type = '';                // the type name of the table to join
     private ?string $join2_type = '';               // the type name of the second table to join (maybe later switch to join n tables)
     private ?string $join3_type = '';               // the type name of the third table to join (maybe later switch to join n tables)
@@ -809,6 +810,7 @@ class sql_db
         $this->join3_usr_num_field_lst = [];
         $this->join4_usr_num_field_lst = [];
         $this->join_usr_count_field_lst = [];
+        $this->join_usr_count_lan = false;
         $this->join_type = '';
         $this->join2_type = '';
         $this->join3_type = '';
@@ -1984,10 +1986,13 @@ class sql_db
     function set_join_usr_count_fields(array  $join_field_lst,
                                        string $join_type): void
     {
+        // the class before it is converted to the type name, which does no longer name the class
+        $has_lan = $this->sql_creator()->has_language_key($join_type);
         $join_type = $this->class_to_name($join_type);
         if ($this->join_type == '') {
             $this->join_type = $join_type;
             $this->join_usr_count_field_lst = $join_field_lst;
+            $this->join_usr_count_lan = $has_lan;
             $this->join_usr_query = true;
         } else {
             log_err('Max one table count joins expected in version ' . def::PRG_VERSION);
@@ -4254,6 +4259,11 @@ class sql_db
                     $this->from .= ' FROM ' . $this->name_sql_esc($this->table) . ' ' . sql_db::STD_TBL;
                     $this->from .= ' LEFT JOIN ' . sql_db::TBL_USER_PREFIX . $join_table_name . ' ' . sql_db::LNK_TBL;
                     $this->from .= ' ON ' . sql_db::LNK_TBL . '.' . $join_from_id_field . ' = ' . sql_db::STD_TBL . '.' . $join_id_field;
+                    // a user has one row per language, so only the rows of the default language are counted
+                    // (see set_user_join)
+                    if ($this->join_usr_count_lan) {
+                        $this->from .= ' ' . sql::AND . ' ' . sql_db::LNK_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+                    }
                     $this->add_par(sql_par_type::INT, $this->usr_id);
                     $this->from .= ' WHERE ' . sql_db::STD_TBL . '.' . $join_from_id_field . ' = ' . $this->par_name() . ' ';
                     $this->from .= ' GROUP BY ' . $this->fields . ' ';

@@ -720,6 +720,39 @@ is not unique:
   and is written to the system log
 - a **view** has `translations` with `name` and `description` like a word; a
   translated view name is unique within the views of the language
+- a **source** and a **component** have `translations` with `name` and
+  `description` like a word; a translated name is unique within the objects of
+  its class in the language
+- a link without name, a **reference** (`refs`), a **formula link**, a **view
+  relation** and a **term view**, has `translations` with only the
+  `description`; a `name` in its entry is reported and the entry is not
+  imported. A **component link** has no `translations`, because its user table
+  has no language in the key.
+
+  ```json
+  {
+    "name": "Pi",
+    "refs": [
+      {
+        "name": "Q167",
+        "type": "wikidata",
+        "translations": {
+          "de": {
+            "description": "die Kreiszahl in wikidata"
+          }
+        }
+      }
+    ]
+  }
+  ```
+
+- a translated name of a word, triple or formula is also unique within the
+  formulas of the language and the names of the verbs in
+  `translations/<code>.yaml`; the reverse name of a verb is no term and not
+  checked
+- the removal of a translation is logged with its name, of a link without name
+  and of a translation without name (e.g. of a triple without explicit name)
+  with its description
 
 ## Triples
 

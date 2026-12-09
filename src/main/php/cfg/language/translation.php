@@ -81,6 +81,8 @@ class translation
     const array LOG_DONE_STATUS_IDS = [sys_log_statuum::RESOLVED_ID, sys_log_statuum::CLOSED_ID];
     // the name extension of the statement that finds an open warning by its text
     const string QUERY_OPEN_TEXT = 'open_text';
+    // the function of the system log that writes the warning of a missing translation, e.g. to close them in a test
+    const string LOG_MISSING_FUNCTION = self::class . '->log_missing';
 
 
     /*
@@ -215,8 +217,10 @@ class translation
         $qp = $this->load_sql_open_log($db_con->sql_creator(), $txt);
         $db_row = $db_con->get1($qp, $msg);
         if ($db_row === null or $db_row === []) {
-            // forced, because a warning is not written to the system log by default (text_log::LOG_LEVEL)
-            log_msg($txt, '', sys_log_levels::WARNING_ID, self::class . '->log_missing', '', $msg->usr, true);
+            // forced, because a warning is not written to the system log by default (text_log::LOG_LEVEL);
+            // with the system user, because the gap is in the data and not caused by the user of the request, who
+            // would be referenced by the log entry, so that e.g. the guest user of an ip could not be removed
+            log_msg($txt, '', sys_log_levels::WARNING_ID, self::LOG_MISSING_FUNCTION, '', $sys->system_user(), true);
         }
     }
 

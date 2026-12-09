@@ -83,6 +83,7 @@ CREATE TABLE IF NOT EXISTS user_components
 COMMENT ON TABLE user_components                         IS 'for the single components of a view';
 COMMENT ON COLUMN user_components.component_id           IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_components.user_id                IS 'the changer of the component';
+COMMENT ON COLUMN user_components.language_id            IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_components.component_name         IS 'the unique name used to select a component by the user';
 COMMENT ON COLUMN user_components.description            IS 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_components.component_type_id      IS 'to select the predefined functionality';

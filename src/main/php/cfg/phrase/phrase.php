@@ -982,6 +982,29 @@ class phrase extends combine_named
     }
 
     /**
+     * load the word or, if no word has the name, the triple with the name in the language of the request,
+     * which the phrase view cannot find, because it has only the names of the default language
+     * e.g. a phrase that the calculator editor on a page in German names or a part of a generated triple name
+     *
+     * @param string $name the name of the word or triple in the language of the request e.g. "Mathematik"
+     * @param user_message $msg with the language of the request
+     * @return int the phrase id of the word or triple found and zero if nothing is found
+     */
+    function load_by_name_in_language(string $name, user_message $msg): int
+    {
+        $wrd = new word($this->get_user());
+        if ($wrd->load_by_name($name, $msg) != 0) {
+            $this->set_obj($wrd);
+        } else {
+            // the search of a triple by its generated name in a language ends, because each part is shorter
+            $trp = new triple($this->get_user());
+            $trp->load_by_name($name, $msg);
+            $this->set_obj($trp);
+        }
+        return $this->id();
+    }
+
+    /**
      * load the main phrase parameters by id from the database phrase view
      * @param int $id the id of the phrase as defined in the database phrase view
      *                must be a negative id for triples

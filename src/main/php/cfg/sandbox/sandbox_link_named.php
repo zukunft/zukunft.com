@@ -274,14 +274,15 @@ class sandbox_link_named extends sandbox_link
      */
 
     // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
-    // which uses the texts of a named link given here (docs/llm/log/2026-12-08_language_L3b.md)
+    // which uses the texts of a named link: the description of every link (sandbox_link) and the name given here
+    // (docs/llm/log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
 
     /**
      * @return array the json fields of the texts that can be translated, the same as of a named object
      */
     function translation_fields(): array
     {
-        return translation::JSON_FIELDS;
+        return array_merge([json_fields::NAME], parent::translation_fields());
     }
 
     /**
@@ -291,10 +292,10 @@ class sandbox_link_named extends sandbox_link
      */
     function set_translation(translation $trl): void
     {
+        parent::set_translation($trl);
         if ($trl->name !== null) {
             $this->set_name($trl->name);
         }
-        $this->set_description($trl->description);
     }
 
     /**
@@ -303,9 +304,8 @@ class sandbox_link_named extends sandbox_link
      */
     function translation_from_row(array $db_row): translation
     {
-        $trl = new translation($db_row[language::FLD_ID]);
+        $trl = parent::translation_from_row($db_row);
         $trl->name = $db_row[$this->name_field()];
-        $trl->description = $db_row[fields::FLD_DESCRIPTION];
         return $trl;
     }
 
@@ -314,19 +314,7 @@ class sandbox_link_named extends sandbox_link
      */
     function translation_db_fields(): array
     {
-        return [$this->name_field(), fields::FLD_DESCRIPTION];
-    }
-
-    /**
-     * the copy of a translation keeps the linked objects, because the change log of a link names them
-     * @param translation $trl the texts of one language
-     * @return sandbox_link_named a copy of this link with the id, the user, the links, the language and the texts
-     */
-    function translation_object(translation $trl): sandbox_link_named
-    {
-        $obj = parent::translation_object($trl);
-        $this->set_link_objects($obj);
-        return $obj;
+        return array_merge([$this->name_field()], parent::translation_db_fields());
     }
 
 

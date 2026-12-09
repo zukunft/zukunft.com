@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -164,13 +165,65 @@ class source_tests
         $t->assert_sql_update($sc, $src_viewed, $src, [sql_type::LOG, sql_type::USER]);
 
         $t->subheader($ts . 'sql delete');
-        $t->assert_sql_delete($sc, $src);
         $t->assert_sql_delete($sc, $src, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $src, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $src, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $src, [sql_type::USER, sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $src, [sql_type::LOG, sql_type::USER, sql_type::EXCLUDE]);
+
+        // the texts of a source in the language of the request like a word (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $src = new source($t->usr1);
+        $t->assert_sql_by_id($sc_lan, $src);
+        $t->assert_sql_by_name($sc_lan, $src);
+        $test_name = 'a source in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $src->load_sql_by_id($sc_lan, $src->id());
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language builds the statement of today
+        $test_name = 'a source in the default language reads as before';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $src->load_sql_by_id($sc, $src->id());
+        $t->assert_text_not_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+
+        $t->subheader($ts . 'sql write of a translation');
+        $src = $t_src->source_reserved();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = sources::SYSTEM_TEST_ADD . ' ' . languages::TRANSLATE;
+        $trl_chg = clone $trl;
+        $trl_chg->description = sources::SYSTEM_TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        $t->assert_sql_translation($src->translation_object($trl), $src->translation_object($trl_chg));
+        $test_name = 'a source has texts to translate';
+        $t->assert_true($test_name, $src->is_translatable());
+        $test_name = 'the delete of a source removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $src->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $msg->reset();
+
+        $t->subheader($ts . 'im- and export of a translation');
+        $imp_msg = new user_message($t->usr1);
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $trl_chg->description]];
+        $test_name = 'the import reads the translation of a source';
+        $src_in = new source($t->usr1);
+        $src_in->import_mapper([json_fields::NAME => sources::SYSTEM_TEST_ADD, json_fields::TRANSLATIONS => $trl_json], $imp_msg);
+        $t->assert($test_name, $src_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, $trl_chg->description);
+        $test_name = '... which the export writes';
+        $exp = $src_in->export_json($imp_msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        // negative: a source without translations in the import keeps the translations of the database
+        $test_name = 'a source imported without translations keeps the ones of the database';
+        $src_in = new source($t->usr1);
+        $src_in->import_mapper([json_fields::NAME => sources::SYSTEM_TEST_ADD], $imp_msg);
+        $t->assert_null($test_name, $src_in->trl_lst);
+        $test_name = '... and the export writes none';
+        $exp = $src_in->export_json($imp_msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $t->assert_msg($ts . 'the im- and export of a translation has no message', $imp_msg);
 
         $t->subheader($ts . 'row mapper');
 

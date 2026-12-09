@@ -1213,7 +1213,8 @@ class triple extends sandbox_link_named
         if (count($this->ref_lst) > 0) {
             $ref_lst = [];
             foreach ($this->ref_lst as $ref) {
-                $ref_lst[] = $ref->export_json($msg, []);
+                // with the load switch of the triple, because a reference loads its translations like the triple
+                $ref_lst[] = $ref->export_json($msg, [], $do_load);
             }
             $vars[json_fields::REFS] = $ref_lst;
         }
@@ -2183,8 +2184,45 @@ class triple extends sandbox_link_named
     function load_by_name(string $name, user_message $msg): int
     {
         // the name in the language of the request like a word (sandbox::load_by_name_in_language)
-        // TODO Prio 2 find also a triple by its generated name in the language, which is not in the database
-        return $this->load_by_name_in_language($name, $msg->lan_id, $msg);
+        $result = $this->load_by_name_in_language($name, $msg->lan_id, $msg);
+        // the generated name in a language is not in the database (docs/llm/log/2026-12-09_language_L4d.md)
+        if ($result == 0 and $msg->lan_id != languages::DEFAULT_ID) {
+            $result = $this->load_by_name_generated_in_language($name, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * load a triple by its generated name in the language of the request, which is not stored, because it is made of
+     * the names of the from and the to in the language and the name of the verb from the translation file:
+     * the name is split into the from, the verb and the to (generated_name_parts), the from and the to are found by
+     * their names in the language and the triple of the link is loaded, which is the triple searched if its name in
+     * the language is the searched name, so that a triple with an own name in the language is found only by this name
+     *
+     * @param string $name the generated name in the language e.g. "Pi Konstante enthält Mathematik"
+     * @param user_message $msg with the language of the request
+     * @return int the id of the triple found and zero if nothing is found
+     */
+    private function load_by_name_generated_in_language(string $name, user_message $msg): int
+    {
+        $result = 0;
+        foreach ($this->generated_name_parts($name, $msg->lan_id) as [$from_name, $vrb_id, $to_name]) {
+            if ($result == 0) {
+                $from = new phrase($this->get_user());
+                $from->load_by_name_in_language($from_name, $msg);
+                $to = new phrase($this->get_user());
+                $to->load_by_name_in_language($to_name, $msg);
+                if ($from->id() != 0 and $to->id() != 0) {
+                    $result = $this->load_by_link_id($from->id(), $msg, $vrb_id, $to->id());
+                    if ($result != 0 and $this->name() != $name) {
+                        // e.g. the triple has an own name in the language
+                        $this->reset(true);
+                        $result = 0;
+                    }
+                }
+            }
+        }
+        return $result;
     }
 
     /**
@@ -2264,7 +2302,7 @@ class triple extends sandbox_link_named
         // only a statement in a language has the "translated" field, so a name in the default language stays
         $is_lan_stmt = array_key_exists($lan_fld, $db_row);
         if ($this->id() > 0 and $is_lan_stmt and $this->name_given() == null) {
-            $name_lan = $this->generate_name($msg->lan_id, $msg);
+            $name_lan = $this->generate_name_in_language($msg->lan_id, $msg);
             if ($name_lan != '') {
                 $this->set_name($name_lan);
             }
@@ -2901,31 +2939,69 @@ class triple extends sandbox_link_named
      */
 
     /**
-     * @return string the generated name based on the linked phrases
+     * @return string the generated name in the default language based on the linked phrases
      */
-    function generate_name(int $lan_id = languages::DEFAULT_ID, ?user_message $msg = null): string
+    function generate_name(): string
+    {
+        $result = $this->generate_name_without_verb();
+        if ($result === null) {
+            $result = $this->generate_name_with_verb($this->get_verb_name());
+        }
+        return $result;
+    }
+
+    /**
+     * the generated name in a language with the from and to in the language e.g. as loaded by reload_objects with
+     * the message of the request and the name of the verb from the translation file
+     *
+     * @param int $lan_id the database id of the language of the name
+     * @param user_message $msg to report a verb without translation
+     * @return string the generated name in the language based on the linked phrases
+     */
+    function generate_name_in_language(int $lan_id, user_message $msg): string
+    {
+        $result = $this->generate_name_without_verb();
+        if ($result === null) {
+            $result = $this->generate_name_with_verb($this->verb_name_in_language($lan_id, $msg));
+        }
+        return $result;
+    }
+
+    /**
+     * the generated name if it does not contain the name of the verb, so that the verb is only read if needed
+     * @return string|null "<from> (<to>)" for the verb "is", the given name if the from or the to is missing
+     *                     or null if the name of the verb is part of the generated name
+     */
+    private function generate_name_without_verb(): ?string
     {
         global $sys;
         $from_name = $this->get_from()->name() ?? '';
         $to_name = $this->get_to()->name() ?? '';
-        if ($from_name != '' and $to_name != '') {
-            if ($this->get_verb_id() == $sys->typ_lst->vrb->id(verbs::IS)) {
-                // use the user defined description
-                $result = $from_name . ' (' . $to_name . ')';
-            } else {
-                // the from and to are expected in the language e.g. as loaded by reload_objects with the message
-                $vrb_name = $this->verb_name_in_language($lan_id, $msg);
-                if ($vrb_name != '') {
-                    // or use the standard generic description
-                    $result = $from_name . ' ' . $vrb_name . ' ' . $to_name;
-                } else {
-                    // or use the short generic description
-                    $result = $from_name . ' ' . $to_name;
-                }
-            }
-        } else {
-            // or use the name as fallback
+        $result = null;
+        if ($from_name == '' or $to_name == '') {
+            // use the name as fallback
             $result = $this->name_given() ?? '';
+        } elseif ($this->get_verb_id() == $sys->typ_lst->vrb->id(verbs::IS)) {
+            // use the user defined description
+            $result = $from_name . ' (' . $to_name . ')';
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $vrb_name the name of the verb in the language of the generated name
+     * @return string "<from> <verb> <to>" or "<from> <to>" for a verb without name
+     */
+    private function generate_name_with_verb(string $vrb_name): string
+    {
+        $from_name = $this->get_from()->name() ?? '';
+        $to_name = $this->get_to()->name() ?? '';
+        if ($vrb_name != '') {
+            // the standard generic description
+            $result = $from_name . ' ' . $vrb_name . ' ' . $to_name;
+        } else {
+            // the short generic description
+            $result = $from_name . ' ' . $to_name;
         }
         return $result;
     }
@@ -2933,17 +3009,60 @@ class triple extends sandbox_link_named
     /**
      * the name of the verb in a language from the translation file, because a verb has no user rows
      * @param int $lan_id the database id of the language of the name
-     * @param user_message|null $msg to report a verb without translation; null for the user of this triple
+     * @param user_message $msg to report a verb without translation
      * @return string the name of the verb in the language, the default name if the translation is missing
      */
-    private function verb_name_in_language(int $lan_id, ?user_message $msg): string
+    private function verb_name_in_language(int $lan_id, user_message $msg): string
     {
         global $sys;
         $result = $this->get_verb_name();
         $vrb_id = $this->predicate_id() ?? 0;
         if ($lan_id != languages::DEFAULT_ID and $vrb_id != 0) {
-            $result = $sys->typ_lst->vrb->name_in_language(
-                $vrb_id, $lan_id, $msg ?? new user_message($this->get_user()));
+            $result = $sys->typ_lst->vrb->name_in_language($vrb_id, $lan_id, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * the possible parts of a generated name in a language, which is not stored, so that the search by name can
+     * find the triple by its from, verb and to: "<from> (<to>)" for the verb "is" and "<from> <verb> <to>" with the
+     * name of the verb in the language for the other verbs; a name can have more than one split e.g. if the name of a
+     * verb is also part of the name of a word, so each part is checked by the caller
+     *
+     * @param string $name the generated name in the language e.g. "Pi Konstante enthält Mathematik"
+     * @param int $lan_id the database id of the language of the name
+     * @return array of [from name, verb id, to name] e.g. [["Pi Konstante", 3, "Mathematik"]]
+     */
+    function generated_name_parts(string $name, int $lan_id): array
+    {
+        global $sys;
+        $parts = [];
+        $is_id = $sys->typ_lst->vrb->id(verbs::IS);
+        // the split at the bytes of a separator is safe for utf-8, because a separator starts and ends with a space
+        if (str_ends_with($name, ')')) {
+            $sep = ' (';
+            $pos = strpos($name, $sep);
+            while ($pos !== false) {
+                $parts[] = [substr($name, 0, $pos), $is_id, substr($name, $pos + strlen($sep), -1)];
+                $pos = strpos($name, $sep, $pos + 1);
+            }
+        }
+        foreach ($sys->typ_lst->vrb->names_in_language($lan_id) as $vrb_id => $vrb_name) {
+            if ($vrb_id != $is_id and $vrb_name != '') {
+                $sep = ' ' . $vrb_name . ' ';
+                $pos = strpos($name, $sep);
+                while ($pos !== false) {
+                    $parts[] = [substr($name, 0, $pos), $vrb_id, substr($name, $pos + strlen($sep))];
+                    $pos = strpos($name, $sep, $pos + 1);
+                }
+            }
+        }
+        // a generated name always has a from and a to
+        $result = [];
+        foreach ($parts as $part) {
+            if ($part[0] != '' and $part[2] != '') {
+                $result[] = $part;
+            }
         }
         return $result;
     }

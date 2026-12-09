@@ -176,6 +176,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
@@ -530,8 +531,8 @@ class sandbox extends db_object_seq_id_user
 
     /**
      * @return bool true if this object has texts to translate and its user table has a row per language
-     *              e.g. false for a view relation, whose user table has the language in the key since L3c,
-     *              but which has no text to translate
+     *              e.g. false for a component link, whose user table has no language in its key
+     *              (docs/llm/log/2026-12-09_language_L4a.md)
      */
     function is_translatable(): bool
     {
@@ -685,6 +686,41 @@ class sandbox extends db_object_seq_id_user
         }
 
         return $vars;
+    }
+
+    /**
+     * the translations of the export: from the database per language the row that the user sees, because the
+     * database has every language, while the list in memory e.g. of an import has only the languages of the file
+     * here, so that a named object, a triple and a link export them with the same code
+     *
+     * @param user_message $msg to report a failed read
+     * @param export_type_list|array $exp_typ with export_type::EXCL_TRANSLATIONS for an export without translations
+     * @param bool $do_load false to export the translations in memory e.g. in a unit test without database
+     * @return translation_list the translations to export, empty if the object has none
+     */
+    protected function export_translation_list(
+        user_message           $msg,
+        export_type_list|array $exp_typ,
+        bool                   $do_load
+    ): translation_list
+    {
+        if (is_array($exp_typ)) {
+            $exp_typ = new export_type_list($exp_typ);
+        }
+        $trl_lst = new translation_list();
+        // excluded translations are also not loaded, which spares e.g. the phrase data of a page one query per object
+        if (!$exp_typ->excl_translations()) {
+            // an object without id has no row yet, and an object without texts to translate has no translation
+            if ($do_load and $this->id() != 0 and $this->is_translatable()) {
+                $db_trl_lst = $this->load_translation_rows($msg);
+                if ($db_trl_lst != []) {
+                    $trl_lst->add_seen_by_user($db_trl_lst, $this->get_user()->id, $this->owner_id_loaded($msg));
+                }
+            } elseif ($this->trl_lst != null) {
+                $trl_lst = $this->trl_lst;
+            }
+        }
+        return $trl_lst;
     }
 
 
@@ -3616,9 +3652,10 @@ class sandbox extends db_object_seq_id_user
 
     /**
      * a translated name is unique within its language like the name in the default language:
-     * a word or triple within the phrases of the language, because both are terms,
+     * a word, triple or formula within the terms of the language, which are also the verbs of the translation file,
      * any other object within the objects of its class
-     * TODO Prio 2 check also the formulas and verbs of the language once they can be translated (wave 4)
+     * the default name of another object counts too, because a load by name in a language finds it as the fallback,
+     * so a German page never shows two objects with the same name (decided 2026-12-09, docs/llm/pending.md wave 4)
      *
      * @param translation $trl the texts in the language
      * @param user_message $msg to report that the name is already used by another object
@@ -3628,31 +3665,81 @@ class sandbox extends db_object_seq_id_user
     {
         $result = true;
         if (($trl->name ?? '') != '') {
-            $chk_lst = [$this->clone_reset(true)];
-            if (in_array($this::class, def::PHRASE_CLASSES)) {
-                foreach (def::PHRASE_CLASSES as $class) {
-                    if ($class != $this::class) {
-                        $chk_lst[] = new $class($this->get_user());
-                    }
-                }
-            }
-            foreach ($chk_lst as $chk) {
+            foreach ($this->translated_name_check_objects() as $chk) {
                 // the first object that has the name is reported
                 if ($result) {
                     $chk_id = $chk->load_by_name_in_language($trl->name, $trl->lan_id, $msg);
                     if ($chk_id != 0 and ($chk::class != $this::class or $chk_id != $this->id())) {
-                        global $sys;
-                        $msg->add(msg_id::TRANSLATION_NAME_USED, [
-                            msg_id::VAR_NAME => $trl->name,
-                            msg_id::VAR_LANGUAGE => $sys->typ_lst->lan->code_id($trl->lan_id),
-                            msg_id::VAR_NAME_CHK => $chk->dsp_id()
-                        ]);
+                        $this->add_translated_name_used($trl, $chk->dsp_id(), $msg);
                         $result = false;
                     }
                 }
             }
+            // a verb has no user rows, so its name in a language is the one of the translation file
+            if ($result and in_array($this::class, def::TERM_CLASSES)) {
+                $vrb = $this->verb_of_translated_name($trl);
+                if ($vrb != null) {
+                    $this->add_translated_name_used($trl, $vrb->dsp_id(), $msg);
+                    $result = false;
+                }
+            }
         }
         return $result;
+    }
+
+    /**
+     * public only so that a unit test can check the classes without database
+     * @return array the empty objects whose class is checked for a translated name: this class and,
+     *               for a term, the other classes of the terms with user rows e.g. a formula for a word
+     */
+    function translated_name_check_objects(): array
+    {
+        $chk_lst = [$this->clone_reset(true)];
+        if (in_array($this::class, def::TERM_CLASSES)) {
+            foreach (def::TERM_CLASSES as $class) {
+                // the verb names are checked in the translation file by verb_of_translated_name
+                if ($class != $this::class and $class != verb::class) {
+                    $chk_lst[] = new $class($this->get_user());
+                }
+            }
+        }
+        return $chk_lst;
+    }
+
+    /**
+     * public only so that a unit test can check it with the translation file and without database
+     * @param translation $trl the texts in the language
+     * @return verb|null the verb whose name in the translation file of the language is the translated name,
+     *                   null if no verb has it; a verb without own text in the language is not checked,
+     *                   because its English fallback name is not part of the check
+     */
+    function verb_of_translated_name(translation $trl): ?verb
+    {
+        global $sys;
+        $result = null;
+        $vrb_lst = $sys->typ_lst->vrb;
+        $mtr_lan = $vrb_lst->translator($trl->lan_id);
+        foreach ($vrb_lst->lst() as $vrb) {
+            if ($result == null and $vrb->name_translated($mtr_lan) === $trl->name) {
+                $result = $vrb;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param translation $trl the texts in the language
+     * @param string $chk_name the object that has the name already e.g. as of dsp_id
+     * @param user_message $msg to report that the name is already used
+     */
+    private function add_translated_name_used(translation $trl, string $chk_name, user_message $msg): void
+    {
+        global $sys;
+        $msg->add(msg_id::TRANSLATION_NAME_USED, [
+            msg_id::VAR_NAME => $trl->name,
+            msg_id::VAR_LANGUAGE => $sys->typ_lst->lan->code_id($trl->lan_id),
+            msg_id::VAR_NAME_CHK => $chk_name
+        ]);
     }
 
     /**
@@ -3744,8 +3831,34 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * @return string the field whose change log entry names a removed translation e.g. the name of a word,
+     *                but the description of a translation without name e.g. of a triple with a generated name;
+     *                overwritten by a link without name, which logs always its description
+     */
+    function translation_log_field(): string
+    {
+        $fld = $this->name_field();
+        if ($this->is_translation() and ($this->name() ?? '') == '' and ($this->description ?? '') != '') {
+            $fld = fields::FLD_DESCRIPTION;
+        }
+        return $fld;
+    }
+
+    /**
+     * @return string|null the text that the change log entry of a removed translation shows
+     */
+    function translation_log_text(): ?string
+    {
+        $txt = $this->name();
+        if ($this->translation_log_field() == fields::FLD_DESCRIPTION) {
+            $txt = $this->description;
+        }
+        return $txt;
+    }
+
+    /**
      * the translations of all users of this object as they are in the database
-     * protected, because the export of sandbox_named reads them as well
+     * protected, because the export reads them as well
      * @param user_message $msg to report a failed read
      * @return array the translations by the user id and the language id
      */
@@ -3780,6 +3893,28 @@ class sandbox extends db_object_seq_id_user
             }
         }
         return $owner_id;
+    }
+
+    /**
+     * the translation of the user of this loaded object in a language as the user sees it: the own row of the user,
+     * else the standard row of the owner, else no text; the start of a change of the texts in a language e.g. by the
+     * calculator editor on a page in German (update_put::texts_in_language)
+     * @param int $lan_id the database id of the language e.g. languages::TRANSLATE_ID
+     * @param user_message $msg to report a failed read
+     * @return translation a new translation, so that a change by the caller changes no loaded translation
+     */
+    function seen_translation(int $lan_id, user_message $msg): translation
+    {
+        $seen_lst = new translation_list();
+        $seen_lst->add_seen_by_user($this->load_translation_rows($msg), $this->get_user()->id, $this->owner_id_loaded($msg));
+        $seen = $seen_lst->get($lan_id);
+        $result = new translation($lan_id);
+        if ($seen != null) {
+            $result->name = $seen->name;
+            $result->plural = $seen->plural;
+            $result->description = $seen->description;
+        }
+        return $result;
     }
 
     /**
@@ -4295,10 +4430,21 @@ class sandbox extends db_object_seq_id_user
     {
         // clone the sql parameter list to avoid changing the given list
         $sc_par_lst_used = clone $sc_par_lst;
+        // the standard row of an object with translations is deleted only with log, because only the logged delete
+        // removes the translation rows of every user, each with its change log entry, which the foreign key
+        // to the standard row requires (docs/llm/log/2026-12-09_language_L4a.md)
+        if (!$sc_par_lst_used->is_usr_tbl() and !$sc_par_lst_used->exclude_sql() and $this->is_translatable()) {
+            $sc_par_lst_used->add(sql_type::LOG);
+        }
         // set the sql query type
         $sc_par_lst_used->add(sql_type::DELETE);
         // set the query name
         $qp = $this->sql_common($sc, $sc_par_lst_used);
+        // the removal of a translation without name is logged with the description, which is another function
+        if ($sc_par_lst_used->incl_log() and $this->is_named_obj()
+            and $this->translation_log_field() != $this->name_field()) {
+            $qp->name .= sql::NAME_SEP . $this->translation_log_field();
+        }
         $sc->set_name($qp->name);
         $fvt_lst = $this->db_fields_removed($msg, $sc_par_lst_used);
         // delete the user overwrite,
@@ -4450,7 +4596,10 @@ class sandbox extends db_object_seq_id_user
         $ext = sql::NAME_SEP . sql_creator::FILE_DELETE;
         $id_fld = $sc->id_field_name();
         $id_val = '_' . $id_fld;
-        $name_fld = $this->name_field();
+        // the removal of a translation is the removal of its text in the language, also for a link, whose link
+        // stays, so it is logged like the name of a named object, for a link without name with its description
+        $txt_log = ($this->is_named_obj() or $this->is_translation());
+        $name_fld = $this->translation_log_field();
 
         // list of parameters actually used in order of the function usage
         $fvt_lst_out = new sql_par_field_list();
@@ -4481,7 +4630,7 @@ class sandbox extends db_object_seq_id_user
             $sys->typ_lst->cng_act->id(change_actions::DELETE),
             sql_par_type::INT_SMALL);
 
-        if ($this->is_named_obj()) {
+        if ($txt_log) {
             // add the field_id of the field actually changed if needed
             $fvt_lst_out->add_field(
                 sql::FLD_LOG_FIELD_PREFIX . $name_fld,
@@ -4491,7 +4640,7 @@ class sandbox extends db_object_seq_id_user
             // add the db field value of the field actually changed if needed
             $fvt_lst_out->add_field(
                 $name_fld,
-                $this->name(),
+                $this->translation_log_text(),
                 sql_par_type::TEXT);
         } elseif ($this->is_link_obj()) {
             // add the table_id of the deleted link
@@ -4508,12 +4657,12 @@ class sandbox extends db_object_seq_id_user
 
         // create the insert log statement
         $sc_log = clone $sc;
-        if ($this->is_named_obj()) {
+        if ($txt_log) {
             $log = new change($this->get_user());
             $log->language_id = $sc->log_language();
             $log->set_class($this::class, $msg);
             $log->set_field($name_fld, $msg);
-            $log->old_value = $this->name();
+            $log->old_value = $this->translation_log_text();
             $log->new_value = null;
             $qp_log = $log->sql_insert_log(
                 $sc_log, $msg, $sc_par_lst_log, $ext . '_' . $name_fld, '', $name_fld, $id_val);
@@ -4552,9 +4701,9 @@ class sandbox extends db_object_seq_id_user
                 $id_fld, $id_val, $sc_par_lst_usr);
             // add the deleting of the user overwrites to the function body
             $sql .= ' ' . $qp_del_usr->sql . ' ';
-            // the translations of every user keep the foreign key to the standard row, so they go with it, each logged;
-            // only for an object with texts to translate, because e.g. a reference has the language in the key of
-            // its user table since L3c, but no name to log (docs/llm/log/2026-12-08_language_L3b.md)
+            // the translations of every user keep the foreign key to the standard row, so they go with it, each logged
+            // with the name or for a link without name with the description (docs/llm/log/2026-12-08_language_L3b.md);
+            // only for an object with texts to translate, because e.g. a component link has no language in its key
             if ($this->is_translatable()) {
                 $fld_id_fld = sql::FLD_LOG_FIELD_PREFIX . $name_fld . sql::NAME_EXT_USER;
                 $usr_table_id = $sc->table_id($this::class, new sql_type_list([sql_type::USER]));
@@ -4596,8 +4745,9 @@ class sandbox extends db_object_seq_id_user
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . ' (';
+        // create the function call with the name of the function, which can have the field of the log as suffix
+        // e.g. for the removal of a translation without name (sql_delete)
+        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
 
         $call_val_str = $fvt_lst_out->par_sql($sc);
 

@@ -114,8 +114,11 @@ class triple_tests
         $sc_lan->reset(sql_db::POSTGRES);
         $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
         $t->assert_text_contains($test_name, $qp->name, $lan_ext);
-        $test_name = '... that says if the given name has been found in the language';
-        $t->assert_text_contains($test_name, $qp->sql, triple_fields::FLD_NAME_GIVEN . sql_creator::FLD_EXT_TRANSLATED);
+        $test_name = '... that says if the name has been found in the language';
+        $t->assert_text_contains($test_name, $qp->sql, triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
+        // negative: one flag per row, because only the flag of the name is read (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = '... but not for the given name';
+        $t->assert_text_not_contains($test_name, $qp->sql, triple_fields::FLD_NAME_GIVEN . sql_creator::FLD_EXT_TRANSLATED);
         // negative: the default language builds the statement of today
         $test_name = 'a triple in the default language reads as before';
         $sc_def = new sql_creator();
@@ -190,9 +193,9 @@ class triple_tests
         $t->assert_link_guard($sc, $trp, ['from' => $trp_from, 'verb' => $trp_verb, 'to' => $trp_to]);
 
         $t->subheader($ts . 'sql delete');
-        $t->assert_sql_delete($sc, $trp);
         $t->assert_sql_delete($sc, $trp, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $trp, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $trp, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $trp, [sql_type::EXCLUDE]);
@@ -996,7 +999,8 @@ class triple_tests
         $trp->get_to()->set_name($to_de);
         $test_name = 'the generated German name of a triple uses the German verb';
         $vrb_de = $mtr_de->txt(msg_id::VERB_NAME_CONTAINS);
-        $t->assert($test_name, $trp->generate_name(languages::TRANSLATE_ID, $msg_de), $from_de . ' ' . $vrb_de . ' ' . $to_de);
+        $name_de = $from_de . ' ' . $vrb_de . ' ' . $to_de;
+        $t->assert($test_name, $trp->generate_name_in_language(languages::TRANSLATE_ID, $msg_de), $name_de);
         // negative: the default language uses the name of the verb
         $test_name = '... but the default language the name of the verb';
         $t->assert($test_name, $trp->generate_name(), $from_de . ' ' . verbs::PART_NAME . ' ' . $to_de);
@@ -1005,7 +1009,29 @@ class triple_tests
         $trp_is->set_verb(new test_verbs($t)->verb_is());
         $trp_is->get_from()->set_name($from_de);
         $trp_is->get_to()->set_name($to_de);
-        $t->assert($test_name, $trp_is->generate_name(languages::TRANSLATE_ID, $msg_de), $from_de . ' (' . $to_de . ')');
+        $name_is_de = $from_de . ' (' . $to_de . ')';
+        $t->assert($test_name, $trp_is->generate_name_in_language(languages::TRANSLATE_ID, $msg_de), $name_is_de);
+        $msg_de->reset();
+
+        // the generated name in a language is not stored, so the search by name splits it into the from, the verb and
+        // the to (docs/llm/log/2026-12-09_language_L4d.md); a part is "<from>|<verb id>|<to>" for the compare
+        $t->subheader($ts . 'parts of a generated name in a language');
+        $test_name = 'a generated German name is split at the German name of the verb';
+        $part = $from_de . '|' . verbs::PART_ID . '|' . $to_de;
+        $part_lst = $this->name_parts_text($trp->generated_name_parts($name_de, languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $part_lst, $part);
+        $test_name = '... and the German name of the verb "is a" at the bracket';
+        $part_is = $from_de . '|' . $sys->typ_lst->vrb->id(verbs::IS) . '|' . $to_de;
+        $part_lst = $this->name_parts_text($trp->generated_name_parts($name_is_de, languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $part_lst, $part_is);
+        // negative: the name of the verb in the default language is not the verb of a German name
+        $test_name = 'a German name with the verb in the default language is not split at the verb';
+        $name_mixed = $from_de . ' ' . verbs::PART_NAME . ' ' . $to_de;
+        $part_lst = $this->name_parts_text($trp->generated_name_parts($name_mixed, languages::TRANSLATE_ID));
+        $t->assert_text_not_contains($test_name, $part_lst, $part);
+        $test_name = 'a name without verb and without bracket has no parts';
+        $part_lst = $this->name_parts_text($trp->generated_name_parts(word_names::MATH, languages::TRANSLATE_ID));
+        $t->assert($test_name, $part_lst, '');
 
 
         $test_name = 'check if database would not be updated if only the name is given in import';
@@ -1051,6 +1077,19 @@ class triple_tests
             $qp = $trp->load_sql_by_name_generated($sc, 'System test', $trp::class);
             $t->assert_qp($qp, $sc->db_type);
         }
+    }
+
+    /**
+     * @param array $parts the parts of a generated name as triple::generated_name_parts returns them
+     * @return string one line "<from>|<verb id>|<to>" per part, so that an assert shows all parts that have been found
+     */
+    private function name_parts_text(array $parts): string
+    {
+        $lines = [];
+        foreach ($parts as $part) {
+            $lines[] = implode('|', $part);
+        }
+        return implode("\n", $lines);
     }
 
 }

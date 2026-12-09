@@ -262,6 +262,18 @@ class verb_tests
         $test_name = 'an unknown verb id has no name in a language';
         $vrb_name = $sys->typ_lst->vrb->name_in_language(0, languages::TRANSLATE_ID, $msg_de);
         $t->assert($test_name, $vrb_name, '');
+        $msg_de->reset();
+        // the names of all verbs in a language for the search of a generated triple name, which reports nothing,
+        // because a search shows no verb (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = 'the verb list gives the German names of all verbs';
+        $vrb_names = $sys->typ_lst->vrb->names_in_language(languages::TRANSLATE_ID);
+        $vrb_name = $vrb_names[verbs::PART_ID] ?? '';
+        $t->assert($test_name, $vrb_name, $mtr_de->txt(msg_id::VERB_NAME_CONTAINS));
+        // negative: the default language gives the names of the verbs
+        $test_name = '... and the names in the default language';
+        $vrb_names = $sys->typ_lst->vrb->names_in_language(languages::DEFAULT_ID);
+        $vrb_name = $vrb_names[verbs::PART_ID] ?? '';
+        $t->assert($test_name, $vrb_name, verbs::PART_NAME);
 
         $t->subheader($ts . 'debug id');
 

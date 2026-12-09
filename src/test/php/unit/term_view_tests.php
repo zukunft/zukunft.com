@@ -51,7 +51,9 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view_list;
@@ -227,13 +229,43 @@ class term_view_tests
         $t->assert_link_guard($sc, $lnk_db, ['view' => $lnk_from, 'term' => $lnk_to]);
 
         $t->subheader($ts . 'term_view sql delete');
-        $t->assert_sql_delete($sc, $lnk);
         $t->assert_sql_delete($sc, $lnk, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $lnk, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $lnk, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $lnk, [sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $lnk, [sql_type::USER, sql_type::EXCLUDE]);
+
+        // the description of a term view in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'term_view sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $t->assert_sql_by_id($sc_lan, new term_view($t->usr1));
+        $test_name = 'a term view in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $lnk->load_sql_by_id($sc_lan, $lnk->id());
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language builds the statement of today
+        $test_name = 'a term view in the default language reads as before';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $lnk->load_sql_by_id($sc, $lnk->id());
+        $t->assert_text_not_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+
+        $t->subheader($ts . 'term_view sql write of a translation');
+        $msg_trl = new user_message($t->usr1);
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->description = views::LINK_COM . ' ' . languages::TRANSLATE;
+        $trl_chg = clone $trl;
+        $trl_chg->description .= ' 2';
+        $t->assert_sql_translation($lnk->translation_object($trl), $lnk->translation_object($trl_chg));
+        $test_name = 'a term view has a description to translate';
+        $t->assert_true($test_name, $lnk->is_translatable());
+        $test_name = 'the delete of a term view removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $lnk->sql_delete($sc, $msg_trl, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $t->assert_msg($test_name . ' without message', $msg_trl);
 
         $t->subheader($ts . 'term_view row mapper');
         $t->assert_row_mapper_guard($t_msk->term_view(), $t_msk->term_view_row());
@@ -357,6 +389,37 @@ class term_view_tests
         $t->assert_key_not_exists($test_name, json_fields::PRIORITY, $exp);
         $test_name = 'export no style';
         $t->assert_key_not_exists($test_name, json_fields::STYLE, $exp);
+        $msg->reset();
+
+        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        $test_name = 'the import reads the translation of a term view';
+        $trm_msk = $t_msk->term_view();
+        $dto = new data_object($t->usr1);
+        $dto->add_view($trm_msk->get_view(), $msg);
+        $dto->add_term($trm_msk->term(), $msg);
+        $trl_txt = test_const::TERM_VIEW_COM . ' ' . languages::TRANSLATE;
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $trl_txt]];
+        $lnk_json = [
+            json_fields::VIEW => $trm_msk->get_view()->name(),
+            json_fields::TERM => $trm_msk->term()->name(),
+            json_fields::TRANSLATIONS => $trl_json
+        ];
+        $lnk_in = new term_view($t->usr1);
+        $lnk_in->import_mapper($lnk_json, $msg, $dto);
+        $t->assert($test_name, $lnk_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, $trl_txt);
+        $test_name = '... which the export writes';
+        $exp = $lnk_in->export_json($msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        $t->assert_msg($test_name . ' without message', $msg);
+        // negative: a term view without translations in the import keeps the translations of the database
+        $test_name = 'a term view imported without translations keeps the ones of the database';
+        unset($lnk_json[json_fields::TRANSLATIONS]);
+        $lnk_in = new term_view($t->usr1);
+        $lnk_in->import_mapper($lnk_json, $msg, $dto);
+        $t->assert_null($test_name, $lnk_in->trl_lst);
+        $test_name = '... and the export writes none';
+        $exp = $lnk_in->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
         $msg->reset();
 
         $t->subheader($ts . 'triple api');

@@ -81,7 +81,6 @@ $msg_ui = new user_message_ui();  // frontend entry point
 // merge POST into GET so form submissions (e.g. login) reach url_to_action
 // TODO Prio 3 llm: add other actions or maybe use $_REQUEST ?
 // TODO Prio 2 llm: norm the url_array based on static function and const e.g. convert mask_id=login to m=61 but do not convert mask_id that does not have a const
-// TODO Prio 2 llm: if the lan is given use it for $mtr
 $url_array = empty($_POST) ? $_GET : array_merge($_GET, $_POST);
 // the json file of the import view, read only here, because a method never reads a superglobal
 $upload = $_FILES[url_var::IMPORT_FILE] ?? [];
@@ -137,6 +136,8 @@ if ($db_con->is_open()) {
         $msg_ui->usr = $usr_ui;
         // a url of another user gets the notice once and is not repeated by the links of the page
         $url_array = frontend::url_without_foreign_user($url_array, $msg_ui);
+        // an unknown language has got its notice in frontend::start and is not repeated by the cache key or a link
+        $url_array = frontend::url_without_unknown_language($url_array, $msg_ui);
 
         $ui = new frontend('view');
 
@@ -221,6 +222,9 @@ if ($db_con->is_open()) {
             $ui_sys = $ui->dto;
             // the frontend reads the debug level of the url only from its cache, because web/ uses no other global
             $ui_sys->debug = (int)$debug;
+            // the links get no message, so they read the language of the page from the cache, also
+            // the links of the message of an action, which is created before the page (see frontend::render_url)
+            $ui_sys->lan = $msg_ui->lan;
 
             // load the user-specific frontend configuration onto the ui cache
             // TODO Prio 1 load the config from cache if nothing has been changed

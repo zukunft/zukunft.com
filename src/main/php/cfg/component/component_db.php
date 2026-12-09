@@ -105,7 +105,7 @@ class component_db
     // list of must fields that CAN be changed by the user
     // the language is part of the key of the user table, so a user row can be the translation of the component
     const array FLD_LST_MUST_BUT_USER_CAN_CHANGE = array(
-        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, ''],
+        [language::FLD_ID, sql_field_type::KEY_PART_INT_SMALL, sql_field_default::ONE, sql::INDEX, language::class, language::FLD_ID_USR_COM],
         [component_fields::FLD_NAME, sql_field_type::NAME, sql_field_default::NULL, sql::INDEX, '', component_fields::FLD_NAME_COM],
     );
     // list of fields that CAN be changed by the user

@@ -7,7 +7,6 @@ PREPARE view_list_by_ids_lan FROM
                IF(lu.view_name IS NULL, IF(lo.view_name IS NULL, IF(u.view_name IS NULL, s.view_name, u.view_name), lo.view_name), lu.view_name) AS view_name,
                IF(lu.language_id IS NULL, IF(lo.language_id IS NULL, 0, 1), 1) AS view_name_translated,
                IF(lu.description IS NULL, IF(lo.description IS NULL, IF(u.description IS NULL, s.description, u.description), lo.description), lu.description) AS description,
-               IF(lu.language_id IS NULL, IF(lo.language_id IS NULL, 0, 1), 1) AS description_translated,
                IF(u.view_type_id  IS NULL, s.view_type_id,  u.view_type_id)  AS view_type_id,
                IF(u.view_style_id IS NULL, s.view_style_id, u.view_style_id) AS view_style_id,
                IF(u.excluded      IS NULL, s.excluded,      u.excluded)      AS excluded,

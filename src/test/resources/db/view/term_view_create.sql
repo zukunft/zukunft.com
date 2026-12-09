@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 COMMENT ON TABLE user_term_views                IS 'to link view to a word, triple, verb or formula with an n:m relation';
 COMMENT ON COLUMN user_term_views.term_view_id  IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_term_views.user_id       IS 'the changer of the term_view';
+COMMENT ON COLUMN user_term_views.language_id   IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_term_views.order_nbr     IS 'to set the priority of the views linked to one term';
 COMMENT ON COLUMN user_term_views.view_style_id IS 'the display style of the view if it is shown for this term';
 COMMENT ON COLUMN user_term_views.excluded      IS 'true if a user, but not all, have removed it';

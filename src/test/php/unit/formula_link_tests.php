@@ -50,6 +50,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_type;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -188,7 +189,8 @@ class formula_link_tests
         $lnk_to = clone $lnk;
         $lnk_to->set_tob($t_wrd->word_hour()->phrase());
         $t->assert_link_guard($sc, $lnk, ['formula' => $lnk_from, 'phrase' => $lnk_to]);
-        $t->assert_sql_delete($sc, $lnk);
+        // the delete with and without log is covered by the horizontal tests, because an object with translations is
+        // always deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         $t->assert_sql_delete($sc, $lnk, [sql_type::LOG, sql_type::USER]);
         // the delete log function is created once per name, so a link to a phrase that has been
         // deleted before keeps the to text field in the insert of the log
@@ -211,6 +213,40 @@ class formula_link_tests
         $test_name = 'the exclude log of a link without a phrase name does not skip the to text field';
         $fld_link_new_from = change_link::FLD_OLD_LINK_TEXT . library::SEPARATOR . change_link::FLD_NEW_FROM_TEXT;
         $t->assert_text_not_contains($test_name, $excl_sql, $fld_link_new_from);
+
+        // the description of a formula link in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $t->assert_sql_by_id($sc_lan, new formula_link($t->usr1));
+        $lnk = $t_frm->formula_link();
+        $test_name = 'a formula link in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $lnk->load_sql_by_id($sc_lan, $lnk->id());
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language builds the statement of today
+        $test_name = 'a formula link in the default language reads as before';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $lnk->load_sql_by_id($sc, $lnk->id());
+        $t->assert_text_not_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+
+        $t->subheader($ts . 'sql write of a translation');
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->description = test_const::FORMULA_LINK_COM . ' ' . languages::TRANSLATE;
+        $trl_chg = clone $trl;
+        $trl_chg->description .= ' 2';
+        $t->assert_sql_translation($lnk->translation_object($trl), $lnk->translation_object($trl_chg));
+        $test_name = 'a formula link has a description to translate';
+        $t->assert_true($test_name, $lnk->is_translatable());
+        $test_name = 'the delete of a formula link removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $lnk->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $test_name = 'the removal of a translation of a formula link is logged as a change of its description';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $lnk->translation_object($trl)->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, new library()->class_to_table(change_link::class));
+        $msg->reset();
 
         $t->subheader($ts . 'formula link base object handling');
         $lnk = $t_frm->formula_link();
@@ -467,6 +503,36 @@ class formula_link_tests
         $exp = $lnk->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
         $msg->reset();
+
+        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        $test_name = 'the import reads the translation of a formula link';
+        $imp_msg = new user_message($t->usr1);
+        $dto = new data_object($t->usr1);
+        $dto->add_formula($lnk->formula(), $imp_msg);
+        $dto->add_phrase($lnk->phrase(), $imp_msg);
+        $trl_txt = test_const::FORMULA_LINK_COM . ' ' . languages::TRANSLATE;
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $trl_txt]];
+        $lnk_json = [
+            json_fields::FORMULA => $lnk->formula()->name(),
+            json_fields::PHRASE => $lnk->phrase()->name(),
+            json_fields::TRANSLATIONS => $trl_json
+        ];
+        $lnk_in = new formula_link($t->usr1);
+        $lnk_in->import_mapper($lnk_json, $imp_msg, $dto);
+        $t->assert($test_name, $lnk_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, $trl_txt);
+        $test_name = '... which the export writes';
+        $exp = $lnk_in->export_json($imp_msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        $t->assert_msg($test_name . ' without message', $imp_msg);
+        // negative: a formula link without translations in the import keeps the translations of the database
+        $test_name = 'a formula link imported without translations keeps the ones of the database';
+        unset($lnk_json[json_fields::TRANSLATIONS]);
+        $lnk_in = new formula_link($t->usr1);
+        $lnk_in->import_mapper($lnk_json, $imp_msg, $dto);
+        $t->assert_null($test_name, $lnk_in->trl_lst);
+        $test_name = '... and the export writes none';
+        $exp = $lnk_in->export_json($imp_msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
 
         // a link type limited to one formula exports the formula name, which is loaded from the database
         // (formula_read_tests), so without the database it exports no formula and never the formula id

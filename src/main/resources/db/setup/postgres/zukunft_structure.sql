@@ -1325,7 +1325,7 @@ CREATE TABLE IF NOT EXISTS user_words
 COMMENT ON TABLE user_words IS 'for a short text, that can be used to search for values or results with a 64 bit database key because humans will never be able to use more than a few million words';
 COMMENT ON COLUMN user_words.word_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_words.user_id IS 'the changer of the word';
-COMMENT ON COLUMN user_words.language_id IS 'the text used for searching';
+COMMENT ON COLUMN user_words.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_words.word_name IS 'the text used for searching';
 COMMENT ON COLUMN user_words.plural IS 'to be replaced by a language form entry; TODO to be move to language forms';
 COMMENT ON COLUMN user_words.description IS 'to be replaced by a language form entry';
@@ -1447,7 +1447,7 @@ CREATE TABLE IF NOT EXISTS user_triples
 COMMENT ON TABLE user_triples IS 'to link one word or triple with a verb to another word or triple';
 COMMENT ON COLUMN user_triples.triple_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_triples.user_id IS 'the changer of the triple';
-COMMENT ON COLUMN user_triples.language_id IS 'the name used which must be unique within the terms of the user';
+COMMENT ON COLUMN user_triples.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_triples.triple_name IS 'the name used which must be unique within the terms of the user';
 COMMENT ON COLUMN user_triples.name_given IS 'the unique name manually set by the user,which can be null if the generated name should be used';
 COMMENT ON COLUMN user_triples.name_generated IS 'the generated name is saved in the database for database base unique check based on the phrases and verb,which can be overwritten by the given name';
@@ -1561,6 +1561,7 @@ CREATE TABLE IF NOT EXISTS user_groups
 COMMENT ON TABLE user_groups IS 'to add a user given name using a 512-bit group id index for up to 16 32-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups.group_id IS 'the 512-bit prime index to find the user group';
 COMMENT ON COLUMN user_groups.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups.description IS 'the user-specific description for mouse over helps';
 
@@ -1598,6 +1599,7 @@ CREATE TABLE IF NOT EXISTS user_groups_prime
 COMMENT ON TABLE user_groups_prime IS 'to add a user given name using a 64-bit group id index for up to four 16-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups_prime.group_id IS 'the 64-bit prime index to find the user group';
 COMMENT ON COLUMN user_groups_prime.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups_prime.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups_prime.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups_prime.description IS 'the user-specific description for mouse over helps';
 
@@ -1635,6 +1637,7 @@ CREATE TABLE IF NOT EXISTS user_groups_big
 COMMENT ON TABLE user_groups_big IS 'to add a user given name using a group id index with a variable length for more than 16 32-bit phrase ids including the order';
 COMMENT ON COLUMN user_groups_big.group_id IS 'the text index for more than 16 phrases to find the group';
 COMMENT ON COLUMN user_groups_big.user_id IS 'the changer of the group';
+COMMENT ON COLUMN user_groups_big.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_groups_big.group_name IS 'the user-specific group name which can contain the phrase names in a different order to display the group (does not need to be unique)';
 COMMENT ON COLUMN user_groups_big.description IS 'the user-specific description for mouse over helps';
 
@@ -1725,6 +1728,7 @@ CREATE TABLE IF NOT EXISTS user_sources
 COMMENT ON TABLE user_sources                 IS 'for the original sources for the numeric, time and geo values';
 COMMENT ON COLUMN user_sources.source_id      IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_sources.user_id        IS 'the changer of the source';
+COMMENT ON COLUMN user_sources.language_id    IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_sources.source_name    IS 'the unique name of the source used e.g. as the primary search key';
 COMMENT ON COLUMN user_sources.description    IS 'the user-specific description of the source for mouse over helps';
 COMMENT ON COLUMN user_sources.source_type_id IS 'link to the source type';
@@ -1817,6 +1821,7 @@ CREATE TABLE IF NOT EXISTS user_refs
 COMMENT ON TABLE user_refs IS 'to link external data to internal for synchronisation';
 COMMENT ON COLUMN user_refs.ref_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_refs.user_id IS 'the changer of the ref';
+COMMENT ON COLUMN user_refs.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_refs.external_key IS 'the unique external key used in the other system';
 COMMENT ON COLUMN user_refs.url IS 'the concrete url for the entry including the item id';
 COMMENT ON COLUMN user_refs.source_id IS 'if the reference does not allow a full automatic bidirectional update use the source to define an as good as possible import or at least a check if the reference is still valid';
@@ -3006,6 +3011,7 @@ CREATE TABLE IF NOT EXISTS user_formulas
 COMMENT ON TABLE user_formulas IS 'the mathematical expression to calculate results based on values and results';
 COMMENT ON COLUMN user_formulas.formula_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formulas.user_id IS 'the changer of the formula';
+COMMENT ON COLUMN user_formulas.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formulas.formula_name IS 'the text used to search for formulas that must also be unique for all terms (words,triples,verbs and formulas)';
 COMMENT ON COLUMN user_formulas.formula_text IS 'the internal formula expression with the database references e.g. {f1} for formula with id 1';
 COMMENT ON COLUMN user_formulas.resolved_text IS 'the formula expression in user readable format as shown to the user which can include formatting for better readability';
@@ -3091,6 +3097,7 @@ CREATE TABLE IF NOT EXISTS user_formula_links
 COMMENT ON TABLE user_formula_links IS 'for the link of a formula to phrases e.g. if the term pattern of a value matches this term pattern';
 COMMENT ON COLUMN user_formula_links.formula_link_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_formula_links.user_id IS 'the changer of the formula_link';
+COMMENT ON COLUMN user_formula_links.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_formula_links.excluded IS 'true if a user,but not all,have removed it';
 COMMENT ON COLUMN user_formula_links.share_type_id IS 'to restrict the access';
 COMMENT ON COLUMN user_formula_links.protect_id IS 'to protect against unwanted changes';
@@ -4721,7 +4728,7 @@ CREATE TABLE IF NOT EXISTS user_views
 COMMENT ON TABLE user_views IS 'to store all user interfaces entry points';
 COMMENT ON COLUMN user_views.view_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_views.user_id IS 'the changer of the view';
-COMMENT ON COLUMN user_views.language_id IS 'the name of the view used for searching';
+COMMENT ON COLUMN user_views.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_views.view_name IS 'the name of the view used for searching';
 COMMENT ON COLUMN user_views.description IS 'to explain the view to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_views.view_type_id IS 'to link coded functionality to views e.g. to use a view for the startup page';
@@ -4803,6 +4810,7 @@ CREATE TABLE IF NOT EXISTS user_term_views
 COMMENT ON TABLE user_term_views IS 'to link view to a word,triple,verb or formula with an n:m relation';
 COMMENT ON COLUMN user_term_views.term_view_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_term_views.user_id IS 'the changer of the term_view';
+COMMENT ON COLUMN user_term_views.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_term_views.order_nbr IS 'to set the priority of the views linked to one term';
 COMMENT ON COLUMN user_term_views.view_style_id IS 'the display style of the view if it is shown for this term';
 COMMENT ON COLUMN user_term_views.excluded IS 'true if a user,but not all,have removed it';
@@ -4877,6 +4885,7 @@ CREATE TABLE IF NOT EXISTS user_view_relations
 COMMENT ON TABLE user_view_relations IS 'to define the relation between two views to another view e.g. to extend the change word view with the word usage and log components shared with the exclude word view';
 COMMENT ON COLUMN user_view_relations.view_relation_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_view_relations.user_id IS 'the changer of the view_relation';
+COMMENT ON COLUMN user_view_relations.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_view_relations.excluded IS 'true if a user,but not all,have removed it';
 COMMENT ON COLUMN user_view_relations.share_type_id IS 'to restrict the access';
 COMMENT ON COLUMN user_view_relations.protect_id IS 'to protect against unwanted changes';
@@ -5026,6 +5035,7 @@ CREATE TABLE IF NOT EXISTS user_components
 COMMENT ON TABLE user_components IS 'for the single components of a view';
 COMMENT ON COLUMN user_components.component_id IS 'with the user_id the internal unique primary index';
 COMMENT ON COLUMN user_components.user_id IS 'the changer of the component';
+COMMENT ON COLUMN user_components.language_id IS 'the language of the texts of the row: the default language for the changes of the user and any other language for a translation';
 COMMENT ON COLUMN user_components.component_name IS 'the unique name used to select a component by the user';
 COMMENT ON COLUMN user_components.description IS 'to explain the view component to the user with a mouse over text; to be replaced by a language form entry';
 COMMENT ON COLUMN user_components.component_type_id IS 'to select the predefined functionality';

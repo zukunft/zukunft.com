@@ -1968,7 +1968,8 @@ class html_base
 
     /**
      * add the id of the logged-in user to the url of a page of this pod, so that the address bar
-     * shows for whom the page is created; a user id that the url already carries is replaced
+     * shows for whom the page is created; a user id that the url already carries is replaced;
+     * the language of the page is added too (see url_with_language)
      * @param string $url the target of a link or a redirect e.g. '/http/view.php?m=3&id=272'
      * @return string e.g. '/http/view.php?m=3&id=272&u=12', unchanged if nobody is logged in
      *                or if the url is an in-page anchor or points to another site or pod
@@ -1980,20 +1981,61 @@ class html_base
         if ($usr_id > 0 and $this->is_page_url($url)) {
             $result = self::url_set_par($url, url_var::USER, (string)$usr_id);
         }
+        return $this->url_with_language($result);
+    }
+
+    /**
+     * add the language of the page to the url of a page of this pod, so that the next page is in
+     * the same language; a url that names its language e.g. a link of the language menu keeps it
+     * @param string $url the target of a link e.g. '/http/view.php?m=3&id=272'
+     * @return string e.g. '/http/view.php?m=3&id=272&q=de', unchanged for a page in the default
+     *                language or without language or if the url points to another site or pod
+     */
+    function url_with_language(string $url): string
+    {
+        $lan = $this->url_language();
+        $result = $url;
+        $has_lan = preg_match(self::par_pattern(url_var::LANGUAGE), $url) == 1;
+        if ($lan != '' and !$has_lan and $this->is_page_url($url)) {
+            $result = self::url_set_par($url, url_var::LANGUAGE, $lan);
+        }
         return $result;
     }
 
     /**
-     * the hidden field with the id of the logged-in user, because a get form drops the
-     * parameters of its action url, so that the page after the submit also carries the user
-     * @return string the html code of the hidden field or an empty string if nobody is logged in
+     * the hidden field with the id of the logged-in user and the one with the language of the page,
+     * because a get form drops the parameters of its action url, so that the page after the submit
+     * also carries the user and the language
+     * @return string the html code of the hidden fields or an empty string if nobody is logged in
+     *                and the page is in the default language
      */
     function form_user(): string
     {
         $usr_id = $this->url_user_id();
+        $lan = $this->url_language();
         $result = '';
         if ($usr_id > 0) {
             $result = $this->form_hidden(url_var::USER, (string)$usr_id);
+        }
+        if ($lan != '') {
+            $result .= $this->form_hidden(url_var::LANGUAGE, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * read from the request cache, because the url builders are called without the message
+     * @return string the code id of the language of the page for the urls e.g. "de" or an empty
+     *                string if the page is in the default language or the url names no known language
+     */
+    private function url_language(): string
+    {
+        global $ui_sys;
+        // ?? and not ?->, like the user of the cache
+        $lan = $ui_sys->lan ?? '';
+        $result = '';
+        if ($lan != languages::DEFAULT) {
+            $result = $lan;
         }
         return $result;
     }

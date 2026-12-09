@@ -93,6 +93,7 @@ include_once paths::SHARED_CALC . 'phrase_kinds.php';
 include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
@@ -103,6 +104,7 @@ include_once paths::SHARED . 'url_var.php';
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -2072,9 +2074,14 @@ class formula extends formula_map
         // recreates the identical value that the change detection then leaves unchanged;
         // both fields are derived from the expression of this formula alone, so they depend on the
         // verdict of the conversion and never on an unrelated problem of the same request, which
-        // would else leave the latex of a saved formula silently outdated
-        $exp_msg = new user_message($msg->usr); // the verdict of the expression conversion, merged into $msg right away
+        // would else leave the latex of a saved formula silently outdated;
+        // in the language of the request, because the user has typed the names of the terms in this language
+        $exp_msg = $msg->clone_reset(); // the verdict of the expression conversion, merged into $msg right away
         $this->generate_ref_text(null, $exp_msg);
+        // the database keeps the user text and the latex in the default language
+        if ($exp_msg->is_ok()) {
+            $this->usr_text_to_default_language($exp_msg);
+        }
         $msg->merge($exp_msg);
         // an expression that cannot be converted has no latex format either, so the stored latex
         // is kept and the user sees the reason of the conversion in the message above
@@ -2102,19 +2109,47 @@ class formula extends formula_map
         if ($this->usr_text != null) {
             if ($this->ref_text == '' or $this->ref_text_dirty) {
                 $exp = new expression($this);
+                // the names of the terms in the language of the request e.g. a formula typed in German
+                $exp->set_language($msg->lan_id);
                 // a local message, because the dirty flag must judge only this conversion: with
                 // the shared message of the import level a formula that failed earlier in the
                 // round would keep the flag of every later formula dirty
-                $conv_msg = new user_message($msg->usr); // the verdict of this conversion, merged below
+                $conv_msg = $msg->clone_reset(); // the verdict of this conversion, merged below
                 $exp->set_user_text($this->usr_text, $conv_msg, $trm_lst);
                 $this->ref_text = $exp->ref_text($conv_msg, $trm_lst);
                 if ($conv_msg->is_ok()) {
                     $this->ref_text_dirty = false;
+                    $this->usr_text_lan_id = $msg->lan_id;
                 }
                 $msg->merge($conv_msg);
             }
         }
         return $msg->is_ok();
+    }
+
+    /**
+     * set the user text from the reference text with the names of the default language, because the database keeps
+     * the user text and the latex in the default language; a user text typed in another language would else be
+     * stored with the names of that language (docs/llm/log/2026-12-09_language_L4e.md)
+     *
+     * @param user_message $msg to report a term of the reference text that cannot be read
+     * @return bool true if the user text is in the default language
+     */
+    private function usr_text_to_default_language(user_message $msg): bool
+    {
+        if ($this->usr_text_lan_id != languages::DEFAULT_ID and ($this->ref_text ?? '') != '') {
+            // the expression reads the terms in the default language
+            $exp = new expression($this);
+            $def_msg = $msg->clone_reset(); // the verdict of this conversion, merged below
+            $exp->set_ref_text($this->ref_text, $def_msg);
+            $def_txt = $exp->user_text($def_msg);
+            if ($def_msg->is_ok() and $def_txt != '') {
+                $this->usr_text = $def_txt;
+                $this->usr_text_lan_id = languages::DEFAULT_ID;
+            }
+            $msg->merge($def_msg);
+        }
+        return $this->usr_text_lan_id == languages::DEFAULT_ID;
     }
 
     /**

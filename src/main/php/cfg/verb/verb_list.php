@@ -802,6 +802,26 @@ class verb_list extends type_list
     }
 
     /**
+     * the names of all verbs in a language like name_in_language, e.g. to find the verb of a generated triple name
+     * (triple::generated_name_parts); a missing translation is not reported, because a search shows no verb
+     *
+     * @param int $lan_id the database id of the language of the names
+     * @return array the name in the language or the default name if the translation is missing by the verb id
+     */
+    function names_in_language(int $lan_id): array
+    {
+        $result = [];
+        foreach ($this->lst() as $vrb) {
+            $name = $vrb->name() ?? '';
+            if ($lan_id != languages::DEFAULT_ID) {
+                $name = $vrb->name_translated($this->translator($lan_id)) ?? $name;
+            }
+            $result[$vrb->id()] = $name;
+        }
+        return $result;
+    }
+
+    /**
      * @param int $lan_id the database id of the language
      * @return Translator the texts of the translation file of the language, read once per language
      */
