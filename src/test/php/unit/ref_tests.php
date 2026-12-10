@@ -52,6 +52,9 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_link_conceptnet;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
@@ -60,6 +63,7 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\ref_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\ref_fields;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -130,6 +134,30 @@ class ref_tests
         $t->assert_sql_standard($sc, $ref);
         $ref = $t_ref->reference();
         $t->assert_sql_standard_by_type_link($sc, $ref);
+
+        // the user table of a reference can hold one row per language, so the existing reads and the delete
+        // of a user row use only the row of the default language (pending.md "language 1" and "language 7")
+        $t->subheader($ts . 'default language');
+        $sc->reset(sql_db::POSTGRES);
+        $ref = $t_ref->reference();
+        $msg_lan = new user_message($t->usr1);
+        $lan_cond = language::FLD_ID . ' = ' . languages::DEFAULT_ID;
+        $test_name = 'the user table of a reference has the language in its key';
+        $t->assert_true($test_name, $sc->has_language_key(ref::class));
+        $test_name = 'the user join of a reference reads the default language';
+        $qp = $ref->load_sql_by_id($sc, $ref->id());
+        $t->assert_text_contains($test_name, $qp->sql, sql_db::USR_TBL . '.' . $lan_cond);
+        $test_name = 'the user row check of a reference reads the default language';
+        $qp = $ref->load_sql_user_changes($sc);
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = 'the delete of the user row of a reference deletes the default language';
+        $qp = $ref->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::USER]));
+        $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $t->assert_true($test_name . ' without problems', $msg_lan->is_ok());
+        // negative: the standard row is the same for all languages
+        $test_name = '... but the standard row of a reference has no language';
+        $qp = $ref->load_sql_standard($ref->id(), $sc);
+        $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
 
         $t->subheader($ts . 'sql read all type');
         $ref_type_list = new ref_type_list();
@@ -207,8 +235,45 @@ class ref_tests
 
         $t->subheader($ts . 'sql delete');
         // TODO Prio 1 log deleting the link by logging the change of the external link to empty
-        $t->assert_sql_delete($sc, $ref);
+        // the delete with and without log is covered by the horizontal tests, because an object with translations is
+        // always deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         $t->assert_sql_delete($sc, $ref, [sql_type::LOG, sql_type::USER]);
+
+        // the description of a reference in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $t->assert_sql_by_id($sc_lan, new ref($t->usr1));
+        $test_name = 'a reference in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $ref->load_sql_by_id($sc_lan, $ref->id());
+        $t->assert_text_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+        // negative: the default language builds the statement of today
+        $test_name = 'a reference in the default language reads as before';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $ref->load_sql_by_id($sc, $ref->id());
+        $t->assert_text_not_contains($test_name, $qp->name, sql_creator::SEP . sql_creator::LAN);
+
+        $t->subheader($ts . 'sql write of a translation');
+        $ref = $t_ref->reference();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->description = refs::PI_COM . ' ' . languages::TRANSLATE;
+        $trl_chg = clone $trl;
+        $trl_chg->description .= ' 2';
+        $t->assert_sql_translation($ref->translation_object($trl), $ref->translation_object($trl_chg));
+        $test_name = 'a reference has a description to translate';
+        $t->assert_true($test_name, $ref->is_translatable());
+        $test_name = '... but no name, because the external key is the same in every language';
+        $t->assert($test_name, $ref->translation_fields(), [json_fields::DESCRIPTION]);
+        $test_name = 'the delete of a reference removes its translations';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $ref->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
+        $test_name = 'the removal of a translation of a reference is logged as a change of its description';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $ref->translation_object($trl)->sql_delete($sc, $msg_lan, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, new library()->class_to_table(change_link::class));
+        $t->assert_msg($ts . 'the translation sql of a reference has no message', $msg_lan);
 
         $t->subheader($ts . 'base object handling');
         $ref = $t_ref->ref_filled();
@@ -616,6 +681,31 @@ class ref_tests
         $exp = $ref->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
         $msg->reset();
+
+        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        $test_name = 'the import reads the translation of a reference';
+        $imp_msg = new user_message($t->usr1);
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => refs::PI_COM . ' ' . languages::TRANSLATE]];
+        $ref_json = [json_fields::NAME => refs::PI_KEY, json_fields::TRANSLATIONS => $trl_json];
+        $ref_in = new ref($t->usr1);
+        $ref_in->import_mapper($ref_json, $imp_msg);
+        $t->assert($test_name, $ref_in->trl_lst?->get(languages::TRANSLATE_ID)?->description, refs::PI_COM . ' ' . languages::TRANSLATE);
+        $test_name = '... which the export writes';
+        $exp = $ref_in->export_json($imp_msg, [], false);
+        $t->assert($test_name, $exp[json_fields::TRANSLATIONS] ?? [], $trl_json);
+        // negative: a name in a language is reported, because the external key is the same in every language
+        $test_name = 'a translated name of a reference is reported';
+        $ref_json[json_fields::TRANSLATIONS] = [languages::TRANSLATE => [json_fields::NAME => refs::PI_KEY]];
+        $ref_in = new ref($t->usr1);
+        $ref_in->import_mapper($ref_json, $imp_msg);
+        $t->assert_false($test_name, $imp_msg->is_ok());
+        $imp_msg->reset();
+        // negative: a reference without translations in the import keeps the translations of the database
+        $test_name = 'a reference imported without translations keeps the ones of the database';
+        unset($ref_json[json_fields::TRANSLATIONS]);
+        $ref_in = new ref($t->usr1);
+        $ref_in->import_mapper($ref_json, $imp_msg);
+        $t->assert_null($test_name, $ref_in->trl_lst);
 
         // the url of a reference is exported
         $test_name = 'export url';

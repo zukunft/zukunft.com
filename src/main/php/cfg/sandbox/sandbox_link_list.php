@@ -242,6 +242,30 @@ class sandbox_link_list extends sandbox_list
 
 
     /*
+     * filter
+     */
+
+    /**
+     * drop the links the requesting user may not read, so a list returned by the api never discloses
+     * another user's non-public link (see sandbox::is_readable_by), like sandbox_list_named::filter_readable_by
+     *
+     * @param user|null $usr the user who has requested to read the list
+     * @return sandbox_link_list this list with only the links readable by the given user
+     */
+    function filter_readable_by(?user $usr): sandbox_link_list
+    {
+        $result = array();
+        foreach ($this->lst() as $lnk) {
+            if ($lnk->is_readable_by($usr)) {
+                $result[] = $lnk;
+            }
+        }
+        $this->set_lst($result);
+        return $this;
+    }
+
+
+    /*
       * internal
       */
 

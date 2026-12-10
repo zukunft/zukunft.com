@@ -2,29 +2,33 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: librewolf, timer resolution: 0.02 ms
+browser: firefox, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 86 | 1458 |
-| load until the test script (ms) | 42.66 | 1206.28 |
-| - calc page build (ms) |  | 1175.36 |
-| test call of the page load (ms) | 58.31 | 1221.90 |
-| test call of the edits (ms) | 489.62 | 7052.27 |
-| test call of the parts of an edit (ms) | 93.81 | 5935.16 |
-| fields measured | 10 | 3 |
-| fields not measured | 112 | 126 |
+| load until the test script (ms) | 57.18 | 1047.60 |
+| - calc page build (ms) |  | 1012.02 |
+| test call of the page load (ms) | 74.32 | 1072.42 |
+| test call of the edits (ms) | 532.89 | 4384.86 |
+| test call of the parts of an edit (ms) | 118.59 | 3224.53 |
+| fields measured | 10 | 7 |
+| fields not measured | 112 | 122 |
 
-## Time of an edit (3 fields of both pages)
+## Time of an edit (7 fields of both pages)
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Walk order | 19.01 | 1403.20 | 73.8 |
-| Target weight first child | 19.49 | 989.76 | 50.8 |
-| Target weight second child | 19.11 | 514.30 | 26.9 |
-| mean | 19.20 | 969.09 | 50.5 |
+| Walk order | 19.21 | 667.16 | 34.7 |
+| Target weight first child | 17.68 | 232.16 | 13.1 |
+| Target weight second child | 16.46 | 225.26 | 13.7 |
+| GBP | 29.00 | 224.98 | 7.8 |
+| EUR | 16.86 | 217.26 | 12.9 |
+| DKK | 18.86 | 204.38 | 10.8 |
+| Portfolio currency | 18.33 | 0.01 | 0.0 |
+| mean | 19.49 | 253.03 | 13.0 |
 
 ## Most time consuming parts of the generated page by an edit of Walk order
 
@@ -32,49 +36,45 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc recalculate | step | 2.00 | 1937.86 |
-| calc result panel | step | 2.00 | 963.98 |
-| calc read only fields | step | 2.00 | 1.30 |
-| calc warnings | step | 2.00 | 0.90 |
+| calc recalculate | step | 2.00 | 1014.10 |
+| calc result panel | step | 2.00 | 579.00 |
+| calc read only fields | step | 2.00 | 0.88 |
+| calc warnings | step | 2.00 | 0.84 |
 
 The functions and the html by their own time without the functions that they call (10 of 173):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| searchOperandEntry | function | 2045.00 | 1249.12 |
-| hasAll | function | 4321659.00 | 582.46 |
-| generalEntry | function | 1348.00 | 341.78 |
-| searchCellCandidates | function | 491.00 | 126.16 |
-| withKinds | function | 105798.00 | 124.50 |
-| decimalsOf | function | 2436.00 | 69.88 |
-| searchListEntries | function | 103.00 | 54.08 |
-| followerLinks | function | 352.00 | 45.78 |
-| hasAllKinds | function | 105798.00 | 45.40 |
-| followTriples | function | 34552.00 | 35.82 |
+| searchOperandEntry | function | 2045.00 | 641.38 |
+| hasAll | function | 4321659.00 | 331.52 |
+| generalEntry | function | 1348.00 | 217.68 |
+| searchCellCandidates | function | 491.00 | 76.42 |
+| withKinds | function | 105798.00 | 67.02 |
+| decimalsOf | function | 2436.00 | 37.48 |
+| searchListEntries | function | 103.00 | 29.72 |
+| hasAllKinds | function | 105798.00 | 24.46 |
+| followerLinks | function | 352.00 | 21.00 |
+| followTriples | function | 34552.00 | 20.88 |
 
-## Most time consuming parts of the sample by an edit of Target weight first child
+## Most time consuming parts of the sample by an edit of GBP
 
 The functions and the html by their own time without the functions that they call (10 of 25):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 844.00 | 13.00 |
-| set innerHTML | html | 12.00 | 2.52 |
-| renderWalk | function | 2.00 | 0.68 |
-| renderChart | function | 2.00 | 0.38 |
-| split | function | 2.00 | 0.34 |
-| syncInputs | function | 2.00 | 0.26 |
-| fmtQty | function | 336.00 | 0.22 |
-| num | function | 240.00 | 0.20 |
-| renderSummary | function | 2.00 | 0.18 |
-| renderCheck | function | 2.00 | 0.14 |
+| fmt | function | 844.00 | 18.92 |
+| set innerHTML | html | 12.00 | 3.86 |
+| renderWalk | function | 2.00 | 1.24 |
+| split | function | 2.00 | 0.90 |
+| renderChart | function | 2.00 | 0.72 |
+| num | function | 240.00 | 0.64 |
+| syncInputs | function | 2.00 | 0.44 |
+| renderSummary | function | 2.00 | 0.40 |
+| fmtQty | function | 336.00 | 0.30 |
+| renderCheck | function | 2.00 | 0.28 |
 
-## Measured fields of only one page (7)
+## Measured fields of only one page (3)
 
-- sample: Portfolio currency
-- sample: EUR
 - sample: USD
-- sample: GBP
 - sample: JPY
-- sample: DKK
 - sample: SEK

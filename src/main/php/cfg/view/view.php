@@ -852,11 +852,13 @@ class view extends sandbox_code_id
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
         $sc->set_class($this::class);
+        // the texts of a view in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
         return parent::load_sql_fields(
             $sc, $query_name,
             view_db::FLD_NAMES,
             view_db::FLD_NAMES_USR,
-            view_db::FLD_NAMES_NUM_USR
+            view_db::FLD_NAMES_NUM_USR,
+            true
         );
     }
 
@@ -907,6 +909,10 @@ class view extends sandbox_code_id
      * TODO Prio 2 check if it can be combined with load_sql from component_link_list
      * TODO Prio 2 make the order user-specific
      *
+     * with the sql creator of the given connection, because the user table of the components has one row per
+     * language since L3c and the creator joins only the row of the default language (add_join_language)
+     * TODO Prio 2 remove if not needed, because view::load_components reads with component_link_list
+     *
      * @param sql_db $db_con as a function parameter for unit testing
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
@@ -921,21 +927,22 @@ class view extends sandbox_code_id
             log_err("Either the database ID (" . $this->id() . "), the view name (" . $this->name . ") or the code_id (" . $this->get_code_id() . ")  must be set to load the components of a view.", "view->load_components_sql");
         }
 
-        $db_con->set_class(component_link::class);
-        $db_con->set_usr($this->get_user()->id);
-        $db_con->set_name($qp->name);
-        $db_con->set_fields(component_link::FLD_NAMES);
-        $db_con->set_usr_num_fields(component_link::FLD_NAMES_NUM_USR);
-        $db_con->set_join_usr_fields(
+        $sc = $db_con->sql_creator();
+        $sc->set_class(component_link::class);
+        $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id);
+        $sc->set_fields(component_link::FLD_NAMES);
+        $sc->set_usr_num_fields(component_link::FLD_NAMES_NUM_USR);
+        $sc->set_join_usr_fields(
             array_merge(component::FLD_NAMES_USR, array(component::FLD_NAME)),
             component::class);
-        $db_con->set_join_usr_num_fields(
+        $sc->set_join_usr_num_fields(
             component::FLD_NAMES_NUM_USR,
             component::class);
-        $db_con->add_par(sql_par_type::INT, $this->id());
-        $db_con->set_order(component_link::FLD_ORDER_NBR);
-        $qp->sql = $db_con->select_by_field_list(array(view_fields::FLD_ID));
-        $qp->par = $db_con->get_par();
+        $sc->add_where(view_fields::FLD_ID, $this->id());
+        $sc->set_order(component_link::FLD_ORDER_NBR);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }

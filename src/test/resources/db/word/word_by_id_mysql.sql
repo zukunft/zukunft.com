@@ -16,4 +16,5 @@ PREPARE word_by_id FROM
           FROM words s
      LEFT JOIN user_words u ON s.word_id = u.word_id
                            AND u.user_id = ?
+                           AND u.language_id = 1
          WHERE s.word_id = ?';

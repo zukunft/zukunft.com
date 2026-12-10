@@ -523,11 +523,13 @@ class source extends sandbox_code_id
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
         $sc->set_class($this::class);
+        // the texts of a source in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
         return parent::load_sql_fields(
             $sc, $query_name,
             source_db::FLD_NAMES,
             source_db::FLD_NAMES_USR,
-            source_db::FLD_NAMES_NUM_USR
+            source_db::FLD_NAMES_NUM_USR,
+            true
         );
     }
 

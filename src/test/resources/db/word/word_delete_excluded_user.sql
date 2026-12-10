@@ -1,4 +1,1 @@
-PREPARE word_delete_excluded_user (bigint) AS
-    DELETE FROM user_words
-           WHERE word_id = $1
-             AND excluded = 1;
+PREPARE word_delete_excluded_user (bigint) AS DELETE FROM user_words WHERE word_id = $1 AND language_id = 1 AND excluded = 1; 

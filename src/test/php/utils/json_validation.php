@@ -46,6 +46,7 @@ include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_IMPORT . 'convert_csv.php';
 include_once paths::MODEL_IMPORT . 'import.php';
+include_once paths::MODEL_IMPORT . 'json_key_scan.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'files.php';
@@ -62,6 +63,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 // only the name of the import class is used (::class needs no include)
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\import\json_key_scan;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\main\php\shared\const\def as shared_def;
@@ -159,6 +161,7 @@ class json_validation
 
     // the check names used as the section names of the report
     const string CHK_SYNTAX = 'not a valid json';
+    const string CHK_KEY_DOUBLE = 'key used twice in one object';
     const string CHK_MEASURED = 'measured value qualifier';
     const string CHK_SOURCE = 'value without a valid source';
     // the reasons of a value source finding, the first part of the finding key
@@ -378,6 +381,11 @@ class json_validation
         $md_txt .= $this->section_md(self::CHK_SYNTAX, $find_lst,
             'a file that cannot be decoded is skipped by every other check,'
             . ' so it is imported as an empty message without any warning');
+        $md_txt .= $this->section_md(self::CHK_KEY_DOUBLE, $find_lst,
+            'json_decode keeps only the last of two equal keys of an object without any warning, so the value'
+            . ' of the first key is lost e.g. a translation of the same language; the import refuses such a file'
+            . ' (import_file::has_unique_keys); each line names the object as a path from the top level ($),'
+            . ' the key and the line of its second use');
         $md_txt .= $this->section_md(self::CHK_MEASURED, $find_lst,
             'every value is assumed to be measured, so the qualifier only repeats the default'
             . ' while it lengthens the phrase group and needs a word or triple in every file'
@@ -914,11 +922,19 @@ class json_validation
         if ($not_loaded != '') {
             $find_lst[self::CHK_NOT_LOADED][$sec][] = $name . ' - ' . $not_loaded;
         }
-        $json_array = json_decode(file_get_contents($file_path), true);
+        $json_str = file_get_contents($file_path);
+        $json_array = json_decode($json_str, true);
         if (!is_array($json_array)) {
             $find_lst[self::CHK_SYNTAX][$sec][] = $name . ' - ' . json_last_error_msg();
         } else {
             $clean = true;
+            // the raw text, because the decoded array has kept only the last of two equal keys
+            $jks = new json_key_scan();
+            foreach ($jks->duplicate_keys($json_str) as $dbl) {
+                $find_lst[self::CHK_KEY_DOUBLE][$sec][] = $name . ' - ' . $dbl[json_key_scan::PATH]
+                    . ' - "' . $dbl[json_key_scan::KEY] . '" in line ' . $dbl[json_key_scan::LINE];
+                $clean = false;
+            }
             foreach ($this->measured_value_hits($json_array) as $sec_name => $sample) {
                 $find_lst[self::CHK_MEASURED][$sec][] = $name . ' (' . $sec_name . ') - ' . $sample;
                 $clean = false;

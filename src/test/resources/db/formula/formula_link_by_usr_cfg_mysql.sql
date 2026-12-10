@@ -8,4 +8,5 @@ PREPARE formula_link_by_usr_cfg FROM
                protect_id
           FROM user_formula_links
          WHERE formula_link_id = ?
-           AND user_id = ?';
+           AND user_id = ?
+           AND language_id = 1';

@@ -78,6 +78,7 @@ include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
@@ -115,6 +116,7 @@ include_once paths::MODEL_WORD . 'word_db.php';
 //include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
@@ -147,6 +149,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
@@ -177,6 +180,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views as views_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
@@ -410,6 +414,10 @@ class triple extends sandbox_link_named
             // TODO Prio 2 use json_fields object
             if (array_key_exists(triple_fields::FLD_NAME_GIVEN, $db_row)) {
                 $this->name_given = $db_row[triple_fields::FLD_NAME_GIVEN];
+            }
+            // only a given name is missing in a language, because load() generates the name in the language
+            if ($this->name_given != null) {
+                $this->log_missing_translation($db_row, $name_fld, $msg);
             }
             if (array_key_exists(triple_fields::FLD_NAME_AUTO, $db_row)) {
                 $this->set_name_generated($db_row[triple_fields::FLD_NAME_AUTO]);
@@ -673,6 +681,12 @@ class triple extends sandbox_link_named
         if ($this->name(true) == null and $this->name_given() == null) {
             $this->name_generated = $this->generate_name();
             $this->name = $this->name_generated;
+        }
+
+        // after the name, because the messages of the translations name the triple
+        // a triple without an explicit name has no translated name, because it is generated in each language
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
         }
 
         // reject an ambiguous duplicate from/verb/to link within the import: if a triple already
@@ -1199,7 +1213,8 @@ class triple extends sandbox_link_named
         if (count($this->ref_lst) > 0) {
             $ref_lst = [];
             foreach ($this->ref_lst as $ref) {
-                $ref_lst[] = $ref->export_json($msg, []);
+                // with the load switch of the triple, because a reference loads its translations like the triple
+                $ref_lst[] = $ref->export_json($msg, [], $do_load);
             }
             $vars[json_fields::REFS] = $ref_lst;
         }
@@ -1362,7 +1377,8 @@ class triple extends sandbox_link_named
         } elseif ($id < 0) {
             $vrb = $sys->typ_lst->vrb->get($id * -1);
             if ($vrb != null) {
-                return $vrb->reverse();
+                // the reverse name is a var of the verb and not a function
+                return $vrb->reverse ?? '';
             } else {
                 $msg = 'name for reverse verb id ' . $id . ' of a triple ' . $this->dsp_id() . ' is missing in system cache';
                 log_err($msg);
@@ -1478,6 +1494,18 @@ class triple extends sandbox_link_named
     function set_name(?string $name): void
     {
         $this->name = $name;
+    }
+
+    /**
+     * set the texts of this triple from a translation
+     * the translated name is also the given name, because the name generated in a language is never saved
+     * and a translation without name keeps the generated name in the language (docs/llm/json_structure.md)
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+        parent::set_translation($trl);
+        $this->name_given = $trl->name;
     }
 
     /**
@@ -2155,11 +2183,46 @@ class triple extends sandbox_link_named
      */
     function load_by_name(string $name, user_message $msg): int
     {
-        global $db_con;
+        // the name in the language of the request like a word (sandbox::load_by_name_in_language)
+        $result = $this->load_by_name_in_language($name, $msg->lan_id, $msg);
+        // the generated name in a language is not in the database (docs/llm/log/2026-12-09_language_L4d.md)
+        if ($result == 0 and $msg->lan_id != languages::DEFAULT_ID) {
+            $result = $this->load_by_name_generated_in_language($name, $msg);
+        }
+        return $result;
+    }
 
-        log_debug($name);
-        $qp = $this->load_sql_by_name($db_con->sql_creator(), $name);
-        return $this->load($qp, $msg);
+    /**
+     * load a triple by its generated name in the language of the request, which is not stored, because it is made of
+     * the names of the from and the to in the language and the name of the verb from the translation file:
+     * the name is split into the from, the verb and the to (generated_name_parts), the from and the to are found by
+     * their names in the language and the triple of the link is loaded, which is the triple searched if its name in
+     * the language is the searched name, so that a triple with an own name in the language is found only by this name
+     *
+     * @param string $name the generated name in the language e.g. "Pi Konstante enthält Mathematik"
+     * @param user_message $msg with the language of the request
+     * @return int the id of the triple found and zero if nothing is found
+     */
+    private function load_by_name_generated_in_language(string $name, user_message $msg): int
+    {
+        $result = 0;
+        foreach ($this->generated_name_parts($name, $msg->lan_id) as [$from_name, $vrb_id, $to_name]) {
+            if ($result == 0) {
+                $from = new phrase($this->get_user());
+                $from->load_by_name_in_language($from_name, $msg);
+                $to = new phrase($this->get_user());
+                $to->load_by_name_in_language($to_name, $msg);
+                if ($from->id() != 0 and $to->id() != 0) {
+                    $result = $this->load_by_link_id($from->id(), $msg, $vrb_id, $to->id());
+                    if ($result != 0 and $this->name() != $name) {
+                        // e.g. the triple has an own name in the language
+                        $this->reset(true);
+                        $result = 0;
+                    }
+                }
+            }
+        }
+        return $result;
     }
 
     /**
@@ -2193,7 +2256,10 @@ class triple extends sandbox_link_named
         global $db_con;
 
         log_debug($from . ' ' . $predicate_id . ' ' . $to);
-        $qp = $this->load_sql_by_link($db_con->sql_creator(), $from, $predicate_id, $to, $class);
+        $sc = $db_con->sql_creator();
+        // the texts in the language of the request like load_by_id
+        $sc->set_language($msg->lan_id);
+        $qp = $this->load_sql_by_link($sc, $from, $predicate_id, $to, $class);
         return $this->load($qp, $msg);
     }
 
@@ -2213,9 +2279,33 @@ class triple extends sandbox_link_named
         if ($db_row !== false and $db_row !== null and $db_row !== []) {
             $this->row_mapper_sandbox($db_row, $msg);
             $this->reload_generated_name($msg);
-            return $this->id();
-        } else {
-            return 0;
+            $this->set_name_in_language($db_row, $msg);
+        }
+        return $this->id();
+    }
+
+    /**
+     * set the generated name in the language of the request, if the row of a statement in a language has no
+     * given name, neither in the language nor in the default language, because a given name without translation
+     * is shown as it is and reported by row_mapper_sandbox (docs/llm/log/2026-12-08_language_L3b.md)
+     * a translated name always sets the given name of the row of the language (triple::set_translation), so a
+     * row of the language that translates only the description still gets the generated name in the language
+     * the from and to are in the language, because reload_generated_name has loaded them with the message of
+     * the request (reload_objects), so they are not loaded again here
+     *
+     * @param array $db_row the row of the triple as loaded from the database
+     * @param user_message $msg with the language of the request
+     */
+    private function set_name_in_language(array $db_row, user_message $msg): void
+    {
+        $lan_fld = triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED;
+        // only a statement in a language has the "translated" field, so a name in the default language stays
+        $is_lan_stmt = array_key_exists($lan_fld, $db_row);
+        if ($this->id() > 0 and $is_lan_stmt and $this->name_given() == null) {
+            $name_lan = $this->generate_name_in_language($msg->lan_id, $msg);
+            if ($name_lan != '') {
+                $this->set_name($name_lan);
+            }
         }
     }
 
@@ -2434,6 +2524,8 @@ class triple extends sandbox_link_named
 
         $sc->set_class($class);
         $sc->set_name($qp->name);
+        // the texts in the language of the request; before the user fields, which create the joins of the language
+        $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(array_merge(triple_db::FLD_NAMES_LINK, triple_db::FLD_NAMES));
         $sc->set_usr_fields(triple_db::FLD_NAMES_USR);
@@ -2847,28 +2939,132 @@ class triple extends sandbox_link_named
      */
 
     /**
-     * @return string the generated name based on the linked phrases
+     * @return string the generated name in the default language based on the linked phrases
      */
     function generate_name(): string
     {
+        $result = $this->generate_name_without_verb();
+        if ($result === null) {
+            $result = $this->generate_name_with_verb($this->get_verb_name());
+        }
+        return $result;
+    }
+
+    /**
+     * the generated name in a language with the from and to in the language e.g. as loaded by reload_objects with
+     * the message of the request and the name of the verb from the translation file
+     *
+     * @param int $lan_id the database id of the language of the name
+     * @param user_message $msg to report a verb without translation
+     * @return string the generated name in the language based on the linked phrases
+     */
+    function generate_name_in_language(int $lan_id, user_message $msg): string
+    {
+        $result = $this->generate_name_without_verb();
+        if ($result === null) {
+            $result = $this->generate_name_with_verb($this->verb_name_in_language($lan_id, $msg));
+        }
+        return $result;
+    }
+
+    /**
+     * the generated name if it does not contain the name of the verb, so that the verb is only read if needed
+     * @return string|null "<from> (<to>)" for the verb "is", the given name if the from or the to is missing
+     *                     or null if the name of the verb is part of the generated name
+     */
+    private function generate_name_without_verb(): ?string
+    {
         global $sys;
-        if ($this->get_verb_id() == $sys->typ_lst->vrb->id(verbs::IS) and $this->get_from()->name() != '' and $this->get_to()->name() != '') {
+        $from_name = $this->get_from()->name() ?? '';
+        $to_name = $this->get_to()->name() ?? '';
+        $result = null;
+        if ($from_name == '' or $to_name == '') {
+            // use the name as fallback
+            $result = $this->name_given() ?? '';
+        } elseif ($this->get_verb_id() == $sys->typ_lst->vrb->id(verbs::IS)) {
             // use the user defined description
-            return $this->get_from()->name() . ' (' . $this->get_to()->name() . ')';
-        } elseif ($this->get_from()->name() != '' and $this->get_verb_name() != '' and $this->get_to()->name() != '') {
-            // or use the standard generic description
-            return $this->get_from()->name() . ' ' . $this->get_verb_name() . ' ' . $this->get_to()->name();
-        } elseif ($this->get_from()->name() != '' and $this->get_to()->name() != '') {
-            // or use the short generic description
-            return $this->get_from()->name() . ' ' . $this->get_to()->name();
+            $result = $from_name . ' (' . $to_name . ')';
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $vrb_name the name of the verb in the language of the generated name
+     * @return string "<from> <verb> <to>" or "<from> <to>" for a verb without name
+     */
+    private function generate_name_with_verb(string $vrb_name): string
+    {
+        $from_name = $this->get_from()->name() ?? '';
+        $to_name = $this->get_to()->name() ?? '';
+        if ($vrb_name != '') {
+            // the standard generic description
+            $result = $from_name . ' ' . $vrb_name . ' ' . $to_name;
         } else {
-            // or use the name as fallback
-            if ($this->name_given() == null) {
-                return '';
-            } else {
-                return $this->name_given();
+            // the short generic description
+            $result = $from_name . ' ' . $to_name;
+        }
+        return $result;
+    }
+
+    /**
+     * the name of the verb in a language from the translation file, because a verb has no user rows
+     * @param int $lan_id the database id of the language of the name
+     * @param user_message $msg to report a verb without translation
+     * @return string the name of the verb in the language, the default name if the translation is missing
+     */
+    private function verb_name_in_language(int $lan_id, user_message $msg): string
+    {
+        global $sys;
+        $result = $this->get_verb_name();
+        $vrb_id = $this->predicate_id() ?? 0;
+        if ($lan_id != languages::DEFAULT_ID and $vrb_id != 0) {
+            $result = $sys->typ_lst->vrb->name_in_language($vrb_id, $lan_id, $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * the possible parts of a generated name in a language, which is not stored, so that the search by name can
+     * find the triple by its from, verb and to: "<from> (<to>)" for the verb "is" and "<from> <verb> <to>" with the
+     * name of the verb in the language for the other verbs; a name can have more than one split e.g. if the name of a
+     * verb is also part of the name of a word, so each part is checked by the caller
+     *
+     * @param string $name the generated name in the language e.g. "Pi Konstante enthält Mathematik"
+     * @param int $lan_id the database id of the language of the name
+     * @return array of [from name, verb id, to name] e.g. [["Pi Konstante", 3, "Mathematik"]]
+     */
+    function generated_name_parts(string $name, int $lan_id): array
+    {
+        global $sys;
+        $parts = [];
+        $is_id = $sys->typ_lst->vrb->id(verbs::IS);
+        // the split at the bytes of a separator is safe for utf-8, because a separator starts and ends with a space
+        if (str_ends_with($name, ')')) {
+            $sep = ' (';
+            $pos = strpos($name, $sep);
+            while ($pos !== false) {
+                $parts[] = [substr($name, 0, $pos), $is_id, substr($name, $pos + strlen($sep), -1)];
+                $pos = strpos($name, $sep, $pos + 1);
             }
         }
+        foreach ($sys->typ_lst->vrb->names_in_language($lan_id) as $vrb_id => $vrb_name) {
+            if ($vrb_id != $is_id and $vrb_name != '') {
+                $sep = ' ' . $vrb_name . ' ';
+                $pos = strpos($name, $sep);
+                while ($pos !== false) {
+                    $parts[] = [substr($name, 0, $pos), $vrb_id, substr($name, $pos + strlen($sep))];
+                    $pos = strpos($name, $sep, $pos + 1);
+                }
+            }
+        }
+        // a generated name always has a from and a to
+        $result = [];
+        foreach ($parts as $part) {
+            if ($part[0] != '' and $part[2] != '') {
+                $result[] = $part;
+            }
+        }
+        return $result;
     }
 
 

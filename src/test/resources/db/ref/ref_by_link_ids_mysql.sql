@@ -16,5 +16,6 @@ PREPARE ref_by_link_ids FROM
           FROM refs s
      LEFT JOIN user_refs u ON s.ref_id = u.ref_id
                           AND u.user_id = ?
+                          AND u.language_id = 1
          WHERE s.phrase_id = ?
            AND s.ref_type_id = ?';

@@ -205,6 +205,18 @@ make sure that the test log is updated more or less within the time period defin
 
 If the time period between two log entries is much longer more log entry calls are needed. there is probably no good reason, why the developer should wait for the next log entry longer, so this should be fixed with priority. 
 
+## the test runs reach the sys_log throttle
+
+A test run writes more than `text_log::INSERT_LIMIT` (200) sys_log entries within `text_log::INSERT_WINDOW_SEC`
+(600 s): `error.log` noted "sys_log insert limit of 200 per 600 seconds reached" 8 times on 2026-12-09, e.g. at
+15:32, 19:29 and 20:49 UTC. Every further entry of the window is dropped, forced ones included, so an error of a test
+beyond the limit never reaches the system log and `sys_log_read_tests` ("the tests of this run have left no open
+entry") cannot see it. The db setup resets the throttle since 2026-12-09 (`sys_log_throttle_reset`), which covers the
+entries of the setup steps only.
+Next step: find which functions write the 200 entries of a window (e.g. by the `log_functions` report of
+`sys_log_read_tests` for all entries of a run, closed ones included), avoid the ones that are no error, and report a
+reached limit during a test run as a test error.
+
 ## test entries only for the test group that needs them
 
 `create_test_db_entries` creates all test words, triples, sources, formulas, views, components and values once
@@ -566,8 +578,7 @@ the form of the phrase selector of the editors reuses the component type `proces
 
 gaps of the pinned views (`html_base::start_page`, `config.yaml` startup): the links and the short urls are
 written from the config.yaml file by the test run, so a pinned view that an admin changes in the database is
-not shown until the file is changed and the tests are run again; the search field of `index.html` still sends `q`, which is
-the language url var and not a search
+not shown until the file is changed and the tests are run again
 
 ### process catch geolocator and refresh
 
@@ -873,6 +884,37 @@ make the formula column left aligned
 ## view link
 
 the style selector of the frontend is copied four times: web/view/view_base.php, web/view/term_view.php (added with the term_view style column in 2026-09), web/component/component_link.php (component_style_selector) and web/component/component.php all have the same body - fall back to $ui_sys->typ_lst_cache, take the own style id, else the default of msk_sty. Push it to a common parent once the style member itself is shared; today web/view/view_base.php holds a protected style_id and the two link classes a private one, so there is nothing to pull up yet. That the copies drift is not theoretical: the one in web/component/component.php preselected with $this->type_id($msg), the component type, instead of the style id until 2026-09. The same duplication is on the cfg side, where cfg/view/view.php, cfg/component/component.php, cfg/component/component_link.php and cfg/view/term_view.php each repeat set_style / set_style_by_id / get_style_id (see the 'TODO Prio 1 change to style_id' in cfg/view/view.php)
+
+## the Chinese local name next to a Simplified start page
+
+`zh.yaml` is in Simplified Chinese (decided by the developer, 2026-12-09, log
+`docs/llm/log/2026-12-09_four_ui_languages.md`), but the local name of Chinese in
+`src/main/resources/db_code_links/languages.csv` and `languages::LONG_CHAR_LOCAL_NAME` is the Traditional 漢語, so the
+footer link 漢語 opens the Simplified page `index_zh.html`; the description mixes both scripts. Changing the local name
+to 汉语 (or adding a `zh_hant` language with a Traditional file) is a seed change of the code links and changes the
+footer of every start page.
+
+## the Arabic pages are written left to right
+
+`ar.yaml` exists since 2026-12-10 (log `docs/llm/log/2026-12-09_four_ui_languages.md`), so the test run writes
+`index_ar.html`, and `view.php?l=ar` shows the Arabic texts, but no page sets `dir="rtl"`: the html tag gets only
+`lang="ar"` (`html_base::lang` and `page_lan`), so the Arabic texts are aligned and ordered left to right. A
+fix sets the direction of the html tag for a right-to-left language (e.g. a list of the code ids or a field of
+`languages.csv`) and checks the css of the menus, the tables and the forms for a left or right that must swap.
+
+## the English title of the confirm forms of a change and a delete
+
+`en.yaml` has "Confirm adding" for `form_title_confirm_add`, `form_title_confirm_edit` and `form_title_confirm_del`,
+so the confirm form of a change or a delete says "Confirm adding"; `de.yaml` has "Änderung bestätigen" and "Löschen
+bestätigen", and the new `it.yaml`, `fr.yaml`, `es.yaml` and `zh.yaml` follow the German (found by the translation
+agents, 2026-12-09). The fix is e.g. "Confirm the change" and "Confirm the deletion" with a ui test that the confirm
+form of a delete does not say "adding", and it changes the English html snapshots of these forms.
+
+## the verb "is" without the gender of the target
+
+`verb_name_is` is one text per language, e.g. "ist ein", "è un", "es un", "est un", so a triple with a feminine `to`
+phrase reads "Zürich ist ein Stadt" instead of "eine Stadt"; English and Chinese have no such form. A solution needs
+the gender of a word in the languages that have one, or a name pattern without the article.
 
 ## language of a name
 

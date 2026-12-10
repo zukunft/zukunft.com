@@ -4,4 +4,5 @@ PREPARE triple_update_00224000000000000_user FROM
             description    = ?,
             phrase_type_id = ?
       WHERE triple_id = ?
-        AND user_id = ?';
+        AND user_id = ?
+        AND language_id = 1';

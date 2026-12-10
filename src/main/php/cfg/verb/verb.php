@@ -73,6 +73,7 @@ include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'Message.php';
+include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -110,6 +111,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -137,6 +139,11 @@ class verb extends type_object
     const array FLD_NAMES = verb_db::FLD_NAMES;
     const array FLD_LST_NAME = verb_db::FLD_LST_NAME;
     const array FLD_LST_ALL = verb_db::FLD_LST_ALL;
+    // the names of a verb in a language are the texts of the translation file with the key
+    // verb_<field>_<code_id> e.g. verb_name_reverse_contains, because a verb has no user rows
+    const string TRANSLATION_PREFIX = 'verb_';
+    // the field of the name in the key, because the database field is verb_name; the other fields as in the database
+    const string TRANSLATION_NAME = 'name';
 
 
     /*
@@ -459,6 +466,32 @@ class verb extends type_object
     function get_user(): ?user
     {
         return $this->usr;
+    }
+
+    /**
+     * the name of this verb in the language of the translator
+     * from the translation file, because a verb has no user rows (docs/llm/log/2026-12-08_language_L3b.md)
+     *
+     * @param Translator $mtr_lan the texts of one language e.g. new Translator('de')
+     * @param bool $reverse true for the reverse name e.g. "enthält" instead of "ist Teil von"
+     * @return string|null the name in the language or null if the translation file of the language has none
+     *                     e.g. for a verb without code id, so that the caller shows the default name
+     */
+    function name_translated(Translator $mtr_lan, bool $reverse = false): ?string
+    {
+        $result = null;
+        $code_id = $this->get_code_id();
+        if ($code_id != '') {
+            $fld = self::TRANSLATION_NAME;
+            if ($reverse) {
+                $fld = verb_db::FLD_REVERSE;
+            }
+            $trl_id = msg_id::tryFrom(self::TRANSLATION_PREFIX . $fld . '_' . $code_id);
+            if ($trl_id != null and $mtr_lan->has($trl_id)) {
+                $result = $mtr_lan->txt($trl_id);
+            }
+        }
+        return $result;
     }
 
 

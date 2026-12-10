@@ -241,6 +241,8 @@ class data_object
 
     // the session user
     public user $usr;
+    // the code id of the known language of the page for the links e.g. "de"; null for a url without a known language
+    public ?string $lan = null;
 
     public change_log_list $chg_log;
 

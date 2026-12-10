@@ -24,6 +24,10 @@
     a message whose header names another user than the requesting one is refused; the sections
     are saved in this order and the save stops at the first problem; then the cached
     pages and api answers are dropped, so that e.g. the editor reads the saved data
+    a message from a page in another language than the default (e.g. q=de) saves the texts that
+    the user has changed as the translation of the user in that language, and the standard row
+    keeps its texts in the default language and gets the other fields; a phrase without id is
+    found first by its name in that language
 
     The main sections of this object are
     - put:               save the changes of a message
@@ -59,34 +63,42 @@ namespace Zukunft\ZukunftCom\main\php\cfg\import;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::API_OBJECT . 'api_message.php';
+include_once paths::EXPORT . 'export_type.php';
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'word.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\api\api_message;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -164,7 +176,7 @@ class update_put
     {
         $api_msg = new api_message();
         $body = $api_msg->validate($json);
-        $put_msg = new user_message($msg->usr); // the problems of this put, merged into $msg below, so that only a problem of the put stops it
+        $put_msg = $msg->clone_reset(); // the problems of this put in the language of the request, merged into $msg below, so that only a problem of the put stops it
         $this->check_user($json, $put_msg);
         $skipped = 0;
         $result = [];
@@ -238,25 +250,136 @@ class update_put
     {
         $dbo = new $class($msg->usr);
         $api_json = $this->with_ids($obj_json, $msg);
+        // the texts in the language of the request are the translation of the user, which the save writes after the standard row
+        $trl_lst = new translation_list();
         if ($msg->is_ok()) {
-            $dbo->api_mapper($api_json, $msg);
+            $api_json = $this->texts_in_language($dbo, $api_json[json_fields::ID] ?? 0, $api_json, $trl_lst, $msg);
+        }
+        // the standard row in the default language, also if the page is in another language
+        $sav_msg = $this->in_default_language($msg); // the problems of the save, merged into $msg below
+        if ($msg->is_ok()) {
+            $dbo->api_mapper($api_json, $sav_msg);
         }
         // only for an id of the message, because e.g. a new value has the id of its phrase group
         $db_obj = null;
-        if ($msg->is_ok() and key_exists(json_fields::ID, $obj_json)) {
-            $db_obj = $this->fill_from_db($dbo, $msg);
-        } elseif ($msg->is_ok()) {
+        if ($msg->is_ok() and $sav_msg->is_ok() and key_exists(json_fields::ID, $obj_json)) {
+            $db_obj = $this->fill_from_db($dbo, $sav_msg);
+        } elseif ($msg->is_ok() and $sav_msg->is_ok()) {
             // the row that the save changes instead of adding one, so that the answer never confirms it as added
-            $db_obj = $this->existing($dbo, $msg);
+            $db_obj = $this->existing($dbo, $sav_msg);
         }
-        if ($msg->is_ok()) {
-            $dbo->save($msg);
+        if ($msg->is_ok() and $sav_msg->is_ok()) {
+            // set after the mapper and the fill, because they start from an object without translation
+            if (!$trl_lst->is_empty()) {
+                $dbo->trl_lst = $trl_lst;
+            }
+            // the answer compares with the object as the user has seen it in the language of the page
+            $db_obj = $this->seen($db_obj, $msg);
+            $dbo->save($sav_msg);
         }
+        $msg->merge($sav_msg);
         $result = $obj_json;
         if ($msg->is_ok()) {
             $result = $this->confirmed($obj_json, $dbo, $db_obj, $msg);
         }
         $result[json_fields::ID] = $dbo->id();
+        return $result;
+    }
+
+    /**
+     * the texts of an object that the user has sent from a page in another language than the default: a text that
+     * differs from the text that the user has seen in that language becomes the translation of the user, which
+     * sandbox::save writes after the standard row (save_translations), and the api json gets the text of the
+     * standard row instead, so that the save leaves the texts in the default language as they are; the other
+     * fields are the same in every language and stay in the api json for the standard row
+     * nothing for the default language, an object without id and an object without texts in a language
+     * public, because the api put of a single object (controller::put_json) splits the texts the same way
+     *
+     * @param object $dbo the object of the class that the api json is for e.g. a word
+     * @param int|string $id the database id of the object or zero for a new object
+     * @param array $api_json the fields that the user has sent with the texts in the language of the request
+     * @param translation_list $trl_lst gets the changed texts as the translation of the user in the language
+     * @param user_message $msg with the user and the language of the request
+     * @return array the api json with the texts of the standard row in the default language
+     */
+    function texts_in_language(
+        object           $dbo,
+        int|string       $id,
+        array            $api_json,
+        translation_list $trl_lst,
+        user_message     $msg
+    ): array
+    {
+        global $sys;
+        $result = $api_json;
+        $in_language = ($msg->lan_id != languages::DEFAULT_ID and $id != 0);
+        if ($in_language and $dbo instanceof sandbox and $dbo->is_translatable()) {
+            $std_msg = $this->in_default_language($msg); // the reads of the standard row, merged into $msg below
+            $class = $dbo::class;
+            $std = new $class($msg->usr);
+            $std->load_by_id($id, $std_msg);
+            $seen = new $class($msg->usr);
+            $seen->load_by_id($id, $msg);
+            // without the translations, because the standard row has only the texts in the default language
+            $std_json = $std->export_json($std_msg, [export_type::EXCL_TRANSLATIONS], false);
+            $seen_json = $seen->api_json_array([api_types::WITH_EXCLUDED], $msg);
+            $changed = [];
+            foreach ($dbo->translation_fields() as $fld) {
+                if (array_key_exists($fld, $api_json)) {
+                    $txt = $api_json[$fld];
+                    // an empty text does not remove the text of the language (docs/llm/log/2026-12-09_language_L4b.md)
+                    if (is_string($txt) and $txt != '' and $txt !== ($seen_json[$fld] ?? null)) {
+                        $changed[$fld] = $txt;
+                    }
+                    // a text that the standard row does not have stays unset, so that the save does not add it
+                    if (array_key_exists($fld, $std_json)) {
+                        $result[$fld] = $std_json[$fld];
+                    } else {
+                        unset($result[$fld]);
+                    }
+                }
+            }
+            // a missing object is reported by the save
+            if ($changed != [] and $seen->id() != 0) {
+                $trl = $seen->seen_translation($msg->lan_id, $std_msg);
+                $code_id = $sys->typ_lst->lan->code_id($msg->lan_id) ?? '';
+                $trl->import_mapper($changed, $dbo->translation_fields(), $seen->name() ?? '', $code_id, $std_msg);
+                $trl_lst->add($trl);
+            }
+            $msg->merge($std_msg);
+        }
+        return $result;
+    }
+
+    /**
+     * @param user_message $msg with the user and the language of the request
+     * @return user_message an empty message of the same user in the default language e.g. for the save of the
+     *                      standard row, whose texts are in the default language also if the page is not
+     */
+    function in_default_language(user_message $msg): user_message
+    {
+        $result = $msg->clone_reset();
+        $result->lan_id = languages::DEFAULT_ID;
+        return $result;
+    }
+
+    /**
+     * the database row before the save as the user has seen it, which differs from the standard row only in the
+     * texts of a page in another language than the default
+     *
+     * @param word|triple|formula|source|value|null $db_obj the database row before the save in the default language
+     * @param user_message $msg with the user and the language of the request
+     * @return word|triple|formula|source|value|null the row in the language of the request or null for an added object
+     */
+    private function seen(word|triple|formula|source|value|null $db_obj, user_message $msg): word|triple|formula|source|value|null
+    {
+        $result = $db_obj;
+        $in_language = ($db_obj !== null and $msg->lan_id != languages::DEFAULT_ID);
+        if ($in_language and $db_obj instanceof sandbox and $db_obj->is_translatable()) {
+            $class = $db_obj::class;
+            $result = new $class($msg->usr);
+            $result->load_by_id($db_obj->id(), $msg);
+        }
         return $result;
     }
 
@@ -527,12 +650,38 @@ class update_put
                 ]);
             }
         } else {
-            $phr->load_by_name($name, $msg);
+            // first by the name that the page in the language of the request has shown
+            $phr_id = $this->phrase_id_in_language($name, $msg);
+            if ($phr_id != 0) {
+                $phr->load_by_id($phr_id, $msg);
+            } else {
+                $phr->load_by_name($name, $msg);
+            }
             if ($phr->id() == 0) {
                 $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);
             }
         }
         return $phr;
+    }
+
+    /**
+     * the phrase id of a name in the language of a page in another language than the default, because e.g. the
+     * calculator editor on a page in German names a phrase without id by its German name; the phrase is then read
+     * by its id, which reads the default language, so that e.g. the generated name of a triple that the message
+     * adds is built from the names in the default language
+     *
+     * @param string $name the name of the phrase as the page has shown it
+     * @param user_message $msg with the user and the language of the request
+     * @return int the phrase id of the word or triple with the name in the language or zero if none has it
+     */
+    private function phrase_id_in_language(string $name, user_message $msg): int
+    {
+        $result = 0;
+        if ($msg->lan_id != languages::DEFAULT_ID and $name != '') {
+            $phr = new phrase($msg->usr);
+            $result = $phr->load_by_name_in_language($name, $msg);
+        }
+        return $result;
     }
 
 }

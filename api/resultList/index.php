@@ -90,7 +90,7 @@ if ($db_con->is_open()) {
             api::JSON_LIST_CONTEXT_IDS => $ctx_ids,
             api::JSON_LIST_PAGE => $page
         ];
-        $cac_key = db_cache_page::api_key(result_list::class, $cac_par, $usr->id);
+        $cac_key = db_cache_page::api_key(result_list::class, $cac_par, $usr->id, $msg->lan_id);
         $cac_page = new db_cache_page();
         // each step in a section of its own, so that the time report of the frontend splits the wait for this answer
         $sys->times->switch(system_time_type::API_CACHE);

@@ -33,12 +33,16 @@
 namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_CONST . 'sources.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_mappers;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
@@ -97,6 +101,13 @@ class source_write_tests
         $src_db->load_by_id($src_ren->id(), $msg);
         $t->assert($test_name, $src_db->name(), sources::SYSTEM_TEST_RENAMED);
         $msg->reset();
+
+        // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+        $t->subheader($ts . 'translation');
+        $src_db = new source($t->usr1);
+        $src_db->load_by_name(sources::SYSTEM_TEST_ADD, $msg);
+        $txt_de = sources::SYSTEM_TEST_ADD_COM . ' ' . languages::TRANSLATE;
+        new language_write_tests()->run_description_translation($t, $src_db, $txt_de);
 
         /*
         TODO Prio 2 remove but check upfront the replacement

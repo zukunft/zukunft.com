@@ -222,11 +222,9 @@ class phrase_tests
         $wrd_company = new word($t->usr1);
         $wrd_company->set(word_names::CONST_ID, word_names::COMPANY);
         $sql_name = 'phrase_list_related';
-        $file_name = $t->resource_path . $sql_name . test_base::FILE_EXT;
         $created_sql = $phr->sql_list($wrd_company);
-        $expected_sql = $t->file($file_name);
-        $t->assert_sql($t->name . $sql_name, $created_sql, $expected_sql
-        );
+        // with an empty dialect the postgres file is used and updated if test_files::AUTO_UPDATE_TEST_FILES is set
+        $t->assert_sql_and_update($sql_name, '', $created_sql);
 
 
         // start the test section (ts)

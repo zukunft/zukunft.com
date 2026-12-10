@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+        <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+        <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+        <style>
+            :root {
+                --font-page: sans-serif;
+            }
+            :root {
+                --page-grey: #9ea09e;
+                --page-link: #385eb7;
+                --page-deep: #274b8f;
+                --page-border: #b9c6d6;
+                --page-white: #ffffff;
+                --page-rule: #dee2e6;
+                --page-panel: #f9fafb;
+                --page-input: #ccc;
+                --page-changed: #6b86c2;
+                --page-tab: #f8f9fa;
+                --page-highlight: #dbe4f5;
+                --page-shadow: rgba(0, 0, 0, 0.1);
+                --page-menu: #f0f0f0;
+                --page-faint: #aaa;
+                --page-label: #777;
+                --page-file: #6e706e;
+                --page-negative: #dc3545;
+                --page-success: #198754;
+                --page-warning: #ffc107;
+                --page-hover: #7a9fbf;
+                --page-black: black;
+                --bg: #eef2f8;
+                --surface: #ffffff;
+                --surface-2: #f6f8fc;
+                --ink: #1b2f5c;
+                --ink-2: #4b5d83;
+                --muted: #7b88a3;
+                --line: #d2dbe9;
+                --accent: #385eb7;
+                --accent-deep: #274b8f;
+                --accent-soft: #dbe4f5;
+                --shared: #8a5a07;
+                --shared-soft: #fbf0db;
+                --danger: #c23b30;
+                --danger-soft: #fbe4e1;
+                --ok: #2f7d55;
+                --ok-soft: #dff1e7;
+                --pv-text: #274b8f;
+                --pv-label: #385eb7;
+                --pv-muted: #9ea09e;
+                --pv-panel: #f9fafb;
+                --pv-border: #b9c6d6;
+                --pv-field: #ffffff;
+                --pv-rule: #dee2e6;
+                --pv-sec: #dbe4f5;
+                --pv-assumed: #6b86c2;
+                --pv-neg: #dc3545;
+                color-scheme: light;
+            }
+        </style>
+        <style>
+            .page-loading {visibility: hidden;
+                animation: page-loading-show 0s 1s forwards;}
+            @keyframes page-loading-show {to {visibility: visible;}}
+            @property --page-loading-sec {syntax: '<integer>';
+                inherits: false;
+                initial-value: 3;}
+            .page-loading-seconds {animation: page-loading-count 3597s steps(3597) 1s forwards;
+                counter-reset: page-loading-sec var(--page-loading-sec);}
+            .page-loading-seconds::after {content: counter(page-loading-sec);}
+            @keyframes page-loading-count {to {--page-loading-sec: 3600;}}
+            .page-loading-step:has(~ .page-loading-step) {display: none;}
+        </style>
+    </head>
+    <body>
+        <div class="page-loading">
+            <nav  class="navbar site-header fixed-top">
+                <a href="http://localhost/index.html" title="zukunft.com" class="navbar-brand">
+                    <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+                </a>
+            </nav>
+            <main class="main-container">
+                <p>
+                    Daten werden gesammelt … seit
+                    <span class="page-loading-seconds">
+                    </span>
+                    Sek.
+                </p>
+            </main>
+            <footer class="site-footer">
+                <p>
+                    <a href="http://localhost/http/about.php">
+                        Über
+                    </a>
+                    &middot;
+                    <a href="http://localhost/http/privacy_policy.html">
+                        Datenschutz
+                    </a>
+                    &middot; 
+Alle strukturierten Daten stehen unter der
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 Lizenz">
+                        Creative Commons CC0
+                    </a>
+                    Lizenz, sofern nicht anders angegeben, und der
+                    <a href="https://github.com/zukunft/zukunft.com">
+                        Programmcode
+                    </a>
+                    dieser Version 0.0.3.0
+unter der
+                    <a href="https://www.gnu.org/licenses/agpl.html">
+                        AGPL3
+                    </a>
+                    Lizenz.
+                </p>
+            </footer>
+        </div>
+        <style>
+            .page-loading {display: none;}
+        </style>
+        <!DOCTYPE html>
+        <html lang="de">
+            <head>
+                <meta charset="utf-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>
+                    Start view - zukunft.com
+                </title>
+                <link rel="stylesheet" href="http://localhost/external_lib/bootstrap/css/bootstrap.css">
+                <link rel="stylesheet" href="http://localhost/external_lib/fontawesome/css/all.css">
+                <link rel="stylesheet" href="http://localhost/src/main/resources/style/style_html.css">
+                <style>
+                    :root {
+                        --font-page: sans-serif;
+                    }
+                    :root {
+                        --page-grey: #9ea09e;
+                        --page-link: #385eb7;
+                        --page-deep: #274b8f;
+                        --page-border: #b9c6d6;
+                        --page-white: #ffffff;
+                        --page-rule: #dee2e6;
+                        --page-panel: #f9fafb;
+                        --page-input: #ccc;
+                        --page-changed: #6b86c2;
+                        --page-tab: #f8f9fa;
+                        --page-highlight: #dbe4f5;
+                        --page-shadow: rgba(0, 0, 0, 0.1);
+                        --page-menu: #f0f0f0;
+                        --page-faint: #aaa;
+                        --page-label: #777;
+                        --page-file: #6e706e;
+                        --page-negative: #dc3545;
+                        --page-success: #198754;
+                        --page-warning: #ffc107;
+                        --page-hover: #7a9fbf;
+                        --page-black: black;
+                        --bg: #eef2f8;
+                        --surface: #ffffff;
+                        --surface-2: #f6f8fc;
+                        --ink: #1b2f5c;
+                        --ink-2: #4b5d83;
+                        --muted: #7b88a3;
+                        --line: #d2dbe9;
+                        --accent: #385eb7;
+                        --accent-deep: #274b8f;
+                        --accent-soft: #dbe4f5;
+                        --shared: #8a5a07;
+                        --shared-soft: #fbf0db;
+                        --danger: #c23b30;
+                        --danger-soft: #fbe4e1;
+                        --ok: #2f7d55;
+                        --ok-soft: #dff1e7;
+                        --pv-text: #274b8f;
+                        --pv-label: #385eb7;
+                        --pv-muted: #9ea09e;
+                        --pv-panel: #f9fafb;
+                        --pv-border: #b9c6d6;
+                        --pv-field: #ffffff;
+                        --pv-rule: #dee2e6;
+                        --pv-sec: #dbe4f5;
+                        --pv-assumed: #6b86c2;
+                        --pv-neg: #dc3545;
+                        color-scheme: light;
+                    }
+                </style>
+            </head>
+            <body>
+                <nav  class="navbar site-header fixed-top">
+                    <a href="http://localhost/index.html" title="zukunft.com" class="navbar-brand">
+                        <img src="http://localhost/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="logo-nav">
+                    </a>
+                    <form action="http://localhost/http/view.php" class="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">
+                        <input type="hidden" name="m" value="107">
+                        <input type="hidden" name="q" value="de">
+                        <label for="kp" class="visually-hidden">
+                            Suchen
+                        </label>
+                        <input class="form-control me-2" type="search" name="pattern" id="kp" placeholder="Wort oder Formel" style="min-width: 40vw; max-width: 800px;">
+                        <button class="btn btn-outline-primary" type="submit">
+                            Zahlen abrufen
+                        </button>
+                    </form>
+                    <div class="col-md-2">
+                        <ul class="nav navbar-nav">
+                            <li class="active">
+                                <details class="view-menu">
+                                    <summary>
+                                        <i class="fas fa-edit">
+                                        </i>
+                                    </summary>
+                                    <ul>
+                                        <li class="menu-header">
+                                            Spalten und Werte
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=3&amp;dlv=0&amp;q=de" title="zeigt nur die wichtigsten Spalten der Tabelle">
+                                                wichtigste
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=3&amp;dlv=1&amp;q=de" title="zeigt die mathematische Varianz der Zahlen und nur die wichtigsten Spalten der Tabelle">
+                                                wichtigste + Varianz
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=0&amp;q=de" title="zeigt die Hauptspalten der Tabelle nämlich 15-year, 1990-2004, 5-year, Delphi method">
+                                                Hauptspalten
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;q=de" title="zeigt die mathematische Varianz der Zahlen und die Hauptspalten der Tabelle nämlich 15-year, 1990-2004, 5-year, Delphi method">
+                                                Hauptspalten + Varianz
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=1&amp;dlv=0&amp;q=de" title="zeigt auch die Nebenspalten der Tabelle nämlich 15-year, 1990-2004, 5-year, Delphi method">
+                                                Nebenspalten
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=1&amp;dlv=1&amp;q=de" title="zeigt die mathematische Varianz der Zahlen und auch die Nebenspalten der Tabelle nämlich 15-year, 1990-2004, 5-year, Delphi method">
+                                                Nebenspalten + Varianz
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=0&amp;q=de" title="zeigt alle Spalten der Tabelle nämlich 15-year, 1990-2004, 5-year, Delphi method">
+                                                alle
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=0&amp;dlv=1&amp;q=de" title="zeigt die mathematische Varianz der Zahlen und alle Spalten der Tabelle nämlich 15-year, 1990-2004, 5-year, Delphi method">
+                                                alle + Varianz
+                                            </a>
+                                        </li>
+                                        <li class="menu-header">
+                                            Darstellung
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dld=bordered&amp;q=de">
+                                                mit Linien und Hintergrund
+                                            </a>
+                                        </li>
+                                        <li class="menu-header">
+                                            als
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dla=chart&amp;q=de" title="zeigt die Werte nur als grafisches Diagramm">
+                                                Diagramm
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dla=table_chart&amp;q=de" title="zeigt die Werte als Tabelle und dazu das grafische Diagramm">
+                                                Tabelle + Diagramm
+                                            </a>
+                                        </li>
+                                        <li class="menu-header">
+                                            alternative Ansichten
+                                        </li>
+                                        <li class="d-flex">
+                                            <a href="http://localhost/http/view.php?m=3&amp;id=0&amp;q=de" title="&#039;&#039; mit der Ansicht &#039;Word (default)&#039; anzeigen">
+                                                Word (default)
+                                            </a>
+                                            <a href="http://localhost/http/view.php?m=48&amp;id=0&amp;d=3&amp;q=de" title="&#039;&#039; so anpassen, dass es immer mit der Ansicht &#039;Word (default)&#039; angezeigt wird">
+                                                <i class="fas fa-shuffle">
+                                                </i>
+                                            </a>
+                                        </li>
+                                        <li class="d-flex">
+                                            <a href="http://localhost/http/view.php?m=23&amp;id=0&amp;q=de" title="&#039;&#039; mit der Ansicht &#039;Word (detail)&#039; anzeigen">
+                                                Word (detail)
+                                            </a>
+                                            <a href="http://localhost/http/view.php?m=48&amp;id=0&amp;d=23&amp;q=de" title="&#039;&#039; so anpassen, dass es immer mit der Ansicht &#039;Word (detail)&#039; angezeigt wird">
+                                                <i class="fas fa-shuffle">
+                                                </i>
+                                            </a>
+                                        </li>
+                                        <li class="d-flex">
+                                            <a href="http://localhost/http/view.php?m=31&amp;id=0&amp;q=de" title="&#039;&#039; mit der Ansicht &#039;Word (range)&#039; anzeigen">
+                                                Word (range)
+                                            </a>
+                                            <a href="http://localhost/http/view.php?m=48&amp;id=0&amp;d=31&amp;q=de" title="&#039;&#039; so anpassen, dass es immer mit der Ansicht &#039;Word (range)&#039; angezeigt wird">
+                                                <i class="fas fa-shuffle">
+                                                </i>
+                                            </a>
+                                        </li>
+                                        <li class="d-flex">
+                                            <a href="http://localhost/http/view.php?m=39&amp;id=0&amp;q=de" title="&#039;&#039; mit der Ansicht &#039;Word (detail with range)&#039; anzeigen">
+                                                Word (detail with range)
+                                            </a>
+                                            <a href="http://localhost/http/view.php?m=48&amp;id=0&amp;d=39&amp;q=de" title="&#039;&#039; so anpassen, dass es immer mit der Ansicht &#039;Word (detail with range)&#039; angezeigt wird">
+                                                <i class="fas fa-shuffle">
+                                                </i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="?view=more&amp;q=de" title="weitere Ansichten zeigen z.B. Start view, Table, Triple (default)">
+                                                ... mehr
+                                            </a>
+                                        </li>
+                                        <li class="menu-header">
+                                            anpassen
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=85&amp;id=1&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="den Ansichtseditor öffnen, um diese Ansicht anzupassen">
+                                                diese Ansicht ändern
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=84&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="einen neuen benannten Ansichtseditor erstellen">
+                                                Ansicht hinzufügen
+                                            </a>
+                                        </li>
+                                        <li class="menu-header">
+                                            Im- und Export
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlx=1&amp;q=de">
+                                                als CSV exportieren
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details class="lang-menu">
+                                    <summary>
+                                        <i class="fas fa-globe">
+                                        </i>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=en">
+                                                English
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=en_us">
+                                                US English
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=de" title="German">
+                                                Deutsch
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=it" title="Italian">
+                                                Italiano
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=fr" title="French">
+                                                Français
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=es" title="Spanish">
+                                                Español
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=zh" title="Chinese">
+                                                漢語
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=1&amp;q=ar" title="Arabic">
+                                                العربية
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=language_select&amp;q=de">
+                                                ... mehr
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </details>
+                                <details class="user-menu">
+                                    <summary>
+                                        <i class="fas fa-user-circle">
+                                        </i>
+                                    </summary>
+                                    <ul>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=11&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de">
+                                                Anmelden
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/http/view.php?m=13&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de">
+                                                Registrieren
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="http://localhost/settings?9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1">
+                                                Einstellungen
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </details>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                <main class="main-container">
+                    <div class="container text-center">
+                        <h4>
+                            <a href="http://localhost/http/view.php?m=4&amp;id=197&amp;q=de" title="here more a personal issue (wikipedia does not really match)">
+                                globales Problems
+                            </a>
+                        </h4>
+                    </div>
+                    <p>
+                        This is a priority list of the biggest global issues to solve. You can adjust the underlying assumptions if you think, this list is not correct by digging into the calculations and change the numbers. At the moment you first need to login so that your assumption can be saved without direct influencing the list for other users. if you think, the list is fine, the suggestion is to help solving the issues with the suggested solutions.
+                    </p>
+                    <table class="table">
+                        <tr>
+                            <th>
+                            </th>
+                            <th>
+                                <a href="http://localhost/http/view.php?m=4&amp;id=241&amp;q=de" title="covering the fifteen years after the event">
+                                    15-year
+                                </a>
+                                in
+                                <a href="http://localhost/http/view.php?m=3&amp;id=371&amp;q=de" title="a monetary measure of the market value of all the final goods and services produced and rendered in a specific time period by a country.">
+                                    GDP
+                                </a>
+                                <a href="http://localhost/http/view.php?m=3&amp;id=227&amp;q=de" title="A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.">
+                                    percent
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-241.numeric_asc&amp;q=de" title="nach dieser Spalte sortieren, die kleinste Zahl oder der erste Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-up">
+                                    </i>
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-241.numeric_desc&amp;q=de" title="nach dieser Spalte sortieren, die grösste Zahl oder der letzte Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-down">
+                                    </i>
+                                </a>
+                            </th>
+                            <th>
+                                <a href="http://localhost/http/view.php?m=4&amp;id=2105&amp;q=de">
+                                    1990-2004
+                                </a>
+                                in
+                                <a href="http://localhost/http/view.php?m=3&amp;id=227&amp;q=de" title="A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.">
+                                    percent
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-2105.numeric_asc&amp;q=de" title="nach dieser Spalte sortieren, die kleinste Zahl oder der erste Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-up">
+                                    </i>
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-2105.numeric_desc&amp;q=de" title="nach dieser Spalte sortieren, die grösste Zahl oder der letzte Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-down">
+                                    </i>
+                                </a>
+                            </th>
+                            <th>
+                                <a href="http://localhost/http/view.php?m=4&amp;id=240&amp;q=de" title="covering the five years after the event">
+                                    5-year
+                                </a>
+                                in
+                                <a href="http://localhost/http/view.php?m=3&amp;id=371&amp;q=de" title="a monetary measure of the market value of all the final goods and services produced and rendered in a specific time period by a country.">
+                                    GDP
+                                </a>
+                                <a href="http://localhost/http/view.php?m=3&amp;id=227&amp;q=de" title="A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.">
+                                    percent
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-240.numeric_asc&amp;q=de" title="nach dieser Spalte sortieren, die kleinste Zahl oder der erste Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-up">
+                                    </i>
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-240.numeric_desc&amp;q=de" title="nach dieser Spalte sortieren, die grösste Zahl oder der letzte Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-down">
+                                    </i>
+                                </a>
+                            </th>
+                            <th>
+                                <a href="http://localhost/http/view.php?m=4&amp;id=260&amp;q=de" title="structured, iterative and anonymised consultation of experts, in a real time variant used to let transparent consensus building set the direction instead of the emotional impulse (concept paper section 4)">
+                                    Delphi method
+                                </a>
+                                in
+                                <a href="http://localhost/http/view.php?m=3&amp;id=227&amp;q=de" title="A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100.">
+                                    percent
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-260.numeric_asc&amp;q=de" title="nach dieser Spalte sortieren, die kleinste Zahl oder der erste Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-up">
+                                    </i>
+                                </a>
+                                <a href="http://localhost/http/view.php?m=1&amp;dls=20&amp;dlc=2&amp;dlv=1&amp;dlo=-260.numeric_desc&amp;q=de" title="nach dieser Spalte sortieren, die grösste Zahl oder der letzte Name zuoberst" class="sort-icon">
+                                    <i class="fas fa-sort-down">
+                                    </i>
+                                </a>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=4&amp;id=249&amp;q=de" title="incomplete or one sided information used as the basis for political and social decisions (concept paper section 4)">
+                                    biased information
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=4&amp;id=1160&amp;q=de" title="the number that the centre of an estimate is multiplied by to get one bound of its probability range; each bound has its own factor, because a range can be asymmetric, e.g. if one side is limited by a zero level">
+                                    probability range factor
+                                </a>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=5&amp;id=G6-22-1t-1C-1X_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de">
+                                    250 %
+                                </a>
+                                <sup>
+                                    <span class="grey" title="die Quelle dieser Zahl fehlt" data-toggle="tooltip">
+                                        -
+                                    </span>
+                                </sup>
+                                ,
+                                <a href="http://localhost/http/view.php?m=5&amp;id=G6-22-1t-1D-1X_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de">
+                                    40 %
+                                </a>
+                                <sup>
+                                    <span class="grey" title="die Quelle dieser Zahl fehlt" data-toggle="tooltip">
+                                        -
+                                    </span>
+                                </sup>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=3&amp;id=1422&amp;q=de">
+                                    Brazil
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=4&amp;id=2113&amp;q=de" title="without a direct say of the service users in the budget less money goes to the basic services they need, such as health and sanitation">
+                                    budget misallocation due to citizen participation
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=4&amp;id=2099&amp;q=de">
+                                    budget share
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=343&amp;q=de" title="a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.">
+                                    health
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=4&amp;id=1623&amp;q=de" title="citizens decide directly on part of the local budget">
+                                    participatory budgeting
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=1593&amp;q=de" title="toilets and sewage for every household">
+                                    sanitation
+                                </a>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=5&amp;id=V%2F-Ut-Un-NL-1C-1X_3L_KC_Mt_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Gonçalves (2014)
+https://doi.org/10.1016/j.worlddev.2013.01.009">
+                                    3 %
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=5&amp;id=V%2F-Ut-Un-NL-1D-1X_3L_KC_Mt_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Gonçalves (2014)
+https://doi.org/10.1016/j.worlddev.2013.01.009">
+                                    2 %
+                                </a>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=3&amp;id=334&amp;q=de" title="the symbol used in formulas for ordinary least squares">
+                                    OLS
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=335&amp;q=de" title="the period following an event, in which its consequences are measured">
+                                    aftermath
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=370&amp;q=de" title="measured over one year">
+                                    annual
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=372&amp;q=de" title="downward change of a quantity over a period">
+                                    decline
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=327&amp;q=de" title="a range of political stances that emphasise the idea of the common people and often contrast this group against a privileged elite.">
+                                    populism
+                                </a>
+                            </td>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=5&amp;id=1l-1X_35_3C_3D_3m_3n_3o_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Populist Leaders and the Economy (American Economic Review 2023)
+https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf">
+                                    -1.04 %
+                                </a>
+                                (
+                                <a href="http://localhost/http/view.php?m=5&amp;id=1l-1D-1X_35_3C_3D_3m_3n_3o_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Populist Leaders and the Economy (American Economic Review 2023)
+https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf">
+                                    -1.25 %
+                                </a>
+                                –
+                                <a href="http://localhost/http/view.php?m=5&amp;id=1l-1C-1X_35_3C_3D_3m_3n_3o_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Populist Leaders and the Economy (American Economic Review 2023)
+https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf">
+                                    -0.87 %
+                                </a>
+                                )
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=5&amp;id=1k-1X_35_3C_3D_3m_3n_3o_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Populist Leaders and the Economy (American Economic Review 2023)
+https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf">
+                                    -0.97 %
+                                </a>
+                                (
+                                <a href="http://localhost/http/view.php?m=5&amp;id=1k-1D-1X_35_3C_3D_3m_3n_3o_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Populist Leaders and the Economy (American Economic Review 2023)
+https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf">
+                                    -1.16 %
+                                </a>
+                                –
+                                <a href="http://localhost/http/view.php?m=5&amp;id=1k-1C-1X_35_3C_3D_3m_3n_3o_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de" title="Populist Leaders and the Economy (American Economic Review 2023)
+https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf">
+                                    -0.81 %
+                                </a>
+                                )
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="http://localhost/http/view.php?m=4&amp;id=249&amp;q=de" title="incomplete or one sided information used as the basis for political and social decisions (concept paper section 4)">
+                                    biased information
+                                </a>
+                                ,
+                                <a href="http://localhost/http/view.php?m=3&amp;id=340&amp;q=de" title="Decision-making is the process of making choices by identifying a decision, gathering information, and assessing alternative resolutions.">
+                                    decisions
+                                </a>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                            </td>
+                            <td title="assumed">
+                                <a href="http://localhost/http/view.php?m=5&amp;id=22-1t-1X_3I_4K_&amp;9m=1&amp;9dls=20&amp;9dlc=2&amp;9dlv=1&amp;q=de">
+                                    -15 %
+                                </a>
+                                <sup>
+                                    <span class="grey" title="angenommen: eine Schätzung ohne direkte Beobachtung" data-toggle="tooltip">
+                                        a
+                                    </span>
+                                </sup>
+                            </td>
+                        </tr>
+                    </table>
+                </main>
+                <!--usr_msg-->
+                <footer class="site-footer">
+                    <p>
+                        <a href="http://localhost/http/about.php">
+                            Über
+                        </a>
+                        &middot;
+                        <a href="http://localhost/http/privacy_policy.html">
+                            Datenschutz
+                        </a>
+                        &middot; 
+Alle strukturierten Daten stehen unter der
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 Lizenz">
+                            Creative Commons CC0
+                        </a>
+                        Lizenz, sofern nicht anders angegeben, und der
+                        <a href="https://github.com/zukunft/zukunft.com">
+                            Programmcode
+                        </a>
+                        dieser Version 0.0.3.0
+unter der
+                        <a href="https://www.gnu.org/licenses/agpl.html">
+                            AGPL3
+                        </a>
+                        Lizenz.
+                    </p>
+                </footer>
+            </body>
+        </html>

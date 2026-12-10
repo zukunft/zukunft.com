@@ -98,7 +98,7 @@ if ($db_con->is_open()) {
             url_var::PATTERN => $pattern,
             url_var::VERB => $vrb_id
         ];
-        $cac_key = db_cache_page::api_key(phrase_list::class, $cac_par, $usr->id);
+        $cac_key = db_cache_page::api_key(phrase_list::class, $cac_par, $usr->id, $msg->lan_id);
         $cac_page = new db_cache_page();
         $result = $cac_page->json_by_key($cac_key, $msg);
     }

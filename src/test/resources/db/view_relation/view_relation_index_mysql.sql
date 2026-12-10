@@ -16,4 +16,5 @@ ALTER TABLE view_relations
 
 ALTER TABLE user_view_relations
     ADD KEY user_view_relations_view_relation_idx (view_relation_id),
-    ADD KEY user_view_relations_user_idx (user_id);
+    ADD KEY user_view_relations_user_idx (user_id),
+    ADD KEY user_view_relations_language_idx (language_id);

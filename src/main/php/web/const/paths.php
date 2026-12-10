@@ -62,6 +62,7 @@ class paths
     const string MODEL_GROUP = self::MODEL . 'group' . DIRECTORY_SEPARATOR;
     const string MODEL_HELPER = self::MODEL . 'helper' . DIRECTORY_SEPARATOR;
     const string MODEL_IMPORT = self::MODEL . 'import' . DIRECTORY_SEPARATOR;
+    const string MODEL_LANGUAGE = self::MODEL . 'language' . DIRECTORY_SEPARATOR;
     const string MODEL_LOG = self::MODEL . 'log' . DIRECTORY_SEPARATOR;
     const string MODEL_LOG_TEXT = self::MODEL . 'log_text' . DIRECTORY_SEPARATOR;
     const string MODEL_PHRASE = self::MODEL . 'phrase' . DIRECTORY_SEPARATOR;

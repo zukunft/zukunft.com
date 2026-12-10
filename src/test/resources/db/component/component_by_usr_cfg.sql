@@ -17,4 +17,5 @@ PREPARE component_by_usr_cfg (bigint, bigint) AS
                protect_id
           FROM user_components
          WHERE component_id = $1
-           AND user_id = $2;
+           AND user_id = $2
+           AND language_id = 1;

@@ -66,6 +66,8 @@ include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::SHARED_CONST . 'rest_ctrl.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'api.php';
@@ -89,6 +91,8 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -291,14 +295,23 @@ class db_cache_page extends db_object_seq_id
      * @param string $class the class of the api e.g. result_list::class for the resultList api
      * @param array $par every request parameter that changes the json message, as url var => value
      * @param int $usr_id the requesting user, because the json differs by the user sandbox and permissions
+     * @param int $lan_id the language of the request, because the json names the objects in it e.g.
+     *                    'resultList?phrase_ids=-134%2C-186&language=de&u=3'; the default language adds nothing,
+     *                    so that its key stays the key of a request without language
      * @return string the key that ends with the user like a personal page, so that del_by_user drops it
      */
-    static function api_key(string $class, array $par, int $usr_id): string
+    static function api_key(string $class, array $par, int $usr_id, int $lan_id = languages::DEFAULT_ID): string
     {
+        global $sys;
+
         $lib = new library();
         $api_name = $lib->class_to_api_route($class);
         // a zero is a used parameter, so only the empty string is filtered
         $used_par = array_filter($par, fn($val) => $val !== '');
+        // before the user, which ends the key
+        if ($lan_id != languages::DEFAULT_ID) {
+            $used_par[rest_ctrl::LANGUAGE] = $sys->typ_lst->lan->code_id($lan_id) ?? (string)$lan_id;
+        }
         return $api_name . url_var::PAR . http_build_query($used_par) . self::user_key($usr_id);
     }
 

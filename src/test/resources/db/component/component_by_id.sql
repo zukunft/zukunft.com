@@ -25,4 +25,5 @@ PREPARE component_by_id (bigint, bigint) AS
           FROM components s
      LEFT JOIN user_components u ON s.component_id = u.component_id
                                 AND u.user_id = $1
+                                AND u.language_id = 1
          WHERE s.component_id = $2;

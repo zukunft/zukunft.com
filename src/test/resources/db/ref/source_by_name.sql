@@ -17,5 +17,6 @@ PREPARE source_by_name (bigint, text) AS
           FROM sources s
      LEFT JOIN user_sources u ON s.source_id = u.source_id
                              AND u.user_id = $1
+                             AND u.language_id = 1
          WHERE (u.source_name = $2 OR (s.source_name = $2
            AND u.source_name IS NULL));

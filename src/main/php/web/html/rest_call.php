@@ -222,6 +222,26 @@ class rest_call
     }
 
     /**
+     * add the language of the page url to the url of an api call of any method, so that the backend answers in
+     * this language (see user_message::set_language_by_code_id); in the url, because a put sends its data as json body
+     * @param string $url the url of the api call with the url vars of a get or delete call
+     * @param user_message $msg with the language of the page url
+     * @return string the url with the language; unchanged if the page url names no language
+     */
+    function url_with_language(string $url, user_message $msg): string
+    {
+        $result = $url;
+        if ($msg->lan != null) {
+            $sep = url_var::PAR;
+            if (str_contains($url, url_var::PAR)) {
+                $sep = url_var::ADD;
+            }
+            $result .= $sep . http_build_query([rest_ctrl::LANGUAGE => $msg->lan]);
+        }
+        return $result;
+    }
+
+    /**
      * create and execute an api post call add an object to the database based on the given json
      *
      * @param string $class the frontend class name that should be loaded
@@ -276,8 +296,31 @@ class rest_call
         $api_name = $this->class_to_api_name($class);
         $url = $html->url_api($api_name, []);
         $json_str = $this->api_call($method, $url, $data, $msg, [], $step_name);
-        $json_msg = json_decode($json_str, true);
+        $json_msg = self::json_of_answer($json_str, $api_name, $msg);
         return $ctrl->check_api_msg($json_msg);
+    }
+
+    /**
+     * @param string $answer the answer of the backend without its status lines and its time
+     * @param string $api_name the name of the api e.g. valueList, which the message to the user names
+     * @param user_message $msg to which a warning is added if an answer that is not empty is no json object or list
+     * @return array|null the answer as an array or null if it is empty or cannot be read
+     */
+    static function json_of_answer(string $answer, string $api_name, user_message $msg): ?array
+    {
+        $result = json_decode($answer, true);
+        if (!is_array($result)) {
+            $result = null;
+            // e.g. a status line behind the answer, which would else drop the data of the page silently;
+            // a warning, because the data missing on the page must not stop e.g. the save of the same request
+            if ($answer != '') {
+                $msg->add_with_severity(msg_id::API_ANSWER_UNREADABLE, [
+                    msg_id::VAR_REQUEST => $api_name,
+                    msg_id::VAR_ERROR_TEXT => json_last_error_msg()
+                ], msg_id::WARNING);
+            }
+        }
+        return $result;
     }
 
     /**
@@ -590,6 +633,7 @@ class rest_call
                 $url = sprintf("%s?%s", $url, http_build_query($data));
 
         }
+        $url = $this->url_with_language($url, $msg);
 
         // send the anti csrf token of the session so that the api write calls pass
         // the csrf check of the backend (see server_guard::csrf_token_valid)

@@ -32,8 +32,17 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit_write;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+
+include_once paths::SHARED_CONST . 'refs.php';
+include_once paths::SHARED_ENUM . 'languages.php';
+include_once test_paths::UNIT_WRITE . 'language_write_tests.php';
+
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\refs;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -83,6 +92,11 @@ class ref_write_tests
             $result = $ref2->predicate_name();
             $target = ref_types::WIKIDATA;
             $t->assert('ref->load_object type', $result, $target, $t::TIMEOUT_LIMIT_PAGE_LONG);
+
+            // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+            $t->subheader($ts . 'translation');
+            $txt_de = refs::TEST_DESCRIPTION_CHANGED . ' ' . languages::TRANSLATE;
+            new language_write_tests()->run_description_translation($t, $ref2, $txt_de);
         }
 
         // cleanup of ref specific tests: the ref first, because the word delete keeps the ref

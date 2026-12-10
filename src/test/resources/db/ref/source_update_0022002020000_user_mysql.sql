@@ -5,4 +5,5 @@ PREPARE source_update_0022002020000_user FROM
             source_type_id = ?,
             `url`          = ?
       WHERE source_id = ?
-        AND user_id = ?';
+        AND user_id = ?
+        AND language_id = 1';

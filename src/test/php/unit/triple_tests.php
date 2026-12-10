@@ -16,8 +16,11 @@ include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'triple_fields.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED . 'url_var.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_phrases.php';
 include_once test_paths::CREATE . 'test_users.php';
@@ -26,6 +29,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -41,8 +45,10 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\impacts;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
@@ -94,6 +100,35 @@ class triple_tests
         $t->assert_sql_by_name($sc, $trp);
         $t->assert_sql_by_link($sc, $trp);
         $this->assert_sql_by_name_generated($sc, $trp, $t);
+
+        // the texts in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        $t->subheader($ts . 'sql read in a language');
+        $sc_lan = new sql_creator();
+        $sc_lan->set_language(languages::TRANSLATE_ID);
+        $lan_ext = sql_creator::SEP . sql_creator::LAN;
+        $trp = new triple($t->usr1);
+        $t->assert_sql_by_id($sc_lan, $trp);
+        $t->assert_sql_by_name($sc_lan, $trp);
+        $t->assert_sql_by_link($sc_lan, $trp);
+        $test_name = 'a triple in a language has an own statement';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
+        $t->assert_text_contains($test_name, $qp->name, $lan_ext);
+        $test_name = '... that says if the name has been found in the language';
+        $t->assert_text_contains($test_name, $qp->sql, triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
+        // negative: one flag per row, because only the flag of the name is read (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = '... but not for the given name';
+        $t->assert_text_not_contains($test_name, $qp->sql, triple_fields::FLD_NAME_GIVEN . sql_creator::FLD_EXT_TRANSLATED);
+        // negative: the default language builds the statement of today
+        $test_name = 'a triple in the default language reads as before';
+        $sc_def = new sql_creator();
+        $sc_def->set_language(languages::DEFAULT_ID);
+        $qp_def = $trp->load_sql_by_id($sc_def, $trp->id());
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $trp->load_sql_by_id($sc, $trp->id());
+        $t->assert($test_name, $qp_def->sql, $qp->sql);
+        $test_name = '... with the name of today';
+        $t->assert($test_name, $qp_def->name, $qp->name);
 
         $t->subheader($ts . 'sql read standard and user changes by id');
         $trp = new triple($t->usr1);
@@ -158,9 +193,9 @@ class triple_tests
         $t->assert_link_guard($sc, $trp, ['from' => $trp_from, 'verb' => $trp_verb, 'to' => $trp_to]);
 
         $t->subheader($ts . 'sql delete');
-        $t->assert_sql_delete($sc, $trp);
         $t->assert_sql_delete($sc, $trp, [sql_type::USER]);
-        // is covered already by the horizontal tests
+        // is covered already by the horizontal tests, also without log, because an object with translations is always
+        // deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         //$t->assert_sql_delete($sc, $trp, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $trp, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $trp, [sql_type::EXCLUDE]);
@@ -173,6 +208,38 @@ class triple_tests
         $trp_new = $t_trp->triple_filled_add_name();
         $is_used = $trp_new->used_by_data($msg);
         $t->assert_false($test_name, $is_used);
+
+        // a translation is the user row of its language with the language in the change log
+        // an own sql creator, because a write sets the language of the creator to the one of the object
+        $t->subheader($ts . 'sql write of a translation');
+        $sc_trl = new sql_creator();
+        $trp = $t_trp->triple();
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $trp->name() . ' ' . languages::TRANSLATE;
+        $trp_de = $trp->translation_object($trl);
+        $t->assert_sql_insert($sc_trl, $trp_de, [sql_type::LOG, sql_type::USER]);
+        $trl_chg = clone $trl;
+        $trl_chg->description = triple_names::MATH_CONST_COM . ' ' . languages::TRANSLATE;
+        $trp_de_chg = $trp->translation_object($trl_chg);
+        $t->assert_sql_update($sc_trl, $trp_de_chg, $trp_de, [sql_type::LOG, sql_type::USER]);
+        $t->assert_sql_delete($sc_trl, $trp_de, [sql_type::LOG, sql_type::USER]);
+        $test_name = 'the translations of all users of a triple are loaded together';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $t->assert_qp($trp->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $sc_trl->reset(sql_db::MYSQL);
+        $t->assert_qp($trp->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $test_name = 'the translated name of a triple is its given name in the language';
+        $t->assert($test_name, $trp_de->name_given(), $trl->name);
+        $test_name = '... and the translation keeps the linked phrases for the change log';
+        $t->assert($test_name, $trp_de->from_id(), $trp->from_id());
+        // negative: a translation of only the description does not set a name
+        $test_name = 'a translation of only the description has no given name';
+        $trl_com = new translation(languages::TRANSLATE_ID);
+        $trl_com->description = $trl_chg->description;
+        $trp_de_com = $trp->translation_object($trl_com);
+        $t->assert_null($test_name, $trp_de_com->name_given());
+        $test_name = 'a triple has texts to translate';
+        $t->assert_true($test_name, $trp->is_translatable());
 
         $t->subheader($ts . 'view base object handling');
         $trp = $t_trp->triple_filled_add_name();
@@ -885,6 +952,87 @@ class triple_tests
         $trp_in->import_mapper($json_ex, new user_message($t->usr_system), new data_object($t->usr_system));
         $t->assert($ts . 'import reads the impact', $trp_in->impact, impacts::HIGH);
 
+        // the translations of a triple are imported like the ones of a word (docs/llm/json_structure.md)
+        $t->subheader($ts . 'import of the translations');
+        $name_de = triple_names::MATH_CONST . ' ' . languages::TRANSLATE;
+        $trp_json = [
+            json_fields::EX_FROM => word_names::CONST_NAME,
+            json_fields::EX_VERB => verbs::PART_NAME,
+            json_fields::EX_TO => word_names::MATH
+        ];
+        $test_name = 'the import reads the translated name of a triple';
+        $imp_msg = new user_message($t->usr1);
+        $trp_in = new triple($t->usr1);
+        $trp_json[json_fields::TRANSLATIONS] = [languages::TRANSLATE => [json_fields::NAME => $name_de]];
+        $trp_in->import_mapper($trp_json, $imp_msg, new data_object($t->usr1));
+        $t->assert($test_name, $trp_in->trl_lst?->get(languages::TRANSLATE_ID)?->name, $name_de);
+        $test_name = '... without a message about the translation';
+        $t->assert_text_not_contains($test_name, $imp_msg->text(), $name_de);
+        $test_name = '... and the name of the triple stays the generated name in the default language';
+        $t->assert_text_not_contains($test_name, $trp_in->name(), languages::TRANSLATE);
+        // negative: an unknown language code and the default language are reported and not imported
+        $test_name = 'a translation of a triple to an unknown language code is reported';
+        $unknown_code = 'xx';
+        $imp_msg = new user_message($t->usr1);
+        $trp_in = new triple($t->usr1);
+        $trp_json[json_fields::TRANSLATIONS] = [$unknown_code => [json_fields::NAME => $name_de]];
+        $trp_in->import_mapper($trp_json, $imp_msg, new data_object($t->usr1));
+        $t->assert_text_contains($test_name, $imp_msg->text(), $unknown_code);
+        $test_name = '... and not added';
+        $t->assert_true($test_name, $trp_in->trl_lst?->is_empty());
+        $test_name = 'a translation of a triple to the default language is reported';
+        $imp_msg = new user_message($t->usr1);
+        $trp_in = new triple($t->usr1);
+        $trp_json[json_fields::TRANSLATIONS] = [languages::DEFAULT => [json_fields::NAME => $name_de]];
+        $trp_in->import_mapper($trp_json, $imp_msg, new data_object($t->usr1));
+        $t->assert_false($test_name, $imp_msg->is_ok());
+
+        // the generated name in a language: the from and to in the language and the verb from the translation file
+        $t->subheader($ts . 'generated name in a language');
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $mtr_de = new Translator(languages::TRANSLATE);
+        $from_de = word_names::CONST_NAME . ' ' . languages::TRANSLATE;
+        $to_de = word_names::MATH . ' ' . languages::TRANSLATE;
+        $trp = $t_trp->triple_link_only();
+        $trp->get_from()->set_name($from_de);
+        $trp->get_to()->set_name($to_de);
+        $test_name = 'the generated German name of a triple uses the German verb';
+        $vrb_de = $mtr_de->txt(msg_id::VERB_NAME_CONTAINS);
+        $name_de = $from_de . ' ' . $vrb_de . ' ' . $to_de;
+        $t->assert($test_name, $trp->generate_name_in_language(languages::TRANSLATE_ID, $msg_de), $name_de);
+        // negative: the default language uses the name of the verb
+        $test_name = '... but the default language the name of the verb';
+        $t->assert($test_name, $trp->generate_name(), $from_de . ' ' . verbs::PART_NAME . ' ' . $to_de);
+        $test_name = 'the verb "is a" is not part of the generated name, also not in German';
+        $trp_is = $t_trp->triple_link_only();
+        $trp_is->set_verb(new test_verbs($t)->verb_is());
+        $trp_is->get_from()->set_name($from_de);
+        $trp_is->get_to()->set_name($to_de);
+        $name_is_de = $from_de . ' (' . $to_de . ')';
+        $t->assert($test_name, $trp_is->generate_name_in_language(languages::TRANSLATE_ID, $msg_de), $name_is_de);
+        $msg_de->reset();
+
+        // the generated name in a language is not stored, so the search by name splits it into the from, the verb and
+        // the to (docs/llm/log/2026-12-09_language_L4d.md); a part is "<from>|<verb id>|<to>" for the compare
+        $t->subheader($ts . 'parts of a generated name in a language');
+        $test_name = 'a generated German name is split at the German name of the verb';
+        $part = $from_de . '|' . verbs::PART_ID . '|' . $to_de;
+        $part_lst = $this->name_parts_text($trp->generated_name_parts($name_de, languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $part_lst, $part);
+        $test_name = '... and the German name of the verb "is a" at the bracket';
+        $part_is = $from_de . '|' . $sys->typ_lst->vrb->id(verbs::IS) . '|' . $to_de;
+        $part_lst = $this->name_parts_text($trp->generated_name_parts($name_is_de, languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $part_lst, $part_is);
+        // negative: the name of the verb in the default language is not the verb of a German name
+        $test_name = 'a German name with the verb in the default language is not split at the verb';
+        $name_mixed = $from_de . ' ' . verbs::PART_NAME . ' ' . $to_de;
+        $part_lst = $this->name_parts_text($trp->generated_name_parts($name_mixed, languages::TRANSLATE_ID));
+        $t->assert_text_not_contains($test_name, $part_lst, $part);
+        $test_name = 'a name without verb and without bracket has no parts';
+        $part_lst = $this->name_parts_text($trp->generated_name_parts(word_names::MATH, languages::TRANSLATE_ID));
+        $t->assert($test_name, $part_lst, '');
+
 
         $test_name = 'check if database would not be updated if only the name is given in import';
         $in_trp = $t_trp->triple_name_only();
@@ -929,6 +1077,19 @@ class triple_tests
             $qp = $trp->load_sql_by_name_generated($sc, 'System test', $trp::class);
             $t->assert_qp($qp, $sc->db_type);
         }
+    }
+
+    /**
+     * @param array $parts the parts of a generated name as triple::generated_name_parts returns them
+     * @return string one line "<from>|<verb id>|<to>" per part, so that an assert shows all parts that have been found
+     */
+    private function name_parts_text(array $parts): string
+    {
+        $lines = [];
+        foreach ($parts as $part) {
+            $lines[] = implode('|', $part);
+        }
+        return implode("\n", $lines);
     }
 
 }

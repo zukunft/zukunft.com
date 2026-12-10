@@ -119,6 +119,8 @@ class sql
     const string UNION = 'UNION';
     const string UNION_ALL = 'UNION ALL';
     const string IN = 'IN';
+    // e.g. that no other row has a translation with the same name (sql_creator::where_no_translation_of_default_name)
+    const string NOT_EXISTS = 'NOT EXISTS';
     const string ANY = '= ANY';
     // to add a value to the database value of a field e.g. to count requests (see sql_par_field::increment)
     const string PLUS = '+';

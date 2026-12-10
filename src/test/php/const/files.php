@@ -34,6 +34,7 @@ namespace Zukunft\ZukunftCom\test\php\const;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\shared\api;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\test\php\unit_read\term_read_tests;
 
@@ -373,7 +374,8 @@ class files
     // the folder of the static forward pages of the pinned views of config.yaml, each named by its
     // url name, which the test run rewrites from the url of config.yaml (see base_ui_tests)
     CONST string PINNED_PAGE_PATH = test_paths::DOCROOT . DIRECTORY_SEPARATOR;
-    // the static start page with the links to the pinned views, which the test run rewrites
+    // the static start page with the links to the pinned views, which the test run rewrites, and the template of the
+    // start page of each other language (start_page_file)
     CONST string START_PAGE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'index' . self::HTML;
     // the folder of the static pages that the server shows without the php frontend e.g. the reject
     // page of a blocked ip address (see server_guard)
@@ -508,6 +510,10 @@ class files
     CONST string IMPORT_VALUE_SOURCE_NOT_A_NAME = test_paths::IMPORT_INCONSISTENCY . 'value_source_not_a_name';
     CONST string IMPORT_REFS_NOT_A_LIST = test_paths::IMPORT_INCONSISTENCY . 'phrase_refs_not_a_list';
     CONST string IMPORT_VERSION_NEWER_TEST = test_paths::IMPORT_INCONSISTENCY . 'version_newer_test' . self::JSON;
+    // a json key given twice, which the import refuses before the decode keeps only the last of the two
+    CONST string IMPORT_TRANSLATION_LANGUAGE_DOUBLE = test_paths::IMPORT_INCONSISTENCY . 'translation_language_double' . self::JSON;
+    // a word with a translation and one without, for the round trip of import, export and compare
+    CONST string IMPORT_TRANSLATIONS = test_paths::IMPORT_UNIT . 'translations' . self::JSON;
     CONST string IMPORT_TRIPLE_LINK_RENAME_1 = test_paths::IMPORT . 'triple_link_rename_1';
     CONST string IMPORT_TRIPLE_LINK_RENAME_2 = test_paths::IMPORT . 'triple_link_rename_2';
     CONST string IMPORT_TRIPLE_DESCRIPTION_1 = test_paths::IMPORT . 'triple_description_1';
@@ -882,4 +888,19 @@ class files
         self::CLEAN_CHECK_COMPONENTS,
         self::CLEAN_CHECK_CHANGES,
     );
+
+
+    /*
+     * functions
+     */
+
+    /**
+     * @param string $lan the code id of the language of the start page e.g. "de"
+     * @return string the path of the static start page that the test run writes in the language from the template
+     *                START_PAGE e.g. index_de.html, and START_PAGE itself for the default language
+     */
+    static function start_page_file(string $lan): string
+    {
+        return test_paths::DOCROOT . DIRECTORY_SEPARATOR . html_base::start_page_file_name($lan);
+    }
 }

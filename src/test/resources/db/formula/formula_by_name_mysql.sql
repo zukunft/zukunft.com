@@ -19,5 +19,6 @@ PREPARE formula_by_name FROM
           FROM formulas s
      LEFT JOIN user_formulas u ON s.formula_id = u.formula_id
                               AND u.user_id = ?
+                              AND u.language_id = 1
          WHERE (u.formula_name = ? OR (s.formula_name = ?
            AND u.formula_name IS NULL))';

@@ -103,6 +103,47 @@ class url_mapper
         return $std_array;
     }
 
+    /**
+     * the language that a url names in its own format, detected like url_to_standard does, but
+     * without the mapping of the other keys, because the language is needed before the database
+     * is opened (see frontend::start)
+     * e.g. "de" for the standard url "?m=1&q=de" and for the human url "?mask_id=entry_view&language=de"
+     *
+     * @param array $url_array the url in any possible format of the array keys
+     * @return string|null the code id of the language e.g. "de" or null if the url names none
+     */
+    function language_of_url(array $url_array): ?string
+    {
+        $key = url_var::LANGUAGE;
+        if (array_key_exists(url_var::MASK_HUMAN, $url_array)) {
+            $key = $this->format_key(url_var::LANGUAGE, url_var::HUMAN_TO_STD);
+        } elseif (array_key_exists(url_var::MASK_POD, $url_array)) {
+            $key = $this->format_key(url_var::LANGUAGE, url_var::POD_TO_STD);
+        }
+        $lan = $url_array[$key] ?? '';
+        $result = null;
+        if (is_string($lan) and $lan != '') {
+            $result = $lan;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $std_key the key of the standard url e.g. url_var::LANGUAGE
+     * @param array $map_lst the mapping of a url format to the standard keys e.g. url_var::HUMAN_TO_STD
+     * @return string the key of the url format e.g. url_var::LANGUAGE_HUMAN or an empty string if the format has none
+     */
+    private function format_key(string $std_key, array $map_lst): string
+    {
+        $result = '';
+        foreach ($map_lst as $map) {
+            if ($result == '' and ($map[1] ?? '') == $std_key) {
+                $result = $map[0];
+            }
+        }
+        return $result;
+    }
+
     private function human_url_to_standard(array $url_array, user_message $msg): array
     {
         return $this->map_url_to_standard(

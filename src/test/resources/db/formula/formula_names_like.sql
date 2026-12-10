@@ -6,4 +6,8 @@ PREPARE formula_names_like (bigint, text, bigint, bigint) AS
           FROM formulas s
      LEFT JOIN user_formulas u ON s.formula_id = u.formula_id
                               AND u.user_id = $1
-         WHERE s.formula_name ilike $2 ORDER BY s.formula_name LIMIT $3 OFFSET $4;
+                              AND u.language_id = 1
+         WHERE s.formula_name ilike $2
+      ORDER BY s.formula_name
+         LIMIT $3
+        OFFSET $4;

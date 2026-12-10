@@ -101,6 +101,7 @@ include_once paths::MODEL_FORMULA . 'formula_link_type.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_CONST . 'formulas.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
 include_once paths::SHARED_HELPER . 'IdObject.php';
@@ -120,7 +121,6 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
-use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\element\element;
@@ -147,6 +147,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\formulas;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\IdObject;
@@ -192,6 +193,9 @@ class formula_map extends sandbox_code_id
     protected bool $ref_text_dirty;          // true if the human-readable text has been updated and not yet converted
     public ?string $usr_text = null;       // the formula expression in the user format
     private bool $usr_text_dirty;          // true if the reference text has been updated and not yet converted
+    // the language of the term names of the user text e.g. German after a conversion of a text typed in German;
+    // the save sets the user text again with the names of the default language, which the database keeps
+    protected int $usr_text_lan_id = languages::DEFAULT_ID;
     public ?string $latex = null;          // the formula in latex format
     public ?string $description = null;    // describes to the user what this formula is doing
     public ?bool $need_all_val = null;     // calculate and save the result only if all used values are not null
@@ -255,6 +259,7 @@ class formula_map extends sandbox_code_id
         $this->ref_text_dirty = false;
         $this->usr_text = null;
         $this->usr_text_dirty = false;
+        $this->usr_text_lan_id = languages::DEFAULT_ID;
         $this->latex = null;
         $this->type_id = null;
         $this->need_all_val = null;
@@ -496,7 +501,8 @@ class formula_map extends sandbox_code_id
         $vars = [];
         if (!$this->is_excluded() or $typ_lst->test_mode() or $typ_lst->with_excluded()) {
             $vars = parent::api_json_array($typ_lst, $msg, $usr);
-            $vars[json_fields::USR_TEXT] = $this->usr_text;
+            // the names of the terms in the language of the request
+            $vars[json_fields::USR_TEXT] = $this->usr_text_in_language($msg);
             $vars[json_fields::REF_TEXT] = $this->ref_text;
             $vars[json_fields::LATEX] = $this->latex;
             $vars[json_fields::IMPACT] = $this->impact;
@@ -595,12 +601,46 @@ class formula_map extends sandbox_code_id
         $this->ref_text_dirty = true;
     }
 
+    /**
+     * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @return string the user text as the database keeps it, which is in the default language;
+     *                the text to show in the language of the request is usr_text_in_language
+     */
     function get_usr_text(?term_list $trm_lst = null): string
     {
         if ($this->usr_text_dirty) {
             $this->generate_usr_text($trm_lst);
         }
         return $this->usr_text;
+    }
+
+    /**
+     * the user text with the names of the terms in the language of the request, built from the reference text,
+     * because the database keeps the user text in the default language only: a stored copy per language would be
+     * outdated as soon as a term gets or changes its name in the language (docs/llm/log/2026-12-09_language_L4e.md)
+     * the user text itself is not changed, so that a save never writes the names of another language
+     *
+     * @param user_message $msg with the language of the request
+     * @param term_list|null $trm_lst the preloaded terms of the formula in the language of the request;
+     *                                without the terms are read in the language
+     * @return string|null the user text in the language or the user text if the request is in the default language,
+     *                     if the reference text is not yet converted or if a term cannot be read in the language
+     */
+    function usr_text_in_language(user_message $msg, ?term_list $trm_lst = null): ?string
+    {
+        $result = $this->usr_text;
+        if ($msg->lan_id != $this->usr_text_lan_id and !$this->ref_text_dirty and ($this->ref_text ?? '') != '') {
+            // a buffer, because a term without name in the language is shown with its default name
+            $conv_msg = $msg->clone_reset(); // not reported, see above
+            $exp = new expression($this);
+            $exp->set_language($msg->lan_id);
+            $exp->set_ref_text($this->ref_text, $conv_msg, $trm_lst);
+            $lan_txt = $exp->user_text($conv_msg, $trm_lst);
+            if ($conv_msg->is_ok() and $lan_txt != '') {
+                $result = $lan_txt;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -722,6 +762,7 @@ class formula_map extends sandbox_code_id
         $result = true;
         $chk_msg = $msg->clone_reset(); // a buffer, because a failed conversion e.g. of a term not in the list is no difference of the texts
         $chk_exp = new expression($this);
+        $chk_exp->set_language($this->usr_text_lan_id);
         $chk_exp->set_user_text($this->usr_text, $chk_msg, $trm_lst);
         $chk_ref = $chk_exp->ref_text($chk_msg, $trm_lst);
         if ($chk_msg->is_ok() and $chk_ref != $this->ref_text) {
@@ -1590,22 +1631,24 @@ class formula_map extends sandbox_code_id
      * create an SQL statement to retrieve all user-specific changes of this formula
      * TODO Prio 2 combine with load_sql_user_changes ?
      *
-     * @param sql_db $db_con the db connection object as a function parameter for unit testing
+     * @param sql_creator $sc with the target db_type set
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_user_changes_frm(sql_db $db_con): sql_par
+    function load_sql_user_changes_frm(sql_creator $sc): sql_par
     {
         $lib = new library();
         $class = $lib->class_to_name($this::class);
-        $db_con->set_class(formula::class, true);
+        $sc->set_class(formula::class, new sql_type_list([sql_type::USER]));
         $qp = new sql_par($class);
         $qp->name = $class . '_user_sandbox';
-        $db_con->set_name($qp->name);
-        $db_con->set_usr($this->get_user()->id());
-        $db_con->set_fields(array_merge(array(user_db::FLD_ID), formula_db::FLD_NAMES_USR, formula_db::FLD_NAMES_NUM_USR));
-        $db_con->add_par(sql_par_type::INT, strval($this->id()));
-        $qp->sql = $db_con->select_by_field(formula_fields::FLD_ID);
-        $qp->par = $db_con->get_par();
+        $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id());
+        $sc->set_fields(array_merge(array(user_db::FLD_ID), formula_db::FLD_NAMES_USR, formula_db::FLD_NAMES_NUM_USR));
+        $sc->add_where(formula_fields::FLD_ID, $this->id());
+        // the user rows of the other languages are translations of the formula, not user changes
+        $sc->add_where_default_language();
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }
@@ -2192,11 +2235,12 @@ class formula_map extends sandbox_code_id
             );
         }
         // an expression only counts as changed if the update actually carries one (see above),
-        // so a partial update that keeps the stored expression does not bump the last update time
-        if ($ref_text_changed
+        // so a partial update that keeps the stored expression does not bump the last update time;
+        // a translation holds only texts that do not change the results, so its row has no last update
+        if (!$this->is_translation() and ($ref_text_changed
             or $obj->type_id($msg) <> $this->type_id($msg)
             or $obj->need_all_val <> $this->need_all_val
-            or $this->last_update == null) {
+            or $this->last_update == null)) {
             $lst->add_field(
                 fields::FLD_LAST_UPDATE,
                 sql::NOW,

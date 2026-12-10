@@ -43,6 +43,7 @@ include_once paths::EXPORT . 'export.php';
 include_once paths::MODEL_HELPER . 'server_guard.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\export\export;
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\api\controller;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
@@ -103,6 +105,9 @@ if ($db_con->is_open()) {
             // e.g. the export view of the own pod asks for the data of the browsing user (url_var::USER)
             $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
             $exp_msg = new user_message($load_usr); // the export of the data user, merged into the message of the request
+            // not the language of the request: the names are in the default language and the other languages in
+            // "translations", like every import reads them (import::import_message), so that the export can be imported
+            $exp_msg->lan_id = languages::DEFAULT_ID;
             $result = new export()->file_text($phr_names, $phr_ids, $format, $exp_msg);
             $msg->merge($exp_msg);
         }
@@ -114,7 +119,7 @@ if ($db_con->is_open()) {
             if (!headers_sent()) {
                 header('Content-Type: ' . rest_ctrl::EXPORT_MIME_TYPES[$format]);
             }
-            echo $result;
+            $ctrl->send_answer($result);
         }
     }
 

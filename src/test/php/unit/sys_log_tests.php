@@ -236,6 +236,16 @@ class sys_log_tests
         $test_name = 'a broken state file allows the insert to not lose a log entry';
         file_put_contents($state_file, 'not a json');
         $t->assert_true($test_name, \sys_log_insert_allowed($now, $state_file, $note_file));
+        // the db setup resets the throttle, because the new sys_log table holds no entry
+        $test_name = 'without a reset the insert above the limit stays rejected';
+        for ($i = 0; $i < text_log::INSERT_LIMIT; $i++) {
+            \sys_log_insert_allowed($now, $state_file, $note_file);
+        }
+        $t->assert_false($test_name, \sys_log_insert_allowed($now, $state_file, $note_file));
+        $test_name = 'the reset of the throttle starts a new time window';
+        $t->assert_true($test_name, \sys_log_throttle_reset($state_file));
+        $test_name = '... so the insert above the limit is allowed again';
+        $t->assert_true($test_name, \sys_log_insert_allowed($now, $state_file, $note_file));
         unlink($state_file);
         unlink($note_file);
 

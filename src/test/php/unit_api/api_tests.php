@@ -48,6 +48,7 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
@@ -117,6 +118,7 @@ include_once paths::SHARED_CONST . 'words.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::EXPORT . 'phrase_data.php';
+include_once paths::MODEL_FORMULA . 'formula_link_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -236,6 +238,8 @@ class api_tests
         $t->assert_api_get_list(phrase_list::class, verbs::IS_ID, url_var::VERB, '', false, $up_par);
         $t->assert_api_get_list(term_list::class, [word_names::MATH_ID, triple_names::MATH_CONST_ID * -1, verbs::NOT_SET_ID * 2, formula_names::SCALE_TO_SEC_ID * -2]);
         $t->assert_api_get_list(formula_list::class, [formula_names::SCALE_TO_SEC_ID]);
+        // the phrases assigned to a formula e.g. "minute" of "scale minute to sec" for the formula page
+        $t->assert_api_get_list(formula_link_list::class, [formula_names::SCALE_TO_SEC_ID], url_var::FORMULA);
         $t->assert_api_get_list(view_list::class, views::START_NAME, url_var::PATTERN);
         $t->assert_api_get_list(component_list::class, views::WORD_ADD_DETAIL_ID, url_var::VIEW);
 

@@ -16,4 +16,5 @@ PREPARE ref_list_by_ids (bigint, bigint[]) AS
           FROM refs s
      LEFT JOIN user_refs u ON s.ref_id = u.ref_id
                           AND u.user_id = $1
+                          AND u.language_id = 1
          WHERE s.ref_id = ANY ($2);

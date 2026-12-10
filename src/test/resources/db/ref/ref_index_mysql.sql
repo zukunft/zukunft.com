@@ -18,5 +18,6 @@ ALTER TABLE refs
 ALTER TABLE user_refs
     ADD KEY user_refs_ref_idx (ref_id),
     ADD KEY user_refs_user_idx (user_id),
+    ADD KEY user_refs_language_idx (language_id),
     ADD KEY user_refs_external_key_idx (external_key),
     ADD KEY user_refs_source_idx (source_id);

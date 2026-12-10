@@ -32,24 +32,62 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+
+include_once paths::DB . 'sql_creator.php';
+include_once paths::DB . 'sql_db.php';
+include_once paths::EXPORT . 'export_type.php';
+include_once paths::EXPORT . 'export_type_list.php';
+include_once paths::MODEL_HELPER . 'data_object.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
+include_once paths::MODEL_WORD . 'word.php';
+include_once test_paths::CONST . 'word_names.php';
+include_once test_paths::CONST . 'files.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
+use Zukunft\ZukunftCom\main\php\cfg\export\export_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\language_form;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\types\language_list;
 use Zukunft\ZukunftCom\main\php\web\system\language as ui_language;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\create\test_types;
+use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\ref\source;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\test\php\create\test_triples;
 
 class language_tests
 {
+
+    // a language code that languages.csv does not name
+    const string LANGUAGE_CODE_UNKNOWN = 'xx';
 
     function run(test_cleanup $t): void
     {
@@ -242,6 +280,378 @@ class language_tests
         $target = $t->file('unit/language/header_select_list.html');
         $t->assert_html($test_name, $ui_lst->select_list_item($url), $target);
 
+
+        // start the test section (ts)
+        $ts = 'unit language of the request ';
+        $t->header($ts);
+
+        $t->subheader($ts . 'backend message');
+
+        $test_name = 'a request without language uses the default language';
+        $t->assert($test_name, $msg->lan_id, languages::DEFAULT_ID);
+
+        $test_name = 'an absent language parameter keeps the default language';
+        $msg->set_language_by_code_id(null);
+        $t->assert($test_name, $msg->lan_id, languages::DEFAULT_ID);
+
+        $test_name = 'an absent language parameter reports nothing';
+        $t->assert_false($test_name, $msg->has_msg());
+        $msg->reset();
+
+        // negative: an unknown code is reported and the request continues in the default language
+        $test_name = 'an unknown language keeps the default language';
+        $msg->set_language_by_code_id(self::LANGUAGE_CODE_UNKNOWN);
+        $t->assert($test_name, $msg->lan_id, languages::DEFAULT_ID);
+
+        $test_name = 'an unknown language is only a warning';
+        $t->assert_true($test_name, $msg->is_ok());
+
+        $test_name = 'an unknown language names the code';
+        $t->assert_text_contains($test_name, $msg->text(), self::LANGUAGE_CODE_UNKNOWN);
+
+        $test_name = 'an unknown language names the known codes';
+        $t->assert_text_contains($test_name, $msg->text(), languages::TRANSLATE);
+        $msg->reset();
+
+        $test_name = 'the language parameter sets the language of the request';
+        $msg->set_language_by_code_id(languages::TRANSLATE);
+        $t->assert($test_name, $msg->lan_id, languages::TRANSLATE_ID);
+
+        $test_name = 'a buffer of the request keeps the language';
+        $lan_id = $msg->clone_reset()->lan_id;
+        $t->assert($test_name, $lan_id, languages::TRANSLATE_ID);
+
+        $test_name = 'a buffer of a request without language keeps the default language';
+        $lan_id = new user_message()->clone_reset()->lan_id;
+        $t->assert($test_name, $lan_id, languages::DEFAULT_ID);
+        $msg->reset();
+
+        $t->subheader($ts . 'page url');
+
+        $test_name = 'the page url names the language';
+        $url_lan = frontend::url_language([url_var::LANGUAGE => languages::TRANSLATE]);
+        $t->assert($test_name, $url_lan, languages::TRANSLATE);
+
+        $test_name = 'a page url without language names none';
+        $url_lan = frontend::url_language([url_var::MASK => views::START_ID]);
+        $t->assert_null($test_name, $url_lan);
+
+        $test_name = 'the ui texts follow the language of the page url';
+        $ui_lan = frontend::ui_language(languages::TRANSLATE, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, languages::TRANSLATE);
+
+        $test_name = 'the ui texts of a page url without language keep the configured language';
+        $ui_lan = frontend::ui_language(null, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        $test_name = 'the ui texts of a language without ui translation keep the configured language';
+        $ui_lan = frontend::ui_language(languages::NICE, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        $t->subheader($ts . 'api call');
+
+        $rest = new rest_call();
+        $api_url = rest_ctrl::PATH . url_var::PAR . url_var::ID . url_var::EQ . languages::DEFAULT_ID;
+        $lan_par = rest_ctrl::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+
+        // negative: a page without q sends the api call unchanged
+        $test_name = 'the api call of a page without language is unchanged';
+        $t->assert($test_name, $rest->url_with_language($api_url, $msg_ui), $api_url);
+
+        $test_name = 'the api call of a page with language names it';
+        $msg_ui->lan = languages::TRANSLATE;
+        $t->assert($test_name, $rest->url_with_language($api_url, $msg_ui), $api_url . url_var::ADD . $lan_par);
+
+        $test_name = 'the api call without url vars names the language as the first var';
+        $t->assert($test_name, $rest->url_with_language(rest_ctrl::PATH, $msg_ui), rest_ctrl::PATH . url_var::PAR . $lan_par);
+        $msg_ui->reset();
+
+        $this->run_translation($t);
+        $this->run_translation_export($t);
+        $this->run_translation_other_objects($t);
+    }
+
+    /**
+     * the import of the translations of a named object (docs/llm/json_structure.md "Translations")
+     * @param test_cleanup $t the test environment
+     */
+    private function run_translation(test_cleanup $t): void
+    {
+        $ts = 'unit translation ';
+        $t->header($ts);
+        $t->subheader($ts . 'import mapper');
+        $msg = new user_message($t->usr1);
+        $obj_name = word_names::MATH;
+        $name_de = word_names::MATH . ' ' . languages::TRANSLATE;
+        $unknown_code = self::LANGUAGE_CODE_UNKNOWN;
+
+        $test_name = 'a translation keyed by the language code is mapped';
+        $trl_lst = new translation_list();
+        $json = [languages::TRANSLATE => [json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $trl_name = $trl_lst->get(languages::TRANSLATE_ID)?->name;
+        $t->assert($test_name, $trl_name, $name_de);
+        $test_name = '... without a message';
+        $t->assert_true($test_name, $msg->is_ok());
+        $msg->reset();
+
+        $test_name = 'the plural of a word is translated';
+        $wrd = new word($t->usr1);
+        $trl_json = [languages::TRANSLATE => [json_fields::PLURAL => $name_de]];
+        $wrd->import_mapper([json_fields::NAME => $obj_name, json_fields::TRANSLATIONS => $trl_json], $msg);
+        $trl_plural = $wrd->trl_lst?->get(languages::TRANSLATE_ID)?->plural;
+        $t->assert($test_name, $trl_plural, $name_de);
+        $msg->reset();
+
+        $test_name = 'an empty translation removes the translation of the user';
+        $trl_lst = new translation_list();
+        $trl_lst->import_mapper([languages::TRANSLATE => []], translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_true($test_name, $trl_lst->get(languages::TRANSLATE_ID)?->is_empty());
+        $msg->reset();
+
+        // negative: an unknown code, the default language, a field that is no text and a list are reported
+        $test_name = 'a translation to an unknown language code is reported';
+        $trl_lst = new translation_list();
+        $json = [$unknown_code => [json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_text_contains($test_name, $msg->text(), $unknown_code);
+        $test_name = '... and not added';
+        $t->assert_true($test_name, $trl_lst->is_empty());
+        $msg->reset();
+
+        $test_name = 'a translation to the default language is reported';
+        $trl_lst = new translation_list();
+        $json = [languages::DEFAULT => [json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_false($test_name, $msg->is_ok());
+        $msg->reset();
+
+        $test_name = 'a field that cannot be translated is reported';
+        $trl_lst = new translation_list();
+        $json = [languages::TRANSLATE => [json_fields::PLURAL => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_text_contains($test_name, $msg->text(), json_fields::PLURAL);
+        $msg->reset();
+
+        $test_name = 'translations given as a list are reported';
+        $trl_lst = new translation_list();
+        $json = [[json_fields::NAME => $name_de]];
+        $trl_lst->import_mapper($json, translation::JSON_FIELDS, $obj_name, $msg);
+        $t->assert_false($test_name, $msg->is_ok());
+        $msg->reset();
+
+        $t->subheader($ts . 'compare');
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name_de;
+        $trl_same = clone $trl;
+        $test_name = 'a translation with the same texts is the same';
+        $t->assert_true($test_name, $trl->is_same($trl_same));
+        $test_name = '... but not one with another description';
+        $trl_same->description = $obj_name;
+        $t->assert_false($test_name, $trl->is_same($trl_same));
+        $test_name = '... and not a missing standard';
+        $t->assert_false($test_name, $trl->is_same(null));
+        $test_name = 'a translation with a name is not empty';
+        $t->assert_false($test_name, $trl->is_empty());
+
+        $t->subheader($ts . 'missing translation');
+        $t->resource_path = 'db/sys_log/';
+        $sc = new sql_creator();
+        $test_name = 'an open warning of the system log is found by its text';
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($trl->load_sql_open_log($sc, $name_de), $sc->db_type, $test_name);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($trl->load_sql_open_log($sc, $name_de), $sc->db_type, $test_name);
+    }
+
+    /**
+     * the export of the translations in the import format, so that an import of the export gives the same object
+     * (docs/llm/json_structure.md "Translations")
+     * @param test_cleanup $t the test environment
+     */
+    private function run_translation_export(test_cleanup $t): void
+    {
+        $ts = 'unit translation ';
+        $t->subheader($ts . 'export');
+        $msg = new user_message($t->usr1);
+        $t_wrd = new test_words($t);
+        $name_de = word_names::MATH . ' ' . languages::TRANSLATE;
+        $name_de2 = $name_de . ' 2';
+        $plural_de = word_names::MATH_PLURAL . ' ' . languages::TRANSLATE;
+
+        $test_name = 'a word exports the translations in memory in the import format with the plural';
+        $trl_json = [languages::TRANSLATE => [json_fields::NAME => $name_de, json_fields::PLURAL => $plural_de]];
+        $wrd = new word($t->usr1);
+        $wrd->import_mapper([json_fields::NAME => word_names::MATH, json_fields::TRANSLATIONS => $trl_json], $msg);
+        $exp = $wrd->export_json($msg, [], false);
+        $exp_txt = json_encode($exp[json_fields::TRANSLATIONS] ?? null);
+        $target = json_encode($trl_json);
+        $t->assert($test_name, $exp_txt, $target);
+        $msg->reset();
+
+        // negative: the phrase data of a page has the names of the request language and no translations block,
+        // which also spares the page one query per object
+        $test_name = 'a word exports no translations if the export excludes them, even with translations in memory';
+        $exp = $wrd->export_json($msg, [export_type::EXCL_TRANSLATIONS], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        $test_name = '... but exports them if the export types do not exclude them';
+        $exp = $wrd->export_json($msg, new export_type_list([export_type::INCL_LINKED]), false);
+        $t->assert_key_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // negative: no empty translations object, so that the export of an object without translation is unchanged
+        $test_name = 'a word without translation exports no translations';
+        $exp = $t_wrd->word()->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // negative: the import of an object that cannot translate the plural would refuse it
+        $test_name = 'a field that the object cannot translate is not exported';
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name_de;
+        $trl->plural = $plural_de;
+        $trl_lst = new translation_list();
+        $trl_lst->add($trl);
+        $exp = $trl_lst->export_json($msg, translation::JSON_FIELDS);
+        $exp_de = $exp[languages::TRANSLATE] ?? [];
+        $t->assert_key_not_exists($test_name, json_fields::PLURAL, $exp_de);
+        $msg->reset();
+
+        $t->subheader($ts . 'seen by the user');
+        $std = new translation(languages::TRANSLATE_ID);
+        $std->name = $name_de;
+        $own = new translation(languages::TRANSLATE_ID);
+        $own->name = $name_de2;
+        $owner_id = $t->usr1->id();
+        $usr_id = $t->usr2->id();
+
+        $test_name = 'a user sees the own translation';
+        $db_trl_lst = [$owner_id => [languages::TRANSLATE_ID => $std], $usr_id => [languages::TRANSLATE_ID => $own]];
+        $trl_lst = new translation_list();
+        $trl_lst->add_seen_by_user($db_trl_lst, $usr_id, $owner_id);
+        $seen_name = $trl_lst->get(languages::TRANSLATE_ID)?->name;
+        $t->assert($test_name, $seen_name, $name_de2);
+
+        $test_name = 'a user without own translation sees the standard translation of the owner';
+        $db_trl_lst = [$owner_id => [languages::TRANSLATE_ID => $std]];
+        $trl_lst = new translation_list();
+        $trl_lst->add_seen_by_user($db_trl_lst, $usr_id, $owner_id);
+        $seen_name = $trl_lst->get(languages::TRANSLATE_ID)?->name;
+        $t->assert($test_name, $seen_name, $name_de);
+
+        // negative: the own translation of a user is not the standard of the others
+        $test_name = 'the own translation of another user is not seen';
+        $db_trl_lst = [$usr_id => [languages::TRANSLATE_ID => $own]];
+        $trl_lst = new translation_list();
+        $trl_lst->add_seen_by_user($db_trl_lst, $owner_id, $owner_id);
+        $t->assert_true($test_name, $trl_lst->is_empty());
+
+        // the file has a word whose only setting is a translation, which the export must not drop
+        $t->subheader($ts . 'round trip');
+        $file_json = json_decode(file_get_contents(test_files::IMPORT_TRANSLATIONS), true);
+        $wrd_lst_json = $file_json[json_fields::WORDS];
+        $target = json_encode(array_column($wrd_lst_json, json_fields::TRANSLATIONS, json_fields::NAME));
+        $dto = $this->data_object_of_words($wrd_lst_json, $msg);
+
+        $test_name = 'the translations of the file are the same after the import and the export of the word list';
+        $exp_lst = $dto->word_list()->export_json($msg, [], false);
+        $exp_txt = json_encode(array_column($exp_lst, json_fields::TRANSLATIONS, json_fields::NAME));
+        $t->assert($test_name, $exp_txt, $target, $t::TIMEOUT_LIMIT_FILE, $msg->text());
+        $msg->reset();
+
+        // the compact word-list has only names, so a translated word there would lose the translation
+        $test_name = '... and after the export of the data object, which writes a translated word in full';
+        $exp_lst = $dto->export_json($msg)[json_fields::WORDS] ?? [];
+        $exp_txt = json_encode(array_column($exp_lst, json_fields::TRANSLATIONS, json_fields::NAME));
+        $t->assert($test_name, $exp_txt, $target, $t::TIMEOUT_LIMIT_FILE, $msg->text());
+        $msg->reset();
+    }
+
+    /**
+     * map the words of an import file to a data object without database, in the same way as the import does
+     * @param array $wrd_lst_json the "words" of an import file
+     * @param user_message $msg with the user who imports and to collect the problems
+     * @return data_object with the words of the file
+     */
+    private function data_object_of_words(array $wrd_lst_json, user_message $msg): data_object
+    {
+        $dto = new data_object($msg->usr);
+        foreach ($wrd_lst_json as $wrd_json) {
+            $wrd = new word($msg->usr);
+            if ($wrd->import_mapper($wrd_json, $msg, $dto)) {
+                $dto->add_word($wrd, $msg);
+            }
+        }
+        return $dto;
+    }
+
+    /**
+     * the translations of a triple and of a link without name, which the export writes with the same code as for
+     * a word, and the uniqueness check of a translated name also within the formulas and the verbs of the language
+     * (docs/llm/log/2026-12-09_language_L4a.md)
+     * @param test_cleanup $t the test environment
+     */
+    private function run_translation_other_objects(test_cleanup $t): void
+    {
+        $ts = 'unit translation of other objects ';
+        $t->subheader($ts . 'export');
+        $msg = new user_message($t->usr1);
+        $t_trp = new test_triples($t);
+        $com_de = triple_names::MATH_CONST_COM . ' ' . languages::TRANSLATE;
+
+        $test_name = 'a triple exports the translation of its description in memory';
+        $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => $com_de]];
+        $trp = $t_trp->triple();
+        $trp->trl_lst = new translation_list();
+        $trp->trl_lst->import_mapper($trl_json, $trp->translation_fields(), $trp->name(), $msg);
+        $exp = $trp->export_json($msg, [], false);
+        $t->assert($test_name, json_encode($exp[json_fields::TRANSLATIONS] ?? null), json_encode($trl_json));
+        $msg->reset();
+
+        // negative: the export of a triple without translation is unchanged
+        $test_name = 'a triple without translation exports no translations';
+        $exp = $t_trp->triple()->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::TRANSLATIONS, $exp);
+        $msg->reset();
+
+        // the classes in which a translated name must be free
+        $t->subheader($ts . 'unique name');
+        $test_name = 'a translated word name is checked within the words, triples and formulas';
+        $chk_classes = array_map(fn($chk) => $chk::class, new word($t->usr1)->translated_name_check_objects());
+        $t->assert($test_name, $chk_classes, [word::class, triple::class, formula::class]);
+        // negative: the objects of another class may have the same name in the language e.g. a source as a word
+        $test_name = 'a translated source name is checked only within the sources';
+        $chk_classes = array_map(fn($chk) => $chk::class, new source($t->usr1)->translated_name_check_objects());
+        $t->assert($test_name, $chk_classes, [source::class]);
+
+        // a verb has no user rows, so its name in the language is the text of the translation file
+        global $sys;
+        $mtr_de = $sys->typ_lst->vrb->translator(languages::TRANSLATE_ID);
+        $wrd = new word($t->usr1);
+        $test_name = 'the German name of a verb is not free for a word';
+        $vrb_de = $this->translation_with_name($sys->verb(verbs::IS)->name_translated($mtr_de) ?? '');
+        $t->assert($test_name, $wrd->verb_of_translated_name($vrb_de)?->get_code_id(), verbs::IS);
+        // negative: a German name that no verb has in the translation file
+        $test_name = 'a name that no verb has in German is free';
+        $wrd_de = $this->translation_with_name(word_names::MATH . ' ' . languages::TRANSLATE);
+        $t->assert_null($test_name, $wrd->verb_of_translated_name($wrd_de)?->get_code_id());
+        // negative: the reverse name of a verb is no term
+        $test_name = 'the German reverse name of a verb is free';
+        $vrb_rev_de = $this->translation_with_name($sys->verb(verbs::PART)->name_translated($mtr_de, true) ?? '');
+        $t->assert_null($test_name, $wrd->verb_of_translated_name($vrb_rev_de)?->get_code_id());
+    }
+
+    /**
+     * @param string $name the name in the language
+     * @return translation with only the name in German
+     */
+    private function translation_with_name(string $name): translation
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        return $trl;
     }
 
 }

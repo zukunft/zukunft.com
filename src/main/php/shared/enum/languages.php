@@ -47,6 +47,10 @@ enum languages: string
     // the code ids of the languages for which every translation must exist e.g. the translation file and the docs
     const array MAIN_LANGUAGES = [languages::DEFAULT, languages::TRANSLATE];
 
+    // a regional variant of English without a translation file, so e.g. its footer link opens the start view
+    const string US_ENGLISH = "en_us";
+    const string US_ENGLISH_LOCAL_NAME = "US English";
+
     const string TRANSLATE = "de";
     const string TRANSLATE_WIKI = "de";
     const int TRANSLATE_ID = 3;

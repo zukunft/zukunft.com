@@ -41,16 +41,26 @@ include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'triples.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phr_ids;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -340,6 +350,7 @@ class triple_write_tests
 
         // the code changes and tests for formula link should be moved the component_link
 
+        $this->run_translations($t);
         $this->run_del_used($t);
         $this->run_del_owner_change($t);
 
@@ -349,6 +360,237 @@ class triple_write_tests
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(triple::class));
 
+    }
+
+    /**
+     * the translation of a triple (docs/llm/log/2026-12-08_language_L3b.md): without an own translation the name
+     * in a language is generated from the translated from and to and the verb of the translation file; an explicit
+     * name in a language is the row of the owner (the standard) or the own row of another user; the name is unique
+     * within the words and triples of the language and a new owner takes over the standard
+     * public to run it also alone from the selected tests
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_translations(test_cleanup $t): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader('db write triple translation');
+        $msg = new user_message($t->usr1);
+        // the language of a request is the field of the message that the api entry point sets
+        $msg_de = new user_message($t->usr1);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $msg2 = new user_message($t->usr2);
+        $msg_de2 = new user_message($t->usr2);
+        $msg_de2->lan_id = languages::TRANSLATE_ID;
+        $msg_adm = new user_message($t->usr_admin);
+        $mtr_de = new Translator(languages::TRANSLATE);
+        $from_de = word_names::TEST_ADD_VIA_FUNC . ' ' . languages::TRANSLATE;
+        $to_de = word_names::TEST_PARENT . ' ' . languages::TRANSLATE;
+
+        $wrd_from = $t_db->test_word($msg, word_names::TEST_ADD_VIA_FUNC);
+        $wrd_to = $t_db->test_word($msg, word_names::TEST_PARENT);
+        $trp = $t_db->test_triple($msg, word_names::TEST_ADD_VIA_FUNC, verbs::PART, word_names::TEST_PARENT);
+        $trp_id = $trp->id();
+        $name_en = $trp->name();
+        $this->save_translation($wrd_from, $from_de, $msg);
+        $this->save_translation($wrd_to, $to_de, $msg);
+        $name_gen_de = $from_de . ' ' . $mtr_de->txt(msg_id::VERB_NAME_CONTAINS) . ' ' . $to_de;
+
+        $test_name = 'a triple without own translation has the German name of its words and of its verb';
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->name(), $name_gen_de, $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        $test_name = '... and the name in the default language is unchanged';
+        $trp_en = new triple($t->usr1);
+        $trp_en->load_by_id($trp_id, $msg);
+        $t->assert($test_name, $trp_en->name(), $name_en);
+
+        // the generated name in a language is not stored, so the search splits it into the from, the verb and the to
+        // (docs/llm/log/2026-12-09_language_L4d.md)
+        $test_name = 'a triple without own translation is found by its generated German name';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg_de), $trp_id);
+        // negative: the generated German name is not a name in the default language
+        $test_name = '... but not in the default language';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg), 0);
+
+        // a triple whose from is a triple has the name of that triple in the language, also in a triple list
+        $trp_nested = $t_db->test_triple($msg, $name_en, verbs::IS, word_names::TEST_PARENT);
+        $trp_nested_id = $trp_nested->id();
+        $name_nested_de = $name_gen_de . ' (' . $to_de . ')';
+        $test_name = 'a triple list has the German name of a triple whose from is a triple';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->load_by_ids([$trp_nested_id], $msg_de);
+        $trp_nested_de = $trp_lst->get($trp_nested_id);
+        $name_lst_de = $trp_nested_de?->name() ?? '';
+        $t->assert($test_name, $name_lst_de, $name_nested_de, $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        $test_name = '... which finds the triple by its generated German name';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_nested_de, $msg_de), $trp_nested_id);
+        // negative: the default language keeps the name of today
+        $test_name = '... but the default name in the default language';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->load_by_ids([$trp_nested_id], $msg);
+        $trp_nested_en = $trp_lst->get($trp_nested_id);
+        $name_lst_en = $trp_nested_en?->name() ?? '';
+        $t->assert($test_name, $name_lst_en, $name_en . ' (' . word_names::TEST_PARENT . ')');
+        // the phrase view holds the default language only, so the phrase list translates its triples like its words
+        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $test_name = 'a phrase list has the German name of a triple';
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_ids(new phr_ids(null, [$trp_nested_id]), $msg_de);
+        $t->assert($test_name, $phr_lst->names(), [$name_nested_de], $t::TIMEOUT_LIMIT_DB, $msg_de->text());
+        // negative: the default language keeps the name of the phrase view
+        $test_name = '... but the default name in the default language';
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->load_by_ids(new phr_ids(null, [$trp_nested_id]), $msg);
+        $t->assert($test_name, $phr_lst->names(), [$name_en . ' (' . word_names::TEST_PARENT . ')']);
+        $msg_de->reset();
+
+        $name_de = $name_en . ' ' . languages::TRANSLATE;
+        $test_name = 'the owner adds the standard translation of the triple';
+        $this->save_translation($trp_en, $name_de, $msg);
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->name(), $name_de, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... which finds the triple by its name in German';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_de, $msg_de), $trp_id);
+        // the name in the default language, because no triple has a translation with this name
+        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        $test_name = '... and on a German load also by its name in the default language';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_en, $msg_de), $trp_id);
+        $test_name = '... but not in the default language';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_de, $msg), 0);
+        // negative: a triple with an own name in the language is found only by this name
+        $test_name = '... and no longer by its generated German name';
+        $trp_by_name = new triple($t->usr1);
+        $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg_de), 0);
+        $test_name = '... and the name in the default language is still unchanged';
+        $trp_en = new triple($t->usr1);
+        $trp_en->load_by_id($trp_id, $msg);
+        $t->assert($test_name, $trp_en->name(), $name_en);
+
+        $name_de_chg = $name_de . ' 2';
+        $test_name = 'the owner changes the standard translation of the triple';
+        $this->save_translation($trp_en, $name_de_chg, $msg);
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->name(), $name_de_chg, $t::TIMEOUT_LIMIT_DB, $msg->text());
+
+        $name_de2 = $name_de . ' 3';
+        $test_name = 'another user adds an own translation of the triple';
+        $trp2 = new triple($t->usr2);
+        $trp2->load_by_id($trp_id, $msg2);
+        $this->save_translation($trp2, $name_de2, $msg_de2);
+        $trp_de = new triple($t->usr2);
+        $trp_de->load_by_id($trp_id, $msg_de2);
+        $t->assert($test_name, $trp_de->name(), $name_de2, $t::TIMEOUT_LIMIT_DB, $msg_de2->text());
+        $test_name = '... which the owner does not see';
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->name(), $name_de_chg);
+
+        // negative: the name of a word in the language cannot be the name of a triple in the language
+        $test_name = 'a translated name that a word has in the language is refused';
+        $refuse_msg = new user_message($t->usr1);
+        $this->save_translation($trp_en, $from_de, $refuse_msg);
+        $t->assert_text_contains($test_name, $refuse_msg->text(), $from_de);
+        $test_name = '... and the translation of the triple is unchanged';
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->name(), $name_de_chg);
+
+        $test_name = 'a new owner takes over the standard translation of the triple';
+        // without an own row of the new owner, so that the row of the old owner is moved
+        $this->save_translation($trp2, '', $msg_de2);
+        $trp_adm = new triple($t->usr_admin);
+        $trp_adm->load_by_id($trp_id, $msg_adm);
+        $trp_adm->take_ownership($t->usr2, $msg);
+        $t->assert($test_name, $this->translation_users($trp_en, $msg), [$t->usr2->id()]);
+        $test_name = '... and the first user again';
+        $trp_adm = new triple($t->usr_admin);
+        $trp_adm->load_by_id($trp_id, $msg_adm);
+        $trp_adm->take_ownership($t->usr1, $msg);
+        $t->assert($test_name, $this->translation_users($trp_en, $msg), [$t->usr1->id()]);
+
+        $test_name = 'the owner removes the standard translation of the triple';
+        $trp_en = new triple($t->usr1);
+        $trp_en->load_by_id($trp_id, $msg);
+        $this->save_translation($trp_en, '', $msg);
+        $t->assert($test_name, $this->translation_users($trp_en, $msg), []);
+        $test_name = '... so the German name is generated again';
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->name(), $name_gen_de);
+        $msg->reset();
+
+        // a row of the language without a name: the name is still generated in the language
+        $desc_de = $name_de;
+        $test_name = 'the owner translates only the description of the triple';
+        $this->save_translation($trp_en, null, $msg, $desc_de);
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->description, $desc_de, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... and the German name is still generated';
+        $t->assert($test_name, $trp_de->name(), $name_gen_de);
+        $test_name = '... and the owner removes the translation of the description';
+        $this->save_translation($trp_en, null, $msg);
+        $t->assert($test_name, $this->translation_users($trp_en, $msg), []);
+        $msg->reset();
+
+        // the words keep no translation and the triples are removed with their change log
+        $this->save_translation($wrd_from, '', $msg);
+        $this->save_translation($wrd_to, '', $msg);
+        $trp_nested->del($msg);
+        $trp_en->del($msg);
+        $t->assert_msg('remove the triples of the translation test', $msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $t->cleanup_change_log_of_deleted([$trp_nested, $trp_en]);
+    }
+
+    /**
+     * @param sandbox $sbx the word or triple with the user who writes the translation
+     * @param string|null $name the name in the language; empty (and no description) to remove the translation
+     *                          of the user; null for a translation that does not set the name
+     * @param user_message $msg to collect the problems of the save
+     * @param string|null $description the description in the language; null if the translation does not set it
+     */
+    private function save_translation(
+        sandbox      $sbx,
+        ?string      $name,
+        user_message $msg,
+        ?string      $description = null
+    ): void
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->name = $name;
+        $trl->description = $description;
+        $sbx->trl_lst = new translation_list();
+        $sbx->trl_lst->add($trl);
+        $sbx->save_translations($msg);
+    }
+
+    /**
+     * @param sandbox $sbx the triple as loaded from the database
+     * @param user_message $msg to collect the problems of the load
+     * @return array the ids of the users that have a translation of the triple, sorted
+     */
+    private function translation_users(sandbox $sbx, user_message $msg): array
+    {
+        global $db_con;
+        $qp = $sbx->load_sql_translations($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'translation test');
+        // a failed read is reported on $msg and gives no user
+        if (!is_array($db_rows)) {
+            $db_rows = [];
+        }
+        $usr_ids = array_column($db_rows, user_db::FLD_ID);
+        sort($usr_ids);
+        return $usr_ids;
     }
 
     /**

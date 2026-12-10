@@ -14,7 +14,8 @@ BEGIN
     DELETE
       FROM user_components
      WHERE component_id = _component_id
-       AND user_id = _user_id;
+       AND user_id = _user_id
+       AND language_id = 1;
 
 END;
 

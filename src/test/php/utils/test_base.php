@@ -162,6 +162,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
@@ -225,6 +226,7 @@ include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
@@ -302,6 +304,7 @@ include_once test_paths::UNIT . 'job_tests.php';
 include_once test_paths::UNIT . 'change_log_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
 include_once test_paths::UNIT . 'import_tests.php';
+include_once test_paths::UNIT . 'json_key_scan_tests.php';
 include_once test_paths::UNIT . 'wikidata_tests.php';
 include_once test_paths::UNIT . 'wikipedia_tests.php';
 include_once test_paths::UNIT . 'db_setup_tests.php';
@@ -998,17 +1001,18 @@ class test_base
 
     /**
      * check if the result is identical to the target including its type e.g. that a numeric text id
-     * has become a number; both are shown with their type, because the text "1" and the number 1 look the same
+     * has become a number; both are shown with their type, because the text "1" and the number 1 look the same,
+     * also a text that can be empty e.g. the description of a ref, which assert does not accept as expected null
      *
      * @param string $msg (unique) description of the test
-     * @param int|string $result the result of the previously called test
-     * @param int|string $target the expected result
+     * @param int|string|null $result the result of the previously called test
+     * @param int|string|null $target the expected result
      * @return bool true is the result is fine
      */
     function assert_same(
-        string     $msg,
-        int|string $result,
-        int|string $target
+        string          $msg,
+        int|string|null $result,
+        int|string|null $target
     ): bool
     {
         $ok = true;
@@ -1022,18 +1026,22 @@ class test_base
      * check if the result is null
      *
      * @param string $msg (unique) description of the test
-     * @param string|null $result the result of the previously called test
+     * @param string|int|object|null $result the result of the previously called test e.g. the translations of an object
      * @return bool true is the result is fine
      */
     function assert_null(
-        string          $msg,
-        string|int|null $result,
-        float           $exe_max_time = self::TIMEOUT_LIMIT
+        string                 $msg,
+        string|int|object|null $result,
+        float                  $exe_max_time = self::TIMEOUT_LIMIT
     ): bool
     {
         if ($result === null) {
             return true;
         } else {
+            // an object is shown by its class, because the result display shows a text
+            if (is_object($result)) {
+                $result = $result::class;
+            }
             return $this->assert_dsp($msg, false, 'null', $result, '', $exe_max_time);
         }
     }
@@ -1469,16 +1477,22 @@ class test_base
      * @param int $max the number that the actual number must stay below
      * @param int $actual the actual number e.g. the bytes that a step has used
      * @param float $exe_max_time the expected max time to create the result
+     * @param string $comment to explain a failed check e.g. what the counted items are
      * @return bool true is the result is fine
      */
-    function assert_below(string $msg, int $max, int $actual, float $exe_max_time = self::TIMEOUT_LIMIT): bool
+    function assert_below(
+        string $msg,
+        int    $max,
+        int    $actual,
+        float  $exe_max_time = self::TIMEOUT_LIMIT,
+        string $comment = ''): bool
     {
         $target = '< ' . $max;
         $received = (string)$actual;
         if ($actual < $max) {
             $received = $target;
         }
-        return $this->assert($msg, $received, $target, $exe_max_time);
+        return $this->assert($msg, $received, $target, $exe_max_time, $comment);
     }
 
     /**
@@ -2226,11 +2240,47 @@ class test_base
         return str_replace($relative, $absolute, $html);
     }
 
+    // the fields of a pinned view of config.yaml that the start page shows, so each language of the view has them
+    const array PINNED_VIEW_TEXTS = [words::NAME, words::TOOLTIP];
+    // the separator of the code ids of the languages of a pinned view e.g. "en, de"
+    const string PIN_LANGUAGE_SEP = ',';
+    // the message id of a text of the start page is its config.yaml key path below startup joined by this char,
+    // which also replaces the spaces of a key e.g. startup_pinned_views_pv_name
+    const string STARTUP_MSG_ID_SEP = '_';
+
     /**
-     * @return array the active pinned views of config.yaml by url name, each with the url or the view name
-     *               and the phrase name and with the name and the tooltip (see html_base::start_page)
+     * @param string $lan the code id of the language of the start page e.g. "de"
+     * @return array the active pinned views of config.yaml that list the language, by url name, each with the url or the
+     *               view name and the phrase name and with the name and the tooltip in the language (see html_base::start_page)
      */
-    function pinned_views(): array
+    function pinned_views(string $lan = languages::DEFAULT): array
+    {
+        return $this->pinned_views_in($this->pinned_views_active(), $lan);
+    }
+
+    /**
+     * @param array $pin_lst the pinned views by url name e.g. of pinned_views_active()
+     * @param string $lan the code id of the language of the start page e.g. "de"
+     * @return array the pinned views that list the language, each with its name and its tooltip in the language
+     */
+    function pinned_views_in(array $pin_lst, string $lan): array
+    {
+        $result = [];
+        foreach ($pin_lst as $url_name => $pin) {
+            if (in_array($lan, $this->pin_languages($pin), true)) {
+                foreach (self::PINNED_VIEW_TEXTS as $field) {
+                    $pin[$field] = $this->pin_text($pin, $field, $lan);
+                }
+                $result[$url_name] = $pin;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @return array the pinned views of config.yaml by url name that have a url or a view name, in any language
+     */
+    function pinned_views_active(): array
     {
         return array_filter($this->pinned_views_all(), fn(array $pin) => $this->pin_is_active($pin));
     }
@@ -2240,7 +2290,116 @@ class test_base
      */
     function pinned_views_inactive(): array
     {
-        return array_diff_key($this->pinned_views_all(), $this->pinned_views());
+        return array_diff_key($this->pinned_views_all(), $this->pinned_views_active());
+    }
+
+    /**
+     * @param array $pin a pinned view of config.yaml
+     * @return array the code ids of the languages whose start page links the pinned view e.g. ["en", "de"]
+     */
+    function pin_languages(array $pin): array
+    {
+        $lan_txt = (string)($pin[words::LANGUAGES] ?? '');
+        $lan_lst = array_map('trim', explode(self::PIN_LANGUAGE_SEP, $lan_txt));
+        return array_values(array_filter($lan_lst, fn(string $lan) => $lan != ''));
+    }
+
+    /**
+     * the check of the languages of the pinned views of config.yaml
+     *
+     * @param array $pin_lst the pinned views by url name e.g. of pinned_views_all()
+     * @return array a line per pinned view without a language, per listed language without its name or without the
+     *               tooltip that another listed language has, and per block of texts of a language that it does not list
+     */
+    function pinned_view_language_diff(array $pin_lst): array
+    {
+        $result = [];
+        foreach ($pin_lst as $url_name => $pin) {
+            $lan_lst = $this->pin_languages($pin);
+            if ($lan_lst == []) {
+                $result[] = $url_name . ' lists no language in ' . words::LANGUAGES;
+            }
+            foreach ($this->pin_missing_texts($pin, $lan_lst) as $missing) {
+                $result[] = $url_name . ' has no ' . $missing;
+            }
+            foreach ($this->pin_unlisted_languages($pin, $lan_lst) as $lan) {
+                $result[] = $url_name . ' has texts below ' . $lan . ', which is no language of its ' . words::LANGUAGES
+                    . ' other than ' . languages::DEFAULT . ', whose texts are those of the pinned view itself';
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin_lst the pinned views of one start page by url name, each with its url e.g. of run_start_pages
+     * @return array a line per url that more than one pinned view links e.g. "nnp and akw link /http/view.php?m=…"
+     */
+    function pinned_view_doubles(array $pin_lst): array
+    {
+        $by_url = [];
+        foreach ($pin_lst as $url_name => $pin) {
+            $by_url[(string)($pin[words::URL] ?? '')][] = $url_name;
+        }
+        $result = [];
+        foreach ($by_url as $url => $url_names) {
+            if (count($url_names) > 1) {
+                $result[] = implode(' and ', $url_names) . ' link ' . $url;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin a pinned view of config.yaml
+     * @param array $lan_lst the code ids of its languages e.g. of pin_languages()
+     * @return array per listed language without the name, or without the tooltip that another listed language has,
+     *               the field and the language e.g. "name in de"
+     */
+    private function pin_missing_texts(array $pin, array $lan_lst): array
+    {
+        $result = [];
+        foreach (self::PINNED_VIEW_TEXTS as $field) {
+            $texts = [];
+            foreach ($lan_lst as $lan) {
+                $texts[$lan] = $this->pin_text($pin, $field, $lan);
+            }
+            $missing = array_keys($texts, '', true);
+            // a link needs its name, but a pinned view may have no tooltip in any language
+            if ($field == words::NAME or count($missing) < count($texts)) {
+                foreach ($missing as $lan) {
+                    $result[] = $field . ' in ' . $lan;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $pin a pinned view of config.yaml
+     * @param array $lan_lst the code ids of its languages e.g. of pin_languages()
+     * @return array the keys of the blocks of texts that are no listed language other than the default e.g. a typo "dee"
+     */
+    private function pin_unlisted_languages(array $pin, array $lan_lst): array
+    {
+        $blocks = array_keys(array_filter($pin, 'is_array'));
+        $other_lans = array_diff($lan_lst, [languages::DEFAULT]);
+        return array_values(array_diff($blocks, $other_lans));
+    }
+
+    /**
+     * @param array $pin a pinned view of config.yaml
+     * @param string $field the text e.g. words::NAME
+     * @param string $lan the code id of the language e.g. "de"
+     * @return string the text of the pinned view itself in the default language and else of the block of the language,
+     *                '' if it has none
+     */
+    private function pin_text(array $pin, string $field, string $lan): string
+    {
+        $texts = $pin;
+        if ($lan != languages::DEFAULT) {
+            $texts = $pin[$lan] ?? [];
+        }
+        return (string)($texts[$field] ?? '');
     }
 
     /**
@@ -2255,7 +2414,7 @@ class test_base
     /**
      * @return array the active and the inactive pinned views of config.yaml by url name
      */
-    private function pinned_views_all(): array
+    function pinned_views_all(): array
     {
         $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
         unset($pin_lst[words::TOOLTIP_COMMENT]);
@@ -2263,15 +2422,103 @@ class test_base
     }
 
     /**
+     * @param string $lan the code id of the language of the texts e.g. "de"
      * @return array the texts of the start page of config.yaml by their key of triples::START_TEXTS e.g. the welcome
-     *               text below the logo, '' for a text that config.yaml does not have
+     *               text below the logo, '' for a text that config.yaml does not have; in another language than the
+     *               default the text of its message id
      */
-    function start_texts(): array
+    function start_texts(string $lan = languages::DEFAULT): array
     {
         $startup = $this->startup_config();
+        $mtr = new Translator($lan);
         $result = [];
         foreach (triples::START_TEXTS as $key) {
-            $result[$key] = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
+            $text = (string)($startup[$key][words::SYS_CONF_VALUE] ?? '');
+            $result[$key] = $this->startup_text($text, [$key], $mtr, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $keys the config.yaml keys of a text of the start page below startup e.g. ["welcome text"]
+     * @return string the message id of the text e.g. "startup_welcome_text"
+     */
+    function startup_msg_id(array $keys): string
+    {
+        $path = implode(self::STARTUP_MSG_ID_SEP, [words::STARTUP, ...$keys]);
+        return str_replace(' ', self::STARTUP_MSG_ID_SEP, $path);
+    }
+
+    /**
+     * @return array the English texts of the start page of config.yaml by their message id, which en.yaml repeats and
+     *               every other translation file translates; without an empty text, because it is not shown; the texts
+     *               of the pinned views are in config.yaml in each of their languages (see pinned_views)
+     */
+    function startup_texts_by_msg_id(): array
+    {
+        $result = [];
+        foreach ($this->start_texts() as $key => $text) {
+            $result[$this->startup_msg_id([$key])] = $text;
+        }
+        return array_filter($result, fn(string $text) => $text != '');
+    }
+
+    /**
+     * the check that a translation file has the texts of the start page of config.yaml
+     *
+     * @param array $texts the English texts of config.yaml by their message id e.g. of startup_texts_by_msg_id()
+     * @param string $lan the code id of the language of the translation file e.g. "de"
+     * @return array per text without a message id or without a text in the translation file, and in the default
+     *               language per text that differs from config.yaml, a line that names the message id and the files
+     */
+    function startup_translation_diff(array $texts, string $lan): array
+    {
+        $mtr = new Translator($lan);
+        $file_name = $lan . test_files::YAML;
+        $config_name = basename(files_shared::CONFIG_YAML);
+        $result = [];
+        foreach ($texts as $id_txt => $text) {
+            $translation = $this->startup_translation($mtr, $id_txt);
+            if ($translation == '') {
+                $result[] = $id_txt . ' of ' . $config_name . ' has no message id or no text in ' . $file_name;
+            } elseif ($lan == languages::DEFAULT and $translation != $text) {
+                $result[] = $id_txt . ' is "' . $translation . '" in ' . $file_name
+                    . ' but "' . $text . '" in ' . $config_name;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $text the English text of config.yaml e.g. the welcome text
+     * @param array $keys the config.yaml keys of the text below startup e.g. ["welcome text"]
+     * @param Translator $mtr the translator of the language, created once for all texts of a page
+     * @param string $lan the code id of the language of the text e.g. "de"
+     * @return string the text of config.yaml in the default language and '' for an empty one, else the text of its
+     *                message id in the language, which is never silently English: the translator shows that the
+     *                message id or its translation is missing and logs a warning
+     */
+    private function startup_text(string $text, array $keys, Translator $mtr, string $lan): string
+    {
+        $result = $text;
+        if ($lan != languages::DEFAULT and $text != '') {
+            $msg_id = $mtr->get($this->startup_msg_id($keys));
+            $result = $mtr->txt($msg_id, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * @param Translator $mtr the translator of the language of a translation file
+     * @param string $id_txt the message id of a text of the start page e.g. "startup_welcome_text"
+     * @return string the text of the message id in the translation file, '' if the message id or its text is missing
+     */
+    private function startup_translation(Translator $mtr, string $id_txt): string
+    {
+        $msg_id = msg_id::tryFrom($id_txt);
+        $result = '';
+        if ($msg_id != null and $mtr->has($msg_id)) {
+            $result = $mtr->txt($msg_id);
         }
         return $result;
     }
@@ -2582,16 +2829,14 @@ class test_base
         // check the Postgres query syntax
         $sc = new sql_creator(sql_db::POSTGRES);
         $name = $class . '_view';
-        $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
         $actual_sql = $usr_obj->sql_view($sc, $class);
-        $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+        $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
 
         // ... and check the MySQL query syntax
-        if ($result) {
+        if ($result or test_files::AUTO_UPDATE_TEST_FILES) {
             $sc->reset(sql_db::MYSQL);
-            $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
             $actual_sql = $usr_obj->sql_view($sc, $class);
-            $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+            $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
         }
         return $result;
     }
@@ -2610,16 +2855,14 @@ class test_base
         // check the Postgres query syntax
         $sc = new sql_creator(sql_db::POSTGRES);
         $name = $class . '_view';
-        $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
         $actual_sql = $usr_obj->sql_view_link($sc, $usr_obj::FLD_LST_VIEW);
-        $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+        $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
 
         // ... and check the MySQL query syntax
-        if ($result) {
+        if ($result or test_files::AUTO_UPDATE_TEST_FILES) {
             $sc->reset(sql_db::MYSQL);
-            $expected_sql = $this->assert_sql_expected($name, $sc->db_type);
             $actual_sql = $usr_obj->sql_view_link($sc, $usr_obj::FLD_LST_VIEW);
-            $result = $this->assert_sql($name, $actual_sql, $expected_sql);
+            $result = $this->assert_sql_and_update($name, $sc->db_type, $actual_sql);
         }
         return $result;
     }
@@ -3824,12 +4067,16 @@ class test_base
      * @param string $name the unique name of the query
      * @param string $dialect the db dialect that selects the expected file
      * @param string $created the created SQL statement that should be checked
+     * @param string $test_name the description of the test if it should differ from the query name
      * @return bool true if the created SQL statement matches the expected statement
      */
-    function assert_sql_and_update(string $name, string $dialect, string $created): bool
+    function assert_sql_and_update(string $name, string $dialect, string $created, string $test_name = ''): bool
     {
         $expected_sql = $this->assert_sql_expected($name, $dialect);
-        $result = $this->assert_sql($name, $created, $expected_sql);
+        if ($test_name == '') {
+            $test_name = $name;
+        }
+        $result = $this->assert_sql($test_name, $created, $expected_sql);
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
             // format the created sql the same way as the existing test resource files
             // and write it to the resource path (assert_sql_file_path is relative to it)
@@ -7826,6 +8073,36 @@ class test_base
         $usr->set(users::SYSTEM_ID, users::SYSTEM_NAME, users::SYSTEM_EMAIL);
         $usr->profile_id = user_profiles::SYSTEM_ID;
         return $usr;
+    }
+
+    /**
+     * check the sql of a translation, which is the user row of its language with the language in the change log:
+     * the insert, the update and the delete of the row and the load of the translations of all users
+     * with an own sql creator, because a write sets the language of the creator to the one of the object
+     *
+     * @param sandbox $sbx_trl the object with the texts of the new translation e.g. of sandbox::translation_object
+     * @param sandbox $sbx_chg the same object with changed texts in the same language
+     * @return bool true if all statements are the same as in the fixtures
+     */
+    function assert_sql_translation(sandbox $sbx_trl, sandbox $sbx_chg): bool
+    {
+        $sc = new sql_creator();
+        $par_lst = [sql_type::LOG, sql_type::USER];
+        $result = $this->assert_sql_insert($sc, $sbx_trl, $par_lst);
+        if ($result) {
+            $result = $this->assert_sql_update($sc, $sbx_chg, $sbx_trl, $par_lst);
+        }
+        if ($result) {
+            $result = $this->assert_sql_delete($sc, $sbx_trl, $par_lst);
+        }
+        $test_name = 'the translations of all users of a ' . library::class_to_name($sbx_trl::class) . ' are loaded together';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            if ($result) {
+                $sc->reset($db_type);
+                $result = $this->assert_qp($sbx_trl->load_sql_translations($sc), $db_type, $test_name);
+            }
+        }
+        return $result;
     }
 
 }

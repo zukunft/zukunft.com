@@ -20,5 +20,6 @@ PREPARE formula_list_by_phr_lst (bigint, bigint[]) AS
           FROM formulas s
      LEFT JOIN user_formulas u ON s.formula_id = u.formula_id
                               AND u.user_id = $1
+                              AND u.language_id = 1
      LEFT JOIN formula_links l ON s.formula_id = l.formula_id
          WHERE l.phrase_id = ANY ($2);
