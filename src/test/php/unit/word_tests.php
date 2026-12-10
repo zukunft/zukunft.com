@@ -137,6 +137,8 @@ class word_tests
         $wrd = new word($t->usr1);
         $t->assert_sql_by_id($sc, $wrd);
         $t->assert_sql_by_name($sc, $wrd);
+        // e.g. the phrase of a system word by its code id in every language
+        $t->assert_sql_by_code_id($sc, $wrd);
         $this->assert_sql_formula_name($t, $sc, $wrd);
 
         // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)

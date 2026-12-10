@@ -1417,6 +1417,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::GLOBAL_PROBLEM_ID, triple_names::GLOBAL_PROBLEM);
+        $trp->set_code_id_db(triples::GLOBAL_PROBLEM_CODE_ID);
         $trp->set_from($t_wrd->word_problem()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_global()->phrase());
@@ -1538,6 +1539,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MAYOR_ID, triple_names::SYSTEM_COLUMN_MAYOR);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
         return $trp;
     }
 
@@ -2319,6 +2321,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MAIN_ID, triple_names::SYSTEM_COLUMN_MAIN);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MAIN_CODE_ID);
         return $trp;
     }
 
@@ -2329,6 +2332,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MINOR_ID, triple_names::SYSTEM_COLUMN_MINOR);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MINOR_CODE_ID);
         return $trp;
     }
 
@@ -2339,6 +2343,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_ID, triple_names::SYSTEM_COLUMN);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_CODE_ID);
         return $trp;
     }
 
@@ -2724,6 +2729,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_ID, triple_names::SYSTEM_CHART_TYPE);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_CODE_ID);
         return $trp;
     }
 
@@ -2736,6 +2742,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_DEFAULT_ID, triple_names::SYSTEM_CHART_TYPE_DEFAULT);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_default()->phrase());
@@ -2751,6 +2758,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_ALTERNATIVE_ID, triple_names::SYSTEM_CHART_TYPE_ALTERNATIVE);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_alternative()->phrase());
@@ -2805,6 +2813,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_COLUMN_MARGINAL_ID, triple_names::SYSTEM_COLUMN_MARGINAL);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MARGINAL_CODE_ID);
         return $trp;
     }
 
@@ -2916,6 +2925,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_CHART_TYPE_MAYOR_ID, triple_names::SYSTEM_CHART_TYPE_MAYOR);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_MAYOR_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_mayor()->phrase());
@@ -2972,6 +2982,7 @@ class test_triples extends test_objects
     {
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_SORT_ORDER_ID, triple_names::SYSTEM_SORT_ORDER);
+        $trp->set_code_id_db(triples::SYSTEM_SORT_ORDER_CODE_ID);
         return $trp;
     }
 
@@ -2984,6 +2995,7 @@ class test_triples extends test_objects
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
         $trp->set(triple_names::SYSTEM_SORT_ORDER_DEFAULT_ID, triple_names::SYSTEM_SORT_ORDER_DEFAULT);
+        $trp->set_code_id_db(triples::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID);
         $trp->set_from($this->sort_order()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
         $trp->set_to($t_wrd->word_default()->phrase());

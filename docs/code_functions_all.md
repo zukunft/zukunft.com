@@ -601,6 +601,7 @@
     \-- order error - order of section api has difference at api_json_array should be before load_views_related,
             order of section set and get has difference at get_predicate_code_id should be before set,
             order of section preloaded has difference at type_code_id should be before type_name,
+            order of section load has difference at load_by_code_id should be before load_by_name_generated,
             order of section load sql has difference at load_sql should be before load_sql_user_changes
 \-- word
     \-- translation_fields - section for function translation_fields not yet defined that it should be construct and map
@@ -7102,8 +7103,8 @@
             alculator.php
     \-- text_sources - section for function text_sources not yet defined that it should be lists in /component/execute/c
             alculator.php
-    \-- table_columns - section for function table_columns not yet defined that it should be lists in /component/execute
-            /calculator.php
+    \-- table_column_ids - section for function table_column_ids not yet defined that it should be lists in /component/e
+            xecute/calculator.php
     \-- table_column_phrases - section for function table_column_phrases not yet defined that it should be lists in /com
             ponent/execute/calculator.php
     \-- table_sorts - section for function table_sorts not yet defined that it should be lists in /component/execute/cal
@@ -7705,6 +7706,7 @@
     \-- list_sort - section for function list_sort missing in /component/execute/ui_list.php
     \-- start_list - section for function start_list missing in /component/execute/ui_list.php
     \-- start_intro - section for function start_intro missing in /component/execute/ui_list.php
+    \-- start_intro_text - section for function start_intro_text missing in /component/execute/ui_list.php
     \-- add_start_page_data - section for function add_start_page_data missing in /component/execute/ui_list.php
     \-- result_changes - section for function result_changes missing in /component/execute/ui_list.php
 \-- ui_log
@@ -8621,8 +8623,7 @@
             /phrase_list.php
     \-- result_phrases_most_relevant - section for function result_phrases_most_relevant not yet defined that it should 
             be related in /phrase/phrase_list.php
-    \-- child_names - section for function child_names not yet defined that it should be related in /phrase/phrase_list.
-            php
+    \-- child_ids - section for function child_ids not yet defined that it should be related in /phrase/phrase_list.php
     \-- parent_names - section for function parent_names not yet defined that it should be related in /phrase/phrase_lis
             t.php
     \-- with_link_index - section for function with_link_index not yet defined that it should be related in /phrase/phra
@@ -8637,9 +8638,10 @@
             _list.php
     \-- child_links - section for function child_links not yet defined that it should be related in /phrase/phrase_list.
             php
-    \-- row_names - section for function row_names not yet defined that it should be related in /phrase/phrase_list.php
+    \-- row_ids - section for function row_ids not yet defined that it should be related in /phrase/phrase_list.php
     \-- add_view_phrases - section for function add_view_phrases not yet defined that it should be related in /phrase/ph
             rase_list.php
+    \-- get_by_code_id - section for function get_by_code_id is expected to be set and get in /phrase/phrase_list.php
     \-- parents_all - section for function parents_all not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- sub_types - section for function sub_types not yet defined that it should be related in /phrase/phrase_list.php
@@ -8649,8 +8651,8 @@
             p
     \-- column_list_phrases - section for function column_list_phrases not yet defined that it should be related in /phr
             ase/phrase_list.php
-    \-- column_names - section for function column_names not yet defined that it should be related in /phrase/phrase_lis
-            t.php
+    \-- column_ids - section for function column_ids not yet defined that it should be related in /phrase/phrase_list.ph
+            p
     \-- column_tier - section for function column_tier not yet defined that it should be related in /phrase/phrase_list.
             php
     \-- column_and_unit - section for function column_and_unit not yet defined that it should be related in /phrase/phra
@@ -9250,6 +9252,7 @@
     \-- lst_key_sort_by_name - section for function lst_key_sort_by_name missing in /types/type_list.php
     \-- lst - section for function lst missing in /types/type_list.php
     \-- db_id_list - section for function db_id_list missing in /types/type_list.php
+    \-- code_ids - section for function code_ids missing in /types/type_list.php
     \-- id - section for function id missing in /types/type_list.php
     \-- id_by_name - section for function id_by_name missing in /types/type_list.php
     \-- get_code_id - section for function get_code_id is expected to be set and get in /types/type_list.php
@@ -9383,11 +9386,11 @@
     \-- __construct - section for function __construct is expected to be construct and map in /value/table_model.php
     \-- value_col_ids - section for function value_col_ids missing in /value/table_model.php
     \-- phrase_col_ids - section for function phrase_col_ids missing in /value/table_model.php
-    \-- col_id_by_name - section for function col_id_by_name missing in /value/table_model.php
+    \-- col_id_by_phrase - section for function col_id_by_phrase missing in /value/table_model.php
     \-- cell_numbers - section for function cell_numbers missing in /value/table_model.php
     \-- cell_centres - section for function cell_centres missing in /value/table_model.php
     \-- has_column - section for function has_column missing in /value/table_model.php
-    \-- col_id_of_name - section for function col_id_of_name missing in /value/table_model.php
+    \-- col_id_of_phrase - section for function col_id_of_phrase missing in /value/table_model.php
     \-- sort_rows - section for function sort_rows missing in /value/table_model.php
 \-- value
     \-- url_mapper - section for function url_mapper not yet defined that it should be construct and map in /value/value
@@ -10013,7 +10016,7 @@
         \-- sys_log_list - request the system log entries related to the session user from the backend
     \-- load_api_by_object_field
         \-- change_log_list - get the json of a list of changes from the api
-    \-- 14
+    \-- 15
         \-- phrase_list - add the phrases related to the given formula to the list
     \-- load_fallback
         \-- change_log_list - if the change log list is empty fill it with the last changes
@@ -10841,6 +10844,9 @@
     \-- start_intro
         \-- ui_list - the explanation of the start view below the title of its table e.g. how to adjust the assumptions 
                 of the global
+    \-- start_intro_text
+        \-- ui_list - the explanation of the start view in the language of the page: the description of its pinned view 
+                below the
     \-- add_start_page_data
         \-- ui_list - load all data of the start view table into the request cache, so that the creation of the
     \-- result_changes
@@ -11032,16 +11038,16 @@
         \-- table_model - @return array the ids of the shown columns that hold a value, the leftmost first
     \-- phrase_col_ids
         \-- table_model - @return array the ids of the shown columns that name a phrase of the row, the leftmost first
-    \-- col_id_by_name
-        \-- table_model - @param string $name a name that selects a value column e.g. "loss" or "potential loss"
+    \-- col_id_by_phrase
+        \-- table_model - @param phrase $phr a phrase that selects a value column e.g. "loss" or "potential loss"
     \-- cell_numbers
         \-- table_model - the numbers of one cell sorted by their role, like value_list::cell shows them
     \-- cell_centres
         \-- table_model - @param string $row_key the key of the row
     \-- has_column
         \-- table_model - @param int $phr_id the phrase id of a column
-    \-- col_id_of_name
-        \-- table_model - @param string $name the name of a column phrase e.g. "potential loss"
+    \-- col_id_of_phrase
+        \-- table_model - @param phrase $phr a column phrase e.g. "potential loss"
     \-- sort_rows
         \-- table_model - sort the shown rows by the orders of this model; the rows that every order leaves equal
 \-- page
@@ -11085,9 +11091,9 @@
     \-- text_sources
         \-- calculator - @return array the names of the sources that the texts of the page name by a placeholder: first 
                 in the order of
-    \-- table_columns
-        \-- calculator - @return array the names of the own columns of the table of the page phrase in their order,
-                 empty if the table uses the columns of all tables
+    \-- table_column_ids
+        \-- calculator - @return array the phrase ids of the own columns of the table of the page phrase in their order,
+                 empty if the
     \-- table_column_phrases
         \-- calculator - @return phrase[] the own columns of the table of the page phrase in their order e.g. potential 
                 gain in EUR
@@ -11689,12 +11695,12 @@
         \-- formula_link_list - get the formulas of this list that are assigned to the given phrase
     \-- result_phrases_most_relevant
         \-- phrase_list - get the phrase of the most relevant result
-    \-- child_names
-        \-- phrase_list - get the names of the phrases that this list links to the given phrase by a triple
+    \-- child_ids
+        \-- phrase_list - get the ids of the phrases that this list links to the given phrase by a triple
     \-- parent_names
         \-- phrase_list - get the names of the phrases that this list links the given phrase to by a triple, the
     \-- with_link_index
-        \-- phrase_list - a copy of this list that answers child_names and parent_names from an index of the
+        \-- phrase_list - a copy of this list that answers child_ids and parent_names from an index of the
     \-- child_phrases
         \-- phrase_list - the phrases that this list links to the given phrase by a triple
     \-- calculators
@@ -11705,10 +11711,13 @@
         \-- phrase_list - the calculator that explains a number with the phrases of this list best: of the calculators
     \-- child_links
         \-- phrase_list - the triples of this list that link a phrase to the given phrase, because a number of a row
-    \-- row_names
+    \-- row_ids
         \-- phrase_list - @param phrase $phr the phrase of a table e.g. "populism solution"
     \-- add_view_phrases
         \-- phrase_list - the phrases that the add view asks for or offers for a new child of the given phrase, set by
+    \-- get_by_code_id
+        \-- phrase_list - find a phrase of this list by its code id,
+                 because the code id index of the list base is filled for the types
     \-- parents_all
         \-- phrase_list - the given phrase and every phrase above it in this list: the sides that a triple is built
     \-- sub_types
@@ -11719,10 +11728,10 @@
         \-- phrase_list - @param phrase_list $phr_lst the phrases to look for
     \-- column_list_phrases
         \-- phrase_list - the list triples of this list that collect the phrases of a table column for one row, e.g.
-    \-- column_names
-        \-- phrase_list - the names of the phrases that this list defines as table columns, in the order that the
+    \-- column_ids
+        \-- phrase_list - the ids of the phrases that this list defines as table columns, in the order that the
     \-- column_tier
-        \-- phrase_list - the tier of the table column of the given phrase name
+        \-- phrase_list - the tier of the table column of the given phrase id
     \-- column_and_unit
         \-- phrase_list - the column phrase and the unit of a column definition: "<phrase> can be <tier>" defines the
     \-- column_phrases

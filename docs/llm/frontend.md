@@ -1024,6 +1024,19 @@ and that is a gap to close by threading the context, not a licence to skip the
 link. When adding a new truncated list, pick (or create) the "show all" view
 first, then wire the tail to it.
 
+## A table joins its two api answers by the phrase id
+
+A value table is built from two api answers in different languages: `api/phraseList` sends the related phrases with
+the column, chart and sort definitions in the language of the page ("potenzieller Verlust"), `api/valueList` and
+`api/resultList` send the phrases of the numbers in the default language ("potential loss"). So every comparison of a
+phrase of a number with a phrase of the related list uses the phrase id, never the name: the column order is a list of
+phrase ids (`phrase_list::column_ids`, `calculator::table_column_ids`), `column_tier` takes the id of the column and
+of its units, `column_phrases` is keyed by the id, the rows and the phrase columns are found by `child_ids` and
+`row_ids`, and a chart or a sort order names its column by the phrase, whose id selects the column of the model
+(`table_model::col_phr_ids`). The names shown stay the ones of each answer: a value column and a row are named by the
+numbers, a phrase column by the related list. A comparison within the related list (e.g. the column chain of
+`definition_order`) may still use the name, because one answer names every phrase in one language.
+
 ## The simple table and its versions in the edit menu
 
 A value table has a simple and a full version, like a list has a short and a
@@ -1063,7 +1076,7 @@ the full table back to the fewer columns.
 
 The menu sets `url_var::DISPLAY_LIST_COLUMNS` (`dlc`, human
 `display_list_columns`). That number says how many tiers of
-`triples::SYSTEM_COLUMN_TIERS` (mayor, main, minor, marginal) the table leaves
+`triples::SYSTEM_COLUMN_TIER_CODE_IDS` (mayor, main, minor, marginal) the table leaves
 out from the bottom, so it names one entry per tier
 (`value_list::COLUMN_TIER_NAMES`): `COLUMN_TIERS_EX_MAIN` (3, "mayor") →
 `COLUMN_TIERS_EX_MINOR` (2, "main") → `COLUMN_TIERS_EX_MARGINAL` (1, "minor")
@@ -1178,12 +1191,12 @@ chart are the ones of the table. `chart_types` says only how the rows are drawn
   row, explained by a legend of the phrase column (e.g. the solution) and the
   row phrase.
 
-The plotted columns are named by `$chart_cols` with the names that also select
-a table column (the column phrase, its header name or a part of a triple
-column, `table_model::col_names`), the y axis first; without names the first
-value columns are plotted. A name that selects no column is reported via
-`msg_id::CHART_COLUMN_NOT_FOUND` and nothing is drawn, never a chart of another
-column. Every row carries the numbers of every value column as its tooltip in
+The plotted columns are named by `$chart_cols` with the phrases that also select
+a table column by their id (the column phrase, its header phrase or a part of a
+triple column, `table_model::col_phr_ids`), the y axis first; without phrases the
+first value columns are plotted. A phrase that selects no column is reported by
+its name via `msg_id::CHART_COLUMN_NOT_FOUND` and nothing is drawn, never a chart
+of another column. Every row carries the numbers of every value column as its tooltip in
 the format of the table cell (`5.5a trillion EUR (2.2 – 13.75)`), so the chart
 tells the reader the same as the full table.
 
@@ -1251,7 +1264,9 @@ out of the cached definitions (`load_sort_definitions`, `SORT_LEVELS`, added to
 the request cache by `ui_list::add_sort_definitions` with the column
 definitions) and `value_list::row_orders` uses them only if the url names no
 order, so `view.php?m=1` shows the biggest potential loss on top and a url with
-an order wins. The orders shown are kept in `table_model::orders`, which marks
+an order wins; an order names its column by the phrase, whose id selects the
+column (`table_model::col_id_of_phrase`), because the definitions come in the
+language of the page. The orders shown are kept in `table_model::orders`, which marks
 the active sort icon and seeds the links of the other icons.
 
 The edit menu of the navbar offers the column and form selection of the value

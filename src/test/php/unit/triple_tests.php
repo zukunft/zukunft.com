@@ -98,6 +98,8 @@ class triple_tests
         $trp = new triple($t->usr1);
         $t->assert_sql_by_id($sc, $trp);
         $t->assert_sql_by_name($sc, $trp);
+        // e.g. the start view selects "global problem" by its code id in every language
+        $t->assert_sql_by_code_id($sc, $trp);
         $t->assert_sql_by_link($sc, $trp);
         $this->assert_sql_by_name_generated($sc, $trp, $t);
 

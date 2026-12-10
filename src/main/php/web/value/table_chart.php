@@ -180,7 +180,7 @@ class table_chart
      * @param chart_types $type how the rows are drawn
      * @param user_message $msg to report a plotted column that the table does not have
      * @param phrase_list $context_phr_lst the phrases of the page e.g. "global problem", which name the chart
-     * @param array $chart_cols the names of the value columns to plot, the y axis first: one for
+     * @param array $chart_cols the phrases of the value columns to plot, the y axis first: one for
      *                          the range bars, two for the scatter plot; empty for the first
      *                          value columns of the table
      * @return string the svg code of the chart or '' if the table has not the columns to plot
@@ -212,9 +212,10 @@ class table_chart
      *
      * @param table_model $model the rows and columns of the table
      * @param chart_types $type the chart type, which says how many columns are plotted
-     * @param array $chart_cols the names of the columns to plot or empty for the first columns
-     * @param user_message $msg to report a name that selects no value column of the table
-     * @return array the ids of the columns found, in the order of the names
+     * @param array $chart_cols the phrases of the columns to plot or empty for the first columns, which select a column
+     *                          by their id, because the api sends them in the language of the page
+     * @param user_message $msg to report a phrase that selects no value column of the table, by its name
+     * @return array the ids of the columns found, in the order of the phrases
      */
     private function chart_col_ids(table_model $model, chart_types $type, array $chart_cols, user_message $msg): array
     {
@@ -226,10 +227,11 @@ class table_chart
                 fn($col_id) => !str_contains((string)$col_id, value_list::UNIT_COLUMN_SEP));
             $result = array_slice(array_values($first_units), 0, $type->column_count());
         } else {
-            foreach ($chart_cols as $name) {
-                $col_id = $model->col_id_by_name($name);
+            foreach ($chart_cols as $phr) {
+                // a side of a column pair that the api has not sent selects no column
+                $col_id = $phr == null ? null : $model->col_id_by_phrase($phr);
                 if ($col_id === null) {
-                    $msg->add_warning_with_vars(msg_id::CHART_COLUMN_NOT_FOUND, [msg_id::VAR_NAME => $name]);
+                    $msg->add_warning_with_vars(msg_id::CHART_COLUMN_NOT_FOUND, [msg_id::VAR_NAME => $phr?->name() ?? '']);
                 } else {
                     $result[] = $col_id;
                 }

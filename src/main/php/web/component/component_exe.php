@@ -227,10 +227,11 @@ class component_exe extends component
             component_types::PHRASE_NAME => $base->phrase_name($dbo),
             // TODO Prio 2 use a changeable spreadsheet for the start view; until it exists this
             // component shows the values of the global problems as a table built from the data,
-            // with the explanation of the config below its title
+            // with the explanation of the config in the language of the page below its title
             //component_type::CALC_SHEET => $this->calc_sheet(),
             component_types::CALC_SHEET => $list->start_list($cfg, $msg, $url_arr,
-                $list->start_intro($ui_sys?->cfg?->text_by(ui_list::START_INTRO_NAMES))),
+                $list->start_intro($list->start_intro_text($ui_sys?->cfg, $msg->lan,
+                    $ui_sys?->typ_lst_cache?->lan?->code_ids() ?? []))),
 
             // system form - components that can only be used for internal system forms
             // general form fields
@@ -592,7 +593,7 @@ class component_exe extends component
                 $this->table_phrase($dbo, $cfg, $msg), $msg, $cfg, false, true, $url_arr),
             component_types::TABLE_WITH_OWN_COLUMNS => $list->table_with_related_columns(
                 $this->table_phrase($dbo, $cfg, $msg), $msg, $cfg, false, true, $url_arr,
-                col_names: $this->column_names($cfg, $msg)),
+                col_ids: $this->column_ids($cfg, $msg)),
             component_types::TRIPLE_LIST => $list->triples_of_types($dbo, $this->col_phrase, $msg, $cfg, $url_arr),
             component_types::VALUE_CHART => $list->value_chart($dbo, $msg, $cfg),
             component_types::VIEW_TAB_BOX => $list->view_tab_box($dbo, $msg, $test_mode, $url_arr),
@@ -707,24 +708,25 @@ class component_exe extends component
     }
 
     /**
-     * the names of the column phrases of a table component, e.g. lifetime and annual for the main
-     * results of a use case page, so that the table has its own columns instead of the system
-     * column tiers that are shared by all tables, e.g. of the start page
+     * the phrase ids of the column phrases of a table component, e.g. of lifetime and annual for the
+     * main results of a use case page, so that the table has its own columns instead of the system
+     * column tiers that are shared by all tables, e.g. of the start page; ids, because the table
+     * joins the phrases of the numbers by id (see value_list::table_by_related_columns)
      *
      * @param data_object|null $cfg the request cache of the page with the phrases
      * @param user_message $msg to report a problem of the load
-     * @return array the names of the column phrases, the main column first
+     * @return array the phrase ids of the column phrases, the main column first
      */
-    private function column_names(?data_object $cfg, user_message $msg): array
+    private function column_ids(?data_object $cfg, user_message $msg): array
     {
-        $names = [];
+        $ids = [];
         foreach ([$this->col_phrase, $this->col_sub_phrase] as $id) {
             $phr = $this->layout_phrase($id, $cfg, $msg);
             if ($phr != null) {
-                $names[] = $phr->name();
+                $ids[] = $phr->phrase()->id();
             }
         }
-        return $names;
+        return $ids;
     }
 
     /**

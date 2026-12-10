@@ -2244,6 +2244,24 @@ class triple extends sandbox_link_named
     }
 
     /**
+     * load a triple by its code id like sandbox_code_id::load_by_code_id, because a triple cannot extend
+     * sandbox_code_id (php has no multi extends), e.g. the system triple "global problem" whose children the start
+     * page lists
+     *
+     * @param string $code_id the code id of the triple e.g. triples::GLOBAL_PROBLEM_CODE_ID
+     * @param user_message $msg to report a problem of the database
+     * @return int the id of the object found and zero if nothing is found
+     */
+    function load_by_code_id(string $code_id, user_message $msg): int
+    {
+        global $db_con;
+
+        log_debug($code_id);
+        $qp = $this->load_sql_by_code_id($db_con->sql_creator(), $code_id);
+        return $this->load($qp, $msg);
+    }
+
+    /**
      * load a triple by the ids of the linked objects
      * @param int $from the id of the phrase that is linked
      * @param int $predicate_id the type id of the link
@@ -2325,6 +2343,24 @@ class triple extends sandbox_link_named
     {
         $qp = $this->load_sql($sc, sql_db::FLD_NAME, $this::class);
         $sc->add_where($this->name_field(), $name, sql_par_type::TEXT_USR);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+
+        return $qp;
+    }
+
+    /**
+     * create an SQL statement to retrieve a triple by its code id from the database
+     * like sandbox_code_id::load_sql_by_code_id
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param string $code_id the code id of the triple e.g. triples::GLOBAL_PROBLEM_CODE_ID
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_by_code_id(sql_creator $sc, string $code_id): sql_par
+    {
+        $qp = $this->load_sql($sc, fields::FLD_CODE_ID, $this::class);
+        $sc->add_where(fields::FLD_CODE_ID, $code_id);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
 

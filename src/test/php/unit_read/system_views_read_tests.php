@@ -394,9 +394,19 @@ class system_views_read_tests
         $cfg_msg = new user_message_cfg($t->usr1);
         $cfg = new config_numbers($t->usr1);
         $cfg->load_cfg($cfg_msg, null, $t->usr1);
-        $intro_text = $cfg->get_by_names(ui_list::START_INTRO_NAMES)?->get_value() ?? '';
+        // by the complete phrase set, because get_by_names returns the first value with the names, which can also be
+        // the description below the code id of a language
+        $intro_path = [...triples::CONFIG_SYSTEM_PATH, words::VIEW, words::STARTUP, ...ui_list::START_INTRO_NAMES];
+        $exact = $cfg->exact_lookup();
+        $intro_val = $exact[config_numbers::names_key($intro_path)] ?? null;
+        $intro_text = $intro_val?->get_value() ?? '';
         $yaml_text = $t->pinned_views()[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '';
         $t->assert($test_name, $intro_text, $yaml_text);
+        $test_name = '... and in German by the description below the code id of the language';
+        $intro_val_de = $exact[config_numbers::names_key([...$intro_path, languages::TRANSLATE])] ?? null;
+        $intro_text_de = $intro_val_de?->get_value() ?? '';
+        $yaml_text_de = $t->pinned_views(languages::TRANSLATE)[triples::PINNED_START_VIEW][words::DESCRIPTION] ?? '';
+        $t->assert($test_name, $intro_text_de, $yaml_text_de);
         // negative: the names select the description of this pinned view only, so a pinned view without a
         // description e.g. "PV and climate" has none
         $test_name = '... but a pinned view without a description has no text';

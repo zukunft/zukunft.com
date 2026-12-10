@@ -195,7 +195,7 @@ triple_id,from_phrase_id,verb_id,to_phrase_id,user_id,triple_name,name_given,nam
 194,257,20,246,1,Oct is an acronym for October,,,,,,,,,,,,,,
 195,258,20,247,1,Nov is an acronym for November,,,,,,,,,,,,,,
 196,259,20,248,1,Dec is an acronym for December,,,,,,,,,,,,,,
-197,287,22,276,1,global problem,,,here more a personal issue (wikipedia does not really match),,,,,,,,,,,
+197,287,22,276,1,global problem,,,here more a personal issue (wikipedia does not really match),,,,,,,,global_problem,,,
 198,20,12,269,1,system configuration,,,,,,29,,,,,,,1,3
 199,295,2,270,1,Zurich (city),,,"Zurich is the largest city in Switzerland and the capital of the canton of Zurich. It is in north-central Switzerland, at the northwestern tip of Lake Zurich.",,,,,,71152,,,,,3
 200,295,2,268,1,Zurich (canton),,,"The canton of Zurich is an administrative unit (canton) of Switzerland, situated in the northeastern part of the country.",,,,,,32400,,,,,3

@@ -245,6 +245,7 @@
       "from": "problem",
       "verb": "can be",
       "to": "global",
+      "code_id": "global_problem",
       "description": "here more a personal issue (wikipedia does not really match)",
       "refs": [
         {

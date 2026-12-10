@@ -1005,6 +1005,28 @@ class phrase extends combine_named
     }
 
     /**
+     * load the word or, if no word has the code id, the triple with the code id like load_by_name_in_language,
+     * e.g. the system triple "global problem", which the frontend selects by its code id, because its name depends on
+     * the language of the request
+     *
+     * @param string $code_id the code id of the word or triple e.g. triples::GLOBAL_PROBLEM_CODE_ID
+     * @param user_message $msg to report a problem of the database
+     * @return int the phrase id of the word or triple found and zero if nothing is found
+     */
+    function load_by_code_id(string $code_id, user_message $msg): int
+    {
+        $wrd = new word($this->get_user());
+        if ($wrd->load_by_code_id($code_id, $msg) != 0) {
+            $this->set_obj($wrd);
+        } else {
+            $trp = new triple($this->get_user());
+            $trp->load_by_code_id($code_id, $msg);
+            $this->set_obj($trp);
+        }
+        return $this->id();
+    }
+
+    /**
      * load the main phrase parameters by id from the database phrase view
      * @param int $id the id of the phrase as defined in the database phrase view
      *                must be a negative id for triples

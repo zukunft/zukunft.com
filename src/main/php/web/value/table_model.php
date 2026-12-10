@@ -82,8 +82,9 @@ class table_model
     public array $phr_col = [];
     // per value column id the unit phrases of the column, the scaling first
     public array $col_unit = [];
-    // per value column id the names that select the column e.g. "potential loss" and "loss"
-    public array $col_names = [];
+    // per value column id the phrase ids that select the column e.g. of "potential loss" and "loss", because a chart or
+    // an order names its column by a phrase in the language of the page and the numbers in the default language
+    public array $col_phr_ids = [];
     // per column tier selection e.g. value_list::COLUMN_TIERS_EX_MAIN the header names of the
     // columns that the table shows with it, which the tooltips of the column menu name
     public array $tier_names = [];
@@ -124,14 +125,14 @@ class table_model
     }
 
     /**
-     * @param string $name a name that selects a value column e.g. "loss" or "potential loss"
-     * @return int|string|null the id of the first shown value column with that name or null if none has it
+     * @param phrase $phr a phrase that selects a value column e.g. "loss" or "potential loss"
+     * @return int|string|null the id of the first shown value column of that phrase or null if none has it
      */
-    function col_id_by_name(string $name): int|string|null
+    function col_id_by_phrase(phrase $phr): int|string|null
     {
         $result = null;
         foreach ($this->value_col_ids() as $col_id) {
-            if ($result === null and in_array($name, $this->col_names[$col_id] ?? [])) {
+            if ($result === null and $phr->id() != 0 and in_array($phr->id(), $this->col_phr_ids[$col_id] ?? [])) {
                 $result = $col_id;
             }
         }
@@ -197,19 +198,19 @@ class table_model
     }
 
     /**
-     * @param string $name the name of a column phrase e.g. "potential loss"
+     * @param phrase $phr a column phrase e.g. "potential loss"
      * @return int|null the phrase id of the column, the row column included, null if the table
-     *                  has no column of that name
+     *                  has no column of that phrase
      */
-    function col_id_of_name(string $name): ?int
+    function col_id_of_phrase(phrase $phr): ?int
     {
-        $result = $this->col_id_by_name($name);
-        foreach ($this->phr_col as $phr_col_id => $phr) {
-            if ($phr->name() == $name) {
+        $result = $this->col_id_by_phrase($phr);
+        foreach ($this->phr_col as $phr_col_id => $col_phr) {
+            if ($phr->id() != 0 and $col_phr->id() == $phr->id()) {
                 $result = $phr_col_id;
             }
         }
-        if ($this->row_col?->name() == $name) {
+        if ($phr->id() != 0 and $this->row_col?->id() == $phr->id()) {
             $result = $this->row_col->id();
         }
         // a further column of the same phrase in another unit cannot be named

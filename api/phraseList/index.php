@@ -76,6 +76,9 @@ if ($db_con->is_open()) {
     $phr_ids = $_GET[url_var::ID_LST] ?? '';
     $phr_id = $_GET[url_var::PHRASE] ?? '';
     $phr_name = $_GET[url_var::NAME] ?? '';
+    // e.g. the start view asks for the children of "global problem" by its code id, which is the same in every
+    // language, while the name is the name in the language of the request
+    $code_id = $_GET[url_var::CODE_ID] ?? '';
     $direction_text = $_GET[url_var::DIRECTION] ?? '';
     // one level loads the direct links only, more levels also follow the links of the phrases
     // just found; load_by_phr_levels bounds the requested number
@@ -93,6 +96,7 @@ if ($db_con->is_open()) {
             url_var::ID_LST => $phr_ids,
             url_var::PHRASE => $phr_id,
             url_var::NAME => $phr_name,
+            url_var::CODE_ID => $code_id,
             url_var::DIRECTION => $direction_text,
             url_var::LEVELS => $levels_text,
             url_var::PATTERN => $pattern,
@@ -147,10 +151,14 @@ if ($db_con->is_open()) {
             $api_types = [api_types::INCL_PHRASES];
         } elseif ($phr_ids != '') {
             $lst->load_names_by_ids(new phr_ids(explode(",", $phr_ids)), $msg);
-        } elseif ($phr_id != '' or $phr_name != '') {
+        } elseif ($phr_id != '' or $phr_name != '' or $code_id != '') {
             $phr = new phrase($usr);
             if ($phr_id != '') {
                 $phr->set_id($phr_id);
+            } elseif ($code_id != '') {
+                // a system phrase is requested by its code id, because the frontend knows the code id from a shared
+                // const e.g. "global_problem" and the code id does not depend on the language of the request
+                $phr->load_by_code_id($code_id, $msg);
             } else {
                 // a system phrase is requested by its name, because the frontend knows the name
                 // from a shared const but not the database id e.g. "mayor column (system)"
