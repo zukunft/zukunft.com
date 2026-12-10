@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 130 | 99 |
-| load until the test script (ms) | 37.52 | 27.10 |
-| test call of the page load (ms) | 54.52 | 39.10 |
-| test call of the edits (ms) | 358.11 | 340.42 |
-| test call of the parts of an edit (ms) | 65.52 | 73.38 |
+| load until the test script (ms) | 32.14 | 28.80 |
+| test call of the page load (ms) | 47.44 | 43.02 |
+| test call of the edits (ms) | 353.64 | 342.06 |
+| test call of the parts of an edit (ms) | 72.35 | 77.78 |
 | fields measured | 10 | 10 |
 | fields not measured | 26 | 13 |
 
@@ -20,14 +20,14 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Household spending at the normal VAT rate | 1.35 | 1.13 | 0.8 |
-| After a no: share replaced by payroll contributions | 1.34 | 1.01 | 0.8 |
-| VAT increase of the normal rate | 1.35 | 0.98 | 0.7 |
-| Household wage income subject to AHV contributions | 1.43 | 0.94 | 0.7 |
-| Pass-through of the VAT increase to prices | 1.35 | 0.90 | 0.7 |
-| After a no: share replaced from the federal budget | 1.36 | 0.86 | 0.6 |
-| Weight of the unfunded part | 1.10 | 0.82 | 0.7 |
-| mean | 1.33 | 0.95 | 0.7 |
+| Household spending at the normal VAT rate | 1.29 | 0.98 | 0.8 |
+| VAT increase of the normal rate | 1.32 | 0.97 | 0.7 |
+| After a no: share replaced by payroll contributions | 1.34 | 0.96 | 0.7 |
+| Pass-through of the VAT increase to prices | 1.20 | 0.93 | 0.8 |
+| Household wage income subject to AHV contributions | 1.26 | 0.91 | 0.7 |
+| Weight of the unfunded part | 1.21 | 0.84 | 0.7 |
+| After a no: share replaced from the federal budget | 1.44 | 0.83 | 0.6 |
+| mean | 1.29 | 0.92 | 0.7 |
 
 ## Most time consuming parts of the generated page by an edit of Household spending at the normal VAT rate
 
@@ -37,13 +37,13 @@ The functions and the html by their own time without the functions that they cal
 |---|---|---:|---:|
 | set innerHTML | html | 38.00 | 0.10 |
 
-## Most time consuming parts of the sample by an edit of Household wage income subject to AHV contributions
+## Most time consuming parts of the sample by an edit of After a no: share replaced from the federal budget
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 63.00 | 0.21 |
+| set innerHTML | html | 63.00 | 0.16 |
 
 ## Measured fields of only one page (6)
 

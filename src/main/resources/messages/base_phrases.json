@@ -19,21 +19,139 @@
           "name": "Q7569",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kind",
+          "description": "ein Mensch zwischen Geburt und Pubertät oder zwischen Säuglingsalter und Erwachsenenalter."
+        },
+        "it": {
+          "name": "bambino",
+          "description": "un essere umano tra la nascita e la pubertà, o tra la prima infanzia e l'età adulta."
+        },
+        "fr": {
+          "name": "enfant",
+          "description": "un être humain entre la naissance et la puberté, ou entre la petite enfance et l'âge adulte."
+        },
+        "es": {
+          "name": "niño",
+          "description": "un ser humano entre el nacimiento y la pubertad, o entre la infancia y la edad adulta."
+        },
+        "zh": {
+          "name": "儿童",
+          "description": "处于出生与青春期之间、或婴儿期与成年期之间的人。"
+        },
+        "ar": {
+          "name": "طفل",
+          "description": "إنسان في المرحلة بين الولادة والبلوغ، أو بين الرضاعة وسن الرشد."
+        }
+      }
     },
     {
-      "name": "Bern"
+      "name": "Bern",
+      "translations": {
+        "de": {
+          "name": "Bern"
+        },
+        "it": {
+          "name": "Berna"
+        },
+        "fr": {
+          "name": "Berne"
+        },
+        "es": {
+          "name": "Berna"
+        },
+        "zh": {
+          "name": "伯尔尼"
+        },
+        "ar": {
+          "name": "برن"
+        }
+      }
     },
     {
       "name": "canton",
-      "description": "a member state of the Swiss federation"
+      "description": "a member state of the Swiss federation",
+      "translations": {
+        "de": {
+          "name": "Kanton",
+          "description": "ein Gliedstaat der Schweizerischen Eidgenossenschaft"
+        },
+        "it": {
+          "name": "cantone",
+          "description": "uno Stato membro della Confederazione Svizzera"
+        },
+        "fr": {
+          "name": "canton",
+          "description": "un État membre de la Confédération suisse"
+        },
+        "es": {
+          "name": "cantón",
+          "description": "un estado miembro de la Confederación Suiza"
+        },
+        "zh": {
+          "name": "州",
+          "description": "瑞士联邦的一个成员邦"
+        },
+        "ar": {
+          "name": "كانتون",
+          "description": "دولة عضو في الاتحاد السويسري"
+        }
+      }
     },
     {
-      "name": "configuration"
+      "name": "configuration",
+      "translations": {
+        "de": {
+          "name": "Konfiguration"
+        },
+        "it": {
+          "name": "configurazione"
+        },
+        "fr": {
+          "name": "configuration"
+        },
+        "es": {
+          "name": "configuración"
+        },
+        "zh": {
+          "name": "配置"
+        },
+        "ar": {
+          "name": "تكوين"
+        }
+      }
     },
     {
       "name": "city",
-      "description": "a large permanent human settlement"
+      "description": "a large permanent human settlement",
+      "translations": {
+        "de": {
+          "name": "Stadt",
+          "description": "eine große, dauerhafte menschliche Siedlung"
+        },
+        "it": {
+          "name": "città",
+          "description": "un grande insediamento umano permanente"
+        },
+        "fr": {
+          "name": "ville",
+          "description": "un grand établissement humain permanent"
+        },
+        "es": {
+          "name": "ciudad",
+          "description": "un gran asentamiento humano permanente"
+        },
+        "zh": {
+          "name": "城市",
+          "description": "大型的永久性人类定居点"
+        },
+        "ar": {
+          "name": "مدينة",
+          "description": "مستوطنة بشرية دائمة كبيرة"
+        }
+      }
     },
     {
       "name": "company",
@@ -48,19 +166,105 @@
           "name": "Q783794",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unternehmen",
+          "description": "juristische Person, die aus einem Zusammenschluss von Personen besteht, um ein kaufmännisches oder gewerbliches Unternehmen zu betreiben"
+        },
+        "it": {
+          "name": "azienda",
+          "description": "entità giuridica costituita da un'associazione di persone allo scopo di esercitare un'impresa commerciale o industriale"
+        },
+        "fr": {
+          "name": "entreprise",
+          "description": "entité juridique constituée d'une association de personnes dans le but d'exploiter une entreprise commerciale ou industrielle"
+        },
+        "es": {
+          "name": "empresa",
+          "description": "entidad jurídica formada por una asociación de personas con el fin de llevar a cabo una empresa comercial o industrial"
+        },
+        "zh": {
+          "name": "公司",
+          "description": "由人员联合组成、以经营商业或工业事业为目的的法律实体"
+        },
+        "ar": {
+          "name": "شركة",
+          "description": "كيان قانوني يتكوّن من رابطة من الأشخاص بغرض مزاولة مشروع تجاري أو صناعي"
+        }
+      }
     },
     {
       "name": "day"
     },
     {
-      "name": "eye"
+      "name": "eye",
+      "translations": {
+        "de": {
+          "name": "Auge"
+        },
+        "it": {
+          "name": "occhio"
+        },
+        "fr": {
+          "name": "œil"
+        },
+        "es": {
+          "name": "ojo"
+        },
+        "zh": {
+          "name": "眼睛"
+        },
+        "ar": {
+          "name": "عين"
+        }
+      }
     },
     {
-      "name": "fact"
+      "name": "fact",
+      "translations": {
+        "de": {
+          "name": "Tatsache"
+        },
+        "it": {
+          "name": "fatto"
+        },
+        "fr": {
+          "name": "fait"
+        },
+        "es": {
+          "name": "hecho"
+        },
+        "zh": {
+          "name": "事实"
+        },
+        "ar": {
+          "name": "حقيقة"
+        }
+      }
     },
     {
-      "name": "Geneva"
+      "name": "Geneva",
+      "translations": {
+        "de": {
+          "name": "Genf"
+        },
+        "it": {
+          "name": "Ginevra"
+        },
+        "fr": {
+          "name": "Genève"
+        },
+        "es": {
+          "name": "Ginebra"
+        },
+        "zh": {
+          "name": "日内瓦"
+        },
+        "ar": {
+          "name": "جنيف"
+        }
+      }
     },
     {
       "name": "government",
@@ -70,7 +274,33 @@
           "name": "Government",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Regierung",
+          "description": "das System oder die Gruppe von Personen, die eine organisierte Gemeinschaft regiert, in der Regel einen Staat."
+        },
+        "it": {
+          "name": "governo",
+          "description": "il sistema o il gruppo di persone che governa una comunità organizzata, generalmente uno Stato."
+        },
+        "fr": {
+          "name": "gouvernement",
+          "description": "le système ou le groupe de personnes qui gouverne une communauté organisée, généralement un État."
+        },
+        "es": {
+          "name": "gobierno",
+          "description": "el sistema o el grupo de personas que gobierna una comunidad organizada, generalmente un Estado."
+        },
+        "zh": {
+          "name": "政府",
+          "description": "治理一个有组织的共同体（通常是国家）的体系或人群。"
+        },
+        "ar": {
+          "name": "حكومة",
+          "description": "النظام أو مجموعة الأشخاص الذين يحكمون مجتمعًا منظمًا، وهو عادةً دولة."
+        }
+      }
     },
     {
       "name": "global",
@@ -80,46 +310,264 @@
           "name": "Globalization",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "global",
+          "description": "die ganze Welt betreffend - hier eher etwas, das alle Menschen auf der Erde betrifft (Wikipedia passt nicht wirklich)"
+        },
+        "it": {
+          "name": "globale",
+          "description": "relativo al mondo intero - qui piuttosto qualcosa che riguarda tutte le persone sulla Terra (Wikipedia non corrisponde davvero)"
+        },
+        "fr": {
+          "name": "mondial",
+          "description": "relatif au monde entier - ici plutôt quelque chose qui concerne toutes les personnes sur Terre (Wikipédia ne correspond pas vraiment)"
+        },
+        "es": {
+          "name": "global",
+          "description": "relativo al mundo entero - aquí más bien algo que afecta a todas las personas de la Tierra (Wikipedia no corresponde realmente)"
+        },
+        "zh": {
+          "name": "全球",
+          "description": "与整个世界有关 - 这里更多指影响地球上所有人的事物（维基百科并不完全对应）"
+        },
+        "ar": {
+          "name": "عالمي",
+          "description": "متعلق بالعالم كله - والمقصود هنا بالأحرى شيء يؤثر في جميع الناس على الأرض (ويكيبيديا لا تطابق ذلك تمامًا)"
+        }
+      }
     },
     {
       "name": "group",
-      "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table"
+      "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table",
+      "translations": {
+        "de": {
+          "name": "Gruppe",
+          "description": "eine Anzahl von Personen oder Dingen, die zusammengehören oder als Einheit behandelt werden, z. B. eine soziale Gruppe, eine Gruppe von Zeilen eines Rechners oder eine Gruppe des Periodensystems"
+        },
+        "it": {
+          "name": "gruppo",
+          "description": "un insieme di persone o cose che appartengono l'una all'altra o sono trattate come un'unità, ad es. un gruppo sociale, un gruppo di righe di un calcolatore o un gruppo della tavola periodica"
+        },
+        "fr": {
+          "name": "groupe",
+          "description": "un ensemble de personnes ou de choses qui vont ensemble ou sont traitées comme une unité, p. ex. un groupe social, un groupe de lignes d'un calculateur ou un groupe du tableau périodique"
+        },
+        "es": {
+          "name": "grupo",
+          "description": "un conjunto de personas o cosas que pertenecen juntas o se tratan como una unidad, p. ej. un grupo social, un grupo de filas de una calculadora o un grupo de la tabla periódica"
+        },
+        "zh": {
+          "name": "组",
+          "description": "属于同一整体或被视为一个单位的若干人或物，例如社会群体、计算器中的一组行或元素周期表中的一族"
+        },
+        "ar": {
+          "name": "مجموعة",
+          "description": "عدد من الأشخاص أو الأشياء التي ينتمي بعضها إلى بعض أو تُعامَل كوحدة واحدة، مثل مجموعة اجتماعية أو مجموعة من صفوف حاسبة أو مجموعة في الجدول الدوري"
+        }
+      }
     },
     {
-      "name": "hand"
+      "name": "hand",
+      "translations": {
+        "de": {
+          "name": "Hand"
+        },
+        "it": {
+          "name": "mano"
+        },
+        "fr": {
+          "name": "main (corps)"
+        },
+        "es": {
+          "name": "mano"
+        },
+        "zh": {
+          "name": "手"
+        },
+        "ar": {
+          "name": "يد"
+        }
+      }
     },
     {
-      "name": "inhabitants"
+      "name": "inhabitants",
+      "translations": {
+        "de": {
+          "name": "Einwohnende"
+        },
+        "it": {
+          "name": "abitanti"
+        },
+        "fr": {
+          "name": "habitants"
+        },
+        "es": {
+          "name": "habitantes"
+        },
+        "zh": {
+          "name": "全体居民"
+        },
+        "ar": {
+          "name": "قاطنون"
+        }
+      }
     },
     {
-      "name": "launch"
+      "name": "launch",
+      "translations": {
+        "de": {
+          "name": "Lancierung"
+        },
+        "it": {
+          "name": "lancio"
+        },
+        "fr": {
+          "name": "lancement"
+        },
+        "es": {
+          "name": "lanzamiento"
+        },
+        "zh": {
+          "name": "推出"
+        },
+        "ar": {
+          "name": "إطلاق"
+        }
+      }
     },
     {
       "name": "life"
     },
     {
-      "name": "man"
+      "name": "man",
+      "translations": {
+        "de": {
+          "name": "Mann"
+        },
+        "it": {
+          "name": "uomo"
+        },
+        "fr": {
+          "name": "homme"
+        },
+        "es": {
+          "name": "hombre"
+        },
+        "zh": {
+          "name": "男人"
+        },
+        "ar": {
+          "name": "رجل"
+        }
+      }
     },
     {
       "name": "number"
     },
     {
-      "name": "part"
+      "name": "part",
+      "translations": {
+        "de": {
+          "name": "Teil"
+        },
+        "it": {
+          "name": "parte"
+        },
+        "fr": {
+          "name": "partie"
+        },
+        "es": {
+          "name": "parte"
+        },
+        "zh": {
+          "name": "部分"
+        },
+        "ar": {
+          "name": "جزء"
+        }
+      }
     },
     {
       "name": "person",
       "description": "an individual human being"
     },
     {
-      "name": "place"
+      "name": "place",
+      "translations": {
+        "de": {
+          "name": "Ort"
+        },
+        "it": {
+          "name": "luogo"
+        },
+        "fr": {
+          "name": "lieu"
+        },
+        "es": {
+          "name": "lugar"
+        },
+        "zh": {
+          "name": "地点"
+        },
+        "ar": {
+          "name": "مكان"
+        }
+      }
     },
     {
-      "name": "pod"
+      "name": "pod",
+      "translations": {
+        "de": {
+          "name": "Pod"
+        },
+        "it": {
+          "name": "pod"
+        },
+        "fr": {
+          "name": "pod"
+        },
+        "es": {
+          "name": "pod"
+        },
+        "zh": {
+          "name": "Pod"
+        },
+        "ar": {
+          "name": "Pod"
+        }
+      }
     },
     {
       "name": "point",
-      "description": "a single unit on a scale"
+      "description": "a single unit on a scale",
+      "translations": {
+        "de": {
+          "name": "Punkt",
+          "description": "eine einzelne Einheit auf einer Skala"
+        },
+        "it": {
+          "name": "punto",
+          "description": "una singola unità su una scala"
+        },
+        "fr": {
+          "name": "point",
+          "description": "une seule unité sur une échelle"
+        },
+        "es": {
+          "name": "punto",
+          "description": "una sola unidad en una escala"
+        },
+        "zh": {
+          "name": "点",
+          "description": "刻度上的单个单位"
+        },
+        "ar": {
+          "name": "نقطة",
+          "description": "وحدة واحدة على مقياس"
+        }
+      }
     },
     {
       "name": "problem",
@@ -139,7 +587,33 @@
           "name": "Switzerland",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schweiz",
+          "description": "ein Binnenstaat am Schnittpunkt von West-, Mittel- und Südeuropa."
+        },
+        "it": {
+          "name": "Svizzera",
+          "description": "un paese senza sbocco sul mare alla confluenza tra l'Europa occidentale, centrale e meridionale."
+        },
+        "fr": {
+          "name": "Suisse",
+          "description": "un pays enclavé au carrefour de l'Europe de l'Ouest, de l'Europe centrale et de l'Europe du Sud."
+        },
+        "es": {
+          "name": "Suiza",
+          "description": "un país sin litoral en la confluencia de Europa occidental, central y meridional."
+        },
+        "zh": {
+          "name": "瑞士",
+          "description": "位于西欧、中欧和南欧交汇处的内陆国家。"
+        },
+        "ar": {
+          "name": "سويسرا",
+          "description": "بلد غير ساحلي يقع عند ملتقى أوروبا الغربية والوسطى والجنوبية."
+        }
+      }
     },
     {
       "name": "system"
@@ -148,14 +622,80 @@
       "name": "time"
     },
     {
-      "name": "url"
+      "name": "url",
+      "translations": {
+        "de": {
+          "name": "URL"
+        },
+        "it": {
+          "name": "URL"
+        },
+        "fr": {
+          "name": "URL"
+        },
+        "es": {
+          "name": "URL"
+        },
+        "zh": {
+          "name": "URL"
+        },
+        "ar": {
+          "name": "URL"
+        }
+      }
     },
     {
-      "name": "way"
+      "name": "way",
+      "translations": {
+        "de": {
+          "name": "Weg"
+        },
+        "it": {
+          "name": "via"
+        },
+        "fr": {
+          "name": "voie"
+        },
+        "es": {
+          "name": "camino"
+        },
+        "zh": {
+          "name": "途径"
+        },
+        "ar": {
+          "name": "سبيل"
+        }
+      }
     },
     {
       "name": "woman",
-      "description": "an adult female human"
+      "description": "an adult female human",
+      "translations": {
+        "de": {
+          "name": "Frau",
+          "description": "ein erwachsener weiblicher Mensch"
+        },
+        "it": {
+          "name": "donna",
+          "description": "un essere umano adulto di sesso femminile"
+        },
+        "fr": {
+          "name": "femme",
+          "description": "un être humain adulte de sexe féminin"
+        },
+        "es": {
+          "name": "mujer",
+          "description": "un ser humano adulto de sexo femenino"
+        },
+        "zh": {
+          "name": "女人",
+          "description": "成年女性人类"
+        },
+        "ar": {
+          "name": "امرأة",
+          "description": "إنسان بالغ من الإناث"
+        }
+      }
     },
     {
       "name": "work",
@@ -169,7 +709,33 @@
           "name": "Q42213",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Arbeit",
+          "description": "In der Physik ist Arbeit die Energie, die durch das Einwirken einer Kraft entlang einer Verschiebung auf ein Objekt übertragen oder ihm entzogen wird."
+        },
+        "it": {
+          "name": "lavoro",
+          "description": "In fisica, il lavoro è l'energia trasferita a un oggetto o da un oggetto mediante l'applicazione di una forza lungo uno spostamento."
+        },
+        "fr": {
+          "name": "travail",
+          "description": "En physique, le travail est l'énergie transférée à un objet ou depuis un objet par l'application d'une force le long d'un déplacement."
+        },
+        "es": {
+          "name": "trabajo",
+          "description": "En física, el trabajo es la energía transferida a un objeto o desde él mediante la aplicación de una fuerza a lo largo de un desplazamiento."
+        },
+        "zh": {
+          "name": "工作",
+          "description": "在物理学中，功是通过沿位移施加力而传递给物体或从物体传出的能量。"
+        },
+        "ar": {
+          "name": "عمل",
+          "description": "في الفيزياء، الشغل هو الطاقة المنقولة إلى جسم أو منه عن طريق تطبيق قوة على امتداد إزاحة."
+        }
+      }
     },
     {
       "name": "world",
@@ -184,7 +750,33 @@
     },
     {
       "name": "Zurich",
-      "description": "place name used for both the city and the canton of Zurich; The prefered use for values is City of Zurich or Canton of Zurich."
+      "description": "place name used for both the city and the canton of Zurich; The prefered use for values is City of Zurich or Canton of Zurich.",
+      "translations": {
+        "de": {
+          "name": "Zürich",
+          "description": "Ortsname, der sowohl für die Stadt als auch für den Kanton Zürich verwendet wird; für Werte wird bevorzugt Stadt Zürich oder Kanton Zürich verwendet."
+        },
+        "it": {
+          "name": "Zurigo",
+          "description": "toponimo usato sia per la città sia per il cantone di Zurigo; per i valori si preferisce usare Città di Zurigo o Canton Zurigo."
+        },
+        "fr": {
+          "name": "Zurich",
+          "description": "nom de lieu utilisé à la fois pour la ville et pour le canton de Zurich ; pour les valeurs, on utilise de préférence Ville de Zurich ou Canton de Zurich."
+        },
+        "es": {
+          "name": "Zúrich",
+          "description": "topónimo utilizado tanto para la ciudad como para el cantón de Zúrich; para los valores se prefiere usar Ciudad de Zúrich o Cantón de Zúrich."
+        },
+        "zh": {
+          "name": "苏黎世",
+          "description": "同时用于苏黎世市和苏黎世州的地名；数值优先使用苏黎世市或苏黎世州。"
+        },
+        "ar": {
+          "name": "زيورخ",
+          "description": "اسم مكان يُستخدم لكل من مدينة زيورخ وكانتون زيورخ؛ ويُفضَّل استخدام مدينة زيورخ أو كانتون زيورخ للقيم."
+        }
+      }
     },
     {
       "name": "default",
@@ -192,19 +784,125 @@
     },
     {
       "name": "digits",
-      "description": "the number of significant digits shown of a number"
+      "description": "the number of significant digits shown of a number",
+      "translations": {
+        "de": {
+          "name": "Stellen",
+          "description": "die Anzahl der angezeigten signifikanten Stellen einer Zahl"
+        },
+        "it": {
+          "name": "cifre",
+          "description": "il numero di cifre significative mostrate di un numero"
+        },
+        "fr": {
+          "name": "chiffres",
+          "description": "le nombre de chiffres significatifs affichés d'un nombre"
+        },
+        "es": {
+          "name": "cifras",
+          "description": "el número de cifras significativas que se muestran de un número"
+        },
+        "zh": {
+          "name": "位数",
+          "description": "一个数字所显示的有效位数"
+        },
+        "ar": {
+          "name": "أرقام",
+          "description": "عدد الأرقام المعنوية المعروضة من العدد"
+        }
+      }
     },
     {
-      "name": "precise"
+      "name": "precise",
+      "translations": {
+        "de": {
+          "name": "präzise"
+        },
+        "it": {
+          "name": "preciso"
+        },
+        "fr": {
+          "name": "précis"
+        },
+        "es": {
+          "name": "preciso"
+        },
+        "zh": {
+          "name": "精确"
+        },
+        "ar": {
+          "name": "دقيق"
+        }
+      }
     },
     {
-      "name": "rough"
+      "name": "rough",
+      "translations": {
+        "de": {
+          "name": "grob"
+        },
+        "it": {
+          "name": "approssimativo"
+        },
+        "fr": {
+          "name": "approximatif"
+        },
+        "es": {
+          "name": "aproximado"
+        },
+        "zh": {
+          "name": "粗略"
+        },
+        "ar": {
+          "name": "تقريبي"
+        }
+      }
     },
     {
-      "name": "very"
+      "name": "very",
+      "translations": {
+        "de": {
+          "name": "sehr"
+        },
+        "it": {
+          "name": "molto"
+        },
+        "fr": {
+          "name": "très"
+        },
+        "es": {
+          "name": "muy"
+        },
+        "zh": {
+          "name": "非常"
+        },
+        "ar": {
+          "name": "جدًا"
+        }
+      }
     },
     {
-      "name": "full"
+      "name": "full",
+      "translations": {
+        "de": {
+          "name": "voll"
+        },
+        "it": {
+          "name": "completo"
+        },
+        "fr": {
+          "name": "complet"
+        },
+        "es": {
+          "name": "completo"
+        },
+        "zh": {
+          "name": "完全"
+        },
+        "ar": {
+          "name": "كامل"
+        }
+      }
     },
     {
       "name": "variance",
@@ -230,13 +928,73 @@
     },
     {
       "name": "font",
-      "code_id": "font"
+      "code_id": "font",
+      "translations": {
+        "de": {
+          "name": "Schriftart"
+        },
+        "it": {
+          "name": "tipo di carattere"
+        },
+        "fr": {
+          "name": "police de caractères"
+        },
+        "es": {
+          "name": "tipo de letra"
+        },
+        "zh": {
+          "name": "字体"
+        },
+        "ar": {
+          "name": "نوع الخط"
+        }
+      }
     },
     {
-      "name": "colour"
+      "name": "colour",
+      "translations": {
+        "de": {
+          "name": "Farbe"
+        },
+        "it": {
+          "name": "colore"
+        },
+        "fr": {
+          "name": "couleur"
+        },
+        "es": {
+          "name": "color"
+        },
+        "zh": {
+          "name": "颜色"
+        },
+        "ar": {
+          "name": "لون"
+        }
+      }
     },
     {
-      "name": "mode"
+      "name": "mode",
+      "translations": {
+        "de": {
+          "name": "Modus"
+        },
+        "it": {
+          "name": "modalità"
+        },
+        "fr": {
+          "name": "mode"
+        },
+        "es": {
+          "name": "modo"
+        },
+        "zh": {
+          "name": "模式"
+        },
+        "ar": {
+          "name": "وضع"
+        }
+      }
     }
   ],
   "triples": [
@@ -262,7 +1020,27 @@
       "name": "system configuration",
       "from": "system",
       "verb": "and",
-      "to": "configuration"
+      "to": "configuration",
+      "translations": {
+        "de": {
+          "name": "Systemkonfiguration"
+        },
+        "it": {
+          "name": "configurazione di sistema"
+        },
+        "fr": {
+          "name": "configuration du système"
+        },
+        "es": {
+          "name": "configuración del sistema"
+        },
+        "zh": {
+          "name": "系统配置"
+        },
+        "ar": {
+          "name": "تكوين النظام"
+        }
+      }
     },
     {
       "name": "Zurich (city)",
@@ -281,7 +1059,33 @@
         }
       ],
       "impact": 71152,
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "Zürich (Stadt)",
+          "description": "Zürich ist die größte Stadt der Schweiz und der Hauptort des Kantons Zürich. Sie liegt im nördlichen Zentrum der Schweiz, an der Nordwestspitze des Zürichsees."
+        },
+        "it": {
+          "name": "Zurigo (città)",
+          "description": "Zurigo è la città più grande della Svizzera e il capoluogo del Canton Zurigo. Si trova nella Svizzera centro-settentrionale, all'estremità nord-occidentale del lago di Zurigo."
+        },
+        "fr": {
+          "name": "Zurich (ville)",
+          "description": "Zurich est la plus grande ville de Suisse et le chef-lieu du canton de Zurich. Elle se situe dans le centre-nord de la Suisse, à l'extrémité nord-ouest du lac de Zurich."
+        },
+        "es": {
+          "name": "Zúrich (ciudad)",
+          "description": "Zúrich es la ciudad más grande de Suiza y la capital del cantón de Zúrich. Se encuentra en el centro-norte de Suiza, en el extremo noroeste del lago de Zúrich."
+        },
+        "zh": {
+          "name": "苏黎世（城市）",
+          "description": "苏黎世是瑞士最大的城市，也是苏黎世州的首府。它位于瑞士中北部，苏黎世湖的西北端。"
+        },
+        "ar": {
+          "name": "زيورخ (مدينة)",
+          "description": "زيورخ هي أكبر مدينة في سويسرا وعاصمة كانتون زيورخ. تقع في شمال وسط سويسرا، عند الطرف الشمالي الغربي لبحيرة زيورخ."
+        }
+      }
     },
     {
       "name": "Zurich (canton)",
@@ -300,13 +1104,59 @@
         }
       ],
       "impact": 32400,
-      "protection": "admin_protection"
+      "protection": "admin_protection",
+      "translations": {
+        "de": {
+          "name": "Zürich (Kanton)",
+          "description": "Der Kanton Zürich ist eine Verwaltungseinheit (Kanton) der Schweiz und liegt im nordöstlichen Teil des Landes."
+        },
+        "it": {
+          "name": "Zurigo (cantone)",
+          "description": "Il Canton Zurigo è un'unità amministrativa (cantone) della Svizzera, situata nella parte nord-orientale del paese."
+        },
+        "fr": {
+          "name": "Zurich (canton)",
+          "description": "Le canton de Zurich est une unité administrative (canton) de la Suisse, située dans la partie nord-est du pays."
+        },
+        "es": {
+          "name": "Zúrich (cantón)",
+          "description": "El cantón de Zúrich es una unidad administrativa (cantón) de Suiza, situada en la parte nororiental del país."
+        },
+        "zh": {
+          "name": "苏黎世（州）",
+          "description": "苏黎世州是瑞士的一个行政单位（州），位于该国东北部。"
+        },
+        "ar": {
+          "name": "زيورخ (كانتون)",
+          "description": "كانتون زيورخ وحدة إدارية (كانتون) في سويسرا، تقع في الجزء الشمالي الشرقي من البلاد."
+        }
+      }
     },
     {
       "name": "Bern (city)",
       "from": "Bern",
       "verb": "is a",
-      "to": "city"
+      "to": "city",
+      "translations": {
+        "de": {
+          "name": "Bern (Stadt)"
+        },
+        "it": {
+          "name": "Berna (città)"
+        },
+        "fr": {
+          "name": "Berne (ville)"
+        },
+        "es": {
+          "name": "Berna (ciudad)"
+        },
+        "zh": {
+          "name": "伯尔尼（城市）"
+        },
+        "ar": {
+          "name": "برن (مدينة)"
+        }
+      }
     },
     {
       "name": "Geneva (city)",
@@ -326,7 +1176,27 @@
       ],
       "from": "Geneva",
       "verb": "is a",
-      "to": "city"
+      "to": "city",
+      "translations": {
+        "de": {
+          "name": "Genf (Stadt)"
+        },
+        "it": {
+          "name": "Ginevra (città)"
+        },
+        "fr": {
+          "name": "Genève (ville)"
+        },
+        "es": {
+          "name": "Ginebra (ciudad)"
+        },
+        "zh": {
+          "name": "日内瓦（城市）"
+        },
+        "ar": {
+          "name": "جنيف (مدينة)"
+        }
+      }
     },
     {
       "name": "zukunft.com system",
@@ -340,13 +1210,53 @@
       "name": "very precise",
       "from": "very",
       "verb": "and",
-      "to": "precise"
+      "to": "precise",
+      "translations": {
+        "de": {
+          "name": "sehr präzise"
+        },
+        "it": {
+          "name": "molto preciso"
+        },
+        "fr": {
+          "name": "très précis"
+        },
+        "es": {
+          "name": "muy preciso"
+        },
+        "zh": {
+          "name": "非常精确"
+        },
+        "ar": {
+          "name": "دقيق جدًا"
+        }
+      }
     },
     {
       "name": "very rough",
       "from": "very",
       "verb": "and",
-      "to": "rough"
+      "to": "rough",
+      "translations": {
+        "de": {
+          "name": "sehr grob"
+        },
+        "it": {
+          "name": "molto approssimativo"
+        },
+        "fr": {
+          "name": "très approximatif"
+        },
+        "es": {
+          "name": "muy aproximado"
+        },
+        "zh": {
+          "name": "非常粗略"
+        },
+        "ar": {
+          "name": "تقريبي جدًا"
+        }
+      }
     },
     {
       "name": "digits (system)",
@@ -354,7 +1264,33 @@
       "from": "digits",
       "verb": "can be",
       "to": "zukunft.com system",
-      "code_id": "system_digits"
+      "code_id": "system_digits",
+      "translations": {
+        "de": {
+          "name": "Stellen (System)",
+          "description": "Schlüsselwort für die Genauigkeitsstufen der Anzahl angezeigter Stellen einer Zahl; die Anzahl der Stellen jeder Stufe wird in config.yaml festgelegt"
+        },
+        "it": {
+          "name": "cifre (sistema)",
+          "description": "parola chiave per i livelli di precisione del numero di cifre mostrate di un numero; il numero di cifre di ciascun livello è impostato in config.yaml"
+        },
+        "fr": {
+          "name": "chiffres (système)",
+          "description": "mot-clé pour les niveaux de précision du nombre de chiffres affichés d'un nombre ; le nombre de chiffres de chaque niveau est défini dans config.yaml"
+        },
+        "es": {
+          "name": "cifras (sistema)",
+          "description": "palabra clave para los niveles de precisión del número de cifras que se muestran de un número; el número de cifras de cada nivel se define en config.yaml"
+        },
+        "zh": {
+          "name": "位数（系统）",
+          "description": "表示数字显示位数的精度等级的关键词；每个等级的位数在 config.yaml 中设置"
+        },
+        "ar": {
+          "name": "أرقام (النظام)",
+          "description": "كلمة مفتاحية لمستويات الدقة لعدد الأرقام المعروضة من العدد؛ ويُحدَّد عدد الأرقام لكل مستوى في config.yaml"
+        }
+      }
     },
     {
       "name": "default digits (system)",
@@ -362,7 +1298,33 @@
       "from": "digits (system)",
       "verb": "can be",
       "to": "default",
-      "code_id": "system_digits_default"
+      "code_id": "system_digits_default",
+      "translations": {
+        "de": {
+          "name": "Standardstellen (System)",
+          "description": "die standardmäßige Anzahl angezeigter Stellen einer Zahl, die verwendet wird, wenn eine Ansicht, ein Wert oder ein Ergebnis keine andere Stufe hat"
+        },
+        "it": {
+          "name": "cifre predefinite (sistema)",
+          "description": "il numero predefinito di cifre mostrate di un numero, usato se una vista, un valore o un risultato non ha un altro livello"
+        },
+        "fr": {
+          "name": "chiffres par défaut (système)",
+          "description": "le nombre par défaut de chiffres affichés d'un nombre, utilisé si une vue, une valeur ou un résultat n'a pas d'autre niveau"
+        },
+        "es": {
+          "name": "cifras predeterminadas (sistema)",
+          "description": "el número predeterminado de cifras que se muestran de un número, que se usa si una vista, un valor o un resultado no tiene otro nivel"
+        },
+        "zh": {
+          "name": "默认位数（系统）",
+          "description": "数字默认显示的位数，在视图、数值或结果没有其他等级时使用"
+        },
+        "ar": {
+          "name": "الأرقام الافتراضية (النظام)",
+          "description": "العدد الافتراضي للأرقام المعروضة من العدد، ويُستخدم إذا لم يكن للعرض أو القيمة أو النتيجة مستوى آخر"
+        }
+      }
     },
     {
       "name": "high precision digits (system)",
@@ -370,7 +1332,33 @@
       "from": "digits (system)",
       "verb": "can be",
       "to": "precise",
-      "code_id": "system_digits_high"
+      "code_id": "system_digits_high",
+      "translations": {
+        "de": {
+          "name": "Stellen mit hoher Genauigkeit (System)",
+          "description": "die Anzahl der Stellen für Ansichten, Werte oder Ergebnisse, die mehr Genauigkeit benötigen"
+        },
+        "it": {
+          "name": "cifre ad alta precisione (sistema)",
+          "description": "il numero di cifre per viste, valori o risultati che richiedono più precisione"
+        },
+        "fr": {
+          "name": "chiffres de haute précision (système)",
+          "description": "le nombre de chiffres pour les vues, valeurs ou résultats qui nécessitent plus de précision"
+        },
+        "es": {
+          "name": "cifras de alta precisión (sistema)",
+          "description": "el número de cifras para vistas, valores o resultados que necesitan más precisión"
+        },
+        "zh": {
+          "name": "高精度位数（系统）",
+          "description": "需要更高精度的视图、数值或结果所用的位数"
+        },
+        "ar": {
+          "name": "أرقام عالية الدقة (النظام)",
+          "description": "عدد الأرقام للعروض أو القيم أو النتائج التي تحتاج إلى دقة أكبر"
+        }
+      }
     },
     {
       "name": "very high precision digits (system)",
@@ -378,7 +1366,33 @@
       "from": "digits (system)",
       "verb": "can be",
       "to": "very precise",
-      "code_id": "system_digits_very_high"
+      "code_id": "system_digits_very_high",
+      "translations": {
+        "de": {
+          "name": "Stellen mit sehr hoher Genauigkeit (System)",
+          "description": "die Anzahl der Stellen für Ansichten, Werte oder Ergebnisse, die noch mehr Genauigkeit benötigen"
+        },
+        "it": {
+          "name": "cifre a precisione molto alta (sistema)",
+          "description": "il numero di cifre per viste, valori o risultati che richiedono ancora più precisione"
+        },
+        "fr": {
+          "name": "chiffres de très haute précision (système)",
+          "description": "le nombre de chiffres pour les vues, valeurs ou résultats qui nécessitent encore plus de précision"
+        },
+        "es": {
+          "name": "cifras de muy alta precisión (sistema)",
+          "description": "el número de cifras para vistas, valores o resultados que necesitan aún más precisión"
+        },
+        "zh": {
+          "name": "极高精度位数（系统）",
+          "description": "需要更高一级精度的视图、数值或结果所用的位数"
+        },
+        "ar": {
+          "name": "أرقام عالية الدقة جدًا (النظام)",
+          "description": "عدد الأرقام للعروض أو القيم أو النتائج التي تحتاج إلى دقة أكبر من ذلك"
+        }
+      }
     },
     {
       "name": "full precision digits (system)",
@@ -386,7 +1400,33 @@
       "from": "digits (system)",
       "verb": "can be",
       "to": "full",
-      "code_id": "system_digits_full"
+      "code_id": "system_digits_full",
+      "translations": {
+        "de": {
+          "name": "Stellen mit voller Genauigkeit (System)",
+          "description": "die vollständige Zahl mit allen Nachkommastellen wird immer angezeigt"
+        },
+        "it": {
+          "name": "cifre a precisione completa (sistema)",
+          "description": "il numero completo con tutte le cifre decimali viene sempre mostrato"
+        },
+        "fr": {
+          "name": "chiffres en pleine précision (système)",
+          "description": "le nombre complet avec toutes les décimales est toujours affiché"
+        },
+        "es": {
+          "name": "cifras de precisión completa (sistema)",
+          "description": "el número completo con todos los decimales se muestra siempre"
+        },
+        "zh": {
+          "name": "全精度位数（系统）",
+          "description": "始终显示包含所有小数位的完整数字"
+        },
+        "ar": {
+          "name": "أرقام بالدقة الكاملة (النظام)",
+          "description": "يُعرض دائمًا العدد الكامل بجميع منازله العشرية"
+        }
+      }
     },
     {
       "name": "low precision digits (system)",
@@ -394,7 +1434,33 @@
       "from": "digits (system)",
       "verb": "can be",
       "to": "rough",
-      "code_id": "system_digits_low"
+      "code_id": "system_digits_low",
+      "translations": {
+        "de": {
+          "name": "Stellen mit niedriger Genauigkeit (System)",
+          "description": "die Anzahl der Stellen für Ansichten, Werte oder Ergebnisse, die nur als Anhaltspunkt dienen"
+        },
+        "it": {
+          "name": "cifre a bassa precisione (sistema)",
+          "description": "il numero di cifre per viste, valori o risultati che vengono usati solo come indicazione"
+        },
+        "fr": {
+          "name": "chiffres de faible précision (système)",
+          "description": "le nombre de chiffres pour les vues, valeurs ou résultats qui ne servent que d'indication"
+        },
+        "es": {
+          "name": "cifras de baja precisión (sistema)",
+          "description": "el número de cifras para vistas, valores o resultados que se usan solo como indicación"
+        },
+        "zh": {
+          "name": "低精度位数（系统）",
+          "description": "仅用作参考的视图、数值或结果所用的位数"
+        },
+        "ar": {
+          "name": "أرقام منخفضة الدقة (النظام)",
+          "description": "عدد الأرقام للعروض أو القيم أو النتائج التي تُستخدم كمؤشر فقط"
+        }
+      }
     },
     {
       "name": "very low precision digits (system)",
@@ -402,7 +1468,33 @@
       "from": "digits (system)",
       "verb": "can be",
       "to": "very rough",
-      "code_id": "system_digits_very_low"
+      "code_id": "system_digits_very_low",
+      "translations": {
+        "de": {
+          "name": "Stellen mit sehr niedriger Genauigkeit (System)",
+          "description": "die Anzahl der Stellen für Ansichten, Werte oder Ergebnisse, die nur als grober Anhaltspunkt dienen"
+        },
+        "it": {
+          "name": "cifre a precisione molto bassa (sistema)",
+          "description": "il numero di cifre per viste, valori o risultati che vengono usati solo come indicazione approssimativa"
+        },
+        "fr": {
+          "name": "chiffres de très faible précision (système)",
+          "description": "le nombre de chiffres pour les vues, valeurs ou résultats qui ne servent que d'indication approximative"
+        },
+        "es": {
+          "name": "cifras de muy baja precisión (sistema)",
+          "description": "el número de cifras para vistas, valores o resultados que se usan solo como indicación aproximada"
+        },
+        "zh": {
+          "name": "极低精度位数（系统）",
+          "description": "仅用作粗略参考的视图、数值或结果所用的位数"
+        },
+        "ar": {
+          "name": "أرقام منخفضة الدقة جدًا (النظام)",
+          "description": "عدد الأرقام للعروض أو القيم أو النتائج التي تُستخدم كمؤشر تقريبي فقط"
+        }
+      }
     },
     {
       "name": "variance high (system)",
@@ -425,21 +1517,93 @@
       "description": "high as the symbol for the upper bound of the variance of a value",
       "from": "high",
       "verb": "is symbol for",
-      "to": "variance high (system)"
+      "to": "variance high (system)",
+      "translations": {
+        "de": {
+          "name": "hoch (Varianzsymbol)",
+          "description": "hoch als Symbol für die Obergrenze der Varianz eines Werts"
+        },
+        "it": {
+          "name": "alto (simbolo di varianza)",
+          "description": "alto come simbolo del limite superiore della varianza di un valore"
+        },
+        "fr": {
+          "name": "haut (symbole de variance)",
+          "description": "haut comme symbole de la borne supérieure de la variance d'une valeur"
+        },
+        "es": {
+          "name": "alto (símbolo de varianza)",
+          "description": "alto como símbolo del límite superior de la varianza de un valor"
+        },
+        "zh": {
+          "name": "高（方差符号）",
+          "description": "“高”作为数值方差上限的符号"
+        },
+        "ar": {
+          "name": "مرتفع (رمز التباين)",
+          "description": "مرتفع بوصفه رمزًا للحد الأعلى لتباين القيمة"
+        }
+      }
     },
     {
       "name": "low (variance symbol)",
       "description": "low as the symbol for the lower bound of the variance of a value",
       "from": "low",
       "verb": "is symbol for",
-      "to": "variance low (system)"
+      "to": "variance low (system)",
+      "translations": {
+        "de": {
+          "name": "niedrig (Varianzsymbol)",
+          "description": "niedrig als Symbol für die Untergrenze der Varianz eines Werts"
+        },
+        "it": {
+          "name": "basso (simbolo di varianza)",
+          "description": "basso come simbolo del limite inferiore della varianza di un valore"
+        },
+        "fr": {
+          "name": "bas (symbole de variance)",
+          "description": "bas comme symbole de la borne inférieure de la variance d'une valeur"
+        },
+        "es": {
+          "name": "bajo (símbolo de varianza)",
+          "description": "bajo como símbolo del límite inferior de la varianza de un valor"
+        },
+        "zh": {
+          "name": "低（方差符号）",
+          "description": "“低”作为数值方差下限的符号"
+        },
+        "ar": {
+          "name": "منخفض (رمز التباين)",
+          "description": "منخفض بوصفه رمزًا للحد الأدنى لتباين القيمة"
+        }
+      }
     },
     {
       "name": "colour mode",
       "from": "colour",
       "verb": "not set",
       "to": "mode",
-      "code_id": "colour_mode"
+      "code_id": "colour_mode",
+      "translations": {
+        "de": {
+          "name": "Farbmodus"
+        },
+        "it": {
+          "name": "modalità colore"
+        },
+        "fr": {
+          "name": "mode de couleur"
+        },
+        "es": {
+          "name": "modo de color"
+        },
+        "zh": {
+          "name": "颜色模式"
+        },
+        "ar": {
+          "name": "وضع الألوان"
+        }
+      }
     }
   ]
 }

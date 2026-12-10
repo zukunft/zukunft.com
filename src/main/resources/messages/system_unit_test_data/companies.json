@@ -37,10 +37,56 @@
           "name": "Q329426",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Danone",
+          "description": "Danone S.A. ist ein französischer multinationaler Lebensmittelkonzern mit Sitz in Paris. Er wurde 1919 in Barcelona, Spanien, gegründet."
+        },
+        "it": {
+          "name": "Danone",
+          "description": "Danone S.A. è una multinazionale francese di prodotti alimentari con sede a Parigi. È stata fondata nel 1919 a Barcellona, in Spagna."
+        },
+        "fr": {
+          "name": "Danone",
+          "description": "Danone S.A. est une multinationale française de produits alimentaires basée à Paris. Elle a été fondée en 1919 à Barcelone, en Espagne."
+        },
+        "es": {
+          "name": "Danone",
+          "description": "Danone S.A. es una multinacional francesa de productos alimentarios con sede en París. Fue fundada en 1919 en Barcelona, España."
+        },
+        "zh": {
+          "name": "Danone",
+          "description": "Danone S.A. 是一家总部位于巴黎的法国跨国食品公司。它于 1919 年在西班牙巴塞罗那成立。"
+        },
+        "ar": {
+          "name": "Danone",
+          "description": "Danone S.A. شركة فرنسية متعددة الجنسيات للمنتجات الغذائية مقرها باريس. تأسست عام 1919 في برشلونة بإسبانيا."
+        }
+      }
     },
     {
-      "name": "Nestlé"
+      "name": "Nestlé",
+      "translations": {
+        "de": {
+          "name": "Nestlé"
+        },
+        "it": {
+          "name": "Nestlé"
+        },
+        "fr": {
+          "name": "Nestlé"
+        },
+        "es": {
+          "name": "Nestlé"
+        },
+        "zh": {
+          "name": "Nestlé"
+        },
+        "ar": {
+          "name": "Nestlé"
+        }
+      }
     },
     {
       "name": "Vestas"
@@ -55,10 +101,50 @@
       "name": "canton"
     },
     {
-      "name": "Migros"
+      "name": "Migros",
+      "translations": {
+        "de": {
+          "name": "Migros"
+        },
+        "it": {
+          "name": "Migros"
+        },
+        "fr": {
+          "name": "Migros"
+        },
+        "es": {
+          "name": "Migros"
+        },
+        "zh": {
+          "name": "Migros"
+        },
+        "ar": {
+          "name": "Migros"
+        }
+      }
     },
     {
-      "name": "cooperative"
+      "name": "cooperative",
+      "translations": {
+        "de": {
+          "name": "Genossenschaft"
+        },
+        "it": {
+          "name": "cooperativa"
+        },
+        "fr": {
+          "name": "coopérative"
+        },
+        "es": {
+          "name": "cooperativa"
+        },
+        "zh": {
+          "name": "合作社"
+        },
+        "ar": {
+          "name": "تعاونية"
+        }
+      }
     },
     {
       "name": "currency"
@@ -79,7 +165,27 @@
       "name": "2019"
     },
     {
-      "name": "2012"
+      "name": "2012",
+      "translations": {
+        "de": {
+          "name": "2012"
+        },
+        "it": {
+          "name": "2012"
+        },
+        "fr": {
+          "name": "2012"
+        },
+        "es": {
+          "name": "2012"
+        },
+        "zh": {
+          "name": "2012"
+        },
+        "ar": {
+          "name": "2012"
+        }
+      }
     },
     {
       "name": "CHF"
@@ -91,16 +197,96 @@
       "name": "USD"
     },
     {
-      "name": "scaling"
+      "name": "scaling",
+      "translations": {
+        "de": {
+          "name": "Skalierung"
+        },
+        "it": {
+          "name": "scalatura"
+        },
+        "fr": {
+          "name": "mise à l'échelle"
+        },
+        "es": {
+          "name": "escalado"
+        },
+        "zh": {
+          "name": "缩放"
+        },
+        "ar": {
+          "name": "تحجيم"
+        }
+      }
     },
     {
-      "name": "revenue"
+      "name": "revenue",
+      "translations": {
+        "de": {
+          "name": "Erlös"
+        },
+        "it": {
+          "name": "ricavi"
+        },
+        "fr": {
+          "name": "recettes"
+        },
+        "es": {
+          "name": "ingresos ordinarios"
+        },
+        "zh": {
+          "name": "营收"
+        },
+        "ar": {
+          "name": "إيرادات"
+        }
+      }
     },
     {
-      "name": "balance"
+      "name": "balance",
+      "translations": {
+        "de": {
+          "name": "Saldo"
+        },
+        "it": {
+          "name": "saldo"
+        },
+        "fr": {
+          "name": "solde"
+        },
+        "es": {
+          "name": "saldo"
+        },
+        "zh": {
+          "name": "余额"
+        },
+        "ar": {
+          "name": "رصيد"
+        }
+      }
     },
     {
-      "name": "sheet"
+      "name": "sheet",
+      "translations": {
+        "de": {
+          "name": "Blatt"
+        },
+        "it": {
+          "name": "foglio"
+        },
+        "fr": {
+          "name": "feuille"
+        },
+        "es": {
+          "name": "hoja"
+        },
+        "zh": {
+          "name": "表"
+        },
+        "ar": {
+          "name": "ورقة"
+        }
+      }
     },
     {
       "name": "cash"
@@ -112,36 +298,208 @@
       "name": "statement"
     },
     {
-      "name": "forecast"
+      "name": "forecast",
+      "translations": {
+        "de": {
+          "name": "Prognose"
+        },
+        "it": {
+          "name": "previsione"
+        },
+        "fr": {
+          "name": "prévision"
+        },
+        "es": {
+          "name": "previsión"
+        },
+        "zh": {
+          "name": "预测"
+        },
+        "ar": {
+          "name": "توقعات"
+        }
+      }
     },
     {
       "name": "sales"
     },
     {
       "name": "sector",
-      "description": "a distinct part of a whole"
+      "description": "a distinct part of a whole",
+      "translations": {
+        "de": {
+          "name": "Sektor",
+          "description": "ein abgegrenzter Teil eines Ganzen"
+        },
+        "it": {
+          "name": "settore",
+          "description": "una parte distinta di un tutto"
+        },
+        "fr": {
+          "name": "secteur",
+          "description": "une partie distincte d'un tout"
+        },
+        "es": {
+          "name": "sector",
+          "description": "una parte diferenciada de un todo"
+        },
+        "zh": {
+          "name": "部门",
+          "description": "整体中一个独立的部分"
+        },
+        "ar": {
+          "name": "قطاع",
+          "description": "جزء متميز من كل"
+        }
+      }
     },
     {
       "name": "employee",
-      "description": "person working for an organisation in return for payment"
+      "description": "person working for an organisation in return for payment",
+      "translations": {
+        "de": {
+          "name": "Mitarbeiter",
+          "description": "Person, die gegen Bezahlung für eine Organisation arbeitet"
+        },
+        "it": {
+          "name": "dipendente",
+          "description": "persona che lavora per un'organizzazione in cambio di una retribuzione"
+        },
+        "fr": {
+          "name": "employé",
+          "description": "personne qui travaille pour une organisation en échange d'une rémunération"
+        },
+        "es": {
+          "name": "empleado",
+          "description": "persona que trabaja para una organización a cambio de una remuneración"
+        },
+        "zh": {
+          "name": "员工",
+          "description": "为某一组织工作并获得报酬的人"
+        },
+        "ar": {
+          "name": "موظف",
+          "description": "شخص يعمل لدى منظمة مقابل أجر"
+        }
+      }
     },
     {
-      "name": "energy"
+      "name": "energy",
+      "translations": {
+        "de": {
+          "name": "Energie"
+        },
+        "it": {
+          "name": "energia"
+        },
+        "fr": {
+          "name": "énergie"
+        },
+        "es": {
+          "name": "energía"
+        },
+        "zh": {
+          "name": "能源"
+        },
+        "ar": {
+          "name": "طاقة"
+        }
+      }
     },
     {
-      "name": "brand"
+      "name": "brand",
+      "translations": {
+        "de": {
+          "name": "Marke"
+        },
+        "it": {
+          "name": "marchio"
+        },
+        "fr": {
+          "name": "marque"
+        },
+        "es": {
+          "name": "marca"
+        },
+        "zh": {
+          "name": "品牌"
+        },
+        "ar": {
+          "name": "علامة تجارية"
+        }
+      }
     },
     {
-      "name": "Nestle"
+      "name": "Nestle",
+      "translations": {
+        "de": {
+          "name": "Nestle"
+        },
+        "it": {
+          "name": "Nestle"
+        },
+        "fr": {
+          "name": "Nestle"
+        },
+        "es": {
+          "name": "Nestle"
+        },
+        "zh": {
+          "name": "Nestle"
+        },
+        "ar": {
+          "name": "Nestle"
+        }
+      }
     },
     {
       "name": "other"
     },
     {
-      "name": "selling"
+      "name": "selling",
+      "translations": {
+        "de": {
+          "name": "Verkauf"
+        },
+        "it": {
+          "name": "vendita"
+        },
+        "fr": {
+          "name": "vente"
+        },
+        "es": {
+          "name": "venta"
+        },
+        "zh": {
+          "name": "销售"
+        },
+        "ar": {
+          "name": "بيع"
+        }
+      }
     },
     {
-      "name": "expenses"
+      "name": "expenses",
+      "translations": {
+        "de": {
+          "name": "Aufwendungen"
+        },
+        "it": {
+          "name": "spese"
+        },
+        "fr": {
+          "name": "charges"
+        },
+        "es": {
+          "name": "gastos"
+        },
+        "zh": {
+          "name": "各项费用"
+        },
+        "ar": {
+          "name": "مصروفات"
+        }
+      }
     },
     {
       "name": "expense",
@@ -155,22 +513,148 @@
           "name": "Q13516686",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aufwendung",
+          "description": "Nutzung oder Leistung, die erbracht werden muss, um einen bestimmten Nutzen zu erzielen"
+        },
+        "it": {
+          "name": "spesa",
+          "description": "uso o servizio da fornire per ottenere un determinato beneficio"
+        },
+        "fr": {
+          "name": "charge (comptabilité)",
+          "description": "usage ou service à fournir pour obtenir un certain avantage"
+        },
+        "es": {
+          "name": "gasto",
+          "description": "uso o servicio que debe prestarse para obtener un determinado beneficio"
+        },
+        "zh": {
+          "name": "费用",
+          "description": "为获得某种收益而需提供的使用或服务"
+        },
+        "ar": {
+          "name": "مصروف",
+          "description": "استخدام أو خدمة يجب تقديمها لتحقيق منفعة معينة"
+        }
+      }
     },
     {
-      "name": "general"
+      "name": "general",
+      "translations": {
+        "de": {
+          "name": "allgemein"
+        },
+        "it": {
+          "name": "generale"
+        },
+        "fr": {
+          "name": "général"
+        },
+        "es": {
+          "name": "general"
+        },
+        "zh": {
+          "name": "一般"
+        },
+        "ar": {
+          "name": "عمومي"
+        }
+      }
     },
     {
-      "name": "administrative"
+      "name": "administrative",
+      "translations": {
+        "de": {
+          "name": "administrativ"
+        },
+        "it": {
+          "name": "amministrativo"
+        },
+        "fr": {
+          "name": "administratif"
+        },
+        "es": {
+          "name": "administrativo"
+        },
+        "zh": {
+          "name": "行政"
+        },
+        "ar": {
+          "name": "إداري"
+        }
+      }
     },
     {
-      "name": "sustainable"
+      "name": "sustainable",
+      "translations": {
+        "de": {
+          "name": "nachhaltig"
+        },
+        "it": {
+          "name": "sostenibile"
+        },
+        "fr": {
+          "name": "durable"
+        },
+        "es": {
+          "name": "sostenible"
+        },
+        "zh": {
+          "name": "可持续"
+        },
+        "ar": {
+          "name": "مستدام"
+        }
+      }
     },
     {
-      "name": "labels"
+      "name": "labels",
+      "translations": {
+        "de": {
+          "name": "Labels"
+        },
+        "it": {
+          "name": "etichette"
+        },
+        "fr": {
+          "name": "étiquettes"
+        },
+        "es": {
+          "name": "etiquetas"
+        },
+        "zh": {
+          "name": "标签"
+        },
+        "ar": {
+          "name": "ملصقات"
+        }
+      }
     },
     {
-      "name": "operating"
+      "name": "operating",
+      "translations": {
+        "de": {
+          "name": "betrieblich"
+        },
+        "it": {
+          "name": "operativo"
+        },
+        "fr": {
+          "name": "opérationnel"
+        },
+        "es": {
+          "name": "operativo"
+        },
+        "zh": {
+          "name": "经营"
+        },
+        "ar": {
+          "name": "تشغيلي"
+        }
+      }
     },
     {
       "name": "trading"
@@ -185,16 +669,96 @@
       "name": "reported"
     },
     {
-      "name": "goods"
+      "name": "goods",
+      "translations": {
+        "de": {
+          "name": "Waren"
+        },
+        "it": {
+          "name": "merci"
+        },
+        "fr": {
+          "name": "marchandises"
+        },
+        "es": {
+          "name": "bienes"
+        },
+        "zh": {
+          "name": "商品"
+        },
+        "ar": {
+          "name": "سلع"
+        }
+      }
     },
     {
-      "name": "sold"
+      "name": "sold",
+      "translations": {
+        "de": {
+          "name": "verkauft"
+        },
+        "it": {
+          "name": "venduto"
+        },
+        "fr": {
+          "name": "vendu"
+        },
+        "es": {
+          "name": "vendido"
+        },
+        "zh": {
+          "name": "已售"
+        },
+        "ar": {
+          "name": "مباع"
+        }
+      }
     },
     {
-      "name": "distribution"
+      "name": "distribution",
+      "translations": {
+        "de": {
+          "name": "Verteilung"
+        },
+        "it": {
+          "name": "distribuzione"
+        },
+        "fr": {
+          "name": "distribution"
+        },
+        "es": {
+          "name": "distribución"
+        },
+        "zh": {
+          "name": "分配"
+        },
+        "ar": {
+          "name": "توزيع"
+        }
+      }
     },
     {
-      "name": "costs"
+      "name": "costs",
+      "translations": {
+        "de": {
+          "name": "Kosten (Plural)"
+        },
+        "it": {
+          "name": "costi"
+        },
+        "fr": {
+          "name": "coûts"
+        },
+        "es": {
+          "name": "costes"
+        },
+        "zh": {
+          "name": "各项成本"
+        },
+        "ar": {
+          "name": "تكاليف"
+        }
+      }
     },
     {
       "name": "research"
@@ -220,10 +784,50 @@
       "name": "method"
     },
     {
-      "name": "investments"
+      "name": "investments",
+      "translations": {
+        "de": {
+          "name": "Investitionen"
+        },
+        "it": {
+          "name": "investimenti"
+        },
+        "fr": {
+          "name": "investissements"
+        },
+        "es": {
+          "name": "inversiones"
+        },
+        "zh": {
+          "name": "各项投资"
+        },
+        "ar": {
+          "name": "استثمارات"
+        }
+      }
     },
     {
-      "name": "financial"
+      "name": "financial",
+      "translations": {
+        "de": {
+          "name": "finanziell"
+        },
+        "it": {
+          "name": "finanziario"
+        },
+        "fr": {
+          "name": "financier"
+        },
+        "es": {
+          "name": "financiero"
+        },
+        "zh": {
+          "name": "财务"
+        },
+        "ar": {
+          "name": "مالي"
+        }
+      }
     },
     {
       "name": "interest"
@@ -246,7 +850,27 @@
       "name": "number"
     },
     {
-      "name": "shares"
+      "name": "shares",
+      "translations": {
+        "de": {
+          "name": "Aktien"
+        },
+        "it": {
+          "name": "azioni"
+        },
+        "fr": {
+          "name": "actions (finance)"
+        },
+        "es": {
+          "name": "acciones"
+        },
+        "zh": {
+          "name": "股份"
+        },
+        "ar": {
+          "name": "أسهم"
+        }
+      }
     },
     {
       "name": "target"
@@ -258,73 +882,469 @@
       "name": "ratio"
     },
     {
-      "name": "associates"
+      "name": "associates",
+      "translations": {
+        "de": {
+          "name": "assoziierte Unternehmen"
+        },
+        "it": {
+          "name": "società collegate"
+        },
+        "fr": {
+          "name": "entreprises associées"
+        },
+        "es": {
+          "name": "asociadas"
+        },
+        "zh": {
+          "name": "联营企业"
+        },
+        "ar": {
+          "name": "شركات زميلة"
+        }
+      }
     },
     {
-      "name": "joint"
+      "name": "joint",
+      "translations": {
+        "de": {
+          "name": "gemeinsam"
+        },
+        "it": {
+          "name": "congiunto"
+        },
+        "fr": {
+          "name": "conjoint"
+        },
+        "es": {
+          "name": "conjunto"
+        },
+        "zh": {
+          "name": "合营"
+        },
+        "ar": {
+          "name": "مشترك"
+        }
+      }
     },
     {
-      "name": "ventures"
+      "name": "ventures",
+      "translations": {
+        "de": {
+          "name": "Unternehmungen"
+        },
+        "it": {
+          "name": "imprese"
+        },
+        "fr": {
+          "name": "entreprises"
+        },
+        "es": {
+          "name": "empresas"
+        },
+        "zh": {
+          "name": "商业项目"
+        },
+        "ar": {
+          "name": "مشاريع"
+        }
+      }
     },
     {
-      "name": "attributable"
+      "name": "attributable",
+      "translations": {
+        "de": {
+          "name": "zurechenbar"
+        },
+        "it": {
+          "name": "attribuibile"
+        },
+        "fr": {
+          "name": "attribuable"
+        },
+        "es": {
+          "name": "atribuible"
+        },
+        "zh": {
+          "name": "归属于"
+        },
+        "ar": {
+          "name": "منسوب"
+        }
+      }
     },
     {
       "name": "non",
-      "description": "prefix: not, the absence or the opposite of the part that follows"
+      "description": "prefix: not, the absence or the opposite of the part that follows",
+      "translations": {
+        "de": {
+          "name": "nicht",
+          "description": "Präfix: nicht, das Fehlen oder das Gegenteil des darauf folgenden Teils"
+        },
+        "it": {
+          "name": "non",
+          "description": "prefisso: non, l'assenza o il contrario della parte che segue"
+        },
+        "fr": {
+          "name": "non",
+          "description": "préfixe : non, l'absence ou le contraire de la partie qui suit"
+        },
+        "es": {
+          "name": "no (prefijo)",
+          "description": "prefijo: no, la ausencia o lo contrario de la parte que sigue"
+        },
+        "zh": {
+          "name": "非",
+          "description": "前缀：不，表示其后部分的缺失或相反"
+        },
+        "ar": {
+          "name": "غير",
+          "description": "بادئة: لا، تدل على غياب الجزء الذي يليها أو على عكسه"
+        }
+      }
     },
     {
       "name": "controlling",
-      "description": "having the power to direct a company, e.g. by holding the majority of its voting shares"
+      "description": "having the power to direct a company, e.g. by holding the majority of its voting shares",
+      "translations": {
+        "de": {
+          "name": "beherrschend",
+          "description": "die Macht besitzend, ein Unternehmen zu lenken, z. B. durch das Halten der Mehrheit seiner stimmberechtigten Aktien"
+        },
+        "it": {
+          "name": "di controllo",
+          "description": "che ha il potere di dirigere un'azienda, ad es. detenendo la maggioranza delle sue azioni con diritto di voto"
+        },
+        "fr": {
+          "name": "contrôlant",
+          "description": "qui a le pouvoir de diriger une entreprise, p. ex. en détenant la majorité de ses actions avec droit de vote"
+        },
+        "es": {
+          "name": "controlador",
+          "description": "que tiene el poder de dirigir una empresa, p. ej., al poseer la mayoría de sus acciones con derecho a voto"
+        },
+        "zh": {
+          "name": "控制性",
+          "description": "有权主导一家公司，例如通过持有其多数有表决权的股份"
+        },
+        "ar": {
+          "name": "مسيطر",
+          "description": "يملك سلطة توجيه شركة، مثلاً من خلال امتلاك أغلبية أسهمها التي تحمل حق التصويت"
+        }
+      }
     },
     {
-      "name": "interests"
+      "name": "interests",
+      "translations": {
+        "de": {
+          "name": "Anteile"
+        },
+        "it": {
+          "name": "interessenze"
+        },
+        "fr": {
+          "name": "participations (capital)"
+        },
+        "es": {
+          "name": "participaciones"
+        },
+        "zh": {
+          "name": "权益"
+        },
+        "ar": {
+          "name": "حصص"
+        }
+      }
     },
     {
-      "name": "prepared"
+      "name": "prepared",
+      "translations": {
+        "de": {
+          "name": "zubereitet"
+        },
+        "it": {
+          "name": "preparato"
+        },
+        "fr": {
+          "name": "préparé"
+        },
+        "es": {
+          "name": "preparado"
+        },
+        "zh": {
+          "name": "预制"
+        },
+        "ar": {
+          "name": "جاهز"
+        }
+      }
     },
     {
-      "name": "dishes"
+      "name": "dishes",
+      "translations": {
+        "de": {
+          "name": "Gerichte"
+        },
+        "it": {
+          "name": "piatti"
+        },
+        "fr": {
+          "name": "plats"
+        },
+        "es": {
+          "name": "platos"
+        },
+        "zh": {
+          "name": "菜肴"
+        },
+        "ar": {
+          "name": "أطباق"
+        }
+      }
     },
     {
       "name": "profit",
-      "description": "financial gain, revenue minus costs"
+      "description": "financial gain, revenue minus costs",
+      "translations": {
+        "de": {
+          "name": "Gewinn (Rechnungswesen)",
+          "description": "finanzieller Gewinn, Erlös minus Kosten"
+        },
+        "it": {
+          "name": "profitto",
+          "description": "guadagno finanziario, ricavi meno costi"
+        },
+        "fr": {
+          "name": "bénéfice",
+          "description": "gain financier, recettes moins coûts"
+        },
+        "es": {
+          "name": "beneficio",
+          "description": "ganancia financiera, ingresos ordinarios menos costes"
+        },
+        "zh": {
+          "name": "利润",
+          "description": "财务收益，营收减去成本"
+        },
+        "ar": {
+          "name": "ربح",
+          "description": "مكسب مالي، الإيرادات مطروحاً منها التكاليف"
+        }
+      }
     },
     {
       "name": "percent"
     },
     {
-      "name": "prior"
+      "name": "prior",
+      "translations": {
+        "de": {
+          "name": "vorherig"
+        },
+        "it": {
+          "name": "anteriore"
+        },
+        "fr": {
+          "name": "antérieur"
+        },
+        "es": {
+          "name": "previo"
+        },
+        "zh": {
+          "name": "上一期"
+        },
+        "ar": {
+          "name": "مسبق"
+        }
+      }
     },
     {
       "name": "max",
-      "description": "used to define the number of forecast periods"
+      "description": "used to define the number of forecast periods",
+      "translations": {
+        "de": {
+          "name": "max",
+          "description": "wird verwendet, um die Anzahl der Prognoseperioden festzulegen"
+        },
+        "it": {
+          "name": "max",
+          "description": "usato per definire il numero di periodi di previsione"
+        },
+        "fr": {
+          "name": "max",
+          "description": "sert à définir le nombre de périodes de prévision"
+        },
+        "es": {
+          "name": "max",
+          "description": "se usa para definir el número de períodos de previsión"
+        },
+        "zh": {
+          "name": "max",
+          "description": "用于定义预测期的数量"
+        },
+        "ar": {
+          "name": "max",
+          "description": "يُستخدم لتحديد عدد فترات التوقعات"
+        }
+      }
     },
     {
       "name": "2030",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2030"
+        },
+        "it": {
+          "name": "2030"
+        },
+        "fr": {
+          "name": "2030"
+        },
+        "es": {
+          "name": "2030"
+        },
+        "zh": {
+          "name": "2030"
+        },
+        "ar": {
+          "name": "2030"
+        }
+      }
     },
     {
       "name": "2029",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2029"
+        },
+        "it": {
+          "name": "2029"
+        },
+        "fr": {
+          "name": "2029"
+        },
+        "es": {
+          "name": "2029"
+        },
+        "zh": {
+          "name": "2029"
+        },
+        "ar": {
+          "name": "2029"
+        }
+      }
     },
     {
       "name": "2028",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2028"
+        },
+        "it": {
+          "name": "2028"
+        },
+        "fr": {
+          "name": "2028"
+        },
+        "es": {
+          "name": "2028"
+        },
+        "zh": {
+          "name": "2028"
+        },
+        "ar": {
+          "name": "2028"
+        }
+      }
     },
     {
       "name": "2027",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2027"
+        },
+        "it": {
+          "name": "2027"
+        },
+        "fr": {
+          "name": "2027"
+        },
+        "es": {
+          "name": "2027"
+        },
+        "zh": {
+          "name": "2027"
+        },
+        "ar": {
+          "name": "2027"
+        }
+      }
     },
     {
       "name": "2026",
       "description": "the year 2026",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2026",
+          "description": "das Jahr 2026"
+        },
+        "it": {
+          "name": "2026",
+          "description": "l'anno 2026"
+        },
+        "fr": {
+          "name": "2026",
+          "description": "l'année 2026"
+        },
+        "es": {
+          "name": "2026",
+          "description": "el año 2026"
+        },
+        "zh": {
+          "name": "2026",
+          "description": "2026 年"
+        },
+        "ar": {
+          "name": "2026",
+          "description": "عام 2026"
+        }
+      }
     },
     {
       "name": "2025",
       "description": "the year 2025",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2025",
+          "description": "das Jahr 2025"
+        },
+        "it": {
+          "name": "2025",
+          "description": "l'anno 2025"
+        },
+        "fr": {
+          "name": "2025",
+          "description": "l'année 2025"
+        },
+        "es": {
+          "name": "2025",
+          "description": "el año 2025"
+        },
+        "zh": {
+          "name": "2025",
+          "description": "2025 年"
+        },
+        "ar": {
+          "name": "2025",
+          "description": "عام 2025"
+        }
+      }
     },
     {
       "name": "2024",
@@ -333,7 +1353,33 @@
     {
       "name": "2023",
       "description": "the year 2023",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2023",
+          "description": "das Jahr 2023"
+        },
+        "it": {
+          "name": "2023",
+          "description": "l'anno 2023"
+        },
+        "fr": {
+          "name": "2023",
+          "description": "l'année 2023"
+        },
+        "es": {
+          "name": "2023",
+          "description": "el año 2023"
+        },
+        "zh": {
+          "name": "2023",
+          "description": "2023 年"
+        },
+        "ar": {
+          "name": "2023",
+          "description": "عام 2023"
+        }
+      }
     },
     {
       "name": "2022",
@@ -341,7 +1387,27 @@
     },
     {
       "name": "2021",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2021"
+        },
+        "it": {
+          "name": "2021"
+        },
+        "fr": {
+          "name": "2021"
+        },
+        "es": {
+          "name": "2021"
+        },
+        "zh": {
+          "name": "2021"
+        },
+        "ar": {
+          "name": "2021"
+        }
+      }
     },
     {
       "name": "2020",
@@ -349,7 +1415,27 @@
     },
     {
       "name": "2010",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2010"
+        },
+        "it": {
+          "name": "2010"
+        },
+        "fr": {
+          "name": "2010"
+        },
+        "es": {
+          "name": "2010"
+        },
+        "zh": {
+          "name": "2010"
+        },
+        "ar": {
+          "name": "2010"
+        }
+      }
     },
     {
       "name": "2018",
@@ -385,13 +1471,59 @@
       "description": "accounting financial summary. see Wikipedia: Balance sheet (Q46834)",
       "from": "sheet",
       "verb": "of",
-      "to": "balance"
+      "to": "balance",
+      "translations": {
+        "de": {
+          "name": "Bilanz",
+          "description": "buchhalterische Finanzübersicht. siehe Wikipedia: Balance sheet (Q46834)"
+        },
+        "it": {
+          "name": "stato patrimoniale",
+          "description": "riepilogo finanziario contabile. vedi Wikipedia: Balance sheet (Q46834)"
+        },
+        "fr": {
+          "name": "bilan",
+          "description": "synthèse financière comptable. voir Wikipedia : Balance sheet (Q46834)"
+        },
+        "es": {
+          "name": "balance general",
+          "description": "resumen financiero contable. véase Wikipedia: Balance sheet (Q46834)"
+        },
+        "zh": {
+          "name": "资产负债表",
+          "description": "会计上的财务汇总。参见 Wikipedia: Balance sheet (Q46834)"
+        },
+        "ar": {
+          "name": "ميزانية عمومية",
+          "description": "ملخص مالي محاسبي. انظر Wikipedia: Balance sheet (Q46834)"
+        }
+      }
     },
     {
       "name": "company has a balance sheet",
       "from": "company",
       "verb": "has a",
-      "to": "balance sheet"
+      "to": "balance sheet",
+      "translations": {
+        "de": {
+          "name": "Unternehmen hat eine Bilanz"
+        },
+        "it": {
+          "name": "azienda ha uno stato patrimoniale"
+        },
+        "fr": {
+          "name": "entreprise a un bilan"
+        },
+        "es": {
+          "name": "empresa tiene un balance general"
+        },
+        "zh": {
+          "name": "公司有资产负债表"
+        },
+        "ar": {
+          "name": "الشركة لديها ميزانية عمومية"
+        }
+      }
     },
     {
       "from": "company",
@@ -402,25 +1534,105 @@
       "name": "ABB (company)",
       "from": "ABB",
       "verb": "is a",
-      "to": "company"
+      "to": "company",
+      "translations": {
+        "de": {
+          "name": "ABB (Unternehmen)"
+        },
+        "it": {
+          "name": "ABB (azienda)"
+        },
+        "fr": {
+          "name": "ABB (entreprise)"
+        },
+        "es": {
+          "name": "ABB (empresa)"
+        },
+        "zh": {
+          "name": "ABB（公司）"
+        },
+        "ar": {
+          "name": "ABB (شركة)"
+        }
+      }
     },
     {
       "name": "Danone (company)",
       "from": "Danone",
       "verb": "is a",
-      "to": "company"
+      "to": "company",
+      "translations": {
+        "de": {
+          "name": "Danone (Unternehmen)"
+        },
+        "it": {
+          "name": "Danone (azienda)"
+        },
+        "fr": {
+          "name": "Danone (entreprise)"
+        },
+        "es": {
+          "name": "Danone (empresa)"
+        },
+        "zh": {
+          "name": "Danone（公司）"
+        },
+        "ar": {
+          "name": "Danone (شركة)"
+        }
+      }
     },
     {
       "name": "Nestlé (company)",
       "from": "Nestlé",
       "verb": "is a",
-      "to": "company"
+      "to": "company",
+      "translations": {
+        "de": {
+          "name": "Nestlé (Unternehmen)"
+        },
+        "it": {
+          "name": "Nestlé (azienda)"
+        },
+        "fr": {
+          "name": "Nestlé (entreprise)"
+        },
+        "es": {
+          "name": "Nestlé (empresa)"
+        },
+        "zh": {
+          "name": "Nestlé（公司）"
+        },
+        "ar": {
+          "name": "Nestlé (شركة)"
+        }
+      }
     },
     {
       "name": "Vestas SA",
       "from": "Vestas",
       "verb": "is a",
-      "to": "company"
+      "to": "company",
+      "translations": {
+        "de": {
+          "name": "Vestas SA"
+        },
+        "it": {
+          "name": "Vestas SA"
+        },
+        "fr": {
+          "name": "Vestas SA"
+        },
+        "es": {
+          "name": "Vestas SA"
+        },
+        "zh": {
+          "name": "Vestas SA"
+        },
+        "ar": {
+          "name": "Vestas SA"
+        }
+      }
     },
     {
       "name": "Zurich Insurance",
@@ -445,109 +1657,469 @@
       "name": "Migros (cooperative)",
       "from": "Migros",
       "verb": "is a",
-      "to": "cooperative"
+      "to": "cooperative",
+      "translations": {
+        "de": {
+          "name": "Migros (Genossenschaft)"
+        },
+        "it": {
+          "name": "Migros (cooperativa)"
+        },
+        "fr": {
+          "name": "Migros (coopérative)"
+        },
+        "es": {
+          "name": "Migros (cooperativa)"
+        },
+        "zh": {
+          "name": "Migros（合作社）"
+        },
+        "ar": {
+          "name": "Migros (تعاونية)"
+        }
+      }
     },
     {
       "name": "CHF (currency)",
       "from": "CHF",
       "verb": "is a",
-      "to": "currency"
+      "to": "currency",
+      "translations": {
+        "de": {
+          "name": "CHF (Währung)"
+        },
+        "it": {
+          "name": "CHF (valuta)"
+        },
+        "fr": {
+          "name": "CHF (monnaie)"
+        },
+        "es": {
+          "name": "CHF (moneda)"
+        },
+        "zh": {
+          "name": "CHF（货币）"
+        },
+        "ar": {
+          "name": "CHF (عملة)"
+        }
+      }
     },
     {
       "name": "EUR (currency)",
       "from": "EUR",
       "verb": "is a",
-      "to": "currency"
+      "to": "currency",
+      "translations": {
+        "de": {
+          "name": "EUR (Währung)"
+        },
+        "it": {
+          "name": "EUR (valuta)"
+        },
+        "fr": {
+          "name": "EUR (monnaie)"
+        },
+        "es": {
+          "name": "EUR (moneda)"
+        },
+        "zh": {
+          "name": "EUR（货币）"
+        },
+        "ar": {
+          "name": "EUR (عملة)"
+        }
+      }
     },
     {
       "name": "USD (currency)",
       "from": "USD",
       "verb": "is a",
-      "to": "currency"
+      "to": "currency",
+      "translations": {
+        "de": {
+          "name": "USD (Währung)"
+        },
+        "it": {
+          "name": "USD (valuta)"
+        },
+        "fr": {
+          "name": "USD (monnaie)"
+        },
+        "es": {
+          "name": "USD (moneda)"
+        },
+        "zh": {
+          "name": "USD（货币）"
+        },
+        "ar": {
+          "name": "USD (عملة)"
+        }
+      }
     },
     {
       "name": "billion (scaling)",
       "from": "billion",
       "verb": "is a",
-      "to": "scaling"
+      "to": "scaling",
+      "translations": {
+        "de": {
+          "name": "Milliarde (Skalierung)"
+        },
+        "it": {
+          "name": "miliardo (scalatura)"
+        },
+        "fr": {
+          "name": "milliard (mise à l'échelle)"
+        },
+        "es": {
+          "name": "mil millones (escalado)"
+        },
+        "zh": {
+          "name": "十亿（缩放）"
+        },
+        "ar": {
+          "name": "مليار (تحجيم)"
+        }
+      }
     },
     {
       "name": "million (scaling)",
       "from": "million",
       "verb": "is a",
-      "to": "scaling"
+      "to": "scaling",
+      "translations": {
+        "de": {
+          "name": "Million (Skalierung)"
+        },
+        "it": {
+          "name": "milione (scalatura)"
+        },
+        "fr": {
+          "name": "million (mise à l'échelle)"
+        },
+        "es": {
+          "name": "millón (escalado)"
+        },
+        "zh": {
+          "name": "百万（缩放）"
+        },
+        "ar": {
+          "name": "مليون (تحجيم)"
+        }
+      }
     },
     {
       "name": "thousand (scaling)",
       "from": "thousand",
       "verb": "is a",
-      "to": "scaling"
+      "to": "scaling",
+      "translations": {
+        "de": {
+          "name": "Tausend (Skalierung)"
+        },
+        "it": {
+          "name": "mille (scalatura)"
+        },
+        "fr": {
+          "name": "mille (mise à l'échelle)"
+        },
+        "es": {
+          "name": "mil (escalado)"
+        },
+        "zh": {
+          "name": "千（缩放）"
+        },
+        "ar": {
+          "name": "ألف (تحجيم)"
+        }
+      }
     },
     {
       "name": "2030 (year)",
       "from": "2030",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2030 (Jahr)"
+        },
+        "it": {
+          "name": "2030 (anno)"
+        },
+        "fr": {
+          "name": "2030 (année)"
+        },
+        "es": {
+          "name": "2030 (año)"
+        },
+        "zh": {
+          "name": "2030（年份）"
+        },
+        "ar": {
+          "name": "2030 (سنة)"
+        }
+      }
     },
     {
       "name": "2029 (year)",
       "from": "2029",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2029 (Jahr)"
+        },
+        "it": {
+          "name": "2029 (anno)"
+        },
+        "fr": {
+          "name": "2029 (année)"
+        },
+        "es": {
+          "name": "2029 (año)"
+        },
+        "zh": {
+          "name": "2029（年份）"
+        },
+        "ar": {
+          "name": "2029 (سنة)"
+        }
+      }
     },
     {
       "name": "2028 (year)",
       "from": "2028",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2028 (Jahr)"
+        },
+        "it": {
+          "name": "2028 (anno)"
+        },
+        "fr": {
+          "name": "2028 (année)"
+        },
+        "es": {
+          "name": "2028 (año)"
+        },
+        "zh": {
+          "name": "2028（年份）"
+        },
+        "ar": {
+          "name": "2028 (سنة)"
+        }
+      }
     },
     {
       "name": "2027 (year)",
       "from": "2027",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2027 (Jahr)"
+        },
+        "it": {
+          "name": "2027 (anno)"
+        },
+        "fr": {
+          "name": "2027 (année)"
+        },
+        "es": {
+          "name": "2027 (año)"
+        },
+        "zh": {
+          "name": "2027（年份）"
+        },
+        "ar": {
+          "name": "2027 (سنة)"
+        }
+      }
     },
     {
       "name": "2026 (year)",
       "from": "2026",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2026 (Jahr)"
+        },
+        "it": {
+          "name": "2026 (anno)"
+        },
+        "fr": {
+          "name": "2026 (année)"
+        },
+        "es": {
+          "name": "2026 (año)"
+        },
+        "zh": {
+          "name": "2026（年份）"
+        },
+        "ar": {
+          "name": "2026 (سنة)"
+        }
+      }
     },
     {
       "name": "2025 (year)",
       "from": "2025",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2025 (Jahr)"
+        },
+        "it": {
+          "name": "2025 (anno)"
+        },
+        "fr": {
+          "name": "2025 (année)"
+        },
+        "es": {
+          "name": "2025 (año)"
+        },
+        "zh": {
+          "name": "2025（年份）"
+        },
+        "ar": {
+          "name": "2025 (سنة)"
+        }
+      }
     },
     {
       "name": "2024 (year)",
       "from": "2024",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2024 (Jahr)"
+        },
+        "it": {
+          "name": "2024 (anno)"
+        },
+        "fr": {
+          "name": "2024 (année)"
+        },
+        "es": {
+          "name": "2024 (año)"
+        },
+        "zh": {
+          "name": "2024（年份）"
+        },
+        "ar": {
+          "name": "2024 (سنة)"
+        }
+      }
     },
     {
       "name": "2023 (year)",
       "from": "2023",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2023 (Jahr)"
+        },
+        "it": {
+          "name": "2023 (anno)"
+        },
+        "fr": {
+          "name": "2023 (année)"
+        },
+        "es": {
+          "name": "2023 (año)"
+        },
+        "zh": {
+          "name": "2023（年份）"
+        },
+        "ar": {
+          "name": "2023 (سنة)"
+        }
+      }
     },
     {
       "name": "2022 (year)",
       "from": "2022",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2022 (Jahr)"
+        },
+        "it": {
+          "name": "2022 (anno)"
+        },
+        "fr": {
+          "name": "2022 (année)"
+        },
+        "es": {
+          "name": "2022 (año)"
+        },
+        "zh": {
+          "name": "2022（年份）"
+        },
+        "ar": {
+          "name": "2022 (سنة)"
+        }
+      }
     },
     {
       "name": "2021 (year)",
       "from": "2021",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2021 (Jahr)"
+        },
+        "it": {
+          "name": "2021 (anno)"
+        },
+        "fr": {
+          "name": "2021 (année)"
+        },
+        "es": {
+          "name": "2021 (año)"
+        },
+        "zh": {
+          "name": "2021（年份）"
+        },
+        "ar": {
+          "name": "2021 (سنة)"
+        }
+      }
     },
     {
       "name": "2020 (year)",
       "from": "2020",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2020 (Jahr)"
+        },
+        "it": {
+          "name": "2020 (anno)"
+        },
+        "fr": {
+          "name": "2020 (année)"
+        },
+        "es": {
+          "name": "2020 (año)"
+        },
+        "zh": {
+          "name": "2020（年份）"
+        },
+        "ar": {
+          "name": "2020 (سنة)"
+        }
+      }
     },
     {
       "name": "2019 (year)",
@@ -559,139 +2131,599 @@
       "name": "2018 (year)",
       "from": "2018",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2018 (Jahr)"
+        },
+        "it": {
+          "name": "2018 (anno)"
+        },
+        "fr": {
+          "name": "2018 (année)"
+        },
+        "es": {
+          "name": "2018 (año)"
+        },
+        "zh": {
+          "name": "2018（年份）"
+        },
+        "ar": {
+          "name": "2018 (سنة)"
+        }
+      }
     },
     {
       "name": "2017 (year)",
       "from": "2017",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2017 (Jahr)"
+        },
+        "it": {
+          "name": "2017 (anno)"
+        },
+        "fr": {
+          "name": "2017 (année)"
+        },
+        "es": {
+          "name": "2017 (año)"
+        },
+        "zh": {
+          "name": "2017（年份）"
+        },
+        "ar": {
+          "name": "2017 (سنة)"
+        }
+      }
     },
     {
       "name": "2016 (year)",
       "from": "2016",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2016 (Jahr)"
+        },
+        "it": {
+          "name": "2016 (anno)"
+        },
+        "fr": {
+          "name": "2016 (année)"
+        },
+        "es": {
+          "name": "2016 (año)"
+        },
+        "zh": {
+          "name": "2016（年份）"
+        },
+        "ar": {
+          "name": "2016 (سنة)"
+        }
+      }
     },
     {
       "name": "2015 (year)",
       "from": "2015",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2015 (Jahr)"
+        },
+        "it": {
+          "name": "2015 (anno)"
+        },
+        "fr": {
+          "name": "2015 (année)"
+        },
+        "es": {
+          "name": "2015 (año)"
+        },
+        "zh": {
+          "name": "2015（年份）"
+        },
+        "ar": {
+          "name": "2015 (سنة)"
+        }
+      }
     },
     {
       "name": "2014 (year)",
       "from": "2014",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2014 (Jahr)"
+        },
+        "it": {
+          "name": "2014 (anno)"
+        },
+        "fr": {
+          "name": "2014 (année)"
+        },
+        "es": {
+          "name": "2014 (año)"
+        },
+        "zh": {
+          "name": "2014（年份）"
+        },
+        "ar": {
+          "name": "2014 (سنة)"
+        }
+      }
     },
     {
       "name": "2013 (year)",
       "from": "2013",
       "verb": "is a",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "2013 (Jahr)"
+        },
+        "it": {
+          "name": "2013 (anno)"
+        },
+        "fr": {
+          "name": "2013 (année)"
+        },
+        "es": {
+          "name": "2013 (año)"
+        },
+        "zh": {
+          "name": "2013（年份）"
+        },
+        "ar": {
+          "name": "2013 (سنة)"
+        }
+      }
     },
     {
       "name": "2030 is follower of 2029",
       "from": "2030",
       "verb": "is follower of",
-      "to": "2029"
+      "to": "2029",
+      "translations": {
+        "de": {
+          "name": "2030 ist Nachfolger von 2029"
+        },
+        "it": {
+          "name": "2030 è successore di 2029"
+        },
+        "fr": {
+          "name": "2030 est le successeur de 2029"
+        },
+        "es": {
+          "name": "2030 es sucesor de 2029"
+        },
+        "zh": {
+          "name": "2030 后继于 2029"
+        },
+        "ar": {
+          "name": "2030 يلي 2029"
+        }
+      }
     },
     {
       "name": "2029 is follower of 2028",
       "from": "2029",
       "verb": "is follower of",
-      "to": "2028"
+      "to": "2028",
+      "translations": {
+        "de": {
+          "name": "2029 ist Nachfolger von 2028"
+        },
+        "it": {
+          "name": "2029 è successore di 2028"
+        },
+        "fr": {
+          "name": "2029 est le successeur de 2028"
+        },
+        "es": {
+          "name": "2029 es sucesor de 2028"
+        },
+        "zh": {
+          "name": "2029 后继于 2028"
+        },
+        "ar": {
+          "name": "2029 يلي 2028"
+        }
+      }
     },
     {
       "name": "2028 is follower of 2027",
       "from": "2028",
       "verb": "is follower of",
-      "to": "2027"
+      "to": "2027",
+      "translations": {
+        "de": {
+          "name": "2028 ist Nachfolger von 2027"
+        },
+        "it": {
+          "name": "2028 è successore di 2027"
+        },
+        "fr": {
+          "name": "2028 est le successeur de 2027"
+        },
+        "es": {
+          "name": "2028 es sucesor de 2027"
+        },
+        "zh": {
+          "name": "2028 后继于 2027"
+        },
+        "ar": {
+          "name": "2028 يلي 2027"
+        }
+      }
     },
     {
       "name": "2027 is follower of 2026",
       "from": "2027",
       "verb": "is follower of",
-      "to": "2026"
+      "to": "2026",
+      "translations": {
+        "de": {
+          "name": "2027 ist Nachfolger von 2026"
+        },
+        "it": {
+          "name": "2027 è successore di 2026"
+        },
+        "fr": {
+          "name": "2027 est le successeur de 2026"
+        },
+        "es": {
+          "name": "2027 es sucesor de 2026"
+        },
+        "zh": {
+          "name": "2027 后继于 2026"
+        },
+        "ar": {
+          "name": "2027 يلي 2026"
+        }
+      }
     },
     {
       "name": "2026 is follower of 2025",
       "from": "2026",
       "verb": "is follower of",
-      "to": "2025"
+      "to": "2025",
+      "translations": {
+        "de": {
+          "name": "2026 ist Nachfolger von 2025"
+        },
+        "it": {
+          "name": "2026 è successore di 2025"
+        },
+        "fr": {
+          "name": "2026 est le successeur de 2025"
+        },
+        "es": {
+          "name": "2026 es sucesor de 2025"
+        },
+        "zh": {
+          "name": "2026 后继于 2025"
+        },
+        "ar": {
+          "name": "2026 يلي 2025"
+        }
+      }
     },
     {
       "name": "2025 is follower of 2024",
       "from": "2025",
       "verb": "is follower of",
-      "to": "2024"
+      "to": "2024",
+      "translations": {
+        "de": {
+          "name": "2025 ist Nachfolger von 2024"
+        },
+        "it": {
+          "name": "2025 è successore di 2024"
+        },
+        "fr": {
+          "name": "2025 est le successeur de 2024"
+        },
+        "es": {
+          "name": "2025 es sucesor de 2024"
+        },
+        "zh": {
+          "name": "2025 后继于 2024"
+        },
+        "ar": {
+          "name": "2025 يلي 2024"
+        }
+      }
     },
     {
       "name": "2024 is follower of 2023",
       "from": "2024",
       "verb": "is follower of",
-      "to": "2023"
+      "to": "2023",
+      "translations": {
+        "de": {
+          "name": "2024 ist Nachfolger von 2023"
+        },
+        "it": {
+          "name": "2024 è successore di 2023"
+        },
+        "fr": {
+          "name": "2024 est le successeur de 2023"
+        },
+        "es": {
+          "name": "2024 es sucesor de 2023"
+        },
+        "zh": {
+          "name": "2024 后继于 2023"
+        },
+        "ar": {
+          "name": "2024 يلي 2023"
+        }
+      }
     },
     {
       "name": "2023 is follower of 2022",
       "from": "2023",
       "verb": "is follower of",
-      "to": "2022"
+      "to": "2022",
+      "translations": {
+        "de": {
+          "name": "2023 ist Nachfolger von 2022"
+        },
+        "it": {
+          "name": "2023 è successore di 2022"
+        },
+        "fr": {
+          "name": "2023 est le successeur de 2022"
+        },
+        "es": {
+          "name": "2023 es sucesor de 2022"
+        },
+        "zh": {
+          "name": "2023 后继于 2022"
+        },
+        "ar": {
+          "name": "2023 يلي 2022"
+        }
+      }
     },
     {
       "name": "2022 is follower of 2021",
       "from": "2022",
       "verb": "is follower of",
-      "to": "2021"
+      "to": "2021",
+      "translations": {
+        "de": {
+          "name": "2022 ist Nachfolger von 2021"
+        },
+        "it": {
+          "name": "2022 è successore di 2021"
+        },
+        "fr": {
+          "name": "2022 est le successeur de 2021"
+        },
+        "es": {
+          "name": "2022 es sucesor de 2021"
+        },
+        "zh": {
+          "name": "2022 后继于 2021"
+        },
+        "ar": {
+          "name": "2022 يلي 2021"
+        }
+      }
     },
     {
       "name": "2021 is follower of 2020",
       "from": "2021",
       "verb": "is follower of",
-      "to": "2020"
+      "to": "2020",
+      "translations": {
+        "de": {
+          "name": "2021 ist Nachfolger von 2020"
+        },
+        "it": {
+          "name": "2021 è successore di 2020"
+        },
+        "fr": {
+          "name": "2021 est le successeur de 2020"
+        },
+        "es": {
+          "name": "2021 es sucesor de 2020"
+        },
+        "zh": {
+          "name": "2021 后继于 2020"
+        },
+        "ar": {
+          "name": "2021 يلي 2020"
+        }
+      }
     },
     {
       "name": "2020 is follower of 2019",
       "from": "2020",
       "verb": "is follower of",
-      "to": "2019"
+      "to": "2019",
+      "translations": {
+        "de": {
+          "name": "2020 ist Nachfolger von 2019"
+        },
+        "it": {
+          "name": "2020 è successore di 2019"
+        },
+        "fr": {
+          "name": "2020 est le successeur de 2019"
+        },
+        "es": {
+          "name": "2020 es sucesor de 2019"
+        },
+        "zh": {
+          "name": "2020 后继于 2019"
+        },
+        "ar": {
+          "name": "2020 يلي 2019"
+        }
+      }
     },
     {
       "name": "2018 is follower of 2017",
       "from": "2018",
       "verb": "is follower of",
-      "to": "2017"
+      "to": "2017",
+      "translations": {
+        "de": {
+          "name": "2018 ist Nachfolger von 2017"
+        },
+        "it": {
+          "name": "2018 è successore di 2017"
+        },
+        "fr": {
+          "name": "2018 est le successeur de 2017"
+        },
+        "es": {
+          "name": "2018 es sucesor de 2017"
+        },
+        "zh": {
+          "name": "2018 后继于 2017"
+        },
+        "ar": {
+          "name": "2018 يلي 2017"
+        }
+      }
     },
     {
       "name": "2017 is follower of 2016",
       "from": "2017",
       "verb": "is follower of",
-      "to": "2016"
+      "to": "2016",
+      "translations": {
+        "de": {
+          "name": "2017 ist Nachfolger von 2016"
+        },
+        "it": {
+          "name": "2017 è successore di 2016"
+        },
+        "fr": {
+          "name": "2017 est le successeur de 2016"
+        },
+        "es": {
+          "name": "2017 es sucesor de 2016"
+        },
+        "zh": {
+          "name": "2017 后继于 2016"
+        },
+        "ar": {
+          "name": "2017 يلي 2016"
+        }
+      }
     },
     {
       "name": "2016 is follower of 2015",
       "from": "2016",
       "verb": "is follower of",
-      "to": "2015"
+      "to": "2015",
+      "translations": {
+        "de": {
+          "name": "2016 ist Nachfolger von 2015"
+        },
+        "it": {
+          "name": "2016 è successore di 2015"
+        },
+        "fr": {
+          "name": "2016 est le successeur de 2015"
+        },
+        "es": {
+          "name": "2016 es sucesor de 2015"
+        },
+        "zh": {
+          "name": "2016 后继于 2015"
+        },
+        "ar": {
+          "name": "2016 يلي 2015"
+        }
+      }
     },
     {
       "name": "2015 is follower of 2014",
       "from": "2015",
       "verb": "is follower of",
-      "to": "2014"
+      "to": "2014",
+      "translations": {
+        "de": {
+          "name": "2015 ist Nachfolger von 2014"
+        },
+        "it": {
+          "name": "2015 è successore di 2014"
+        },
+        "fr": {
+          "name": "2015 est le successeur de 2014"
+        },
+        "es": {
+          "name": "2015 es sucesor de 2014"
+        },
+        "zh": {
+          "name": "2015 后继于 2014"
+        },
+        "ar": {
+          "name": "2015 يلي 2014"
+        }
+      }
     },
     {
       "name": "2014 is follower of 2013",
       "from": "2014",
       "verb": "is follower of",
-      "to": "2013"
+      "to": "2013",
+      "translations": {
+        "de": {
+          "name": "2014 ist Nachfolger von 2013"
+        },
+        "it": {
+          "name": "2014 è successore di 2013"
+        },
+        "fr": {
+          "name": "2014 est le successeur de 2013"
+        },
+        "es": {
+          "name": "2014 es sucesor de 2013"
+        },
+        "zh": {
+          "name": "2014 后继于 2013"
+        },
+        "ar": {
+          "name": "2014 يلي 2013"
+        }
+      }
     },
     {
       "name": "2013 is follower of 2012",
       "from": "2013",
       "verb": "is follower of",
-      "to": "2012"
+      "to": "2012",
+      "translations": {
+        "de": {
+          "name": "2013 ist Nachfolger von 2012"
+        },
+        "it": {
+          "name": "2013 è successore di 2012"
+        },
+        "fr": {
+          "name": "2013 est le successeur de 2012"
+        },
+        "es": {
+          "name": "2013 es sucesor de 2012"
+        },
+        "zh": {
+          "name": "2013 后继于 2012"
+        },
+        "ar": {
+          "name": "2013 يلي 2012"
+        }
+      }
     },
     {
       "name": "income taxes",
@@ -715,254 +2747,1100 @@
       "name": "income taxes is part of cash flow statement",
       "from": "income taxes",
       "verb": "is part of",
-      "to": "cash flow statement"
+      "to": "cash flow statement",
+      "translations": {
+        "de": {
+          "name": "Ertragsteuern sind Teil der Kapitalflussrechnung"
+        },
+        "it": {
+          "name": "imposte sul reddito sono parte del rendiconto finanziario"
+        },
+        "fr": {
+          "name": "impôts sur le résultat font partie du tableau des flux de trésorerie"
+        },
+        "es": {
+          "name": "impuestos sobre las ganancias son parte del estado de flujos de efectivo"
+        },
+        "zh": {
+          "name": "所得税隶属于现金流量表"
+        },
+        "ar": {
+          "name": "ضرائب الدخل جزء من قائمة التدفقات النقدية"
+        }
+      }
     },
     {
       "name": "sustainable labels",
       "from": "labels",
       "verb": "kind of",
-      "to": "sustainable"
+      "to": "sustainable",
+      "translations": {
+        "de": {
+          "name": "nachhaltige Labels"
+        },
+        "it": {
+          "name": "etichette sostenibili"
+        },
+        "fr": {
+          "name": "labels durables"
+        },
+        "es": {
+          "name": "etiquetas sostenibles"
+        },
+        "zh": {
+          "name": "可持续标签"
+        },
+        "ar": {
+          "name": "علامات مستدامة"
+        }
+      }
     },
     {
       "name": "sales of sustainable labels",
       "from": "sales",
       "verb": "of",
-      "to": "sustainable labels"
+      "to": "sustainable labels",
+      "translations": {
+        "de": {
+          "name": "Umsatz mit nachhaltigen Labels"
+        },
+        "it": {
+          "name": "vendite di etichette sostenibili"
+        },
+        "fr": {
+          "name": "ventes de labels durables"
+        },
+        "es": {
+          "name": "ventas de etiquetas sostenibles"
+        },
+        "zh": {
+          "name": "可持续标签销售额"
+        },
+        "ar": {
+          "name": "مبيعات العلامات المستدامة"
+        }
+      }
     },
     {
       "name": "sales of sustainable labels is part of sales",
       "from": "sales of sustainable labels",
       "verb": "is part of",
-      "to": "sales"
+      "to": "sales",
+      "translations": {
+        "de": {
+          "name": "Umsatz mit nachhaltigen Labels ist Teil des Umsatzes"
+        },
+        "it": {
+          "name": "vendite di etichette sostenibili sono parte delle vendite"
+        },
+        "fr": {
+          "name": "ventes de labels durables font partie des ventes"
+        },
+        "es": {
+          "name": "ventas de etiquetas sostenibles son parte de las ventas"
+        },
+        "zh": {
+          "name": "可持续标签销售额隶属于销售额"
+        },
+        "ar": {
+          "name": "مبيعات العلامات المستدامة جزء من المبيعات"
+        }
+      }
     },
     {
       "name": "sales can be used as a differentiator for sector",
       "from": "sales",
       "verb": "can be used as a differentiator for",
-      "to": "sector"
+      "to": "sector",
+      "translations": {
+        "de": {
+          "name": "Umsatz kann als Unterscheidungsmerkmal für den Sektor dienen"
+        },
+        "it": {
+          "name": "vendite possono servire da criterio di distinzione per il settore"
+        },
+        "fr": {
+          "name": "ventes peuvent servir de critère de différenciation pour le secteur"
+        },
+        "es": {
+          "name": "ventas pueden servir de diferenciador para el sector"
+        },
+        "zh": {
+          "name": "销售额可用于区分部门"
+        },
+        "ar": {
+          "name": "المبيعات يمكن استخدامها كمميِّز للقطاع"
+        }
+      }
     },
     {
       "name": "company uses employee",
       "from": "company",
       "verb": "uses",
-      "to": "employee"
+      "to": "employee",
+      "translations": {
+        "de": {
+          "name": "Unternehmen nutzt Mitarbeiter"
+        },
+        "it": {
+          "name": "azienda usa dipendenti"
+        },
+        "fr": {
+          "name": "entreprise utilise des employés"
+        },
+        "es": {
+          "name": "empresa usa empleados"
+        },
+        "zh": {
+          "name": "公司使用员工"
+        },
+        "ar": {
+          "name": "الشركة تستخدم موظفين"
+        }
+      }
     },
     {
       "name": "company uses energy",
       "from": "company",
       "verb": "uses",
-      "to": "energy"
+      "to": "energy",
+      "translations": {
+        "de": {
+          "name": "Unternehmen nutzt Energie"
+        },
+        "it": {
+          "name": "azienda usa energia"
+        },
+        "fr": {
+          "name": "entreprise utilise de l'énergie"
+        },
+        "es": {
+          "name": "empresa usa energía"
+        },
+        "zh": {
+          "name": "公司使用能源"
+        },
+        "ar": {
+          "name": "الشركة تستخدم الطاقة"
+        }
+      }
     },
     {
       "name": "Nestlé uses brand",
       "from": "Nestlé",
       "verb": "uses",
-      "to": "brand"
+      "to": "brand",
+      "translations": {
+        "de": {
+          "name": "Nestlé nutzt Marken"
+        },
+        "it": {
+          "name": "Nestlé usa marchi"
+        },
+        "fr": {
+          "name": "Nestlé utilise des marques"
+        },
+        "es": {
+          "name": "Nestlé usa marcas"
+        },
+        "zh": {
+          "name": "Nestlé 使用品牌"
+        },
+        "ar": {
+          "name": "Nestlé تستخدم علامات تجارية"
+        }
+      }
     },
     {
       "name": "Nestle is alias of Nestlé",
       "from": "Nestle",
       "verb": "is alias of",
-      "to": "Nestlé"
+      "to": "Nestlé",
+      "translations": {
+        "de": {
+          "name": "Nestle ist Alias von Nestlé"
+        },
+        "it": {
+          "name": "Nestle è alias di Nestlé"
+        },
+        "fr": {
+          "name": "Nestle est un alias de Nestlé"
+        },
+        "es": {
+          "name": "Nestle es alias de Nestlé"
+        },
+        "zh": {
+          "name": "Nestle 即 Nestlé"
+        },
+        "ar": {
+          "name": "Nestle هو اسم بديل لـ Nestlé"
+        }
+      }
     },
     {
       "name": "other revenue",
       "from": "revenue",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstige Erlöse"
+        },
+        "it": {
+          "name": "altri ricavi"
+        },
+        "fr": {
+          "name": "autres recettes"
+        },
+        "es": {
+          "name": "otros ingresos ordinarios"
+        },
+        "zh": {
+          "name": "其他营收"
+        },
+        "ar": {
+          "name": "إيرادات أخرى"
+        }
+      }
     },
     {
       "name": "selling expenses",
       "from": "expenses",
       "verb": "kind of",
-      "to": "selling"
+      "to": "selling",
+      "translations": {
+        "de": {
+          "name": "Verkaufsaufwendungen"
+        },
+        "it": {
+          "name": "spese di vendita"
+        },
+        "fr": {
+          "name": "frais de vente"
+        },
+        "es": {
+          "name": "gastos de venta"
+        },
+        "zh": {
+          "name": "销售费用"
+        },
+        "ar": {
+          "name": "مصروفات البيع"
+        }
+      }
     },
     {
       "name": "general administrative",
       "from": "administrative",
       "verb": "kind of",
-      "to": "general"
+      "to": "general",
+      "translations": {
+        "de": {
+          "name": "allgemeine Verwaltung"
+        },
+        "it": {
+          "name": "amministrazione generale"
+        },
+        "fr": {
+          "name": "administration générale"
+        },
+        "es": {
+          "name": "administración general"
+        },
+        "zh": {
+          "name": "一般管理"
+        },
+        "ar": {
+          "name": "إدارية عمومية"
+        }
+      }
     },
     {
       "name": "general administrative expenses",
       "from": "expenses",
       "verb": "of",
-      "to": "general administrative"
+      "to": "general administrative",
+      "translations": {
+        "de": {
+          "name": "allgemeine Verwaltungsaufwendungen"
+        },
+        "it": {
+          "name": "spese generali e amministrative"
+        },
+        "fr": {
+          "name": "frais généraux et administratifs"
+        },
+        "es": {
+          "name": "gastos generales y de administración"
+        },
+        "zh": {
+          "name": "一般及管理费用"
+        },
+        "ar": {
+          "name": "المصروفات العمومية والإدارية"
+        }
+      }
     },
     {
       "name": "operating expense",
       "description": "ongoing cost for running a product, business, or system. see Wikipedia: Operating expense (Q831940)",
       "from": "expense",
       "verb": "kind of",
-      "to": "operating"
+      "to": "operating",
+      "translations": {
+        "de": {
+          "name": "Betriebsaufwand",
+          "description": "laufende Kosten für den Betrieb eines Produkts, eines Geschäfts oder eines Systems. siehe Wikipedia: Operating expense (Q831940)"
+        },
+        "it": {
+          "name": "spesa operativa",
+          "description": "costo continuativo per la gestione di un prodotto, di un'attività o di un sistema. vedi Wikipedia: Operating expense (Q831940)"
+        },
+        "fr": {
+          "name": "charge d'exploitation",
+          "description": "coût permanent pour faire fonctionner un produit, une entreprise ou un système. voir Wikipedia : Operating expense (Q831940)"
+        },
+        "es": {
+          "name": "gasto operativo",
+          "description": "coste continuo del funcionamiento de un producto, un negocio o un sistema. véase Wikipedia: Operating expense (Q831940)"
+        },
+        "zh": {
+          "name": "经营费用",
+          "description": "运营一个产品、企业或系统的持续成本。参见 Wikipedia: Operating expense (Q831940)"
+        },
+        "ar": {
+          "name": "مصروف تشغيلي",
+          "description": "تكلفة مستمرة لتشغيل منتج أو نشاط تجاري أو نظام. انظر Wikipedia: Operating expense (Q831940)"
+        }
+      }
     },
     {
       "name": "other operating expense",
       "from": "operating expense",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstiger Betriebsaufwand"
+        },
+        "it": {
+          "name": "altra spesa operativa"
+        },
+        "fr": {
+          "name": "autre charge d'exploitation"
+        },
+        "es": {
+          "name": "otro gasto operativo"
+        },
+        "zh": {
+          "name": "其他经营费用"
+        },
+        "ar": {
+          "name": "مصروف تشغيلي آخر"
+        }
+      }
     },
     {
       "name": "trading expense",
       "from": "expense",
       "verb": "kind of",
-      "to": "trading"
+      "to": "trading",
+      "translations": {
+        "de": {
+          "name": "Handelsaufwand"
+        },
+        "it": {
+          "name": "spesa commerciale"
+        },
+        "fr": {
+          "name": "charge commerciale"
+        },
+        "es": {
+          "name": "gasto comercial"
+        },
+        "zh": {
+          "name": "贸易费用"
+        },
+        "ar": {
+          "name": "مصروف تجاري"
+        }
+      }
     },
     {
       "name": "other trading expense",
       "from": "trading expense",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstiger Handelsaufwand"
+        },
+        "it": {
+          "name": "altra spesa commerciale"
+        },
+        "fr": {
+          "name": "autre charge commerciale"
+        },
+        "es": {
+          "name": "otro gasto comercial"
+        },
+        "zh": {
+          "name": "其他贸易费用"
+        },
+        "ar": {
+          "name": "مصروف تجاري آخر"
+        }
+      }
     },
     {
       "name": "trading income",
       "from": "income",
       "verb": "of",
-      "to": "trading"
+      "to": "trading",
+      "translations": {
+        "de": {
+          "name": "Handelsertrag"
+        },
+        "it": {
+          "name": "provento commerciale"
+        },
+        "fr": {
+          "name": "produit commercial"
+        },
+        "es": {
+          "name": "ingreso comercial"
+        },
+        "zh": {
+          "name": "贸易收入"
+        },
+        "ar": {
+          "name": "دخل تجاري"
+        }
+      }
     },
     {
       "name": "other trading income",
       "from": "trading income",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstiger Handelsertrag"
+        },
+        "it": {
+          "name": "altro provento commerciale"
+        },
+        "fr": {
+          "name": "autre produit commercial"
+        },
+        "es": {
+          "name": "otro ingreso comercial"
+        },
+        "zh": {
+          "name": "其他贸易收入"
+        },
+        "ar": {
+          "name": "دخل تجاري آخر"
+        }
+      }
     },
     {
       "name": "trading expenses",
       "from": "expenses",
       "verb": "of",
-      "to": "trading"
+      "to": "trading",
+      "translations": {
+        "de": {
+          "name": "Handelsaufwendungen"
+        },
+        "it": {
+          "name": "spese commerciali"
+        },
+        "fr": {
+          "name": "charges commerciales"
+        },
+        "es": {
+          "name": "gastos comerciales"
+        },
+        "zh": {
+          "name": "各项贸易费用"
+        },
+        "ar": {
+          "name": "مصروفات تجارية"
+        }
+      }
     },
     {
       "name": "other trading expenses",
       "from": "trading expenses",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstige Handelsaufwendungen"
+        },
+        "it": {
+          "name": "altre spese commerciali"
+        },
+        "fr": {
+          "name": "autres charges commerciales"
+        },
+        "es": {
+          "name": "otros gastos comerciales"
+        },
+        "zh": {
+          "name": "其他各项贸易费用"
+        },
+        "ar": {
+          "name": "مصروفات تجارية أخرى"
+        }
+      }
     },
     {
       "name": "operating net",
       "from": "net",
       "verb": "of",
-      "to": "operating"
+      "to": "operating",
+      "translations": {
+        "de": {
+          "name": "betrieblicher Nettobetrag"
+        },
+        "it": {
+          "name": "saldo operativo netto"
+        },
+        "fr": {
+          "name": "solde net d'exploitation"
+        },
+        "es": {
+          "name": "saldo operativo neto"
+        },
+        "zh": {
+          "name": "经营净额"
+        },
+        "ar": {
+          "name": "صافي تشغيلي"
+        }
+      }
     },
     {
       "name": "other operating net",
       "from": "operating net",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstiger betrieblicher Nettobetrag"
+        },
+        "it": {
+          "name": "altro saldo operativo netto"
+        },
+        "fr": {
+          "name": "autre solde net d'exploitation"
+        },
+        "es": {
+          "name": "otro saldo operativo neto"
+        },
+        "zh": {
+          "name": "其他经营净额"
+        },
+        "ar": {
+          "name": "صافي تشغيلي آخر"
+        }
+      }
     },
     {
       "name": "cost of sales",
       "from": "cost",
       "verb": "of",
-      "to": "sales"
+      "to": "sales",
+      "translations": {
+        "de": {
+          "name": "Umsatzkosten"
+        },
+        "it": {
+          "name": "costo del venduto"
+        },
+        "fr": {
+          "name": "coût des ventes"
+        },
+        "es": {
+          "name": "coste de ventas"
+        },
+        "zh": {
+          "name": "销售成本"
+        },
+        "ar": {
+          "name": "تكلفة المبيعات"
+        }
+      }
     },
     {
       "name": "cost of sales (reported)",
       "from": "cost of sales",
       "verb": "kind of",
-      "to": "reported"
+      "to": "reported",
+      "translations": {
+        "de": {
+          "name": "Umsatzkosten (ausgewiesen)"
+        },
+        "it": {
+          "name": "costo del venduto (riportato)"
+        },
+        "fr": {
+          "name": "coût des ventes (publié)"
+        },
+        "es": {
+          "name": "coste de ventas (reportado)"
+        },
+        "zh": {
+          "name": "销售成本（报告值）"
+        },
+        "ar": {
+          "name": "تكلفة المبيعات (المُعلنة)"
+        }
+      }
     },
     {
       "name": "goods sold",
       "from": "goods",
       "verb": "kind of",
-      "to": "sold"
+      "to": "sold",
+      "translations": {
+        "de": {
+          "name": "verkaufte Waren"
+        },
+        "it": {
+          "name": "merci vendute"
+        },
+        "fr": {
+          "name": "marchandises vendues"
+        },
+        "es": {
+          "name": "bienes vendidos"
+        },
+        "zh": {
+          "name": "已售商品"
+        },
+        "ar": {
+          "name": "سلع مباعة"
+        }
+      }
     },
     {
       "name": "cost of goods sold",
       "from": "cost",
       "verb": "of",
-      "to": "goods sold"
+      "to": "goods sold",
+      "translations": {
+        "de": {
+          "name": "Kosten der verkauften Waren"
+        },
+        "it": {
+          "name": "costo delle merci vendute"
+        },
+        "fr": {
+          "name": "coût des marchandises vendues"
+        },
+        "es": {
+          "name": "coste de los bienes vendidos"
+        },
+        "zh": {
+          "name": "已售商品成本"
+        },
+        "ar": {
+          "name": "تكلفة السلع المباعة"
+        }
+      }
     },
     {
       "name": "distribution costs",
       "from": "costs",
       "verb": "of",
-      "to": "distribution"
+      "to": "distribution",
+      "translations": {
+        "de": {
+          "name": "Vertriebskosten"
+        },
+        "it": {
+          "name": "costi di distribuzione"
+        },
+        "fr": {
+          "name": "coûts de distribution"
+        },
+        "es": {
+          "name": "costes de distribución"
+        },
+        "zh": {
+          "name": "分销成本"
+        },
+        "ar": {
+          "name": "تكاليف التوزيع"
+        }
+      }
     },
     {
       "name": "research costs",
       "from": "costs",
       "verb": "of",
-      "to": "research"
+      "to": "research",
+      "translations": {
+        "de": {
+          "name": "Forschungskosten"
+        },
+        "it": {
+          "name": "costi di ricerca"
+        },
+        "fr": {
+          "name": "coûts de recherche"
+        },
+        "es": {
+          "name": "costes de investigación"
+        },
+        "zh": {
+          "name": "研究成本"
+        },
+        "ar": {
+          "name": "تكاليف البحث"
+        }
+      }
     },
     {
       "name": "equity method",
       "from": "method",
       "verb": "kind of",
-      "to": "equity"
+      "to": "equity",
+      "translations": {
+        "de": {
+          "name": "Equity-Methode"
+        },
+        "it": {
+          "name": "metodo del patrimonio netto"
+        },
+        "fr": {
+          "name": "méthode de la mise en équivalence"
+        },
+        "es": {
+          "name": "método de la participación"
+        },
+        "zh": {
+          "name": "权益法"
+        },
+        "ar": {
+          "name": "طريقة حقوق الملكية"
+        }
+      }
     },
     {
       "name": "equity method investments",
       "from": "investments",
       "verb": "of",
-      "to": "equity method"
+      "to": "equity method",
+      "translations": {
+        "de": {
+          "name": "nach der Equity-Methode bilanzierte Beteiligungen"
+        },
+        "it": {
+          "name": "partecipazioni valutate con il metodo del patrimonio netto"
+        },
+        "fr": {
+          "name": "participations mises en équivalence"
+        },
+        "es": {
+          "name": "inversiones contabilizadas por el método de la participación"
+        },
+        "zh": {
+          "name": "权益法投资"
+        },
+        "ar": {
+          "name": "استثمارات بطريقة حقوق الملكية"
+        }
+      }
     },
     {
       "name": "profit/loss",
       "from": "profit",
       "verb": "and",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Gewinn/Verlust"
+        },
+        "it": {
+          "name": "utile/perdita"
+        },
+        "fr": {
+          "name": "bénéfice/perte"
+        },
+        "es": {
+          "name": "beneficio/pérdida"
+        },
+        "zh": {
+          "name": "盈亏"
+        },
+        "ar": {
+          "name": "الربح/الخسارة"
+        }
+      }
     },
     {
       "name": "profit/loss on equity method investments",
       "from": "profit/loss",
       "verb": "on",
-      "to": "equity method investments"
+      "to": "equity method investments",
+      "translations": {
+        "de": {
+          "name": "Gewinn/Verlust aus nach der Equity-Methode bilanzierten Beteiligungen"
+        },
+        "it": {
+          "name": "utile/perdita da partecipazioni valutate con il metodo del patrimonio netto"
+        },
+        "fr": {
+          "name": "bénéfice/perte sur participations mises en équivalence"
+        },
+        "es": {
+          "name": "beneficio/pérdida de inversiones contabilizadas por el método de la participación"
+        },
+        "zh": {
+          "name": "权益法投资盈亏"
+        },
+        "ar": {
+          "name": "الربح/الخسارة من الاستثمارات بطريقة حقوق الملكية"
+        }
+      }
     },
     {
       "name": "profit/loss on equity method investments, net",
       "from": "profit/loss on equity method investments",
       "verb": "kind of",
-      "to": "net"
+      "to": "net",
+      "translations": {
+        "de": {
+          "name": "Gewinn/Verlust aus nach der Equity-Methode bilanzierten Beteiligungen, netto"
+        },
+        "it": {
+          "name": "utile/perdita da partecipazioni valutate con il metodo del patrimonio netto, netto"
+        },
+        "fr": {
+          "name": "bénéfice/perte sur participations mises en équivalence, net"
+        },
+        "es": {
+          "name": "beneficio/pérdida de inversiones contabilizadas por el método de la participación, neto"
+        },
+        "zh": {
+          "name": "权益法投资盈亏净额"
+        },
+        "ar": {
+          "name": "الربح/الخسارة من الاستثمارات بطريقة حقوق الملكية، صافي"
+        }
+      }
     },
     {
       "name": "income/expense",
       "from": "income",
       "verb": "and",
-      "to": "expense"
+      "to": "expense",
+      "translations": {
+        "de": {
+          "name": "Ertrag/Aufwand"
+        },
+        "it": {
+          "name": "proventi/oneri"
+        },
+        "fr": {
+          "name": "produit/charge"
+        },
+        "es": {
+          "name": "ingreso/gasto"
+        },
+        "zh": {
+          "name": "收入/费用"
+        },
+        "ar": {
+          "name": "الدخل/المصروف"
+        }
+      }
     },
     {
       "name": "financial income/expense",
       "from": "income/expense",
       "verb": "kind of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanzertrag/-aufwand"
+        },
+        "it": {
+          "name": "proventi/oneri finanziari"
+        },
+        "fr": {
+          "name": "produits/charges financiers"
+        },
+        "es": {
+          "name": "ingresos/gastos financieros"
+        },
+        "zh": {
+          "name": "财务收入/费用"
+        },
+        "ar": {
+          "name": "الدخل/المصروف المالي"
+        }
+      }
     },
     {
       "name": "other financial income/expense",
       "from": "financial income/expense",
       "verb": "kind of",
-      "to": "other"
+      "to": "other",
+      "translations": {
+        "de": {
+          "name": "sonstiger Finanzertrag/-aufwand"
+        },
+        "it": {
+          "name": "altri proventi/oneri finanziari"
+        },
+        "fr": {
+          "name": "autres produits/charges financiers"
+        },
+        "es": {
+          "name": "otros ingresos/gastos financieros"
+        },
+        "zh": {
+          "name": "其他财务收入/费用"
+        },
+        "ar": {
+          "name": "الدخل/المصروف المالي الآخر"
+        }
+      }
     },
     {
       "name": "other financial income/expense, net",
       "from": "other financial income/expense",
       "verb": "kind of",
-      "to": "net"
+      "to": "net",
+      "translations": {
+        "de": {
+          "name": "sonstiger Finanzertrag/-aufwand, netto"
+        },
+        "it": {
+          "name": "altri proventi/oneri finanziari, netti"
+        },
+        "fr": {
+          "name": "autres produits/charges financiers, nets"
+        },
+        "es": {
+          "name": "otros ingresos/gastos financieros, netos"
+        },
+        "zh": {
+          "name": "其他财务收入/费用净额"
+        },
+        "ar": {
+          "name": "الدخل/المصروف المالي الآخر، صافي"
+        }
+      }
     },
     {
       "name": "financial income",
       "from": "income",
       "verb": "of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanzertrag"
+        },
+        "it": {
+          "name": "proventi finanziari"
+        },
+        "fr": {
+          "name": "produits financiers"
+        },
+        "es": {
+          "name": "ingresos financieros"
+        },
+        "zh": {
+          "name": "财务收入"
+        },
+        "ar": {
+          "name": "الدخل المالي"
+        }
+      }
     },
     {
       "name": "financial expense",
       "from": "expense",
       "verb": "of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanzaufwand"
+        },
+        "it": {
+          "name": "oneri finanziari"
+        },
+        "fr": {
+          "name": "charges financières"
+        },
+        "es": {
+          "name": "gastos financieros"
+        },
+        "zh": {
+          "name": "财务费用"
+        },
+        "ar": {
+          "name": "المصروف المالي"
+        }
+      }
     },
     {
       "name": "interest income",
       "from": "income",
       "verb": "of",
-      "to": "interest"
+      "to": "interest",
+      "translations": {
+        "de": {
+          "name": "Zinsertrag"
+        },
+        "it": {
+          "name": "interessi attivi"
+        },
+        "fr": {
+          "name": "produits d'intérêts"
+        },
+        "es": {
+          "name": "ingresos por intereses"
+        },
+        "zh": {
+          "name": "利息收入"
+        },
+        "ar": {
+          "name": "دخل الفوائد"
+        }
+      }
     },
     {
       "name": "interest expense",
       "from": "expense",
       "verb": "of",
-      "to": "interest"
+      "to": "interest",
+      "translations": {
+        "de": {
+          "name": "Zinsaufwand"
+        },
+        "it": {
+          "name": "interessi passivi"
+        },
+        "fr": {
+          "name": "charges d'intérêts"
+        },
+        "es": {
+          "name": "gastos por intereses"
+        },
+        "zh": {
+          "name": "利息费用"
+        },
+        "ar": {
+          "name": "مصروف الفوائد"
+        }
+      }
     },
     {
       "name": "share (equity)",
@@ -992,98 +3870,430 @@
       "from": "number",
       "verb": "of",
       "to": "share (equity)",
-      "description": "the count of shares of common stock outstanding"
+      "description": "the count of shares of common stock outstanding",
+      "translations": {
+        "de": {
+          "name": "Anzahl Aktien",
+          "description": "die Anzahl der ausstehenden Stammaktien"
+        },
+        "it": {
+          "name": "numero di azioni",
+          "description": "il numero di azioni ordinarie in circolazione"
+        },
+        "fr": {
+          "name": "nombre d'actions",
+          "description": "le nombre d'actions ordinaires en circulation"
+        },
+        "es": {
+          "name": "número de acciones",
+          "description": "el número de acciones ordinarias en circulación"
+        },
+        "zh": {
+          "name": "股数",
+          "description": "已发行在外的普通股股数"
+        },
+        "ar": {
+          "name": "عدد الأسهم",
+          "description": "عدد الأسهم العادية القائمة"
+        }
+      }
     },
     {
       "name": "price-earnings",
       "from": "price",
       "verb": "and",
-      "to": "earnings"
+      "to": "earnings",
+      "translations": {
+        "de": {
+          "name": "Kurs-Gewinn"
+        },
+        "it": {
+          "name": "prezzo-utile"
+        },
+        "fr": {
+          "name": "cours-bénéfice"
+        },
+        "es": {
+          "name": "precio-beneficio"
+        },
+        "zh": {
+          "name": "价格-收益"
+        },
+        "ar": {
+          "name": "السعر إلى الأرباح"
+        }
+      }
     },
     {
       "name": "price-earnings ratio",
       "from": "ratio",
       "verb": "of",
-      "to": "price-earnings"
+      "to": "price-earnings",
+      "translations": {
+        "de": {
+          "name": "Kurs-Gewinn-Verhältnis"
+        },
+        "it": {
+          "name": "rapporto prezzo/utili"
+        },
+        "fr": {
+          "name": "ratio cours/bénéfice"
+        },
+        "es": {
+          "name": "relación precio-beneficio"
+        },
+        "zh": {
+          "name": "市盈率"
+        },
+        "ar": {
+          "name": "نسبة السعر إلى الأرباح"
+        }
+      }
     },
     {
       "name": "target price-earnings ratio",
       "from": "price-earnings ratio",
       "verb": "kind of",
-      "to": "target"
+      "to": "target",
+      "translations": {
+        "de": {
+          "name": "Ziel-Kurs-Gewinn-Verhältnis"
+        },
+        "it": {
+          "name": "rapporto prezzo/utili obiettivo"
+        },
+        "fr": {
+          "name": "ratio cours/bénéfice cible"
+        },
+        "es": {
+          "name": "relación precio-beneficio objetivo"
+        },
+        "zh": {
+          "name": "目标市盈率"
+        },
+        "ar": {
+          "name": "نسبة السعر إلى الأرباح المستهدفة"
+        }
+      }
     },
     {
       "name": "joint ventures",
       "from": "ventures",
       "verb": "kind of",
-      "to": "joint"
+      "to": "joint",
+      "translations": {
+        "de": {
+          "name": "Gemeinschaftsunternehmen"
+        },
+        "it": {
+          "name": "imprese a controllo congiunto"
+        },
+        "fr": {
+          "name": "coentreprises"
+        },
+        "es": {
+          "name": "negocios conjuntos"
+        },
+        "zh": {
+          "name": "合营企业"
+        },
+        "ar": {
+          "name": "مشاريع مشتركة"
+        }
+      }
     },
     {
       "name": "associates and joint ventures",
       "from": "associates",
       "verb": "and",
-      "to": "joint ventures"
+      "to": "joint ventures",
+      "translations": {
+        "de": {
+          "name": "assoziierte Unternehmen und Gemeinschaftsunternehmen"
+        },
+        "it": {
+          "name": "società collegate e imprese a controllo congiunto"
+        },
+        "fr": {
+          "name": "entreprises associées et coentreprises"
+        },
+        "es": {
+          "name": "asociadas y negocios conjuntos"
+        },
+        "zh": {
+          "name": "联营企业和合营企业"
+        },
+        "ar": {
+          "name": "الشركات الزميلة والمشاريع المشتركة"
+        }
+      }
     },
     {
       "name": "income from associates and joint ventures",
       "from": "income",
       "verb": "of",
-      "to": "associates and joint ventures"
+      "to": "associates and joint ventures",
+      "translations": {
+        "de": {
+          "name": "Ertrag aus assoziierten Unternehmen und Gemeinschaftsunternehmen"
+        },
+        "it": {
+          "name": "proventi da società collegate e imprese a controllo congiunto"
+        },
+        "fr": {
+          "name": "produits des entreprises associées et coentreprises"
+        },
+        "es": {
+          "name": "ingresos de asociadas y negocios conjuntos"
+        },
+        "zh": {
+          "name": "来自联营企业和合营企业的收入"
+        },
+        "ar": {
+          "name": "الدخل من الشركات الزميلة والمشاريع المشتركة"
+        }
+      }
     },
     {
       "name": "non-controlling",
       "from": "controlling",
       "verb": "kind of",
-      "to": "non"
+      "to": "non",
+      "translations": {
+        "de": {
+          "name": "nicht beherrschend"
+        },
+        "it": {
+          "name": "di minoranza"
+        },
+        "fr": {
+          "name": "ne donnant pas le contrôle"
+        },
+        "es": {
+          "name": "no controladoras"
+        },
+        "zh": {
+          "name": "非控制性"
+        },
+        "ar": {
+          "name": "غير مسيطرة"
+        }
+      }
     },
     {
       "name": "non-controlling interests",
       "from": "interests",
       "verb": "kind of",
-      "to": "non-controlling"
+      "to": "non-controlling",
+      "translations": {
+        "de": {
+          "name": "nicht beherrschende Anteile"
+        },
+        "it": {
+          "name": "interessenze di minoranza"
+        },
+        "fr": {
+          "name": "participations ne donnant pas le contrôle"
+        },
+        "es": {
+          "name": "participaciones no controladoras"
+        },
+        "zh": {
+          "name": "非控制性权益"
+        },
+        "ar": {
+          "name": "الحصص غير المسيطرة"
+        }
+      }
     },
     {
       "name": "attributable to non-controlling interests",
       "from": "attributable",
       "verb": "to",
-      "to": "non-controlling interests"
+      "to": "non-controlling interests",
+      "translations": {
+        "de": {
+          "name": "den nicht beherrschenden Anteilen zurechenbar"
+        },
+        "it": {
+          "name": "attribuibile alle interessenze di minoranza"
+        },
+        "fr": {
+          "name": "attribuable aux participations ne donnant pas le contrôle"
+        },
+        "es": {
+          "name": "atribuible a participaciones no controladoras"
+        },
+        "zh": {
+          "name": "归属于非控制性权益"
+        },
+        "ar": {
+          "name": "منسوب إلى الحصص غير المسيطرة"
+        }
+      }
     },
     {
       "name": "profit attributable to non-controlling interests",
       "from": "profit",
       "verb": "kind of",
-      "to": "attributable to non-controlling interests"
+      "to": "attributable to non-controlling interests",
+      "translations": {
+        "de": {
+          "name": "den nicht beherrschenden Anteilen zurechenbarer Gewinn"
+        },
+        "it": {
+          "name": "utile attribuibile alle interessenze di minoranza"
+        },
+        "fr": {
+          "name": "bénéfice attribuable aux participations ne donnant pas le contrôle"
+        },
+        "es": {
+          "name": "beneficio atribuible a participaciones no controladoras"
+        },
+        "zh": {
+          "name": "归属于非控制性权益的利润"
+        },
+        "ar": {
+          "name": "الربح المنسوب إلى الحصص غير المسيطرة"
+        }
+      }
     },
     {
       "name": "prepared dishes",
       "from": "dishes",
       "verb": "kind of",
-      "to": "prepared"
+      "to": "prepared",
+      "translations": {
+        "de": {
+          "name": "Fertiggerichte"
+        },
+        "it": {
+          "name": "piatti pronti"
+        },
+        "fr": {
+          "name": "plats préparés"
+        },
+        "es": {
+          "name": "platos preparados"
+        },
+        "zh": {
+          "name": "预制菜"
+        },
+        "ar": {
+          "name": "أطباق جاهزة"
+        }
+      }
     },
     {
       "name": "operating profit",
       "from": "profit",
       "verb": "kind of",
-      "to": "operating"
+      "to": "operating",
+      "translations": {
+        "de": {
+          "name": "Betriebsgewinn"
+        },
+        "it": {
+          "name": "utile operativo"
+        },
+        "fr": {
+          "name": "bénéfice d'exploitation"
+        },
+        "es": {
+          "name": "beneficio operativo"
+        },
+        "zh": {
+          "name": "营业利润"
+        },
+        "ar": {
+          "name": "الربح التشغيلي"
+        }
+      }
     },
     {
       "name": "operating profit (reported)",
       "from": "operating profit",
       "verb": "kind of",
-      "to": "reported"
+      "to": "reported",
+      "translations": {
+        "de": {
+          "name": "Betriebsgewinn (ausgewiesen)"
+        },
+        "it": {
+          "name": "utile operativo (riportato)"
+        },
+        "fr": {
+          "name": "bénéfice d'exploitation (publié)"
+        },
+        "es": {
+          "name": "beneficio operativo (reportado)"
+        },
+        "zh": {
+          "name": "营业利润（报告值）"
+        },
+        "ar": {
+          "name": "الربح التشغيلي (المُعلن)"
+        }
+      }
     },
     {
       "name": "main ratio",
       "from": "ratio",
       "verb": "kind of",
-      "to": "main"
+      "to": "main",
+      "translations": {
+        "de": {
+          "name": "Hauptkennzahl"
+        },
+        "it": {
+          "name": "indice principale"
+        },
+        "fr": {
+          "name": "ratio principal"
+        },
+        "es": {
+          "name": "ratio principal"
+        },
+        "zh": {
+          "name": "主要比率"
+        },
+        "ar": {
+          "name": "النسبة الرئيسية"
+        }
+      }
     },
     {
       "name": "company main ratio",
       "from": "main ratio",
       "verb": "of",
       "to": "company",
-      "description": "the ratios that are shown for every company e.g. in the column of the company list"
+      "description": "the ratios that are shown for every company e.g. in the column of the company list",
+      "translations": {
+        "de": {
+          "name": "Hauptkennzahl des Unternehmens",
+          "description": "die Kennzahlen, die für jedes Unternehmen angezeigt werden, z. B. in der Spalte der Unternehmensliste"
+        },
+        "it": {
+          "name": "indice principale dell'azienda",
+          "description": "gli indici che vengono mostrati per ogni azienda, ad es. nella colonna dell'elenco delle aziende"
+        },
+        "fr": {
+          "name": "ratio principal de l'entreprise",
+          "description": "les ratios affichés pour chaque entreprise, p. ex. dans la colonne de la liste des entreprises"
+        },
+        "es": {
+          "name": "ratio principal de la empresa",
+          "description": "los ratios que se muestran para cada empresa, p. ej., en la columna de la lista de empresas"
+        },
+        "zh": {
+          "name": "公司主要比率",
+          "description": "为每家公司显示的比率，例如在公司列表的列中"
+        },
+        "ar": {
+          "name": "النسبة الرئيسية للشركة",
+          "description": "النسب التي تُعرض لكل شركة، مثلاً في عمود قائمة الشركات"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1091,79 +4301,417 @@
       "name": "operating income",
       "description": "the income of a company from its core business, taken from the reported revenue",
       "expression": "=\"revenue\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Betriebsertrag",
+          "description": "der Ertrag eines Unternehmens aus seinem Kerngeschäft, entnommen aus dem ausgewiesenen Erlös"
+        },
+        "it": {
+          "name": "ricavi operativi",
+          "description": "il reddito di un'azienda derivante dalla sua attività principale, preso dai ricavi riportati"
+        },
+        "fr": {
+          "name": "produits d'exploitation",
+          "description": "le produit d'une entreprise issu de son activité principale, tiré des recettes publiées"
+        },
+        "es": {
+          "name": "ingresos de explotación",
+          "description": "los ingresos de una empresa procedentes de su actividad principal, tomados de los ingresos ordinarios reportados"
+        },
+        "zh": {
+          "name": "经营收入",
+          "description": "公司来自其核心业务的收入，取自报告的营收"
+        },
+        "ar": {
+          "name": "الدخل التشغيلي",
+          "description": "دخل الشركة من نشاطها الأساسي، مأخوذاً من الإيرادات المُعلنة"
+        }
+      }
     },
     {
       "name": "operating expenses",
       "description": "the costs of running the core business of a company, the selling, the general administrative and the other operating expenses added up",
       "expression": "=\"selling expenses\" + \"general administrative expenses\" + \"other operating expense\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Betriebsaufwendungen",
+          "description": "die Kosten für den Betrieb des Kerngeschäfts eines Unternehmens, die Verkaufsaufwendungen, die allgemeinen Verwaltungsaufwendungen und die sonstigen Betriebsaufwendungen zusammengezählt"
+        },
+        "it": {
+          "name": "spese operative",
+          "description": "i costi di gestione dell'attività principale di un'azienda, le spese di vendita, le spese generali e amministrative e le altre spese operative sommate"
+        },
+        "fr": {
+          "name": "charges d'exploitation",
+          "description": "les coûts de fonctionnement de l'activité principale d'une entreprise, les frais de vente, les frais généraux et administratifs et les autres charges d'exploitation additionnés"
+        },
+        "es": {
+          "name": "gastos operativos",
+          "description": "los costes de funcionamiento de la actividad principal de una empresa, los gastos de venta, los gastos generales y de administración y los otros gastos operativos sumados"
+        },
+        "zh": {
+          "name": "经营费用合计",
+          "description": "公司核心业务的运营成本，即销售费用、一般及管理费用和其他经营费用之和"
+        },
+        "ar": {
+          "name": "المصروفات التشغيلية",
+          "description": "تكاليف تشغيل النشاط الأساسي للشركة، أي مجموع مصروفات البيع والمصروفات العمومية والإدارية والمصروفات التشغيلية الأخرى"
+        }
+      }
     },
     {
       "name": "other trading net",
       "description": "the net result of the trading activities outside the main sales, the other trading income and expenses and the other revenue added up",
       "expression": "= \"other trading income\" + \"other trading expenses\" + \"other revenue\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "sonstiger Handelsnettobetrag",
+          "description": "das Nettoergebnis der Handelsaktivitäten außerhalb des Hauptumsatzes, die sonstigen Handelserträge und -aufwendungen und die sonstigen Erlöse zusammengezählt"
+        },
+        "it": {
+          "name": "altro saldo commerciale netto",
+          "description": "il risultato netto delle attività commerciali al di fuori delle vendite principali, gli altri proventi e spese commerciali e gli altri ricavi sommati"
+        },
+        "fr": {
+          "name": "autre solde commercial net",
+          "description": "le résultat net des activités commerciales en dehors des ventes principales, les autres produits et charges commerciaux et les autres recettes additionnés"
+        },
+        "es": {
+          "name": "otro saldo comercial neto",
+          "description": "el resultado neto de las actividades comerciales fuera de las ventas principales, los otros ingresos y gastos comerciales y los otros ingresos ordinarios sumados"
+        },
+        "zh": {
+          "name": "其他贸易净额",
+          "description": "主营销售以外的贸易活动的净结果，即其他贸易收入和费用与其他营收之和"
+        },
+        "ar": {
+          "name": "صافي تجاري آخر",
+          "description": "صافي نتيجة الأنشطة التجارية خارج المبيعات الرئيسية، أي مجموع الدخل والمصروفات التجارية الأخرى والإيرادات الأخرى"
+        }
+      }
     },
     {
       "name": "cost of sales formula",
       "description": "the direct cost of the sold products, the reported cost of sales plus the cost of goods sold, which companies report under either of the two names",
       "expression": "= \"cost of sales (reported)\" + \"cost of goods sold\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Formel für die Umsatzkosten",
+          "description": "die direkten Kosten der verkauften Produkte, die ausgewiesenen Umsatzkosten plus die Kosten der verkauften Waren, die Unternehmen unter einem der beiden Namen ausweisen"
+        },
+        "it": {
+          "name": "formula del costo del venduto",
+          "description": "il costo diretto dei prodotti venduti, il costo del venduto riportato più il costo delle merci vendute, che le aziende riportano sotto l'uno o l'altro dei due nomi"
+        },
+        "fr": {
+          "name": "formule du coût des ventes",
+          "description": "le coût direct des produits vendus, le coût des ventes publié plus le coût des marchandises vendues, que les entreprises publient sous l'un ou l'autre des deux noms"
+        },
+        "es": {
+          "name": "fórmula del coste de ventas",
+          "description": "el coste directo de los productos vendidos, el coste de ventas reportado más el coste de los bienes vendidos, que las empresas reportan bajo cualquiera de los dos nombres"
+        },
+        "zh": {
+          "name": "销售成本公式",
+          "description": "已售产品的直接成本，即报告的销售成本加上已售商品成本，公司以这两个名称中的任意一个报告"
+        },
+        "ar": {
+          "name": "صيغة تكلفة المبيعات",
+          "description": "التكلفة المباشرة للمنتجات المباعة، أي تكلفة المبيعات المُعلنة مضافاً إليها تكلفة السلع المباعة، التي تُعلنها الشركات تحت أيٍّ من الاسمين"
+        }
+      }
     },
     {
       "name": "operating profit formula",
       "description": "the profit of the core business before interest and taxes, the sales and the other trading and operating results minus the cost of sales, the distribution, research and administration costs",
       "expression": "= \"sales\" + \"other trading net\" + \"other operating net\" + \"cost of sales formula\" + \"distribution costs\" + \"research costs\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Formel für den Betriebsgewinn",
+          "description": "der Gewinn des Kerngeschäfts vor Zinsen und Steuern, der Umsatz und die sonstigen Handels- und Betriebsergebnisse abzüglich der Umsatzkosten sowie der Vertriebs-, Forschungs- und Verwaltungskosten"
+        },
+        "it": {
+          "name": "formula dell'utile operativo",
+          "description": "l'utile dell'attività principale prima degli interessi e delle imposte, le vendite e gli altri risultati commerciali e operativi meno il costo del venduto e i costi di distribuzione, di ricerca e di amministrazione"
+        },
+        "fr": {
+          "name": "formule du bénéfice d'exploitation",
+          "description": "le bénéfice de l'activité principale avant intérêts et impôts, les ventes et les autres résultats commerciaux et d'exploitation moins le coût des ventes et les coûts de distribution, de recherche et d'administration"
+        },
+        "es": {
+          "name": "fórmula del beneficio operativo",
+          "description": "el beneficio de la actividad principal antes de intereses e impuestos, las ventas y los otros resultados comerciales y operativos menos el coste de ventas y los costes de distribución, investigación y administración"
+        },
+        "zh": {
+          "name": "营业利润公式",
+          "description": "核心业务的息税前利润，即销售额与其他贸易和经营结果减去销售成本以及分销、研究和管理成本"
+        },
+        "ar": {
+          "name": "صيغة الربح التشغيلي",
+          "description": "ربح النشاط الأساسي قبل الفوائد والضرائب، أي المبيعات والنتائج التجارية والتشغيلية الأخرى مطروحاً منها تكلفة المبيعات وتكاليف التوزيع والبحث والإدارة"
+        }
+      }
     },
     {
       "name": "financial income/expense, net",
       "description": "the net result of the financial activities of a company, the income from equity method investments and the other financial income and expenses added up",
       "expression": "=\"profit/loss on equity method investments, net\" + \"other financial income/expense, net\" + \"financial income\" + \"financial expense\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Finanzertrag/-aufwand, netto",
+          "description": "das Nettoergebnis der Finanzaktivitäten eines Unternehmens, der Ertrag aus nach der Equity-Methode bilanzierten Beteiligungen und die sonstigen Finanzerträge und -aufwendungen zusammengezählt"
+        },
+        "it": {
+          "name": "proventi/oneri finanziari, netti",
+          "description": "il risultato netto delle attività finanziarie di un'azienda, i proventi da partecipazioni valutate con il metodo del patrimonio netto e gli altri proventi e oneri finanziari sommati"
+        },
+        "fr": {
+          "name": "produits/charges financiers, nets",
+          "description": "le résultat net des activités financières d'une entreprise, les produits des participations mises en équivalence et les autres produits et charges financiers additionnés"
+        },
+        "es": {
+          "name": "ingresos/gastos financieros, netos",
+          "description": "el resultado neto de las actividades financieras de una empresa, los ingresos de inversiones contabilizadas por el método de la participación y los otros ingresos y gastos financieros sumados"
+        },
+        "zh": {
+          "name": "财务收入/费用净额",
+          "description": "公司金融活动的净结果，即权益法投资收入与其他财务收入和费用之和"
+        },
+        "ar": {
+          "name": "الدخل/المصروف المالي، صافي",
+          "description": "صافي نتيجة الأنشطة المالية للشركة، أي مجموع الدخل من الاستثمارات بطريقة حقوق الملكية والدخل والمصروفات المالية الأخرى"
+        }
+      }
     },
     {
       "name": "interest income/expense, net",
       "description": "the net interest result of a company, the interest earned on its money plus the interest paid on its debts, which is reported as a negative number",
       "expression": "=\"interest income\" + \"interest expense\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Zinsertrag/-aufwand, netto",
+          "description": "das Nettozinsergebnis eines Unternehmens, die auf sein Geld erhaltenen Zinsen plus die auf seine Schulden gezahlten Zinsen, die als negative Zahl ausgewiesen werden"
+        },
+        "it": {
+          "name": "interessi attivi/passivi, netti",
+          "description": "il risultato netto degli interessi di un'azienda, gli interessi guadagnati sul suo denaro più gli interessi pagati sui suoi debiti, che sono riportati come numero negativo"
+        },
+        "fr": {
+          "name": "produits/charges d'intérêts, nets",
+          "description": "le résultat net des intérêts d'une entreprise, les intérêts perçus sur son argent plus les intérêts payés sur ses dettes, qui sont publiés comme un nombre négatif"
+        },
+        "es": {
+          "name": "ingresos/gastos por intereses, netos",
+          "description": "el resultado neto por intereses de una empresa, los intereses obtenidos por su dinero más los intereses pagados por sus deudas, que se reportan como un número negativo"
+        },
+        "zh": {
+          "name": "利息收入/费用净额",
+          "description": "公司的净利息结果，即其资金赚取的利息加上其债务支付的利息，后者以负数报告"
+        },
+        "ar": {
+          "name": "دخل/مصروف الفوائد، صافي",
+          "description": "صافي نتيجة الفوائد للشركة، أي الفوائد المكتسبة على أموالها مضافاً إليها الفوائد المدفوعة على ديونها، والتي تُعلن كرقم سالب"
+        }
+      }
     },
     {
       "name": "profit before income taxes",
       "description": "the profit of a company before the income taxes are deducted, the operating profit and income minus the operating expenses plus the financial and the interest results",
       "expression": "=\"operating profit formula\" + \"operating expenses\"  + \"operating income\" + \"financial income/expense, net\" + \"interest income/expense, net\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Gewinn vor Ertragsteuern",
+          "description": "der Gewinn eines Unternehmens vor Abzug der Ertragsteuern, der Betriebsgewinn und der Betriebsertrag abzüglich der Betriebsaufwendungen plus das Finanz- und das Zinsergebnis"
+        },
+        "it": {
+          "name": "utile prima delle imposte sul reddito",
+          "description": "l'utile di un'azienda prima della deduzione delle imposte sul reddito, l'utile operativo e i ricavi operativi meno le spese operative più il risultato finanziario e quello degli interessi"
+        },
+        "fr": {
+          "name": "bénéfice avant impôts sur le résultat",
+          "description": "le bénéfice d'une entreprise avant déduction des impôts sur le résultat, le bénéfice d'exploitation et les produits d'exploitation moins les charges d'exploitation plus le résultat financier et le résultat des intérêts"
+        },
+        "es": {
+          "name": "beneficio antes de impuestos sobre las ganancias",
+          "description": "el beneficio de una empresa antes de deducir los impuestos sobre las ganancias, el beneficio operativo y los ingresos de explotación menos los gastos operativos más el resultado financiero y el de intereses"
+        },
+        "zh": {
+          "name": "所得税前利润",
+          "description": "公司扣除所得税之前的利润，即营业利润和经营收入减去经营费用，再加上财务结果和利息结果"
+        },
+        "ar": {
+          "name": "الربح قبل ضرائب الدخل",
+          "description": "ربح الشركة قبل خصم ضرائب الدخل، أي الربح التشغيلي والدخل التشغيلي مطروحاً منهما المصروفات التشغيلية مضافاً إليها النتيجة المالية ونتيجة الفوائد"
+        }
+      }
     },
     {
       "name": "net profit",
       "description": "the profit of a company after taxes, the profit before income taxes plus the income taxes reported as a negative number plus the income from associates and joint ventures",
       "expression": "=\"profit before income taxes\" + \"income taxes\" + \"income from associates and joint ventures\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Nettogewinn",
+          "description": "der Gewinn eines Unternehmens nach Steuern, der Gewinn vor Ertragsteuern plus die als negative Zahl ausgewiesenen Ertragsteuern plus der Ertrag aus assoziierten Unternehmen und Gemeinschaftsunternehmen"
+        },
+        "it": {
+          "name": "utile netto",
+          "description": "l'utile di un'azienda dopo le imposte, l'utile prima delle imposte sul reddito più le imposte sul reddito riportate come numero negativo più i proventi da società collegate e imprese a controllo congiunto"
+        },
+        "fr": {
+          "name": "bénéfice net",
+          "description": "le bénéfice d'une entreprise après impôts, le bénéfice avant impôts sur le résultat plus les impôts sur le résultat publiés comme un nombre négatif plus les produits des entreprises associées et coentreprises"
+        },
+        "es": {
+          "name": "beneficio neto",
+          "description": "el beneficio de una empresa después de impuestos, el beneficio antes de impuestos sobre las ganancias más los impuestos sobre las ganancias reportados como un número negativo más los ingresos de asociadas y negocios conjuntos"
+        },
+        "zh": {
+          "name": "净利润",
+          "description": "公司的税后利润，即所得税前利润加上以负数报告的所得税，再加上来自联营企业和合营企业的收入"
+        },
+        "ar": {
+          "name": "صافي الربح",
+          "description": "ربح الشركة بعد الضرائب، أي الربح قبل ضرائب الدخل مضافاً إليه ضرائب الدخل المُعلنة كرقم سالب مضافاً إليه الدخل من الشركات الزميلة والمشاريع المشتركة"
+        }
+      }
     },
     {
       "name": "profit attributable to shareholders",
       "description": "the part of the net profit that belongs to the shareholders of the parent company, after the share of the minority owners of the subsidiaries is deducted",
       "expression": "=\"net profit\" - \"profit attributable to non-controlling interests\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "den Aktionären zurechenbarer Gewinn",
+          "description": "der Teil des Nettogewinns, der den Aktionären der Muttergesellschaft gehört, nachdem der Anteil der Minderheitseigentümer der Tochtergesellschaften abgezogen ist"
+        },
+        "it": {
+          "name": "utile attribuibile agli azionisti",
+          "description": "la parte dell'utile netto che spetta agli azionisti della società capogruppo, dopo la deduzione della quota dei proprietari di minoranza delle società controllate"
+        },
+        "fr": {
+          "name": "bénéfice attribuable aux actionnaires",
+          "description": "la part du bénéfice net qui revient aux actionnaires de la société mère, après déduction de la part des propriétaires minoritaires des filiales"
+        },
+        "es": {
+          "name": "beneficio atribuible a los accionistas",
+          "description": "la parte del beneficio neto que corresponde a los accionistas de la sociedad matriz, después de deducir la parte de los propietarios minoritarios de las filiales"
+        },
+        "zh": {
+          "name": "归属于股东的利润",
+          "description": "净利润中属于母公司股东的部分，即扣除子公司少数股东所占份额之后的部分"
+        },
+        "ar": {
+          "name": "الربح المنسوب إلى المساهمين",
+          "description": "جزء صافي الربح الذي يعود إلى مساهمي الشركة الأم، بعد خصم حصة المالكين من الأقلية في الشركات التابعة"
+        }
+      }
     },
     {
       "name": "earnings per share formula",
       "description": "the profit that belongs to one share, the profit attributable to the shareholders divided by the number of shares",
       "expression": "= \"profit attributable to shareholders\" / \"number of shares\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Formel für den Gewinn je Aktie",
+          "description": "der Gewinn, der auf eine Aktie entfällt, der den Aktionären zurechenbare Gewinn geteilt durch die Anzahl der Aktien"
+        },
+        "it": {
+          "name": "formula dell'utile per azione",
+          "description": "l'utile che spetta a un'azione, l'utile attribuibile agli azionisti diviso per il numero di azioni"
+        },
+        "fr": {
+          "name": "formule du bénéfice par action",
+          "description": "le bénéfice qui revient à une action, le bénéfice attribuable aux actionnaires divisé par le nombre d'actions"
+        },
+        "es": {
+          "name": "fórmula del beneficio por acción",
+          "description": "el beneficio que corresponde a una acción, el beneficio atribuible a los accionistas dividido por el número de acciones"
+        },
+        "zh": {
+          "name": "每股收益公式",
+          "description": "归属于一股的利润，即归属于股东的利润除以股数"
+        },
+        "ar": {
+          "name": "صيغة ربحية السهم",
+          "description": "الربح الذي يعود إلى سهم واحد، أي الربح المنسوب إلى المساهمين مقسوماً على عدد الأسهم"
+        }
+      }
     },
     {
       "name": "price-earnings ratio formula",
       "description": "how many years of the current earnings per share the market pays for one share, the share price divided by the earnings per share, a common valuation measure",
       "expression": "= \"share price\" / \"earnings per share formula\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Formel für das Kurs-Gewinn-Verhältnis",
+          "description": "wie viele Jahre des aktuellen Gewinns je Aktie der Markt für eine Aktie bezahlt, der Aktienkurs geteilt durch den Gewinn je Aktie, ein gängiges Bewertungsmaß"
+        },
+        "it": {
+          "name": "formula del rapporto prezzo/utili",
+          "description": "quanti anni dell'attuale utile per azione il mercato paga per un'azione, il prezzo dell'azione diviso per l'utile per azione, una misura di valutazione comune"
+        },
+        "fr": {
+          "name": "formule du ratio cours/bénéfice",
+          "description": "combien d'années du bénéfice par action actuel le marché paie pour une action, le cours de l'action divisé par le bénéfice par action, une mesure de valorisation courante"
+        },
+        "es": {
+          "name": "fórmula de la relación precio-beneficio",
+          "description": "cuántos años del beneficio por acción actual paga el mercado por una acción, el precio de la acción dividido por el beneficio por acción, una medida de valoración habitual"
+        },
+        "zh": {
+          "name": "市盈率公式",
+          "description": "市场为一股支付相当于多少年当前每股收益的价格，即股价除以每股收益，是一种常用的估值指标"
+        },
+        "ar": {
+          "name": "صيغة نسبة السعر إلى الأرباح",
+          "description": "عدد سنوات ربحية السهم الحالية التي يدفعها السوق مقابل سهم واحد، أي سعر السهم مقسوماً على ربحية السهم، وهو مقياس تقييم شائع"
+        }
+      }
     },
     {
       "name": "target price formula",
       "description": "the share price that would result from the earnings per share at the price-earnings ratio that is expected for the company",
       "expression": "= \"earnings per share formula\" * \"target price-earnings ratio\"",
-      "assigned_word": "company"
+      "assigned_word": "company",
+      "translations": {
+        "de": {
+          "name": "Formel für den Zielkurs",
+          "description": "der Aktienkurs, der sich aus dem Gewinn je Aktie bei dem für das Unternehmen erwarteten Kurs-Gewinn-Verhältnis ergeben würde"
+        },
+        "it": {
+          "name": "formula del prezzo obiettivo",
+          "description": "il prezzo dell'azione che risulterebbe dall'utile per azione al rapporto prezzo/utili atteso per l'azienda"
+        },
+        "fr": {
+          "name": "formule du cours cible",
+          "description": "le cours de l'action qui résulterait du bénéfice par action au ratio cours/bénéfice attendu pour l'entreprise"
+        },
+        "es": {
+          "name": "fórmula del precio objetivo",
+          "description": "el precio de la acción que resultaría del beneficio por acción con la relación precio-beneficio que se espera para la empresa"
+        },
+        "zh": {
+          "name": "目标价公式",
+          "description": "按公司预期的市盈率由每股收益得出的股价"
+        },
+        "ar": {
+          "name": "صيغة السعر المستهدف",
+          "description": "سعر السهم الذي ينتج عن ربحية السهم عند نسبة السعر إلى الأرباح المتوقعة للشركة"
+        }
+      }
     },
     {
       "name": "increase",
@@ -1177,19 +4725,99 @@
     },
     {
       "name": "ABB ANNUAL REPORT 2017",
-      "url": "https://new.abb.com/docs/default-source/investor-center-docs/annual-report/annual-report-2017/abb-group-annual-report-2017-english.pdf"
+      "url": "https://new.abb.com/docs/default-source/investor-center-docs/annual-report/annual-report-2017/abb-group-annual-report-2017-english.pdf",
+      "translations": {
+        "de": {
+          "name": "ABB Geschäftsbericht 2017"
+        },
+        "it": {
+          "name": "ABB Relazione annuale 2017"
+        },
+        "fr": {
+          "name": "ABB Rapport annuel 2017"
+        },
+        "es": {
+          "name": "ABB Informe anual 2017"
+        },
+        "zh": {
+          "name": "ABB 2017 年年度报告"
+        },
+        "ar": {
+          "name": "التقرير السنوي لـ ABB لعام 2017"
+        }
+      }
     },
     {
       "name": "Consolidated Financial Statements of the Nestlé Group 2016",
-      "url": "https://www.nestle.com/asset-library/documents/library/documents/financial_statements/2016-financial-statements-en.pdf"
+      "url": "https://www.nestle.com/asset-library/documents/library/documents/financial_statements/2016-financial-statements-en.pdf",
+      "translations": {
+        "de": {
+          "name": "Konzernrechnung der Nestlé-Gruppe 2016"
+        },
+        "it": {
+          "name": "Bilancio consolidato del Gruppo Nestlé 2016"
+        },
+        "fr": {
+          "name": "Comptes consolidés du Groupe Nestlé 2016"
+        },
+        "es": {
+          "name": "Estados financieros consolidados del Grupo Nestlé 2016"
+        },
+        "zh": {
+          "name": "Nestlé 集团 2016 年合并财务报表"
+        },
+        "ar": {
+          "name": "القوائم المالية الموحدة لمجموعة Nestlé لعام 2016"
+        }
+      }
     },
     {
       "name": "Nestlé Financial Statement 2016",
-      "url": "https://www.nestle.com/asset-library/documents/library/documents/financial_statements/2016-financial-statements-en.pdf"
+      "url": "https://www.nestle.com/asset-library/documents/library/documents/financial_statements/2016-financial-statements-en.pdf",
+      "translations": {
+        "de": {
+          "name": "Nestlé Finanzbericht 2016"
+        },
+        "it": {
+          "name": "Nestlé Bilancio 2016"
+        },
+        "fr": {
+          "name": "Nestlé États financiers 2016"
+        },
+        "es": {
+          "name": "Nestlé Estado financiero 2016"
+        },
+        "zh": {
+          "name": "Nestlé 2016 年财务报表"
+        },
+        "ar": {
+          "name": "البيان المالي لـ Nestlé لعام 2016"
+        }
+      }
     },
     {
       "name": "Migros Facts & figures 2016",
-      "url": "https://www.migros.ch/dam/jcr...9877.../EN_MGB_Zahlen_und_Fakten_2016.pdf"
+      "url": "https://www.migros.ch/dam/jcr...9877.../EN_MGB_Zahlen_und_Fakten_2016.pdf",
+      "translations": {
+        "de": {
+          "name": "Migros Zahlen und Fakten 2016"
+        },
+        "it": {
+          "name": "Migros Fatti e cifre 2016"
+        },
+        "fr": {
+          "name": "Migros Faits et chiffres 2016"
+        },
+        "es": {
+          "name": "Migros Datos y cifras 2016"
+        },
+        "zh": {
+          "name": "Migros 2016 年事实与数据"
+        },
+        "ar": {
+          "name": "Migros حقائق وأرقام 2016"
+        }
+      }
     }
   ],
   "values": [

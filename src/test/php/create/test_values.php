@@ -1036,13 +1036,14 @@ class test_values extends test_objects
     }
 
     /**
-     * @return phrase_list_ui the phrases of the ranking values as api/phraseList sends them by their ids for a page in
-     *         another language: each with test_phrases::RENAMED_SUFFIX behind its name, but with the same id
+     * @return phrase_list_ui the phrases of the ranking values and the sides of their triples as api/phraseList sends
+     *         them by their ids for a page in another language (value_list::load_lan_phrases): each with
+     *         test_phrases::RENAMED_SUFFIX behind its name, but with the same id
      */
     function phrase_list_solution_prio_renamed_ui(): phrase_list_ui
     {
         // the phrases of a value list of their own, so that no other test object gets the renamed names
-        $lst = $this->value_list_solution_prio_ui()->phrase_list();
+        $lst = $this->value_list_solution_prio_ui()->phrase_list_with_sides();
         foreach ($lst->lst() as $phr) {
             $phr->set_name($phr->name() . test_phrases::RENAMED_SUFFIX);
         }

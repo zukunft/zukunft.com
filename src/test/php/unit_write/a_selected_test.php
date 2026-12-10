@@ -776,7 +776,7 @@ class a_selected_test extends all_unit_tests
             //new group_ui_tests()->run($this);
             // a value with the source "my estimates" is assumed and lists no source
             new value_ui_tests()->run($this);
-            //new value_list_ui_tests()->run($this);
+            new value_list_ui_tests()->run($this);
             //new start_page_ui_tests()->run($this);
             //new formula_ui_tests()->run($this);
             //new formula_list_ui_tests()->run($this);
@@ -886,7 +886,7 @@ class a_selected_test extends all_unit_tests
             //$t_db->create_test_db_entries($this);
 
             //new word_write_tests()->run($this);
-            //new word_list_write_tests()->run($this);
+            new word_list_write_tests()->run($this);
             //new verb_write_tests()->run($this);
             //new triple_write_tests()->run($this);
             //new triple_write_tests()->run_del_owner_change($this);

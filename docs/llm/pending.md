@@ -1,5 +1,115 @@
 # pending - list of planned llm prompts with prio 1
 
+## localhost user
+
+### Context
+
+zukunft.com, PHP 8.4 / PostgreSQL. After the recent hardening in
+src/main/php/cfg/user/user.php (the passwordless system admin ip 127.0.0.1 is now
+only honoured when PHP_SAPI == 'cli'), every page on the test server
+neu.zukunft.com fails with "view with id 1 not found".
+
+Root cause chain (confirmed from server logs and code):
+1. The frontend (src/main/php/web/frontend.php) calls the own REST API via
+   http://localhost/api/config/?1=frontend&iw=1&u=<id> and /api/typeLists/?ids=&u=<id>,
+   with HTTP basic auth user "username" (looks like a placeholder).
+2. In the API, user::get() resolves the requesting user by REMOTE_ADDR = 127.0.0.1,
+   finds the local admin row (ip 127.0.0.1), correctly drops it because the request is
+   not CLI (the "ip based access ... blocked" branch, ~line 1770), and continues as an
+   anonymous ip user named "127.0.0.1".
+3. Because id <= 0 it calls save_user($msg) to persist the anonymous ip user.
+4. is_blocked() is true because config.yaml
+   "system configuration > system > pod > permissions > database change > ip user > allowed"
+   is false, so the write fails with msg_id::USER_NO_UPDATE_PRIVILEGES
+   (raised at one of user.php ~2014 / ~2131 / ~3036 / ~3484 — find which one).
+5. get() returns that message as an error, the API answers HTTP 400
+   ("cannot load config; user "127.0.0.1" cannot be updated due to missing privileges
+   of the requesting user 127.0.0.1 ip"), the frontend gets no config and no type
+   lists, hence no views.
+
+The hardening itself is correct and must stay: a web request must never become
+the ip admin, and must never bootstrap the system users.
+
+### Goal
+
+Fix this properly, in two independent parts. Read the relevant code first
+(user::get(), save_user(), is_blocked(), is_ip_user(), save_last_ip(), the api
+config and typeLists controllers, and how frontend.php builds its API calls) and
+show me a short plan before editing.
+
+#### Part 1 — anonymous read access must not depend on a DB write
+- An anonymous ip user that is not allowed to change the database (is_blocked())
+  must still be able to READ: get() must not return an error just because the
+  anonymous user row cannot be stored. Continue with a transient (unsaved),
+  read-only anonymous user and at most log_debug / log_info, not log_err.
+- Decide, and explain, whether the creation of the anonymous ip user row counts as
+  a "database change by an ip user" at all. If the pod config forbids ip user
+  changes, my preference is: no row is written; the user stays transient (id 0).
+  Check every place that assumes the requesting user has id > 0 (config loading
+  with u=, typeLists, user-specific settings, change log) and make them handle the
+  transient anonymous user (falling back to the default / system values).
+- Any actual write attempted by such a user must still be refused with the
+  existing privilege messages (keep the behaviour that
+  src/test/php/unit/user_tests.php:789 tests).
+- save_last_ip() already must not block the login; make sure the same holds here.
+
+#### Part 2 — the frontend must call the API as the real user
+- Right now all web visitors collapse into one user "127.0.0.1" because the
+  frontend calls the API through localhost, and the u=<id> parameter is ignored
+  (and must not simply be trusted, otherwise anyone can impersonate any user).
+- Investigate how the frontend authenticates to the API (the basic auth user
+  "username" looks like an unfilled sample config value) and propose the cleanest
+  option, for example:
+  a) call the API controllers in-process from the frontend instead of over HTTP, or
+  b) forward the visitor's session to the API (session cookie / signed token), or
+  c) a frontend-to-API shared secret plus the session user id, accepted only from
+  127.0.0.1.
+  Recommend one, with the security trade-offs, and implement it only after I
+  confirm.
+- The trailing slash: the frontend calls /api/typeLists?… which Apache 301s to
+  /api/typeLists/?… — use the slash form directly.
+
+#### Out of scope but note it as follow-up tasks (no code change in this branch)
+- sys_log insert fails because sys_log_function_id is null when the function name
+  is not yet in sys_log_function; the logger should resolve or fall back to a fixed
+  id instead of inserting null.
+- The text log fallback writes error.log and sys_log_throttle.json into the parent
+  of http/, i.e. inside the web root; these paths should be configurable and
+  outside the docroot.
+
+### Tests
+- is_cli() is private and keyed on PHP_SAPI; make the SAPI check injectable for
+  tests (e.g. a protected method or a constructor/static override used only by
+  tests) so the web path can be unit tested.
+- Add unit tests: web request from 127.0.0.1 with "ip user > allowed" = false →
+  get() is OK, user is anonymous and transient, no DB write, admin rights not
+  granted; same request with the flag = true → anonymous ip user row is created;
+  CLI request from 127.0.0.1 → system admin as before.
+- Add/extend an API test: /api/config/?1=frontend and /api/typeLists/ return HTTP
+  200 for an anonymous ip user when ip user changes are not allowed.
+- Run the existing unit tests and report the result.
+
+### Code style (mandatory)
+- Single-exit functions: one `$result` variable, one `return $result;` at the end,
+  no early returns.
+- One logic step per line; no dense one-liners or packed ternaries.
+- Keep the existing PHPDoc style; explain the "why" in comments like the
+  surrounding code does.
+
+Work on a new branch, commit Part 1 and Part 2 separately.
+
+## update pinned pages
+
+create a script that updates the pinned views on the index.html and the index_de.html and the other language views. the script should also update the shortcut urls e.g. zukunft.com/pv . It should be possible to start the script from the admin settings view.
+
+## full load on initial setup
+
+the initial setup should run the update of the pinned pages once after the reset db. 
+
+Check which parts of the test.php additional might to the reset_db be needed from test.php similar to the update of the pinned views.
+
+After a successful reset_db and pinned page update run the full load script to fill the database
+
 ## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
 
 implemented (2026-12-10): the start view finds its phrases by code id (log
@@ -115,7 +225,9 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
 - five explicit English triple names in `solution_prio.json` repeat their generated name (`EUR per person year`,
   `range bars of potential loss`, `potential gain and initial effort`, `scatter plot of potential gain and initial
   effort`, `numeric descending of potential loss`); an explicit name never repeats `<from> <verb> <to>`, so their
-  `name` is removed and the import derives it (L3d)
+  `name` is removed and the import derives it (L3d); the `name` of their six translations goes with it, because a
+  triple without explicit name gets its name in a language from its translated parts (log
+  `docs/llm/log/2026-12-10_data_translation_T1.md`)
 - the test word "System Test Measure Word e.g. CHF" (id 3575) was left over by one test run of wave 4, which rewrote
   `type_lists.json` (`system_phrases`) and the phrase selectors of 15 html snapshots; these were not committed and the
   cause is not found, so a file rewritten with this word is not committed

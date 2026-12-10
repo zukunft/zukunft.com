@@ -590,6 +590,45 @@ is "a homogeneous mixture of a solute dissolved in a solvent", the solution of c
 the measure that solves a problem; the api fixtures `api/phrase_list/phrase_list_without_link_datalist.json` and
 `phrase_list_without_link_by_verb_id.json` hold the English text, so the developer changes it with these fixtures
 
+### the translations of the import data that no json file can hold
+
+the import files of `src/main/resources/messages` get their translations in de, it, fr, es, zh and ar in waves
+(log `docs/llm/log/2026-12-10_data_translation_T1.md`), but two parts stay English:
+- the XBRL fileset `base_data/abb-2013-xbrl_fileset-20131231.json` (about 2,700 names), because
+  `import_convert_xbrl` writes it: the converter can take the names of the other languages from the label linkbase
+  of a fileset and write them as `translations`, with a positive and a negative test of the conversion
+- the descriptions of the values (about 3,800), because a value has no `translations` in the json and its user table
+  has no language; a translated value description needs the language in the key of the user value tables
+
+### English texts of the system data that the translation found wrong
+
+found by the agents of wave T1 and translated as written; a change of an English text changes the api fixtures that
+hold it, so the developer changes them with their fixtures:
+- `system_views.json`: "spreadsheet" (words, number), "children of word" (where this word leading to), "result list
+  word" (list of result), "formula list of formula" (that use by), "system form field plural" and its reverse forms
+  (to be move to), "system form field group or phrase list" (prase), "system show result diff list" (that changes),
+  "change log ref settings" (this reference settings), "system show parent view" and "system show child view" (show
+  to; the child has the text of the parent), "system body process list" and "system body process" (progress for
+  process), "list of all languages" (on on page), "Change source" (rename a triple), "Change reference" (then link),
+  "Change value with details" (a the), "Change view relation" (between a component and a view), "Admin dashboard" (a
+  overview), "Paste table" (one values), the export components with the type `system_form_title` and "system form
+  title paste table" with `system_title`, the title case of "User Settings", "Error Log", "System Error List", "Verb
+  List"
+- `base_views.json`: "problem solutions" (most fastest), "related triples / words / phrases" (that are a this phrase),
+  "Ranking" (where a better could be selected); `base_phrases.json`: "global" (effects), "Zurich" (prefered)
+- `solution_prio.json`: "mayor" for major (also the code id `system_column_mayor`), "main column (system)" and "minor
+  column (system)" (if the screen not small), "gain" and "power" with the physics text, "expected return" with a
+  climate text, "table problem ranking by potential loss" outdated (five rows, no phrases of the file)
+- `units.json`: the wikipedia markers "[1]" of steradian, henry, volumetric, transition and Planck constant, the word
+  joiners of metre, "Avogadro constant" ×1023 for ×10^23, the litre and volume texts contradict each other, several
+  adjectives (derived, named, natural, luminous, flow, drift) with the text of a noun, "Weber" upper case, π and 𝑒 as
+  unit symbols
+- `system_unit_test_data`: "Bulgarian lev" is no longer the currency of Bulgaria (euro since 2026-01-01), the word
+  "real" (Brazilian real) has the text of the economics "real", "p" (pence) has the text of the p-value, "expense"
+  (the German "Aufwand"), "operating profit" (administration costs, minus), "Vestas SA" (A/S), the two Nestlé sources
+  with the same url, the cut url of the Migros source, "company with ratios" (rations), "bid-ask spread absolut",
+  "monthly" (yearly averages as higher frequency)
+
 ### pinned views of the start page
 
 gaps of the pinned views (`html_base::start_page`, `config.yaml` startup): the links and the short urls are

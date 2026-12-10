@@ -1036,8 +1036,10 @@ of its units, `column_phrases` is keyed by the id, the rows and the phrase colum
 (`table_model::col_phr_ids`). A comparison within the related list (e.g. the column chain of `definition_order`) may
 still use the name, because one answer names every phrase in one language.
 
-A page in another language loads the phrases of the numbers once more with one `api/phraseList` call by their ids,
-which the backend translates (`value_list::load_lan_phrases`, `cfg/phrase/phrase_list::translate`). Only the display
+A page in another language loads the phrases of the numbers and the sides of their triples once more with one
+`api/phraseList` call by their ids, which the backend translates (`value_list::load_lan_phrases`,
+`cfg/phrase/phrase_list::translate`); a side names a column whose other side the table header names for every value,
+e.g. "loss" of "potential loss" (`value_list::phrase_list_with_sides`). Only the display
 uses them: `table_model::shown` gives the phrase of the page language with the id of a phrase of a number for the row
 labels, the phrase cells, the column headers and their units, the table header, the csv, the column menu and the
 labels of the charts (`table_model::row_name` for a row key). The checks of a phrase of a number by its name in the

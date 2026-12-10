@@ -244,7 +244,8 @@ class value_list extends ListBase
 
 
     /**
-     * load the phrases of the numbers of this list in the language of the page with one call by their ids, because
+     * load the phrases of the numbers of this list and the sides of their triples (phrase_list_with_sides) in the
+     * language of the page with one call by their ids, because
      * api/valueList sends them in the default language; the table and its charts show these names, while the checks
      * of a phrase by its name in the default language e.g. the variance bounds keep the phrases of the numbers
      *
@@ -254,7 +255,7 @@ class value_list extends ListBase
     function load_lan_phrases(user_message $msg): bool
     {
         $lst = new phrase_list();
-        $result = $lst->load_by_ids($this->phrase_list()->ids(), $msg);
+        $result = $lst->load_by_ids($this->phrase_list_with_sides()->ids(), $msg);
         $this->lan_phr_lst = $lst;
         return $result;
     }
@@ -283,6 +284,28 @@ class value_list extends ListBase
             foreach ($val->grp->phr_lst()->lst() as $phr) {
                 if (!$result->has_id($phr->id())) {
                     $result->add_phrase($phr);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * the phrases that the values of this list carry and the sides of their triples, because a column is named by
+     * the other side of its triple if the table header names one side for every value (column_head), e.g. "loss" of
+     * "potential loss", so that side needs a name in the language of the page too (load_lan_phrases)
+     *
+     * @return phrase_list every phrase of every value group and every side of these triples, each phrase only once
+     */
+    function phrase_list_with_sides(): phrase_list
+    {
+        $result = $this->phrase_list();
+        foreach ($result->lst() as $phr) {
+            if ($phr->is_triple()) {
+                foreach ([$phr->obj()->get_from(), $phr->obj()->get_to()] as $side) {
+                    if ($this->is_known($side) and !$result->has_id($side->id())) {
+                        $result->add_phrase($side);
+                    }
                 }
             }
         }

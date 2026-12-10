@@ -1629,6 +1629,14 @@ class value_list_ui_tests
         $tbl_en = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
 
+        $test_name = 'the phrases loaded in the language of the page are those of the numbers and the sides of their triples';
+        $lst = $t_val->value_list_solution_prio_ui();
+        $phr_ids = $lst->phrase_list_with_sides()->ids();
+        $t->assert_contains($test_name, $phr_ids, [-triple_names::POTENTIAL_LOSS_ID, word_names::LOSS_ID]);
+        // negative: a phrase that is no phrase of a number and no side of its triples is not loaded
+        $test_name = '... but not the phrase of a column without numbers';
+        $t->assert_contains_not($test_name, $phr_ids, [word_names::SOLUTION_ID]);
+
         $test_name = 'a table in another language names its rows by the phrases in the language of the page';
         $lan_lst = $t_val->value_list_solution_prio_ui();
         $lan_lst->lan_phr_lst = $t_val->phrase_list_solution_prio_renamed_ui();
