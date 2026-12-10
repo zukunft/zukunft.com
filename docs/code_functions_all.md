@@ -2997,6 +2997,7 @@
             order of section im- and export has difference at export_json should be before import_mapper,
             order of section load has difference at load_sql_by_id should be before load
 \-- phrase_list
+    \-- translate - section for function translate not yet defined that it should be load in /phrase/phrase_list.php
     \-- load_sql_by_verb - section for function load_sql_by_verb is expected to be load sql in /phrase/phrase_list.php
     \-- load_sql_like - section for function load_sql_like is expected to be load sql in /phrase/phrase_list.php
     \-- load_sql_by_names - section for function load_sql_by_names is expected to be load sql in /phrase/phrase_list.php
@@ -8575,6 +8576,10 @@
     \-- name_tip - section for function name_tip not yet defined that it should be base in /phrase/phrase.php
     \-- name_link - section for function name_link not yet defined that it should be base in /phrase/phrase.php
     \-- name_link_to - section for function name_link_to not yet defined that it should be base in /phrase/phrase.php
+    \-- name_link_short - section for function name_link_short not yet defined that it should be base in /phrase/phrase.
+            php
+    \-- name_without_qualifier - section for function name_without_qualifier not yet defined that it should be base in /
+            phrase/phrase.php
     \-- name_link_plural - section for function name_link_plural not yet defined that it should be base in /phrase/phras
             e.php
     \-- name_link_with_tip - section for function name_link_with_tip not yet defined that it should be base in /phrase/p
@@ -9384,6 +9389,10 @@
     \-- svg - section for function svg not yet defined that it should be chart in /value/table_chart.php
 \-- table_model
     \-- __construct - section for function __construct is expected to be construct and map in /value/table_model.php
+    \-- shown - section for function shown missing in /value/table_model.php
+    \-- shown_lst - section for function shown_lst missing in /value/table_model.php
+    \-- shown_labels - section for function shown_labels missing in /value/table_model.php
+    \-- row_name - section for function row_name missing in /value/table_model.php
     \-- value_col_ids - section for function value_col_ids missing in /value/table_model.php
     \-- phrase_col_ids - section for function phrase_col_ids missing in /value/table_model.php
     \-- col_id_by_phrase - section for function col_id_by_phrase missing in /value/table_model.php
@@ -11034,6 +11043,15 @@
         \-- user_type_list - create the HTML code to select a user type
     \-- default_id
         \-- view_style_list - @return int|null null because the default is to use no additional style definition
+    \-- shown
+        \-- table_model - the phrase that the table shows for a phrase of a number; only the display uses it,
+                 because the checks of a
+    \-- shown_lst
+        \-- table_model - @param array $phr_lst phrases of numbers e.g. the phrases that name a row
+    \-- shown_labels
+        \-- table_model - @param array $row_label per row key the html link list of the phrases that name the row
+    \-- row_name
+        \-- table_model - @param string $row_key the key of a row, the names of its phrases in the default language
     \-- value_col_ids
         \-- table_model - @return array the ids of the shown columns that hold a value, the leftmost first
     \-- phrase_col_ids

@@ -313,7 +313,12 @@
       "name": "licence cost",
       "from": "cost",
       "verb": "of",
-      "to": "licence"
+      "to": "licence",
+      "translations": {
+        "de": {
+          "name": "Lizenzkosten"
+        }
+      }
     },
     {
       "name": "licence price",

@@ -68,10 +68,8 @@ use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\library;
-use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
-use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
@@ -167,22 +165,20 @@ class start_page_ui_tests
 
         // the explanation in the language of the page is the description below the code id of the language
         $test_name = 'the explanation is in the language of the page';
-        $intro_lst = $t_val->value_list_config_start_intro_de(self::INTRO_TEXT, self::INTRO_TEXT_DE);
-        $intro_cfg = new config_ui($intro_lst->api_json([api_types::INCL_PHRASES]));
-        $intro_de = $list->start_intro_text($intro_cfg, languages::TRANSLATE, self::INTRO_LANGUAGES);
+        $cfg = $t_val->config_start_intro_de_ui(self::INTRO_TEXT, self::INTRO_TEXT_DE);
+        $intro_de = $list->start_intro_text($cfg, languages::TRANSLATE, self::INTRO_LANGUAGES);
         $t->assert($test_name, $intro_de, self::INTRO_TEXT_DE);
         $test_name = '... and in the default language if the page names no language';
-        $intro_en = $list->start_intro_text($intro_cfg, null, self::INTRO_LANGUAGES);
+        $intro_en = $list->start_intro_text($cfg, null, self::INTRO_LANGUAGES);
         $t->assert($test_name, $intro_en, self::INTRO_TEXT);
         // negative: e.g. a language whose texts are not yet translated shows the text of the view itself
         $test_name = '... and in the default language if the language has no description';
-        $intro_it = $list->start_intro_text($intro_cfg, languages::EMOTIONAL, self::INTRO_LANGUAGES);
-        $t->assert($test_name, $intro_it, self::INTRO_TEXT);
+        $intro_emo = $list->start_intro_text($cfg, languages::EMOTIONAL, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_emo, self::INTRO_TEXT);
         // negative: the description of a language is never the text of the view itself, e.g. if a user has excluded it
         $test_name = '... but without the text of the view itself a page in the default language has none';
-        $de_lst = $t_val->value_list_config_start_intro_de('', self::INTRO_TEXT_DE);
-        $de_cfg = new config_ui($de_lst->api_json([api_types::INCL_PHRASES]));
-        $intro_none = $list->start_intro_text($de_cfg, null, self::INTRO_LANGUAGES);
+        $cfg = $t_val->config_start_intro_de_ui('', self::INTRO_TEXT_DE);
+        $intro_none = $list->start_intro_text($cfg, null, self::INTRO_LANGUAGES);
         $t->assert_null($test_name, $intro_none);
     }
 

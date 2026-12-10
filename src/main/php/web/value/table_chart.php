@@ -267,7 +267,7 @@ class table_chart
         $scale = $this->scale($this->bar_numbers($rows), self::BAR_PLOT_START, self::BAR_PLOT_END);
         $bottom = self::BAR_ROW_START + count($rows) * self::BAR_ROW_HEIGHT;
         $height = $bottom + self::AXIS_TITLE_GAP + self::BOTTOM_GAP;
-        $title = $this->chart_title($context_phr_lst, $this->column_text($model, $col_id));
+        $title = $this->chart_title($context_phr_lst, $this->column_text($model, $col_id), $model->lan);
         $subtitle = msg_id::CHART_RANGE_BARS_TIP->text();
         if ($scale[self::SCALE_LOG]) {
             $subtitle .= self::LEGEND_SEP . msg_id::CHART_LOG_SCALE->text();
@@ -374,7 +374,7 @@ class table_chart
         $result .= '<rect class="hit" x="0" y="' . $y . '" width="' . self::BAR_WIDTH
             . '" height="' . self::BAR_ROW_HEIGHT . '"/>' . self::NEWLINE;
         $result .= '<text class="lbl" x="' . self::BAR_LABEL_X . '" y="' . $mid_y . '">'
-            . $html->esc($row_key) . '</text>' . self::NEWLINE;
+            . $html->esc($model->row_name($row_key)) . '</text>' . self::NEWLINE;
         $result .= '<rect class="rng" x="' . $x_low . '" y="' . ($mid_y - self::BAR_HEIGHT / 2)
             . '" width="' . round($x_high - $x_low, 1) . '" height="' . self::BAR_HEIGHT
             . '" rx="' . self::BAR_HEIGHT / 2 . '"/>' . self::NEWLINE;
@@ -419,7 +419,7 @@ class table_chart
         $x_text = $this->column_text($model, $x_col_id);
         $point_col_id = $this->point_column($model, $y_col_id);
         $title = $this->chart_title($this->legend_phrases($model, $context_phr_lst, $point_col_id),
-            $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text);
+            $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text, $model->lan);
         $result = $this->svg_start(self::SCATTER_WIDTH, $height, self::STYLE_SCATTER, $title, $msg);
         $result .= $this->heading($html->esc($title), $html->esc(msg_id::CHART_SCATTER_TIP->text()));
         $result .= $this->scatter_axes($x_scale, $y_scale, $html->esc($x_text), $html->esc($y_text));
@@ -528,8 +528,8 @@ class table_chart
             $x = self::LEGEND_COLUMN_X[$column] ?? self::LEGEND_COLUMN_X[0];
             $y = self::LEGEND_START + ($pos % max($lines, 1)) * self::LEGEND_LINE;
             $point_phr = ($point_col_id === null) ? null : ($model->phr_cells[$row_key][$point_col_id] ?? null);
-            $name = $html->esc($point_phr?->name() ?? '');
-            $row_txt = $html->esc($row_key);
+            $name = $html->esc($model->shown($point_phr)?->name() ?? '');
+            $row_txt = $html->esc($model->row_name($row_key));
             if ($name == '') {
                 $name = $row_txt;
                 $row_txt = '';
@@ -576,7 +576,8 @@ class table_chart
         $y_text = $this->column_text($model, $y_col_id);
         $x_text = $this->column_text($model, $x_col_id);
         // each point is named by its row, e.g. the problem, so the phrases of the page name the chart
-        $title = $this->chart_title($context_phr_lst, $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text);
+        $title = $this->chart_title($context_phr_lst, $y_text . ' ' . msg_id::CHART_VERSUS->text() . ' ' . $x_text,
+            $model->lan);
         $result = $this->svg_start(self::SCATTER_WIDTH, self::LEVERAGE_HEIGHT, self::STYLE_LEVERAGE, $title, $msg);
         $result .= $this->heading($html->esc($title), $html->esc(msg_id::CHART_LEVERAGE_TIP->text()));
         $result .= $this->scatter_axes($x_scale, $y_scale, $html->esc($x_text), $html->esc($y_text));
@@ -730,7 +731,7 @@ class table_chart
         $result = '<g class="pt"><title>' . $tooltip . '</title>';
         $result .= '<circle cx="' . $x . '" cy="' . $y . '" r="' . self::LEVERAGE_POINT_RADIUS . '"/>';
         $result .= '<text class="lbl" x="' . $label_x . '" y="' . $y . '" text-anchor="' . $anchor . '">'
-            . $html->esc($row_key) . '</text></g>' . self::NEWLINE;
+            . $html->esc($model->row_name($row_key)) . '</text></g>' . self::NEWLINE;
         return $result;
     }
 
@@ -854,10 +855,11 @@ class table_chart
     private function tooltip(table_model $model, string $row_key, user_message $msg): string
     {
         $html = new html_base();
-        $lines = [$row_key];
+        $row_name = $model->row_name($row_key);
+        $lines = [$row_name];
         $phr_txt = $this->phrase_cell_text($model, $row_key);
         if ($phr_txt != '') {
-            $lines = [$phr_txt . ' (' . $row_key . ')'];
+            $lines = [$phr_txt . ' (' . $row_name . ')'];
         }
         foreach ($model->value_col_ids() as $col_id) {
             $cell_txt = $this->cell_text($model, $row_key, $col_id, $msg);
@@ -908,7 +910,7 @@ class table_chart
     {
         $names = [];
         foreach ($model->phrase_col_ids() as $col_id) {
-            $phr = $model->phr_cells[$row_key][$col_id] ?? null;
+            $phr = $model->shown($model->phr_cells[$row_key][$col_id] ?? null);
             if ($phr != null) {
                 $names[] = $phr->name();
             }
@@ -923,7 +925,7 @@ class table_chart
      */
     private function column_text(table_model $model, int|string $col_id): string
     {
-        return $model->col_head[$col_id]->name();
+        return $model->shown($model->col_head[$col_id])->name();
     }
 
     /**
@@ -935,7 +937,8 @@ class table_chart
     {
         $names = [];
         foreach (($model->col_unit[$col_id] ?? new phrase_list())->lst() as $phr) {
-            $names[] = $phr->name();
+            // like the column header, e.g. "Billion" for "Billion (Skalierung)"
+            $names[] = $model->shown($phr)->name_without_qualifier();
         }
         return implode(' ', $names);
     }
@@ -988,13 +991,14 @@ class table_chart
     /**
      * @param phrase_list $phr_lst the phrases that name the chart e.g. "global problem"
      * @param string $what the plotted columns e.g. "potential loss in trillion EUR"
+     * @param string $lan the code of the language of the page e.g. "de", for which no English plural is guessed
      * @return string the title of the chart e.g. "global problems: potential loss in trillion EUR"
      */
-    private function chart_title(phrase_list $phr_lst, string $what): string
+    private function chart_title(phrase_list $phr_lst, string $what, string $lan): string
     {
         $names = [];
         foreach ($phr_lst->lst() as $phr) {
-            $names[] = $phr->obj()->plural_name();
+            $names[] = $phr->obj()->plural_name($lan);
         }
         $result = implode(', ', $names);
         if ($result != '') {

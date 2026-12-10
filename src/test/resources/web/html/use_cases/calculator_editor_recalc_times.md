@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 829 |
-| load until the test script (ms) | 84.08 | 123.76 |
-| test call of the page load (ms) | 95.64 | 136.90 |
-| test call of the edits (ms) | 64.90 | 457.70 |
-| test call of the parts of an edit (ms) |  | 224.69 |
+| load until the test script (ms) | 77.10 | 121.90 |
+| test call of the page load (ms) | 93.40 | 138.48 |
+| test call of the edits (ms) | 59.20 | 493.52 |
+| test call of the parts of an edit (ms) |  | 240.78 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 29.48 |
-| calc recalculate | step | 2.00 | 3.94 |
-| calc read only fields | step | 2.00 | 0.20 |
+| calc result panel | step | 2.00 | 28.94 |
+| calc recalculate | step | 2.00 | 4.72 |
+| calc read only fields | step | 2.00 | 0.18 |
 | calc warnings | step | 2.00 | 0.08 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| allKinds | function | 240.00 | 3.24 |
-| decimalsOf | function | 490.00 | 2.46 |
-| hasType | function | 21194.00 | 1.84 |
-| sorted | function | 1740.00 | 1.50 |
-| isPercent | function | 8608.00 | 1.44 |
-| unitOf | function | 1152.00 | 1.44 |
-| property | function | 4920.00 | 1.32 |
-| hasAll | function | 14690.00 | 1.14 |
-| calculated | function | 890.00 | 1.08 |
-| scaledUnit | function | 1328.00 | 1.04 |
+| decimalsOf | function | 490.00 | 3.26 |
+| allKinds | function | 240.00 | 2.08 |
+| hasType | function | 21194.00 | 1.98 |
+| calculated | function | 890.00 | 1.64 |
+| unitOf | function | 1152.00 | 1.50 |
+| isPercent | function | 8608.00 | 1.46 |
+| sorted | function | 1740.00 | 1.36 |
+| scaledUnit | function | 1328.00 | 1.06 |
+| generalEntry | function | 24.00 | 0.98 |
+| subItems | function | 1474.00 | 0.88 |
 
 ## Most time consuming parts of the sample
 

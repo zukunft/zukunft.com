@@ -73,6 +73,56 @@ das Diagramm'"
   after the suffix of the names is removed, and the negatives show that no column phrase of it has the name of the
   default language and that its charts report no missing column
 
+### Follow-up request of 2026-12-10
+
+"fix points 1 to 8 of the review and translate the phrases used for
+http://localhost/http/view.php?m=1&dla=table_chart&q=de e.g. '…populism 5.86a one-click hide, ... 5.86a; health 5.5a
+health taxes, ... 0.55a; global warming 2.2a public CBAM calculation, ... 1.6a; poverty 2a poverty research, ...
+0.02a; disinformation 1.78a platform regulation, ... 0.18a' and remove from pending.md the tasks already done"
+
+The points of the review:
+1. `web/phrase/phrase_list::side_code_id` falls back to the tier by its English name
+2. the tests take the ids from the factories instead of the `*_ID` consts
+3. the expected value of three asserts is read from the object under test
+4. the negative of the missing chart column uses the unspecific `assert_false`
+5. the message of the renamed chart is read with `get_last_message_translated` instead of `text()`
+6. `$intro_cfg` and `$de_cfg` grow `docs/code_object_name_exceptions.md` and are built inline instead of by a factory
+7. "Unexpected changes" of this log is empty although the run grew `docs/code_object_name_exceptions.md`
+8. `docs/llm/pending.md` and `docs/llm/pending_prio_2.md` name functions and steps that are done or renamed
+
+Decisions of the developer:
+- the names shown in the table and its charts come from one more call of `api/phraseList` with the ids of the phrases
+  of the numbers in the language of the page ("frontend rename by id"); the checks of a phrase of a number by its
+  English name (assumed, confidence, the value markers, the variance bounds, the scaling) keep the phrases of
+  `api/valueList`, so they stay as they are
+- the scaling of a column header is the bare word e.g. "Billion" for "Billion (Skalierung)", the qualifier stays in
+  the tooltip
+
+Decisions of the lead:
+- point 1 needs the code id in the phrase data answer, but the hand-made sample
+  `api/phrase_data/phrase_data_portfolio_split.json` has none and may not be changed, so the fallback stays and the gap
+  goes to `docs/llm/pending_prio_2.md`
+- `api/phraseList` with an id list translates the names like `cfg/phrase/phrase_list::load_by_ids`
+  (`phrase_list::translate`), so the frontend gets the phrases of the numbers in the language of the page
+- `value_list::lan_phr_lst` holds these phrases and `table_model::shown` gives the phrase of the page language with
+  the same id; only the display uses it: the row labels, the phrase cells, the column headers and their units, the
+  table header, the csv export, the tooltips of the column menu and the labels of the charts
+- the header of a table of several rows and the chart title use the plural of the language of the page, so that the
+  German header is no longer "globales Problems"
+- each phrase of the start table without a German name gets its translation in the file that imports it first; the
+  German description of "solution" names the measure that solves a problem instead of the chemical solution
+
+### Follow-up request of 2026-12-10 (the German names still missing)
+
+"is there a reason why after reset_db and test_part the view
+src/test/resources/web/html/use_cases/start_page_details_de.html still does not show german names for the phrases ?"
+
+The cause: `value_list::table_model` builds the model on the copy of `without_values_of_two_phrase_columns`, a new
+`value_list` without `lan_phr_lst`, so `table_model_of_columns` finds no phrase of the page language and keeps the
+names of the numbers; the plural and the description of the snapshot changed, because they do not depend on the list.
+The positives of `value_list_ui_tests::table_language_tests` fail for the same reason. The fix: the copy takes the
+phrases of the page language of its list.
+
 ## Expected changes
 
 | # | change | files | result |
@@ -110,6 +160,19 @@ das Diagramm'"
 
 | file | old | new | reason |
 | --- | --- | --- | --- |
+| `docs/code_object_name_exceptions.md` | — | `$de_cfg`, `$intro_cfg` of `start_page_ui_tests.php` | the two config objects of the test had their own names; the follow-up reuses `$cfg` from a factory |
+| `docs/llm/pending_prio_2.md` | — | the tier of a phrase data answer by its code id | review point 1 (follow-up) |
+| `web/phrase/phrase_list.php` | `side_code_id` without the reason of the name fallback | the docblock names the gap | review point 1 (follow-up) |
+| `unit/phrase_list_tests.php`, `unit_ui/value_list_ui_tests.php`, `unit_ui/start_page_ui_tests.php`, `test/php/utils/test_base.php`, `create/test_values.php` | the ids from the factories, the expected values from the object under test, `assert_false` for a missing message id, `get_last_message_translated`, inline config objects | the `*_ID` consts, const expected values, `assert_msg_id_not`, `text()`, the factory `test_values::config_start_intro_de_ui` | review points 2 to 6 (follow-up) |
+| `docs/llm/pending.md`, `docs/llm/pending_prio_2.md` | the done steps and the old function names | the open steps only | review point 8 (follow-up) |
+| `cfg/phrase/phrase_list.php`, `api/phraseList/index.php` | an id list in the default language | `translate`, used by `load_by_ids` and the id list of the api | rename by id (follow-up) |
+| `web/value/value_list.php`, `web/value/table_model.php`, `web/value/table_chart.php`, `web/phrase/phrase.php`, `web/component/execute/ui_list.php`, `docs/llm/frontend.md` | the names of the numbers in the default language | `value_list::lan_phr_lst`, `load_lan_phrases`, `table_model::shown`, `shown_labels`, `row_name`, `phrase::name_link_short` (the bare scaling word), the plural of the page language, `ui_list::is_other_language` | rename by id (follow-up) |
+| the tests (written first) | — | `unit_read/phrase_list_read_tests.php` (the names by ids in German after `translate`, and in English without a language), `unit_ui/value_list_ui_tests.php::table_language_tests` (the rows, solutions, units and column menu in the page language, the table otherwise equal to the default one, a phrase without a name in the page language, the chart, the unit without its qualifier, no English plural in German), the factory `test_values::phrase_list_solution_prio_renamed_ui` | coding.md (follow-up) |
+| `unit/language_tests.php` | — | unchanged: the empty frontend language list of the negative stays inline, like the empty lists of the other tests (e.g. `new value_list_ui()->table_to_svg`) | review point 6 (follow-up) |
+| `docs/llm/pending_prio_2.md` | — | the English description of "solution" is the chemical one too, but two api fixtures hold it | translation (follow-up) |
+| `web/value/value_list.php` | `without_values_of_two_phrase_columns` returns a list without the phrases of the page language | the copy keeps `lan_phr_lst` | the German names still missing (second follow-up) |
+| `src/main/resources/start_page/problem_*.json`, `src/main/resources/messages/solution_prio.json` | 14 phrases of the start table without a German name, the German description of "solution" as a chemical solution | the German names, the description of the measure | translation (follow-up); `test/reset_db.php`, a translation moves no id |
+| `use_cases/start_page_details_de.html` | the rows, solutions and value headers in English, "globales Problems" | German, generated by the next run | rename by id (follow-up) |
 
 ## lesson learned by human
 

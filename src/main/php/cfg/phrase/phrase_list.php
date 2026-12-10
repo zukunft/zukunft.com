@@ -279,14 +279,7 @@ class phrase_list extends sandbox_list_named
             $sc = $db_con->sql_creator();
             $qp = $this->load_sql_by_ids($sc, $ids_to_load);
             $result = $this->load($qp, $msg);
-            if ($msg->lan_id != languages::DEFAULT_ID) {
-                // so that get_by_name finds a phrase also by its default name like term_list::translate
-                $this->keep_default_names();
-                new word_list($this->get_user())->translate_words($this->lst(), $msg);
-                new triple_list($this->get_user())->translate_triples($this->lst(), $msg);
-                // the name index of the list has been built with the names of the default language
-                $this->set_hash_dirty();
-            }
+            $this->translate($msg);
         }
         if ($phr_lst != null) {
             $phr_lst_to_add = $phr_lst->filter_by_ids($ids);
@@ -296,6 +289,26 @@ class phrase_list extends sandbox_list_named
             }
         }
         return $result;
+    }
+
+    /**
+     * the names and descriptions of the phrases of this list in the language of the request, e.g. "Populismus" for
+     * "populism" with q=de, e.g. for the phrases of the numbers of a table, which api/valueList sends in the default
+     * language
+     *
+     * @param user_message $msg with the language of the request
+     * @return void
+     */
+    function translate(user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID) {
+            // so that get_by_name finds a phrase also by its default name like term_list::translate
+            $this->keep_default_names();
+            new word_list($this->get_user())->translate_words($this->lst(), $msg);
+            new triple_list($this->get_user())->translate_triples($this->lst(), $msg);
+            // the name index of the list has been built with the names of the default language
+            $this->set_hash_dirty();
+        }
     }
 
     /**

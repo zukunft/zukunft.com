@@ -80,6 +80,7 @@ include_once html_paths::SHARED_HELPER . 'CombineObject.php';
 include_once html_paths::SHARED_HELPER . 'IdObject.php';
 include_once html_paths::SHARED_HELPER . 'TextIdObject.php';
 include_once html_paths::SHARED_ENUM . 'chart_types.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_ENUM . 'table_forms.php';
 include_once html_paths::SHARED_ENUM . 'table_orders.php';
@@ -120,6 +121,7 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -195,6 +197,9 @@ class value_list extends ListBase
     ];
     // true if the table of this list has own columns, so that the column menu offers the values that fit none of them
     public bool $own_columns = false;
+    // the phrases of the numbers in the language of the page (see load_lan_phrases), which the table and its charts
+    // show instead of the phrases of api/valueList in the default language; null for a page in the default language
+    public ?phrase_list $lan_phr_lst = null;
 
     /*
      * set and get
@@ -237,6 +242,34 @@ class value_list extends ListBase
         return $result;
     }
 
+
+    /**
+     * load the phrases of the numbers of this list in the language of the page with one call by their ids, because
+     * api/valueList sends them in the default language; the table and its charts show these names, while the checks
+     * of a phrase by its name in the default language e.g. the variance bounds keep the phrases of the numbers
+     *
+     * @param user_message $msg with the language of the page, which the api call sends
+     * @return bool true if at least one phrase has been loaded
+     */
+    function load_lan_phrases(user_message $msg): bool
+    {
+        $lst = new phrase_list();
+        $result = $lst->load_by_ids($this->phrase_list()->ids(), $msg);
+        $this->lan_phr_lst = $lst;
+        return $result;
+    }
+
+    /**
+     * @return array per phrase id the phrase of a number in the language of the page (see load_lan_phrases)
+     */
+    private function lan_phrases_by_id(): array
+    {
+        $result = [];
+        foreach ($this->lan_phr_lst?->lst() ?? [] as $phr) {
+            $result[$phr->id()] = $phr;
+        }
+        return $result;
+    }
 
     /**
      * the phrases that the values of this list carry
@@ -812,7 +845,7 @@ class value_list extends ListBase
         foreach ($model->col_ids as $col_id) {
             $phr = $model->col_phr[$col_id] ?? $model->phr_col[$col_id];
             $unit_lst = $model->col_unit[$col_id] ?? new phrase_list();
-            $header[] = $lib->html_to_text($this->column_header($this->column_head($phr, $model->tbl_phr), $unit_lst));
+            $header[] = $lib->html_to_text($this->column_header($model, $this->column_head($phr, $model->tbl_phr), $unit_lst));
         }
         if ($rest_col) {
             $header[] = msg_id::FORM_SUB_TITLE_VALUES->text();
@@ -842,7 +875,7 @@ class value_list extends ListBase
         if (array_key_exists($col_id, $model->col_phr)) {
             return $this->csv_numbers($model, $row_key, $col_id);
         }
-        $result = ($model->phr_cells[$row_key][$col_id] ?? null)?->name() ?? '';
+        $result = $model->shown($model->phr_cells[$row_key][$col_id] ?? null)?->name() ?? '';
         if ($model->phr_cells_more[$row_key][$col_id] ?? false) {
             $result .= ', ' . msg_id::THREE_POINTS->text();
         }
@@ -905,13 +938,16 @@ class value_list extends ListBase
         $html = new html_base();
         // a phrase of every value stays singular, because it describes the values of the
         // table and not its items, e.g. "global problems, potential"
-        $tbl_name = $model->tbl_phr->name_link_list();
+        $tbl_lst = new phrase_list();
+        $tbl_lst->set_lst($model->shown_lst($model->tbl_phr->lst()));
+        $tbl_name = $tbl_lst->name_link_list();
         if ($tbl_name != '') {
             $tbl_name = ', ' . $tbl_name;
         }
         if (count($model->row_label) > 1) {
-            // a table of several items is a list of its own, so its header is a headline
-            $header_html = $html->text_h2($context_phr_lst->plural() . $tbl_name);
+            // a table of several items is a list of its own, so its header is a headline; the plural is guessed for
+            // the default language only, so that a German page shows no "globales Problems"
+            $header_html = $html->text_h2($context_phr_lst->plural($model->lan) . $tbl_name);
         } else {
             // a table of one item only labels that item, so the header stays small
             $header_html = $html->text_h3($context_phr_lst->name_link_list() . $tbl_name);
@@ -1150,6 +1186,8 @@ class value_list extends ListBase
     ): table_model
     {
         $model = new table_model();
+        $model->lan = $msg->lan ?? languages::DEFAULT;
+        $model->lan_phr = $this->lan_phrases_by_id();
         // the url of the page names the column tiers, e.g. after a click in the edit menu,
         // and wins over the default of the caller
         if (array_key_exists(url_var::DISPLAY_LIST_COLUMNS, $url_array)) {
@@ -1204,6 +1242,8 @@ class value_list extends ListBase
         }
         [$row_label, $row_phr, $cells, $phr_cells, $phr_more] = $this->table_cells(
             $vals, $val_col, $col_parts, $all_by_id, $phr_col, $rel_lst, $grp_ctx);
+        // the rows are named in the language of the page e.g. "Populismus", but found by the phrases of the numbers
+        $row_label = $model->shown_labels($row_label, $row_phr);
         // a phrase column is defined like a value column, so both kinds are shown in one
         // order, e.g. the "solution" column between the "loss" and the "gain" column
         $col_ids = $this->column_id_order($col_order, $col_phr, $phr_col);
@@ -1218,7 +1258,7 @@ class value_list extends ListBase
         // the tooltip of each entry of the column menu names the columns of its selection
         foreach (array_keys(self::COLUMN_TIER_NAMES) as $tiers) {
             $tier_ids = $this->columns_of_tiers($col_ids, $col_phr, $phr_col, $col_unit, $rel_lst, $tiers, $cells, $msg);
-            $model->tier_names[$tiers] = $this->column_head_names($tier_ids, $col_phr, $phr_col, $tbl_phr);
+            $model->tier_names[$tiers] = $this->column_head_names($model, $tier_ids, $col_phr, $phr_col, $tbl_phr);
         }
         $col_ids = $this->columns_of_tiers($col_ids, $col_phr, $phr_col, $col_unit, $rel_lst, $col_tiers, $cells, $msg);
         // a row whose numbers are all in columns that this table does not show says nothing
@@ -1608,7 +1648,7 @@ class value_list extends ListBase
             $tier = $this->column_tier($col_id, $phr->id(), $rel_lst, $unit_lst->ids());
             $col_style[$col_id] = $this->column_style($tier);
             $head_phr = $this->column_head($phr, $model->tbl_phr);
-            $col_head = $this->column_header($head_phr, $unit_lst);
+            $col_head = $this->column_header($model, $head_phr, $unit_lst);
             // a further column of the same phrase in another unit has no icons, because the
             // url names a column by its phrase, which is the column of the first unit
             if (is_int($col_id)) {
@@ -1688,7 +1728,7 @@ class value_list extends ListBase
         $result = $model->row_label[$row_key];
         if ($calc_url != '') {
             $phr_lst = new phrase_list();
-            $phr_lst->set_lst($model->row_phr[$row_key]);
+            $phr_lst->set_lst($model->shown_lst($model->row_phr[$row_key]));
             $result = $phr_lst->name_link_list(null, $calc_url);
         }
         return $result;
@@ -1717,7 +1757,8 @@ class value_list extends ListBase
         ?phrase_list $rel_lst
     ): string
     {
-        $cell_phr = $model->phr_cells[$row_key][$col_id] ?? null;
+        // the phrase in the language of the page, which has the id of the phrase of the number
+        $cell_phr = $model->shown($model->phr_cells[$row_key][$col_id] ?? null);
         $result = $cell_phr?->name_link() ?? '';
         $row_phr = array_values($model->row_phr[$row_key] ?? [])[0] ?? null;
         $lst_phr = null;
@@ -1997,18 +2038,25 @@ class value_list extends ListBase
      * the names shown in the headers of the given columns, each name once, because a further
      * unit column of a phrase has the same header name as its first unit column
      *
+     * @param table_model $model with the phrases in the language of the page
      * @param array $col_ids the ids of the columns in the order they are shown
      * @param array $col_phr the value column phrases by column id
      * @param array $phr_col the phrase column phrases by column id
      * @param phrase_list $tbl_phr the phrases that the table header names for every value
      * @return array the header names e.g. "loss" and "gain"
      */
-    private function column_head_names(array $col_ids, array $col_phr, array $phr_col, phrase_list $tbl_phr): array
+    private function column_head_names(
+        table_model $model,
+        array       $col_ids,
+        array       $col_phr,
+        array       $phr_col,
+        phrase_list $tbl_phr
+    ): array
     {
         $names = [];
         foreach ($col_ids as $col_id) {
             $phr = $col_phr[$col_id] ?? $phr_col[$col_id];
-            $names[] = $this->column_head($phr, $tbl_phr)->name();
+            $names[] = $model->shown($this->column_head($phr, $tbl_phr))->name();
         }
         return array_values(array_unique($names));
     }
@@ -2055,20 +2103,22 @@ class value_list extends ListBase
      * the unit is separated from the phrases that name the column by a translatable word, so
      * that the header reads like a sentence e.g. "cost in trillion EUR"
      *
+     * @param table_model $model with the phrases in the language of the page
      * @param phrase $phr the phrase that heads the column
      * @param phrase_list $unit_lst the unit phrases of that column, empty if it has no common unit
      * @return string the html of the header cell e.g. 'cost in trillion EUR'
      */
-    private function column_header(phrase $phr, phrase_list $unit_lst): string
+    private function column_header(table_model $model, phrase $phr, phrase_list $unit_lst): string
     {
-        $result = $phr->name_link();
+        $result = $model->shown($phr)->name_link();
         $unit_html = '';
         foreach ($unit_lst->lst() as $unit_phr) {
             // the parts of a unit are read as one term, so a space and not a comma joins them
             if ($unit_html != '') {
                 $unit_html .= ' ';
             }
-            $unit_html .= $unit_phr->name_link();
+            // the column names a number, so the unit needs no qualifier e.g. "Billion" for "Billion (Skalierung)"
+            $unit_html .= $model->shown($unit_phr)->name_link_short();
         }
         if ($unit_html != '') {
             $result .= ' ' . msg_id::VALUE_TBL_UNIT->text() . ' ' . $unit_html;
@@ -2691,6 +2741,8 @@ class value_list extends ListBase
             }
         }
         $result = new value_list();
+        // the table model is built from this copy, so it needs the names of the page language too
+        $result->lan_phr_lst = $this->lan_phr_lst;
         foreach ($this->lst() as $val) {
             // a phrase linked to two columns, e.g. a reason that is also a kind of loss, is named once
             $named = [];

@@ -1765,6 +1765,12 @@ class ui_list extends ui_base
                 });
                 log_debug('table of ' . $tbl_lst->count() . ' values and results collected', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
                 $this->html_step(self::STEP_TABLE_CHECK, fn() => $this->check_results($tbl_lst, $dto, $msg, $typ_lst));
+                // the api sends the phrases of the numbers in the default language, so a page in another language
+                // names them by one more call with their ids; an offline cache shows what it has cached
+                if ($dto != null and $dto->online and $this->is_other_language($msg->lan)) {
+                    $tbl_lst->load_lan_phrases($msg);
+                    log_debug('phrases of the table in the language of the page loaded', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
+                }
                 // the source of a value with its url or doi is the tooltip of the number
                 if ($dto != null) {
                     $this->html_step(self::STEP_TABLE_SOURCES, fn() => $this->add_sources($tbl_lst->lst(), $dto, $msg));
@@ -8200,11 +8206,20 @@ class ui_list extends ui_base
     function start_intro_text(?config $cfg, ?string $lan, array $lan_codes): ?string
     {
         $result = null;
-        if ($lan != null and $lan != languages::DEFAULT) {
+        if ($this->is_other_language($lan)) {
             $result = $cfg?->text_by([...self::START_INTRO_NAMES, $lan]);
         }
         // the description of a language has the code id of the language as one of its names
         return $result ?? $cfg?->text_by(self::START_INTRO_NAMES, $lan_codes);
+    }
+
+    /**
+     * @param string|null $lan the code id of the language of the page e.g. "de", null if the url names none
+     * @return bool true if the page is in another language than the default language, whose texts the api sends
+     */
+    private function is_other_language(?string $lan): bool
+    {
+        return $lan != null and $lan != languages::DEFAULT;
     }
 
     /**

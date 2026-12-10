@@ -56,6 +56,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
@@ -79,6 +80,11 @@ use Zukunft\ZukunftCom\test\php\utils\test_lib;
 
 class value_list_ui_tests
 {
+
+    // the German name of the scaling trillion (solution_prio.json) and the qualifier that tells it from the number
+    const string SCALING_DE = 'Billion';
+    const string SCALING_QUALIFIER_DE = ' (Skalierung)';
+
     function run(test_cleanup $t): void
     {
         // init
@@ -616,6 +622,7 @@ class value_list_ui_tests
         $this->table_own_columns_tests($t);
         $this->table_design_tests($t);
         $this->table_csv_tests($t);
+        $this->table_language_tests($t);
 
         // a unit can be a triple, e.g. "gram per kWh", which the import types "measure unit" like
         // its words (see pv_switzerland_co2.json), so the header puts it behind the "in" too
@@ -1093,9 +1100,12 @@ class value_list_ui_tests
         $ren_lst = $t_phr->list_global_problems_renamed_ui();
         $tbl_ren = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $ren_lst->column_ids(), false, true, $ren_lst, value_list_ui::LIMIT_ALL);
+        // the table of the default language is the expected value, because only the suffix of the names may differ;
+        // the table itself is covered by the snapshot of the start page
         $tbl_en = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
-        $t->assert($test_name, str_replace(test_phrases::RENAMED_SUFFIX, '', $tbl_ren), $tbl_en);
+        $tbl_ren_en = str_replace(test_phrases::RENAMED_SUFFIX, '', $tbl_ren);
+        $t->assert($test_name, $tbl_ren_en, $tbl_en);
         // a phrase column is headed by the phrase of the definition, the value columns by the phrases of the numbers
         $test_name = '... and the phrase column named in the language of the definitions';
         $t->assert_text_contains($test_name, $lib->html_to_text($tbl_ren), word_names::SOLUTION . test_phrases::RENAMED_SUFFIX);
@@ -1104,10 +1114,12 @@ class value_list_ui_tests
             $msg_ui, $rank_ctx, $ren_lst->column_ids(), $ren_lst, value_list_ui::LIMIT_ALL);
         [$bars_type, $bars_cols] = $ren_lst->chart_definitions($msg_ui)[0];
         $svg_ren = value_list_ui::model_to_svg($ren_model, $bars_type, $msg_ui, $rank_ctx, $bars_cols);
-        $t->assert($test_name, substr_count($svg_ren, 'class="bar"'), count($t_val->solution_prio_rows()));
+        $bar_count = substr_count($svg_ren, 'class="bar"');
+        $row_count = count($t_val->solution_prio_rows());
+        $t->assert($test_name, $bar_count, $row_count);
         // negative: e.g. "Die Tabelle hat keine Wertspalte "potenzieller Verlust" für das Diagramm" of the German start view
         $test_name = '... without a column reported as missing';
-        $t->assert_false($test_name, $msg_ui->has_msg_id(msg_id::CHART_COLUMN_NOT_FOUND));
+        $t->assert_msg_id_not($test_name, $msg_ui, msg_id::CHART_COLUMN_NOT_FOUND);
         $msg_ui->reset();
 
         // the leverage plot names each point by its row and shows the lines of an equal gain per
@@ -1439,7 +1451,8 @@ class value_list_ui_tests
         $test_name = '... and is reported to the user';
         $t->assert_true($test_name, $msg_ui->has_msg_id(msg_id::CHART_COLUMN_NOT_FOUND));
         $test_name = '... by the name of the column';
-        $t->assert_text_contains($test_name, $msg_ui->get_last_message_translated(), word_names::PI);
+        $msg_txt = $msg_ui->text();
+        $t->assert_text_contains($test_name, $msg_txt, word_names::PI);
         $msg_ui->reset();
         $test_name = 'an empty value list draws no chart';
         $t->assert($test_name, new value_list_ui()->table_to_svg(chart_types::RANGE_BARS, $msg_ui), '');
@@ -1489,7 +1502,7 @@ class value_list_ui_tests
         $cols = new calculator($page, $rel_lst)->table_column_ids();
 
         $test_name = 'an own column names its unit';
-        $t->assert($test_name, $cols, [$t_trp->potential_gain_in_htp()->phrase()->id()]);
+        $t->assert($test_name, $cols, [-triple_names::POTENTIAL_GAIN_IN_HTP_ID]);
 
         $lst = $t_val->value_list_gain_units_ui();
         $tbl = $lst->table_by_related_columns($msg_ui, $ctx_lst, $cols, false, true, $rel_lst);
@@ -1596,6 +1609,99 @@ class value_list_ui_tests
         // negative: a page without a known url has no menu entries
         $test_name = '... and not if the page is not known';
         $t->assert($test_name, $lst->export_menu_items([]), '');
+    }
+
+    /**
+     * the api sends the phrases of the numbers in the default language, so a page in another language loads them once
+     * more by their ids in the language of the page, and the table and its charts show these names
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function table_language_tests(test_cleanup $t): void
+    {
+        $lib = new library();
+        $msg_ui = new user_message_ui();
+        $t_val = new test_values($t);
+        $t_phr = new test_phrases($t);
+        $rank_lst = $t_phr->list_global_problems_ui();
+        $rank_ctx = $t_phr->list_global_problem_context_ui();
+        $tbl_en = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+
+        $test_name = 'a table in another language names its rows by the phrases in the language of the page';
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $tbl_lan = $lan_lst->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $tbl_lan_txt = $lib->html_to_text($tbl_lan);
+        $t->assert_text_contains($test_name, $tbl_lan_txt, word_names::POPULISM . test_phrases::RENAMED_SUFFIX);
+        $test_name = '... and its solutions';
+        $t->assert_text_contains($test_name, $tbl_lan_txt, triple_names::REDUCE_EMISSIONS . test_phrases::RENAMED_SUFFIX);
+        $test_name = '... and the units of its columns';
+        $t->assert_text_contains($test_name, $tbl_lan_txt, word_names::TRILLION . test_phrases::RENAMED_SUFFIX);
+        $test_name = '... and the columns of its column menu';
+        $tier_names = implode(', ', $lan_lst->tier_names[value_list_ui::COLUMN_TIERS_ALL] ?? []);
+        $t->assert_text_contains($test_name, $tier_names, test_phrases::RENAMED_SUFFIX);
+        // the checks of a phrase of a number by its name in the default language, e.g. the assumed mark and the
+        // variance, use the phrases of the numbers, so the table differs only by the names
+        $test_name = '... and shows the numbers like the table in the default language';
+        $tbl_lan_en = str_replace(test_phrases::RENAMED_SUFFIX, '', $tbl_lan);
+        $t->assert($test_name, $tbl_lan_en, $tbl_en);
+        // negative: a phrase that the call in the language of the page has not returned keeps the name of the number
+        $test_name = '... but a phrase without a name in the language of the page keeps the name of the number';
+        $part_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $part_lst->unset_by_id(word_names::POPULISM_ID);
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $part_lst;
+        $tbl_part = $lib->html_to_text($lan_lst->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL));
+        $t->assert_text_not_contains($test_name, $tbl_part, word_names::POPULISM . test_phrases::RENAMED_SUFFIX);
+
+        $test_name = 'the chart of a table in another language names its bars by the language of the page';
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $lan_model = $lan_lst->chart_model($msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst, value_list_ui::LIMIT_ALL);
+        $svg_lan = value_list_ui::model_to_svg($lan_model, chart_types::RANGE_BARS, $msg_ui, $rank_ctx);
+        $t->assert_text_contains($test_name, $svg_lan, word_names::POPULISM . test_phrases::RENAMED_SUFFIX);
+        // negative: a chart in the default language keeps the names of the numbers
+        $test_name = '... but a chart in the default language the names of the numbers';
+        $en_model = $t_val->value_list_solution_prio_ui()->chart_model(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), $rank_lst, value_list_ui::LIMIT_ALL);
+        $svg_en = value_list_ui::model_to_svg($en_model, chart_types::RANGE_BARS, $msg_ui, $rank_ctx);
+        $t->assert_text_not_contains($test_name, $svg_en, test_phrases::RENAMED_SUFFIX);
+
+        // e.g. "Billion (Skalierung)" is the German name of the scaling trillion, which the brackets tell from the
+        // number "Billion", but a column header names a number already
+        $test_name = 'a unit of a column header is named without the qualifier in brackets';
+        $qual_lst = $t_val->phrase_list_solution_prio_renamed_ui();
+        $qual_lst->get(word_names::TRILLION_ID)?->set_name(self::SCALING_DE . self::SCALING_QUALIFIER_DE);
+        $lan_lst = $t_val->value_list_solution_prio_ui();
+        $lan_lst->lan_phr_lst = $qual_lst;
+        $tbl_qual = $lan_lst->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $tbl_qual_txt = $lib->html_to_text($tbl_qual);
+        $t->assert_text_contains($test_name, $tbl_qual_txt, self::SCALING_DE);
+        // negative: the qualifier is not shown in the header, but in the tooltip
+        $test_name = '... and without the qualifier in the text';
+        $t->assert_text_not_contains($test_name, $tbl_qual_txt, self::SCALING_QUALIFIER_DE);
+        $test_name = '... but with the full name in the tooltip';
+        $t->assert_text_contains($test_name, $tbl_qual, 'title="' . self::SCALING_DE . self::SCALING_QUALIFIER_DE);
+
+        // the plural of a phrase is guessed for the default language only, e.g. "globales Problems" would be wrong
+        $test_name = 'the header of a table in another language guesses no plural of the default language';
+        $msg_de = new user_message_ui(); // the message of a page with q=de
+        $msg_de->lan = languages::TRANSLATE;
+        $tbl_de = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_de, $rank_ctx, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $head_de = $lib->html_to_text($lib->str_left_of($tbl_de, '<table'));
+        $t->assert_text_not_contains($test_name, $head_de, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
+        // negative: the header of a page in the default language has the guessed plural
+        $test_name = '... but in the default language it has';
+        $tbl_head = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $rank_ctx, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $head_en = $lib->html_to_text($lib->str_left_of($tbl_head, '<table'));
+        $t->assert_text_contains($test_name, $head_en, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
     }
 
     /**

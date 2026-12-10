@@ -499,7 +499,13 @@
       "description": "the calculation of the carbon border tariff by a public, source-verifiable tool, so that every importer and exporter can check the price of the embedded emissions; the leading measure of the solution reduce climate gas emissions and the part of the carbon border tariff that removes its main obstacle, the complexity of the calculation (concept paper section 3)",
       "from": "CBAM calculation",
       "verb": "kind of",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentliche CBAM-Berechnung",
+          "description": "die Berechnung des CO2-Grenzausgleichs mit einem öffentlichen, an den Quellen überprüfbaren Werkzeug, damit jeder Importeur und Exporteur den Preis der enthaltenen Emissionen prüfen kann; die wichtigste Maßnahme der Lösung Klimagasemissionen reduzieren und der Teil des CO2-Grenzausgleichs, der sein Haupthindernis beseitigt, die Komplexität der Berechnung (Konzeptpapier Abschnitt 3)"
+        }
+      }
     },
     {
       "from": "public CBAM calculation",
@@ -1345,7 +1351,12 @@
       "name": "income loss",
       "from": "loss",
       "verb": "of",
-      "to": "income"
+      "to": "income",
+      "translations": {
+        "de": {
+          "name": "Einkommensverlust"
+        }
+      }
     },
     {
       "name": "potential income loss",

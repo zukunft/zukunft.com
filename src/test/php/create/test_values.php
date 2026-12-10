@@ -59,6 +59,8 @@ include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'protection_types.php';
 include_once paths::SHARED_TYPES . 'share_types.php';
 include_once paths::SHARED . 'url_var.php';
+include_once html_paths::HELPER . 'config.php';
+include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VALUE . 'value.php';
 include_once html_paths::VALUE . 'value_list.php';
@@ -92,6 +94,8 @@ use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
 use Zukunft\ZukunftCom\main\php\shared\types\share_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
@@ -1029,6 +1033,20 @@ class test_values extends test_objects
     {
         $tl = new test_lib();
         return $tl->list_to_ui($this->value_list_solution_prio(), [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * @return phrase_list_ui the phrases of the ranking values as api/phraseList sends them by their ids for a page in
+     *         another language: each with test_phrases::RENAMED_SUFFIX behind its name, but with the same id
+     */
+    function phrase_list_solution_prio_renamed_ui(): phrase_list_ui
+    {
+        // the phrases of a value list of their own, so that no other test object gets the renamed names
+        $lst = $this->value_list_solution_prio_ui()->phrase_list();
+        foreach ($lst->lst() as $phr) {
+            $phr->set_name($phr->name() . test_phrases::RENAMED_SUFFIX);
+        }
+        return $lst;
     }
 
     /**
@@ -2201,6 +2219,17 @@ class test_values extends test_objects
         // set directly like value_list_config_start_intro, because add() skips a value without a group name
         $lst->set_lst($val_lst);
         return $lst;
+    }
+
+    /**
+     * @param string $text the description of the pinned start view itself, '' for a config without it
+     * @param string $text_de the description of the pinned start view below the code id of German
+     * @return config_ui the frontend config with the explanation of the start view (see value_list_config_start_intro_de)
+     */
+    function config_start_intro_de_ui(string $text, string $text_de): config_ui
+    {
+        $lst = $this->value_list_config_start_intro_de($text, $text_de);
+        return new config_ui($lst->api_json([api_types::INCL_PHRASES]));
     }
 
     /**

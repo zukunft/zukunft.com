@@ -1033,9 +1033,18 @@ phrase of a number with a phrase of the related list uses the phrase id, never t
 phrase ids (`phrase_list::column_ids`, `calculator::table_column_ids`), `column_tier` takes the id of the column and
 of its units, `column_phrases` is keyed by the id, the rows and the phrase columns are found by `child_ids` and
 `row_ids`, and a chart or a sort order names its column by the phrase, whose id selects the column of the model
-(`table_model::col_phr_ids`). The names shown stay the ones of each answer: a value column and a row are named by the
-numbers, a phrase column by the related list. A comparison within the related list (e.g. the column chain of
-`definition_order`) may still use the name, because one answer names every phrase in one language.
+(`table_model::col_phr_ids`). A comparison within the related list (e.g. the column chain of `definition_order`) may
+still use the name, because one answer names every phrase in one language.
+
+A page in another language loads the phrases of the numbers once more with one `api/phraseList` call by their ids,
+which the backend translates (`value_list::load_lan_phrases`, `cfg/phrase/phrase_list::translate`). Only the display
+uses them: `table_model::shown` gives the phrase of the page language with the id of a phrase of a number for the row
+labels, the phrase cells, the column headers and their units, the table header, the csv, the column menu and the
+labels of the charts (`table_model::row_name` for a row key). The checks of a phrase of a number by its name in the
+default language (the assumed mark, the confidence, the variance bounds, the scaling) keep the phrases of
+`api/valueList`. A unit of a column header is named without its qualifier in brackets, e.g. "Billion" for the scaling
+"Billion (Skalierung)", because the column names a number (`phrase::name_link_short`); the full name is the tooltip.
+The plural of a header and of a chart title is guessed for the default language only.
 
 ## The simple table and its versions in the edit menu
 

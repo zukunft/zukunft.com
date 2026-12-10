@@ -252,7 +252,7 @@ sides, so a caller must call `load_phrases` first, as `api/valueList` and `api/r
 
 ## own sorting of a further unit column
 
-`table_model::col_id_of_name` returns no id for the further column of the same phrase in another unit
+`table_model::col_id_of_phrase` returns no id for the further column of the same phrase in another unit
 (e.g. `potential gain` in htp next to `potential gain` in EUR), because the url names a column by its phrase
 id; so an own sorting `numeric descending of potential gain in htp` of a table that also shows the gain in EUR
 is ignored with `TABLE_ORDER_UNKNOWN`. The populism solutions sort by the gain in EUR, which is the first unit,
@@ -266,7 +266,7 @@ annual damage of `problem_populism.json`, the gain in htp the long run share, so
 time horizon.
 
 A solution whose numbers name its link, e.g. "civic education (populism solution)", is a row of the table by
-`phrase_list::row_names`; the row column then shows the name of the link and not "civic education". Show the
+`phrase_list::row_ids`; the row column then shows the name of the link and not "civic education". Show the
 "from" side of a link whose "to" side is the page phrase, like `value_list::column_head` does for a column.
 
 ## table editor sample data
@@ -573,6 +573,22 @@ the triple list (`ui_list::triples_of_types`) shows every triple of a type and n
 gap of the triple list: each list shows all its triples, because there is no view yet for the "… and n more" tail to link to, so the short, more and all versions of the list are still missing
 
 the form of the phrase selector of the editors reuses the component type `process_catch_button_refresh`, because it already shows a page again with the entered values; a generic name for the type (e.g. `button_refresh`) is the developer's decision; the unknown-name path of `frontend::url_with_selected_phrase` asks the backend and has no unit test yet
+
+### the tier of a phrase data answer by its code id
+
+`web/phrase/phrase_list::side_code_id` finds the tier of a column definition by its code id, but falls back to the
+English name of the tier (`triples::SYSTEM_TIER_CODE_IDS`), because the phrase data answer names the sides of a triple
+only: `cfg/export/phrase_data::with_ids` sends no code id and `web/phrase/phrase_data::phrase_json` reads none, so a
+tier of a phrase data answer in another language is no tier; the fix sends the code id of a side, then a new sample
+next to the hand-made `api/phrase_data/phrase_data_portfolio_split.json` (which may not be changed) has the code ids
+and the fallback by name is removed (review point 1 of the log `docs/llm/log/2026-12-10_table_join_by_id.md`)
+
+### the English description of solution
+
+the English description of the word "solution" in `solution_prio.json` (and in `start_page/problem_global_warming.json`)
+is "a homogeneous mixture of a solute dissolved in a solvent", the solution of chemistry, while the German one now names
+the measure that solves a problem; the api fixtures `api/phrase_list/phrase_list_without_link_datalist.json` and
+`phrase_list_without_link_by_verb_id.json` hold the English text, so the developer changes it with these fixtures
 
 ### pinned views of the start page
 

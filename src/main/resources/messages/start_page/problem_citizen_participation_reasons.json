@@ -312,7 +312,13 @@
       "from": "misallocation",
       "verb": "of",
       "to": "budget",
-      "description": "a public budget that is spent on other purposes than the citizens would choose, e.g. less on health and sanitation"
+      "description": "a public budget that is spent on other purposes than the citizens would choose, e.g. less on health and sanitation",
+      "translations": {
+        "de": {
+          "name": "Fehlallokation des Budgets",
+          "description": "ein öffentliches Budget, das für andere Zwecke ausgegeben wird, als die Bürger wählen würden, z. B. weniger für Gesundheit und Sanitärversorgung"
+        }
+      }
     },
     {
       "name": "budget share",

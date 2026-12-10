@@ -1125,6 +1125,25 @@ class test_base
     }
 
     /**
+     * check that the frontend message does not report the given message id, e.g. no missing chart column
+     *
+     * unlike assert_false the failure shows the text of the message, so that the reported problem can be seen
+     *
+     * @param string $msg (unique) description of the test
+     * @param user_message_ui $usr_msg the frontend message collected during the test
+     * @param msg_id $id the id of the message that must not be reported
+     * @return bool true if the message id has not been reported
+     */
+    function assert_msg_id_not(string $msg, user_message_ui $usr_msg, msg_id $id): bool
+    {
+        $result = true;
+        if ($usr_msg->has_msg_id($id)) {
+            $result = $this->assert_dsp($msg, false, $id->value . ' not reported', $usr_msg->text(), '');
+        }
+        return $result;
+    }
+
+    /**
      * check that a call reports the expected internal error on its message, which is then neither written to the
      * system log nor counted as an internal error of the test run (see Message::log_test_only)
      *
