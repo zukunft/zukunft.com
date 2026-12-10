@@ -1,0 +1,70 @@
+---
+# gets a Let's Encrypt certificate with certbot and its apache plugin, which also adds the https vhost
+# and the redirect from http; needs the dns name pointing to this server and the ports 80 and 443 open
+- name: Check the settings of the certificate
+  ansible.builtin.assert:
+    that:
+      - zukunft_certbot_domains | length > 0
+      - zukunft_certbot_email | length > 0
+    fail_msg: "certbot needs a domain name (zukunft_this_url or zukunft_certbot_domains) and a mail (zukunft_certbot_email or zukunft_admin_mail)"
+
+- name: Install certbot and its apache plugin
+  ansible.builtin.apt:
+    name:
+      - certbot
+      - python3-certbot-apache
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+# the apache plugin of certbot finds the vhost by its ServerName
+- name: Set the server name of the default vhost
+  ansible.builtin.lineinfile:
+    path: /etc/apache2/sites-available/000-default.conf
+    regexp: '^\s*#?\s*ServerName\s'
+    insertafter: '^\s*<VirtualHost'
+    line: "\tServerName {{ zukunft_certbot_domains[0] }}"
+  notify: Reload apache
+
+- name: Activate the server name
+  ansible.builtin.meta: flush_handlers
+
+- name: Get the certificate and set up https
+  ansible.builtin.command: >-
+    certbot --apache --non-interactive --agree-tos
+    --cert-name {{ zukunft_certbot_domains[0] }}
+    {% for d in zukunft_certbot_domains %}-d {{ d }} {% endfor %}
+    --email {{ zukunft_certbot_email }}
+    --no-redirect
+    {% if zukunft_certbot_staging %}--test-cert{% endif %}
+  args:
+    creates: "/etc/letsencrypt/live/{{ zukunft_certbot_domains[0] }}/fullchain.pem"
+
+# the redirect is written into the existing http vhost after certbot has run, because certbot would add a
+# second *:80 vhost to the le-ssl file, which apache loads after 000-default.conf and so never uses;
+# it must come after certbot, because certbot copies the http vhost for https and would copy the redirect too
+- name: Enable the rewrite module
+  community.general.apache2_module:
+    name: rewrite
+    state: present
+  when: zukunft_certbot_redirect
+  notify: Reload apache
+
+- name: Redirect http to https in the default vhost
+  ansible.builtin.blockinfile:
+    path: /etc/apache2/sites-available/000-default.conf
+    marker: "\t# {mark} zukunft.com http to https"
+    insertbefore: '^\s*</VirtualHost>'
+    block: |
+          RewriteEngine on
+          RewriteCond %{HTTPS} off
+          RewriteRule ^ https://{{ zukunft_certbot_domains[0] }}%{REQUEST_URI} [END,NE,R=permanent]
+    state: "{{ 'present' if zukunft_certbot_redirect else 'absent' }}"
+  notify: Reload apache
+
+# the Debian package renews with a systemd timer; the apache reload is done by the apache plugin
+- name: Enable the automatic renewal
+  ansible.builtin.systemd:
+    name: certbot.timer
+    enabled: true
+    state: started
