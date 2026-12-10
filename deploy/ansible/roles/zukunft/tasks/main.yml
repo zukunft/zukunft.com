@@ -30,6 +30,11 @@
   when: zukunft_manage_apache
   tags: [zukunft, zukunft_apache]
 
+- name: Get the https certificate with certbot
+  ansible.builtin.import_tasks: certbot.yml
+  when: zukunft_manage_certbot
+  tags: [zukunft, zukunft_certbot]
+
 - name: Create the tables and the initial users
   ansible.builtin.import_tasks: setup.yml
   tags: [zukunft, zukunft_setup]

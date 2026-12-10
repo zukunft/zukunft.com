@@ -11,6 +11,8 @@ zukunft_manage_packages: true
 zukunft_manage_database: true
 zukunft_manage_apache: true
 zukunft_manage_jobs: true
+# true to get a Let's Encrypt certificate with certbot (tasks/certbot.yml); false if the provider manages https
+zukunft_manage_certbot: false
 
 # the php extensions of composer.json and the tools of the install
 zukunft_packages:
@@ -91,3 +93,11 @@ zukunft_signup_mail: ""
 zukunft_signup_mail_host: ""
 zukunft_signup_mail_port: 587
 zukunft_signup_mail_user: ""
+
+# the certificate of certbot: the domains (the first is the certificate name), the contact mail for expiry
+# notices and true for the test certificates of the staging server, which browsers do not trust
+zukunft_certbot_domains: ["{{ zukunft_this_url | urlsplit('hostname') }}"]
+zukunft_certbot_email: "{{ zukunft_admin_mail }}"
+zukunft_certbot_staging: false
+# true to redirect http to https (a 301 rewrite that the role adds to the default http vhost)
+zukunft_certbot_redirect: true

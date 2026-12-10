@@ -35,3 +35,12 @@
     regexp: '^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*'
     replace: '\1='
   no_log: true
+
+# the web user must be able to read the .env, otherwise the program silently uses its defaults
+# (127.0.0.1 and the password change_me) and cannot connect to the database
+- name: Keep the .env readable for the web user only
+  ansible.builtin.file:
+    path: "{{ zukunft_www_root | dirname }}/.env"
+    owner: root
+    group: "{{ zukunft_web_user }}"
+    mode: "0640"
