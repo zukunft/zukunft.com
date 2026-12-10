@@ -93,6 +93,7 @@ include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_ENUM . 'foaf_direction.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'table_forms.php';
 
 use Closure;
@@ -144,6 +145,7 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -153,7 +155,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 class ui_list extends ui_base
 {
 
-    // the names of the config text value with the explanation of the start view (start_intro)
+    // the names of the config text value with the explanation of the start view (start_intro_text)
     const array START_INTRO_NAMES = [triples::PINNED_VIEWS, triples::PINNED_START_VIEW, words::DESCRIPTION];
 
     // the steps of a table with related columns, each booked with its own time next to the component type in the
@@ -1700,8 +1702,8 @@ class ui_list extends ui_base
      * @param bool $value_rows_only true to leave out the rows without a number (see value_list)
      * @param phrase_list|null $add_lst phrases that only the cells need, e.g. the list children
      *                                  that ", ..." counts; null if the cached phrases are enough
-     * @param array $col_names the own column phrase names of the table, e.g. lifetime and annual
-     *                         of a use case page; empty for the system column tiers
+     * @param array $col_ids the own column phrase ids of the table, e.g. of lifetime and annual
+     *                       of a use case page; empty for the system column tiers
      * @param api_type_list $typ_lst with api_types::LOAD_PER_PHRASE the missing operands are loaded with a call per phrase instead of one paged call
      * @param string $intro_html the html code of an explanation below the header and above the table or the charts
      *                           e.g. of the global problems of the start view (start_intro), '' for none
@@ -1719,7 +1721,7 @@ class ui_list extends ui_base
         bool                                   $with_variance = true,
         bool                                   $value_rows_only = false,
         ?phrase_list                           $add_lst = null,
-        array                                  $col_names = [],
+        array                                  $col_ids = [],
         api_type_list                          $typ_lst = new api_type_list(),
         string                                 $intro_html = ''
     ): string
@@ -1739,10 +1741,10 @@ class ui_list extends ui_base
             $val_lst = $this->html_step(self::STEP_TABLE_NUMBERS, fn() => $this->table_numbers($dbo, $msg, $dto));
             log_debug('values of the table loaded', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
             // the own columns of the table of the table editor; the grid of the start page has fixed columns
-            if ($col_names == [] and !$col_values_only and $dto != null) {
-                $col_names = $this->html_step(self::STEP_TABLE_COLUMNS, function () use ($dbo, $dto, $msg) {
+            if ($col_ids == [] and !$col_values_only and $dto != null) {
+                $col_ids = $this->html_step(self::STEP_TABLE_COLUMNS, function () use ($dbo, $dto, $msg) {
                     $this->add_table_definition($dbo->phrase(), $dto, $msg);
-                    return new calculator($dbo->phrase(), $dto->phr_lst)->table_columns();
+                    return new calculator($dbo->phrase(), $dto->phr_lst)->table_column_ids();
                 });
                 log_debug('own columns of the table loaded', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
             }
@@ -1780,8 +1782,10 @@ class ui_list extends ui_base
                 }
                 // the time of this message is mainly the merge of the definitions into the request cache
                 log_debug('column and sort definitions added', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
-                // own columns of the table win, so that they never show up in other tables
-                $col_order = $col_names ?: ($dto?->phr_lst?->column_names() ?? []);
+                // own columns of the table win, so that they never show up in other tables; the columns are named by
+                // the phrase id, because the api sends the numbers in the default language and the definitions in
+                // the language of the page
+                $col_order = $col_ids ?: ($dto?->phr_lst?->column_ids() ?? []);
                 log_debug('column order of ' . count($col_order) . ' columns', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
                 // the "as" entry of the edit menu says whether the rows are shown as a table,
                 // as the default charts of the table or as both
@@ -1874,7 +1878,7 @@ class ui_list extends ui_base
      * @param value_list $tbl_lst the values of the table
      * @param user_message $msg to report a chart that the table cannot draw
      * @param phrase_list $phr_lst the phrases of the page e.g. "global problem"
-     * @param array $col_order the defined column phrase names, the most important column first
+     * @param array $col_order the defined column phrase ids, the most important column first
      * @param phrase_list|null $rel_lst the phrases related to the page phrase with the definitions
      * @param array $url_array the url parameters of the page that shows the charts
      * @param bool $col_values_only true to leave out the values that share no column phrase
@@ -1926,7 +1930,7 @@ class ui_list extends ui_base
      */
     private function add_chart_definitions(data_object $dto, user_message $msg): void
     {
-        if ($dto->online and $dto->phr_lst->get_by_name(triples::SYSTEM_CHART_TYPE_DEFAULT, $msg) == null) {
+        if ($dto->online and $dto->phr_lst->get_by_code_id(triples::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID) == null) {
             $chart_lst = new phrase_list();
             if ($chart_lst->load_chart_definitions($msg)) {
                 $dto->add_phrases($chart_lst, $msg);
@@ -1944,7 +1948,7 @@ class ui_list extends ui_base
      */
     private function add_sort_definitions(data_object $dto, user_message $msg): void
     {
-        if ($dto->online and $dto->phr_lst->get_by_name(triples::SYSTEM_SORT_ORDER_DEFAULT, $msg) == null) {
+        if ($dto->online and $dto->phr_lst->get_by_code_id(triples::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID) == null) {
             $sort_lst = new phrase_list();
             if ($sort_lst->load_sort_definitions($msg)) {
                 $dto->add_phrases($sort_lst, $msg);
@@ -7493,10 +7497,11 @@ class ui_list extends ui_base
     ): result_list
     {
         $res_lst = new result_list();
-        $row_names = $ctx_lst?->row_names($dbo->phrase()) ?? [];
-        $row_names[] = $dbo->phrase()->name();
+        // by id, because the api sends the phrases of a result in the default language and the page in its language
+        $row_ids = $ctx_lst?->row_ids($dbo->phrase()) ?? [];
+        $row_ids[] = $dbo->phrase()->id();
         foreach ($dto?->res_lst?->lst() ?? [] as $res) {
-            if (array_intersect($row_names, $res->grp->phr_lst()->names()) != []) {
+            if (array_intersect($row_ids, $res->grp->phr_lst()->ids()) != []) {
                 $res_lst->add_result($res);
             }
         }
@@ -8183,6 +8188,26 @@ class ui_list extends ui_base
     }
 
     /**
+     * the explanation of the start view in the language of the page: the description of its pinned view below the
+     * code id of the language (config.yaml startup > pinned views > problems > de > description), else the one of the
+     * view itself
+     *
+     * @param config|null $cfg the frontend config of the pod with the descriptions
+     * @param string|null $lan the code id of the language of the page e.g. "de", null if the url names none
+     * @param array $lan_codes the code ids of the languages, whose descriptions are never the one of the view itself
+     * @return string|null the text of the explanation or null if the config has none
+     */
+    function start_intro_text(?config $cfg, ?string $lan, array $lan_codes): ?string
+    {
+        $result = null;
+        if ($lan != null and $lan != languages::DEFAULT) {
+            $result = $cfg?->text_by([...self::START_INTRO_NAMES, $lan]);
+        }
+        // the description of a language has the code id of the language as one of its names
+        return $result ?? $cfg?->text_by(self::START_INTRO_NAMES, $lan_codes);
+    }
+
+    /**
      * load all data of the start view table into the request cache, so that the creation of the
      * html needs no backend call: the page phrase, the values and results of its children with
      * their links and the children of the list triples; each part is loaded only once per cache
@@ -8213,7 +8238,8 @@ class ui_list extends ui_base
      * the row column is headed by the phrase that the page phrase is built from ("problem"), and
      * a load by name does not carry that phrase; the triples that link a problem to the page
      * phrase do, so on a cold cache the page phrase is taken from them, and it is kept in the
-     * cache, so that every later component of the page finds it by name
+     * cache, so that every later component of the page finds it by its code id, which is the
+     * same in every language, while the api sends the name in the language of the page
      *
      * @param data_object $dto the request cache, which gets the page phrase and its links
      * @param user_message $msg to report a problem of an api message to the user
@@ -8221,11 +8247,11 @@ class ui_list extends ui_base
      */
     private function start_page_phrase(data_object $dto, user_message $msg): phrase
     {
-        $result = $dto->phr_lst->get_by_name(triples::GLOBAL_PROBLEM, $msg);
+        $result = $dto->phr_lst->get_by_code_id(triples::GLOBAL_PROBLEM_CODE_ID);
         if ($result == null) {
             $child_lst = new phrase_list();
-            if ($child_lst->load_related_by_name(
-                triples::GLOBAL_PROBLEM, foaf_direction::DOWN, $msg)) {
+            if ($child_lst->load_related_by_code_id(
+                triples::GLOBAL_PROBLEM_CODE_ID, foaf_direction::DOWN, $msg)) {
                 $dto->add_phrases($child_lst, $msg);
                 // every child is a triple that links to the page phrase, so the first one
                 // carries it; the sort makes the pick deterministic
@@ -8244,7 +8270,8 @@ class ui_list extends ui_base
         }
         if ($result == null) {
             // no problem is linked to the page phrase, so the table has no row, but the page
-            // phrase itself is still needed to head the empty table
+            // phrase itself is still needed to head the empty table; by name, because the phrase
+            // api has no code id parameter (docs/llm/log/2026-12-10_start_view_code_id.md)
             $result = new phrase();
             $result->load_by_name(triples::GLOBAL_PROBLEM, $msg);
         }
@@ -8274,8 +8301,8 @@ class ui_list extends ui_base
         // triple links to it; without those triples the table finds no value at all
         if ($dto->phr_lst->child_phrases($phr)->is_empty()) {
             $child_lst = new phrase_list();
-            if ($child_lst->load_related_by_name(
-                triples::GLOBAL_PROBLEM, foaf_direction::DOWN, $msg)) {
+            if ($child_lst->load_related_by_code_id(
+                triples::GLOBAL_PROBLEM_CODE_ID, foaf_direction::DOWN, $msg)) {
                 $dto->add_phrases($child_lst, $msg);
             }
         }
@@ -8332,7 +8359,7 @@ class ui_list extends ui_base
     private function start_page_children(data_object $dto, phrase $phr, user_message $msg): phrase_list
     {
         $result = new phrase_list();
-        $lst_phr_lst = $dto->phr_lst->column_list_phrases($dto->phr_lst->column_names());
+        $lst_phr_lst = $dto->phr_lst->column_list_phrases($dto->phr_lst->column_ids());
         foreach ($dto->phr_lst->child_phrases($phr)->lst() as $row_phr) {
             if (!$lst_phr_lst->has_id($row_phr->id())) {
                 $lst_phr_lst->add_phrase($row_phr);
@@ -8364,7 +8391,7 @@ class ui_list extends ui_base
      */
     private function add_column_definitions(data_object $dto, user_message $msg): void
     {
-        if ($dto->online and $dto->phr_lst->column_names() == []) {
+        if ($dto->online and $dto->phr_lst->column_ids() == []) {
             $col_lst = new phrase_list();
             if ($col_lst->load_column_definitions($msg)) {
                 $dto->add_phrases($col_lst, $msg);
@@ -8385,8 +8412,8 @@ class ui_list extends ui_base
     {
         $result = false;
         $col_phr_lst = $dto->phr_lst->column_phrases();
-        foreach ($dto->phr_lst->column_names() as $name) {
-            $col_phr = $col_phr_lst[$name] ?? null;
+        foreach ($dto->phr_lst->column_ids() as $col_id) {
+            $col_phr = $col_phr_lst[$col_id] ?? null;
             if ($col_phr != null and !$dto->phr_lst->child_phrases($col_phr)->is_empty()) {
                 $result = true;
             }

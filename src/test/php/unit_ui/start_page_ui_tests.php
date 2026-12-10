@@ -43,11 +43,14 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'table_forms.php';
 include_once paths::SHARED_HELPER . 'Config.php';
+include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
@@ -61,11 +64,14 @@ include_once test_paths::CREATE . 'test_values.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\library;
+use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
+use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
@@ -85,6 +91,10 @@ class start_page_ui_tests
     const string FILE_NAME = 'start_page';
     // an explanation of the start view like the description of the pinned view of config.yaml
     const string INTRO_TEXT = 'This is a priority list of the biggest global issues to solve.';
+    // the explanation in German like the description below the code id of German of the pinned view of config.yaml
+    const string INTRO_TEXT_DE = 'Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten.';
+    // the code ids of the languages of the frontend type list, whose descriptions are never the one of the view itself
+    const array INTRO_LANGUAGES = [languages::DEFAULT, languages::TRANSLATE];
 
     function run(test_cleanup $t): void
     {
@@ -154,6 +164,26 @@ class start_page_ui_tests
         // negative: without an explanation the page has none, so the snapshots of the selections stay without it
         $test_name = '... but without an explanation none';
         $t->assert_text_not_contains($test_name, $list->start_list($dto_ui, $msg, $table_url), self::INTRO_TEXT);
+
+        // the explanation in the language of the page is the description below the code id of the language
+        $test_name = 'the explanation is in the language of the page';
+        $intro_lst = $t_val->value_list_config_start_intro_de(self::INTRO_TEXT, self::INTRO_TEXT_DE);
+        $intro_cfg = new config_ui($intro_lst->api_json([api_types::INCL_PHRASES]));
+        $intro_de = $list->start_intro_text($intro_cfg, languages::TRANSLATE, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_de, self::INTRO_TEXT_DE);
+        $test_name = '... and in the default language if the page names no language';
+        $intro_en = $list->start_intro_text($intro_cfg, null, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_en, self::INTRO_TEXT);
+        // negative: e.g. a language whose texts are not yet translated shows the text of the view itself
+        $test_name = '... and in the default language if the language has no description';
+        $intro_it = $list->start_intro_text($intro_cfg, languages::EMOTIONAL, self::INTRO_LANGUAGES);
+        $t->assert($test_name, $intro_it, self::INTRO_TEXT);
+        // negative: the description of a language is never the text of the view itself, e.g. if a user has excluded it
+        $test_name = '... but without the text of the view itself a page in the default language has none';
+        $de_lst = $t_val->value_list_config_start_intro_de('', self::INTRO_TEXT_DE);
+        $de_cfg = new config_ui($de_lst->api_json([api_types::INCL_PHRASES]));
+        $intro_none = $list->start_intro_text($de_cfg, null, self::INTRO_LANGUAGES);
+        $t->assert_null($test_name, $intro_none);
     }
 
     /**

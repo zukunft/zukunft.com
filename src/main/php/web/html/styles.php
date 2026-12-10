@@ -62,7 +62,7 @@ class styles
     const string TEXT_DANGER = 'text-danger';
     // a table column of the main tier is hidden on a small screen, one of the minor tier is
     // shown on a wide screen only and one of the marginal tier only on the widest screen
-    // (see triples::SYSTEM_COLUMN_TIERS)
+    // (see triples::SYSTEM_COLUMN_TIER_CODE_IDS)
     const string COL_MAIN = 'd-none d-md-table-cell';
     const string COL_MINOR = 'd-none d-xl-table-cell';
     const string COL_MARGINAL = 'd-none d-xxl-table-cell';

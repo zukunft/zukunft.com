@@ -1,5 +1,98 @@
 # pending - list of planned llm prompts with prio 1
 
+## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
+
+request (2026-12-10): `http://localhost/http/view.php?m=1&dla=table_chart&q=de` does not yet show the table and the
+chart that the English start view shows; translate e.g. the table (problem, potential loss in trillion EUR, solution,
+potential gain in trillion EUR with the rows populism, health, global warming, poverty, disinformation and "... and 8
+more") or at least plan the steps
+
+the cause, found in the code without opening the page (an open point of
+`docs/llm/log/2026-12-09_language_L4c.md`): the start view finds its phrases by the English names of the consts, but
+with `q=de` every api answer has the German names, and the backend name search in a language matches only the German
+name if the phrase has one, so the German start view has no row and no chart:
+
+- the loads by name: `ui_list::start_page_phrase` (`load_related_by_name` and `load_by_name` of
+  `triples::GLOBAL_PROBLEM`, which is "globales Problem" in German), `phrase_list::load_column_definitions`
+  (`triples::SYSTEM_COLUMN`, "Spalte (System)") and `phrase_list::load_chart_definitions` (`triples::SYSTEM_CHART_TYPE`)
+- the comparisons with the loaded names: `$dto->phr_lst->get_by_name(triples::GLOBAL_PROBLEM)` in
+  `ui_list::start_page_phrase`, the column tiers `triples::SYSTEM_COLUMN_TIERS` in `phrase_list::column_tier`,
+  `column_definitions` and `column_phrases` and in `value_list::columns_of_tiers` and `tier_level`, the chart tiers in
+  `phrase_list::chart_definitions` (`tier_members`) and `ui_list::add_chart_definitions`
+
+what exists:
+
+- the api sends the code id of a word and of a triple to the frontend (`triple::api_json_array`), and the system
+  triples of the column and chart tiers have code ids (`triples::SYSTEM_COLUMN_CODE_ID`,
+  `SYSTEM_COLUMN_MAYOR_CODE_ID`, …, `SYSTEM_CHART_TYPE_DEFAULT_CODE_ID`, …); `global problem` has none
+- `api/phraseList` selects the related phrases by id (`url_var::PHRASE`) or by name, not by code id
+- the ui texts follow `q` (`$mtr`), e.g. "... and 8 more" and the tooltip of the chart
+- `solution_prio.json` has German names for 183 of 186 words and 116 of 194 triples (e.g. Populismus, potenzieller
+  Verlust, Billion (Skalierung)), but the 45 files of `messages/start_page/` (6437 named words and triples, e.g. the
+  solution "one-click hide" of `problem_populism.json`) have none; no data file has a translation in it, fr, es, zh
+  or ar
+- the German start page snapshot of `language_ui_tests::run_page_language_pod` (`use_cases/`) is expected without rows
+
+### step 1: the start view finds its phrases by code id in every language
+
+implemented (2026-12-10, log `docs/llm/log/2026-12-10_start_view_code_id.md` with the decisions and the open
+points): the `code_id` parameter of `api/phraseList`, the code id `global_problem` in `base_phrases.json` (its home
+file) and the tiers by code id; still to do: `test/reset_db.php` for the code id, then the runs below with
+`AUTO_UPDATE_TEST_FILES` for the new sql files `triple_by_code_id` and `word_by_code_id`
+
+the plan:
+
+- tests first, each with a negative: in a phrase list with German names and the code ids, the page phrase, the column
+  tiers and the chart tiers are found by their code id; an English name is not found by name in that list, and a
+  phrase without the code id is not taken
+- `global problem` gets the code id `triples::GLOBAL_PROBLEM_CODE_ID` in `solution_prio.json`, which is a system data
+  file (`files::SYSTEM_DATA_FILES`), so the code id is allowed and no id moves
+- the loads select by code id; for the developer to decide: a `code_id` parameter of `api/phraseList` for the
+  related load, or the id of the code id from an earlier load with the existing `url_var::PHRASE`
+- the comparisons use `get_by_code_id` and the code ids of the tiers instead of their names (e.g. a list
+  `triples::SYSTEM_COLUMN_TIER_CODE_IDS` next to `SYSTEM_COLUMN_TIERS`)
+- a fallback of the backend name search to the default name would fix the loads but not the comparisons, so it is not
+  enough alone
+- result: the German start view has the table and the chart, with the German names of `solution_prio.json` and the
+  English names of the `start_page/` files; the German start page snapshot changes, which the developer regenerates
+- runs: `test/test_part.php` with `base_ui_tests`, `language_ui_tests` and `run_start`, then `test/test.php`
+
+### step 2: the German names of the table and the chart
+
+- first: one language in all answers of the page; after step 1 the German start view has rows, but
+  `use_cases/start_page_details_de.html` (2026-12-10) shows the German column headers of the column definitions
+  (`api/phraseList`, in German) beside the English phrase names of the values (`api/valueList` reads them with
+  `cfg/phrase/phrase_list::load_names_by_ids`, a statement without language), and the frontend joins both by name: so
+  only "potenzieller Verlust von Ursache" has numbers, the rows are named by the reason ("GDP per capita change ,
+  populism") and three unknown columns appear ("15-year in GDP percent", "1990-2004 in percent", "5-year in GDP
+  percent"); decided by the developer (2026-12-10): the frontend joins the phrases of the table by id; implemented
+  with the log `docs/llm/log/2026-12-10_table_join_by_id.md`, which lists the open points e.g. the checks of a phrase
+  of a number by its English name, which break once the numbers come in the language of the page
+- the names that the table and the chart show: the problem of each row, its solution with the biggest gain (e.g.
+  "one-click hide"), the column headers, the unit and the scaling; first only these names, as `translations` > `de`
+  of the object in its home file (the first imported file, e.g. `start_page/problem_populism.json`)
+- check with the regenerated `list.csv` that a translation moves no id
+- the header "potential loss in trillion EUR": the German name of the scaling is "Billion (Skalierung)" with its
+  disambiguation, so the developer decides how a header names a scaling in a language (the symbol, or a name
+  without the brackets e.g. "Billionen EUR")
+- fix the German description of "solution" in `solution_prio.json`: it is "ein homogenes Gemisch aus einem Stoff, der
+  in einem Lösungsmittel gelöst ist" (the solution of chemistry) instead of the measure that solves a problem
+- test: the German start view shows "Populismus" and not "populism"
+
+### step 3: the other texts of the German start view
+
+- the explanation below the title (`ui_list::START_INTRO_NAMES`, the description of the pinned start view in
+  `config.yaml`) in the language of the page, e.g. like the name and the tooltip of a pinned view below its language;
+  implemented with the log `docs/llm/log/2026-12-10_table_join_by_id.md`
+- the number format: "5.86" follows the separators of the user settings (`config::thousand_sep`, `number_format`),
+  not the page language; the developer decides whether a German page without user setting shows "5,86"
+- the labels and the title of the chart follow from step 2 and the translation files; check the svg in German
+
+### step 4, later: the other languages and the rest of `start_page/`
+
+- the about 6400 other names of the `start_page/` files in German, and the data of every file in it, fr, es, zh and
+  ar, e.g. by agents in waves like the ui translations of `docs/llm/log/2026-12-09_four_ui_languages.md`
+
 ## static start page in the language of the user
 
 done (2026-12-09, log `docs/llm/log/2026-12-09_static_start_page_language.md` with the decisions of the developer):
@@ -41,6 +134,31 @@ name: "neues CH-KKW"
 
 
 if done remove this prompt from pending.md
+
+#### open points of the review of the uncommitted changes (2026-12-10)
+
+- the static search uses a numeric view id (`html_base::start_search`, `html_base.php:531`): the search field of the
+  static pages is written with `views::WORD_FIND_ID` (`m=107`); signup and login use the code id instead, because, as
+  `start_view_button` itself explains, a re-pin can change view ids; after such a re-pin, all seven `index*.html` would
+  open the wrong view until the next run; `m=word_find` would be consistent
+- the single-language short urls open the English view: `akw`, `nucleaire` and `nucleare` contain the same redirect
+  as `nnp`, with no `q=de` / `q=fr` / `q=it`, so zukunft.com/akw shows the NPP vote in English; if a short url that
+  belongs to one language should keep that language, `run_pinned_views` (`system_views_read_tests.php:668`) would add
+  it; for the developer to decide
+- About is not translated from the static pages: the About link on the non-English pages opens in the session
+  language; the test "... but not About" (`base_ui_tests.php:783`) records this as a known gap; the intro link to
+  `docs.php` has the same gap (see the open points of the static start page above)
+- two consts for US English: `system_views_read_tests::LANGUAGE_US_ENGLISH` (`:222`) now duplicates
+  `languages::US_ENGLISH`
+- test block order (`coding.md`): in `base_ui_tests.php:769` `$lan_de` is set before the block's `$test_name`, and in
+  `base_ui_tests.php:1227` and `:2636` `$ui_sys->lan` is restored after the assert
+- outdated comments that still mention message ids for pinned views, which they no longer have:
+  `test_base.php:2248` ("e.g. startup_pinned_views_pv_name") and `system_views_read_tests.php:731` ("so the id of a
+  new pinned view follows from config.yaml")
+- the open point above of the German NPP name "neues CH-AKW" below `nnp > de` is outdated: `nnp` no longer lists
+  German, and `akw` already has "neues CH-KKW"
+- `pending_prio_2.md` "the Arabic pages are written left to right" says `view.php?l=ar`, but the url var is `q`; that
+  section and "the English title of the confirm forms of a change and a delete" also leave out `ar.yaml`
 
 **next prompt**
 

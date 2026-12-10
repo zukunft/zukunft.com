@@ -285,7 +285,7 @@ zukunft.com:
             sys-conf-value: "To be able to change data in this version {version}, please"
             tooltip-comment: "the text above the signup and the login button of the start page (index.html); {version} is replaced by the version of version.txt"
           pinned views:
-            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name and the tooltip in English in the view itself and in each other language below its code id"
+            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
             problems:
               languages: "en, de, it, fr, es, zh, ar"
               url: "/http/view.php?m=1&dla=table_chart"
@@ -297,21 +297,27 @@ zukunft.com:
               de:
                 name: "Globale Probleme"
                 tooltip: "die globalen Probleme, die voraussichtlich die Schäden verursachen, mit der vorgeschlagenen Lösung des Problems"
+                description: "Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
               it:
                 name: "Problemi globali"
                 tooltip: "i problemi globali che si prevede causino i danni, con la soluzione proposta per risolvere il problema"
+                description: "Questo è un elenco di priorità dei maggiori problemi globali da risolvere. Se ritiene che questo elenco non sia corretto, può modificare le ipotesi alla base approfondendo i calcoli e cambiando i numeri. Al momento deve prima effettuare l'accesso, in modo che la Sua ipotesi possa essere salvata senza influenzare direttamente l'elenco per gli altri utenti. Se ritiene che l'elenco sia corretto, il suggerimento è di aiutare a risolvere i problemi con le soluzioni proposte."
               fr:
                 name: "Problèmes mondiaux"
                 tooltip: "les problèmes mondiaux qui devraient causer les dommages, avec la solution proposée pour résoudre le problème"
+                description: "Ceci est une liste de priorités des plus grands problèmes mondiaux à résoudre. Si vous pensez que cette liste n'est pas correcte, vous pouvez ajuster les hypothèses sous-jacentes en examinant les calculs de plus près et en modifiant les chiffres. Pour le moment, vous devez d'abord vous connecter, afin que votre hypothèse puisse être enregistrée sans influencer directement la liste des autres utilisateurs. Si vous pensez que la liste est correcte, nous vous suggérons d'aider à résoudre les problèmes avec les solutions proposées."
               es:
                 name: "Problemas globales"
                 tooltip: "los problemas globales que se prevé que causen los daños, con la solución propuesta para resolver el problema"
+                description: "Esta es una lista de prioridades de los mayores problemas globales por resolver. Si cree que esta lista no es correcta, puede ajustar las hipótesis subyacentes examinando los cálculos con más detalle y cambiando los números. Por el momento, primero debe iniciar sesión para que su hipótesis pueda guardarse sin influir directamente en la lista de los demás usuarios. Si cree que la lista es correcta, le sugerimos que ayude a resolver los problemas con las soluciones propuestas."
               zh:
                 name: "全球性问题"
                 tooltip: "预计会造成损害的全球性问题，以及解决这些问题的建议方案"
+                description: "这是一份需要解决的最大全球性问题的优先级列表。如果您认为这份列表不正确，可以深入查看计算过程并修改数字，以调整其背后的假设。目前您需要先登录，这样您的假设才能被保存，而不会直接影响其他用户看到的列表。如果您认为这份列表没有问题，建议您通过所建议的解决方案帮助解决这些问题。"
               ar:
                 name: "المشكلات العالمية"
                 tooltip: "المشكلات العالمية التي يُتوقع أن تسبب الأضرار، مع الحل المقترح لحل المشكلة"
+                description: "هذه قائمة أولويات بأكبر المشكلات العالمية التي يجب حلها. إذا كنت تعتقد أن هذه القائمة غير صحيحة، يمكنك تعديل الافتراضات التي تقوم عليها من خلال التعمق في الحسابات وتغيير الأرقام. في الوقت الحالي، عليك تسجيل الدخول أولًا حتى يمكن حفظ افتراضك دون التأثير المباشر على القائمة بالنسبة للمستخدمين الآخرين. إذا كنت تعتقد أن القائمة صحيحة، فإننا نقترح عليك المساعدة في حل هذه المشكلات بالحلول المقترحة."
             pv:
               languages: "en, de, it, fr, es, zh, ar"
               url: ""

@@ -279,6 +279,13 @@ class language_tests
         $url = $html->url_back(views::START_ID);
         $target = $t->file('unit/language/header_select_list.html');
         $t->assert_html($test_name, $ui_lst->select_list_item($url), $target);
+        // e.g. to leave out the texts of the languages of a config value (ui_list::start_intro_text)
+        $test_name = 'the frontend language list has the code ids of its languages';
+        $code_ids = $ui_lst->code_ids();
+        $t->assert_contains($test_name, $code_ids, [languages::DEFAULT, languages::TRANSLATE]);
+        $test_name = '... and an empty list has none';
+        $no_code_ids = new language_list()->code_ids();
+        $t->assert($test_name, $no_code_ids, []);
 
 
         // start the test section (ts)

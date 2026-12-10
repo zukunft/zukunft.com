@@ -68,8 +68,11 @@ class triples
     const string FOR_CALCULATOR = 'for calculator';
     const string FORMULA_LIST = 'formula list';
     const string FUTURE_PERCENT = 'future percent';
-    // the start page lists the children of this triple, so the frontend needs its name
+    // the start page lists the children of this triple; the frontend selects it by its code id,
+    // because the api sends its name in the language of the page e.g. "globales Problem"
     const string GLOBAL_PROBLEM = 'global problem';
+    // TODO Prio 1 this is an absolute one time exception: all other pinned views should use the language specific phrase name
+    const string GLOBAL_PROBLEM_CODE_ID = 'global_problem';
     // config key: the decimals of a percent to which a split of shares is rounded down (config.yaml number format > high round)
     const string HIGH_ROUND = 'high round';
     const string INCREASE_LIST = 'increase list';
@@ -176,12 +179,13 @@ class triples
     const string SYSTEM_COLUMN_MARGINAL = 'marginal column (system)';
     const string SYSTEM_COLUMN_MARGINAL_CODE_ID = 'system_column_marginal';
 
-    // the column tiers in the order they are shown, widest priority first
-    const array SYSTEM_COLUMN_TIERS = [
-        self::SYSTEM_COLUMN_MAYOR,
-        self::SYSTEM_COLUMN_MAIN,
-        self::SYSTEM_COLUMN_MINOR,
-        self::SYSTEM_COLUMN_MARGINAL,
+    // the code ids of the column tiers in the order they are shown, widest priority first; by code id,
+    // because the api sends the names in the language of the page e.g. "wichtige Spalte (System)"
+    const array SYSTEM_COLUMN_TIER_CODE_IDS = [
+        self::SYSTEM_COLUMN_MAYOR_CODE_ID,
+        self::SYSTEM_COLUMN_MAIN_CODE_ID,
+        self::SYSTEM_COLUMN_MINOR_CODE_ID,
+        self::SYSTEM_COLUMN_MARGINAL_CODE_ID,
     ];
     // the charts of a table, defined in solution_prio.json like the column tiers: a chart is a
     // triple "<chart type> of <column>" e.g. "range bars of potential loss", or for two columns
@@ -198,6 +202,19 @@ class triples
     // which are shown instead of the default charts
     const string SYSTEM_CHART_TYPE_MAYOR = 'mayor chart type (system)';
     const string SYSTEM_CHART_TYPE_MAYOR_CODE_ID = 'system_chart_type_mayor';
+    // the code ids of the column, chart and sort tiers by their name in the default language, for a
+    // tier without code id e.g. of the phrase data answer, which names the sides of a triple only;
+    // a tier with a name in another language is found by its code id only (see phrase_list::side_code_id)
+    const array SYSTEM_TIER_CODE_IDS = [
+        self::SYSTEM_COLUMN_MAYOR => self::SYSTEM_COLUMN_MAYOR_CODE_ID,
+        self::SYSTEM_COLUMN_MAIN => self::SYSTEM_COLUMN_MAIN_CODE_ID,
+        self::SYSTEM_COLUMN_MINOR => self::SYSTEM_COLUMN_MINOR_CODE_ID,
+        self::SYSTEM_COLUMN_MARGINAL => self::SYSTEM_COLUMN_MARGINAL_CODE_ID,
+        self::SYSTEM_CHART_TYPE_DEFAULT => self::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID,
+        self::SYSTEM_CHART_TYPE_ALTERNATIVE => self::SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID,
+        self::SYSTEM_CHART_TYPE_MAYOR => self::SYSTEM_CHART_TYPE_MAYOR_CODE_ID,
+        self::SYSTEM_SORT_ORDER_DEFAULT => self::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID,
+    ];
     // the default sort orders of a table, defined in solution_prio.json like the charts: an
     // order is a triple "<condition> of <column>" e.g. "numeric descending of potential loss",
     // where the condition word carries the table_orders value as its code id, and is assigned

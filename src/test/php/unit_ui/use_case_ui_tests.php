@@ -2354,16 +2354,16 @@ class use_case_ui_tests
 
         $t->subheader($ts . 'table editor');
         $test_name = 'a table has its own columns in their order';
-        $t->assert($test_name, $calc->table_columns(), [word_names::YEAR_2020, word_names::YEAR_2019]);
+        $t->assert($test_name, $calc->table_column_ids(), [word_names::YEAR_2020_ID, word_names::YEAR_2019_ID]);
         $test_name = '... and its own sorting';
         $sorts = $calc->table_sorts();
         $t->assert($test_name, $sorts[0]?->name(), triple_names::TABLE_SORT_ORDER);
         // negative: a definition is only valid for its own phrase, not for the phrase it is built from
         $test_name = '... but another phrase has none';
-        $t->assert($test_name, $calc_base->table_columns(), []);
+        $t->assert($test_name, $calc_base->table_column_ids(), []);
         $t->assert($test_name, $calc_base->table_sorts(), []);
         $test_name = '... and a table without a definition too';
-        $t->assert($test_name, new calculator($zh_city->phrase(), $no_def_lst)->table_columns(), []);
+        $t->assert($test_name, new calculator($zh_city->phrase(), $no_def_lst)->table_column_ids(), []);
 
         $editor_html = $page->table_editor($zh_city, $msg, $dto);
         $test_name = 'the table editor loads its script';

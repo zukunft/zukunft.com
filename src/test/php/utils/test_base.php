@@ -2240,8 +2240,9 @@ class test_base
         return str_replace($relative, $absolute, $html);
     }
 
-    // the fields of a pinned view of config.yaml that the start page shows, so each language of the view has them
-    const array PINNED_VIEW_TEXTS = [words::NAME, words::TOOLTIP];
+    // the fields of a pinned view of config.yaml that the start page or the view shows, so each language of the view
+    // has them, e.g. the description that the start view shows above its table
+    const array PINNED_VIEW_TEXTS = [words::NAME, words::TOOLTIP, words::DESCRIPTION];
     // the separator of the code ids of the languages of a pinned view e.g. "en, de"
     const string PIN_LANGUAGE_SEP = ',';
     // the message id of a text of the start page is its config.yaml key path below startup joined by this char,
@@ -2261,7 +2262,8 @@ class test_base
     /**
      * @param array $pin_lst the pinned views by url name e.g. of pinned_views_active()
      * @param string $lan the code id of the language of the start page e.g. "de"
-     * @return array the pinned views that list the language, each with its name and its tooltip in the language
+     * @return array the pinned views that list the language, each with its name, its tooltip and its description in
+     *               the language
      */
     function pinned_views_in(array $pin_lst, string $lan): array
     {
@@ -2309,7 +2311,8 @@ class test_base
      *
      * @param array $pin_lst the pinned views by url name e.g. of pinned_views_all()
      * @return array a line per pinned view without a language, per listed language without its name or without the
-     *               tooltip that another listed language has, and per block of texts of a language that it does not list
+     *               tooltip or the description that another listed language has, and per block of texts of a language
+     *               that it does not list
      */
     function pinned_view_language_diff(array $pin_lst): array
     {
@@ -2352,8 +2355,8 @@ class test_base
     /**
      * @param array $pin a pinned view of config.yaml
      * @param array $lan_lst the code ids of its languages e.g. of pin_languages()
-     * @return array per listed language without the name, or without the tooltip that another listed language has,
-     *               the field and the language e.g. "name in de"
+     * @return array per listed language without the name, or without the tooltip or the description that another listed
+     *               language has, the field and the language e.g. "name in de"
      */
     private function pin_missing_texts(array $pin, array $lan_lst): array
     {
@@ -2364,7 +2367,7 @@ class test_base
                 $texts[$lan] = $this->pin_text($pin, $field, $lan);
             }
             $missing = array_keys($texts, '', true);
-            // a link needs its name, but a pinned view may have no tooltip in any language
+            // a link needs its name, but a pinned view may have no tooltip and no description in any language
             if ($field == words::NAME or count($missing) < count($texts)) {
                 foreach ($missing as $lan) {
                     $result[] = $field . ' in ' . $lan;

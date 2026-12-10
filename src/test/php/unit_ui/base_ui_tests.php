@@ -146,12 +146,13 @@ class base_ui_tests
 {
     // the German static start page, which the footer link "Deutsch" of index.html opens
     const string START_PAGE_FILE_DE = 'index_de.html';
-    // a pinned view of the English and the German start page with its German name, its tooltip of one language only
-    // and its name in Italian, which it does not list
+    // a pinned view of the English and the German start page with its German name, its tooltip and its description of
+    // one language only and its name in Italian, which it does not list
     const string PIN_LANGUAGES = languages::DEFAULT . ', ' . languages::TRANSLATE;
     const string PIN_NAME_DE = 'Rechner';
     const string PIN_NAME_IT = 'Calcolatore';
     const string PIN_TOOLTIP = 'calculate with words';
+    const string PIN_DESCRIPTION = 'calculate the numbers of a phrase with its formulas';
     // the url name of a second pinned view of the German start page e.g. of the NPP vote
     const string PIN_URL_NAME_DE = 'akw';
     // the texts of the English static start page that the test run keeps and two of their German translations
@@ -607,6 +608,11 @@ class base_ui_tests
         $pin_tip_en = [triples::PINNED_START_VIEW => $pin_en_de + [words::TOOLTIP => self::PIN_TOOLTIP]];
         $diff = implode(', ', $t->pinned_view_language_diff($pin_tip_en));
         $t->assert_text_contains($test_name, $diff, words::TOOLTIP . ' in ' . languages::TRANSLATE);
+        // e.g. the explanation of the start view above its table would else be English on the German start view
+        $test_name = '... and without the description of another language';
+        $pin_desc_en = [triples::PINNED_START_VIEW => $pin_en_de + [words::DESCRIPTION => self::PIN_DESCRIPTION]];
+        $diff = implode(', ', $t->pinned_view_language_diff($pin_desc_en));
+        $t->assert_text_contains($test_name, $diff, words::DESCRIPTION . ' in ' . languages::TRANSLATE);
         // negative: a pinned view may have no tooltip in any language
         $test_name = '... but not a tooltip that no language has';
         $diff_lst = $t->pinned_view_language_diff([triples::PINNED_START_VIEW => $pin_en_de]);

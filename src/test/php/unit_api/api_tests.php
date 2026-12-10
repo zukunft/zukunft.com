@@ -236,6 +236,28 @@ class api_tests
         // the phrases used as the to side of the "is a" triples, each once, e.g. to define a word as one of them
         $up_par = [url_var::DIRECTION => foaf_direction::UP->value];
         $t->assert_api_get_list(phrase_list::class, verbs::IS_ID, url_var::VERB, '', false, $up_par);
+        // the start view selects the related phrases of a system phrase by its code id, because the api sends the
+        // names in the language of the page; compared by the names, because the related phrases change with the data
+        $test_name = 'the phrase list api selects the related phrases of a code id';
+        $both_par = [url_var::DIRECTION => foaf_direction::BOTH->value];
+        $by_code_id = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER_CODE_ID, url_var::CODE_ID, $both_par);
+        $t->assert_contains($test_name, array_column($by_code_id ?? [], json_fields::NAME),
+            [triples::SYSTEM_SORT_ORDER_DEFAULT]);
+        // sorted, because the two answers are two database reads
+        $test_name = '... the same as of the name';
+        $by_name = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::NAME, $both_par);
+        $code_id_names = array_column($by_code_id ?? [], json_fields::NAME);
+        sort($code_id_names);
+        $name_names = array_column($by_name ?? [], json_fields::NAME);
+        sort($name_names);
+        $t->assert($test_name, $code_id_names, $name_names);
+        // negative: the name is no code id
+        $test_name = '... but none of the name as code id';
+        $by_name_as_code_id = $t->assert_result_api_get_list(
+            phrase_list::class, triples::SYSTEM_SORT_ORDER, url_var::CODE_ID, $both_par);
+        $t->assert($test_name, array_column($by_name_as_code_id ?? [], json_fields::NAME), []);
         $t->assert_api_get_list(term_list::class, [word_names::MATH_ID, triple_names::MATH_CONST_ID * -1, verbs::NOT_SET_ID * 2, formula_names::SCALE_TO_SEC_ID * -2]);
         $t->assert_api_get_list(formula_list::class, [formula_names::SCALE_TO_SEC_ID]);
         // the phrases assigned to a formula e.g. "minute" of "scale minute to sec" for the formula page

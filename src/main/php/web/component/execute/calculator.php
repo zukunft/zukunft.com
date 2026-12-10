@@ -267,11 +267,12 @@ class calculator
     }
 
     /**
-     * @return array the names of the own columns of the table of the page phrase in their order, empty if the table uses the columns of all tables
+     * @return array the phrase ids of the own columns of the table of the page phrase in their order, empty if the
+     *               table uses the columns of all tables; ids, because the table joins the phrases of the numbers by id
      */
-    function table_columns(): array
+    function table_column_ids(): array
     {
-        return array_map(fn(phrase $col) => $col->name(), $this->table_column_phrases());
+        return array_map(fn(phrase $col) => $col->id(), $this->table_column_phrases());
     }
 
     /**
