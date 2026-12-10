@@ -1941,3 +1941,11 @@ messages:
   import_translation_default_language: "The translation of \"z$VarObjName$z\" to z$VarLanguage$z is not imported, because z$VarLanguage$z is the language of the name and description of the object itself; please set the texts there and remove this translation."
   import_translation_field_not_allowed: "The field \"z$VarFieldName$z\" of the translation of \"z$VarObjName$z\" to z$VarLanguage$z is not imported, because only the texts z$VarObjNameList$z can be translated."
   translation_name_used: "The translation \"z$VarObjName$z\" to z$VarLanguage$z is not saved, because \"z$VarObjNameCheck$z\" already has this name in z$VarLanguage$z; please use another name."
+  # the texts of the static start page, the same as in config.yaml (startup), so a changed text is changed in both files
+  startup_welcome_text: "Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. {intro} This early version {version} already contains some samples:"
+  startup_intro_link: "Read why numbers need words and how zukunft.com calculates with them."
+  startup_search_text: "Use the field below for some more keyword pages, but do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in."
+  startup_login_text: "To be able to change data in this version {version}, please"
+  start_page_title: "zukunft.com - calc with words"
+  start_page_search_placeholder: "e.g. decision, raking, global, problem, solution ..."
+  login: "login"

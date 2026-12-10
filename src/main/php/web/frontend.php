@@ -594,6 +594,7 @@ class frontend
      * @param array $url_array the url of the next page as returned by url_to_action
      * @param user_message_ui $msg_ui with the user after the action, whose id the next url carries if logged in,
      *                                and the language of the page, which the next url carries if it is not the default
+     *                                and which selects the static start page e.g. index_de.html
      * @return string the url to redirect to, or empty if the next page is itself an action (e.g. logout)
      */
     static function redirect_url(array $url_array, user_message_ui $msg_ui): string
@@ -612,8 +613,8 @@ class frontend
         }
         $result = '';
         if (array_key_exists(url_var::START_PAGE, $next_url)) {
-            // e.g. the login from the static start page returns to it, which is the same for every user
-            $result = api::START_PAGE;
+            // e.g. the login from the static start page returns to it in its language, which is the same for every user
+            $result = html_base::start_page_url($lan);
         } elseif (!self::request_triggers_action($next_url)) {
             $next_page = api::MAIN_SCRIPT . url_var::PAR . http_build_query($next_url);
             $result = new html_base()->url_with_id_var($next_page);

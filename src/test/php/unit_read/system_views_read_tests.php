@@ -44,6 +44,7 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_HELPER . 'Config.php';
+include_once paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
 include_once html_paths::RESULT . 'result_list.php';
@@ -85,6 +86,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\helper\Config;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
@@ -218,6 +220,15 @@ class system_views_read_tests
     // the code id of US English, a regional variant of English (db_code_links/languages.csv), which the footer of the
     // start page leaves out
     const string LANGUAGE_US_ENGLISH = 'en_us';
+    // the html tag of a page up to its language code e.g. <html lang="de"
+    const string HTML_LANG = '<' . html_base::HTML . ' ' . html_base::LANG . '="';
+    // the start of the welcome text of config.yaml and of its translation in de.yaml
+    const string WELCOME_TEXT_START = 'Welcome to zukunft.com.';
+    const string WELCOME_TEXT_START_DE = 'Willkommen bei zukunft.com.';
+    // a welcome text that en.yaml does not have and the key of a text of the start page that config.yaml does not have,
+    // which the check of the translations of the start page lists
+    const string WELCOME_TEXT_CHANGED = 'Welcome to a changed zukunft.com.';
+    const string START_TEXT_NEW = 'new text';
     // a cell of the csv of the tables with the price that the case download_tables_changed has typed for LISP
     const string CHANGED_PRICE_CELL = '/(^|;)120000(;|$)/m';
     // the header of the csv of the rates, which the csv of the tables does not have
@@ -647,10 +658,12 @@ class system_views_read_tests
     {
         $html = new html_base();
         $msg = new user_message_cfg();
-        $pin_lst = [];
-        foreach ($t->pinned_views() as $url_name => $pin) {
+        // the url of a pinned view is the same in every language, only its name and tooltip are translated, and its
+        // short url opens the view without the start page, so it is written for every language
+        $pin_urls = [];
+        foreach ($t->pinned_views_active() as $url_name => $pin) {
             $pin[words::URL] = $this->pinned_url($t, $pin, $msg);
-            $pin_lst[$url_name] = $pin;
+            $pin_urls[$url_name] = [words::URL => $pin[words::URL]];
             $test_name = 'the short url ' . $url_name . ' opens ' . $pin[words::URL];
             $t->assert_file($test_name, $html->forward_url_page($pin[words::URL]), test_files::PINNED_PAGE_PATH . $url_name);
         }
@@ -666,11 +679,8 @@ class system_views_read_tests
         // negative: a regional variant e.g. US English is no major language
         $test_name = '... but not the regional variant US English';
         $t->assert_false($test_name, array_key_exists(self::LANGUAGE_US_ENGLISH, $lan_lst));
-        $test_name = 'the start page links the pinned views of config.yaml';
-        $start_page = file_get_contents(test_files::START_PAGE);
-        $t->assert_file($test_name,
-            $html->start_page($start_page, $pin_lst, $t->start_texts(), $lan_lst, new user_message()),
-            test_files::START_PAGE);
+        $this->run_start_texts_translated($t);
+        $this->run_start_pages($t, $pin_urls, $lan_lst);
         $test_name = 'a pinned view without url opens the view of its view name with its phrase';
         $pin_by_names = [triples::VIEW_NAME => views::CALCULATOR_NAME, triples::PHRASE_NAME => triple_names::EXAMPLE_PV_INSTALLATION];
         $phr = new phrase($t->usr1);
@@ -706,6 +716,96 @@ class system_views_read_tests
             $url = new html_base()->page_url($url_array);
         }
         return $url;
+    }
+
+    /**
+     * the check of the texts of the start page of config.yaml in a translation file: en.yaml repeats the English text
+     * of config.yaml, which stays unchanged to keep the ids of the seed, so a text changed in one file only is listed,
+     * and every other translation file needs a text of each, so that a start page is never partly English
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_start_texts_translated(test_cleanup $t): void
+    {
+        // the message id of a text is its config.yaml key path, so the id of a new pinned view follows from config.yaml
+        $test_name = 'the message id of the welcome text is its config.yaml key';
+        $id_txt = $t->startup_msg_id([triples::WELCOME_TEXT]);
+        $t->assert($test_name, $id_txt, msg_id::STARTUP_WELCOME_TEXT->value);
+        // e.g. a moved yaml key would else check no text in any language
+        $test_name = 'config.yaml has texts of the start page by their message id';
+        $text_count = count($t->startup_texts_by_msg_id());
+        $t->assert_greater_zero($test_name, $text_count);
+        // negative: a text of config.yaml that en.yaml does not repeat is listed
+        $test_name = 'the check of the translations lists a text of config.yaml that differs from en.yaml';
+        $changed = [msg_id::STARTUP_WELCOME_TEXT->value => self::WELCOME_TEXT_CHANGED];
+        $diff = implode(', ', $t->startup_translation_diff($changed, languages::DEFAULT));
+        $t->assert_text_contains($test_name, $diff, self::WELCOME_TEXT_CHANGED);
+        // negative: e.g. a new text of the start page in config.yaml without its message id is listed
+        $test_name = '... and a text without a message id';
+        $id_txt = $t->startup_msg_id([self::START_TEXT_NEW]);
+        $new_text = [$id_txt => self::WELCOME_TEXT_CHANGED];
+        $diff = implode(', ', $t->startup_translation_diff($new_text, languages::TRANSLATE));
+        $t->assert_text_contains($test_name, $diff, $id_txt);
+    }
+
+    /**
+     * write the static start page of each major language with a translation file from the template index.html, so
+     * that e.g. the footer link "Deutsch" opens index_de.html; a language without a translation file has no start page,
+     * because its texts would be English, so its footer link opens the main script in the language
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param array $pin_urls the url of each active pinned view by its url name, which is the same in every language
+     * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     * @return void
+     */
+    private function run_start_pages(test_cleanup $t, array $pin_urls, array $lan_lst): void
+    {
+        $html = new html_base();
+        $msg = new user_message();
+        // the English page is written into its template, which therefore keeps the markers of every block
+        $test_name = 'the English start page is the template index.html';
+        $t->assert($test_name, test_files::start_page_file(languages::DEFAULT), test_files::START_PAGE);
+        // negative: the page of another language never overwrites the template
+        $test_name = '... but the German start page is another file';
+        $t->assert_not($test_name, test_files::start_page_file(languages::TRANSLATE), test_files::START_PAGE);
+        $start_page = file_get_contents(test_files::START_PAGE);
+        $texts = $t->startup_texts_by_msg_id();
+        $pages = [];
+        foreach (array_keys($lan_lst) as $lan) {
+            $page_file = test_files::start_page_file($lan);
+            if (Translator::has_language_file($lan)) {
+                $test_name = 'the translation of ' . $lan . ' has each text of the start page of config.yaml';
+                $diff = implode(', ', $t->startup_translation_diff($texts, $lan));
+                $t->assert($test_name, $diff, '');
+                // e.g. not the NPP vote by nnp and by akw, which only the url created from the view and the phrase shows
+                $test_name = 'the start page in ' . $lan . ' links each view once';
+                // only the pinned views that list the language, which have their url in $pin_urls
+                $pin_lst = $t->pinned_views($lan);
+                $pin_lst = array_replace_recursive($pin_lst, array_intersect_key($pin_urls, $pin_lst));
+                $double_lst = $t->pinned_view_doubles($pin_lst);
+                $t->assert($test_name, $double_lst, []);
+                $test_name = 'the start page in ' . $lan . ' links the pinned views of config.yaml in ' . $lan;
+                $start_texts = $t->start_texts($lan);
+                $pages[$lan] = $html->start_page($start_page, $pin_lst, $start_texts, $lan_lst, $lan, $msg);
+                $t->assert_file($test_name, $pages[$lan], $page_file);
+            } else {
+                // negative: e.g. a new major language of the database before its translation file exists
+                $test_name = 'no start page in ' . $lan . ' without its translation file';
+                $t->assert_no_file($test_name, $page_file);
+            }
+        }
+        $test_name = 'the German start page is in German';
+        $page_de = $pages[languages::TRANSLATE] ?? '';
+        $t->assert_text_contains($test_name, $page_de, self::HTML_LANG . languages::TRANSLATE . '"');
+        // negative: the language of the template is replaced
+        $test_name = '... and not in the English of the template';
+        $t->assert_text_not_contains($test_name, $page_de, self::HTML_LANG . languages::DEFAULT . '"');
+        $test_name = '... with the German welcome text';
+        $t->assert_text_contains($test_name, $page_de, self::WELCOME_TEXT_START_DE);
+        // negative: a text without its translation is never silently English
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $page_de, self::WELCOME_TEXT_START);
     }
 
     /**

@@ -9,24 +9,26 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 86 | 1458 |
-| load until the test script (ms) | 40.78 | 794.06 |
-| - calc page build (ms) |  | 769.46 |
-| test call of the page load (ms) | 53.62 | 808.89 |
-| test call of the edits (ms) | 395.15 | 4462.10 |
-| test call of the parts of an edit (ms) | 85.49 | 4444.11 |
-| fields measured | 10 | 5 |
-| fields not measured | 112 | 124 |
+| load until the test script (ms) | 57.18 | 1047.60 |
+| - calc page build (ms) |  | 1012.02 |
+| test call of the page load (ms) | 74.32 | 1072.42 |
+| test call of the edits (ms) | 532.89 | 4384.86 |
+| test call of the parts of an edit (ms) | 118.59 | 3224.53 |
+| fields measured | 10 | 7 |
+| fields not measured | 112 | 122 |
 
-## Time of an edit (5 fields of both pages)
+## Time of an edit (7 fields of both pages)
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Walk order | 14.76 | 863.90 | 58.5 |
-| DKK | 12.66 | 298.20 | 23.6 |
-| Target weight second child | 15.80 | 220.58 | 14.0 |
-| Target weight first child | 15.60 | 214.28 | 13.7 |
-| Portfolio currency | 14.02 | 0.01 | 0.0 |
-| mean | 14.57 | 319.39 | 21.9 |
+| Walk order | 19.21 | 667.16 | 34.7 |
+| Target weight first child | 17.68 | 232.16 | 13.1 |
+| Target weight second child | 16.46 | 225.26 | 13.7 |
+| GBP | 29.00 | 224.98 | 7.8 |
+| EUR | 16.86 | 217.26 | 12.9 |
+| DKK | 18.86 | 204.38 | 10.8 |
+| Portfolio currency | 18.33 | 0.01 | 0.0 |
+| mean | 19.49 | 253.03 | 13.0 |
 
 ## Most time consuming parts of the generated page by an edit of Walk order
 
@@ -34,47 +36,45 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc recalculate | step | 2.00 | 1397.18 |
-| calc result panel | step | 2.00 | 676.22 |
-| calc read only fields | step | 2.00 | 1.00 |
-| calc warnings | step | 2.00 | 0.68 |
+| calc recalculate | step | 2.00 | 1014.10 |
+| calc result panel | step | 2.00 | 579.00 |
+| calc read only fields | step | 2.00 | 0.88 |
+| calc warnings | step | 2.00 | 0.84 |
 
 The functions and the html by their own time without the functions that they call (10 of 173):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| searchOperandEntry | function | 2045.00 | 881.48 |
-| hasAll | function | 4321659.00 | 431.94 |
-| generalEntry | function | 1348.00 | 244.42 |
-| withKinds | function | 105798.00 | 89.60 |
-| searchCellCandidates | function | 491.00 | 89.50 |
-| decimalsOf | function | 2436.00 | 45.00 |
-| searchListEntries | function | 103.00 | 38.50 |
-| hasAllKinds | function | 105798.00 | 32.44 |
-| followerLinks | function | 352.00 | 31.14 |
-| followTriples | function | 34552.00 | 27.48 |
+| searchOperandEntry | function | 2045.00 | 641.38 |
+| hasAll | function | 4321659.00 | 331.52 |
+| generalEntry | function | 1348.00 | 217.68 |
+| searchCellCandidates | function | 491.00 | 76.42 |
+| withKinds | function | 105798.00 | 67.02 |
+| decimalsOf | function | 2436.00 | 37.48 |
+| searchListEntries | function | 103.00 | 29.72 |
+| hasAllKinds | function | 105798.00 | 24.46 |
+| followerLinks | function | 352.00 | 21.00 |
+| followTriples | function | 34552.00 | 20.88 |
 
-## Most time consuming parts of the sample by an edit of Target weight second child
+## Most time consuming parts of the sample by an edit of GBP
 
 The functions and the html by their own time without the functions that they call (10 of 25):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 844.00 | 9.65 |
-| set innerHTML | html | 12.00 | 1.63 |
-| renderWalk | function | 2.00 | 0.40 |
-| renderChart | function | 2.00 | 0.31 |
-| split | function | 2.00 | 0.25 |
-| num | function | 240.00 | 0.17 |
-| renderSummary | function | 2.00 | 0.16 |
-| fmtQty | function | 336.00 | 0.15 |
-| syncInputs | function | 2.00 | 0.11 |
-| totals | function | 2.00 | 0.07 |
+| fmt | function | 844.00 | 18.92 |
+| set innerHTML | html | 12.00 | 3.86 |
+| renderWalk | function | 2.00 | 1.24 |
+| split | function | 2.00 | 0.90 |
+| renderChart | function | 2.00 | 0.72 |
+| num | function | 240.00 | 0.64 |
+| syncInputs | function | 2.00 | 0.44 |
+| renderSummary | function | 2.00 | 0.40 |
+| fmtQty | function | 336.00 | 0.30 |
+| renderCheck | function | 2.00 | 0.28 |
 
-## Measured fields of only one page (5)
+## Measured fields of only one page (3)
 
-- sample: EUR
 - sample: USD
-- sample: GBP
 - sample: JPY
 - sample: SEK

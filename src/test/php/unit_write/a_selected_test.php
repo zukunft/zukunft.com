@@ -92,6 +92,7 @@ include_once test_paths::UNIT_UI . 'job_ui_tests.php';
 include_once test_paths::UNIT_UI . 'reference_ui_tests.php';
 include_once test_paths::UNIT_UI . 'component_ui_tests.php';
 include_once test_paths::UNIT_UI . 'wikidata_import_ui_tests.php';
+include_once test_paths::UNIT_UI . 'language_ui_tests.php';
 include_once test_paths::UNIT_UI . 'localhost_ui_tests.php';
 include_once test_paths::UNIT_UI . 'number_format_ui_tests.php';
 include_once test_paths::UNIT_UI . 'phrase_data_ui_tests.php';
@@ -219,6 +220,7 @@ use Zukunft\ZukunftCom\test\php\unit_ui\job_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\reference_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\component_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\wikidata_import_ui_tests;
+use Zukunft\ZukunftCom\test\php\unit_ui\language_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\localhost_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\number_format_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\phrase_data_ui_tests;
@@ -373,11 +375,12 @@ class a_selected_test extends all_unit_tests
         //new system_tests()->run($this);
         //new config_tests()->run($this);
         //new ip_range_tests()->run($this);
-        // the json meaning checks of the changed NPP vote json e.g. one number type per value
-        //new coding_rule_tests()->run($this);
+        // every translation file has a text for every message e.g. the new it.yaml
+        new coding_rule_tests()->run($this);
         //new change_link_validation_tests()->run($this);
         //new sql_tests()->run($this);
-        //new sys_log_tests()->run($this);
+        // the reset of the sys_log throttle by the db setup
+        new sys_log_tests()->run($this);
         //new change_log_tests()->run($this);
         // the row_id of a job as text
         //new job_tests()->run($this);
@@ -440,7 +443,8 @@ class a_selected_test extends all_unit_tests
         //new wikidata_tests()->run($this);
         //new db_setup_tests()->run($this);
         //new api_tests()->run_openapi_test($this);
-        //new base_ui_tests()->run($this);
+        // the static start page in the language of the page and its links e.g. "Deutsch" to index_de.html
+        new base_ui_tests()->run($this);
 
         // restore the global vars that may be overwritten if additional tests are activated
         $db_con = $global_db_con;
@@ -618,8 +622,8 @@ class a_selected_test extends all_unit_tests
             // the start page steps up to the results of the initial effort, after which the page stops; the table
             // is created with the debug level of the steps, so the log shows the seconds of each step and api call
             //$msk_tests->run_start_page_steps($this);
-            // the static start page with the welcome text of config.yaml
-            //$msk_tests->run_pinned_views($this);
+            // the static start page with the welcome text of config.yaml and its German twin index_de.html
+            $msk_tests->run_pinned_views($this);
             // the start view e.g. /http/view.php?m=1&dla=table_chart with the explanation of the global problems from
             // the config of the database below its title
             //$msk_tests->run_start($this);
@@ -687,7 +691,8 @@ class a_selected_test extends all_unit_tests
             //$t_db->create_unit_test_db_entries($this);
             // the db read tests in the order of all_unit_read_tests::run_unit_db_tests
             //new sql_db_read_tests()->run($this);
-            //new user_read_tests()->run($this);
+            // the failed login of an unknown user is removed from the system log
+            new user_read_tests()->run($this);
             //new protection_read_tests()->run($this);
             //new share_read_tests()->run($this);
             //new horizontal_read_tests()->run($this);
@@ -726,7 +731,8 @@ class a_selected_test extends all_unit_tests
             //new wikidata_read_tests()->run($this);
             //new language_read_tests()->run($this);
             //new change_log_read_tests()->run($this);
-            //new sys_log_read_tests()->run($this);
+            // only the open entries of this run count, and the entries of the db setup are loaded by their id
+            new sys_log_read_tests()->run($this);
             //new job_read_tests()->run($this);
             //new type_lists_ui_tests()->run($this, $ui);
             //new word_ui_read_tests()->run($this, $ui);
@@ -793,7 +799,8 @@ class a_selected_test extends all_unit_tests
             // the box with an input per unit e.g. per exchange rate of the portfolio split page, with the unit symbol of the
             // parts of a quotient e.g. CHF/SEK, also in the definition pdf
             //new phrase_data_ui_tests()->run($this);
-            //new language_ui_tests()->run($this);
+            // the login from the German start page returns to index_de.html
+            new language_ui_tests()->run($this);
             //new change_log_ui_tests()->run($this);
             //new sys_log_ui_tests()->run($this);
             //new job_ui_tests()->run($this);
@@ -823,7 +830,8 @@ class a_selected_test extends all_unit_tests
             //new signup_url_tests()->run($this);
             //new login_url_tests()->run($this);
             //new verb_url_tests()->run($this);
-            //new word_write_url_tests()->run($this);
+            // the failed login of user 2 is removed from the system log
+            new word_write_url_tests()->run($this);
             // the workflow add_triple_wf4 returns to the start page, whose timeout line shows the result check
             //new triple_write_url_tests()->run($this);
             //new formula_write_url_tests()->run($this);

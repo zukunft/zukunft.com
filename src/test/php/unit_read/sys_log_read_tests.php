@@ -35,31 +35,40 @@ namespace Zukunft\ZukunftCom\test\php\unit_read;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function_list.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_ENUM . 'sys_log_functions.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class sys_log_read_tests
 {
 
-    // the number of log entries loaded for the api check: the entries of the db setup steps
-    // (import_file) are the oldest rows and the list is loaded newest first, so the page
-    // must hold them together with every error that the api tests before this test may log
-    // (e.g. the end_api errors of the formula list and triple api); a page of 20 fitted
-    // exactly and lost the oldest setup entry when the use case setup step was added
+    // the number of the newest open log entries loaded; the entries of this run are the newest, so an entry left
+    // open by a test of this run is always on the page, and a full page only cuts the counts of the report
     const int LOG_PAGE_SIZE = 100;
+    // the functions of the entries of the db setup steps of import_file, newest first like the fixture
+    // sys_log_list_setup
+    const array SETUP_FUNCTION_IDS = [
+        sys_log_functions::IMPORT_USE_CASE_DATA_ID,
+        sys_log_functions::IMPORT_POD_CONFIG_ID,
+        sys_log_functions::IMPORT_SAMPLE_VIEW_DATA_ID,
+        sys_log_functions::IMPORT_BASE_CONFIG_ID
+    ];
 
     function run(test_cleanup $t): void
     {
@@ -88,47 +97,91 @@ class sys_log_read_tests
         $err_lst->size = self::LOG_PAGE_SIZE;
         $result = $err_lst->load_all($msg);
         $t->assert('system errors', $result, true);
-        // the entries of the db setup are the oldest, so they are on the page only if the page is not full
-        $test_name = 'the open entries of the system log fit on one page with the entries of the db setup';
-        $page_full = $err_lst->count() >= self::LOG_PAGE_SIZE;
-        $t->assert_below($test_name, self::LOG_PAGE_SIZE, $err_lst->count(), $t::TIMEOUT_LIMIT_DB,
-            $this->log_functions($err_lst, $page_full, $msg));
+        // only the entries since the start of this run, because e.g. a page opened in German on the local pod
+        // between two runs writes a warning for each name without translation, which is no leftover of a test
+        $test_name = 'the tests of this run have left no open entry in the system log';
+        $log_id_start = $t->log_id_start ?? 0;
+        $fnc_txt = $this->log_functions($err_lst, $log_id_start, $msg);
+        $t->assert($test_name, $fnc_txt, '', $t::TIMEOUT_LIMIT_DB);
 
         $t->subheader($ts . 'api');
-        $t->assert_api($err_lst, 'sys_log_list_setup', [api_types::HEADER], true);
+        // by their function and without their id, because the open entries from before this run can push them off the
+        // first page and their id depends on what the process has logged before the db setup (log_msg logs a text once)
+        $setup_lst = $this->setup_entries($sys_usr, $log_id_start, $msg);
+        $t->assert_api($setup_lst, 'sys_log_list_setup', [api_types::HEADER], true, true);
 
     }
 
     /**
-     * name the functions that have written the open entries of a full page of the system log,
+     * name the functions that have written the open entries of this run,
      * so that a failed check shows which test leaves its entries open
      *
      * @param sys_log_list $err_lst the newest open entries of the system log
-     * @param bool $page_full true if the page has no room for the oldest entries
+     * @param int $log_id_start the newest open entry before this run (test_cleanup::set_log_start); 0 counts every entry
      * @param user_message $msg for the load of the names of the functions
-     * @return string e.g. "the open entries are from translation->log_missing: 87, ..." or an empty string
+     * @return string e.g. "user_login_failed: 1, ..." or an empty string if this run has left no open entry
      */
-    private function log_functions(sys_log_list $err_lst, bool $page_full, user_message $msg): string
+    private function log_functions(sys_log_list $err_lst, int $log_id_start, user_message $msg): string
     {
         global $db_con;
-        $result = '';
-        if ($page_full) {
-            // reloaded, because a function is added to the database by its first entry and not by the setup
-            $log_fnc_lst = new sys_log_function_list();
-            $log_fnc_lst->load($db_con, $msg);
-            $cnt_by_fnc = [];
-            foreach ($err_lst->lst() as $log) {
+        // reloaded, because a function is added to the database by its first entry and not by the setup
+        $log_fnc_lst = new sys_log_function_list();
+        $log_fnc_lst->load($db_con, $msg);
+        $cnt_by_fnc = [];
+        foreach ($err_lst->lst() as $log) {
+            if ($log->id() > $log_id_start) {
                 $fnc_name = $log_fnc_lst->name($log->function_id);
                 $cnt_by_fnc[$fnc_name] = ($cnt_by_fnc[$fnc_name] ?? 0) + 1;
             }
-            arsort($cnt_by_fnc);
-            $fnc_txt_lst = [];
-            foreach ($cnt_by_fnc as $fnc_name => $cnt) {
-                $fnc_txt_lst[] = $fnc_name . ': ' . $cnt;
+        }
+        arsort($cnt_by_fnc);
+        $fnc_txt_lst = [];
+        foreach ($cnt_by_fnc as $fnc_name => $cnt) {
+            $fnc_txt_lst[] = $fnc_name . ': ' . $cnt;
+        }
+        return implode(', ', $fnc_txt_lst);
+    }
+
+    /**
+     * the first entry of each step of the db setup, searched one by one from the oldest entry on, so that the api
+     * check depends neither on the number of newer open entries nor on the entries logged before the setup
+     *
+     * @param user $usr the user who wants to see the system log
+     * @param int $log_id_last the newest open entry before this run, which is newer than the entries of the db setup
+     * @param user_message $msg to collect the problems of the loads
+     * @return sys_log_list the entries of the db setup newest first like a page of the system log
+     */
+    private function setup_entries(user $usr, int $log_id_last, user_message $msg): sys_log_list
+    {
+        $by_fnc = [];
+        $log_id = 1;
+        while (count($by_fnc) < count(self::SETUP_FUNCTION_IDS) and $log_id <= $log_id_last) {
+            $slg = new sys_log();
+            $slg->load_by_id($log_id, $msg);
+            if ($this->is_first_setup_entry($slg, $by_fnc)) {
+                $by_fnc[$slg->function_id] = $slg;
             }
-            $result = 'the open entries are from ' . implode(', ', $fnc_txt_lst);
+            $log_id++;
+        }
+        $result = new sys_log_list();
+        $result->set_user($usr);
+        foreach (self::SETUP_FUNCTION_IDS as $fnc_id) {
+            if (array_key_exists($fnc_id, $by_fnc)) {
+                $result->add($by_fnc[$fnc_id]);
+            }
         }
         return $result;
+    }
+
+    /**
+     * @param sys_log $slg an entry of the system log without id and function if its row has been deleted
+     * @param array $by_fnc the entries of the db setup found so far by their function id
+     * @return bool true if the entry is the first one of a step of the db setup
+     */
+    private function is_first_setup_entry(sys_log $slg, array $by_fnc): bool
+    {
+        $fnc_id = (int)$slg->function_id;
+        return (in_array($fnc_id, self::SETUP_FUNCTION_IDS) and !array_key_exists($fnc_id, $by_fnc));
     }
 
 }

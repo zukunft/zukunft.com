@@ -4197,6 +4197,20 @@ enum messages: string
     case IMPORT_TRANSLATION_FIELD_NOT_ALLOWED = 'import_translation_field_not_allowed';
     case TRANSLATION_NAME_USED = 'translation_name_used';
 
+    // the texts of the static start page of config.yaml, each by its config.yaml key below startup
+    // (test_base::startup_msg_id); config.yaml keeps the English text, which en.yaml repeats, so both are kept in sync;
+    // the pinned views have their name and tooltip in each of their languages in config.yaml (test_base::pinned_views)
+    case STARTUP_WELCOME_TEXT = 'startup_welcome_text';
+    case STARTUP_INTRO_LINK = 'startup_intro_link';
+    case STARTUP_SEARCH_TEXT = 'startup_search_text';
+    case STARTUP_LOGIN_TEXT = 'startup_login_text';
+
+    // the labels of the static start page that are not in config.yaml (see html_base::start_labels)
+    case START_PAGE_TITLE = 'start_page_title';
+    // the examples are the names of the suggestions of index.html, which the search finds only by the English name
+    case START_PAGE_SEARCH_PLACEHOLDER = 'start_page_search_placeholder';
+    case LOGIN = 'login';
+
     public const array FORM_TYPE_SELECTOR_LABELS_SORT_BY_ALPHA_WITH_DEFAULT = [
         self::FORM_SELECT_PHRASE_TYPE,
         self::FORM_SELECT_FORMULA_TYPE,

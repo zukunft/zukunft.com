@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-1902 of 6755 public functions have at least 2 unit test calls; the 4645 functions below do not; the 208 functions of the last section are called nowhere
+1906 of 6759 public functions have at least 2 unit test calls; the 4644 functions below do not; the 209 functions of the last section are called nowhere
 
 ## 1797 functions of main backend have no test at all
 
@@ -4584,7 +4584,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 569 functions of frontend have incomplete tests
+## 568 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4784,7 +4784,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- list_item - 1 unit test calls
     \-- loading_step - 1 unit test calls
     \-- logo_flex - 1 unit test calls
-    \-- logo_url - 1 unit test calls
     \-- refresh - 1 unit test calls
     \-- row_end - 1 unit test calls shared by 2 classes
     \-- row_right - 1 unit test calls shared by 2 classes
@@ -5418,6 +5417,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- missing_overwrite_text
     \-- php_error_label
     \-- sys_log_insert_allowed
+    \-- sys_log_throttle_reset
 \-- triple
     \-- get_similar_named
 \-- type_list

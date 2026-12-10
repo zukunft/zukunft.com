@@ -1229,6 +1229,12 @@ class sql_db
 
         // fill the tables with the essential data
         if ($msg->is_ok()) {
+            // the new sys_log table holds no entry, so the inserts counted for the dropped one must not suppress the
+            // entries of the setup steps e.g. "system data setup"
+            if (!sys_log_throttle_reset()) {
+                $log_txt->echo_text_log('The sys_log throttle state ' . files::SYS_LOG_THROTTLE
+                    . ' cannot be removed, so the entries of the db setup steps may be suppressed');
+            }
             // if tbe database needs to be created it is a system task independent of the calling user
             $sys_msg = new user_message(user::system());
 

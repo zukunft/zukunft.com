@@ -88,6 +88,8 @@ class words
     const string FRONTEND = 'frontend';
     const string BACKEND = 'backend';
     const string LANGUAGE = 'language';
+    // the code ids of the languages whose start page links a pinned view (config.yaml system view startup)
+    const string LANGUAGES = 'languages';
     const string BYTE = 'byte';
 
     // for the user settings
@@ -341,7 +343,7 @@ class words
     const string VALUE = 'value';
     const string VALUES = 'values';
     const string VERBS = 'verbs';
-    const int VERBS_ID = 899;
+    const int VERBS_ID = 909;
     const string VERSION = 'version';
     const string VERY = 'very';
     const string VIEW = 'view';

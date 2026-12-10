@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- page language: written by the test run --><html lang="zh"><!-- page language end -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- title: written by the test run from the translations --><title>zukunft.com - 用词语计算</title><!-- title end -->
+    <link rel="stylesheet" href="/external_lib/fontawesome/css/all.css">
+    <link rel="stylesheet" href="/src/main/resources/style/style_html.css">
+    <!-- font and colours: written by the test run from config.yaml --><style>
+:root { --font-page: sans-serif; }
+:root { --page-grey: #9ea09e; --page-link: #385eb7; --page-deep: #274b8f; --page-border: #b9c6d6; --page-white: #ffffff; --page-rule: #dee2e6; --page-panel: #f9fafb; --page-input: #ccc; --page-changed: #6b86c2; --page-tab: #f8f9fa; --page-highlight: #dbe4f5; --page-shadow: rgba(0, 0, 0, 0.1); --page-menu: #f0f0f0; --page-faint: #aaa; --page-label: #777; --page-file: #6e706e; --page-negative: #dc3545; --page-success: #198754; --page-warning: #ffc107; --page-hover: #7a9fbf; --page-black: black; --bg: #eef2f8; --surface: #ffffff; --surface-2: #f6f8fc; --ink: #1b2f5c; --ink-2: #4b5d83; --muted: #7b88a3; --line: #d2dbe9; --accent: #385eb7; --accent-deep: #274b8f; --accent-soft: #dbe4f5; --shared: #8a5a07; --shared-soft: #fbf0db; --danger: #c23b30; --danger-soft: #fbe4e1; --ok: #2f7d55; --ok-soft: #dff1e7; --pv-text: #274b8f; --pv-label: #385eb7; --pv-muted: #9ea09e; --pv-panel: #f9fafb; --pv-border: #b9c6d6; --pv-field: #ffffff; --pv-rule: #dee2e6; --pv-sec: #dbe4f5; --pv-assumed: #6b86c2; --pv-neg: #dc3545; color-scheme: light; }
+</style>
+<!-- font and colours end -->
+</head>
+<body>
+
+<main class="main-container">
+    <div class="logo-section logo-small">
+        <!-- logo: written by the test run --><a href="/http/view.php?q=zh"><img src="/src/main/resources/images/ZUKUNFT_logo.svg" alt="zukunft.com" class="brand-logo"></a><!-- logo end -->
+    </div>
+
+    <!-- welcome text: written by the test run from config.yaml --><div class="welcome-section"><p>欢迎来到 zukunft.com。这个开源、开放数据的系统可以借助结构化数据帮助避免错误的决策。<a href="/http/docs.php?doc=idea_and_intro">了解为什么数字需要词语，以及 zukunft.com 如何用词语进行计算。</a> 这个早期版本 0.0.3 已经包含了一些示例：</p></div><!-- welcome text end -->
+
+    <!-- pinned views: written by the test run from config.yaml --><div class="pinned-section"><p><a href="/http/view.php?m=1&amp;dla=table_chart&amp;q=zh" title="预计会造成损害的全球性问题，以及解决这些问题的建议方案">全球性问题</a><br>预计会造成损害的全球性问题，以及解决这些问题的建议方案</p><p><a href="/http/view.php?m=16&amp;id=-3848&amp;q=zh" title="计算本地光伏设备对气候气体排放的影响">光伏与气候</a><br>计算本地光伏设备对气候气体排放的影响</p><p><a href="/http/view.php?m=16&amp;id=-4106&amp;q=zh" title="计算瑞士是否应允许建造新的核电站。高级用户可以使用编辑器（在编辑菜单中）调整所有参数，或例如借助 LLM 聊天机器人创建新的决策页面，并使用 zukunft.com 验证结果。">瑞士新建核电站</a><br>计算瑞士是否应允许建造新的核电站。高级用户可以使用编辑器（在编辑菜单中）调整所有参数，或例如借助 LLM 聊天机器人创建新的决策页面，并使用 zukunft.com 验证结果。</p><p><a href="/http/view.php?m=16&amp;id=-4790&amp;q=zh" title="逐步计算投资组合的拆分，并考虑整手交易单位">投资组合拆分</a><br>逐步计算投资组合的拆分，并考虑整手交易单位</p><p><a href="/http/view.php?m=16&amp;id=-5538&amp;q=zh" title="决定买入、持有还是卖出一只股票：基于公司关键数据的五种估值方法得出加权目标价，并与包含安全边际的股价进行比较。每项输入均可更改，ABB 股票为完整计算的示例">公司概况表</a><br>决定买入、持有还是卖出一只股票：基于公司关键数据的五种估值方法得出加权目标价，并与包含安全边际的股价进行比较。每项输入均可更改，ABB 股票为完整计算的示例</p></div><!-- pinned views end -->
+
+    <!-- search text: written by the test run from config.yaml --><div class="search-text-section"><p>请使用下面的输入框查看更多关键词页面，但目前请不要期望数据库已经完整。如果未找到某个关键词，您可以基于维基百科、Wikidata 等系统将其添加到数据库中，以便在决策过程中利用更多数据。如需更改数据，您需要登录。</p></div><!-- search text end -->
+
+    <div class="search-section">
+        <form action="/http/view.php" method="get" class="search-form">
+            <label for="search-input" class="search-label"></label>
+
+            <!-- search field: written by the test run from the translations --><input type="hidden" name="m" value="107"><input type="hidden" name="q" value="zh"><input type="text" id="search-input" name="pattern" list="search-suggestions" placeholder="例如 decision, raking, global, problem, solution ..." class="standard-input"><button type="submit" class="btn btn-search">搜索</button><!-- search field end -->
+
+            <datalist id="search-suggestions">
+                <option value="decision">
+                <option value="raking">
+                <option value="global">
+                <option value="problem">
+                <option value="solution">
+                <option value="words">
+                <option value="climate">
+                <option value="health">
+            </datalist>
+        </form>
+    </div>
+
+    <!-- pinned links: written by the test run from config.yaml --><!-- pinned links end -->
+
+    <div class="cta-section">
+        <!-- login text: written by the test run from config.yaml --><p>要在此版本 0.0.3 中更改数据，请</p><!-- login text end -->
+        <div class="auth-links">
+            <!-- signup and login: written by the test run from the translations --><a href="/http/view.php?m=signup&amp;9ix=1&amp;q=zh" class="btn">注册</a> <span>或</span> <a href="/http/view.php?m=login&amp;9ix=1&amp;q=zh" class="btn">登录</a><!-- signup and login end -->
+        </div>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <!-- languages: written by the test run from the database --><div class="language-links"><i class="fas fa-globe"></i> <a href="/">English</a> &middot; <a href="/index_de.html">Deutsch</a> &middot; <a href="/index_it.html">Italiano</a> &middot; <a href="/index_fr.html">Français</a> &middot; <a href="/index_es.html">Español</a> &middot; <span aria-current="page">漢語</span> &middot; <a href="/index_ar.html">العربية</a></div><!-- languages end -->
+    <!-- footer links: written by the test run from the translations --><nav ><a href="/http/about.php">关于</a> &middot; <a href="/http/privacy_policy.html">隐私政策</a></nav><p>所有结构化数据均采用 <a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 许可证">Creative Commons CC0</a> 许可证（除非另有说明）； <a href="https://github.com/zukunft/zukunft.com">程序代码</a> 采用 <a href="https://www.gnu.org/licenses/agpl.html">AGPL3</a> 许可证.</p><!-- footer links end -->
+</footer>
+
+</body>
+</html>

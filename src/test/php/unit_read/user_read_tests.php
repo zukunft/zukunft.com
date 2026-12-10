@@ -49,6 +49,9 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 class user_read_tests
 {
 
+    // a name that no user has, typed for a login that must fail
+    const string UNKNOWN_USER_NAME = 'no such user 8f3a2b';
+
     function run(test_cleanup $t): void
     {
 
@@ -112,12 +115,14 @@ class user_read_tests
         $login_msg = new user_message();
         $unknown = new user();
         $test_name = 'login of an unknown user fails';
-        $t->assert_false($test_name, $unknown->login('no such user 8f3a2b', 'irrelevant-pw', $login_msg));
+        $t->assert_false($test_name, $unknown->login(self::UNKNOWN_USER_NAME, 'irrelevant-pw', $login_msg));
         // the preceding login verifies the password hash, which is intentionally slow, so a semi page timeout is used
         $test_name = 'login of an unknown user does not reveal that the user is unknown';
         $t->assert_text_not_contains($test_name, $login_msg->all_message_text(), 'no user with the username', $t::TIMEOUT_LIMIT_PAGE_SEMI);
         $test_name = 'login of an unknown user returns the generic wrong-credentials message';
         $t->assert_text_contains($test_name, $login_msg->all_message_text(), msg_id::PASSWORD_WRONG->value);
+        // the refused login has written a failed login to the system log, which sys_log_read_tests would report
+        $t->cleanup_login_fail_log(self::UNKNOWN_USER_NAME);
 
 
         $t->subheader($ts . 'profile');

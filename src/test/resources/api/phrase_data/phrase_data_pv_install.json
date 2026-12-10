@@ -62,7 +62,7 @@
       "name": "December"
     },
     {
-      "id": 1198,
+      "id": 1208,
       "name": "Europe",
       "description": "the continent west of Asia, north of Africa and east of the Atlantic Ocean"
     },
@@ -127,7 +127,7 @@
       "name": "October"
     },
     {
-      "id": 2090,
+      "id": 2100,
       "name": "PV",
       "description": "the usual acronym for photovoltaic"
     },
@@ -145,7 +145,7 @@
       "description": "a landlocked country at the confluence of Western, Central and Southern Europe."
     },
     {
-      "id": 1260,
+      "id": 1270,
       "name": "a"
     },
     {
@@ -159,11 +159,11 @@
       "description": "qualifier: value is an explicit modelling assumption"
     },
     {
-      "id": 2415,
+      "id": 2425,
       "name": "assumption"
     },
     {
-      "id": 2448,
+      "id": 2458,
       "name": "autarky",
       "description": "the share of the own consumption that is covered by the own production",
       "refs": [
@@ -174,12 +174,12 @@
       ]
     },
     {
-      "id": 1438,
+      "id": 1448,
       "name": "avoided",
       "description": "not caused, because something else has taken its place"
     },
     {
-      "id": 2443,
+      "id": 2453,
       "name": "battery",
       "description": "an electrochemical store; here a stationary lithium-ion home storage system charged by the PV surplus",
       "refs": [
@@ -190,22 +190,22 @@
       ]
     },
     {
-      "id": 931,
+      "id": 941,
       "name": "calculator",
       "description": "a page that calculates results from the inputs of the user for one initial phrase e.g. a PV installation"
     },
     {
-      "id": 1221,
+      "id": 1231,
       "name": "capacity",
       "description": "the maximum amount that something can hold or process"
     },
     {
-      "id": 2407,
+      "id": 2417,
       "name": "catch",
       "description": "the guided collection of the input of a calculation step by step, from one easy question on the start page to the result"
     },
     {
-      "id": 2430,
+      "id": 2440,
       "name": "cell"
     },
     {
@@ -224,17 +224,17 @@
       "description": "Subjective probability (0 to 1) that the tagged estimate range contains the true value."
     },
     {
-      "id": 1139,
+      "id": 1149,
       "name": "consumption",
       "description": "the use of goods and services by households to satisfy current needs and wants."
     },
     {
-      "id": 1001,
+      "id": 1011,
       "name": "count",
       "description": "the number of items of the kind that the count is of"
     },
     {
-      "id": 2094,
+      "id": 2104,
       "name": "cycle"
     },
     {
@@ -243,42 +243,42 @@
       "description": "A day is a unit of time equal to 24 hours, approximately the period of one rotation of the Earth about its own axis."
     },
     {
-      "id": 2447,
+      "id": 2457,
       "name": "delivered",
       "description": "handed to a consumer, at home or through the grid"
     },
     {
-      "id": 1514,
+      "id": 1524,
       "name": "direct"
     },
     {
-      "id": 2446,
+      "id": 2456,
       "name": "discharge"
     },
     {
-      "id": 1186,
+      "id": 1196,
       "name": "duration"
     },
     {
-      "id": 2450,
+      "id": 2460,
       "name": "east"
     },
     {
-      "id": 1242,
+      "id": 1252,
       "name": "effect"
     },
     {
-      "id": 1237,
+      "id": 1247,
       "name": "efficiency",
       "description": "the ratio of useful output to total input of a system"
     },
     {
-      "id": 1072,
+      "id": 1082,
       "name": "electricity",
       "description": "energy from the flow of electric charge"
     },
     {
-      "id": 2440,
+      "id": 2450,
       "name": "embodied",
       "description": "built into a product during its making, for an emission the greenhouse gases released by the production, transport and disposal of the product",
       "refs": [
@@ -289,7 +289,7 @@
       ]
     },
     {
-      "id": 1149,
+      "id": 1159,
       "name": "emission",
       "description": "the release of greenhouse gases into the atmosphere, chiefly from burning fossil fuels and land-use change."
     },
@@ -297,11 +297,11 @@
       "name": "equivalent"
     },
     {
-      "id": 2125,
+      "id": 2135,
       "name": "example"
     },
     {
-      "id": 1144,
+      "id": 1154,
       "name": "export",
       "description": "a good or service produced in one country and sold into another country."
     },
@@ -319,7 +319,7 @@
       "description": "The gram is a unit of mass in the International System of Units (SI) equal to one thousandth of a kilogram."
     },
     {
-      "id": 984,
+      "id": 994,
       "name": "grid"
     },
     {
@@ -333,30 +333,30 @@
       "description": "a number of persons or things that belong together or are treated as a unit, e.g. a social group, a group of rows of a calculator or a group of the periodic table"
     },
     {
-      "id": 962,
+      "id": 972,
       "name": "highlight",
       "description": "a mark that makes an item stand out e.g. a key row of a result table"
     },
     {
-      "id": 2413,
+      "id": 2423,
       "name": "hint",
       "description": "a short help text shown next to or below a label"
     },
     {
-      "id": 1091,
+      "id": 1101,
       "name": "home"
     },
     {
-      "id": 2116,
+      "id": 2126,
       "name": "horizontal"
     },
     {
-      "id": 1014,
+      "id": 1024,
       "name": "household",
       "description": "people living together in one dwelling"
     },
     {
-      "id": 1315,
+      "id": 1325,
       "name": "hydropower",
       "description": "Expansion and modernization of hydroelectric generation, limited by sites, ecology and drought risk. Translation of the German keyword 'Wasserkraft'."
     },
@@ -366,16 +366,16 @@
       "description": "a good or service brought into one country from another."
     },
     {
-      "id": 959,
+      "id": 969,
       "name": "input",
       "description": "the data that the user enters for a calculation"
     },
     {
-      "id": 2442,
+      "id": 2452,
       "name": "installation"
     },
     {
-      "id": 2333,
+      "id": 2343,
       "name": "intensity"
     },
     {
@@ -387,7 +387,7 @@
       "description": "A kilowatt-hour is a non-SI unit of energy equal to 3.6 megajoules in SI units, which is the energy delivered by one kilowatt of power for one hour."
     },
     {
-      "id": 2120,
+      "id": 2130,
       "name": "kWp",
       "description": "kilowatt peak, the nominal power of photovoltaic panels under the standard test conditions of 1000 W per m2 at 25 degree Celsius",
       "refs": [
@@ -403,7 +403,7 @@
       "description": "The symbol for the kilogram. The kilogram was originally defined in 1795 during the French Revolution as the mass of one litre of water."
     },
     {
-      "id": 966,
+      "id": 976,
       "name": "label",
       "description": "the text that names an input field for the user"
     },
@@ -413,7 +413,7 @@
       "description": "Life, sometimes referred to as biota, is a quality that distinguishes matter that has biological processes, such as signaling and self-sustaining processes, from matter that does not."
     },
     {
-      "id": 900,
+      "id": 910,
       "name": "lifetime",
       "description": "the years a system is operated before it is dismantled"
     },
@@ -422,23 +422,23 @@
       "description": "the lightest metal, whose ions carry the charge in most rechargeable batteries"
     },
     {
-      "id": 2452,
+      "id": 2462,
       "name": "losses"
     },
     {
-      "id": 1319,
+      "id": 1329,
       "name": "maximum"
     },
     {
-      "id": 1446,
+      "id": 1456,
       "name": "mean"
     },
     {
-      "id": 1322,
+      "id": 1332,
       "name": "minimum"
     },
     {
-      "id": 2092,
+      "id": 2102,
       "name": "mix",
       "description": "the combination of generation technologies behind one kWh of electricity, weighted by their share"
     },
@@ -453,11 +453,11 @@
       "description": "A value that remains after specified deductions or adjustments. In foreign exchange turnover statistics, 'net' refers to adjustments removing double-counting between reporting dealers."
     },
     {
-      "id": 1844,
+      "id": 1854,
       "name": "north"
     },
     {
-      "id": 2420,
+      "id": 2430,
       "name": "note",
       "type_code_id": "default"
     },
@@ -467,7 +467,7 @@
       "description": "A number is a mathematical object used to count, measure, and label."
     },
     {
-      "id": 2441,
+      "id": 2451,
       "name": "payback",
       "description": "the time until the saving has repaid the initial cost; for emissions the operating years until the avoided emission equals the embodied emission"
     },
@@ -477,7 +477,7 @@
       "description": "A percentage is a number or ratio expressed as a fraction of 100; the percent measure auto-scales, so a formula that produces a ratio is shown to the user as a percent without multiplying by 100."
     },
     {
-      "id": 2089,
+      "id": 2099,
       "name": "photovoltaic"
     },
     {
@@ -486,12 +486,12 @@
       "description": "a word or a triple, which selects or stores a value"
     },
     {
-      "id": 2406,
+      "id": 2416,
       "name": "process",
       "description": "a series of steps that leads to a result e.g. the guided input of the numbers of a calculation"
     },
     {
-      "id": 1880,
+      "id": 1890,
       "name": "production",
       "description": "the making of a good or an energy, here the electricity generated within a country"
     },
@@ -501,12 +501,12 @@
       "description": "the quotient of two values of the same or of a different unit"
     },
     {
-      "id": 1176,
+      "id": 1186,
       "name": "replacement",
       "description": "the fertility level, about 2.1 children per woman, at which a population exactly replaces itself from one generation to the next"
     },
     {
-      "id": 2439,
+      "id": 2449,
       "name": "residual",
       "description": "what remains after the tracked part is taken out; for electricity the mix that is left after all guarantees of origin have been assigned"
     },
@@ -514,7 +514,7 @@
       "name": "round"
     },
     {
-      "id": 2409,
+      "id": 2419,
       "name": "selector",
       "description": "an input field to select one phrase of a list of phrases"
     },
@@ -527,12 +527,12 @@
       "description": "attributable proportion of a whole, 0..1"
     },
     {
-      "id": 2414,
+      "id": 2424,
       "name": "sign",
       "description": "whether a number is positive or negative"
     },
     {
-      "id": 2453,
+      "id": 2463,
       "name": "site"
     },
     {
@@ -540,7 +540,7 @@
       "name": "south"
     },
     {
-      "id": 2081,
+      "id": 2091,
       "name": "step",
       "description": "the increment by which the number of an input field changes"
     },
@@ -569,7 +569,7 @@
       "name": "unit"
     },
     {
-      "id": 928,
+      "id": 938,
       "name": "use"
     },
     {
@@ -577,7 +577,7 @@
       "name": "value"
     },
     {
-      "id": 2451,
+      "id": 2461,
       "name": "west"
     },
     {
@@ -586,7 +586,7 @@
       "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days."
     },
     {
-      "id": 1403,
+      "id": 1413,
       "name": "yield"
     },
     {
@@ -3200,7 +3200,7 @@
   ],
   "values": [
     {
-      "id": "w6-vY-4K+V6+",
+      "id": "w6-vY-4K+VG+",
       "words": [
         "example PV installation",
         "PV capacity",
@@ -3267,7 +3267,7 @@
       "description": "30 degree tilt facing south-west"
     },
     {
-      "id": 10522684788448,
+      "id": 10565634461408,
       "words": [
         "yield factor",
         "east",
@@ -3278,7 +3278,7 @@
       "description": "30 degree tilt facing east"
     },
     {
-      "id": 10526979755744,
+      "id": 10569929428704,
       "words": [
         "yield factor",
         "west",
@@ -3289,7 +3289,7 @@
       "description": "30 degree tilt facing west"
     },
     {
-      "id": 7919934607072,
+      "id": 7962884280032,
       "words": [
         "yield factor",
         "north",
@@ -3300,7 +3300,7 @@
       "description": "30 degree tilt facing north"
     },
     {
-      "id": 9088165711584,
+      "id": 9131115384544,
       "words": [
         "yield factor",
         "horizontal",
@@ -3334,7 +3334,7 @@
       "description": "the lifetime average annual yield of the reference system, a pitched roof facing south in Switzerland, including the linear degradation of 0.7 percent per year"
     },
     {
-      "id": 3867866926901,
+      "id": 3910816599861,
       "words": [
         "PV installation",
         "lifetime",
@@ -3358,7 +3358,7 @@
       "description": "life cycle emission of one kWh AC from a 3 kWp mono-crystalline pitched roof system in Switzerland with the module technology of 2023; the 2018 figure of KBOB is 46.8, see the use case PV in Switzerland"
     },
     {
-      "id": "j8-j5-Jj-\/e-2U+5W+Ek+",
+      "id": "j8-j5-Jj-\/e-2U+5W+Eu+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3373,7 +3373,7 @@
       "description": "the average Swiss consumption mix of 2018 incl. the imports per hour at low voltage as the BAFU report gives it; the KBOB table rounds it per MJ (CH-Verbrauchermix 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh gives 126)"
     },
     {
-      "id": "j8-j6-Jj-\/e-6R+Ek+Gi+",
+      "id": "j8-j6-Jj-\/e-6R+Eu+Gs+",
       "words": [
         "Europe",
         "electricity",
@@ -3388,7 +3388,7 @@
       "description": "the European production mix of 2022 as the alternative replacement mix: the midpoint of the monthly range of about 350 (May) to 440 (September) g CO2-eq per kWh"
     },
     {
-      "id": "vL-j8-Jj-\/e-Ek+Gi+",
+      "id": "vL-j8-Jj-\/e-Eu+Gs+",
       "words": [
         "Europe",
         "electricity",
@@ -3402,7 +3402,7 @@
       "description": "the European residual mix that Swissolar uses as the replacement mix for the CO2 saving of PV; the European production mix 2022 of treeze is lower, 350 to 440 g per month"
     },
     {
-      "id": "vo-j5-Jj-\/e-1h+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1h+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3418,7 +3418,7 @@
       "description": "monthly mean of the five years 2018 to 2022 at low voltage, table 5.1; the twelve values are the base of the PV-weighted consumption mix"
     },
     {
-      "id": "vo-j5-Jj-\/e-1i+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1i+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3433,7 +3433,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1j+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1j+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3448,7 +3448,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1k+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1k+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3463,7 +3463,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1l+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1l+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3478,7 +3478,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1m+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1m+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3493,7 +3493,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1n+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1n+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3508,7 +3508,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1o+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1o+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3523,7 +3523,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1p+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1p+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3538,7 +3538,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1q+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1q+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3553,7 +3553,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1r+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1r+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3568,7 +3568,7 @@
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)"
     },
     {
-      "id": "vo-j5-Jj-\/e-1s+2U+Ek+Ka+",
+      "id": "vo-j5-Jj-\/e-1s+2U+Eu+Kk+",
       "words": [
         "Switzerland",
         "electricity",
@@ -3608,7 +3608,7 @@
       "description": "a rough split, the hourly profile of a household is well known but varies a lot between households"
     },
     {
-      "id": "wA-w1-4K+a9+",
+      "id": "wA-w1-4K+aJ+",
       "words": [
         "battery",
         "round-trip efficiency",
@@ -3619,7 +3619,7 @@
       "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
     },
     {
-      "id": "wA-w1-4K+4O+a9+",
+      "id": "wA-w1-4K+4O+aJ+",
       "words": [
         "battery",
         "round-trip efficiency",
@@ -3631,7 +3631,7 @@
       "description": "manufacturers state 90 to 95 percent for the cells, measured systems reach 80 to 92 percent"
     },
     {
-      "id": "vh-vS-4K+a9+",
+      "id": "vh-vS-4K+aJ+",
       "words": [
         "battery",
         "battery production emission",
@@ -3642,7 +3642,7 @@
       "description": "the middle of the literature: cells alone 37 to 92 kg per kWh, a complete home storage system in the HTW study 212 kg per kWh"
     },
     {
-      "id": "vh-1X+4K+4O+a9+",
+      "id": "vh-1X+4K+4O+aJ+",
       "words": [
         "battery",
         "battery production emission",
@@ -3678,7 +3678,7 @@
       "description": "the production of a complete lithium home storage system with housing, inverter and control, the upper end of the literature"
     },
     {
-      "id": "wp-vg-4K+a9+",
+      "id": "wp-vg-4K+aJ+",
       "words": [
         "battery",
         "battery lifetime",
@@ -3689,7 +3689,7 @@
       "description": "a lithium-ion home storage with one cycle a day lasts 10 to 20 years"
     },
     {
-      "id": "vg-1X+4K+4O+a9+",
+      "id": "vg-1X+4K+4O+aJ+",
       "words": [
         "battery",
         "battery lifetime",

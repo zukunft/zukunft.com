@@ -744,6 +744,22 @@ function sys_log_insert_allowed(
 }
 
 /**
+ * start a new time window of the sys_log throttle, because a new sys_log table holds no entry, so the inserts counted
+ * for the dropped table must not suppress e.g. the entries of the steps of the db setup
+ *
+ * @param string $state_file the json file with the window start time and the insert count
+ * @return bool true if the state file has been removed or has not existed
+ */
+function sys_log_throttle_reset(string $state_file = files::SYS_LOG_THROTTLE): bool
+{
+    $result = true;
+    if (is_file($state_file)) {
+        $result = unlink($state_file);
+    }
+    return $result;
+}
+
+/**
  * write a log message to the database and return the message that should be shown to the user,
  * which tells what went wrong without the sys_log id (pending_prio_2.md "## the sys_log id shown to the user")
  * used also for system messages so no debug calls from here to avoid loops

@@ -55,6 +55,7 @@ include_once html_paths::SHARED . 'group_id_url.php';
 //include_once html_paths::SHARED_ENUM . 'languages.php';
 //include_once html_paths::SHARED_ENUM . 'messages.php';
 //include_once html_paths::SHARED_HELPER . 'Message.php';
+//include_once html_paths::SHARED_HELPER . 'Translator.php';
 //include_once html_paths::SHARED_TYPES . 'position_types.php';
 //include_once html_paths::SHARED_TYPES . 'view_styles.php';
 //include_once html_paths::SHARED . 'api.php';
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\position_types;
 use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
@@ -377,6 +379,40 @@ class html_base
     // writes the font and the colours of config.yaml, because a static page has no php head (see static_page)
     const string THEME_BEGIN = '<!-- font and colours: written by the test run from config.yaml -->';
     const string THEME_END = '<!-- font and colours end -->';
+    // the html comments around the html tag of the static start page index.html, between which the test run writes
+    // the tag with the language of the page, because a comment cannot be inside the tag (see start_labels)
+    const string PAGE_LANGUAGE_BEGIN = '<!-- page language: written by the test run -->';
+    const string PAGE_LANGUAGE_END = '<!-- page language end -->';
+    // the html comments in the head of the static start page index.html around its title (see start_labels)
+    const string TITLE_BEGIN = '<!-- title: written by the test run from the translations -->';
+    const string TITLE_END = '<!-- title end -->';
+    // the html comments around the logo of the static start page index.html, whose link opens the start view in the
+    // language of the page (see start_labels)
+    const string LOGO_BEGIN = '<!-- logo: written by the test run -->';
+    const string LOGO_END = '<!-- logo end -->';
+    // the html comments in the search form of the static start page index.html around the search field and its
+    // button (see start_search)
+    const string SEARCH_FIELD_BEGIN = '<!-- search field: written by the test run from the translations -->';
+    const string SEARCH_FIELD_END = '<!-- search field end -->';
+    // the html comments around the signup and the login button of the static start page index.html (see start_signup_login)
+    const string SIGNUP_LOGIN_BEGIN = '<!-- signup and login: written by the test run from the translations -->';
+    const string SIGNUP_LOGIN_END = '<!-- signup and login end -->';
+    // the html comments in the footer of the static start page index.html below the languages around the links to
+    // About and the privacy policy and the licence text (see footer_links)
+    const string FOOTER_LINKS_BEGIN = '<!-- footer links: written by the test run from the translations -->';
+    const string FOOTER_LINKS_END = '<!-- footer links end -->';
+    // the search field of the static start page, which its label and its suggestions in index.html name
+    const string START_SEARCH_ID = 'search-input';
+    const string START_SEARCH_LIST_ID = 'search-suggestions';
+    const string CLASS_SEARCH_BUTTON = 'btn-search';
+    // the file name of the static start page in the docroot e.g. index.html for the default language and
+    // index_de.html for German (see start_page_file_name)
+    const string START_PAGE_FILE = 'index';
+    const string START_PAGE_LANGUAGE_SEPARATOR = '_';
+    const string START_PAGE_EXTENSION = '.html';
+    // marks the language of the page in the language links of the start page, which has no link to itself
+    const string ARIA_CURRENT = 'aria-current';
+    const string ARIA_CURRENT_PAGE = 'page';
 
 
     /*
@@ -424,19 +460,22 @@ class html_base
      * @param array $texts the texts of config.yaml by their key of triples::START_TEXTS e.g. the welcome text
      *                     below the logo, a missing or empty text without a block
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE for index_de.html, which
+     *                    the texts and the pinned views already have and whose labels and links are written here
      * @param user_message|Message $msg to report a configured font or colour that css could misread
      * @return string the start page with the style, the texts and the links or the unchanged part if its
      *                markers are missing; without any of the START_PINNED_LINE_TEXTS the links are in one row below
      *                the search field
      */
-    function start_page(string $page, array $pin_lst, array $texts, array $lan_lst, user_message|Message $msg): string
+    function start_page(string $page, array $pin_lst, array $texts, array $lan_lst, string $lan, user_message|Message $msg): string
     {
         $lines = '';
         $links = '';
         foreach ($pin_lst as $pin) {
             // one paragraph per pinned view: the link e.g. "Global problems" and in the line below its tooltip
             $tooltip = $pin[words::TOOLTIP] ?? '';
-            $link = $this->ref($pin[words::URL] ?? '', $pin[words::NAME] ?? '', $tooltip, with_user: false);
+            $url = $this->start_link_url($pin[words::URL] ?? '', $lan);
+            $link = $this->ref($url, $pin[words::NAME] ?? '', $tooltip, with_user: false);
             $links .= $link;
             $lines .= $this->p($tooltip == '' ? $link : $link . $this->br() . $this->esc($tooltip));
         }
@@ -450,20 +489,152 @@ class html_base
             $result = $this->static_block($result, $begin, $end,
                 $this->start_text($texts[$key] ?? '', $class, $texts[triples::INTRO_LINK] ?? ''));
         }
-        return $this->static_block($result, self::LANGUAGES_BEGIN, self::LANGUAGES_END, $this->start_languages($lan_lst));
+        $languages = $this->start_languages($lan_lst, $lan);
+        $result = $this->static_block($result, self::LANGUAGES_BEGIN, self::LANGUAGES_END, $languages);
+        return $this->start_labels($result, $lan);
+    }
+
+    /**
+     * write the parts of the static start page that are not in config.yaml between their markers in the language
+     * of the page, so that e.g. index_de.html is written completely from the template index.html
+     *
+     * @param string $page the html code of the start page with the markers e.g. of index.html
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the start page with the language, the title, the logo, the search field, the signup and the
+     *                login and the footer links of the language
+     */
+    private function start_labels(string $page, string $lan): string
+    {
+        global $mtr;
+        $title = '<' . self::TITLE . '>' . $this->esc($mtr->txt(msg_id::START_PAGE_TITLE, $lan)) . '</' . self::TITLE . '>';
+        $img = $this->img(files::LOGO, words::MASTER_POD_NAME, self::CLASS_LOGO_FLEX);
+        $logo = $this->ref($this->start_link_url(api::MAIN_SCRIPT, $lan), $img, name_is_html: true, with_user: false);
+        $result = $this->static_block($page, self::PAGE_LANGUAGE_BEGIN, self::PAGE_LANGUAGE_END, $this->lang($lan));
+        $result = $this->static_block($result, self::TITLE_BEGIN, self::TITLE_END, $title);
+        $result = $this->static_block($result, self::LOGO_BEGIN, self::LOGO_END, $logo);
+        $result = $this->static_block($result, self::SEARCH_FIELD_BEGIN, self::SEARCH_FIELD_END, $this->start_search($lan));
+        $signup_login = $this->start_signup_login($lan);
+        $result = $this->static_block($result, self::SIGNUP_LOGIN_BEGIN, self::SIGNUP_LOGIN_END, $signup_login);
+        return $this->static_block($result, self::FOOTER_LINKS_BEGIN, self::FOOTER_LINKS_END, $this->footer_links($lan));
+    }
+
+    /**
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the search field of the static start page and its button, which open the find
+     *                view with the pattern like the search of the page header in the language of the page
+     */
+    private function start_search(string $lan): string
+    {
+        global $mtr;
+        $placeholder = htmlspecialchars($mtr->txt(msg_id::START_PAGE_SEARCH_PLACEHOLDER, $lan), ENT_QUOTES);
+        // a get form drops the parameters of its action url, so the view and the language are hidden fields
+        $result = $this->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID);
+        if ($lan != languages::DEFAULT) {
+            $result .= $this->form_hidden(url_var::LANGUAGE, $lan);
+        }
+        $result .= '<' . self::INPUT . ' ' . self::TYPE . '="' . self::INPUT_TEXT . '"'
+            . ' ' . self::ID . '="' . self::START_SEARCH_ID . '"'
+            . ' ' . self::NAME . '="' . url_var::PATTERN_HUMAN . '"'
+            . ' ' . self::LIST . '="' . self::START_SEARCH_LIST_ID . '"'
+            . ' ' . self::PLACEHOLDER . '="' . $placeholder . '"'
+            . ' ' . self::CLASS_HTML . '="' . self::CLASS_INPUT . '">';
+        $button = $this->esc($mtr->txt(msg_id::NAVBAR_SEARCH, $lan));
+        return $result . $this->button($button, self::INPUT_SUBMIT, self::CLASS_SEARCH_BUTTON);
+    }
+
+    /**
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the signup and the login button of the static start page
+     */
+    private function start_signup_login(string $lan): string
+    {
+        global $mtr;
+        $signup = $this->start_view_button(views::SIGNUP, $mtr->txt(msg_id::SIGNUP, $lan), $lan);
+        $login = $this->start_view_button(views::LOGIN, $mtr->txt(msg_id::LOGIN, $lan), $lan);
+        // with the spaces of the hand-written page, because the buttons are inline
+        return $signup . ' ' . $this->span($this->esc($mtr->txt(msg_id::OR, $lan))) . ' ' . $login;
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views are
+     *                            re-pinned, but the static start page is written only by the next test run
+     * @param string $name the text of the button in the language of the page e.g. "login"
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the link to the view as a button, which returns to the static start page
+     */
+    private function start_view_button(string $msk_code_id, string $name, string $lan): string
+    {
+        $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $msk_code_id
+            . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
+        return $this->ref($this->start_link_url($url, $lan), $name, css_class: self::CLASS_BUTTON, with_user: false);
+    }
+
+    /**
+     * @param string $url the target of a link of the static start page e.g. api::MAIN_SCRIPT
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the url with the language of the page e.g. '/http/view.php?q=de', unchanged for the default
+     *                language, because the views show it without a language in the url
+     */
+    private function start_link_url(string $url, string $lan): string
+    {
+        $result = $url;
+        if ($lan != languages::DEFAULT) {
+            $result = self::url_set_par($url, url_var::LANGUAGE, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * the one place of the naming rule of the static start pages in the docroot
+     *
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the file name of the static start page e.g. index.html for the default language and
+     *                index_de.html for German
+     */
+    static function start_page_file_name(string $lan): string
+    {
+        $result = self::START_PAGE_FILE . self::START_PAGE_EXTENSION;
+        if ($lan != languages::DEFAULT) {
+            $result = self::START_PAGE_FILE . self::START_PAGE_LANGUAGE_SEPARATOR . $lan . self::START_PAGE_EXTENSION;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $lan the code id of a language e.g. languages::TRANSLATE
+     * @return string the url of the start page in the language: the static start page of the docroot for the default
+     *                language, the static start page of a language with a translation file e.g. /index_de.html and
+     *                else the start view in the language, because only a translation file has all texts of a page
+     */
+    static function start_page_url(string $lan): string
+    {
+        if ($lan == languages::DEFAULT) {
+            $result = api::START_PAGE;
+        } elseif (Translator::has_language_file($lan)) {
+            $result = api::HOST_SAME . self::start_page_file_name($lan);
+        } else {
+            $result = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . $lan;
+        }
+        return $result;
     }
 
     /**
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
-     * @return string the html code of the line with the icon of the language menu and a link per language by its
-     *                local name, which opens the main script in the language, '' without a language
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the html code of the line with the icon of the language menu and per language its local name,
+     *                linked to the start page of the language and for the language of the page marked as the current
+     *                one without a link, '' without a language
      */
-    private function start_languages(array $lan_lst): string
+    private function start_languages(array $lan_lst, string $lan): string
     {
         $links = [];
         foreach ($lan_lst as $code_id => $local_name) {
-            $url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . $code_id;
-            $links[] = $this->ref($url, $local_name, with_user: false);
+            if ($code_id == $lan) {
+                $links[] = '<' . html_names::SPAN . ' ' . self::ARIA_CURRENT . '="' . self::ARIA_CURRENT_PAGE . '">'
+                    . $this->esc($local_name) . '</' . html_names::SPAN . '>';
+            } else {
+                $links[] = $this->ref(self::start_page_url($code_id), $local_name, with_user: false);
+            }
         }
         $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '> ';
         return $links == [] ? '' : $this->div($icon . implode(' &middot; ', $links), self::CLASS_LANGUAGE_LINKS);
@@ -565,10 +736,18 @@ class html_base
      */
     function footer_html(): string
     {
-        $txt = $this->nav($this->about() . ' &middot; ' . $this->privacy());
-        $txt .= $this->p($this->foot_text());
         // the same invisible user message placeholder as in the standard footer
-        return api::USER_MSG_PLACEHOLDER . $this->foot($txt);
+        return api::USER_MSG_PLACEHOLDER . $this->foot($this->footer_links());
+    }
+
+    /**
+     * @param string $lan the code id of the language of the texts e.g. languages::TRANSLATE, '' for the language of the user
+     * @return string the html code of the links to About and the privacy policy and the licence text below them
+     */
+    private function footer_links(string $lan = ''): string
+    {
+        $txt = $this->nav($this->about($lan) . self::MIDDLE_DOT . $this->privacy($lan));
+        return $txt . $this->p($this->foot_text($lan));
     }
 
     /**
@@ -2041,6 +2220,17 @@ class html_base
     }
 
     /**
+     * read from the request cache, because the static url builders are called without the message
+     * @return string the code id of the known language of the page e.g. "de", the default language without one
+     */
+    private static function page_language(): string
+    {
+        global $ui_sys;
+        // ?? and not ?->, like the user of the cache
+        return $ui_sys->lan ?? languages::DEFAULT;
+    }
+
+    /**
      * read from the request cache, because the url builders are called without the message
      * @return int the id of the logged-in user for the urls or 0 if nobody is logged in
      */
@@ -2161,14 +2351,15 @@ class html_base
      *                         '9script' (BACK . 'script'): the calling script for non-default pages e.g. /http/about.php
      *                          other BACK-prefixed params: the original query params with prefix stripped on return
      * @param string $script script to be called which should be api::MAIN_SCRIPT
-     * @return string the URL to redirect to after the action e.g. '/http/view.php?m=3&id=123' or '/' for the static start page
+     * @return string the URL to redirect to after the action e.g. '/http/view.php?m=3&id=123' or the static start page
+     *                of the language of the page e.g. '/' or '/index_de.html'
      */
     static function url_from_back(array $url_array, string $script = api::MAIN_SCRIPT): string
     {
         $back_array = html_base::url_par_from_back_part($url_array);
         $result = '';
         if (array_key_exists(url_var::START_PAGE, $back_array)) {
-            $result = api::START_PAGE;
+            $result = self::start_page_url(self::page_language());
         } elseif (!empty($back_array)) {
             $result = $script . '?' . http_build_query($back_array);
         }
@@ -2299,12 +2490,13 @@ class html_base
 
     /**
      * @return string the home page that the logo links to, set in config.yaml (LOGO_URL_PATH) so that it can be
-     *                changed without a code change e.g. /index.html, or the static start page if none is set
+     *                changed without a code change e.g. /index.html, or the static start page of the language of the
+     *                page if none is set
      */
     function logo_url(): string
     {
         global $ui_sys;
-        $result = api::START_PAGE;
+        $result = self::start_page_url(self::page_language());
         $url = $ui_sys?->cfg?->text_by(self::LOGO_URL_PATH);
         if ($url != '') {
             $result = $url;
@@ -4429,37 +4621,41 @@ class html_base
     }
 
     /**
-     * @return string the link to the about page in the frontend language
+     * @param string $lan the code id of the language of the text e.g. languages::TRANSLATE, '' for the frontend language
+     * @return string the link to the about page in the language
      */
-    private function about(): string
+    private function about(string $lan = ''): string
     {
         global $mtr;
-        return $this->ref(api::ABOUT_SCRIPT, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT));
+        return $this->ref(api::ABOUT_SCRIPT, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT, $lan));
     }
 
     /**
-     * @return string the link to the privacy policy page in the frontend language
+     * @param string $lan the code id of the language of the text e.g. languages::TRANSLATE, '' for the frontend language
+     * @return string the link to the privacy policy page in the language
      */
-    private function privacy(): string
+    private function privacy(string $lan = ''): string
     {
         global $mtr;
-        return $this->ref(api::PRIVACY_SCRIPT, $mtr->txt(msg_id::PRIVACY_POLICY));
+        return $this->ref(api::PRIVACY_SCRIPT, $mtr->txt(msg_id::PRIVACY_POLICY, $lan));
     }
 
     /**
-     * @return string the footer for the about page in the frontend language
+     * @param string $lan the code id of the language of the text e.g. languages::TRANSLATE, '' for the frontend language
+     * @return string the licence text of the footer in the language
      */
-    private function foot_text(): string
+    private function foot_text(string $lan = ''): string
     {
         global $mtr;
-        $txt = $mtr->txt(msg_id::FOOTER_DATA_LICENCE) . ' ';
+        $txt = $mtr->txt(msg_id::FOOTER_DATA_LICENCE, $lan) . ' ';
         $txt .= $this->ref(def::LINK_CC0,
-                $mtr->txt(msg_id::CC0), $mtr->txt(msg_id::CC0_LICENSE)) . ' ';
+                $mtr->txt(msg_id::CC0, $lan), $mtr->txt(msg_id::CC0_LICENSE, $lan)) . ' ';
+        $txt .= $mtr->txt(msg_id::FOOTER_LICENCE_UNLESS, $lan) . ' ';
         $txt .= $this->ref(def::LINK_GITHUB,
-                $mtr->txt(msg_id::PROGRAM_CODE)) . ' ';
-        $txt .= $mtr->txt(msg_id::FOOTER_UNDER_THE) . ' ';
+                $mtr->txt(msg_id::PROGRAM_CODE, $lan)) . ' ';
+        $txt .= $mtr->txt(msg_id::FOOTER_UNDER_THE, $lan) . ' ';
         $txt .= $this->ref(def::LINK_AGPL,
-                $mtr->txt(msg_id::AGPL3)) . ' ' . $mtr->txt(msg_id::FOOTER_LICENCE);
+                $mtr->txt(msg_id::AGPL3, $lan)) . ' ' . $mtr->txt(msg_id::FOOTER_LICENCE, $lan) . '.';
         return $txt;
     }
 

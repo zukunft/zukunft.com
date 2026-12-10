@@ -225,7 +225,7 @@ sql_where: $pwh, $whr
 sql_where_list: $whr_lst
 sys_log_function: $fnc, $log_fnc, $log_fuc, $sys_log, $sys_log_fnc, $typ
 sys_log_level: $log_typ
-sys_log_list: $answer_lst, $err_lst, $err_lst_ui, $errors, $log_lst, $log_lst_ui, $lst, $lst_ui, $refused_lst, $slg_lst, $sys_lst
+sys_log_list: $answer_lst, $err_lst, $err_lst_ui, $errors, $log_lst, $log_lst_ui, $lst, $lst_ui, $refused_lst, $result, $slg_lst, $sys_lst
 sys_log_status: $log_sta
 sys_log_status_list: $lst, $sys_log_status, $typ_lst
 system_form: $form, $overwrite_form, $row_form, $sfm, $simple_form, $value_form

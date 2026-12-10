@@ -53,6 +53,7 @@ include_once paths::SHARED . 'api.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_HELPER . 'Config.php';
 include_once test_paths::UNIT . 'language_tests.php';
+include_once test_paths::UNIT_UI . 'base_ui_tests.php';
 include_once test_paths::UNIT_UI . 'system_view_ui_tests.php';
 include_once test_paths::UTILS . 'test_base.php';
 
@@ -256,10 +257,17 @@ class language_ui_tests
         $lan_par = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $test_name = 'the redirect after an action keeps the language of the page';
         $t->assert_text_contains($test_name, frontend::redirect_url($page_url, $msg_ui), url_var::ADD . $lan_par);
+        // e.g. the login from the German static start page returns to it and not to the English one
+        $test_name = '... and the return to the start page opens the static start page of the language';
+        $start_back = [url_var::MASK => views::LOGIN_ID, url_var::BACK . url_var::START_PAGE => url_var::TRUE];
+        $start_url = html_base::url_par_from_back_part($start_back);
+        $t->assert($test_name, frontend::redirect_url($start_url, $msg_ui), api::HOST_SAME . base_ui_tests::START_PAGE_FILE_DE);
         // negative: a page in the default language or without language redirects without it
         $test_name = 'the redirect of a page in the default language names no language';
         $msg_ui->lan = languages::DEFAULT;
         $t->assert_text_not_contains($test_name, frontend::redirect_url($page_url, $msg_ui), url_var::LANGUAGE . url_var::EQ);
+        $test_name = '... and the return to the start page opens the English one';
+        $t->assert($test_name, frontend::redirect_url($start_url, $msg_ui), api::START_PAGE);
         $test_name = 'the redirect of a page without language names none';
         $msg_ui->lan = null;
         $t->assert_text_not_contains($test_name, frontend::redirect_url($page_url, $msg_ui), url_var::LANGUAGE . url_var::EQ);

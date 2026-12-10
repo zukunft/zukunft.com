@@ -488,6 +488,8 @@ class word_write_url_tests extends word_url_tests
         // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
         $t->reset_section_timer();
         $t->assert_false($test_name, $failed_login);
+        // the refused login has written a failed login to the system log, which would sum up over the test runs
+        $t->cleanup_login_fail_log(users::SYSTEM_TEST_PARTNER_NAME);
         $this->logout();
 
         // usr2 logs in and changes the word owned by usr1, which creates the usr2 sandbox

@@ -1875,6 +1875,7 @@
     \-- critical_error_html - section for function critical_error_html missing in /log_text/text_log_functions.php
     \-- admin_informed_text - section for function admin_informed_text missing in /log_text/text_log_functions.php
     \-- sys_log_insert_allowed - section for function sys_log_insert_allowed missing in /log_text/text_log_functions.php
+    \-- sys_log_throttle_reset - section for function sys_log_throttle_reset missing in /log_text/text_log_functions.php
     \-- log_msg - section for function log_msg is expected to be log in /log_text/text_log_functions.php
 \-- sql_type_list
     \-- __construct - section for function __construct is expected to be construct and map in /db/sql_type_list.php
@@ -4958,6 +4959,9 @@
         \--  - @return string the line below a critical error that tells the user that the admin is informed,
     \-- sys_log_insert_allowed
         \--  - cross-request throttle for the sys_log inserts: allow at most text_log::INSERT_LIMIT inserts
+    \-- sys_log_throttle_reset
+        \--  - start a new time window of the sys_log throttle, because a new sys_log table holds no entry,
+                 so the inserts counted
     \-- log_msg
         \--  - write a log message to the database and return the message that should be shown to the user,
     \-- is_a_names

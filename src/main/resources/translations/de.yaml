@@ -2382,3 +2382,11 @@ messages:
   import_translation_default_language: "Die Übersetzung von \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht importiert, weil z$VarLanguage$z die Sprache des Namens und der Beschreibung des Objekts selbst ist; bitte die Texte dort setzen und diese Übersetzung entfernen."
   import_translation_field_not_allowed: "Das Feld \"z$VarFieldName$z\" der Übersetzung von \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht importiert, weil nur die Texte z$VarObjNameList$z übersetzt werden können."
   translation_name_used: "Die Übersetzung \"z$VarObjName$z\" in z$VarLanguage$z wurde nicht gespeichert, weil \"z$VarObjNameCheck$z\" in z$VarLanguage$z bereits diesen Namen hat; bitte einen anderen Namen verwenden."
+  # die Texte der statischen Startseite, deren englischer Text in config.yaml (startup) steht
+  startup_welcome_text: "Willkommen bei zukunft.com. Dieses Open-Source- und Open-Data-System könnte helfen, mit strukturierten Daten falsche Entscheidungen zu vermeiden. {intro} Diese frühe Version {version} enthält bereits einige Beispiele:"
+  startup_intro_link: "Lesen Sie, warum Zahlen Wörter brauchen und wie zukunft.com mit ihnen rechnet."
+  startup_search_text: "Nutzen Sie das Feld unten für weitere Stichwortseiten, aber erwarten Sie im Moment noch keine vollständige Datenbank. Wird ein Stichwort nicht gefunden, können Sie es z.B. auf Grundlage von Wikipedia, Wikidata und anderen Systemen zur Datenbank hinzufügen, um mehr Daten für Entscheidungsprozesse zu nutzen. Um Daten ändern zu können, müssen Sie sich anmelden."
+  startup_login_text: "Um in dieser Version {version} Daten ändern zu können, bitte"
+  start_page_title: "zukunft.com - rechnen mit Wörtern"
+  start_page_search_placeholder: "z.B. decision, raking, global, problem, solution ..."
+  login: "Anmelden"
