@@ -70,6 +70,18 @@
     owner: "{{ zukunft_web_user }}"
     group: "{{ zukunft_web_user }}"
 
+# the docroot belongs to root, so the web user cannot create the file itself (files::ERROR_LOG); without it the
+# fatal errors only go to the apache error log; touch keeps the content and the times of an existing file
+- name: Let the web user append to the error log of the program
+  ansible.builtin.file:
+    path: "{{ zukunft_www_root }}/error.log"
+    state: touch
+    owner: "{{ zukunft_web_user }}"
+    group: "{{ zukunft_web_user }}"
+    mode: "0640"
+    modification_time: preserve
+    access_time: preserve
+
 - name: Create the server admin state files from their samples, so that the web user can toggle the whitelist
   ansible.builtin.copy:
     src: "{{ zukunft_www_root }}/server_admin/{{ item }}.example"
